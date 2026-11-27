@@ -1,0 +1,26 @@
+{
+  "name": "Elmo Gun Fact — Bách Khoa Khí Tài & Gacha GFL2",
+  "short_name": "Elmo Gun Fact",
+  "description": "Bách khoa khí tài Fallout 4 × Girls' Frontline 2: Exilium kèm hệ thống Gacha chuẩn GFL2, Xưởng Chế Tạo GFL1 và 143 hồ sơ T-Doll lồng tiếng.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#06090f",
+  "theme_color": "#ff6b2b",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "assets/logo_elmo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon_targeted.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
