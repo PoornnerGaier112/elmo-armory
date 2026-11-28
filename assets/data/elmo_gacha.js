@@ -74,7 +74,7 @@
 
     function ico(key, cls = "") {
         const src = ICONS[key] || ICONS.piece;
-        return `<img class="g-ico ${cls}" src="${src}" alt="">`;
+        return `<img class="g-ico ${cls}" src="${src}" alt="" decoding="async">`;
     }
 
     const weaponById = {};
@@ -120,7 +120,7 @@
             .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
     function oathRingSvg(size = 15) {
-        return `<span class="oath-ring-svg-wrap" aria-hidden="true"><svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="14.6" r="6.4" stroke="#f59e0b" stroke-width="2.8"/><circle cx="12" cy="14.6" r="6.4" stroke="#fb7185" stroke-width="1.35"/><path d="M12 2.2 L16.2 6.6 L12 9.4 L7.8 6.6 Z" fill="#fda4af" stroke="#fbbf24" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 2.2 L13.8 6.6 L12 9.4 L10.2 6.6 Z" fill="#fef3c7" opacity="0.88"/></svg></span>`;
+        return `<span class="oath-ring-svg-wrap" aria-hidden="true"><svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="14.6" r="6.4" stroke="#f59e0b" stroke-width="3.0"/><circle cx="12" cy="14.6" r="6.4" stroke="#fde047" stroke-width="1.2" stroke-dasharray="14 28"/><path d="M12 1.8 L16.8 6.4 L12 10.2 L7.2 6.4 Z" fill="#ec4899" stroke="#fde047" stroke-width="1.35" stroke-linejoin="round"/><path d="M12 1.8 L14.4 6.4 L12 10.2 L9.6 6.4 Z" fill="#f9a8d4"/><path d="M9.6 6.4 L12 3.4 L14.4 6.4 Z" fill="#ffffff" opacity="0.88"/></svg></span>`;
     }
     function starsText(r) { return "★".repeat(Math.max(1, Math.min(5, r))); }
     function shortName(str, maxLen = 16) {
@@ -192,6 +192,7 @@
 
     function notify(msg) { if (typeof window.__elmoShowToast === "function") window.__elmoShowToast(msg); }
     function playSfx(u) { if (typeof window.__elmoPlaySfx === "function") window.__elmoPlaySfx(u); }
+    function playUiSfx(kind, volScale = 1.0) { if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx(kind, volScale); }
     function playLunchboxSfx(k, volScale = 1.0) {
         if (typeof window.__elmoPlayLunchboxSfx === "function") window.__elmoPlayLunchboxSfx(k, volScale);
     }
@@ -219,11 +220,12 @@
         ];
     }
     function makeDefaultSquadPositions() {
+        // Rải 4 bé sang 4 hàng (A/B/C/D) & 4 cột (1..4) khác nhau tránh chồng che tên nhau!
         return [
-            { r: 0, c: 2 },
-            { r: 1, c: 1 },
-            { r: 2, c: 2 },
-            { r: 3, c: 1 },
+            { r: 0, c: 0 },
+            { r: 1, c: 2 },
+            { r: 2, c: 1 },
+            { r: 3, c: 3 },
         ];
     }
     function sanitizeSquadPosList(rawList) {
@@ -822,7 +824,7 @@
 
     const bgmAudio = new Audio();
     bgmAudio.loop = true;
-    bgmAudio.preload = "auto";
+    bgmAudio.preload = "metadata";
     let currentBgmKey = "";
     let activeMainTab = "armory";
     let activeGachaSub = "summon";
@@ -860,7 +862,8 @@
             cueAudio.onended = null;
             cueAudio.onerror = null;
             cueAudio.pause();
-            cueAudio.currentTime = 0;
+            cueAudio.removeAttribute("src");
+            cueAudio.load();
         } catch (_) {}
         activeCueSrc = "";
         clearCueBtnState();
@@ -1307,6 +1310,7 @@
     const prodInRA = document.getElementById("prodInRA");
     const prodInPA = document.getElementById("prodInPA");
     const prodForecastText = document.getElementById("prodForecastText");
+    const prodShortageWarn = document.getElementById("prodShortageWarn");
     const prodStartBtn = document.getElementById("prodStartBtn");
     const prodRefillBtn = document.getElementById("prodRefillBtn");
     const prodQuickAllBtn = document.getElementById("prodQuickAllBtn");
@@ -1330,6 +1334,7 @@
     const dexFilterBtns = Array.from(gSubDex.querySelectorAll(".dex-fbtn"));
     const dexSearchInput = document.getElementById("dexSearchInput");
     const dexGrid = document.getElementById("dexGrid");
+    const dexLoadMoreWrap = document.getElementById("dexLoadMoreWrap");
 
     const gachaVideoOverlay = document.getElementById("gachaVideoOverlay");
     const gachaVideoEl = document.getElementById("gachaVideoEl");
@@ -2113,6 +2118,7 @@
             bannerInfoBody.innerHTML = `<p style="margin:0;">${esc(descTxt)}</p>${rulesHtml}`;
         }
         if (bannerInfoModal) bannerInfoModal.classList.add("open");
+        playUiSfx("modal_open");
     }
 
     function renderStageBanner() {
@@ -2272,7 +2278,7 @@
                             const thumb = d4.chibi_url || d4.portrait_url || d4.full_image_url || "";
                             return `
                                 <button type="button" class="g-rateup4-chip" data-open-doll="${esc(d4.id)}" title="Xem hồ sơ ${esc(d4.name)} (4★)">
-                                    <span class="g-rateup4-thumb"><img src="${esc(thumb)}" alt="${esc(d4.name)}" loading="lazy" referrerpolicy="no-referrer"></span>
+                                    <span class="g-rateup4-thumb"><img src="${esc(thumb)}" alt="${esc(d4.name)}" loading="lazy" referrerpolicy="no-referrer" decoding="async"></span>
                                     <span>${esc(d4.name)} <span style="color:#c084fc; font-family:var(--font-mono); font-size:10.5px;">★★★★${own4 ? ` · ×${own4}` : ""}</span></span>
                                 </button>
                             `;
@@ -2300,7 +2306,7 @@
                         const sub = d.gfl1_name ? `${d.gfl1_name} · ${d.wclass}` : `${d.game_version} · ${d.wclass}`;
                         return `
                             <div class="g-hero-doll-card ${(isTarget || isSeasonDoll) ? "selected-target" : ""}" data-hero-doll="${esc(d.id)}" data-selectable="${isSelectable ? "1" : "0"}">
-                                <img class="full-art" src="${esc(d.full_image_url || d.portrait_url)}" alt="${esc(d.name)}" loading="lazy" referrerpolicy="no-referrer">
+                                <img class="full-art" src="${esc(d.full_image_url || d.portrait_url)}" alt="${esc(d.name)}" loading="lazy" referrerpolicy="no-referrer" decoding="async">
                                 <div class="g-hero-doll-grad"></div>
                                 <div class="g-hero-doll-top">${topTag}${ownTag}</div>
                                 <div class="g-hero-doll-foot">
@@ -2340,7 +2346,7 @@
                             const idPad = "#" + String(w4.id).padStart(3, "0");
                             return `
                                 <button type="button" class="g-rateup4-chip" data-open-wid="${w4.id}" title="Xem hồ sơ ${idPad} ${esc(w4.display_title)} (4★)">
-                                    <span class="g-rateup4-thumb ${dk4}"><img src="${esc(img4)}" alt="${esc(w4.display_title)}" loading="lazy" referrerpolicy="no-referrer"></span>
+                                    <span class="g-rateup4-thumb ${dk4}"><img src="${esc(img4)}" alt="${esc(w4.display_title)}" loading="lazy" referrerpolicy="no-referrer" decoding="async"></span>
                                     <span>${idPad} ${esc(w4.display_title)} <span style="color:#c084fc; font-family:var(--font-mono); font-size:10.5px;">★★★★${own4 ? ` · ×${own4}` : ""}</span></span>
                                 </button>
                             `;
@@ -2368,7 +2374,7 @@
                         return `
                             <div class="g-hero-weapon-card ${isTarget ? "selected-target" : ""}" data-hero-wid="${fw.id}" data-selectable-w="${isSelectableW ? "1" : "0"}" title="${isSelectableW ? "Bấm chọn làm mục tiêu 75/25" : "Bấm xem hồ sơ"}">
                                 ${topTag ? `<div class="g-hero-weapon-top">${topTag}${ownTag}</div>` : (owned ? `<div class="g-hero-weapon-top"><span></span>${ownTag}</div>` : "")}
-                                <div class="g-hero-weapon-img ${dk}"><img src="${esc(img)}" alt="${esc(fw.display_title)}" loading="lazy" referrerpolicy="no-referrer"></div>
+                                <div class="g-hero-weapon-img ${dk}"><img src="${esc(img)}" alt="${esc(fw.display_title)}" loading="lazy" referrerpolicy="no-referrer" decoding="async"></div>
                                 <div class="g-hero-weapon-title">${esc(fw.display_title)}</div>
                                 <div class="g-hero-weapon-meta">
                                     <span>${esc(fw.tdoll_name || UNIVERSE_LABELS[fw.universe] || "5★")}</span>
@@ -2445,7 +2451,7 @@
         if (ctx.def.mode === "lunchbox") {
             gUnboxArena.innerHTML = `
                 <div class="arena-idle">
-                    <img src="${esc(LUNCHBOX_IMG)}" alt="Vault-Tec Lunchbox" class="lunchbox-prop" id="idleLunchboxProp">
+                    <img src="${esc(LUNCHBOX_IMG)}" alt="Vault-Tec Lunchbox" class="lunchbox-prop" id="idleLunchboxProp" decoding="async">
                     <div style="font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:15.5px; font-weight:700; color:#fde047;">BẤM HỘP ĐỂ MỞ VAULT-TEC LUNCHBOX (5 LÁ)</div>
                 </div>
             `;
@@ -2512,7 +2518,7 @@
                 const dk = isDarkImgStage(linkedW, wimg) ? "dark" : "";
                 extraCardHtml = `
                     <div class="fr-weapon-card">
-                        <div class="fr-weapon-thumb ${dk}"><img src="${esc(wimg)}" alt="${esc(linkedW.display_title)}" referrerpolicy="no-referrer"></div>
+                        <div class="fr-weapon-thumb ${dk}"><img src="${esc(wimg)}" alt="${esc(linkedW.display_title)}" referrerpolicy="no-referrer" decoding="async"></div>
                         <div style="min-width:0;">
                             <div style="font-family:var(--font-ui); font-size:15px; font-weight:700; color:#fff;">${esc(linkedW.display_title)}</div>
                         </div>
@@ -2549,7 +2555,7 @@
 
         frStage.innerHTML = `
             <div class="fr-visual-col">
-                <img class="fr-portrait" src="${esc(visualUrl)}" alt="${esc(nameTxt)}" referrerpolicy="no-referrer">
+                <img class="fr-portrait" src="${esc(visualUrl)}" alt="${esc(nameTxt)}" referrerpolicy="no-referrer" decoding="async">
             </div>
             <div class="fr-info-col">
                 <div class="fr-stamp">${stampText}</div>
@@ -2649,7 +2655,7 @@
         host.innerHTML = `
             <div class="voice-spotlight ${d.rarity === 4 ? "r4-spot" : ""}">
                 <div class="vs-portrait" id="gSpotPortrait" title="${hasVoice ? "Bấm phát lại giọng nói" : ""}">
-                    <img src="${esc(d.full_image_url || d.portrait_url)}" alt="${esc(d.name)}" referrerpolicy="no-referrer">
+                    <img src="${esc(d.full_image_url || d.portrait_url)}" alt="${esc(d.name)}" referrerpolicy="no-referrer" decoding="async">
                 </div>
                 <div class="vs-info">
                     <div class="vs-kicker">
@@ -2733,7 +2739,7 @@
                         </div>
                         <div class="gcard-face gcard-front doll-full r${res.rarity}">
                             <div class="gcard-doll-bg"></div>
-                            <img class="gcard-doll-art" src="${esc(artUrl)}" alt="${esc(d.name)}" loading="lazy" referrerpolicy="no-referrer">
+                            <img class="gcard-doll-art" src="${esc(artUrl)}" alt="${esc(d.name)}" loading="lazy" referrerpolicy="no-referrer" decoding="async">
                             <div class="gcard-doll-grad"></div>
                             <div class="gcard-top">
                                 <span class="gcard-stars">${starsText(res.rarity)}</span>
@@ -2788,7 +2794,7 @@
                             ${badge}
                         </div>
                         <div class="gcard-img-box ${isDark ? "dark" : ""}">
-                            <img src="${esc(img)}" alt="${esc(title)}" loading="lazy" referrerpolicy="no-referrer">
+                            <img src="${esc(img)}" alt="${esc(title)}" loading="lazy" referrerpolicy="no-referrer" decoding="async">
                         </div>
                         <div class="gcard-body">
                             <div class="gcard-title">${esc(title)}</div>
@@ -2865,7 +2871,7 @@
 
         gUnboxArena.innerHTML = `
             <div class="arena-idle">
-                <img src="${esc(LUNCHBOX_IMG)}" alt="Vault-Tec Lunchbox" class="lunchbox-prop shaking" id="animLunchbox">
+                <img src="${esc(LUNCHBOX_IMG)}" alt="Vault-Tec Lunchbox" class="lunchbox-prop shaking" id="animLunchbox" decoding="async">
                 <div style="font-family:var(--font-mono); font-size:12.5px; color:#fde047;">ĐANG BẬT CHỐT HỘP CƠM VAULT-TEC...</div>
             </div>
         `;
@@ -3072,10 +3078,14 @@
         const papOwn = state.ownedDolls["gfl2_papasha"] || 0;
         const papObj = dollById["gfl2_papasha"];
         const papLvlTxt = (papObj && papOwn > 0) ? `Đang có ${formatDollLevel(papObj, true)}` : "Chưa sở hữu";
+        const balOwn = state.ownedDolls["doll_balthilde"] || 0;
+        const balObj = dollById["doll_balthilde"];
+        const balLvlTxt = (balObj && balOwn > 0) ? `Đang có ${formatDollLevel(balObj, true)}` : "Chưa sở hữu";
         const permItems = [
             { key: "perm_targeted", icon: "targeted", title: "+1 Vé Giới Hạn", desc: "Targeted Access Permission", cost: 30 },
             { key: "perm_standard", icon: "standard", title: "+1 Vé Thường", desc: "Access Permission", cost: 20 },
-            { key: "perm_papasha", badgeHtml: `<span style="font-size:15px;">🚩</span>`, title: "Papasha (Quỹ Trung Đội)", desc: `Phần thưởng độc quyền Quỹ Trung Đội · ${papLvlTxt}`, cost: 180, accent: "#fb923c" },
+            { key: "perm_papasha", badgeHtml: `<span style="font-size:15px;">🚩</span>`, title: "Papasha (Quỹ Trung Đội)", desc: `Doll Độc Quyền Quỹ Trung Đội · ${papLvlTxt}`, cost: 180, accent: "#fb923c" },
+            { key: "perm_balthilde", badgeHtml: `<span style="font-size:15px;">🔧</span>`, title: "Balthilde (Quỹ Trung Đội)", desc: `Doll Độc Quyền Quỹ Trung Đội · ${balLvlTxt}`, cost: 180, accent: "#f97316" },
             { key: "perm_ring", badgeHtml: oathRingSvg(16), title: "Nhẫn Thệ Ước", desc: `Trao cho nhân vật MAX cấp (V6 / x5 / MLB) · Đang có: ${state.covenantRings || 0}`, cost: 150, accent: "#f472b6" },
             { key: "perm_doll5", icon: "doll_selector", title: "Nhân Vật 5★ Tự Chọn", desc: "Chọn thẳng T-Doll 5★ / bản sao", cost: 300 },
             { key: "perm_weap5", icon: "weapon_selector", title: "Vũ Khí 5★ Tự Chọn", desc: "Chọn thẳng vũ khí 5★ / bản sao", cost: 300 },
@@ -3182,12 +3192,14 @@
         return `${hh}:${mm}:${ss}`;
     }
 
+    const EXCLUSIVE_PROD_DOLL_IDS = ["gfl2_papasha", "doll_balthilde"];
+
     function classifyRecipe(mp, am, ra, pa, isHeavy = false) {
         if (isHeavy) {
             if (mp >= 3500 && ra >= 3500) {
-                return { classes: ["SG", "MG"], label: "Chế Tạo Hạng Nặng · Chuyên SG / MG 5★ (45% 5★ · Cơ hội Papasha Độc Quyền)" };
+                return { classes: ["SG", "MG"], label: "Chế Tạo Hạng Nặng · Chuyên SG / MG 5★ (45% 5★ · Cơ hội nhận Doll Độc Quyền (Papasha · Balthilde))" };
             }
-            return { classes: ["SG", "MG", "AR", "SMG"], label: "Chế Tạo Hạng Nặng · 45% 5★ (SG/MG Hiếm & Papasha Độc Quyền · Cày Dummy Core)" };
+            return { classes: ["SG", "MG", "AR", "SMG"], label: "Chế Tạo Hạng Nặng · 45% 5★ (SG/MG Hiếm · Cơ hội nhận Doll Độc Quyền (Papasha · Balthilde) · Cày Dummy Core)" };
         }
         const total = mp + am + ra + pa;
         if (total <= 920) return { classes: ["HG"], label: "HG (Súng lục · Thời gian ~00:50 – 01:10)" };
@@ -3222,7 +3234,7 @@
             if (isHeavy) {
                 prodRecipesRow.innerHTML = `
                     <span style="font-family:var(--font-mono); font-size:11px; color:#fdba74; font-weight:700;">CÔNG THỨC HẠNG NẶNG:</span>
-                    <button type="button" class="prod-recipe-btn" data-recipe="2000,2000,2000,2000">🔥 Chuẩn Hạng Nặng · Papasha (2000×4)</button>
+                    <button type="button" class="prod-recipe-btn" data-recipe="2000,2000,2000,2000">🔥 Chuẩn Hạng Nặng · Doll Độc Quyền (2000×4)</button>
                     <button type="button" class="prod-recipe-btn" data-recipe="4000,2000,4000,2000">🛡️ SG / MG 5★ Hiếm (4000/2000/4000/2000)</button>
                     <button type="button" class="prod-recipe-btn" data-recipe="6000,2000,6000,4000">💥 Max Heavy SG (6000/2000/6000/4000)</button>
                 `;
@@ -3249,6 +3261,37 @@
         const pa = Math.max(minV, Math.min(maxV, Number(prodInPA.value) || minV));
         const info = classifyRecipe(mp, am, ra, pa, isHeavy);
         prodForecastText.textContent = `Dự đoán bể rơi: ${info.label}`;
+
+        const checks = [
+            { el: prodInMP, need: mp, have: Number(state.prodRes.mp || 0), name: "Nhân lực" },
+            { el: prodInAM, need: am, have: Number(state.prodRes.am || 0), name: "Đạn dược" },
+            { el: prodInRA, need: ra, have: Number(state.prodRes.ra || 0), name: "Lương thực" },
+            { el: prodInPA, need: pa, have: Number(state.prodRes.pa || 0), name: "Linh kiện" },
+        ];
+        const missing = [];
+        checks.forEach((c) => {
+            const lack = c.need > c.have;
+            if (c.el) {
+                c.el.classList.toggle("insufficient", lack);
+                const box = c.el.closest(".prod-res-box");
+                if (box) box.classList.toggle("insufficient", lack);
+            }
+            if (lack) missing.push(`${c.name} (thiếu ${(c.need - c.have).toLocaleString("vi-VN")})`);
+        });
+        if (prodShortageWarn) {
+            if (missing.length) {
+                prodShortageWarn.style.display = "block";
+                prodShortageWarn.textContent = `⚠️ Không đủ tồn kho: ${missing.join(" · ")}`;
+            } else {
+                prodShortageWarn.style.display = "none";
+                prodShortageWarn.textContent = "";
+            }
+        }
+        if (prodStartBtn) {
+            prodStartBtn.disabled = missing.length > 0;
+            prodStartBtn.classList.toggle("is-disabled", missing.length > 0);
+            prodStartBtn.title = missing.length ? `Thiếu tài nguyên: ${missing.join(", ")}` : "Bắt đầu sản xuất Doll";
+        }
     }
 
     function renderProduction() {
@@ -3298,8 +3341,9 @@
     }
 
     setInterval(() => {
-        tickProdRegen(false);
+        const gained = tickProdRegen(false);
         if (activeGachaSub !== "prod") return;
+        if (gained > 0) updateProdForecast();
         const nowMs = Date.now();
         state.prodBays.forEach((bay, idx) => {
             if (!bay) return;
@@ -3325,6 +3369,7 @@
         const ra = Math.max(minV, Math.min(maxV, Number(prodInRA.value) || minV));
         const pa = Math.max(minV, Math.min(maxV, Number(prodInPA.value) || minV));
         if (state.prodRes.mp < mp || state.prodRes.am < am || state.prodRes.ra < ra || state.prodRes.pa < pa) {
+            updateProdForecast();
             notify("Không đủ tài nguyên xưởng! Chờ tự hồi (+15/phút) hoặc đọc Truyện / nhận Thành Tựu để bổ sung tài nguyên!");
             return;
         }
@@ -3332,14 +3377,14 @@
 
         let chosen = null;
         if (isHeavy) {
-            // Chế Tạo Hạng Nặng: 45% nổ 5★ (35% Papasha Độc Quyền + 65% SG/MG 5★ hiếm), 55% 4★ ưu tiên SG/MG & GFL1 cày Dummy Core!
+            // Chế Tạo Hạng Nặng: 45% nổ 5★ (35% Nhóm Doll Độc Quyền Papasha & Balthilde + 65% SG/MG 5★ hiếm), 55% 4★ ưu tiên SG/MG & GFL1 cày Dummy Core!
             const is5 = Math.random() < 0.45;
-            const papashaObj = dollById["gfl2_papasha"] || null;
+            const exclusiveObjs = EXCLUSIVE_PROD_DOLL_IDS.map((id) => dollById[id]).filter(Boolean);
             if (is5) {
-                if (papashaObj && Math.random() < 0.35) {
-                    chosen = papashaObj;
+                if (exclusiveObjs.length && Math.random() < 0.35) {
+                    chosen = exclusiveObjs[Math.floor(Math.random() * exclusiveObjs.length)];
                 } else {
-                    let sgMg5 = militaryDollRoster.filter((d) => (d.wclass === "SG" || d.wclass === "MG") && d.rarity === 5);
+                    let sgMg5 = militaryDollRoster.filter((d) => !EXCLUSIVE_PROD_DOLL_IDS.includes(d.id) && (d.wclass === "SG" || d.wclass === "MG") && d.rarity === 5);
                     if (!sgMg5.length) sgMg5 = militaryDollRoster.filter((d) => d.rarity === 5);
                     chosen = sgMg5[Math.floor(Math.random() * sgMg5.length)];
                 }
@@ -3352,10 +3397,10 @@
             const clsInfo = classifyRecipe(mp, am, ra, pa, false);
             const r5Prob = (mp + am + ra + pa >= 1500) ? 0.20 : 0.14;
             const wantRarity = Math.random() < r5Prob ? 5 : 4;
-            // Chế Tạo Thường: T-Doll quân sự chính chủ (KHÔNG rơi Doro khách mời; Papasha dành riêng cho Hạng Nặng & Quỹ Trung Đội!)
-            let pool = militaryDollRoster.filter((d) => d.id !== "gfl2_papasha" && clsInfo.classes.includes(d.wclass) && d.rarity === wantRarity);
-            if (!pool.length) pool = militaryDollRoster.filter((d) => d.id !== "gfl2_papasha" && clsInfo.classes.includes(d.wclass));
-            if (!pool.length) pool = militaryDollRoster.filter((d) => d.id !== "gfl2_papasha");
+            // Chế Tạo Thường: T-Doll quân sự chính chủ (KHÔNG rơi Doro khách mời; Papasha & Balthilde thuộc nhóm Độc Quyền Hạng Nặng & Quỹ Trung Đội!)
+            let pool = militaryDollRoster.filter((d) => !EXCLUSIVE_PROD_DOLL_IDS.includes(d.id) && clsInfo.classes.includes(d.wclass) && d.rarity === wantRarity);
+            if (!pool.length) pool = militaryDollRoster.filter((d) => !EXCLUSIVE_PROD_DOLL_IDS.includes(d.id) && clsInfo.classes.includes(d.wclass));
+            if (!pool.length) pool = militaryDollRoster.filter((d) => !EXCLUSIVE_PROD_DOLL_IDS.includes(d.id));
             chosen = pool[Math.floor(Math.random() * pool.length)];
         }
 
@@ -3537,14 +3582,21 @@
         }
         const canToggleDorothy = Boolean(dorothyProf && (isDorothyForm || (achApi && achApi.isDorothyUnlocked())));
 
+        const isDoroStandard = Boolean(d.id === "doll_doro" && !isDorothyForm);
         const rColor = isDorothyForm ? "#f472b6" : (d.universe === "nikke" ? "#ff4d94" : (RARITY_COLOR[d.rarity] || "#f59e0b"));
         const owned = state.ownedDolls[d.id] || 0;
         const linkedWid = (d.weapon_ids && d.weapon_ids.length) ? d.weapon_ids[0] : 0;
         const linkedW = linkedWid ? weaponById[linkedWid] : null;
-        const activeVoiceUrl = isDorothyForm ? (dorothyProf.recruitedVoiceUrl || dorothyProf.voiceUrl) : (d.voice_url || "");
+        const activeVoiceUrl = isDorothyForm
+            ? (dorothyProf.recruitedVoiceUrl || dorothyProf.voiceUrl)
+            : (d.voice_url || (isDoroStandard ? "assets/sfx/doro_chirp.mp3" : ""));
         const hasVoice = Boolean(activeVoiceUrl);
-        const greetVoice = isDorothyForm ? (dorothyProf.lobbyTapVoiceUrl || dorothyProf.voiceUrl) : (d.greeting_voice_url || d.voice_url || "");
-        const mainArtUrl = isDorothyForm ? dorothyProf.fullImg : (d.full_image_url || d.portrait_url);
+        const greetVoice = isDorothyForm
+            ? (dorothyProf.lobbyTapVoiceUrl || dorothyProf.voiceUrl)
+            : (d.greeting_voice_url || d.voice_url || (isDoroStandard ? "assets/sfx/doro_chirp.mp3" : ""));
+        const mainArtUrl = isDorothyForm
+            ? dorothyProf.fullImg
+            : (isDoroStandard ? (d.chibi_url || d.full_image_url || d.portrait_url) : (d.full_image_url || d.portrait_url));
         const chibiUrl = isDorothyForm ? dorothyProf.chibiImg : (d.chibi_url || d.portrait_url || d.full_image_url || "");
         const qPair = isDorothyForm
             ? { vi: dorothyProf.quoteVi, en: dorothyProf.quoteEn }
@@ -3569,8 +3621,12 @@
         const toggleDorothyHtml = canToggleDorothy
             ? `<button type="button" class="dorothy-toggle-btn" id="btnToggleDorothyForm" title="Chuyển đổi giữa Doro và ✨ Dorothy">🔄 Doro ⇄ ✨ Dorothy</button>`
             : "";
-        const weaponLine = isDorothyForm ? dorothyProf.weaponTitle : (d.weapon_title || d.gfl1_name || d.name);
-        const roleLine = isDorothyForm ? dorothyProf.roleNote : (d.role_note || "");
+        const rawWeaponLine = isDorothyForm ? dorothyProf.weaponTitle : (d.weapon_title || d.gfl1_name || d.name);
+        const weaponLine = isDoroStandard ? String(rawWeaponLine || "").replace(/\s*\(Chưa có mod FO4\)/gi, "").trim() : rawWeaponLine;
+        const rawRoleLine = isDorothyForm ? dorothyProf.roleNote : (d.role_note || "");
+        const roleLine = isDoroStandard
+            ? String(rawRoleLine || "").replace(/\s*\(không rơi lạc bể lệch rate\s*&\s*Xưởng GFL1\)/gi, "").replace(/\s*\(Chưa có mod FO4\)/gi, "").trim()
+            : rawRoleLine;
         const thirdMetaChipHtml = isDorothyForm
             ? `<span class="meta-chip"><strong>Trận doanh:</strong> Eden · Inherit</span>`
             : (d.game_version === "GFL1"
@@ -3597,12 +3653,12 @@
             <div class="roast-scroll">
                 <div class="doll-modal-grid">
                     <div class="doll-left-col">
-                        <div class="doll-modal-artbox" ${(oathRec || isDorothyForm) ? 'style="border-color:#f9a8d4; box-shadow:0 0 28px rgba(244,114,182,0.42);"' : ""}>
-                            <img src="${esc(mainArtUrl)}" alt="${esc(isDorothyForm ? "Dorothy (NIKKE)" : d.name)}" referrerpolicy="no-referrer">
+                        <div class="doll-modal-artbox ${isDoroStandard ? "doro-contain" : ""}" ${(oathRec || isDorothyForm) ? 'style="border-color:#f9a8d4; box-shadow:0 0 28px rgba(244,114,182,0.42);"' : ""}>
+                            <img src="${esc(mainArtUrl)}" alt="${esc(isDorothyForm ? "Dorothy (NIKKE)" : d.name)}" decoding="async" referrerpolicy="no-referrer">
                         </div>
                         <div class="doll-chibi-card">
-                            <div class="doll-chibi-stage" id="dollModalChibiStage" title="Chạm Chibi để tương tác">
-                                <img class="doll-chibi-img idle-anim" id="dollModalChibiImg" src="${esc(chibiUrl)}" alt="${esc(isDorothyForm ? "Dorothy Chibi" : d.name + " Chibi")}" referrerpolicy="no-referrer">
+                            <div class="doll-chibi-stage" id="dollModalChibiStage" title="${isDoroStandard ? "🔊 Chạm bé Doro để nghe tiếng kêu Doro!" : "Chạm Chibi để tương tác"}">
+                                <img class="doll-chibi-img idle-anim" id="dollModalChibiImg" src="${esc(chibiUrl)}" alt="${esc(isDorothyForm ? "Dorothy Chibi" : d.name + " Chibi")}" decoding="async" referrerpolicy="no-referrer">
                             </div>
                             <div class="doll-chibi-hint">${isDorothyForm ? "✨ Chạm Dorothy" : (greetVoice ? "🔊 Chạm Chibi" : "✨ Chạm Chibi")}</div>
                             <div class="doll-chibi-bubble" id="dollModalChibiBubble">
@@ -3628,10 +3684,13 @@
                             </div>
                         </section>
                         <div class="doll-quote-card">
-                            <button type="button" class="g-lang-toggle doll-quote-lang-corner" id="dollModalLangToggle" data-lang="vi" title="Đổi Tiếng Việt / Tiếng Anh">[VI/EN]</button>
+                            <div class="doll-quote-lang-corner" style="display:inline-flex; align-items:center; gap:5px;">
+                                ${hasVoice ? `<button type="button" class="g-mini-btn" id="dollModalQuoteReplayBtn" title="Nghe lại câu thoại" style="border-color:rgba(251,191,36,0.58); color:#fde68a;">🔊</button>` : ""}
+                                <button type="button" class="g-lang-toggle" id="dollModalLangToggle" data-lang="vi" title="Đổi Tiếng Việt / Tiếng Anh">[VI/EN]</button>
+                            </div>
                             <p id="dollModalQuoteText" style="margin:0 0 10px; font-style:italic; font-size:14px; color:#f1f5f9; line-height:1.6;">"${esc(qPair.vi)}"</p>
                             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                                ${hasVoice ? `<button type="button" class="g-btn accent" id="dollModalVoiceBtn">🔊 ${isDorothyForm ? "Nghe thoại" : "Phát giọng nói"}</button>` : ""}
+                                ${hasVoice ? `<button type="button" class="g-btn accent" id="dollModalVoiceBtn">🔊 ${isDorothyForm ? "Nghe thoại" : (isDoroStandard ? "Nghe tiếng kêu Doro!" : "Phát giọng nói")}</button>` : ""}
                                 ${linkedW ? `<button type="button" class="g-btn" id="dollModalOpenWeapBtn">Hồ Sơ Súng: ${esc(linkedW.display_title)}</button>` : ""}
                             </div>
                         </div>
@@ -3672,8 +3731,9 @@
 
         const closeBtn = document.getElementById("closeDollModalBtn");
         if (closeBtn) closeBtn.addEventListener("click", () => {
-            if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
+            if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio(true);
             dollModal.classList.remove("open");
+            playUiSfx("modal_close");
         });
         dollDialog.querySelectorAll("[data-upg-doll]").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -3814,15 +3874,27 @@
             });
         }
         const vBtn = document.getElementById("dollModalVoiceBtn");
-        if (vBtn && hasVoice) {
-            vBtn.addEventListener("click", () => {
-                if (typeof window.__elmoPlayTdollVoice === "function") {
-                    window.__elmoPlayTdollVoice(
-                        activeVoiceUrl,
-                        () => { vBtn.textContent = "🔊 Đang phát..."; },
-                        () => { vBtn.textContent = isDorothyForm ? "🔊 Nghe thoại" : "🔊 Phát giọng nói"; }
-                    );
+        const qReplayBtn = document.getElementById("dollModalQuoteReplayBtn");
+        const triggerDollVoicePlayback = () => {
+            if (!hasVoice || typeof window.__elmoPlayTdollVoice !== "function") return;
+            if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+            window.__elmoPlayTdollVoice(
+                activeVoiceUrl,
+                () => {
+                    if (vBtn) vBtn.textContent = "🔊 Đang phát...";
+                    if (qReplayBtn) qReplayBtn.textContent = "⏹";
+                },
+                () => {
+                    if (vBtn) vBtn.textContent = isDorothyForm ? "🔊 Nghe thoại" : (isDoroStandard ? "🔊 Nghe tiếng kêu Doro!" : "🔊 Phát giọng nói");
+                    if (qReplayBtn) qReplayBtn.textContent = "🔊";
                 }
+            );
+        };
+        if (vBtn && hasVoice) vBtn.addEventListener("click", triggerDollVoicePlayback);
+        if (qReplayBtn && hasVoice) {
+            qReplayBtn.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                triggerDollVoicePlayback();
             });
         }
         const wBtn = document.getElementById("dollModalOpenWeapBtn");
@@ -3835,8 +3907,9 @@
     }
     dollModal.addEventListener("click", (e) => {
         if (e.target === dollModal) {
-            if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
+            if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio(true);
             dollModal.classList.remove("open");
+            playUiSfx("modal_close");
         }
     });
 
@@ -3904,7 +3977,7 @@
             const tagTxt = spUni === "nikke" ? "NIKKE · Doro" : (spUni === "gfl1" ? "GFL1 Chibi" : "GFL2 Chibi");
             return `
                 <div class="chat-card" data-universe="${esc(spUni)}">
-                    <div class="chibi-avatar-box">${avatarUrl ? `<img class="chibi-img idle-anim" style="animation-delay:${(bIdx * 0.45).toFixed(2)}s" src="${esc(avatarUrl)}" alt="${esc(spName)}" referrerpolicy="no-referrer">` : `<span class="chibi-monogram">EL</span>`}</div>
+                    <div class="chibi-avatar-box">${avatarUrl ? `<img class="chibi-img idle-anim" style="animation-delay:${(bIdx * 0.45).toFixed(2)}s" src="${esc(avatarUrl)}" alt="${esc(spName)}" referrerpolicy="no-referrer" decoding="async">` : `<span class="chibi-monogram">EL</span>`}</div>
                     <div class="chat-body">
                         <div class="chat-speaker-row">
                             <span class="chat-speaker-name">${esc(spName)}</span>
@@ -3928,7 +4001,7 @@
                 <button type="button" class="icon-btn close-btn" id="closeRoastBtn">&times;</button>
             </div>
             <div class="roast-scroll">
-                <div class="roast-stage"><img src="${esc(t.image)}" alt="${esc(t.name)}"></div>
+                <div class="roast-stage"><img src="${esc(t.image)}" alt="${esc(t.name)}" decoding="async"></div>
                 <div class="modal-meta-strip">
                     <span class="meta-chip"><strong>Hạng:</strong> ${starsText(t.rarity)}</span>
                     <span class="meta-chip"><strong>Nguồn:</strong> ${esc(t.origin)}</span>
@@ -3948,9 +4021,9 @@
         roastModal.classList.add("open");
         playSfx("fo3");
         const closeBtn = document.getElementById("closeRoastBtn");
-        if (closeBtn) closeBtn.addEventListener("click", () => roastModal.classList.remove("open"));
+        if (closeBtn) closeBtn.addEventListener("click", () => { roastModal.classList.remove("open"); playUiSfx("modal_close"); });
     }
-    roastModal.addEventListener("click", (e) => { if (e.target === roastModal) roastModal.classList.remove("open"); });
+    roastModal.addEventListener("click", (e) => { if (e.target === roastModal) { roastModal.classList.remove("open"); playUiSfx("modal_close"); } });
 
     // === MODAL LỊCH SỬ QUAY + BÁO CÁO NHÂN PHẨM CHỈ HUY (LUCK ANALYTICS) ===
     function computeLuckAnalytics() {
@@ -4053,7 +4126,7 @@
     function openHistoryModal() {
         renderHistoryModal();
         historyModal.classList.add("open");
-        playSfx("gfl2");
+        playUiSfx("modal_open");
     }
 
     // === MODAL SAVE CODE (XUẤT / NHẬP BASE64 + RESET AN TOÀN 2 BƯỚC) ===
@@ -4063,7 +4136,7 @@
         pendingResetMode = null;
         if (saveResetConfirmBox) saveResetConfirmBox.classList.remove("open");
         saveCodeModal.classList.add("open");
-        playSfx("gfl2");
+        playUiSfx("modal_open");
     }
 
     function openResetConfirmStep(mode) {
@@ -4127,7 +4200,94 @@
         playSfx("gfl2");
     }
 
-    // === SUB-TAB 4: SỔ SƯU TẦM ===
+    // === SUB-TAB 4: SỔ SƯU TẦM (CHUNKED RENDERING CHỐNG OOM MOBILE: 18 MOBILE / 30 DESKTOP) ===
+    let dexFilteredCache = [];
+    let dexRenderedCount = 0;
+    let dexLoadObserver = null;
+    function getDexChunkSize() {
+        return (window.innerWidth <= 960) ? 18 : 30;
+    }
+
+    function renderDexCardHtml(e) {
+        const rColor = RARITY_COLOR[e.rarity] || "#94a3b8";
+        const attr = e.kind === "doll" ? `data-dex-doll="${esc(e.id)}"`
+            : (e.kind === "weapon" ? `data-dex-wid="${e.id}"` : `data-dex-trash="${esc(e.id)}"`);
+        const achApiDex = window.__elmoAch || null;
+        const isDorDex = Boolean(e.kind === "doll" && e.id === "doll_doro" && achApiDex && typeof achApiDex.isDorothyFormActive === "function" && achApiDex.isDorothyFormActive());
+        const imgCls = e.kind === "doll"
+            ? ((e.id === "doll_doro" && !isDorDex) ? "dex-card-img doll-tall doro-contain" : "dex-card-img doll-tall")
+            : (e.isDark ? "dex-card-img dark" : "dex-card-img");
+        const oathRec = (e.kind === "doll" && state.oaths && state.oaths[e.id]) ? state.oaths[e.id] : null;
+        let rightTag = `<span style="color:#64748b;">Chưa có</span>`;
+        if (e.owned) {
+            if (e.kind === "doll" && dollById[e.id]) {
+                rightTag = renderDollUpgradeBadgeHtml(dollById[e.id]);
+            } else if (e.kind === "weapon") {
+                rightTag = renderWeaponUpgradeBadgeHtml(e.id);
+            } else {
+                rightTag = `<span class="dex-count">x${e.count}</span>`;
+            }
+        }
+        const nameHtml = oathRec && oathRec.nickname
+            ? `${oathRingSvg(12)}${esc(oathRec.nickname)} (${esc(e.name)})`
+            : (oathRec ? `${oathRingSvg(12)}${esc(e.name)}` : esc(e.name));
+        return `
+            <article class="dex-card ${e.owned ? "" : "locked"} ${oathRec ? "oathed" : ""}" style="--rarity-color:${oathRec ? "#f472b6" : rColor}" ${attr}>
+                <div class="${imgCls}"><img src="${esc(e.img)}" alt="${esc(e.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+                <div class="dex-card-body">
+                    <div class="dex-card-name">${nameHtml}</div>
+                    <div class="dex-card-meta">
+                        <span style="color:${rColor}; font-weight:700;">${starsText(e.rarity)}</span>
+                        ${rightTag}
+                    </div>
+                </div>
+            </article>
+        `;
+    }
+
+    function updateDexLoadMoreUi() {
+        if (dexLoadObserver) {
+            try { dexLoadObserver.disconnect(); } catch (_) {}
+            dexLoadObserver = null;
+        }
+        if (!dexLoadMoreWrap) return;
+        const remaining = dexFilteredCache.length - dexRenderedCount;
+        if (remaining <= 0) {
+            dexLoadMoreWrap.style.display = "none";
+            dexLoadMoreWrap.innerHTML = "";
+            return;
+        }
+        const step = getDexChunkSize();
+        const nextBatch = Math.min(step, remaining);
+        dexLoadMoreWrap.style.display = "flex";
+        dexLoadMoreWrap.innerHTML = `<button type="button" class="load-more-btn" id="dexLoadMoreBtn">Tải thêm (+${nextBatch}) · Đang hiện ${dexRenderedCount}/${dexFilteredCache.length}</button>`;
+        const btn = document.getElementById("dexLoadMoreBtn");
+        if (btn) {
+            btn.addEventListener("click", () => {
+                playUiSfx("filter");
+                appendDexChunk();
+            });
+        }
+        if (typeof IntersectionObserver === "function") {
+            dexLoadObserver = new IntersectionObserver((entries) => {
+                if (entries.some((en) => en.isIntersecting) && gSubDex && !gSubDex.classList.contains("hidden")) {
+                    appendDexChunk();
+                }
+            }, { rootMargin: "320px 0px" });
+            dexLoadObserver.observe(dexLoadMoreWrap);
+        }
+    }
+
+    function appendDexChunk() {
+        if (!dexGrid || dexRenderedCount >= dexFilteredCache.length) return;
+        const step = getDexChunkSize();
+        const slice = dexFilteredCache.slice(dexRenderedCount, dexRenderedCount + step);
+        if (!slice.length) return;
+        dexGrid.insertAdjacentHTML("beforeend", slice.map(renderDexCardHtml).join(""));
+        dexRenderedCount += slice.length;
+        updateDexLoadMoreUi();
+    }
+
     function renderDex() {
         if (dexTabDolls) dexTabDolls.textContent = `Nhân Vật (${DOLL_ROSTER.length})`;
         if (dexTabWeapons) dexTabWeapons.textContent = `Vũ Khí Mod (${WEAPONS.length})`;
@@ -4188,42 +4348,16 @@
         });
         filtered.sort((a, b) => (Number(b.owned) - Number(a.owned)) || (b.rarity - a.rarity));
 
+        dexFilteredCache = filtered;
+        dexRenderedCount = 0;
+
         if (!filtered.length) {
             dexGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>Chưa có mục phù hợp trong bộ lọc</h3><p>Hãy quay Chiêu Mộ hoặc chế tạo tại Xưởng Chế Tạo Doll nhé!</p></div>`;
+            updateDexLoadMoreUi();
             return;
         }
-        dexGrid.innerHTML = filtered.map((e) => {
-            const rColor = RARITY_COLOR[e.rarity] || "#94a3b8";
-            const attr = e.kind === "doll" ? `data-dex-doll="${esc(e.id)}"`
-                : (e.kind === "weapon" ? `data-dex-wid="${e.id}"` : `data-dex-trash="${esc(e.id)}"`);
-            const imgCls = e.kind === "doll" ? "dex-card-img doll-tall" : (e.isDark ? "dex-card-img dark" : "dex-card-img");
-            const oathRec = (e.kind === "doll" && state.oaths && state.oaths[e.id]) ? state.oaths[e.id] : null;
-            let rightTag = `<span style="color:#64748b;">Chưa có</span>`;
-            if (e.owned) {
-                if (e.kind === "doll" && dollById[e.id]) {
-                    rightTag = renderDollUpgradeBadgeHtml(dollById[e.id]);
-                } else if (e.kind === "weapon") {
-                    rightTag = renderWeaponUpgradeBadgeHtml(e.id);
-                } else {
-                    rightTag = `<span class="dex-count">x${e.count}</span>`;
-                }
-            }
-            const nameHtml = oathRec && oathRec.nickname
-                ? `${oathRingSvg(12)}${esc(oathRec.nickname)} (${esc(e.name)})`
-                : (oathRec ? `${oathRingSvg(12)}${esc(e.name)}` : esc(e.name));
-            return `
-                <article class="dex-card ${e.owned ? "" : "locked"} ${oathRec ? "oathed" : ""}" style="--rarity-color:${oathRec ? "#f472b6" : rColor}" ${attr}>
-                    <div class="${imgCls}"><img src="${esc(e.img)}" alt="${esc(e.name)}" loading="lazy" referrerpolicy="no-referrer"></div>
-                    <div class="dex-card-body">
-                        <div class="dex-card-name">${nameHtml}</div>
-                        <div class="dex-card-meta">
-                            <span style="color:${rColor}; font-weight:700;">${starsText(e.rarity)}</span>
-                            ${rightTag}
-                        </div>
-                    </div>
-                </article>
-            `;
-        }).join("");
+        dexGrid.innerHTML = "";
+        appendDexChunk();
     }
 
     // === SUB-TAB 5: ĐỘI HÌNH 4 NGƯỜI (ELMO TACTICAL SQUAD + SIGNATURE SYNC) ===
@@ -4259,10 +4393,175 @@
         return false;
     }
 
-    function calcSquadSlotStats(slot) {
+    // === HỆ THỐNG VỊ TRÍ CHIẾN THUẬT BÀN CỜ 4×4 (TACTICAL POSITION EFFECT) ===
+    function getTacticalRule(doll) {
+        const wc = String((doll && doll.wclass) || "").trim().toUpperCase();
+        if (wc === "MG") {
+            return {
+                key: "MG",
+                roleName: "Hỏa Lực Độc Lập",
+                cols: [0, 1, 2],
+                soloRow: true,
+                powerMult: 1.25,
+                atkMult: 1.25,
+                defMult: 1.0,
+                bonusText: "+25% POWER · +25% ATK",
+                shortHint: "Cột 1–3 (đứng riêng 1 hàng)",
+            };
+        }
+        if (wc === "RF") {
+            return {
+                key: "RF",
+                roleName: "Hậu Tuyến Xạ Kích",
+                cols: [2, 3],
+                soloRow: false,
+                powerMult: 1.20,
+                atkMult: 1.25,
+                defMult: 1.0,
+                bonusText: "+20% POWER · +25% ATK",
+                shortHint: "Cột 3–4",
+            };
+        }
+        if (wc === "AR") {
+            return {
+                key: "AR",
+                roleName: "Trung Tuyến",
+                cols: [1, 2],
+                soloRow: false,
+                powerMult: 1.15,
+                atkMult: 1.15,
+                defMult: 1.0,
+                bonusText: "+15% POWER · +15% ATK",
+                shortHint: "Cột 2–3",
+            };
+        }
+        // HG / SG / SMG (và HẬU CẦN / SUPPORT) -> Tiên Phong Cột 1–2
+        return {
+            key: wc || "HG",
+            roleName: "Tiên Phong",
+            cols: [0, 1],
+            soloRow: false,
+            powerMult: 1.15,
+            atkMult: 1.0,
+            defMult: 1.20,
+            bonusText: "+15% POWER · +20% DEF",
+            shortHint: "Cột 1–2",
+        };
+    }
+
+    function evaluateTacticalPosition(doll, slotIdx, squad, posList) {
+        const rule = getTacticalRule(doll);
+        if (!doll || !Array.isArray(posList) || slotIdx === undefined || slotIdx < 0 || !posList[slotIdx]) {
+            return { optimal: false, rule, coord: "", r: 0, c: 0, reason: rule.shortHint };
+        }
+        const p = posList[slotIdx];
+        const ROW_LBL = ["A", "B", "C", "D"];
+        const coord = `${ROW_LBL[p.r] || "A"}${(p.c || 0) + 1}`;
+        const colOk = rule.cols.includes(p.c);
+        let soloOk = true;
+        if (rule.soloRow && Array.isArray(squad)) {
+            for (let i = 0; i < 4; i++) {
+                if (i === slotIdx) continue;
+                if (squad[i] && squad[i].dollId && posList[i] && posList[i].r === p.r) {
+                    soloOk = false;
+                    break;
+                }
+            }
+        }
+        const optimal = colOk && soloOk;
+        const reason = optimal
+            ? `★ ${rule.roleName}`
+            : (!colOk ? `Cần ${rule.shortHint}` : "MG cần đứng 1 mình 1 hàng");
+        return { optimal, rule, coord, r: p.r, c: p.c, reason };
+    }
+
+    function isCellOptimalForMove(slotIdx, targetR, targetC, squad, posList) {
+        if (slotIdx < 0 || slotIdx > 3 || !squad || !squad[slotIdx] || !squad[slotIdx].dollId) return false;
+        const d = dollById[squad[slotIdx].dollId];
+        if (!d) return false;
+        const rule = getTacticalRule(d);
+        if (!rule.cols.includes(targetC)) return false;
+        if (!rule.soloRow) return true;
+        const cur = posList[slotIdx];
+        const simPos = posList.map((p) => ({ r: p.r, c: p.c }));
+        const occIdx = simPos.findIndex((p, idx) => idx !== slotIdx && squad[idx] && squad[idx].dollId && p.r === targetR && p.c === targetC);
+        if (occIdx >= 0 && cur) {
+            simPos[occIdx] = { r: cur.r, c: cur.c };
+        }
+        simPos[slotIdx] = { r: targetR, c: targetC };
+        for (let i = 0; i < 4; i++) {
+            if (i === slotIdx) continue;
+            if (squad[i] && squad[i].dollId && simPos[i] && simPos[i].r === targetR) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function computeOptimalSquadPositions(squad) {
+        // Rải 4 bé sang 4 hàng A/B/C/D khác nhau & ưu tiên cột tối ưu ít trùng nhau (tránh xếp thẳng 1 cột dọc che tên!)
+        const defaults = makeDefaultSquadPositions();
+        if (!Array.isArray(squad)) return defaults;
+        const out = defaults.map((p) => ({ r: p.r, c: p.c }));
+        const usedColsCount = [0, 0, 0, 0];
+        for (let i = 0; i < 4; i++) {
+            const sl = squad[i];
+            const d = sl && sl.dollId ? dollById[sl.dollId] : null;
+            const r = i;
+            if (!d) {
+                out[i] = { r, c: defaults[i].c };
+                continue;
+            }
+            const rule = getTacticalRule(d);
+            const sortedCols = rule.cols.slice().sort((a, b) => (usedColsCount[a] - usedColsCount[b]) || (a - b));
+            const chosenC = sortedCols[0];
+            usedColsCount[chosenC] += 1;
+            out[i] = { r, c: chosenC };
+        }
+        return sanitizeSquadPosList(out);
+    }
+
+    function assignOptimalSlotPosition(sqIdx, slotIdx) {
+        const squad = state.squads[sqIdx] || makeEmptySquad();
+        const posList = sanitizeSquadPosList(state.squadPositions[sqIdx]);
+        const sl = squad[slotIdx];
+        const d = sl && sl.dollId ? dollById[sl.dollId] : null;
+        if (!d) return;
+        const rule = getTacticalRule(d);
+        const occupiedRows = new Set();
+        const usedCells = new Set();
+        const colCounts = [0, 0, 0, 0];
+        for (let i = 0; i < 4; i++) {
+            if (i === slotIdx || !squad[i] || !squad[i].dollId) continue;
+            occupiedRows.add(posList[i].r);
+            usedCells.add(`${posList[i].r},${posList[i].c}`);
+            colCounts[posList[i].c] = (colCounts[posList[i].c] || 0) + 1;
+        }
+        // Ưu tiên hàng riêng chưa có ai (ưu tiên r === slotIdx trước) + cột tối ưu ít người nhất
+        const prefRows = [slotIdx, 0, 1, 2, 3].filter((v, idx, arr) => arr.indexOf(v) === idx);
+        const freeRows = prefRows.filter((r) => !occupiedRows.has(r));
+        const rowOrder = freeRows.length ? freeRows : prefRows;
+        const sortedCols = rule.cols.slice().sort((a, b) => (colCounts[a] - colCounts[b]) || (a - b));
+        let chosen = null;
+        for (const r of rowOrder) {
+            for (const c of sortedCols) {
+                if (!usedCells.has(`${r},${c}`)) {
+                    chosen = { r, c };
+                    break;
+                }
+            }
+            if (chosen) break;
+        }
+        if (chosen) {
+            posList[slotIdx] = chosen;
+            state.squadPositions[sqIdx] = sanitizeSquadPosList(posList);
+        }
+    }
+
+    function calcSquadSlotStats(slot, slotIdx = -1, squad = null, posList = null) {
         const d = slot && slot.dollId ? dollById[slot.dollId] : null;
         const w = slot && slot.weaponId ? weaponById[Number(slot.weaponId)] : null;
-        if (!d) return { atk: 0, def: 0, tech: 0, power: 0, sigSync: false, classSync: false };
+        if (!d) return { atk: 0, def: 0, tech: 0, power: 0, sigSync: false, classSync: false, posEval: null };
         const dType = getDollUpgType(d);
         const dLvl = getDollLevel(d);
         const maxL = getDollMaxLevel(d);
@@ -4286,6 +4585,16 @@
             def += Math.round(75 * wR * (1 + (wLvl - 1) * 0.12));
             tech += Math.round(145 * wR * (1 + (wLvl - 1) * 0.14));
         }
+
+        // Thưởng vị trí chiến thuật bàn cờ 4×4 (Tactical Position Effect)
+        const posEval = (slotIdx >= 0 && Array.isArray(posList))
+            ? evaluateTacticalPosition(d, slotIdx, squad, posList)
+            : null;
+        if (posEval && posEval.optimal) {
+            if (posEval.rule.atkMult > 1) atk = Math.round(atk * posEval.rule.atkMult);
+            if (posEval.rule.defMult > 1) def = Math.round(def * posEval.rule.defMult);
+        }
+
         const sigSync = isSignatureMatch(d, w);
         const classSync = !sigSync && isClassMatch(d, w);
         let power = Math.round(atk * 1.55 + def * 1.25 + tech * 1.35);
@@ -4294,23 +4603,33 @@
         } else if (classSync) {
             power = Math.round(power * 1.50);
         }
-        return { atk, def, tech, power, sigSync, classSync };
+        if (posEval && posEval.optimal && posEval.rule.powerMult > 1) {
+            power = Math.round(power * posEval.rule.powerMult);
+        }
+        return { atk, def, tech, power, sigSync, classSync, posEval };
     }
 
     function renderSquad() {
         if (!squadSlotsGrid || !squadSummaryBar) return;
         const sqIdx = Math.max(0, Math.min(2, state.activeSquadIdx || 0));
         const squad = state.squads[sqIdx] || makeEmptySquad();
+        let posList = sanitizeSquadPosList(state.squadPositions[sqIdx]);
+        // Tự nâng cấp đội hình cũ nếu cả 4 ô bị dồn thẳng vào cùng 1 cột dọc
+        if (new Set(posList.map((p) => p.c)).size <= 1) {
+            posList = computeOptimalSquadPositions(squad);
+            state.squadPositions[sqIdx] = posList;
+        }
         if (squadPresetTabs) {
             squadPresetTabs.querySelectorAll("[data-squad-idx]").forEach((btn) => {
                 btn.classList.toggle("active", Number(btn.dataset.squadIdx) === sqIdx);
             });
         }
-        let totAtk = 0, totDef = 0, totTech = 0, totPow = 0, syncCnt = 0;
-        const slotStats = squad.map((sl) => {
-            const st = calcSquadSlotStats(sl);
+        let totAtk = 0, totDef = 0, totTech = 0, totPow = 0, syncCnt = 0, optCnt = 0;
+        const slotStats = squad.map((sl, i) => {
+            const st = calcSquadSlotStats(sl, i, squad, posList);
             totAtk += st.atk; totDef += st.def; totTech += st.tech; totPow += st.power;
             if (st.sigSync || st.classSync) syncCnt += 1;
+            if (st.posEval && st.posEval.optimal) optCnt += 1;
             return st;
         });
 
@@ -4319,7 +4638,7 @@
             <div class="squad-stat-card"><span class="squad-stat-lbl">⚔️ TỔNG ATK</span><span class="squad-stat-val" style="color:#fb923c;">${totAtk.toLocaleString("vi-VN")}</span></div>
             <div class="squad-stat-card"><span class="squad-stat-lbl">🛡️ TỔNG DEF</span><span class="squad-stat-val" style="color:#38bdf8;">${totDef.toLocaleString("vi-VN")}</span></div>
             <div class="squad-stat-card"><span class="squad-stat-lbl">🔧 TỔNG TECH</span><span class="squad-stat-val" style="color:#34d399;">${totTech.toLocaleString("vi-VN")}</span></div>
-            <div class="squad-stat-card"><span class="squad-stat-lbl">👑 ĐỒNG BỘ VŨ KHÍ</span><span class="squad-stat-val" style="color:${syncCnt ? "#fde047" : "#64748b"};">${syncCnt} / 4</span></div>
+            <div class="squad-stat-card"><span class="squad-stat-lbl">👑 ĐỒNG BỘ · TỐI ƯU 4×4</span><span class="squad-stat-val" style="color:${(syncCnt || optCnt) ? "#fde047" : "#64748b"};">${syncCnt}/4 · <span style="color:${optCnt ? "#34d399" : "#64748b"};">★${optCnt}</span></span></div>
         `;
 
         squadSlotsGrid.innerHTML = squad.map((sl, i) => {
@@ -4332,11 +4651,12 @@
 
             const achApiSq = window.__elmoAch || null;
             const isDorCard = Boolean(d && d.id === "doll_doro" && achApiSq && typeof achApiSq.isDorothyFormActive === "function" && achApiSq.isDorothyFormActive() && achApiSq.dorothyProfile);
+            const isDoroStandard = Boolean(d && d.id === "doll_doro" && !isDorCard);
             const cardArt = isDorCard ? achApiSq.dorothyProfile.fullImg : (d ? (d.full_image_url || d.portrait_url) : "");
             const cardName = isDorCard ? "✨ Dorothy" : (d ? (oathRec && oathRec.nickname ? oathRec.nickname : d.name) : "");
             const dollStageHtml = d ? `
-                <div class="squad-doll-stage" data-pick-doll="${i}" title="Bấm để đổi nhân vật">
-                    <img src="${esc(cardArt)}" alt="${esc(cardName)}" loading="lazy" referrerpolicy="no-referrer">
+                <div class="squad-doll-stage ${isDoroStandard ? "doro-contain" : ""}" data-pick-doll="${i}" title="Bấm để đổi nhân vật">
+                    <img src="${esc(cardArt)}" alt="${esc(cardName)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
                     <div class="squad-doll-overlay">
                         <div class="squad-doll-name">${oathRec ? oathRingSvg(13) : ""}${esc(cardName)}</div>
                         <div class="squad-doll-sub">
@@ -4357,7 +4677,7 @@
             const weapSyncTag = st.sigSync ? " · 👑 TRẤN +75%" : (st.classSync ? " · ★ ĐÚNG LỚP +50%" : "");
             const weapBoxHtml = w ? `
                 <div class="squad-weap-box" data-pick-weap="${i}" title="Bấm để đổi vũ khí trang bị">
-                    <div class="squad-weap-thumb ${wDk}"><img src="${esc(wImg)}" alt="${esc(w.display_title)}" loading="lazy" referrerpolicy="no-referrer"></div>
+                    <div class="squad-weap-thumb ${wDk}"><img src="${esc(wImg)}" alt="${esc(w.display_title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
                     <div class="squad-weap-info">
                         <div class="squad-weap-name">${esc(w.display_title)}</div>
                         <div class="squad-weap-meta">${starsText(w._gRarity)} · R${getWeaponLevel(w.id)}${weapSyncTag}</div>
@@ -4379,6 +4699,12 @@
                     ? `<div class="squad-sync-banner class-sync">★ ĐÚNG CHUYÊN MÔN (+50% POWER)</div>`
                     : `<div class="squad-sync-banner neutral">${d ? "• TRANG BỊ TIÊU CHUẨN" : "• VỊ TRÍ TRỐNG"}</div>`);
 
+            const posChipHtml = (d && st.posEval)
+                ? (st.posEval.optimal
+                    ? `<div class="squad-pos-chip optimal">★ Ô ${esc(st.posEval.coord)} · ${esc(st.posEval.rule.roleName)} (${esc(st.posEval.rule.bonusText)})</div>`
+                    : `<div class="squad-pos-chip warn">Ô ${esc(st.posEval.coord)} · ${esc(st.posEval.reason)}</div>`)
+                : "";
+
             return `
                 <div class="squad-slot ${st.sigSync ? "sig-sync" : (st.classSync ? "class-sync" : "")} ${oathRec ? "oathed" : ""}">
                     <div class="squad-slot-head">
@@ -4387,6 +4713,7 @@
                     </div>
                     ${dollStageHtml}
                     ${syncStripHtml}
+                    ${posChipHtml}
                     ${weapBoxHtml}
                     <div class="squad-slot-stats">
                         <div class="squad-mini-st">ATK<strong>${st.atk}</strong></div>
@@ -4419,9 +4746,22 @@
         `).join("");
     }
 
+    function highlightOptimal3dCells(activeSlotIdx) {
+        if (!squad3dBoard) return;
+        const sqIdx = Math.max(0, Math.min(2, state.activeSquadIdx || 0));
+        const squad = state.squads[sqIdx] || makeEmptySquad();
+        const posList = sanitizeSquadPosList(state.squadPositions[sqIdx]);
+        squad3dBoard.querySelectorAll(".squad-3d-cell[data-cell-r]").forEach((cell) => {
+            const r = Number(cell.dataset.cellR);
+            const c = Number(cell.dataset.cellC);
+            const ok = activeSlotIdx >= 0 && isCellOptimalForMove(activeSlotIdx, r, c, squad, posList);
+            cell.classList.toggle("optimal-cell", ok);
+        });
+    }
+
     function moveSquad3dUnit(slotIdx, targetR, targetC) {
         const sqIdx = Math.max(0, Math.min(2, state.activeSquadIdx || 0));
-        const posList = state.squadPositions[sqIdx] || makeDefaultSquadPositions();
+        const posList = sanitizeSquadPosList(state.squadPositions[sqIdx]);
         const squad = state.squads[sqIdx] || makeEmptySquad();
         if (slotIdx < 0 || slotIdx > 3 || !squad[slotIdx] || !squad[slotIdx].dollId) return;
         const r = Math.max(0, Math.min(3, Number(targetR)));
@@ -4434,11 +4774,15 @@
             posList[occupantIdx] = { r: cur.r, c: cur.c };
         }
         posList[slotIdx] = { r, c };
-        state.squadPositions[sqIdx] = sanitizeSquadPosList(posList);
+        const nextPosList = sanitizeSquadPosList(posList);
+        state.squadPositions[sqIdx] = nextPosList;
         selected3dSlotIdx = -1;
         saveState();
-        renderSquad3dStage();
-        playSfx("gfl2");
+        // Cập nhật lại toàn bộ thẻ & TỔNG POWER theo thưởng vị trí mới!
+        renderSquad();
+        const movedDoll = dollById[squad[slotIdx].dollId];
+        const posEval = evaluateTacticalPosition(movedDoll, slotIdx, squad, nextPosList);
+        playUiSfx(posEval.optimal ? "grid_optimal" : "grid_place");
     }
 
     function playSquad3dChibiGreeting(slotIdx, unitEl) {
@@ -4500,44 +4844,54 @@
         });
 
         const ROW_LBL = ["A", "B", "C", "D"];
+        const activeGuideSlot = selected3dSlotIdx >= 0 ? selected3dSlotIdx : dragged3dSlotIdx;
         const cells = [];
         for (let r = 0; r < 4; r++) {
+            const rowZ = (r + 1) * 10; // A=10, B=20, C=30, D=40 — hàng trước luôn nằm gọn trước hàng sau
             for (let c = 0; c < 4; c++) {
                 const coord = `${ROW_LBL[r]}${c + 1}`;
                 const slotIdx = unitByCoord[`${r},${c}`];
                 const hasUnit = slotIdx !== undefined;
                 const isSel = hasUnit && slotIdx === selected3dSlotIdx;
                 const isTarget = selected3dSlotIdx >= 0 && !isSel;
+                const isOptimalGuide = activeGuideSlot >= 0 && isCellOptimalForMove(activeGuideSlot, r, c, squad, posList);
+                let isUnitOptimal = false;
                 let unitHtml = "";
                 if (hasUnit) {
                     const sl = squad[slotIdx];
                     const d = dollById[sl.dollId];
-                    const w = sl.weaponId ? weaponById[Number(sl.weaponId)] : null;
-                    const st = calcSquadSlotStats(sl);
+                    const st = calcSquadSlotStats(sl, slotIdx, squad, posList);
+                    const posEval = st.posEval || evaluateTacticalPosition(d, slotIdx, squad, posList);
+                    isUnitOptimal = Boolean(posEval && posEval.optimal);
                     const isDor = Boolean(d.id === "doll_doro" && dorProf);
                     const chibiSrc = isDor ? dorProf.chibiImg : (d.chibi_url || d.portrait_url || d.full_image_url || "");
                     const oathRec = (state.oaths && state.oaths[d.id]) || null;
                     const dispName = isDor ? "✨ Dorothy" : (oathRec && oathRec.nickname ? oathRec.nickname : d.name);
                     const tagCls = isDor ? "dorothy" : (st.sigSync ? "sync" : "");
                     const delay = (slotIdx * 0.35).toFixed(2);
+                    const posTagHtml = isUnitOptimal
+                        ? `<div class="squad-3d-pos-tag optimal" title="${esc(posEval.rule.roleName)} (${esc(posEval.rule.bonusText)})">★ VỊ TRÍ TỐI ƯU</div>`
+                        : `<div class="squad-3d-pos-tag warn" title="${esc(posEval.reason)}">${esc(posEval.rule.shortHint)}</div>`;
                     unitHtml = `
                         <div class="squad-3d-unit ${isSel ? "selected" : ""}" draggable="true"
                              data-unit-slot="${slotIdx}" data-r="${r}" data-c="${c}"
-                             title="${esc(dispName)} (${coord}) — Kéo thả để chuyển ô · Bấm đúp nghe giọng Greeting!">
+                             title="${esc(dispName)} (${coord}) · ${esc(posEval.optimal ? `★ ${posEval.rule.roleName} (${posEval.rule.bonusText})` : posEval.reason)} — Kéo thả để chuyển ô · Bấm đúp nghe Greeting!">
                             <div class="squad-3d-shadow"></div>
                             <div class="squad-3d-standee">
                                 <div class="squad-3d-speech"></div>
-                                <img class="squad-3d-chibi-img idle-anim" style="animation-delay:${delay}s" src="${esc(chibiSrc)}" alt="${esc(dispName)}" referrerpolicy="no-referrer">
+                                <img class="squad-3d-chibi-img idle-anim" style="animation-delay:${delay}s" src="${esc(chibiSrc)}" alt="${esc(dispName)}" decoding="async" referrerpolicy="no-referrer">
                                 <div class="squad-3d-base-tag ${tagCls}">
                                     ${oathRec ? oathRingSvg(11) : ""}<span>${esc(shortName(dispName, 12))}</span>
                                     <span class="squad-3d-wcls">${st.sigSync ? "★" : ""}${esc(d.wclass || "UNIT")}</span>
                                 </div>
+                                ${posTagHtml}
                             </div>
                         </div>
                     `;
                 }
                 cells.push(`
-                    <div class="squad-3d-cell ${hasUnit ? "occupied" : ""} ${isSel ? "selected-cell" : ""} ${isTarget ? "move-target" : ""}"
+                    <div class="squad-3d-cell ${hasUnit ? "occupied" : ""} ${isUnitOptimal ? "is-optimal-occ" : ""} ${isSel ? "selected-cell" : ""} ${isTarget ? "move-target" : ""} ${isOptimalGuide ? "optimal-cell" : ""}"
+                         style="z-index:${rowZ};"
                          data-cell-r="${r}" data-cell-c="${c}" data-coord="${coord}">
                         <span class="squad-3d-coord">${coord}</span>
                         ${unitHtml}
@@ -4558,6 +4912,7 @@
         squadPickerSearch.value = "";
         renderSquadPicker();
         squadPickerModal.classList.add("open");
+        playUiSfx("modal_open");
     }
 
     function renderSquadPicker() {
@@ -4581,7 +4936,7 @@
                 const oath = state.oaths && state.oaths[d.id];
                 return `
                     <div class="sel5-card squad-picker-card ${used ? "used-pick" : ""}">
-                        <div class="sel5-img doll-tall"><img src="${esc(d.full_image_url || d.portrait_url)}" alt="${esc(d.name)}" loading="lazy" referrerpolicy="no-referrer"></div>
+                        <div class="sel5-img doll-tall"><img src="${esc(d.full_image_url || d.portrait_url)}" alt="${esc(d.name)}" loading="lazy" referrerpolicy="no-referrer" decoding="async"></div>
                         <div class="sel5-name">${oath ? oathRingSvg(12) : ""}${esc(d.name)}</div>
                         <div style="font-family:var(--font-mono); font-size:9.5px; color:#34d399;">${starsText(d.rarity)} · ${esc(formatDollLevel(d, true))} · ${esc(d.wclass)}</div>
                         <button type="button" class="sel5-claim" data-sq-pick-doll="${esc(d.id)}" ${used ? "disabled" : ""}>${used ? "Đang ở ô khác" : "Chọn vào đội"}</button>
@@ -4614,7 +4969,7 @@
             const btnTxt = used ? "Đang dùng ở ô khác" : (sig ? "👑 Trang bị Trấn (+75%)" : (clsOk ? "★ Đúng lớp (+50%)" : "Trang bị"));
             return `
                 <div class="sel5-card squad-picker-card ${cardCls} ${used ? "used-pick" : ""}">
-                    <div class="sel5-img ${dk}"><img src="${esc(img)}" alt="${esc(w.display_title)}" loading="lazy" referrerpolicy="no-referrer"></div>
+                    <div class="sel5-img ${dk}"><img src="${esc(img)}" alt="${esc(w.display_title)}" loading="lazy" referrerpolicy="no-referrer" decoding="async"></div>
                     <div class="sel5-name">${sig ? "👑 " : (clsOk ? "★ " : "")}${esc(w.display_title)}</div>
                     <div style="font-family:var(--font-mono); font-size:9.5px; color:${metaColor};">${starsText(w._gRarity)} · R${getWeaponLevel(w.id)}${bonusTag}</div>
                     <button type="button" class="sel5-claim" data-sq-pick-weap="${w.id}" ${used ? "disabled" : ""}>${btnTxt}</button>
@@ -4640,10 +4995,11 @@
             nextSq[idx] = { dollId: d.id, weaponId: pickW ? pickW.id : 0 };
         });
         state.squads[state.activeSquadIdx] = nextSq;
+        state.squadPositions[state.activeSquadIdx] = computeOptimalSquadPositions(nextSq);
         saveState();
         renderSquad();
-        playSfx("gfl2");
-        notify(`⚡ Đã tự động xếp Đội ${state.activeSquadIdx + 1} mạnh nhất (ưu tiên Trấn +75% & Đúng lớp +50%)!`);
+        playUiSfx("grid_optimal");
+        notify(`⚡ Đã tự động xếp Đội ${state.activeSquadIdx + 1} mạnh nhất & rải vị trí tối ưu 4×4 (Trấn +75% · Đúng lớp +50% · Vị trí +15–25%)!`);
     }
 
     // === MODAL ĐỔI 5★ TỰ CHỌN (300 MẢNH HOẶC MỐC 260 STANDARD: 8 DOLL HOẶC 6 WEAPON) ===
@@ -4680,7 +5036,7 @@
                 const owned = state.ownedDolls[d.id] || 0;
                 return `
                     <div class="sel5-card">
-                        <div class="sel5-img doll-tall"><img src="${esc(d.full_image_url || d.portrait_url)}" alt="${esc(d.name)}" loading="lazy" referrerpolicy="no-referrer"></div>
+                        <div class="sel5-img doll-tall"><img src="${esc(d.full_image_url || d.portrait_url)}" alt="${esc(d.name)}" loading="lazy" referrerpolicy="no-referrer" decoding="async"></div>
                         <div class="sel5-name">${esc(d.name)}</div>
                         <div style="font-family:var(--font-mono); font-size:9.5px; color:${owned ? "#34d399" : "#fbbf24"};">
                             ${esc(d.game_version)} · ${esc(d.wclass)} · ${owned ? `${esc(formatDollLevel(d, true))} (x${owned})` : "Chưa có"}
@@ -4703,7 +5059,7 @@
             const owned = state.ownedWeapons[w.id] || 0;
             return `
                 <div class="sel5-card">
-                    <div class="sel5-img ${dk}"><img src="${esc(img)}" alt="${esc(w.display_title)}" loading="lazy" referrerpolicy="no-referrer"></div>
+                    <div class="sel5-img ${dk}"><img src="${esc(img)}" alt="${esc(w.display_title)}" loading="lazy" referrerpolicy="no-referrer" decoding="async"></div>
                     <div class="sel5-name">${esc(w.display_title)}</div>
                     <div style="font-family:var(--font-mono); font-size:9.5px; color:${owned ? "#34d399" : "#fbbf24"};">
                         ${esc(w.tdoll_name || UNIVERSE_LABELS[w.universe] || "5★")} · ${owned ? `R${getWeaponLevel(w.id)} (x${owned})` : "Chưa có"}
@@ -4722,13 +5078,17 @@
         core5Search.value = "";
         renderCore5Selector();
         core5Modal.classList.add("open");
+        playUiSfx("modal_open");
     }
 
     // === EVENT LISTENERS ===
     mainTabBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
             const tab = btn.dataset.tab;
+            if (tab !== activeMainTab) playUiSfx("tab");
             activeMainTab = tab;
+            if (activeVideoDoneFn) activeVideoDoneFn();
+            if (typeof window.__elmoReleaseMediaBuffers === "function") window.__elmoReleaseMediaBuffers();
             mainTabBtns.forEach((b) => b.classList.toggle("active", b === btn));
             if (armoryView) armoryView.classList.toggle("hidden", tab !== "armory");
             if (gachaView) gachaView.classList.toggle("hidden", tab !== "gacha");
@@ -4770,8 +5130,8 @@
             if (e.target.closest("#gBannerInfoBtn")) openBannerInfoModal();
         });
     }
-    if (closeBannerInfoBtn) closeBannerInfoBtn.addEventListener("click", () => bannerInfoModal.classList.remove("open"));
-    if (bannerInfoModal) bannerInfoModal.addEventListener("click", (e) => { if (e.target === bannerInfoModal) bannerInfoModal.classList.remove("open"); });
+    if (closeBannerInfoBtn) closeBannerInfoBtn.addEventListener("click", () => { bannerInfoModal.classList.remove("open"); playUiSfx("modal_close"); });
+    if (bannerInfoModal) bannerInfoModal.addEventListener("click", (e) => { if (e.target === bannerInfoModal) { bannerInfoModal.classList.remove("open"); playUiSfx("modal_close"); } });
 
     const TGM_STORAGE_KEY = "elmo_tgm_enabled_v1";
     let tgmEnabled = false;
@@ -4801,7 +5161,10 @@
 
     gSubtabBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-            activeGachaSub = btn.dataset.gsub || "summon";
+            const nextSub = btn.dataset.gsub || "summon";
+            if (nextSub !== activeGachaSub) playUiSfx("subtab");
+            activeGachaSub = nextSub;
+            if (activeVideoDoneFn) activeVideoDoneFn();
             gSubtabBtns.forEach((b) => b.classList.toggle("active", b === btn));
             gSubSummon.classList.toggle("hidden", activeGachaSub !== "summon");
             gSubShop.classList.toggle("hidden", activeGachaSub !== "shop");
@@ -5120,6 +5483,19 @@
             playSfx("gfl2");
             notify("🚩 Đã chiêu mộ Papasha từ Quỹ Trung Đội (-180 Mảnh)!");
             openFirstRevealShowcase([rev], () => {});
+        } else if (key === "perm_balthilde" && state.cores >= 180) {
+            const bal = dollById["doll_balthilde"];
+            if (!bal) return;
+            if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+            state.cores -= 180;
+            const rev = grantDoll(bal, true, false);
+            recordPullHistory("Quỹ Trung Đội (Trading Post)", rev, "Độc Quyền Balthilde");
+            saveState(); renderHud(); renderTradingPost();
+            if (activeGachaSub === "dex") renderDex();
+            if (window.__elmoAch) window.__elmoAch.record("shop_buy");
+            playSfx("gfl2");
+            notify("🚩 Đã chiêu mộ Balthilde từ Quỹ Trung Đội (-180 Mảnh)!");
+            openFirstRevealShowcase([rev], () => {});
         } else if (key === "perm_ring" && state.cores >= 150) {
             state.cores -= 150; state.covenantRings = (state.covenantRings || 0) + 1;
             saveState(); renderHud(); renderTradingPost(); playLunchboxSfx("lb_collect");
@@ -5191,13 +5567,14 @@
     });
 
     // Core 5★ Selector events
-    closeCore5Btn.addEventListener("click", () => core5Modal.classList.remove("open"));
-    core5Modal.addEventListener("click", (e) => { if (e.target === core5Modal) core5Modal.classList.remove("open"); });
+    closeCore5Btn.addEventListener("click", () => { core5Modal.classList.remove("open"); playUiSfx("modal_close"); });
+    core5Modal.addEventListener("click", (e) => { if (e.target === core5Modal) { core5Modal.classList.remove("open"); playUiSfx("modal_close"); } });
     core5Search.addEventListener("input", renderCore5Selector);
     core5M260Tabs.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-m260-tab]");
         if (!btn) return;
         m260Tab = btn.dataset.m260Tab === "weapon" ? "weapon" : "doll";
+        playUiSfx("filter");
         renderCore5Selector();
     });
     core5Grid.addEventListener("click", (e) => {
@@ -5230,19 +5607,20 @@
     });
 
     // History Modal events
-    closeHistoryBtn.addEventListener("click", () => historyModal.classList.remove("open"));
-    historyModal.addEventListener("click", (e) => { if (e.target === historyModal) historyModal.classList.remove("open"); });
+    closeHistoryBtn.addEventListener("click", () => { historyModal.classList.remove("open"); playUiSfx("modal_close"); });
+    historyModal.addEventListener("click", (e) => { if (e.target === historyModal) { historyModal.classList.remove("open"); playUiSfx("modal_close"); } });
     histFilterBtns.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-histf]");
         if (!btn) return;
         activeHistFilter = btn.dataset.histf || "all";
         histFilterBtns.querySelectorAll("[data-histf]").forEach((b) => b.classList.toggle("active", b === btn));
+        playUiSfx("filter");
         renderHistoryModal();
     });
 
     // Save Code Modal events
-    closeSaveCodeBtn.addEventListener("click", () => saveCodeModal.classList.remove("open"));
-    saveCodeModal.addEventListener("click", (e) => { if (e.target === saveCodeModal) saveCodeModal.classList.remove("open"); });
+    closeSaveCodeBtn.addEventListener("click", () => { saveCodeModal.classList.remove("open"); playUiSfx("modal_close"); });
+    saveCodeModal.addEventListener("click", (e) => { if (e.target === saveCodeModal) { saveCodeModal.classList.remove("open"); playUiSfx("modal_close"); } });
     btnCopySaveCode.addEventListener("click", () => {
         if (window.__elmoAch) window.__elmoAch.record("save_export");
         const val = saveCodeExport.value;
@@ -5337,15 +5715,17 @@
             try { localStorage.setItem(SQUAD_BG_STORAGE_KEY, bgId); } catch (_) {}
             saveState();
             renderSquadBgPicker();
-            playSfx("gfl2");
+            playUiSfx("bg_switch");
         });
     }
     if (squad3dBoard) {
-        // HTML5 Drag & Drop mượt mà trên 16 ô 4×4
+        // HTML5 Drag & Drop mượt mà trên 16 ô 4×4 (có highlight xanh ô tối ưu theo lớp súng!)
         squad3dBoard.addEventListener("dragstart", (e) => {
             const unit = e.target.closest(".squad-3d-unit[data-unit-slot]");
             if (!unit) return;
             dragged3dSlotIdx = Number(unit.dataset.unitSlot);
+            highlightOptimal3dCells(dragged3dSlotIdx);
+            playUiSfx("chibi_select");
             if (e.dataTransfer) {
                 e.dataTransfer.effectAllowed = "move";
                 e.dataTransfer.setData("text/plain", String(dragged3dSlotIdx));
@@ -5370,6 +5750,7 @@
             cell.classList.remove("drop-hover");
             const slotIdx = dragged3dSlotIdx >= 0 ? dragged3dSlotIdx : Number(e.dataTransfer ? e.dataTransfer.getData("text/plain") : -1);
             dragged3dSlotIdx = -1;
+            highlightOptimal3dCells(selected3dSlotIdx);
             if (slotIdx >= 0) {
                 moveSquad3dUnit(slotIdx, Number(cell.dataset.cellR), Number(cell.dataset.cellC));
             }
@@ -5377,8 +5758,9 @@
         squad3dBoard.addEventListener("dragend", () => {
             dragged3dSlotIdx = -1;
             squad3dBoard.querySelectorAll(".squad-3d-cell.drop-hover").forEach((c) => c.classList.remove("drop-hover"));
+            highlightOptimal3dCells(selected3dSlotIdx);
         });
-        // Bấm chọn Chibi -> Bấm ô trống (hoặc ô khác) để di chuyển/hoán đổi; bấm lại cùng Chibi -> nghe Greeting!
+        // Bấm chọn Chibi -> Sáng viền xanh các ô tối ưu · Bấm ô bất kỳ để di chuyển/hoán đổi; bấm lại cùng Chibi -> nghe Greeting!
         squad3dBoard.addEventListener("click", (e) => {
             const cell = e.target.closest(".squad-3d-cell[data-cell-r]");
             if (!cell) return;
@@ -5391,6 +5773,7 @@
                     selected3dSlotIdx = -1;
                     cell.classList.remove("selected-cell");
                     unit.classList.remove("selected");
+                    highlightOptimal3dCells(-1);
                     return;
                 }
                 moveSquad3dUnit(selected3dSlotIdx, r, c);
@@ -5398,6 +5781,7 @@
             }
             if (unit) {
                 selected3dSlotIdx = Number(unit.dataset.unitSlot);
+                playUiSfx("chibi_select");
                 renderSquad3dStage();
                 const freshUnit = squad3dBoard.querySelector(`.squad-3d-unit[data-unit-slot="${selected3dSlotIdx}"]`);
                 playSquad3dChibiGreeting(selected3dSlotIdx, freshUnit);
@@ -5409,6 +5793,7 @@
             if (!unit) return;
             e.preventDefault();
             selected3dSlotIdx = -1;
+            highlightOptimal3dCells(-1);
             playSquad3dChibiGreeting(Number(unit.dataset.unitSlot), unit);
         });
     }
@@ -5419,6 +5804,7 @@
                 const idx = Number(clr.dataset.clearSlot);
                 state.squads[state.activeSquadIdx][idx] = { dollId: "", weaponId: 0 };
                 saveState();
+                playUiSfx("modal_close");
                 renderSquad();
                 return;
             }
@@ -5428,8 +5814,8 @@
             if (pw && !pw.disabled) { openSquadPicker("weapon", Number(pw.dataset.pickWeap)); }
         });
     }
-    if (closeSquadPickerBtn) closeSquadPickerBtn.addEventListener("click", () => squadPickerModal.classList.remove("open"));
-    if (squadPickerModal) squadPickerModal.addEventListener("click", (e) => { if (e.target === squadPickerModal) squadPickerModal.classList.remove("open"); });
+    if (closeSquadPickerBtn) closeSquadPickerBtn.addEventListener("click", () => { squadPickerModal.classList.remove("open"); playUiSfx("modal_close"); });
+    if (squadPickerModal) squadPickerModal.addEventListener("click", (e) => { if (e.target === squadPickerModal) { squadPickerModal.classList.remove("open"); playUiSfx("modal_close"); } });
     if (squadPickerSearch) squadPickerSearch.addEventListener("input", renderSquadPicker);
     if (squadPickerGrid) {
         squadPickerGrid.addEventListener("click", (e) => {
@@ -5438,10 +5824,11 @@
             const pd = e.target.closest("[data-sq-pick-doll]");
             if (pd && !pd.disabled) {
                 state.squads[state.activeSquadIdx][slotIdx].dollId = pd.dataset.sqPickDoll;
+                assignOptimalSlotPosition(state.activeSquadIdx, slotIdx);
                 saveState();
                 squadPickerModal.classList.remove("open");
                 renderSquad();
-                playSfx("gfl2");
+                playUiSfx("grid_optimal");
                 return;
             }
             const pw = e.target.closest("[data-sq-pick-weap]");
@@ -5454,7 +5841,7 @@
                 const w = weaponById[Number(pw.dataset.sqPickWeap)];
                 if (isSignatureMatch(d, w)) {
                     playLunchboxSfx("lb_collect");
-                    notify(`★ SIGNATURE SYNC KÍCH HOẠT! ${d.name} × ${w.display_title} (+25% POWER)!`);
+                    notify(`★ SIGNATURE SYNC KÍCH HOẠT! ${d.name} × ${w.display_title} (+75% POWER)!`);
                 } else {
                     playSfx("gfl2");
                 }
@@ -5468,6 +5855,7 @@
             dexFilterBtns.forEach((b) => b.classList.remove("active"));
             btn.classList.add("active");
             activeDexFilter = btn.dataset.dexf || "dolls";
+            playUiSfx("filter");
             renderDex();
         });
     });
@@ -5528,12 +5916,13 @@
         });
         const oathCount = Object.keys(state.oaths || {}).length;
         let bestSquadFilled = 0, bestSquadSync = 0, bestSquadPower = 0, fullSquadPresets = 0;
-        (state.squads || []).forEach((sq) => {
+        (state.squads || []).forEach((sq, sqIdx) => {
             if (!Array.isArray(sq)) return;
+            const posList = sanitizeSquadPosList((state.squadPositions || [])[sqIdx]);
             let filled = 0, sync = 0, pow = 0;
-            sq.forEach((sl) => {
+            sq.forEach((sl, slIdx) => {
                 if (sl && sl.dollId) filled += 1;
-                const st = calcSquadSlotStats(sl);
+                const st = calcSquadSlotStats(sl, slIdx, sq, posList);
                 if (st.sigSync) sync += 1;
                 pow += st.power;
             });

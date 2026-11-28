@@ -17,19 +17,28 @@ giao diện Chính Truyện sẽ TỰ ĐỘNG phát hiện file thật (exists: 
   [ĐÃ CÓ]    assets/ln/scenes/usaf_olivia.jpg               | Trạm Vệ Tinh USAF Olivia — Đài chảo radar USAF Olivia & tầng hầm Phòng Intel chằng chịt bẫy mìn (Hồi 1.7–1.10)
   [ĐÃ CÓ]    assets/ln/scenes/abernathy_farm.jpg            | Trang Trại Abernathy — Trang trại dựng quanh chân cột điện cao thế phía Tây Nam (Hồi 2.2)
   [ĐÃ CÓ]    assets/ln/scenes/drumlin_carla.jpg             | Quán Ăn Drumlin & Ngã Ba Carla — Ngã ba bò thồ gặp thương nhân Carla, quán ăn Drumlin & rạp chiếu Starlight (Hồi 2.3–2.5)
-  [ĐÃ CÓ]    assets/ln/scenes/lexington_corvega.jpg         | Lexington & Pháo Đài Corvega — Thị trấn ma Lexington & Pháo đài nhà máy Corvega ngút khói lửa (Hồi 2.6–2.8, 2.14–2.18)
+  [ĐÃ CÓ]    assets/ln/scenes/lexington_corvega.jpg         | Thị Trấn Ma Lexington — Toàn cảnh thị trấn ma Lexington & Siêu thị Super-Duper Mart nhìn từ trên cao (Hồi 2.6, 2.8)
+  [ĐÃ CÓ]    assets/ln/scenes/museum_interior.jpg           | Bên Trong Bảo Tàng Tự Do — Sảnh bức họa lịch sử & hành lang bên trong Bảo tàng Tự do Concord (Hồi 0.7)
+  [ĐÃ CÓ]    assets/ln/scenes/olivia_interior.jpg           | Hầm Ngầm Trạm USAF Olivia — Tầng hầm sắt thép, Phòng Intel 2077 & sào huyệt Ack-Ack dưới lòng Trạm Olivia (Hồi 1.8–1.9)
+  [ĐÃ CÓ]    assets/ln/scenes/starlight_drivein.jpg         | Rạp Chiếu Phim Starlight Drive-In — Bãi đậu xe rạp chiếu ngoài trời Starlight với màn hình khổng lồ & hố phóng xạ (Hồi 2.5)
+  [ĐÃ CÓ]    assets/ln/scenes/corvega_exterior.jpg          | Bên Ngoài Pháo Đài Nhà Máy Corvega — Khối pháo đài thép Corvega đồ sộ với ống khói & quả cầu thép biểu tượng (Hồi 2.7, 2.14)
+  [ĐÃ CÓ]    assets/ln/scenes/corvega_interior.jpg          | Hành Lang & Sảnh Trong Nhà Máy Corvega — Sảnh tiếp tân đổ nát & mê cung hành lang bên trong Pháo đài Corvega (Hồi 2.15–2.16)
+  [ĐÃ CÓ]    assets/ln/scenes/corvega_assembly.jpg          | Khu Dây Chuyền Lắp Ráp Corvega — Dây chuyền cánh tay robot đúc & lắp ráp khung xe tiền chiến trong lõi Pháo đài Corvega (Hồi 2.17–2.18)
 
 --- 2. VIDEO CUTSCENE (assets/ln/video/ · MP4 16:9 < 25 MB) ---
   [ĐÃ CÓ]    assets/ln/video/ln_ch0_elmo_crash.mp4          | Cutscene Mở Màn — Chiến Xa Elmo Lao Qua Khe Nứt Không Gian — Video cắt cảnh mở màn gắn đầu Hồi 0.1 (MP4 16:9)
 
 --- 3. NHẠC NỀN AMBIENT THEO CẢNH (assets/ln/bgm/ · MP3) ---
-  [ĐÃ CÓ]    assets/ln/bgm/gfl2_red_zone_alert.mp3          | Red Zone Alert (GFL2) — Nhạc căng thẳng Vùng Đỏ / bão không gian (Hồi 0.1)
-  [ĐÃ CÓ]    assets/ln/bgm/gfl2_elmo_night.mp3              | Elmo Night Ambient — Nhạc nền đêm yên tĩnh trong khoang xưởng & khoang y tế Elmo
-  [ĐÃ CÓ]    assets/ln/bgm/fo4_sanctuary.mp3                | Sanctuary Hills (FO4) — Nhạc nền hoài niệm Sanctuary Hills / Abernathy Farm / Red Rocket
-  [ĐÃ CÓ]    assets/ln/bgm/fo4_wasteland_explore.mp3        | Commonwealth Explore (FO4) — Nhạc hành quân khám phá Đồi Vault 111 / Robotics Disposal / Drumlin
-  [ĐÃ CÓ]    assets/ln/bgm/fo4_concord_combat.mp3           | Concord Combat (FO4) — Nhạc tác chiến kịch tính tại Concord & Cống ngầm Deathclaw
-  [ĐÃ CÓ]    assets/ln/bgm/fo4_olivia_stealth.mp3           | USAF Olivia Stealth (FO4) — Nhạc đột kích hầm tối Trạm vệ tinh USAF Olivia
-  [ĐÃ CÓ]    assets/ln/bgm/fo4_corvega_raid.mp3             | Corvega Fortress Raid (FO4) — Nhạc đánh chiếm Lexington & Pháo đài Corvega
+  [ĐÃ CÓ]    assets/ln/bgm/gfl2_red_zone_alert.mp3          | To Face Misfortune — Red Zone Alert (GFL2) — Nhạc khẩn cấp Vùng Đỏ / bão không gian trên tàu Elmo (Hồi 0.1)
+  [ĐÃ CÓ]    assets/ln/bgm/gfl2_elmo_command.mp3            | Sojourn — Khoang Chỉ Huy Elmo (GFL2) — Nhạc hội ý khoang chỉ huy, khoang y tế & tổng kết chiến dịch trên tàu Elmo
+  [ĐÃ CÓ]    assets/ln/bgm/gfl2_elmo_reactor.mp3            | Central Computer Room — Lò Phản Ứng & Radar Elmo (GFL2) — Nhạc bảo trì lò phản ứng, xưởng cơ khí, quét radar & Liên Kết Thần Kinh trên Elmo
+  [ĐÃ CÓ]    assets/ln/bgm/gfl2_elmo_night.mp3              | Revealing Sincerity — Đêm Trên Boong Elmo (GFL2) — Nhạc sinh hoạt đêm yên tĩnh trên boong tàu Elmo & Đồi Vault 111
+  [ĐÃ CÓ]    assets/ln/bgm/gfl2_elmo_drill.mp3              | Above and Beyond — Bãi Tập Hỏa Lực Elmo (GFL2) — Nhạc huấn luyện & diễn tập hỏa lực ngay cạnh chiến xa Elmo
+  [ĐÃ CÓ]    assets/ln/bgm/fo4_sanctuary.mp3                | Rebuild, Renew — Sanctuary Hills (FO4 OST) — Nhạc hoài niệm đất hoang Sanctuary Hills, Abernathy Farm & Red Rocket
+  [ĐÃ CÓ]    assets/ln/bgm/fo4_wasteland_explore.mp3        | The Commonwealth — Tuần Tra Đất Hoang (FO4 OST) — Nhạc tuần tra khám phá Commonwealth: Red Rocket, Robotics Disposal, Drumlin, Starlight
+  [ĐÃ CÓ]    assets/ln/bgm/fo4_concord_combat.mp3           | Predator and Prey — Tác Chiến Concord (FO4 OST) — Nhạc tác chiến kịch tính giải vây Bảo tàng Concord & quyết chiến Deathclaw dưới cống ngầm
+  [ĐÃ CÓ]    assets/ln/bgm/fo4_olivia_stealth.mp3           | Darkness Falls — Hầm Ngầm USAF Olivia (FO4 OST) — Nhạc đột kích hầm tối & Phòng Intel 2077 tại Trạm vệ tinh USAF Olivia
+  [ĐÃ CÓ]    assets/ln/bgm/fo4_corvega_raid.mp3             | Dominant Species — Đột Kích Corvega (FO4 OST) — Nhạc hành quân đánh chiếm Lexington & tổng tiến công Pháo đài thép Corvega
 
 --- 4. VOICE CHIP / HOLOTAPE / SFX ICONIC (assets/ln/cues/ · MP3) ---
   [ĐÃ CÓ]    assets/ln/cues/codsworth_greet.mp3             | 🔊 Giọng Codsworth — Quản gia Mister Handy (Codsworth)

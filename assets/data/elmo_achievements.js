@@ -434,6 +434,9 @@
             position: fixed; inset: 0; z-index: 270; background: rgba(4, 8, 14, 0.88);
             backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 14px;
         }
+        @media (max-width: 960px), (hover: none) {
+            .ach-modal-backdrop { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(4, 8, 14, 0.94); }
+        }
         .ach-modal-backdrop.open { display: flex; animation: fadeIn 0.16s ease-out; }
         .ach-dialog {
             width: min(1040px, 100%); max-height: 90vh;
@@ -1214,7 +1217,7 @@
                         <div class="easter-card homete">
                             <button type="button" class="easter-close-x" title="Đóng">&times;</button>
                             <div class="easter-chibi-stage">
-                                <img class="easter-chibi-img" id="easterHometeImg" src="assets/chibis/doll_faelynn.png" alt="G41 / Faelynn Chibi">
+                                <img class="easter-chibi-img" id="easterHometeImg" src="assets/chibis/doll_faelynn.png" alt="G41 / Faelynn Chibi" decoding="async">
                                 <span class="easter-badge-float">✨</span>
                             </div>
                             <div class="easter-kicker">G41 / FAELYNN // HOMETE PROTOCOL</div>
@@ -1253,7 +1256,7 @@
                         <div class="easter-card mayling">
                             <button type="button" class="easter-close-x" title="Đóng">&times;</button>
                             <div class="easter-chibi-stage">
-                                <img class="easter-chibi-img" src="assets/chibis/speaker_mayling.png" alt="Mayling Shen Chibi">
+                                <img class="easter-chibi-img" src="assets/chibis/speaker_mayling.png" alt="Mayling Shen Chibi" decoding="async">
                                 <span class="easter-badge-float">💦</span>
                             </div>
                             <div class="easter-kicker" style="color:#7dd3fc;">MBV ELMO MAINTENANCE // DAY 187 OVERTIME</div>
@@ -1372,16 +1375,21 @@
                 if (vol <= 0) return;
                 if (!url) { playAchSfx(fallbackSfx); return; }
                 if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+                if (typeof window.__elmoPlayPooledSfx === "function") {
+                    window.__elmoPlayPooledSfx(url, 1.15, () => playAchSfx(fallbackSfx));
+                    return;
+                }
                 try {
-                    if (easterAudioEl) {
-                        easterAudioEl.pause();
-                        easterAudioEl.currentTime = 0;
+                    if (!easterAudioEl) {
+                        easterAudioEl = new Audio();
+                        easterAudioEl.preload = "none";
                     }
-                    const aud = new Audio(url);
-                    aud.volume = Math.min(1, vol * 1.15);
-                    easterAudioEl = aud;
-                    aud.addEventListener("error", () => playAchSfx(fallbackSfx), { once: true });
-                    const p = aud.play();
+                    easterAudioEl.onended = null;
+                    easterAudioEl.onerror = () => playAchSfx(fallbackSfx);
+                    easterAudioEl.pause();
+                    easterAudioEl.src = url;
+                    easterAudioEl.volume = Math.min(1, vol * 1.15);
+                    const p = easterAudioEl.play();
                     if (p && typeof p.catch === "function") p.catch(() => playAchSfx(fallbackSfx));
                 } catch (_) {
                     playAchSfx(fallbackSfx);

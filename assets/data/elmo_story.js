@@ -224,7 +224,7 @@
                 <button type="button" class="story-chibi-pill ${isFilt ? "filtered" : ""}" data-cast-key="${esc(c.key)}" data-cast-doll-id="${esc(c.doll_id || "")}" title="${esc(tip)}">
                     <div class="story-chibi-ava">
                         ${c.chibi_url
-                            ? `<img class="idle-anim" style="animation-delay:${delay}s" src="${esc(c.chibi_url)}" alt="${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer">`
+                            ? `<img class="idle-anim" style="animation-delay:${delay}s" src="${esc(c.chibi_url)}" alt="${esc(c.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
                             : `<span style="font-family:var(--font-mono); font-size:12px; color:#fbbf24;">${esc(c.name.slice(0, 2).toUpperCase())}</span>`}
                     </div>
                     <span class="story-chibi-name">${esc(c.name)}</span>
@@ -296,7 +296,7 @@
             const extraCnt = Math.max(0, (ep.cast_keys || []).length - top6.length);
             const chibisHtml = top6.map((c) => `
                 <span class="story-round-chibi" title="${esc(c.label)}">
-                    <img src="${esc(c.chibi_url)}" alt="${esc(c.label)}" loading="lazy" referrerpolicy="no-referrer">
+                    <img src="${esc(c.chibi_url)}" alt="${esc(c.label)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
                 </span>
             `).join("") + (extraCnt > 0 ? `<span class="story-round-more">+${extraCnt}</span>` : "");
 
@@ -397,7 +397,7 @@
                         <div class="story-weapon-head">
                             <div class="story-weapon-left">
                                 <div class="story-weapon-thumb">
-                                    ${b.image ? `<img src="${esc(b.image)}" alt="${esc(b.title)}" loading="lazy" referrerpolicy="no-referrer">` : ""}
+                                    ${b.image ? `<img src="${esc(b.image)}" alt="${esc(b.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
                                 </div>
                                 <div class="story-weapon-meta">
                                     <div class="story-weapon-id">#${String(b.weapon_id).padStart(3, "0")} &middot; ${esc(b.category || "Khí tài")}${tdollChip}</div>
@@ -426,7 +426,7 @@
                 const gEn = b.greeting_quote_en || gVi;
                 const gVoice = b.greeting_voice_url || "";
                 const avaHtml = b.chibi_url
-                    ? `<img class="chibi-img idle-anim" style="animation-delay:${delay}s" src="${esc(b.chibi_url)}" alt="${esc(b.speaker_label)}" loading="lazy" referrerpolicy="no-referrer">`
+                    ? `<img class="chibi-img idle-anim" style="animation-delay:${delay}s" src="${esc(b.chibi_url)}" alt="${esc(b.speaker_label)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
                     : `<span class="chibi-monogram">${esc(initials)}</span>`;
                 const linesArr = (b.lines_html && b.lines_html.length)
                     ? b.lines_html.map((ln) => `<p>${ln}</p>`).join("")
@@ -502,6 +502,7 @@
     // Series switcher (Ngoại Truyện Gun Fact <-> Chính Truyện Light Novel 3 Chương · 39 Hồi)
     storySeriesBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
+            if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("tab");
             const s = btn.dataset.storySeries;
             storySeriesBtns.forEach((b) => b.classList.toggle("active", b === btn));
             if (storyReaderView && !storyReaderView.classList.contains("hidden")) {
@@ -523,6 +524,7 @@
         storySeasonBar.addEventListener("click", (e) => {
             const btn = e.target.closest("[data-season]");
             if (!btn) return;
+            if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
             activeSeason = Number(btn.dataset.season || 0);
             // Nếu đang lọc thì xóa bộ lọc tìm kiếm để thấy đúng mùa vừa chọn
             if (filterCastKey || searchQuery) {
@@ -1166,9 +1168,21 @@
         }
     }
 
+    function releaseLnVideos() {
+        if (!lnReaderBody) return;
+        lnReaderBody.querySelectorAll("video").forEach((v) => {
+            try {
+                v.pause();
+                v.removeAttribute("src");
+                v.load();
+            } catch (_) {}
+        });
+    }
+
     async function openLnEpisode(epId) {
-        if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
+        if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio(true);
         if (typeof window.__elmoStopCueAudio === "function") window.__elmoStopCueAudio(true);
+        releaseLnVideos();
         const ep = await loadLnChapter(epId);
         if (!ep) {
             if (typeof window.__elmoShowToast === "function") {
@@ -1295,7 +1309,7 @@
                         const isNpc = c.kind === "fo4_npc";
                         const imgCls = (isNpc && c.key !== "doro") ? "npc-portrait-thumb" : "";
                         const ava = c.chibi_url
-                            ? `<img class="${imgCls}" src="${esc(c.chibi_url)}" alt="${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer">`
+                            ? `<img class="${imgCls}" src="${esc(c.chibi_url)}" alt="${esc(c.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
                             : `<span>${esc((c.name || "NP").slice(0, 2).toUpperCase())}</span>`;
                         const tip = c.doll_id
                             ? `Bấm mở Hồ Sơ T-Doll ${c.name}`
@@ -1364,9 +1378,11 @@
     }
 
     function backToLnLobby() {
-        if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
+        if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio(true);
         if (typeof window.__elmoStopCueAudio === "function") window.__elmoStopCueAudio(true);
         if (typeof window.__elmoSetSceneBgm === "function") window.__elmoSetSceneBgm(null);
+        releaseLnVideos();
+        if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("modal_close");
         activeLnEp = null;
         lnReaderView.classList.add("hidden");
         lnLobbyView.classList.remove("hidden");
@@ -1389,7 +1405,7 @@
 
         const isChibi = prof.key === "mayling shen" || prof.key === "doro";
         const imgHtml = (prof.avatar_exists && prof.avatar)
-            ? `<img src="${esc(prof.avatar)}" alt="${esc(prof.name)}">`
+            ? `<img src="${esc(prof.avatar)}" alt="${esc(prof.name)}" decoding="async">`
             : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:38px;font-weight:700;color:#34d399;">${esc((prof.name || "NP").slice(0, 2).toUpperCase())}</div>`;
 
         const voiceHtml = (prof.cue_exists && prof.cue_file)
@@ -1434,6 +1450,7 @@
     function closeNpcModal() {
         if (typeof window.__elmoStopCueAudio === "function") window.__elmoStopCueAudio(true);
         if (npcModal) npcModal.classList.remove("open");
+        if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("modal_close");
     }
 
     // === MODAL TRẠNG THÁI ELMO CANON (#lnStatusModal) ===
@@ -1456,7 +1473,7 @@
                     data-status-doll="${esc(m.doll_id || "")}"
                     data-status-npc="${esc(m.doll_id ? "" : (m.key || ""))}"
                     title="Bấm mở hồ sơ ${esc(m.name)}">
-                <span class="ln-comp-ava">${m.chibi_url ? `<img src="${esc(m.chibi_url)}" alt="${esc(m.name)}" loading="lazy">` : esc(m.name.slice(0, 2))}</span>
+                <span class="ln-comp-ava">${m.chibi_url ? `<img src="${esc(m.chibi_url)}" alt="${esc(m.name)}" loading="lazy" decoding="async">` : esc(m.name.slice(0, 2))}</span>
                 <span class="ln-comp-meta">
                     <span class="ln-comp-name">${esc(m.name)}</span>
                     <span class="ln-comp-role">${esc(m.role)}</span>
@@ -1509,11 +1526,13 @@
         }
         renderElmoStatusModal(ch);
         lnStatusModal.classList.add("open");
+        if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("modal_open");
         if (window.__elmoAch) window.__elmoAch.record("ln_status_open");
     }
 
     function closeElmoStatusModal() {
         if (lnStatusModal) lnStatusModal.classList.remove("open");
+        if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("modal_close");
     }
 
     // === MODAL BẢN ĐỒ HÀNH QUÂN ẢNH THẬT FALLOUT 4 V3 ===
@@ -1653,7 +1672,7 @@
             const isDim = mapChapFilter !== "all" && !routeSet.has(n.id);
             const lpos = n.label_pos || (n.yp > 72 ? "top" : "bottom");
             const icHtml = (n.icon_exists && n.icon)
-                ? `<img src="${esc(n.icon)}" alt="${esc(n.name)}" loading="lazy">`
+                ? `<img src="${esc(n.icon)}" alt="${esc(n.name)}" loading="lazy" decoding="async">`
                 : `<span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#34d399;">${n.order}</span>`;
             return `
                 <button type="button" class="ln-map-pin ${isSel ? "selected" : ""} ${isDim ? "dimmed" : ""} lpos-${esc(lpos)}"
@@ -1669,7 +1688,7 @@
         }).join("");
 
         lnMapStage.innerHTML = `
-            ${mapImgUrl ? `<img class="ln-real-map-img" id="lnRealMapImg" src="${esc(mapImgUrl)}" alt="Bản đồ Tây Bắc Commonwealth Fallout 4">` : ""}
+            ${mapImgUrl ? `<img class="ln-real-map-img" id="lnRealMapImg" src="${esc(mapImgUrl)}" alt="Bản đồ Tây Bắc Commonwealth Fallout 4" decoding="async">` : ""}
             <div class="ln-map-crt-overlay"></div>
             ${routeSvgHtml}
             ${pinsHtml}
@@ -1710,7 +1729,7 @@
         }).join("");
 
         const detIcon = (activeNode.icon_exists && activeNode.icon)
-            ? `<img class="ln-map-detail-icon" src="${esc(activeNode.icon)}" alt="" style="filter:${mapVisualMode === "pipboy" ? "brightness(0) saturate(100%) invert(78%) sepia(44%) saturate(560%) hue-rotate(92deg)" : "brightness(0) saturate(100%) invert(86%) sepia(38%) saturate(750%) hue-rotate(350deg)"}">`
+            ? `<img class="ln-map-detail-icon" src="${esc(activeNode.icon)}" alt="" style="filter:${mapVisualMode === "pipboy" ? "brightness(0) saturate(100%) invert(78%) sepia(44%) saturate(560%) hue-rotate(92deg)" : "brightness(0) saturate(100%) invert(86%) sepia(38%) saturate(750%) hue-rotate(350deg)"}" decoding="async">`
             : "📍";
 
         const orderTag = activeNode.order === 0
@@ -1733,11 +1752,13 @@
         if (activeLnEp && activeLnEp.map_node) selectedMapNodeId = activeLnEp.map_node;
         renderPipboyMap();
         lnMapModal.classList.add("open");
+        if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("modal_open");
         if (window.__elmoAch) window.__elmoAch.record("ln_map_open", mapVisualMode);
     }
 
     function closePipboyMap() {
         if (lnMapModal) lnMapModal.classList.remove("open");
+        if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("modal_close");
     }
 
     // === EVENT LISTENERS ===
@@ -2092,6 +2113,7 @@
         updateScrollProgress();
     };
     window.__elmoOnLnSeriesDeactivated = function () {
+        releaseLnVideos();
         if (typeof window.__elmoSetSceneBgm === "function") window.__elmoSetSceneBgm(null);
         if (typeof window.__elmoStopCueAudio === "function") window.__elmoStopCueAudio(true);
         if (lnScrollProgressBar) lnScrollProgressBar.classList.remove("visible");
