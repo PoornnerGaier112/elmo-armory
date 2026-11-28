@@ -36,7 +36,7 @@
         bond10En: "Go ahead if you have a mission to complete. I'll keep watch over you here.",
         bond10Vi: "Cứ tiến bước nếu ngài có nhiệm vụ cần hoàn thành, Điện hạ. Ta sẽ luôn ở đây dõi theo và bảo vệ ngài.",
         weaponTitle: "Ungrateful OZ — Pilgrim Assault Rifle (Eden)",
-        roleNote: "Cựu thành viên huyền thoại của Đội Nữ Thần (Goddess Squad) và thủ lĩnh Inherit tại Eden. Tỷ lệ xuất hiện bí mật 1% khi mở Hồ Sơ Doro — mang theo hào quang thánh khiết hồng-trắng và đủ 3 câu thoại chính chủ NIKKE (Recruited · Lobby Tap · Bond Lv. 10)!",
+        roleNote: "Cựu thành viên huyền thoại của Đội Nữ Thần (Goddess Squad) và là thủ lĩnh sáng lập Đội Inherit tại Eden. Mang trên mình nỗi đau bị Ark phản bội sau chiến dịch Over Zone, nàng luôn giữ nụ cười thanh nhã tựa thiên sứ cùng khát vọng dẫn lối nhân loại tới Thiên Đường của riêng mình.",
     };
 
     // === 100 THÀNH TỰU ĐA VŨ TRỤ (8 NHÓM: 15 + 15 + 15 + 12 + 15 + 13 + 5 + 10 = 100) ===
@@ -64,9 +64,9 @@
         { num: 18, id: "gfl_defy", group: "gfl", title: "Sói Tuyết DEFY Tập Kết", desc: "Sở hữu đủ 3 thành viên DEFY: Voymastina, Alva & Koleda.", reward: { targeted: 8, cores: 40 }, check: (t, g) => hasAllDolls(g, ["doll_voymastina", "gfl2_alva", "gfl2_koleda"]), prog: (t, g) => [countDolls(g, ["doll_voymastina", "gfl2_alva", "gfl2_koleda"]), 3] },
         { num: 19, id: "gfl_zucchero", group: "gfl", title: "Khách VIP Quán Café Zucchero", desc: "Sở hữu đủ 4 nhân viên Zucchero: Springfield, Makiatto, Centaureissi & Sharkry.", reward: { targeted: 8, cores: 40 }, check: (t, g) => hasAllDolls(g, ["gfl2_springfield", "gfl2_makiatto", "gfl2_centaureissi", "doll_sharkry"]), prog: (t, g) => [countDolls(g, ["gfl2_springfield", "gfl2_makiatto", "gfl2_centaureissi", "doll_sharkry"]), 4] },
         { num: 20, id: "gfl_monsoon", group: "gfl", title: "Cơn Gió Mùa Monsoon", desc: "Sở hữu cặp song sát Đội Monsoon: Faye (CZ75) & Jiangyu.", reward: { targeted: 5, standard: 5 }, check: (t, g) => hasAllDolls(g, ["doll_faye", "gfl2_jiangyu"]), prog: (t, g) => [countDolls(g, ["doll_faye", "gfl2_jiangyu"]), 2] },
-        { num: 21, id: "gfl_prod_1", group: "gfl", title: "Hợp Đồng Griffin Đầu Tiên", desc: "Hoàn tất 1 đơn chế tạo T-Doll tại Xưởng GFL1.", reward: { dummyCores: 15, standard: 2 }, check: (t) => t.prodCount >= 1, prog: (t) => [Math.min(1, t.prodCount), 1] },
-        { num: 22, id: "gfl_prod_10", group: "gfl", title: "Dây Chuyền Lắp Ráp Kryuger", desc: "Hoàn tất 10 đơn chế tạo T-Doll tại Xưởng GFL1.", reward: { dummyCores: 30, targeted: 3 }, check: (t) => t.prodCount >= 10, prog: (t) => [Math.min(10, t.prodCount), 10] },
-        { num: 23, id: "gfl_prod_50", group: "gfl", title: "Đại Công Xưởng Thép GFL1", desc: "Hoàn tất 50 đơn chế tạo T-Doll tại Xưởng GFL1.", reward: { dummyCores: 75, targeted: 10 }, check: (t) => t.prodCount >= 50, prog: (t) => [Math.min(50, t.prodCount), 50] },
+        { num: 21, id: "gfl_prod_1", group: "gfl", title: "Hợp Đồng Griffin Đầu Tiên", desc: "Hoàn tất 1 đơn chế tạo T-Doll tại Xưởng Chế Tạo Doll.", reward: { dummyCores: 15, standard: 2 }, check: (t) => t.prodCount >= 1, prog: (t) => [Math.min(1, t.prodCount), 1] },
+        { num: 22, id: "gfl_prod_10", group: "gfl", title: "Dây Chuyền Lắp Ráp Kryuger", desc: "Hoàn tất 10 đơn chế tạo T-Doll tại Xưởng Chế Tạo Doll.", reward: { dummyCores: 30, targeted: 3 }, check: (t) => t.prodCount >= 10, prog: (t) => [Math.min(10, t.prodCount), 10] },
+        { num: 23, id: "gfl_prod_50", group: "gfl", title: "Đại Công Xưởng Thép Griffin", desc: "Hoàn tất 50 đơn chế tạo T-Doll tại Xưởng Chế Tạo Doll.", reward: { dummyCores: 75, targeted: 10 }, check: (t) => t.prodCount >= 50, prog: (t) => [Math.min(50, t.prodCount), 50] },
         { num: 24, id: "gfl_v1", group: "gfl", title: "Tăng Cường Neural V1", desc: "Nâng cấp thành công bất kỳ nhân vật GFL2 nào lên V1 trở lên.", reward: { targeted: 2, cores: 15 }, check: (t, g) => g.maxGfl2Lvl >= 1 },
         { num: 25, id: "gfl_v6", group: "gfl", title: "Đỉnh Cao Tối Thượng V6", desc: "Nâng cấp thành công bất kỳ nhân vật GFL2 nào đạt MAX V6.", reward: { targeted: 10, rings: 1 }, check: (t, g) => g.maxGfl2Lvl >= 6 },
         { num: 26, id: "gfl_x5", group: "gfl", title: "Ngũ Trùng Dummy Link x5", desc: "Nâng cấp thành công 1 T-Doll GFL1 lên MAX Dummy Link x5.", reward: { targeted: 8, dummyCores: 45 }, check: (t, g) => g.maxGfl1Lvl >= 5 },
@@ -1359,11 +1359,18 @@
                     popupKind: "mayling",
                     msg: "🔧💦 Mayling Shen: 'Ai vừa nhắc tới hai chữ TĂNG CA đấy?! Em đã bảo trì Elmo 187 ngày không nghỉ rồi đó Chỉ huy!!'",
                 },
+                "tgm": {
+                    audioUrl: "",
+                    sfx: "fo4_pip",
+                    isTgm: true,
+                    msg: "🛠️ God Mode (TGM) đã kích hoạt — mở khóa bảng điều khiển Chỉ huy!",
+                },
             };
 
             function playRealEasterFile(url, fallbackSfx) {
                 const vol = getAudioVol();
                 if (vol <= 0) return;
+                if (!url) { playAchSfx(fallbackSfx); return; }
                 if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
                 try {
                     if (easterAudioEl) {
@@ -1386,6 +1393,18 @@
                 const hit = SECRET_KW_MAP[val];
                 if (hit && lastKwFired !== val) {
                     lastKwFired = val;
+                    if (hit.isTgm) {
+                        const nowOn = typeof window.__elmoToggleGodMode === "function" ? window.__elmoToggleGodMode() : true;
+                        playAchSfx(nowOn ? "fo4_pip" : "claim");
+                        notify(nowOn
+                            ? "🛠️ God Mode (TGM) đã kích hoạt — mở khóa bảng điều khiển Chỉ huy!"
+                            : "🔒 Đã khóa ẩn bảng điều khiển God Mode (TGM)!");
+                        if (pushUnique(achState.tracker.secretKeywords, val)) {
+                            saveAchState();
+                            evaluateAll(false);
+                        }
+                        return;
+                    }
                     playRealEasterFile(hit.audioUrl, hit.sfx);
                     notify(hit.msg);
                     if (hit.popupKind) showEasterVisualPopup(hit.popupKind, hit);

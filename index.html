@@ -1243,6 +1243,13 @@
     .g-bgm-cycle:hover { background: rgba(251, 191, 36, 0.22); color: #fff; }
 
     .g-subview.hidden { display: none !important; }
+    body:not(.elmo-tgm-on) .tgm-cheat-only { display: none !important; }
+    .g-tgm-lock-btn {
+        border-color: rgba(248, 113, 113, 0.70) !important;
+        background: rgba(127, 29, 29, 0.35) !important;
+        color: #fecaca !important; font-family: var(--font-mono) !important; font-size: 11px !important;
+    }
+    .g-tgm-lock-btn:hover { background: #dc2626 !important; color: #fff !important; }
 
     /* === BỐ CỤC 2 CỘT PROCUREMENT CHUẨN GAME GFL2 (SIDEBAR 250px + SÂN KHẤU RỘNG) === */
     .g-proc-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 14px; align-items: start; }
@@ -1952,12 +1959,39 @@
     .tp-buy-btn:hover:not(:disabled) { background: #f59e0b; color: #090d14; }
     .tp-buy-btn:disabled { opacity: 0.40; cursor: not-allowed; }
 
-    /* === SUB-TAB 3: XƯỞNG CHẾ TẠO GFL1 (T-DOLL PRODUCTION MINI-MODE) === */
+    /* === SUB-TAB 3: XƯỞNG CHẾ TẠO DOLL (NORMAL & HEAVY PRODUCTION) === */
     .prod-panel {
         background: linear-gradient(180deg, rgba(22, 21, 17, 0.95), rgba(13, 13, 11, 0.97));
         border: 1px solid rgba(234, 179, 8, 0.45); border-top: 3px solid #eab308;
         border-radius: 10px; padding: 15px 16px; display: flex; flex-direction: column; gap: 14px;
     }
+    .prod-panel.heavy-mode {
+        border-color: rgba(249, 115, 22, 0.65); border-top-color: #f97316;
+        background: linear-gradient(180deg, rgba(34, 18, 12, 0.96), rgba(14, 11, 10, 0.98));
+    }
+    .prod-mode-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .prod-mode-switch {
+        display: inline-flex; gap: 4px; padding: 3px; border-radius: 8px;
+        background: rgba(7, 9, 14, 0.92); border: 1px solid rgba(234, 179, 8, 0.45);
+    }
+    .prod-mode-btn {
+        border: none; background: transparent; color: #cbd5e1; padding: 6px 13px; border-radius: 6px;
+        font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 12.5px; font-weight: 700;
+        cursor: pointer; transition: all 0.15s ease;
+    }
+    .prod-mode-btn.active[data-prod-mode="normal"] { background: #eab308; color: #090d14; }
+    .prod-mode-btn.active[data-prod-mode="heavy"] { background: linear-gradient(135deg, #f97316, #dc2626); color: #fff; box-shadow: 0 0 14px rgba(249, 115, 22, 0.45); }
+    .prod-regen-pill {
+        font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #86efac;
+        background: rgba(20, 83, 45, 0.32); border: 1px solid rgba(52, 211, 153, 0.42);
+        padding: 4px 10px; border-radius: 99px; white-space: nowrap;
+    }
+    .prod-heavy-banner {
+        display: none; padding: 9px 12px; border-radius: 8px;
+        background: linear-gradient(90deg, rgba(249, 115, 22, 0.16), rgba(220, 38, 38, 0.12));
+        border: 1px solid rgba(249, 115, 22, 0.52); color: #fed7aa; font-size: 12px; line-height: 1.45;
+    }
+    .prod-panel.heavy-mode .prod-heavy-banner { display: block; }
     .prod-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(234, 179, 8, 0.25); }
     .prod-title { margin: 0; font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 20px; font-weight: 700; color: #fef08a; text-transform: uppercase; letter-spacing: 0.05em; }
     .prod-stocks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
@@ -2046,11 +2080,11 @@
     .doll-modal-grid { display: grid; grid-template-columns: 270px 1fr; gap: 16px; align-items: start; }
     @media (max-width: 680px) { .doll-modal-grid { grid-template-columns: 1fr; } }
     .doll-modal-artbox {
-        height: 360px; border-radius: 10px; overflow: hidden;
+        height: 380px; border-radius: 10px; overflow: hidden; padding: 6px;
         background: radial-gradient(circle at 50% 35%, rgba(255, 107, 43, 0.18), #090e16 78%);
         border: 1px solid rgba(255, 255, 255, 0.12); display: flex; align-items: center; justify-content: center;
     }
-    .doll-modal-artbox img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+    .doll-modal-artbox img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
 
     .selector-dialog { width: 100%; max-width: 960px; max-height: 88vh; background: linear-gradient(180deg, #171513, #0b1018); border: 2px solid #f59e0b; border-radius: 13px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.88); }
     .selector-head { padding: 13px 16px; background: rgba(10, 14, 22, 0.95); border-bottom: 1px solid rgba(245, 158, 11, 0.35); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -2165,6 +2199,7 @@
     }
     .oath-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .oath-title {
+        display: inline-flex; align-items: center; gap: 6px;
         font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 13px; font-weight: 700;
         color: #f9a8d4; letter-spacing: 0.04em; text-transform: uppercase;
     }
@@ -2276,7 +2311,14 @@
         display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; flex-shrink: 0;
     }
     .squad-slot.sig-sync .squad-doll-stage {
-        background: radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.26), #120d08 82%);
+        background: radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.30), #120d08 82%);
+    }
+    .squad-slot.class-sync {
+        border-color: rgba(56, 189, 248, 0.72) !important;
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.20);
+    }
+    .squad-slot.class-sync .squad-doll-stage {
+        background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.24), #08121f 82%);
     }
     .squad-doll-stage img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
     .squad-empty-cta {
@@ -2300,8 +2342,12 @@
         flex-shrink: 0;
     }
     .squad-sync-banner.active {
-        background: linear-gradient(90deg, rgba(245, 158, 11, 0.26), rgba(255, 107, 43, 0.34), rgba(245, 158, 11, 0.26));
-        color: #fef08a; border-top: 1px solid rgba(251, 191, 36, 0.55); border-bottom: 1px solid rgba(251, 191, 36, 0.55);
+        background: linear-gradient(90deg, rgba(245, 158, 11, 0.30), rgba(255, 107, 43, 0.38), rgba(245, 158, 11, 0.30));
+        color: #fef08a; border-top: 1px solid rgba(251, 191, 36, 0.65); border-bottom: 1px solid rgba(251, 191, 36, 0.65);
+    }
+    .squad-sync-banner.class-sync {
+        background: linear-gradient(90deg, rgba(14, 165, 233, 0.24), rgba(16, 185, 129, 0.26), rgba(14, 165, 233, 0.24));
+        color: #bae6fd; border-top: 1px solid rgba(56, 189, 248, 0.58); border-bottom: 1px solid rgba(56, 189, 248, 0.58);
     }
     .squad-sync-banner.neutral {
         background: rgba(15, 23, 42, 0.72); color: #64748b;
@@ -2334,6 +2380,7 @@
     }
     .squad-slot-acts .g-mini-btn { flex: 1; text-align: center; padding: 5px 6px; font-size: 11px; }
     .squad-picker-card.sig-pick { border-color: #fbbf24 !important; background: linear-gradient(180deg, rgba(48, 28, 10, 0.95), rgba(14, 18, 28, 0.96)) !important; }
+    .squad-picker-card.class-pick { border-color: #38bdf8 !important; background: linear-gradient(180deg, rgba(12, 34, 56, 0.95), rgba(12, 18, 28, 0.96)) !important; }
     .squad-picker-card.used-pick { opacity: 0.46; filter: grayscale(0.5); }
 
     /* === SÂN KHẤU CHIẾN THUẬT CHIBI 3D 4×4 (PERSPECTIVE BOARD + BACKGROUND PICKER) === */
@@ -2388,7 +2435,7 @@
         position: relative; z-index: 3; width: 100%;
         display: flex; align-items: center; justify-content: center;
         perspective: 950px; perspective-origin: 50% 34%;
-        padding: 58px 0 18px;
+        padding: 46px 0 18px;
     }
     .squad-3d-board {
         width: min(460px, 84vw); aspect-ratio: 1 / 1;
@@ -3843,9 +3890,9 @@
             <!-- THANH ĐIỀU HƯỚNG TRÊN CÙNG (1 HÀNG GỌN SẠCH: 4 TAB CON TRÁI + TÀI NGUYÊN, SAVE CODE & BGM PHẢI) -->
             <div class="g-topbar">
                 <div class="g-nav-tabs" role="tablist" aria-label="Chuyển khu vực Gacha">
-                    <button type="button" class="g-subtab-btn active" data-gsub="summon">PROCUREMENT</button>
+                    <button type="button" class="g-subtab-btn active" data-gsub="summon">CHIÊU MỘ</button>
                     <button type="button" class="g-subtab-btn" data-gsub="shop">TRADING POST</button>
-                    <button type="button" class="g-subtab-btn" data-gsub="prod">XƯỞNG CHẾ TẠO GFL1</button>
+                    <button type="button" class="g-subtab-btn" data-gsub="prod">XƯỞNG CHẾ TẠO DOLL</button>
                     <button type="button" class="g-subtab-btn" data-gsub="dex">SỔ SƯU TẦM <span class="g-nav-pill" id="gDexBadge">0/462</span></button>
                     <button type="button" class="g-subtab-btn" data-gsub="squad">ĐỘI HÌNH <span class="g-nav-pill" id="gSquadBadge">0/4</span></button>
                 </div>
@@ -3869,34 +3916,34 @@
                         <img class="g-ico" src="assets/icons/icon_piece.png" alt="Mảnh">
                         <strong id="gCoreCount">0</strong>
                     </span>
-                    <span class="g-res-chip" title="Dummy Core GFL1 — Nguyên liệu nâng Dummy Link x1–x5 (kiếm từ rã rác FO4, trùng Doll GFL1 hoặc đổi ở Trading Post / Xưởng GFL1)">
+                    <span class="g-res-chip" title="Dummy Core — Nguyên liệu nâng Dummy Link x1–x5 (kiếm từ Xưởng Chế Tạo Doll, trùng Doll GFL1 hoặc đổi giới hạn ở Trading Post)">
                         <img class="g-ico" src="assets/icons/gfl1_dummy_core.png" alt="Dummy Core">
                         <strong id="gDummyCoreCount">0</strong>
                     </span>
 
                     <button type="button" id="gSaveCodeBtn" class="g-btn" title="Xuất / Nhập Save Code để đồng bộ tiến độ giữa PC và Điện thoại">💾 Save Code</button>
+                    <button type="button" id="gTgmLockBtn" class="g-btn g-tgm-lock-btn tgm-cheat-only" title="Tắt God Mode (TGM) và ẩn lại toàn bộ nút Cheat">🛠️ TGM · 🔒 Khóa</button>
 
-                    <div class="g-bgm-bar" title="Nhạc nền OST tự động theo khu vực (có Audio Ducking khi Video / Voice phát)">
+                    <div class="g-bgm-bar" title="Nhạc nền OST tự động khóa chuẩn theo từng khu vực Gacha">
                         <button type="button" id="gBgmToggleBtn" class="g-bgm-btn" aria-pressed="true">BGM ON</button>
-                        <button type="button" id="gBgmCycleBtn" class="g-bgm-cycle" title="Đổi bài nhạc Gacha (ShopGacha / GFL2 Theme / GFL1 X5)">ShopGacha</button>
                         <input type="range" id="gBgmVolume" class="sfx-slider" min="0" max="100" value="35" aria-label="Âm lượng nhạc nền">
                         <span id="gBgmVolPct" class="sfx-vol-pct">35%</span>
                     </div>
                 </div>
             </div>
 
-            <!-- SUB-TAB 1: PROCUREMENT (2 CỘT CHUẨN GAME GFL2: SIDEBAR 250px + SÂN KHẤU BANNER) -->
+            <!-- SUB-TAB 1: CHIÊU MỘ (2 CỘT CHUẨN GAME GFL2: SIDEBAR 250px + SÂN KHẤU BANNER) -->
             <div id="gSubSummon" class="g-subview">
                 <div class="g-proc-layout">
                     <aside class="g-sidebar" aria-label="Danh sách 9 Banner Gacha">
                         <div class="g-week-strip">
                             <span class="g-week-text" id="gWeekLabel">2ND ANNI · W0</span>
-                            <div class="g-week-btns">
+                            <div class="g-week-btns tgm-cheat-only">
                                 <button type="button" class="g-mini-btn" id="gNextWeekBtn" title="Chuyển thử sang tuần xoay tua tiếp theo">+1W</button>
                                 <button type="button" class="g-mini-btn" id="gResetWeekBtn" style="display:none;" title="Quay về đợt Global 2nd Anni mặc định">↩</button>
                             </div>
                         </div>
-                        <div class="g-season-picker-wrap">
+                        <div class="g-season-picker-wrap tgm-cheat-only">
                             <select id="gSeasonJumpSelect" class="g-season-select" aria-label="Chọn Mùa Banner" title="Nhảy thẳng đến đợt sự kiện hoặc Mùa Gun Fact bất kỳ"></select>
                         </div>
 
@@ -3921,7 +3968,7 @@
                                 <div class="g-rates-row" id="gRatesStrip"></div>
                             </div>
                             <div class="g-std-switch" id="gStdModeSwitch" style="display:none;" role="tablist" aria-label="Chuyển chế độ Standard">
-                                <button type="button" class="g-std-mode-btn active" data-std-mode="doll" id="gStdDollBtn">Nhân Vật (9 Standard 5★)</button>
+                                <button type="button" class="g-std-mode-btn active" data-std-mode="doll" id="gStdDollBtn">Nhân Vật (8 Standard 5★)</button>
                                 <button type="button" class="g-std-mode-btn" data-std-mode="weapon" id="gStdWeapBtn">Vũ Khí (6 Standard 5★)</button>
                             </div>
                             <div class="g-std-switch" id="gGfl1CurrSwitch" style="display:none;" role="tablist" aria-label="Chọn loại vé quay Griffin Legacy">
@@ -3948,10 +3995,9 @@
                             </div>
 
                             <div class="g-cta-row">
-                                <div class="mode-switch" id="gCutsceneSwitch" role="tablist" aria-label="Chọn Video Cutscene">
+                                <div class="mode-switch" id="gCutsceneSwitch" style="display:none;" role="tablist" aria-label="Chọn Video Cutscene">
                                     <button type="button" class="mode-btn active" data-mode="gfl2">GFL2 POD</button>
                                     <button type="button" class="mode-btn" data-mode="gfl1">GFL1 DROP</button>
-                                    <span id="gCutsceneLockPill" class="mode-lock-pill gfl2" style="display:none;">🎬 GFL2 POD (Cố định)</span>
                                 </div>
                                 <span id="gActiveTargetChip" class="g-target-chip" style="display:none;"></span>
                                 <div id="gLunchboxModeNote" style="display:none; font-family:var(--font-mono); font-size:11px; color:#fde047; font-weight:700;">
@@ -3966,10 +4012,10 @@
                         <div class="g-stage-footer">
                             <span id="gDailyStatus">Điểm danh: +10/+10/+2 · Tổng quay: 0</span>
                             <div class="g-footer-btns">
-                                <button type="button" class="g-btn accent" id="gMaylingBtn" title="Xin Mayling ứng thêm +10 Vé Giới Hạn & +10 Vé Thường">
+                                <button type="button" class="g-btn accent tgm-cheat-only" id="gMaylingBtn" title="Xin Mayling ứng thêm +10 Vé Giới Hạn & +10 Vé Thường">
                                     <img class="g-ico sm" src="assets/icons/icon_targeted.png" alt=""> Ứng vé (+10/+10)
                                 </button>
-                                <button type="button" class="g-btn" id="gDismantleBtn" title="Rã phế liệu FO4 lấy Mảnh Tái Cấu Trúc & Dummy Core GFL1">
+                                <button type="button" class="g-btn" id="gDismantleBtn" title="Rã phế liệu FO4 lấy Mảnh Tái Cấu Trúc (rác 3★ thưởng +1 Dummy Core)">
                                     <img class="g-ico sm" src="assets/icons/icon_piece.png" alt=""> Rã rác FO4 (0)
                                 </button>
                             </div>
@@ -3987,12 +4033,12 @@
                             <h3 style="margin:3px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:19px; color:#fff; display:flex; align-items:center; gap:12px; flex-wrap:wrap;" title="Trùng 5★ +30 Mảnh · Trùng 4★ +8 Mảnh · MAX cấp ×2 Mảnh · Rã rác FO4 +1/+3/+6">
                                 <span style="display:inline-flex; align-items:center; gap:6px;"><img class="g-ico lg" src="assets/icons/icon_piece.png" alt="Mảnh"> Mảnh: <strong id="tpCoreVal" style="color:#fde047; font-family:var(--font-mono);">0</strong></span>
                                 <span style="display:inline-flex; align-items:center; gap:6px; font-size:15px; color:#fef08a;"><img class="g-ico" src="assets/icons/gfl1_dummy_core.png" alt="Dummy Core"> Core: <strong id="tpDummyCoreVal" style="font-family:var(--font-mono);">0</strong></span>
-                                <span style="display:inline-flex; align-items:center; gap:5px; font-size:15px; color:#f9a8d4;" title="Nhẫn Thệ Ước — Dùng trong Hồ Sơ Nhân Vật khi đã nâng MAX cấp (V6 / x5 / MLB)">💍 Nhẫn: <strong id="tpRingVal" style="font-family:var(--font-mono);">0</strong></span>
+                                <span style="display:inline-flex; align-items:center; gap:5px; font-size:15px; color:#f9a8d4;" title="Nhẫn Thệ Ước — Dùng trong Hồ Sơ Nhân Vật khi đã nâng MAX cấp (V6 / x5 / MLB)"><span id="tpRingIconHost"></span> Nhẫn: <strong id="tpRingVal" style="font-family:var(--font-mono);">0</strong></span>
                             </h3>
                         </div>
                         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                             <span class="g-rate-chip" id="tpResetCountdown">Reset 00:00 sau --:--:--</span>
-                            <button type="button" class="g-btn accent" id="tpResetDayBtn">Reset Ngày</button>
+                            <button type="button" class="g-btn accent tgm-cheat-only" id="tpResetDayBtn">Reset Ngày</button>
                         </div>
                     </div>
                     <div id="tpAchieveRingBar" class="g-std-bar" style="display:none; border-color:rgba(244,114,182,0.52); background:rgba(72,18,52,0.42); color:#fce7f3;"></div>
@@ -4000,30 +4046,42 @@
                     <div class="tp-section-title">Giảm Giá Ngày (Reset 00:00)</div>
                     <div class="tp-grid four" id="tpDailyGrid"></div>
 
-                    <div class="tp-section-title">Đổi Thường Trực</div>
+                    <div class="tp-section-title">Đổi Thường Trực &amp; Quỹ Trung Đội</div>
                     <div class="tp-grid four" id="tpPermGrid"></div>
                 </div>
             </div>
 
-            <!-- SUB-TAB 3: XƯỞNG CHẾ TẠO GFL1 (T-DOLL PRODUCTION MINI-MODE) -->
+            <!-- SUB-TAB 3: XƯỞNG CHẾ TẠO DOLL (NORMAL & HEAVY PRODUCTION) -->
             <div id="gSubProd" class="g-subview hidden">
-                <div class="prod-panel">
+                <div class="prod-panel" id="prodPanelRoot">
                     <div class="prod-head">
                         <div>
-                            <div style="font-family:var(--font-mono); font-size:10.5px; color:#eab308; font-weight:700;">GRIFFIN &amp; KRYUGER // T-DOLL PRODUCTION</div>
-                            <h3 class="prod-title">Xưởng Chế Tạo T-Doll GFL1</h3>
+                            <div style="font-family:var(--font-mono); font-size:10.5px; color:#eab308; font-weight:700;">ELMO ENGINEERING // T-DOLL PRODUCTION WORKSHOP</div>
+                            <h3 class="prod-title">Xưởng Chế Tạo Doll</h3>
                         </div>
                         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                             <span class="g-res-chip" title="Dummy Core dùng để nâng Dummy Link x1–x5 cho T-Doll GFL1">
                                 <img class="g-ico sm" src="assets/icons/gfl1_dummy_core.png" alt="Dummy Core">
                                 <strong id="prodDummyCoreVal">0</strong>
                             </span>
-                            <button type="button" class="g-btn" id="prodBuyCoreBtn" title="Đổi giá mềm: 8 Mảnh lấy +15 Dummy Core GFL1">
-                                <img class="g-ico sm" src="assets/icons/gfl1_dummy_core.png" alt=""> +15 Core (8 Mảnh)
+                            <button type="button" class="g-btn" id="prodScrapDupesBtn" title="Rã bản sao dư của Doll GFL1 để thu hoạch Dummy Core (+2 Core/4★ · +5 Core/5★) không tốn Vé Gacha">
+                                <img class="g-ico sm" src="assets/icons/gfl1_dummy_core.png" alt=""> Rã bản sao dư (0)
                             </button>
-                            <button type="button" class="g-btn accent" id="prodRefillBtn">Tiếp tế (+5000)</button>
+                            <button type="button" class="g-btn accent tgm-cheat-only" id="prodRefillBtn">Tiếp tế (+5000)</button>
                             <button type="button" class="g-btn" id="prodQuickAllBtn" style="display:none;"><img class="g-ico sm" src="assets/icons/gfl1_quickprod.png" alt=""> Tăng Tốc Hết</button>
                         </div>
+                    </div>
+
+                    <div class="prod-mode-row">
+                        <div class="prod-mode-switch" id="prodModeSwitch" role="tablist" aria-label="Chế độ chế tạo Doll">
+                            <button type="button" class="prod-mode-btn active" data-prod-mode="normal">⚙️ Chế Tạo Thường</button>
+                            <button type="button" class="prod-mode-btn" data-prod-mode="heavy">🔥 Chế Tạo Hạng Nặng (2000×4)</button>
+                        </div>
+                        <span class="prod-regen-pill" id="prodRegenNote">⏱️ Tự hồi +15/phút (Trần 9999) · Đọc Truyện &amp; Thành Tựu thưởng thêm</span>
+                    </div>
+
+                    <div class="prod-heavy-banner" id="prodHeavyBanner">
+                        🔥 <strong>CHẾ TẠO HẠNG NẶNG (HEAVY PRODUCTION):</strong> Tỷ lệ 5★ lên tới <strong>45%</strong> — Đúc <strong>SG / MG 5★ hiếm</strong> &amp; cơ hội rơi <strong>★ Papasha (Độc Quyền)</strong>, đồng thời cày bản sao / <strong>rã lấy Dummy Core</strong> không tốn Vé Chiêu Mộ!
                     </div>
 
                     <div class="prod-stocks">
@@ -4045,7 +4103,7 @@
                         </div>
                     </div>
 
-                    <div class="prod-recipes">
+                    <div class="prod-recipes" id="prodRecipesRow">
                         <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); font-weight:700;">CÔNG THỨC:</span>
                         <button type="button" class="prod-recipe-btn" data-recipe="130,130,130,130">HG (130×4)</button>
                         <button type="button" class="prod-recipe-btn" data-recipe="404,404,404,230">SMG / AR (404/404/404/230)</button>
@@ -4054,10 +4112,7 @@
                     </div>
 
                     <div class="prod-launch-row">
-                        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-                            <div style="font-family:var(--font-mono); font-size:12px; color:#fef08a; font-weight:700;" id="prodForecastText">Bể rơi: SMG / AR (4★ &amp; 5★)</div>
-                            <span class="mode-lock-pill gfl1" id="prodCutsceneLockPill">🎬 GFL1 DROP (Cố định)</span>
-                        </div>
+                        <div style="font-family:var(--font-mono); font-size:12px; color:#fef08a; font-weight:700;" id="prodForecastText">Bể rơi: SMG / AR (4★ &amp; 5★)</div>
                         <button type="button" class="prod-quick-btn" id="prodStartBtn"><img class="g-ico sm" src="assets/icons/gfl1_contract.png" alt=""> BẮT ĐẦU SẢN XUẤT</button>
                     </div>
 
@@ -4132,7 +4187,6 @@
                         <div class="squad-3d-viewport" id="squad3dViewport">
                             <img class="squad-3d-bg-img" id="squad3dBgImg" src="assets/bg/bg_gfl2.jpg" alt="Hình nền chiến trường Elmo">
                             <div class="squad-3d-scrim"></div>
-                            <div class="squad-3d-hint-strip" id="squad3dSelectionHint">Kéo-thả hoặc Bấm chọn bé Chibi ➔ Bấm ô trống (A1–D4) để dàn trận · Bấm đúp nghe Greeting!</div>
                             <div class="squad-3d-perspective">
                                 <div class="squad-3d-board" id="squad3dBoard"></div>
                             </div>
@@ -4306,7 +4360,7 @@
         <div class="roast-dialog" id="dollDialog"></div>
     </div>
 
-    <!-- Modal Đổi Thẳng 5★ Tự Chọn (300 Mảnh hoặc Mốc 260 Standard miễn phí: 9 Doll hoặc 6 Weapon) -->
+    <!-- Modal Đổi Thẳng 5★ Tự Chọn (300 Mảnh hoặc Mốc 260 Standard miễn phí: 8 Doll hoặc 6 Weapon) -->
     <div id="core5Modal" class="gacha-modal-backdrop" role="dialog" aria-modal="true">
         <div class="selector-dialog">
             <div class="selector-head">
@@ -4316,7 +4370,7 @@
                 </div>
                 <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                     <div class="g-std-switch" id="core5M260Tabs" style="display:none;">
-                        <button type="button" class="g-std-mode-btn active" data-m260-tab="doll" id="m260DollTabBtn">9 Nhân Vật 5★</button>
+                        <button type="button" class="g-std-mode-btn active" data-m260-tab="doll" id="m260DollTabBtn">8 Nhân Vật 5★</button>
                         <button type="button" class="g-std-mode-btn" data-m260-tab="weapon" id="m260WeapTabBtn">6 Vũ Khí 5★</button>
                     </div>
                     <input type="text" id="core5Search" class="search-input" style="width:190px; padding:5px 10px;" placeholder="Tìm tên 5★...">
@@ -4361,7 +4415,7 @@
             <div class="save-body">
                 <div class="save-box">
                     <div style="font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:14px; font-weight:700; color:#fde68a;">1. Mã Save Code hiện tại (PC ➔ Điện thoại)</div>
-                    <div style="font-size:12px; color:var(--text-soft);">Sao chép mã bên dưới để sao lưu Vé, Mảnh, Dummy Core, Pity, cấp nâng V0–V6 / x1–x5 / MLB / R1–R6, Xưởng GFL1 và Lịch sử quay.</div>
+                    <div style="font-size:12px; color:var(--text-soft);">Sao chép mã bên dưới để sao lưu Vé, Mảnh, Dummy Core, Pity, cấp nâng V0–V6 / x1–x5 / MLB / R1–R6, Xưởng Chế Tạo Doll và Lịch sử quay.</div>
                     <textarea id="saveCodeExport" class="save-textarea" readonly></textarea>
                     <div style="display:flex; justify-content:flex-end; gap:8px;">
                         <button type="button" class="g-btn accent" id="btnCopySaveCode">Copy Save Code</button>

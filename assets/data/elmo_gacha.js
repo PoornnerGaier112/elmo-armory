@@ -119,8 +119,8 @@
             .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
-    function oathRingSvg(size = 14) {
-        return `<span class="oath-ring-svg-wrap" aria-hidden="true"><svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="14.5" r="6.3" stroke="#fbbf24" stroke-width="2.4"/><circle cx="12" cy="14.5" r="6.3" stroke="#f9a8d4" stroke-width="1.1" stroke-dasharray="3 2"/><polygon points="12,2.5 16,6.8 12,9.2 8,6.8" fill="#fdf2f8" stroke="#f472b6" stroke-width="1.5" stroke-linejoin="round"/></svg></span>`;
+    function oathRingSvg(size = 15) {
+        return `<span class="oath-ring-svg-wrap" aria-hidden="true"><svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="14.6" r="6.4" stroke="#f59e0b" stroke-width="2.8"/><circle cx="12" cy="14.6" r="6.4" stroke="#fb7185" stroke-width="1.35"/><path d="M12 2.2 L16.2 6.6 L12 9.4 L7.8 6.6 Z" fill="#fda4af" stroke="#fbbf24" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 2.2 L13.8 6.6 L12 9.4 L10.2 6.6 Z" fill="#fef3c7" opacity="0.88"/></svg></span>`;
     }
     function starsText(r) { return "★".repeat(Math.max(1, Math.min(5, r))); }
     function shortName(str, maxLen = 16) {
@@ -202,12 +202,12 @@
     const SQUAD_BG_STORAGE_KEY = "elmo_squad_stage_bg_v1";
     const SQUAD_STAGE_BGS = [
         { id: "elmo_deck", label: "🚂 Khoang Tàu Elmo", img: "assets/bg/bg_gfl2.jpg" },
+        { id: "elmo_lounge", label: "🛋️ Phòng Chờ Elmo", img: "assets/ln/scenes/elmo_workshop_night.jpg" },
         { id: "red_zone", label: "☢️ Vùng Đỏ", img: "assets/ln/scenes/red_zone.jpg" },
         { id: "sanctuary", label: "🏡 Sanctuary Hills", img: "assets/ln/scenes/sanctuary_hills.jpg" },
         { id: "concord", label: "🏛️ Thị Trấn Concord", img: "assets/ln/scenes/concord_museum.jpg" },
         { id: "corvega", label: "🏭 Nhà Máy Corvega", img: "assets/ln/scenes/lexington_corvega.jpg" },
         { id: "boston_night", label: "🌃 Đêm Boston", img: "assets/squad_bg/boston_night.jpg" },
-        { id: "cafe_zucchero", label: "☕ Café Zucchero", img: "assets/story/covers/ep_02_zucchero_museum.jpg" },
         { id: "red_rocket", label: "⛽ Red Rocket", img: "assets/ln/scenes/red_rocket.jpg" },
     ];
     function makeEmptySquad() {
@@ -290,6 +290,8 @@
         trashDiscovered: {},
         trashStock: {},
         prodRes: Object.assign({}, defaultProdRes),
+        prodLastTickMs: Date.now(),
+        prodMode: "normal",
         prodBays: [null, null, null, null],
         lnClaimedChapters: {},
         oaths: {},
@@ -356,6 +358,12 @@
         s.trashStock = (s.trashStock && typeof s.trashStock === "object") ? s.trashStock : {};
         s.dailyShopBought = Object.assign({}, defaultDailyShop, s.dailyShopBought || {});
         s.prodRes = Object.assign({}, defaultProdRes, s.prodRes || {});
+        ["mp", "am", "ra", "pa"].forEach((k) => {
+            s.prodRes[k] = Math.max(0, Math.min(9999, Math.floor(Number(s.prodRes[k] || 0))));
+        });
+        const rawTick = Number(s.prodLastTickMs || 0);
+        s.prodLastTickMs = (rawTick > 1500000000000 && rawTick <= Date.now() + 60000) ? rawTick : Date.now();
+        s.prodMode = s.prodMode === "heavy" ? "heavy" : "normal";
         s.prodBays = Array.isArray(s.prodBays) && s.prodBays.length === 4 ? s.prodBays : [null, null, null, null];
         s.lnClaimedChapters = (s.lnClaimedChapters && typeof s.lnClaimedChapters === "object" && !Array.isArray(s.lnClaimedChapters))
             ? Object.assign({}, s.lnClaimedChapters)
@@ -995,6 +1003,8 @@
         }
     });
 
+    let gachaPullThemeBanner = null;
+
     function desiredBgmSpec() {
         if (activeMainTab === "armory") {
             const tr = getArmoryTrackObj();
@@ -1014,10 +1024,21 @@
             const str = getStoryTrackObj();
             return { key: `story:${str.id}`, src: `assets/bgm/${str.filename}`, label: str.shortTitle, armoryTrack: null, storyTrack: str, isScene: false };
         }
-        if (activeGachaSub === "prod") return { key: "gfl1", src: BGMS.gfl1, label: BGM_LABELS.gfl1, armoryTrack: null, storyTrack: null, isScene: false };
-        if (activeGachaSub === "summon" && state.selectedBanner === "lunchbox") return { key: "fallout", src: BGMS.fallout, label: BGM_LABELS.fallout, armoryTrack: null, storyTrack: null, isScene: false };
-        const gk = gachaBgmPref || "shop_gacha";
-        return { key: gk, src: BGMS[gk] || BGMS.shop_gacha, label: BGM_LABELS[gk] || "OST", armoryTrack: null, storyTrack: null, isScene: false };
+        // Khóa cứng nhạc nền theo đúng khu vực Gacha:
+        // 1. Griffin Legacy & Xưởng Chế Tạo Doll -> luôn khóa GFL1 X5
+        if (activeGachaSub === "prod" || (activeGachaSub === "summon" && state.selectedBanner === "griffin_legacy")) {
+            return { key: "gfl1", src: BGMS.gfl1, label: BGM_LABELS.gfl1, armoryTrack: null, storyTrack: null, isScene: false };
+        }
+        // 2. Vault-Tec Lunchbox -> luôn khóa Fallout riêng
+        if (activeGachaSub === "summon" && state.selectedBanner === "lunchbox") {
+            return { key: "fallout", src: BGMS.fallout, label: BGM_LABELS.fallout, armoryTrack: null, storyTrack: null, isScene: false };
+        }
+        // 3. Sau khi bấm Quay trên banner GFL2/Weapon -> giữ GFL2 Theme cho đến khi chuyển sang banner khác
+        if (activeGachaSub === "summon" && gachaPullThemeBanner && gachaPullThemeBanner === state.selectedBanner) {
+            return { key: "gfl2", src: BGMS.gfl2, label: BGM_LABELS.gfl2, armoryTrack: null, storyTrack: null, isScene: false };
+        }
+        // 4. Trading Post, Sổ Sưu Tầm, Đội Hình & toàn bộ Banner GFL2/Weapon mặc định -> ShopGacha
+        return { key: "shop_gacha", src: BGMS.shop_gacha, label: BGM_LABELS.shop_gacha, armoryTrack: null, storyTrack: null, isScene: false };
     }
 
     function fadeBgmVolumeTo(targetVol, durationMs = 340, onDone = null) {
@@ -1081,7 +1102,6 @@
         const curStoryTrack = getStoryTrackObj();
 
         const gBtn = document.getElementById("gBgmToggleBtn");
-        const gCyc = document.getElementById("gBgmCycleBtn");
         const gSl = document.getElementById("gBgmVolume");
         const gPct = document.getElementById("gBgmVolPct");
         if (gBtn) {
@@ -1089,7 +1109,6 @@
             gBtn.classList.toggle("muted", !bgmEnabled);
             gBtn.setAttribute("aria-pressed", bgmEnabled ? "true" : "false");
         }
-        if (gCyc) gCyc.textContent = (spec.armoryTrack || spec.storyTrack || spec.isScene) ? (BGM_LABELS[gachaBgmPref] || "ShopGacha") : spec.label;
         if (gSl) gSl.value = String(pct);
         if (gPct) gPct.textContent = `${pct}%`;
 
@@ -1217,8 +1236,8 @@
     const gDexBadge = document.getElementById("gDexBadge");
     const gSquadBadge = document.getElementById("gSquadBadge");
     const gSaveCodeBtn = document.getElementById("gSaveCodeBtn");
+    const gTgmLockBtn = document.getElementById("gTgmLockBtn");
     const gBgmToggleBtn = document.getElementById("gBgmToggleBtn");
-    const gBgmCycleBtn = document.getElementById("gBgmCycleBtn");
     const gBgmVolume = document.getElementById("gBgmVolume");
 
     const gSubtabBtns = Array.from(document.querySelectorAll(".g-subtab-btn"));
@@ -1266,18 +1285,23 @@
     const tpCoreVal = document.getElementById("tpCoreVal");
     const tpDummyCoreVal = document.getElementById("tpDummyCoreVal");
     const tpRingVal = document.getElementById("tpRingVal");
+    const tpRingIconHost = document.getElementById("tpRingIconHost");
+    if (tpRingIconHost) tpRingIconHost.innerHTML = oathRingSvg(15);
     const tpAchieveRingBar = document.getElementById("tpAchieveRingBar");
     const tpResetCountdown = document.getElementById("tpResetCountdown");
     const tpResetDayBtn = document.getElementById("tpResetDayBtn");
     const tpDailyGrid = document.getElementById("tpDailyGrid");
     const tpPermGrid = document.getElementById("tpPermGrid");
 
+    const prodPanelRoot = document.getElementById("prodPanelRoot");
+    const prodModeSwitch = document.getElementById("prodModeSwitch");
+    const prodRecipesRow = document.getElementById("prodRecipesRow");
     const prodStockMP = document.getElementById("prodStockMP");
     const prodStockAM = document.getElementById("prodStockAM");
     const prodStockRA = document.getElementById("prodStockRA");
     const prodStockPA = document.getElementById("prodStockPA");
     const prodDummyCoreVal = document.getElementById("prodDummyCoreVal");
-    const prodBuyCoreBtn = document.getElementById("prodBuyCoreBtn");
+    const prodScrapDupesBtn = document.getElementById("prodScrapDupesBtn");
     const prodInMP = document.getElementById("prodInMP");
     const prodInAM = document.getElementById("prodInAM");
     const prodInRA = document.getElementById("prodInRA");
@@ -1287,7 +1311,6 @@
     const prodRefillBtn = document.getElementById("prodRefillBtn");
     const prodQuickAllBtn = document.getElementById("prodQuickAllBtn");
     const prodBaysGrid = document.getElementById("prodBaysGrid");
-    const prodRecipeBtns = Array.from(document.querySelectorAll(".prod-recipe-btn"));
 
     const bannerInfoModal = document.getElementById("bannerInfoModal");
     const bannerInfoKicker = document.getElementById("bannerInfoKicker");
@@ -1365,7 +1388,6 @@
     const squadBgPicker = document.getElementById("squadBgPicker");
     const squad3dBgImg = document.getElementById("squad3dBgImg");
     const squad3dBoard = document.getElementById("squad3dBoard");
-    const squad3dSelectionHint = document.getElementById("squad3dSelectionHint");
     const btnSquadAutoFill = document.getElementById("btnSquadAutoFill");
     const btnSquadClear = document.getElementById("btnSquadClear");
     const squadPickerModal = document.getElementById("squadPickerModal");
@@ -1569,7 +1591,7 @@
             }
             state.cores += bonusCores;
             if (doll.game_version === "GFL1") {
-                bonusDummyCores = doll.rarity === 5 ? 5 : 3;
+                bonusDummyCores = doll.rarity === 5 ? 5 : 2;
                 state.dummyCores += bonusDummyCores;
             }
         }
@@ -1689,7 +1711,7 @@
             return res;
         }
 
-        // STANDARD BANNER: HỖ TRỢ CÔNG TẮC NHÂN VẬT (9 STANDARD 5★) / VŨ KHÍ (6 STANDARD 5★)
+        // STANDARD BANNER: HỖ TRỢ CÔNG TẮC NHÂN VẬT (8 STANDARD 5★) / VŨ KHÍ (6 STANDARD 5★)
         if (isStd) {
             if (state.standardSubMode === "weapon") {
                 if (rarity === 5) {
@@ -1716,7 +1738,7 @@
             return res;
         }
 
-        // TARGETED DOLL, MÙA 5 & SELECTIVE DOLL: 100% ĐÚNG MỤC TIÊU KHI THẮNG 50/50 · LỆCH CHỈ RƠI 9 STANDARD DOLL 5★
+        // TARGETED DOLL, MÙA 5 & SELECTIVE DOLL: 100% ĐÚNG MỤC TIÊU KHI THẮNG 50/50 · LỆCH CHỈ RƠI 8 STANDARD DOLL 5★
         if (isCharLimited) {
             if (rarity === 5) {
                 const targetObj = getActiveTarget(ctx).item || ctx.featuredDolls[0] || standardDolls5[0];
@@ -1846,13 +1868,13 @@
             if (stk > 0) {
                 itemsCount += stk;
                 coreGain += stk * t.cores;
-                dummyCoreGain += stk * Math.max(1, t.rarity || 1);
+                if ((t.rarity || 1) >= 3) dummyCoreGain += stk;
             }
         });
         return { itemsCount, coreGain, dummyCoreGain };
     }
 
-    // === RENDER HUD, SIDEBAR 6 BANNER & SÂN KHẤU ===
+    // === RENDER HUD, SIDEBAR 9 BANNER & SÂN KHẤU ===
     function renderHud() {
         gTargetedCount.textContent = String(state.targetedTickets);
         gStandardCount.textContent = String(state.standardTickets);
@@ -1863,7 +1885,6 @@
         if (tpDummyCoreVal) tpDummyCoreVal.textContent = String(state.dummyCores);
         if (tpRingVal) tpRingVal.textContent = String(state.covenantRings || 0);
         if (prodDummyCoreVal) prodDummyCoreVal.textContent = String(state.dummyCores);
-        if (prodBuyCoreBtn) prodBuyCoreBtn.disabled = state.cores < 8;
 
         if (tabGachaPill) {
             tabGachaPill.innerHTML = `${ico("targeted", "sm")}${state.targetedTickets} &middot; ${ico("standard", "sm")}${state.standardTickets} &middot; ${ico("lunchbox", "sm")}${state.lunchboxes}`;
@@ -2084,7 +2105,7 @@
                 <ul class="rules-list">
                     <li><strong>Mỗi hộp 5 lá:</strong> Đảm bảo ≥1 lá 3★ trở lên; <strong>Lá #5 nhân đôi (×2)</strong> tỷ lệ nổ 4★ (24%) và 5★ (5%).</li>
                     <li><strong>Hard Pity 40 lá:</strong> Chắc chắn nổ Vũ Khí 5★ Đất Hoang / Mod vô chủ ở lá thứ 40.</li>
-                    <li><strong>Rã phế liệu FO4:</strong> Nhận Mảnh Tái Cấu Trúc (+1/+3/+6) và <strong>Dummy Core GFL1</strong> (+1/+2/+3).</li>
+                    <li><strong>Rã phế liệu FO4:</strong> Nhận Mảnh Tái Cấu Trúc (+1/+3/+6); riêng phế liệu 3★ thưởng thêm <strong>+1 Dummy Core</strong>.</li>
                 </ul>
             `;
         }
@@ -2381,30 +2402,19 @@
     function renderPullButtons() {
         const ctx = getBannerContext();
         const cPol = getBannerCutscenePolicy(ctx);
-        const lockPillEl = document.getElementById("gCutsceneLockPill");
-        if (cPol.mode === "lunchbox") {
+        if (cPol.locked) {
+            // Ẩn hoàn toàn công tắc video trên các Banner Nhân Vật GFL2, Griffin Legacy và Lunchbox!
+            if (cPol.mode === "gfl1" || cPol.mode === "gfl2") state.cutsceneMode = cPol.mode;
             gCutsceneSwitch.style.display = "none";
+            gCutsceneSwitch.classList.remove("locked");
         } else {
+            // Chỉ hiện công tắc 2 chiều GFL2 POD ⇄ GFL1 DROP trên các Banner Vũ Khí!
             gCutsceneSwitch.style.display = "inline-flex";
-            gCutsceneSwitch.classList.toggle("locked", cPol.locked);
-            if (cPol.locked) {
-                state.cutsceneMode = cPol.mode;
-                modeBtns.forEach((b) => {
-                    b.style.display = "none";
-                    b.classList.toggle("active", b.dataset.mode === cPol.mode);
-                });
-                if (lockPillEl) {
-                    lockPillEl.style.display = "inline-flex";
-                    lockPillEl.className = `mode-lock-pill ${cPol.mode}`;
-                    lockPillEl.textContent = cPol.label;
-                }
-            } else {
-                modeBtns.forEach((b) => {
-                    b.style.display = "";
-                    b.classList.toggle("active", b.dataset.mode === state.cutsceneMode);
-                });
-                if (lockPillEl) lockPillEl.style.display = "none";
-            }
+            gCutsceneSwitch.classList.remove("locked");
+            modeBtns.forEach((b) => {
+                b.style.display = "";
+                b.classList.toggle("active", b.dataset.mode === state.cutsceneMode);
+            });
         }
         const activeTgt = getActiveTarget(ctx);
         const tgtSuffix = activeTgt.label ? ` · ${shortName(activeTgt.label, 14)}` : "";
@@ -2925,6 +2935,7 @@
         activeVideoDoneFn = null;
         try { gachaVideoEl.pause(); gachaVideoEl.removeAttribute("src"); gachaVideoEl.load(); } catch (_) {}
         window.__elmoDuckBgm(false);
+        syncBgmUiAndAudio(true);
 
         const isSinglePull = currentBatch.length === 1;
         const highlights = currentBatch.filter((res) =>
@@ -2946,11 +2957,16 @@
         if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
         const useStdTicket = (ctx.def.currency === "standard") || (ctx.def.id === "griffin_legacy" && state.gfl1Currency === "standard");
         if (useStdTicket) {
-            if (state.standardTickets < count) { notify(`Không đủ ${count} Vé Thường! Bấm 'Xin Mayling ứng vé' ở chân trang nhé!`); return; }
+            if (state.standardTickets < count) { notify(`Không đủ ${count} Vé Thường! Hãy nhận từ điểm danh ngày, Thành Tựu hoặc đổi Mảnh tại Trading Post!`); return; }
             state.standardTickets -= count;
         } else {
-            if (state.targetedTickets < count) { notify(`Không đủ ${count} Vé Giới Hạn! Bấm 'Xin Mayling ứng vé' ở chân trang nhé!`); return; }
+            if (state.targetedTickets < count) { notify(`Không đủ ${count} Vé Giới Hạn! Hãy nhận từ điểm danh ngày, Thành Tựu hoặc đổi Mảnh tại Trading Post!`); return; }
             state.targetedTickets -= count;
+        }
+
+        // Sau khi quay trên banner GFL2/Weapon -> kích hoạt GFL2 Theme ngay sau cutscene cho tới khi đổi banner!
+        if (ctx.def.id !== "griffin_legacy" && ctx.def.id !== "lunchbox") {
+            gachaPullThemeBanner = ctx.def.id;
         }
 
         isAnimating = true;
@@ -3011,7 +3027,7 @@
                 tpAchieveRingBar.innerHTML = `
                     <span>🏆 Thành Tựu Thệ Ước (Nâng 1 nhân vật MAX cấp hoặc quay ≥ 50 lượt · hiện ${state.totalPulls}/50): <strong>${achReady ? "ĐỦ ĐIỀU KIỆN!" : "Chưa mở khóa"}</strong></span>
                     <button type="button" class="g-btn ${achReady ? "claim-260" : ""}" id="btnClaimAchieveRing" ${achReady ? "" : "disabled"}>
-                        ${achReady ? "💍 Nhận +1 Nhẫn Miễn Phí" : "Chưa đạt"}
+                        ${achReady ? `${oathRingSvg(14)} Nhận +1 Nhẫn Miễn Phí` : "Chưa đạt"}
                     </button>
                 `;
                 const aBtn = document.getElementById("btnClaimAchieveRing");
@@ -3022,7 +3038,7 @@
                         state.covenantRings = (state.covenantRings || 0) + 1;
                         saveState(); renderHud(); renderTradingPost();
                         playLunchboxSfx("lb_collect");
-                        notify("💍 Đã nhận thưởng Thành Tựu: +1 Nhẫn Thệ Ước! Mở Hồ Sơ nhân vật MAX cấp để trao nhẫn!");
+                        notify("✨ Đã nhận thưởng Thành Tựu: +1 Nhẫn Thệ Ước! Mở Hồ Sơ nhân vật MAX cấp để trao nhẫn!");
                     });
                 }
             } else {
@@ -3033,7 +3049,7 @@
             { key: "targeted50", icon: "targeted", title: "+1 Vé Giới Hạn", desc: "Giảm 50% · Banner Giới Hạn", cost: 15, limit: 5 },
             { key: "standard50", icon: "standard", title: "+1 Vé Thường", desc: "Banner Standard · Mốc 260", cost: 10, limit: 5 },
             { key: "lunchbox50", icon: "lunchbox", title: "+1 Lunchbox", desc: "Gói 5 lá Fallout · Pity 40", cost: 25, limit: 2 },
-            { key: "dummyCore50", icon: "gfl1_dummy_core", title: "+15 Dummy Core", desc: "Nâng Dummy Link GFL1 (x1–x5)", cost: 6, limit: 5 },
+            { key: "dummyCore50", icon: "gfl1_dummy_core", title: "+5 Dummy Core", desc: "Giới hạn 5 Core / ngày · Nâng Dummy Link x1–x5", cost: 15, limit: 1 },
         ];
         tpDailyGrid.innerHTML = dailyItems.map((it) => {
             const bought = state.dailyShopBought[it.key] || 0;
@@ -3053,18 +3069,22 @@
             `;
         }).join("");
 
+        const papOwn = state.ownedDolls["gfl2_papasha"] || 0;
+        const papObj = dollById["gfl2_papasha"];
+        const papLvlTxt = (papObj && papOwn > 0) ? `Đang có ${formatDollLevel(papObj, true)}` : "Chưa sở hữu";
         const permItems = [
             { key: "perm_targeted", icon: "targeted", title: "+1 Vé Giới Hạn", desc: "Targeted Access Permission", cost: 30 },
             { key: "perm_standard", icon: "standard", title: "+1 Vé Thường", desc: "Access Permission", cost: 20 },
-            { key: "perm_ring", emoji: "💍", title: "Nhẫn Thệ Ước", desc: `Trao cho nhân vật MAX cấp (V6 / x5 / MLB) · Đang có: ${state.covenantRings || 0}`, cost: 150 },
+            { key: "perm_papasha", badgeHtml: `<span style="font-size:15px;">🚩</span>`, title: "Papasha (Quỹ Trung Đội)", desc: `Phần thưởng độc quyền Quỹ Trung Đội · ${papLvlTxt}`, cost: 180, accent: "#fb923c" },
+            { key: "perm_ring", badgeHtml: oathRingSvg(16), title: "Nhẫn Thệ Ước", desc: `Trao cho nhân vật MAX cấp (V6 / x5 / MLB) · Đang có: ${state.covenantRings || 0}`, cost: 150, accent: "#f472b6" },
             { key: "perm_doll5", icon: "doll_selector", title: "Nhân Vật 5★ Tự Chọn", desc: "Chọn thẳng T-Doll 5★ / bản sao", cost: 300 },
             { key: "perm_weap5", icon: "weapon_selector", title: "Vũ Khí 5★ Tự Chọn", desc: "Chọn thẳng vũ khí 5★ / bản sao", cost: 300 },
         ];
         tpPermGrid.innerHTML = permItems.map((it) => {
             const dis = state.cores < it.cost;
-            const badgeIco = it.emoji ? `<span style="font-size:16px;">${it.emoji}</span>` : ico(it.icon);
+            const badgeIco = it.badgeHtml ? it.badgeHtml : ico(it.icon);
             return `
-                <div class="tp-card perm" ${it.key === "perm_ring" ? 'style="border-top-color:#f472b6;"' : ""}>
+                <div class="tp-card perm" ${it.accent ? `style="border-top-color:${it.accent};"` : ""}>
                     <div class="tp-card-head">
                         <div class="tp-card-title">${badgeIco} ${it.title}</div>
                         <span class="tp-limit" style="color:#fde68a; border-color:rgba(245,158,11,0.45); background:rgba(245,158,11,0.10);">∞</span>
@@ -3090,7 +3110,65 @@
     setInterval(updateMidnightCountdown, 1000);
     updateMidnightCountdown();
 
-    // === SUB-TAB 3: XƯỞNG CHẾ TẠO GFL1 (ICON GAME THẬT + ĐẾM NGƯỢC LIVE 1s + CHẶN DORO) ===
+    // === SUB-TAB 3: XƯỞNG CHẾ TẠO DOLL (TỰ HỒI +15/PHÚT · CHẾ TẠO THƯỜNG & HẠNG NẶNG · CÀY CORE & PAPASHA) ===
+    const PROD_RES_CAP = 9999;
+    const PROD_REGEN_PER_MIN = 15; // +15 mỗi phút (~1 tài nguyên / 4 giây, trần 9999)
+    const PROD_MS_PER_UNIT = Math.round(60000 / PROD_REGEN_PER_MIN);
+
+    function addProdResources(amount, silent = false) {
+        const add = Math.max(0, Math.floor(Number(amount) || 0));
+        if (!add) return false;
+        let changed = false;
+        ["mp", "am", "ra", "pa"].forEach((k) => {
+            const cur = Number(state.prodRes[k] || 0);
+            const next = Math.min(PROD_RES_CAP, cur + add);
+            if (next !== cur) {
+                state.prodRes[k] = next;
+                changed = true;
+            }
+        });
+        if (changed && !silent) {
+            saveState();
+            if (activeGachaSub === "prod") renderProduction();
+        }
+        return changed;
+    }
+
+    function tickProdRegen(silent = true) {
+        const now = Date.now();
+        const last = Number(state.prodLastTickMs || now);
+        const elapsedMs = Math.max(0, now - last);
+        const gained = Math.floor(elapsedMs / PROD_MS_PER_UNIT);
+        if (gained <= 0) return 0;
+        const atCap = ["mp", "am", "ra", "pa"].every((k) => Number(state.prodRes[k] || 0) >= PROD_RES_CAP);
+        state.prodLastTickMs = atCap ? now : (last + gained * PROD_MS_PER_UNIT);
+        if (!atCap) {
+            addProdResources(gained, true);
+        }
+        saveState();
+        if (!silent && activeGachaSub === "prod") {
+            prodStockMP.textContent = String(state.prodRes.mp);
+            prodStockAM.textContent = String(state.prodRes.am);
+            prodStockRA.textContent = String(state.prodRes.ra);
+            prodStockPA.textContent = String(state.prodRes.pa);
+        }
+        return atCap ? 0 : gained;
+    }
+
+    function calcGfl1DupeScrapStats() {
+        let dupesCount = 0;
+        let coreGain = 0;
+        DOLL_ROSTER.forEach((d) => {
+            if (d.game_version !== "GFL1") return;
+            const cnt = Number(state.dollDupes[d.id] || 0);
+            if (cnt > 0) {
+                dupesCount += cnt;
+                coreGain += cnt * (d.rarity === 5 ? 5 : 2);
+            }
+        });
+        return { dupesCount, coreGain };
+    }
+
     function parseProdSec(ts) {
         const parts = String(ts || "03:50:00").split(":").map(Number);
         if (parts.length !== 3) return 13800;
@@ -3104,31 +3182,88 @@
         return `${hh}:${mm}:${ss}`;
     }
 
-    function classifyRecipe(mp, am, ra, pa) {
+    function classifyRecipe(mp, am, ra, pa, isHeavy = false) {
+        if (isHeavy) {
+            if (mp >= 3500 && ra >= 3500) {
+                return { classes: ["SG", "MG"], label: "Chế Tạo Hạng Nặng · Chuyên SG / MG 5★ (45% 5★ · Cơ hội Papasha Độc Quyền)" };
+            }
+            return { classes: ["SG", "MG", "AR", "SMG"], label: "Chế Tạo Hạng Nặng · 45% 5★ (SG/MG Hiếm & Papasha Độc Quyền · Cày Dummy Core)" };
+        }
         const total = mp + am + ra + pa;
         if (total <= 920) return { classes: ["HG"], label: "HG (Súng lục · Thời gian ~00:50 – 01:10)" };
-        if (mp >= 550 && am >= 550 && pa >= 300) return { classes: ["MG", "SG"], label: "MG / SG Heavy (Hạng nặng · Thời gian ~06:10 – 08:15)" };
+        if (mp >= 550 && am >= 550 && pa >= 300) return { classes: ["MG", "SG"], label: "MG / SG (Hạng nặng · Thời gian ~06:10 – 08:15)" };
         if (mp >= 380 && ra >= 380 && am <= 250) return { classes: ["RF"], label: "RF (Súng trường & Bắn tỉa · Thời gian ~04:20 – 04:55)" };
         return { classes: ["AR", "SMG"], label: "SMG / AR (Tiểu liên & Tấn công · Thời gian ~02:15 – 04:09)" };
     }
 
+    function syncProdModeUi(resetInputs = false) {
+        const isHeavy = state.prodMode === "heavy";
+        if (prodPanelRoot) prodPanelRoot.classList.toggle("heavy-mode", isHeavy);
+        if (prodModeSwitch) {
+            prodModeSwitch.querySelectorAll("[data-prod-mode]").forEach((b) => {
+                b.classList.toggle("active", b.dataset.prodMode === state.prodMode);
+            });
+        }
+        const minV = isHeavy ? 1000 : 30;
+        const maxV = isHeavy ? 9999 : 999;
+        [prodInMP, prodInAM, prodInRA, prodInPA].forEach((el) => {
+            if (!el) return;
+            el.min = String(minV);
+            el.max = String(maxV);
+        });
+        if (resetInputs) {
+            if (isHeavy) {
+                prodInMP.value = "2000"; prodInAM.value = "2000"; prodInRA.value = "2000"; prodInPA.value = "2000";
+            } else {
+                prodInMP.value = "404"; prodInAM.value = "404"; prodInRA.value = "404"; prodInPA.value = "230";
+            }
+        }
+        if (prodRecipesRow) {
+            if (isHeavy) {
+                prodRecipesRow.innerHTML = `
+                    <span style="font-family:var(--font-mono); font-size:11px; color:#fdba74; font-weight:700;">CÔNG THỨC HẠNG NẶNG:</span>
+                    <button type="button" class="prod-recipe-btn" data-recipe="2000,2000,2000,2000">🔥 Chuẩn Hạng Nặng · Papasha (2000×4)</button>
+                    <button type="button" class="prod-recipe-btn" data-recipe="4000,2000,4000,2000">🛡️ SG / MG 5★ Hiếm (4000/2000/4000/2000)</button>
+                    <button type="button" class="prod-recipe-btn" data-recipe="6000,2000,6000,4000">💥 Max Heavy SG (6000/2000/6000/4000)</button>
+                `;
+            } else {
+                prodRecipesRow.innerHTML = `
+                    <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); font-weight:700;">CÔNG THỨC:</span>
+                    <button type="button" class="prod-recipe-btn" data-recipe="130,130,130,130">HG (130×4)</button>
+                    <button type="button" class="prod-recipe-btn" data-recipe="404,404,404,230">SMG / AR (404/404/404/230)</button>
+                    <button type="button" class="prod-recipe-btn" data-recipe="400,130,400,230">RF (400/130/400/230)</button>
+                    <button type="button" class="prod-recipe-btn" data-recipe="600,600,100,400">MG / SG (600/600/100/400)</button>
+                `;
+            }
+        }
+        updateProdForecast();
+    }
+
     function updateProdForecast() {
-        const mp = Math.max(30, Math.min(999, Number(prodInMP.value) || 30));
-        const am = Math.max(30, Math.min(999, Number(prodInAM.value) || 30));
-        const ra = Math.max(30, Math.min(999, Number(prodInRA.value) || 30));
-        const pa = Math.max(30, Math.min(999, Number(prodInPA.value) || 30));
-        const info = classifyRecipe(mp, am, ra, pa);
+        const isHeavy = state.prodMode === "heavy";
+        const minV = isHeavy ? 1000 : 30;
+        const maxV = isHeavy ? 9999 : 999;
+        const mp = Math.max(minV, Math.min(maxV, Number(prodInMP.value) || minV));
+        const am = Math.max(minV, Math.min(maxV, Number(prodInAM.value) || minV));
+        const ra = Math.max(minV, Math.min(maxV, Number(prodInRA.value) || minV));
+        const pa = Math.max(minV, Math.min(maxV, Number(prodInPA.value) || minV));
+        const info = classifyRecipe(mp, am, ra, pa, isHeavy);
         prodForecastText.textContent = `Dự đoán bể rơi: ${info.label}`;
     }
 
     function renderProduction() {
+        tickProdRegen(true);
         prodStockMP.textContent = String(state.prodRes.mp);
         prodStockAM.textContent = String(state.prodRes.am);
         prodStockRA.textContent = String(state.prodRes.ra);
         prodStockPA.textContent = String(state.prodRes.pa);
         if (prodDummyCoreVal) prodDummyCoreVal.textContent = String(state.dummyCores);
-        if (prodBuyCoreBtn) prodBuyCoreBtn.disabled = state.cores < 8;
-        updateProdForecast();
+        if (prodScrapDupesBtn) {
+            const sc = calcGfl1DupeScrapStats();
+            prodScrapDupesBtn.disabled = sc.dupesCount === 0;
+            prodScrapDupesBtn.innerHTML = `${ico("gfl1_dummy_core", "sm")} Rã bản sao dư (${sc.dupesCount}${sc.coreGain ? ` ➔ +${sc.coreGain} Core` : ""})`;
+        }
+        syncProdModeUi(false);
 
         const activeCount = state.prodBays.filter(Boolean).length;
         prodQuickAllBtn.style.display = activeCount > 1 ? "inline-flex" : "none";
@@ -3147,13 +3282,14 @@
                 `;
             }
             const remSec = Math.max(0, Math.ceil((bay.endMs - nowMs) / 1000));
-            const btnLbl = remSec > 0 ? "Phiếu Tăng Tốc" : "Nhận T-Doll Ngay";
+            const btnLbl = remSec > 0 ? "Phiếu Tăng Tốc" : "Nhận Doll Ngay";
+            const heavyTag = bay.isHeavy ? " · 🔥 HẠNG NẶNG" : "";
             return `
                 <div class="prod-bay active">
                     <div>
-                        <div style="font-family:var(--font-mono); font-size:10.5px; color:#eab308; font-weight:700;">BUỒNG #0${idx + 1} · HẠNG ${esc(bay.wclass)} · CÔNG THỨC ${esc(bay.recipeStr)}</div>
+                        <div style="font-family:var(--font-mono); font-size:10.5px; color:${bay.isHeavy ? "#fb923c" : "#eab308"}; font-weight:700;">BUỒNG #0${idx + 1} · HẠNG ${esc(bay.wclass)}${heavyTag} · ${esc(bay.recipeStr)}</div>
                         <div class="prod-timer" data-bay-timer="${idx}">${formatHMS(remSec)}</div>
-                        <div class="prod-bay-meta">Khung giờ chuẩn GFL1: <strong>${esc(bay.prodTime)}</strong></div>
+                        <div class="prod-bay-meta">Thời gian sản xuất: <strong>${esc(bay.prodTime)}</strong></div>
                     </div>
                     <button type="button" class="prod-quick-btn" data-bay-finish="${idx}">${ico("gfl1_quickprod", "sm")} <span data-bay-btnlbl="${idx}">${btnLbl}</span></button>
                 </div>
@@ -3162,6 +3298,7 @@
     }
 
     setInterval(() => {
+        tickProdRegen(false);
         if (activeGachaSub !== "prod") return;
         const nowMs = Date.now();
         state.prodBays.forEach((bay, idx) => {
@@ -3171,32 +3308,56 @@
             if (el) el.textContent = formatHMS(remSec);
             if (remSec === 0) {
                 const lbl = prodBaysGrid.querySelector(`[data-bay-btnlbl="${idx}"]`);
-                if (lbl && lbl.textContent !== "Nhận T-Doll Ngay") lbl.textContent = "Nhận T-Doll Ngay";
+                if (lbl && lbl.textContent !== "Nhận Doll Ngay") lbl.textContent = "Nhận Doll Ngay";
             }
         });
     }, 1000);
 
     function startGfl1Production() {
+        tickProdRegen(true);
         const slotIdx = state.prodBays.findIndex((b) => !b);
         if (slotIdx < 0) { notify("Cả 4 buồng chế tạo đều đang chạy! Hãy bấm 'Phiếu Tăng Tốc' để mở ra nhé!"); return; }
-        const mp = Math.max(30, Math.min(999, Number(prodInMP.value) || 30));
-        const am = Math.max(30, Math.min(999, Number(prodInAM.value) || 30));
-        const ra = Math.max(30, Math.min(999, Number(prodInRA.value) || 30));
-        const pa = Math.max(30, Math.min(999, Number(prodInPA.value) || 30));
+        const isHeavy = state.prodMode === "heavy";
+        const minV = isHeavy ? 1000 : 30;
+        const maxV = isHeavy ? 9999 : 999;
+        const mp = Math.max(minV, Math.min(maxV, Number(prodInMP.value) || minV));
+        const am = Math.max(minV, Math.min(maxV, Number(prodInAM.value) || minV));
+        const ra = Math.max(minV, Math.min(maxV, Number(prodInRA.value) || minV));
+        const pa = Math.max(minV, Math.min(maxV, Number(prodInPA.value) || minV));
         if (state.prodRes.mp < mp || state.prodRes.am < am || state.prodRes.ra < ra || state.prodRes.pa < pa) {
-            notify("Không đủ tài nguyên xưởng! Bấm 'Tiếp tế hậu cần' để nạp đầy nhé!");
+            notify("Không đủ tài nguyên xưởng! Chờ tự hồi (+15/phút) hoặc đọc Truyện / nhận Thành Tựu để bổ sung tài nguyên!");
             return;
         }
         state.prodRes.mp -= mp; state.prodRes.am -= am; state.prodRes.ra -= ra; state.prodRes.pa -= pa;
 
-        const clsInfo = classifyRecipe(mp, am, ra, pa);
-        const r5Prob = (mp + am + ra + pa >= 1500) ? 0.22 : 0.14;
-        const wantRarity = Math.random() < r5Prob ? 5 : 4;
-        // Lọc 100% T-Doll quân sự chính chủ (KHÔNG BAO GIỜ rơi nhân vật khách mời special_guest như Doro!)
-        let pool = militaryDollRoster.filter((d) => clsInfo.classes.includes(d.wclass) && d.rarity === wantRarity);
-        if (!pool.length) pool = militaryDollRoster.filter((d) => clsInfo.classes.includes(d.wclass));
-        if (!pool.length) pool = militaryDollRoster;
-        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        let chosen = null;
+        if (isHeavy) {
+            // Chế Tạo Hạng Nặng: 45% nổ 5★ (35% Papasha Độc Quyền + 65% SG/MG 5★ hiếm), 55% 4★ ưu tiên SG/MG & GFL1 cày Dummy Core!
+            const is5 = Math.random() < 0.45;
+            const papashaObj = dollById["gfl2_papasha"] || null;
+            if (is5) {
+                if (papashaObj && Math.random() < 0.35) {
+                    chosen = papashaObj;
+                } else {
+                    let sgMg5 = militaryDollRoster.filter((d) => (d.wclass === "SG" || d.wclass === "MG") && d.rarity === 5);
+                    if (!sgMg5.length) sgMg5 = militaryDollRoster.filter((d) => d.rarity === 5);
+                    chosen = sgMg5[Math.floor(Math.random() * sgMg5.length)];
+                }
+            } else {
+                let h4 = militaryDollRoster.filter((d) => (d.wclass === "SG" || d.wclass === "MG" || d.game_version === "GFL1") && d.rarity === 4);
+                if (!h4.length) h4 = militaryDollRoster.filter((d) => d.rarity === 4);
+                chosen = h4[Math.floor(Math.random() * h4.length)];
+            }
+        } else {
+            const clsInfo = classifyRecipe(mp, am, ra, pa, false);
+            const r5Prob = (mp + am + ra + pa >= 1500) ? 0.20 : 0.14;
+            const wantRarity = Math.random() < r5Prob ? 5 : 4;
+            // Chế Tạo Thường: T-Doll quân sự chính chủ (KHÔNG rơi Doro khách mời; Papasha dành riêng cho Hạng Nặng & Quỹ Trung Đội!)
+            let pool = militaryDollRoster.filter((d) => d.id !== "gfl2_papasha" && clsInfo.classes.includes(d.wclass) && d.rarity === wantRarity);
+            if (!pool.length) pool = militaryDollRoster.filter((d) => d.id !== "gfl2_papasha" && clsInfo.classes.includes(d.wclass));
+            if (!pool.length) pool = militaryDollRoster.filter((d) => d.id !== "gfl2_papasha");
+            chosen = pool[Math.floor(Math.random() * pool.length)];
+        }
 
         const durSec = parseProdSec(chosen.prod_time);
         state.prodBays[slotIdx] = {
@@ -3204,12 +3365,13 @@
             wclass: chosen.wclass,
             prodTime: chosen.prod_time || "03:50:00",
             recipeStr: `${mp}/${am}/${ra}/${pa}`,
+            isHeavy,
             endMs: Date.now() + durSec * 1000,
         };
         saveState();
         renderProduction();
         playSfx("gfl1");
-        notify(`Buồng #0${slotIdx + 1} bắt đầu chế tạo! Khung giờ GFL1: ${chosen.prod_time}`);
+        notify(`Buồng #0${slotIdx + 1} bắt đầu ${isHeavy ? "Chế Tạo Hạng Nặng" : "chế tạo"}! Thời gian: ${chosen.prod_time}`);
     }
 
     function finishProdBays(indices) {
@@ -3222,7 +3384,7 @@
             const d = dollById[bay.dollId];
             if (d) {
                 const res = grantDoll(d, false, false);
-                recordPullHistory("Xưởng GFL1", res, `Giờ ${bay.prodTime}`);
+                recordPullHistory(bay.isHeavy ? "Xưởng Hạng Nặng" : "Xưởng Chế Tạo Doll", res, `Giờ ${bay.prodTime}`);
                 reveals.push(res);
             }
         });
@@ -3398,16 +3560,22 @@
             : (oathRec ? ` <span class="oath-ring-pill">${oathRingSvg(12)}THỆ ƯỚC</span>` : "");
 
         const headerKicker = isDorothyForm
-            ? `✨ PILGRIM MIRACLE (1%) · ★★★★★ · ${esc(dorothyProf.subtitle)}`
+            ? `✨ PILGRIM · ★★★★★ · ${esc(dorothyProf.subtitle)}`
             : `HỒ SƠ NHÂN VẬT · ${starsText(d.rarity)} · ${esc(d.game_version)} · ${esc(d.wclass)} ${owned ? `· ${esc(formatDollLevel(d, true))}` : ""}`;
+        const showAlias = Boolean(d.gfl1_name && d.gfl1_name.trim().toLowerCase() !== String(d.name || "").trim().toLowerCase());
         const headerTitleHtml = isDorothyForm
             ? `${esc(dorothyProf.title)}${displayNick}`
-            : `${esc(d.name)} ${d.gfl1_name ? `<span style="font-size:14px; color:var(--text-soft); font-weight:500;">(${esc(d.gfl1_name)})</span>` : ""}${displayNick}`;
+            : `${esc(d.name)}${showAlias ? ` <span style="font-size:14px; color:var(--text-soft); font-weight:500;">(${esc(d.gfl1_name)})</span>` : ""}${displayNick}`;
         const toggleDorothyHtml = canToggleDorothy
-            ? `<button type="button" class="dorothy-toggle-btn" id="btnToggleDorothyForm" title="Chuyển đổi tự do giữa Doro Meme và ✨ Nữ Thần Dorothy (NIKKE)">🔄 Doro ⇄ ✨ Dorothy</button>`
+            ? `<button type="button" class="dorothy-toggle-btn" id="btnToggleDorothyForm" title="Chuyển đổi giữa Doro và ✨ Dorothy">🔄 Doro ⇄ ✨ Dorothy</button>`
             : "";
         const weaponLine = isDorothyForm ? dorothyProf.weaponTitle : (d.weapon_title || d.gfl1_name || d.name);
         const roleLine = isDorothyForm ? dorothyProf.roleNote : (d.role_note || "");
+        const thirdMetaChipHtml = isDorothyForm
+            ? `<span class="meta-chip"><strong>Trận doanh:</strong> Eden · Inherit</span>`
+            : (d.game_version === "GFL1"
+                ? `<span class="meta-chip"><strong>Giờ GFL1:</strong> ${esc(d.prod_time || "—")}</span>`
+                : "");
 
         dollDialog.classList.toggle("dorothy-pilgrim", isDorothyForm);
         dollDialog.style.setProperty("--rarity-color", (oathRec || isDorothyForm) ? "#f472b6" : rColor);
@@ -3433,10 +3601,10 @@
                             <img src="${esc(mainArtUrl)}" alt="${esc(isDorothyForm ? "Dorothy (NIKKE)" : d.name)}" referrerpolicy="no-referrer">
                         </div>
                         <div class="doll-chibi-card">
-                            <div class="doll-chibi-stage" id="dollModalChibiStage" title="Bấm vào bé Chibi để nhảy &amp; nghe lời chào!">
+                            <div class="doll-chibi-stage" id="dollModalChibiStage" title="Chạm Chibi để tương tác">
                                 <img class="doll-chibi-img idle-anim" id="dollModalChibiImg" src="${esc(chibiUrl)}" alt="${esc(isDorothyForm ? "Dorothy Chibi" : d.name + " Chibi")}" referrerpolicy="no-referrer">
                             </div>
-                            <div class="doll-chibi-hint">${isDorothyForm ? "✨ Bấm Chibi Dorothy — Lobby Tap Voice!" : (greetVoice ? "🔊 Bấm bé Chibi để nhảy &amp; nghe chào!" : "Bấm bé Chibi để tương tác!")}</div>
+                            <div class="doll-chibi-hint">${isDorothyForm ? "✨ Chạm Dorothy" : (greetVoice ? "🔊 Chạm Chibi" : "✨ Chạm Chibi")}</div>
                             <div class="doll-chibi-bubble" id="dollModalChibiBubble">
                                 <button type="button" class="g-lang-toggle chibi-lang-corner" id="dollChibiLangToggle" data-lang="vi" title="Đổi phụ đề Tiếng Việt / Tiếng Anh">[VI/EN]</button>
                                 <span id="dollChibiBubbleText">"${esc(greetVi)}"</span>
@@ -3447,7 +3615,7 @@
                         <div class="modal-meta-strip">
                             <span class="meta-chip"><strong>Hạng:</strong> ${isDorothyForm ? "★★★★★ PILGRIM" : starsText(d.rarity)}</span>
                             <span class="meta-chip"><strong>Lớp:</strong> ${isDorothyForm ? "AR · Burst I" : esc(d.wclass)}</span>
-                            <span class="meta-chip"><strong>${isDorothyForm ? "Trận doanh" : "Giờ GFL1"}:</strong> ${isDorothyForm ? "Eden · Inherit" : esc(d.prod_time || "—")}</span>
+                            ${thirdMetaChipHtml}
                             <span class="meta-chip"><strong>Sở hữu:</strong> ${owned ? `x${owned}` : "Chưa có"}</span>
                         </div>
                         ${upgPanelHtml}
@@ -3463,7 +3631,7 @@
                             <button type="button" class="g-lang-toggle doll-quote-lang-corner" id="dollModalLangToggle" data-lang="vi" title="Đổi Tiếng Việt / Tiếng Anh">[VI/EN]</button>
                             <p id="dollModalQuoteText" style="margin:0 0 10px; font-style:italic; font-size:14px; color:#f1f5f9; line-height:1.6;">"${esc(qPair.vi)}"</p>
                             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                                ${hasVoice ? `<button type="button" class="g-btn accent" id="dollModalVoiceBtn">🔊 ${isDorothyForm ? "Phát giọng Recruited" : "Phát giọng nói"}</button>` : ""}
+                                ${hasVoice ? `<button type="button" class="g-btn accent" id="dollModalVoiceBtn">🔊 ${isDorothyForm ? "Nghe thoại" : "Phát giọng nói"}</button>` : ""}
                                 ${linkedW ? `<button type="button" class="g-btn" id="dollModalOpenWeapBtn">Hồ Sơ Súng: ${esc(linkedW.display_title)}</button>` : ""}
                             </div>
                         </div>
@@ -3652,7 +3820,7 @@
                     window.__elmoPlayTdollVoice(
                         activeVoiceUrl,
                         () => { vBtn.textContent = "🔊 Đang phát..."; },
-                        () => { vBtn.textContent = isDorothyForm ? "🔊 Phát giọng Recruited" : "🔊 Phát giọng nói"; }
+                        () => { vBtn.textContent = isDorothyForm ? "🔊 Nghe thoại" : "🔊 Phát giọng nói"; }
                     );
                 }
             });
@@ -3904,7 +4072,7 @@
         saveResetRescueCode.value = encodeSaveCode(state);
         if (mode === "soft") {
             saveResetConfirmTitle.textContent = "♻️ BƯỚC 2: XÁC NHẬN RESET VÉ, PITY & LỊCH SỬ (GIỮ SỔ SƯU TẦM)";
-            saveResetConfirmDesc.textContent = "Sẽ đặt lại toàn bộ Vé, Mảnh, Pity, Lịch sử quay và Xưởng GFL1 (tặng lại gói điểm danh ngày +10/+10/+2). Toàn bộ Nhân vật, Vũ khí, Cấp nâng, Nhẫn Thệ Ước & Đội hình được GIỮ NGUYÊN 100%!";
+            saveResetConfirmDesc.textContent = "Sẽ đặt lại toàn bộ Vé, Mảnh, Pity, Lịch sử quay và Xưởng Chế Tạo Doll (tặng lại gói điểm danh ngày +10/+10/+2). Toàn bộ Nhân vật, Vũ khí, Cấp nâng, Nhẫn Thệ Ước & Đội hình được GIỮ NGUYÊN 100%!";
         } else {
             saveResetConfirmTitle.textContent = "🔥 BƯỚC 2: XÁC NHẬN RESET SẠCH 100% (TẠO ACC MỚI TỪ CON SỐ 0)";
             saveResetConfirmDesc.textContent = "Sẽ XÓA TOÀN BỘ Sổ Sưu Tầm, Nhân vật, Vũ khí, Nhẫn Thệ Ước, Đội hình, Vé, Pity và Lịch sử quay để bắt đầu tài khoản mới tinh! Hãy copy Chuỗi Save Code Cứu Hộ bên dưới trước khi bấm Xác nhận.";
@@ -4021,7 +4189,7 @@
         filtered.sort((a, b) => (Number(b.owned) - Number(a.owned)) || (b.rarity - a.rarity));
 
         if (!filtered.length) {
-            dexGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>Chưa có mục phù hợp trong bộ lọc</h3><p>Hãy quay Procurement hoặc chế tạo tại Xưởng GFL1 nhé!</p></div>`;
+            dexGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>Chưa có mục phù hợp trong bộ lọc</h3><p>Hãy quay Chiêu Mộ hoặc chế tạo tại Xưởng Chế Tạo Doll nhé!</p></div>`;
             return;
         }
         dexGrid.innerHTML = filtered.map((e) => {
@@ -4077,10 +4245,24 @@
         return false;
     }
 
+    function isClassMatch(doll, weapon) {
+        if (!doll || !weapon) return false;
+        const wc = String(doll.wclass || "").trim().toUpperCase();
+        const cat = String(weapon.category || "").trim().toLowerCase();
+        if (wc === "HG") return cat === "pistol";
+        if (wc === "SMG") return cat === "smg";
+        if (wc === "SG") return cat === "shotgun";
+        if (wc === "AR") return cat === "rifle" || cat === "energy";
+        if (wc === "RF") return cat === "sniper" || cat === "energy";
+        if (wc === "MG") return cat === "heavy";
+        if (wc.includes("HẬU") || wc.includes("SUPPORT")) return cat === "pistol" || cat === "smg";
+        return false;
+    }
+
     function calcSquadSlotStats(slot) {
         const d = slot && slot.dollId ? dollById[slot.dollId] : null;
         const w = slot && slot.weaponId ? weaponById[Number(slot.weaponId)] : null;
-        if (!d) return { atk: 0, def: 0, tech: 0, power: 0, sigSync: false };
+        if (!d) return { atk: 0, def: 0, tech: 0, power: 0, sigSync: false, classSync: false };
         const dType = getDollUpgType(d);
         const dLvl = getDollLevel(d);
         const maxL = getDollMaxLevel(d);
@@ -4105,11 +4287,14 @@
             tech += Math.round(145 * wR * (1 + (wLvl - 1) * 0.14));
         }
         const sigSync = isSignatureMatch(d, w);
+        const classSync = !sigSync && isClassMatch(d, w);
         let power = Math.round(atk * 1.55 + def * 1.25 + tech * 1.35);
         if (sigSync) {
-            power = Math.round(power * 1.25);
+            power = Math.round(power * 1.75);
+        } else if (classSync) {
+            power = Math.round(power * 1.50);
         }
-        return { atk, def, tech, power, sigSync };
+        return { atk, def, tech, power, sigSync, classSync };
     }
 
     function renderSquad() {
@@ -4125,7 +4310,7 @@
         const slotStats = squad.map((sl) => {
             const st = calcSquadSlotStats(sl);
             totAtk += st.atk; totDef += st.def; totTech += st.tech; totPow += st.power;
-            if (st.sigSync) syncCnt += 1;
+            if (st.sigSync || st.classSync) syncCnt += 1;
             return st;
         });
 
@@ -4134,7 +4319,7 @@
             <div class="squad-stat-card"><span class="squad-stat-lbl">⚔️ TỔNG ATK</span><span class="squad-stat-val" style="color:#fb923c;">${totAtk.toLocaleString("vi-VN")}</span></div>
             <div class="squad-stat-card"><span class="squad-stat-lbl">🛡️ TỔNG DEF</span><span class="squad-stat-val" style="color:#38bdf8;">${totDef.toLocaleString("vi-VN")}</span></div>
             <div class="squad-stat-card"><span class="squad-stat-lbl">🔧 TỔNG TECH</span><span class="squad-stat-val" style="color:#34d399;">${totTech.toLocaleString("vi-VN")}</span></div>
-            <div class="squad-stat-card"><span class="squad-stat-lbl">★ SIGNATURE SYNC</span><span class="squad-stat-val" style="color:${syncCnt ? "#fde047" : "#64748b"};">${syncCnt} / 4</span></div>
+            <div class="squad-stat-card"><span class="squad-stat-lbl">👑 ĐỒNG BỘ VŨ KHÍ</span><span class="squad-stat-val" style="color:${syncCnt ? "#fde047" : "#64748b"};">${syncCnt} / 4</span></div>
         `;
 
         squadSlotsGrid.innerHTML = squad.map((sl, i) => {
@@ -4169,12 +4354,13 @@
                 </div>
             `;
 
+            const weapSyncTag = st.sigSync ? " · 👑 TRẤN +75%" : (st.classSync ? " · ★ ĐÚNG LỚP +50%" : "");
             const weapBoxHtml = w ? `
                 <div class="squad-weap-box" data-pick-weap="${i}" title="Bấm để đổi vũ khí trang bị">
                     <div class="squad-weap-thumb ${wDk}"><img src="${esc(wImg)}" alt="${esc(w.display_title)}" loading="lazy" referrerpolicy="no-referrer"></div>
                     <div class="squad-weap-info">
                         <div class="squad-weap-name">${esc(w.display_title)}</div>
-                        <div class="squad-weap-meta">${starsText(w._gRarity)} · R${getWeaponLevel(w.id)} ${st.sigSync ? "· ★ TRẤN PHÁI" : ""}</div>
+                        <div class="squad-weap-meta">${starsText(w._gRarity)} · R${getWeaponLevel(w.id)}${weapSyncTag}</div>
                     </div>
                 </div>
             ` : `
@@ -4188,11 +4374,13 @@
             `;
 
             const syncStripHtml = st.sigSync
-                ? `<div class="squad-sync-banner active">★ SIGNATURE SYNC (+25% POWER)</div>`
-                : `<div class="squad-sync-banner neutral">${d ? "• TRANG BỊ TIÊU CHUẨN" : "• VỊ TRÍ TRỐNG"}</div>`;
+                ? `<div class="squad-sync-banner active">👑 TRẤN PHÁI (+75% POWER)</div>`
+                : (st.classSync
+                    ? `<div class="squad-sync-banner class-sync">★ ĐÚNG CHUYÊN MÔN (+50% POWER)</div>`
+                    : `<div class="squad-sync-banner neutral">${d ? "• TRANG BỊ TIÊU CHUẨN" : "• VỊ TRÍ TRỐNG"}</div>`);
 
             return `
-                <div class="squad-slot ${st.sigSync ? "sig-sync" : ""} ${oathRec ? "oathed" : ""}">
+                <div class="squad-slot ${st.sigSync ? "sig-sync" : (st.classSync ? "class-sync" : "")} ${oathRec ? "oathed" : ""}">
                     <div class="squad-slot-head">
                         <span>VỊ TRÍ #0${i + 1}</span>
                         <span style="color:${st.power ? "#fde047" : "#64748b"}; font-weight:700;">⚡ ${st.power.toLocaleString("vi-VN")}</span>
@@ -4305,25 +4493,11 @@
             selected3dSlotIdx = -1;
         }
         const unitByCoord = {};
-        let activeCount = 0;
         squad.forEach((sl, slotIdx) => {
             if (!sl || !sl.dollId || !dollById[sl.dollId]) return;
-            activeCount += 1;
             const p = posList[slotIdx];
             unitByCoord[`${p.r},${p.c}`] = slotIdx;
         });
-
-        if (squad3dSelectionHint) {
-            if (activeCount === 0) {
-                squad3dSelectionHint.textContent = "Hãy xếp nhân vật vào Đội Hình (hoặc bấm ⚡ Tự xếp mạnh nhất) để triển khai Chibi 3D lên bàn cờ 4×4!";
-            } else if (selected3dSlotIdx >= 0) {
-                const sd = dollById[squad[selected3dSlotIdx].dollId];
-                const sName = (sd && sd.id === "doll_doro" && dorProf) ? "✨ Dorothy" : (sd ? sd.name : "");
-                squad3dSelectionHint.textContent = `🎯 Đang chọn ${sName} — Bấm ô A1–D4 bất kỳ để di chuyển/hoán đổi (hoặc bấm lại để nghe Greeting)!`;
-            } else {
-                squad3dSelectionHint.textContent = `Đội ${sqIdx + 1} (${activeCount}/4 Chibi) · Kéo-thả hoặc Bấm chọn Chibi ➔ Bấm ô A1–D4 để dàn trận · Bấm đúp nghe Greeting!`;
-            }
-        }
 
         const ROW_LBL = ["A", "B", "C", "D"];
         const cells = [];
@@ -4399,7 +4573,7 @@
             const list = DOLL_ROSTER.filter((d) => (state.ownedDolls[d.id] || 0) > 0 && (!q || `${d.name} ${d.gfl1_name || ""} ${d.wclass}`.toLowerCase().includes(q)));
             list.sort((a, b) => (b.rarity - a.rarity) || (getDollLevel(b) - getDollLevel(a)) || a.name.localeCompare(b.name));
             if (!list.length) {
-                squadPickerGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>Chưa có Nhân Vật nào được sở hữu</h3><p>Hãy quay tab Procurement hoặc chế tạo tại Xưởng GFL1 trước nhé!</p></div>`;
+                squadPickerGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>Chưa có Nhân Vật nào được sở hữu</h3><p>Hãy quay tab Chiêu Mộ hoặc chế tạo tại Xưởng Chế Tạo Doll trước nhé!</p></div>`;
                 return;
             }
             squadPickerGrid.innerHTML = list.map((d) => {
@@ -4418,11 +4592,12 @@
         }
 
         const slotDoll = dollById[sq[slotIdx].dollId];
-        squadPickerKicker.textContent = `ĐỘI ${state.activeSquadIdx + 1} · VŨ KHÍ CHO ${(slotDoll ? slotDoll.name : "").toUpperCase()}`;
-        squadPickerTitle.textContent = "CHỌN VŨ KHÍ TRANG BỊ (★ TRẤN PHÁI +25% POWER)";
+        squadPickerKicker.textContent = `ĐỘI ${state.activeSquadIdx + 1} · VŨ KHÍ CHO ${(slotDoll ? slotDoll.name : "").toUpperCase()} (${slotDoll ? slotDoll.wclass : ""})`;
+        squadPickerTitle.textContent = "CHỌN VŨ KHÍ TRANG BỊ (👑 TRẤN +75% · ★ ĐÚNG LỚP +50%)";
         const usedWids = new Set(sq.map((s, idx) => (idx === slotIdx ? 0 : Number(s.weaponId || 0))).filter(Boolean));
         const list = WEAPONS.filter((w) => (state.ownedWeapons[w.id] || 0) > 0 && (!q || `${w.display_title} ${w.tdoll_name || ""} ${w.category_label || ""}`.toLowerCase().includes(q)));
-        list.sort((a, b) => (Number(isSignatureMatch(slotDoll, b)) - Number(isSignatureMatch(slotDoll, a))) || (b._gRarity - a._gRarity) || (getWeaponLevel(b.id) - getWeaponLevel(a.id)));
+        const matchTier = (w) => (isSignatureMatch(slotDoll, w) ? 2 : (isClassMatch(slotDoll, w) ? 1 : 0));
+        list.sort((a, b) => (matchTier(b) - matchTier(a)) || (b._gRarity - a._gRarity) || (getWeaponLevel(b.id) - getWeaponLevel(a.id)));
         if (!list.length) {
             squadPickerGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>Chưa có Vũ Khí nào trong kho</h3><p>Hãy quay Banner Vũ Khí hoặc mở Vault-Tec Lunchbox để trang bị cho đội hình nhé!</p></div>`;
             return;
@@ -4430,14 +4605,19 @@
         squadPickerGrid.innerHTML = list.map((w) => {
             const used = usedWids.has(w.id);
             const sig = isSignatureMatch(slotDoll, w);
+            const clsOk = !sig && isClassMatch(slotDoll, w);
             const img = w.weapon_image_url || w.mod_cover_image_url || "";
             const dk = isDarkImgStage(w, img) ? "dark" : "";
+            const cardCls = sig ? "sig-pick" : (clsOk ? "class-pick" : "");
+            const metaColor = sig ? "#fde047" : (clsOk ? "#38bdf8" : "#94a3b8");
+            const bonusTag = sig ? " · 👑 TRẤN +75%" : (clsOk ? " · ★ ĐÚNG LỚP +50%" : "");
+            const btnTxt = used ? "Đang dùng ở ô khác" : (sig ? "👑 Trang bị Trấn (+75%)" : (clsOk ? "★ Đúng lớp (+50%)" : "Trang bị"));
             return `
-                <div class="sel5-card squad-picker-card ${sig ? "sig-pick" : ""} ${used ? "used-pick" : ""}">
+                <div class="sel5-card squad-picker-card ${cardCls} ${used ? "used-pick" : ""}">
                     <div class="sel5-img ${dk}"><img src="${esc(img)}" alt="${esc(w.display_title)}" loading="lazy" referrerpolicy="no-referrer"></div>
-                    <div class="sel5-name">${sig ? "★ " : ""}${esc(w.display_title)}</div>
-                    <div style="font-family:var(--font-mono); font-size:9.5px; color:${sig ? "#fde047" : "#38bdf8"};">${starsText(w._gRarity)} · R${getWeaponLevel(w.id)} ${sig ? "· TRẤN +25%" : ""}</div>
-                    <button type="button" class="sel5-claim" data-sq-pick-weap="${w.id}" ${used ? "disabled" : ""}>${used ? "Đang dùng ở ô khác" : (sig ? "★ Trang bị Trấn" : "Trang bị")}</button>
+                    <div class="sel5-name">${sig ? "👑 " : (clsOk ? "★ " : "")}${esc(w.display_title)}</div>
+                    <div style="font-family:var(--font-mono); font-size:9.5px; color:${metaColor};">${starsText(w._gRarity)} · R${getWeaponLevel(w.id)}${bonusTag}</div>
+                    <button type="button" class="sel5-claim" data-sq-pick-weap="${w.id}" ${used ? "disabled" : ""}>${btnTxt}</button>
                 </div>
             `;
         }).join("");
@@ -4452,12 +4632,10 @@
         const usedW = new Set();
         const nextSq = makeEmptySquad();
         top4.forEach((d, idx) => {
-            let pickW = ownedW.find((w) => !usedW.has(w.id) && isSignatureMatch(d, w));
-            if (!pickW) {
-                const availW = ownedW.filter((w) => !usedW.has(w.id));
-                availW.sort((a, b) => (b._gRarity - a._gRarity) || (getWeaponLevel(b.id) - getWeaponLevel(a.id)));
-                pickW = availW[0] || null;
-            }
+            const availW = ownedW.filter((w) => !usedW.has(w.id));
+            const tier = (w) => (isSignatureMatch(d, w) ? 2 : (isClassMatch(d, w) ? 1 : 0));
+            availW.sort((a, b) => (tier(b) - tier(a)) || (b._gRarity - a._gRarity) || (getWeaponLevel(b.id) - getWeaponLevel(a.id)));
+            const pickW = availW[0] || null;
             if (pickW) usedW.add(pickW.id);
             nextSq[idx] = { dollId: d.id, weaponId: pickW ? pickW.id : 0 };
         });
@@ -4465,10 +4643,10 @@
         saveState();
         renderSquad();
         playSfx("gfl2");
-        notify(`⚡ Đã tự động xếp Đội ${state.activeSquadIdx + 1} mạnh nhất từ Kho đang sở hữu!`);
+        notify(`⚡ Đã tự động xếp Đội ${state.activeSquadIdx + 1} mạnh nhất (ưu tiên Trấn +75% & Đúng lớp +50%)!`);
     }
 
-    // === MODAL ĐỔI 5★ TỰ CHỌN (300 MẢNH HOẶC MỐC 260 STANDARD: 9 DOLL HOẶC 6 WEAPON) ===
+    // === MODAL ĐỔI 5★ TỰ CHỌN (300 MẢNH HOẶC MỐC 260 STANDARD: 8 DOLL HOẶC 6 WEAPON) ===
     function renderCore5Selector() {
         const isFree260 = core5ClaimMode === "milestone260";
         const isDollPick = isFree260 ? (m260Tab !== "weapon") : (core5ClaimMode === "cores_doll");
@@ -4595,14 +4773,26 @@
     if (closeBannerInfoBtn) closeBannerInfoBtn.addEventListener("click", () => bannerInfoModal.classList.remove("open"));
     if (bannerInfoModal) bannerInfoModal.addEventListener("click", (e) => { if (e.target === bannerInfoModal) bannerInfoModal.classList.remove("open"); });
 
-    if (gBgmCycleBtn) {
-        gBgmCycleBtn.addEventListener("click", () => {
-            const order = ["shop_gacha", "gfl2", "gfl1"];
-            const nextIdx = (order.indexOf(gachaBgmPref) + 1) % order.length;
-            gachaBgmPref = order[nextIdx];
-            try { localStorage.setItem(BGM_PREF_KEY, gachaBgmPref); } catch (_) {}
-            syncBgmUiAndAudio();
-            notify(`Nhạc nền Gacha: ${BGM_LABELS[gachaBgmPref]}`);
+    const TGM_STORAGE_KEY = "elmo_tgm_enabled_v1";
+    let tgmEnabled = false;
+    try { tgmEnabled = localStorage.getItem(TGM_STORAGE_KEY) === "1"; } catch (_) {}
+    function applyTgmState(on) {
+        tgmEnabled = Boolean(on);
+        document.body.classList.toggle("elmo-tgm-on", tgmEnabled);
+        try { localStorage.setItem(TGM_STORAGE_KEY, tgmEnabled ? "1" : "0"); } catch (_) {}
+        return tgmEnabled;
+    }
+    applyTgmState(tgmEnabled);
+    window.__elmoToggleGodMode = function (forceState) {
+        const next = (typeof forceState === "boolean") ? forceState : !tgmEnabled;
+        return applyTgmState(next);
+    };
+    window.__elmoIsGodMode = function () { return tgmEnabled; };
+    if (gTgmLockBtn) {
+        gTgmLockBtn.addEventListener("click", () => {
+            applyTgmState(false);
+            playSfx("gfl2");
+            notify("🔒 Đã khóa ẩn bảng điều khiển God Mode (TGM)! Gõ 'tgm' ở ô tìm kiếm để mở lại khi cần.");
         });
     }
 
@@ -4631,15 +4821,19 @@
             }
             if (activeGachaSub === "dex") renderDex();
             if (activeGachaSub === "squad") renderSquad();
-            syncBgmUiAndAudio();
+            syncBgmUiAndAudio(true);
         });
     });
 
     function onSidebarBannerClick(e) {
         const btn = e.target.closest(".g-ban-item");
         if (!btn || isAnimating) return;
+        const prevBanner = state.selectedBanner;
         state.selectedBanner = btn.dataset.bannerId;
-        // Tự động khóa chế độ Video Cutscene khớp theo game của Banner (vẫn giữ nút chuyển tay cho người dùng)
+        // Chuyển sang banner khác -> reset GFL2 Theme sau quay để quay về ShopGacha (hoặc GFL1 X5 / Fallout)
+        if (state.selectedBanner !== prevBanner) {
+            gachaPullThemeBanner = null;
+        }
         if (state.selectedBanner === "griffin_legacy") {
             state.cutsceneMode = "gfl1";
         } else if (state.selectedBanner !== "lunchbox") {
@@ -4649,6 +4843,7 @@
         renderHud();
         renderStageBanner();
         renderArenaIdle();
+        syncBgmUiAndAudio(true);
         if (state.selectedBanner === "lunchbox") playLunchboxSfx("lb_beeps");
         else if (state.selectedBanner === "griffin_legacy") playSfx("gfl1");
         else playSfx("gfl2");
@@ -4659,6 +4854,7 @@
     if (gSeasonJumpSelect) {
         gSeasonJumpSelect.addEventListener("change", () => {
             if (isAnimating) return;
+            const prevBanner = state.selectedBanner;
             const val = gSeasonJumpSelect.value || "";
             if (val.startsWith("banner:")) {
                 const bid = val.slice(7);
@@ -4674,10 +4870,12 @@
                 }
                 state.cutsceneMode = state.selectedBanner === "griffin_legacy" ? "gfl1" : "gfl2";
             }
+            if (state.selectedBanner !== prevBanner) gachaPullThemeBanner = null;
             saveState();
             renderHud();
             renderStageBanner();
             renderArenaIdle();
+            syncBgmUiAndAudio(true);
             playSfx("gfl2");
         });
     }
@@ -4889,7 +5087,7 @@
             targeted50: { cost: 15, limit: 5, label: "+1 Vé Giới Hạn", sfx: "gfl2", fn: () => { state.targetedTickets += 1; } },
             standard50: { cost: 10, limit: 5, label: "+1 Vé Thường", sfx: "gfl2", fn: () => { state.standardTickets += 1; } },
             lunchbox50: { cost: 25, limit: 2, label: "+1 Hộp Lunchbox", sfx: "lb_collect", fn: () => { state.lunchboxes += 1; } },
-            dummyCore50: { cost: 6, limit: 5, label: "+15 Dummy Core GFL1", sfx: "gfl1", fn: () => { state.dummyCores += 15; } },
+            dummyCore50: { cost: 15, limit: 1, label: "+5 Dummy Core", sfx: "gfl1", fn: () => { state.dummyCores += 5; } },
         };
         const cfg = map[key];
         const bought = state.dailyShopBought[key] || 0;
@@ -4909,11 +5107,24 @@
         const key = btn.dataset.tpPerm;
         if (key === "perm_doll5") { openCore5Modal("cores_doll"); return; }
         if (key === "perm_weap5") { openCore5Modal("cores_weapon"); return; }
-        if (key === "perm_ring" && state.cores >= 150) {
+        if (key === "perm_papasha" && state.cores >= 180) {
+            const pap = dollById["gfl2_papasha"];
+            if (!pap) return;
+            if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+            state.cores -= 180;
+            const rev = grantDoll(pap, true, false);
+            recordPullHistory("Quỹ Trung Đội (Trading Post)", rev, "Độc Quyền Papasha");
+            saveState(); renderHud(); renderTradingPost();
+            if (activeGachaSub === "dex") renderDex();
+            if (window.__elmoAch) window.__elmoAch.record("shop_buy");
+            playSfx("gfl2");
+            notify("🚩 Đã chiêu mộ Papasha từ Quỹ Trung Đội (-180 Mảnh)!");
+            openFirstRevealShowcase([rev], () => {});
+        } else if (key === "perm_ring" && state.cores >= 150) {
             state.cores -= 150; state.covenantRings = (state.covenantRings || 0) + 1;
             saveState(); renderHud(); renderTradingPost(); playLunchboxSfx("lb_collect");
             if (window.__elmoAch) window.__elmoAch.record("shop_buy");
-            notify(`💍 Đã đổi 150 Mảnh lấy +1 Nhẫn Thệ Ước! (Hiện có: ${state.covenantRings} nhẫn)`);
+            notify(`✨ Đã đổi 150 Mảnh lấy +1 Nhẫn Thệ Ước! (Hiện có: ${state.covenantRings} nhẫn)`);
         } else if (key === "perm_targeted" && state.cores >= 30) {
             state.cores -= 30; state.targetedTickets += 1; saveState(); renderHud(); renderTradingPost(); playSfx("gfl2");
             if (window.__elmoAch) window.__elmoAch.record("shop_buy");
@@ -4925,33 +5136,49 @@
         }
     });
 
-    // Production GFL1 events
+    // Production events (Normal / Heavy + Rã bản sao GFL1 lấy Core)
     [prodInMP, prodInAM, prodInRA, prodInPA].forEach((el) => el.addEventListener("input", updateProdForecast));
-    prodRecipeBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
+    if (prodModeSwitch) {
+        prodModeSwitch.addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-prod-mode]");
+            if (!btn) return;
+            state.prodMode = btn.dataset.prodMode === "heavy" ? "heavy" : "normal";
+            saveState();
+            syncProdModeUi(true);
+            playSfx("gfl1");
+        });
+    }
+    if (prodRecipesRow) {
+        prodRecipesRow.addEventListener("click", (e) => {
+            const btn = e.target.closest(".prod-recipe-btn");
+            if (!btn) return;
             const [mp, am, ra, pa] = (btn.dataset.recipe || "404,404,404,230").split(",");
             prodInMP.value = mp; prodInAM.value = am; prodInRA.value = ra; prodInPA.value = pa;
             updateProdForecast();
             playSfx("gfl1");
         });
-    });
+    }
     prodStartBtn.addEventListener("click", startGfl1Production);
-    if (prodBuyCoreBtn) {
-        prodBuyCoreBtn.addEventListener("click", () => {
-            if (state.cores < 8) { notify("Cần 8 Mảnh Tái Cấu Trúc để đổi +15 Dummy Core!"); return; }
-            state.cores -= 8;
-            state.dummyCores += 15;
+    if (prodScrapDupesBtn) {
+        prodScrapDupesBtn.addEventListener("click", () => {
+            const sc = calcGfl1DupeScrapStats();
+            if (!sc.dupesCount) { notify("Chưa có bản sao Doll GFL1 dư để rã lấy Dummy Core!"); return; }
+            DOLL_ROSTER.forEach((d) => {
+                if (d.game_version === "GFL1" && (state.dollDupes[d.id] || 0) > 0) {
+                    state.dollDupes[d.id] = 0;
+                }
+            });
+            state.dummyCores += sc.coreGain;
             saveState(); renderHud(); renderProduction();
-            if (window.__elmoAch) window.__elmoAch.record("shop_buy");
             if (activeGachaSub === "shop") renderTradingPost();
             playSfx("gfl1");
-            notify("Xưởng GFL1: Đã đổi 8 Mảnh lấy +15 Dummy Core!");
+            notify(`♻️ Đã rã ${sc.dupesCount} bản sao Doll GFL1 dư ➔ +${sc.coreGain} Dummy Core!`);
         });
     }
     prodRefillBtn.addEventListener("click", () => {
-        state.prodRes.mp += 5000; state.prodRes.am += 5000; state.prodRes.ra += 5000; state.prodRes.pa += 5000;
-        saveState(); renderProduction(); playSfx("gfl1");
-        notify("Hậu cần Griffin đã tiếp tế +5000 mỗi loại tài nguyên xưởng!");
+        addProdResources(5000, false);
+        playSfx("gfl1");
+        notify("🛠️ TGM: Đã tiếp tế +5000 mỗi loại tài nguyên xưởng (Trần 9999)!");
     });
     prodQuickAllBtn.addEventListener("click", () => {
         const idxs = state.prodBays.map((b, i) => (b ? i : -1)).filter((i) => i >= 0);
@@ -5344,6 +5571,8 @@
         if (rew.cores) state.cores += Number(rew.cores) || 0;
         if (rew.dummyCores) state.dummyCores += Number(rew.dummyCores) || 0;
         if (rew.rings) state.covenantRings = (state.covenantRings || 0) + (Number(rew.rings) || 0);
+        // Thưởng thêm tài nguyên Xưởng Chế Tạo Doll khi nhận thưởng Thành Tựu!
+        addProdResources(150, true);
         saveState();
         renderHud();
         if (activeGachaSub === "shop") renderTradingPost();
@@ -5366,16 +5595,19 @@
         state.lnClaimedChapters[key] = true;
         state.targetedTickets += 10;
         state.lunchboxes += 1;
+        addProdResources(400, true);
         saveState();
         renderHud();
         if (activeGachaSub === "shop") renderTradingPost();
+        if (activeGachaSub === "prod") renderProduction();
         playLunchboxSfx("lb_collect");
         const titlePart = chapTitle ? ` — ${chapTitle}` : "";
-        notify(`🏆 Hoàn thành Chương ${key}${titlePart}! Thưởng nóng: +10 Vé Giới Hạn & +1 Vault-Tec Lunchbox!`);
+        notify(`🏆 Hoàn thành Chương ${key}${titlePart}! Thưởng nóng: +10 Vé Giới Hạn, +1 Lunchbox & +400×4 Tài nguyên Xưởng!`);
         return { granted: true, alreadyClaimed: false, targetedTickets: state.targetedTickets, lunchboxes: state.lunchboxes };
     };
 
     // Khởi tạo ban đầu
+    tickProdRegen(true);
     renderHud();
     renderStageBanner();
     renderArenaIdle();
