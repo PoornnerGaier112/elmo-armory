@@ -1,0 +1,44 @@
+========================================================================
+  ELMO GUN FACT // CHÍNH TRUYỆN LIGHT NOVEL — DANH SÁCH KHE MEDIA CHỜ
+========================================================================
+Chỉ huy chỉ cần thả file tuyển đúng tên vào các thư mục dưới đây rồi chạy lại
+`python build_ln_chapters.py` (sau đó `python render_web.py` và `python build_deploy.py`),
+giao diện Chính Truyện sẽ TỰ ĐỘNG phát hiện file thật (exists: true) và bật sáng 100%!
+
+--- 1. ẢNH CẢNH 16:9 (assets/ln/scenes/ · khuyến nghị 1280x720 JPG) ---
+  [ĐÃ CÓ]    assets/ln/scenes/red_zone.jpg                  | Khe Nứt Vùng Đỏ — Vùng Đỏ rực lửa & cơn bão không gian sập xuống tàu Elmo (Hồi 0.1)
+  [ĐÃ CÓ]    assets/ln/scenes/vault111_hill.jpg             | Đồi Vault 111 — Đỉnh đồi Vault 111 nơi tàu MBV Elmo đáp xuống nhìn toàn cảnh Sanctuary (Hồi 0.3, 1.11, 2.19...)
+  [ĐÃ CÓ]    assets/ln/scenes/sanctuary_hills.jpg           | Sanctuary Hills — Khu dân cư hoang tàn hậu chiến bên bờ suối & căn nhà tiền chiến (Hồi 0.4, 1.2–1.3)
+  [ĐÃ CÓ]    assets/ln/scenes/red_rocket.jpg                | Trạm Red Rocket — Trạm xăng Red Rocket cổ điển & hang chuột ngầm (Hồi 0.5, 2.13)
+  [ĐÃ CÓ]    assets/ln/scenes/concord_museum.jpg            | Bảo Tàng Tự Do Concord — Quảng trường thị trấn Concord, Bảo tàng Tự do & bộ giáp T-45 trên nóc nhà (Hồi 0.6–0.7)
+  [ĐÃ CÓ]    assets/ln/scenes/concord_sewer.jpg             | Cống Ngầm Concord — Đường cống ngầm tối mịt dưới lòng đất Concord — sào huyệt Deathclaw (Hồi 0.8)
+  [ĐÃ CÓ]    assets/ln/scenes/elmo_workshop_night.jpg       | Khoang Xưởng Tàu Elmo (Đêm) — Khoang kỹ thuật, khoang y tế & boong tàu MBV Elmo trong đêm tĩnh lặng (Hồi 0.2, 1.1, 1.12, 2.1, 2.9–2.12)
+  [ĐÃ CÓ]    assets/ln/scenes/robotics_disposal.jpg         | Robotics Disposal Ground — Bãi phế liệu robot tiền chiến nơi cỗ xe tăng 3 chân Prototype Sentry Bot ngủ yên (Hồi 1.4–1.6)
+  [ĐÃ CÓ]    assets/ln/scenes/usaf_olivia.jpg               | Trạm Vệ Tinh USAF Olivia — Đài chảo radar USAF Olivia & tầng hầm Phòng Intel chằng chịt bẫy mìn (Hồi 1.7–1.10)
+  [ĐÃ CÓ]    assets/ln/scenes/abernathy_farm.jpg            | Trang Trại Abernathy — Trang trại dựng quanh chân cột điện cao thế phía Tây Nam (Hồi 2.2)
+  [ĐÃ CÓ]    assets/ln/scenes/drumlin_carla.jpg             | Quán Ăn Drumlin & Ngã Ba Carla — Ngã ba bò thồ gặp thương nhân Carla, quán ăn Drumlin & rạp chiếu Starlight (Hồi 2.3–2.5)
+  [ĐÃ CÓ]    assets/ln/scenes/lexington_corvega.jpg         | Lexington & Pháo Đài Corvega — Thị trấn ma Lexington & Pháo đài nhà máy Corvega ngút khói lửa (Hồi 2.6–2.8, 2.14–2.18)
+
+--- 2. VIDEO CUTSCENE (assets/ln/video/ · MP4 16:9 < 25 MB) ---
+  [ĐÃ CÓ]    assets/ln/video/ln_ch0_elmo_crash.mp4          | Cutscene Mở Màn — Chiến Xa Elmo Lao Qua Khe Nứt Không Gian — Video cắt cảnh mở màn gắn đầu Hồi 0.1 (MP4 16:9)
+
+--- 3. NHẠC NỀN AMBIENT THEO CẢNH (assets/ln/bgm/ · MP3) ---
+  [ĐÃ CÓ]    assets/ln/bgm/gfl2_red_zone_alert.mp3          | Red Zone Alert (GFL2) — Nhạc căng thẳng Vùng Đỏ / bão không gian (Hồi 0.1)
+  [ĐÃ CÓ]    assets/ln/bgm/gfl2_elmo_night.mp3              | Elmo Night Ambient — Nhạc nền đêm yên tĩnh trong khoang xưởng & khoang y tế Elmo
+  [ĐÃ CÓ]    assets/ln/bgm/fo4_sanctuary.mp3                | Sanctuary Hills (FO4) — Nhạc nền hoài niệm Sanctuary Hills / Abernathy Farm / Red Rocket
+  [ĐÃ CÓ]    assets/ln/bgm/fo4_wasteland_explore.mp3        | Commonwealth Explore (FO4) — Nhạc hành quân khám phá Đồi Vault 111 / Robotics Disposal / Drumlin
+  [ĐÃ CÓ]    assets/ln/bgm/fo4_concord_combat.mp3           | Concord Combat (FO4) — Nhạc tác chiến kịch tính tại Concord & Cống ngầm Deathclaw
+  [ĐÃ CÓ]    assets/ln/bgm/fo4_olivia_stealth.mp3           | USAF Olivia Stealth (FO4) — Nhạc đột kích hầm tối Trạm vệ tinh USAF Olivia
+  [ĐÃ CÓ]    assets/ln/bgm/fo4_corvega_raid.mp3             | Corvega Fortress Raid (FO4) — Nhạc đánh chiếm Lexington & Pháo đài Corvega
+
+--- 4. VOICE CHIP / HOLOTAPE / SFX ICONIC (assets/ln/cues/ · MP3) ---
+  [ĐÃ CÓ]    assets/ln/cues/codsworth_greet.mp3             | 🔊 Giọng Codsworth — Quản gia Mister Handy (Codsworth)
+  [ĐÃ CÓ]    assets/ln/cues/holotape_hihoney.mp3            | ▶ Phát Holotape "Hi Honey!" (Nora (Holotape))
+  [ĐÃ CÓ]    assets/ln/cues/preston_concord.mp3             | 🔊 Giọng Preston Garvey — Dân quân Minutemen (Preston Garvey)
+  [ĐANG CHỜ] assets/ln/cues/power_armor_stomp.mp3           | 🔊 SFX Bộ Giáp Power Armor T-45 Cất Bước (Power Armor T-45)
+  [ĐÃ CÓ]    assets/ln/cues/deathclaw_roar.mp3              | 🔊 SFX Tiếng Gầm Deathclaw Dưới Cống Ngầm (Deathclaw)
+  [ĐANG CHỜ] assets/ln/cues/mama_murphy_sight.mp3           | 🔊 Giọng Mama Murphy — Lời Tiên Tri Thị Kiến (Mama Murphy)
+  [ĐANG CHỜ] assets/ln/cues/carla_greet.mp3                 | 🔊 Giọng Trashcan Carla — Thương nhân lưu động (Trashcan Carla)
+  [ĐÃ CÓ]    assets/ln/cues/doro_chirp.mp3                  | 🔊 Tiếng Kêu "Doro~ Dorororo~!" (Doro)
+
+Lưu ý: Không vượt quá 25 MB/file để luôn tương thích Cloudflare Pages & GitHub Pages.

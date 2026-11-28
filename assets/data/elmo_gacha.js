@@ -1,0 +1,5390 @@
+(function () {
+    const PAYLOAD = window.__ELMO_PAYLOAD || {};
+    const WEAPONS = PAYLOAD.weapons || [];
+    const SPEAKERS = PAYLOAD.speakers || {};
+    const UNIVERSE_LABELS = PAYLOAD.universeLabels || {};
+    const GACHA = PAYLOAD.gacha || {};
+    const FO4_POOL = GACHA.fo4Pool || [];
+    const DOLL_ROSTER = GACHA.dollRoster || [];
+    const BANNERS = GACHA.banners || [];
+    const ROTATIONS = GACHA.rotations || [];
+    const SELECTIVE_DOLL_IDS = GACHA.selectiveDollIds || [];
+    const STANDARD_DOLL_5_IDS = GACHA.standardDoll5Ids || [];
+    const STANDARD_WEAPON_5_IDS = GACHA.standardWeapon5Ids || [];
+    const SEASON_BANNERS = GACHA.seasonBanners || {};
+    const ERA_THEMES = GACHA.eraThemes || [];
+    const WEAPON_META = GACHA.weaponMeta || {};
+    const LUNCHBOX_IMG = GACHA.lunchboxImg || "assets/gacha_trash/vault_tec_lunchbox.png";
+    const ICONS = Object.assign({
+        targeted: "assets/icons/icon_targeted.png",
+        standard: "assets/icons/icon_standard.png",
+        piece: "assets/icons/icon_piece.png",
+        lunchbox: "assets/icons/icon_lunchbox.png",
+        doll_selector: "assets/icons/icon_doll_selector.png",
+        weapon_selector: "assets/icons/icon_weapon_selector.png",
+        gfl1_manpower: "assets/icons/gfl1_manpower.png",
+        gfl1_ammo: "assets/icons/gfl1_ammo.png",
+        gfl1_ration: "assets/icons/gfl1_ration.png",
+        gfl1_parts: "assets/icons/gfl1_parts.png",
+        gfl1_contract: "assets/icons/gfl1_contract.png",
+        gfl1_quickprod: "assets/icons/gfl1_quickprod.png",
+        gfl1_dummy_core: "assets/icons/gfl1_dummy_core.png",
+    }, GACHA.icons || {});
+    const VIDEOS = GACHA.videos || {
+        gfl1: "assets/gacha_vid/gfl1_pull.mp4",
+        gfl2_purple: "assets/gacha_vid/gfl2_purple.mp4",
+        gfl2_gold: "assets/gacha_vid/gfl2_gold.mp4",
+    };
+    const BGMS = GACHA.bgms || {
+        refitting: "assets/bgm/refitting_room.mp3",
+        shop_gacha: "assets/bgm/gfl2_shop_gacha.mp3",
+        gfl2: "assets/bgm/gfl2_gacha.mp3",
+        gfl1: "assets/bgm/gfl1_gacha.mp3",
+        fallout: "assets/bgm/fallout_shelter.mp3",
+    };
+    const ARMORY_PLAYLIST = (Array.isArray(GACHA.armoryPlaylist) && GACHA.armoryPlaylist.length) ? GACHA.armoryPlaylist : [
+        { id: "refitting_room", title: "Refitting Room", shortTitle: "Refitting Room", filename: "refitting_room.mp3", available: true },
+        { id: "armory_moon_bright", title: "Moon is Bright Tonight (Orchestra Ver.)", shortTitle: "Moon is Bright", filename: "armory_moon_bright.mp3", available: false },
+        { id: "armory_frontline_without_girls", title: "Frontline Without Girls", shortTitle: "Frontline w/o Girls", filename: "armory_frontline_without_girls.mp3", available: false },
+        { id: "armory_prometheus", title: "Prometheus", shortTitle: "Prometheus", filename: "armory_prometheus.mp3", available: false },
+        { id: "armory_clandestine_memory", title: "Clandestine Memory", shortTitle: "Clandestine Memory", filename: "armory_clandestine_memory.mp3", available: false },
+        { id: "armory_sparking_dream", title: "Sparking Dream", shortTitle: "Sparking Dream", filename: "armory_sparking_dream.mp3", available: false },
+    ];
+    const STORY_PLAYLIST = (Array.isArray(GACHA.storyPlaylist) && GACHA.storyPlaylist.length) ? GACHA.storyPlaylist : [
+        { id: "story_calm_your_story", title: "Your Story (BGM_RestRoom)", shortTitle: "Your Story", filename: "calm/your_story.mp3", available: true },
+        { id: "story_calm_zucchero_cafe", title: "Zucchero Café (Amidst Wings of Gray)", shortTitle: "Zucchero Café", filename: "calm/zucchero_cafe.mp3", available: true },
+        { id: "story_refitting", title: "Refitting Room (Calm)", shortTitle: "Refitting Room", filename: "refitting_room.mp3", available: true },
+    ];
+
+    const STORAGE_KEY = "elmo_gacha_state_v3";
+    const BGM_EN_KEY = "elmo_gacha_bgm_en_v1";
+    const BGM_VOL_KEY = "elmo_gacha_bgm_vol_v1";
+    const BGM_PREF_KEY = "elmo_gacha_bgm_pref_v1";
+    const ARMORY_BGM_KEY = "elmo_armory_bgm_track_v1";
+    const STORY_BGM_KEY = "elmo_story_bgm_track_v1";
+
+    const RARITY_COLOR = { 1: "#94a3b8", 2: "#34d399", 3: "#38bdf8", 4: "#a855f7", 5: "#f59e0b" };
+    const RARITY_NAME = {
+        1: "1★ Phế Liệu Đất Hoang",
+        2: "2★ Hàng Đại Trà 2077",
+        3: "3★ Tiêu Chuẩn Commonwealth",
+        4: "4★ Tinh Nhuệ",
+        5: "5★ Huyền Thoại",
+    };
+
+    function ico(key, cls = "") {
+        const src = ICONS[key] || ICONS.piece;
+        return `<img class="g-ico ${cls}" src="${src}" alt="">`;
+    }
+
+    const weaponById = {};
+    const weaponPool5 = [];
+    const weaponPool4 = [];
+    WEAPONS.forEach((w) => {
+        weaponById[w.id] = w;
+        const meta = WEAPON_META[String(w.id)] || { rarity: 4, elmo: false, lunchbox: true, eras: [] };
+        w._gRarity = meta.rarity;
+        w._gElmo = Boolean(meta.elmo);
+        w._gLunchbox = Boolean(meta.lunchbox);
+        w._gEras = meta.eras || [];
+        if (meta.rarity === 5) weaponPool5.push(w);
+        else weaponPool4.push(w);
+    });
+
+    const dollById = {};
+    const dollPool5 = [];
+    const dollPool4 = [];
+    DOLL_ROSTER.forEach((d) => {
+        dollById[d.id] = d;
+        if (d.rarity === 5) dollPool5.push(d);
+        else dollPool4.push(d);
+    });
+
+    const nonGuestDollPool4 = dollPool4.filter((d) => !d.special_guest && d.universe !== "nikke");
+    const militaryDollRoster = DOLL_ROSTER.filter((d) => !d.special_guest && d.universe !== "nikke");
+    const standardDolls5 = STANDARD_DOLL_5_IDS.map((id) => dollById[id]).filter((d) => d && !d.special_guest);
+    const standardWeapons5 = STANDARD_WEAPON_5_IDS.map((id) => weaponById[id]).filter(Boolean);
+    const gfl1Dolls5 = DOLL_ROSTER.filter((d) => d.game_version === "GFL1" && d.rarity === 5 && !d.special_guest);
+    const gfl1Dolls4 = DOLL_ROSTER.filter((d) => d.game_version === "GFL1" && d.rarity === 4 && !d.special_guest);
+
+    const fo4ByRarity = { 1: [], 2: [], 3: [] };
+    const fo4ById = {};
+    FO4_POOL.forEach((t) => {
+        fo4ById[t.id] = t;
+        if (fo4ByRarity[t.rarity]) fo4ByRarity[t.rarity].push(t);
+    });
+
+    function esc(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function oathRingSvg(size = 14) {
+        return `<span class="oath-ring-svg-wrap" aria-hidden="true"><svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="14.5" r="6.3" stroke="#fbbf24" stroke-width="2.4"/><circle cx="12" cy="14.5" r="6.3" stroke="#f9a8d4" stroke-width="1.1" stroke-dasharray="3 2"/><polygon points="12,2.5 16,6.8 12,9.2 8,6.8" fill="#fdf2f8" stroke="#f472b6" stroke-width="1.5" stroke-linejoin="round"/></svg></span>`;
+    }
+    function starsText(r) { return "★".repeat(Math.max(1, Math.min(5, r))); }
+    function shortName(str, maxLen = 16) {
+        const s = String(str || "").trim();
+        return s.length > maxLen ? `${s.slice(0, maxLen - 1)}…` : s;
+    }
+
+    function getQuotePair(obj, kind) {
+        if (!obj) return { vi: "", en: "" };
+        if (kind === "weapon") {
+            const vi = (obj.tdoll_voice_quote_vi || "").trim();
+            const en = (obj.tdoll_voice_quote || "").trim();
+            const fb = (obj.specs_excerpt || obj.display_title || "").trim();
+            return { vi: vi || en || fb, en: en || vi || fb };
+        }
+        const vi = (obj.voice_quote_vi || "").trim();
+        const en = (obj.voice_quote || "").trim();
+        const fb = `${obj.name || "T-Doll"} báo danh sẵn sàng tác chiến cùng Chỉ huy trên tàu Elmo!`;
+        return { vi: vi || en || fb, en: en || vi || fb };
+    }
+
+    function todayYMD() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function nowTimestampShort() {
+        const d = new Date();
+        const hh = String(d.getHours()).padStart(2, "0");
+        const mm = String(d.getMinutes()).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        const mo = String(d.getMonth() + 1).padStart(2, "0");
+        return `${hh}:${mm} ${dd}/${mo}`;
+    }
+
+    function getISOWeekInfo(offsetWeeks) {
+        const d = new Date();
+        d.setDate(d.getDate() + (offsetWeeks || 0) * 7);
+        const utc = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+        const dayNum = utc.getUTCDay() || 7;
+        utc.setUTCDate(utc.getUTCDate() + 4 - dayNum);
+        const yearStart = new Date(Date.UTC(utc.getUTCFullYear(), 0, 1));
+        const weekNo = Math.ceil((((utc - yearStart) / 86400000) + 1) / 7);
+        return { year: utc.getUTCFullYear(), week: weekNo, seed: utc.getUTCFullYear() * 100 + weekNo };
+    }
+
+    function seededShuffle(arr, seed) {
+        const copy = arr.slice();
+        let s = (seed >>> 0) || 1;
+        function nextRand() { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(nextRand() * (i + 1));
+            const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+    }
+
+    function isDarkImgStage(w, imgUrl) {
+        if (!imgUrl) return true;
+        if (imgUrl.startsWith("assets/gacha_trash/")) return true;
+        if (imgUrl.includes("vindicator_minigun") || imgUrl.includes("makeshift_pistol_32")) return true;
+        if (w && w.mod_cover_image_url && imgUrl === w.mod_cover_image_url) return true;
+        const clean = imgUrl.split("?")[0].split("/revision/")[0].toLowerCase();
+        if (!clean.endsWith(".png")) return false;
+        const hostMatch = /\/(fallout|metro2033|psychopass|metalgear|rust)\//i.test(imgUrl);
+        const uniMatch = w && ["fo1", "fo2", "fo3", "fnv", "metro", "mgsv", "rust", "psychopass"].includes(w.universe || "");
+        return hostMatch || uniMatch;
+    }
+
+    function notify(msg) { if (typeof window.__elmoShowToast === "function") window.__elmoShowToast(msg); }
+    function playSfx(u) { if (typeof window.__elmoPlaySfx === "function") window.__elmoPlaySfx(u); }
+    function playLunchboxSfx(k, volScale = 1.0) {
+        if (typeof window.__elmoPlayLunchboxSfx === "function") window.__elmoPlayLunchboxSfx(k, volScale);
+    }
+
+    // === STATE & LOCALSTORAGE + SAVE CODE ===
+    const defaultDailyShop = { targeted50: 0, standard50: 0, lunchbox50: 0, dummyCore50: 0 };
+    const defaultProdRes = { mp: 5000, am: 5000, ra: 5000, pa: 5000 };
+    const SQUAD_BG_STORAGE_KEY = "elmo_squad_stage_bg_v1";
+    const SQUAD_STAGE_BGS = [
+        { id: "elmo_deck", label: "🚂 Khoang Tàu Elmo", img: "assets/bg/bg_gfl2.jpg" },
+        { id: "red_zone", label: "☢️ Vùng Đỏ", img: "assets/ln/scenes/red_zone.jpg" },
+        { id: "sanctuary", label: "🏡 Sanctuary Hills", img: "assets/ln/scenes/sanctuary_hills.jpg" },
+        { id: "concord", label: "🏛️ Thị Trấn Concord", img: "assets/ln/scenes/concord_museum.jpg" },
+        { id: "corvega", label: "🏭 Nhà Máy Corvega", img: "assets/ln/scenes/lexington_corvega.jpg" },
+        { id: "boston_night", label: "🌃 Đêm Boston", img: "assets/squad_bg/boston_night.jpg" },
+        { id: "cafe_zucchero", label: "☕ Café Zucchero", img: "assets/story/covers/ep_02_zucchero_museum.jpg" },
+        { id: "red_rocket", label: "⛽ Red Rocket", img: "assets/ln/scenes/red_rocket.jpg" },
+    ];
+    function makeEmptySquad() {
+        return [
+            { dollId: "", weaponId: 0 },
+            { dollId: "", weaponId: 0 },
+            { dollId: "", weaponId: 0 },
+            { dollId: "", weaponId: 0 },
+        ];
+    }
+    function makeDefaultSquadPositions() {
+        return [
+            { r: 0, c: 2 },
+            { r: 1, c: 1 },
+            { r: 2, c: 2 },
+            { r: 3, c: 1 },
+        ];
+    }
+    function sanitizeSquadPosList(rawList) {
+        const defaults = makeDefaultSquadPositions();
+        const used = new Set();
+        const out = [];
+        for (let i = 0; i < 4; i++) {
+            const item = Array.isArray(rawList) ? rawList[i] : null;
+            let r = item && Number.isInteger(Number(item.r)) ? Math.max(0, Math.min(3, Number(item.r))) : defaults[i].r;
+            let c = item && Number.isInteger(Number(item.c)) ? Math.max(0, Math.min(3, Number(item.c))) : defaults[i].c;
+            if (used.has(`${r},${c}`)) {
+                let found = false;
+                for (let rr = 0; rr < 4 && !found; rr++) {
+                    for (let cc = 0; cc < 4 && !found; cc++) {
+                        if (!used.has(`${rr},${cc}`)) { r = rr; c = cc; found = true; }
+                    }
+                }
+            }
+            used.add(`${r},${c}`);
+            out.push({ r, c });
+        }
+        return out;
+    }
+    const defaultLuckStats = { star5Pities: [], wins5050: 0, losses5050: 0, wins7525: 0, losses7525: 0 };
+    const defaultState = {
+        targetedTickets: 0,
+        standardTickets: 0,
+        lunchboxes: 0,
+        cores: 0,
+        dummyCores: 0,
+        covenantRings: 0,
+        charTargetedPity5: 0,
+        charGuaranteedRateUp: false,
+        weaponTargetedPity5: 0,
+        weaponGuaranteedRateUp: false,
+        standardPity5: 0,
+        standardTotalPulls: 0,
+        standard260Claimed: 0,
+        gfl1Pity5: 0,
+        gfl1GuaranteedRateUp: false,
+        gfl1TargetId: "",
+        gfl1Currency: "targeted",
+        lunchboxPity5: 0,
+        totalPulls: 0,
+        lastDailyDate: "",
+        dailyShopDate: "",
+        dailyShopBought: Object.assign({}, defaultDailyShop),
+        weekOffset: 0,
+        cutsceneMode: "gfl2",
+        selectedBanner: "targeted_doll",
+        targetedDollTargetId: "",
+        selectiveTargetId: SELECTIVE_DOLL_IDS[0] || "doll_voymastina",
+        targetedWeaponTargetId: 0,
+        eraWeaponTargetId: 0,
+        seasonWeaponTargetId: 286,
+        standardSubMode: "doll",
+        pullHistory: [],
+        ownedDolls: {},
+        ownedWeapons: {},
+        dollUpgrade: {},
+        dollDupes: {},
+        weaponUpgrade: {},
+        weaponDupes: {},
+        trashDiscovered: {},
+        trashStock: {},
+        prodRes: Object.assign({}, defaultProdRes),
+        prodBays: [null, null, null, null],
+        lnClaimedChapters: {},
+        oaths: {},
+        claimedAchievements: {},
+        squads: [makeEmptySquad(), makeEmptySquad(), makeEmptySquad()],
+        squadPositions: [makeDefaultSquadPositions(), makeDefaultSquadPositions(), makeDefaultSquadPositions()],
+        squadStageBg: "elmo_deck",
+        activeSquadIdx: 0,
+        luckStats: Object.assign({}, defaultLuckStats, { star5Pities: [] }),
+    };
+
+    function getDollUpgType(d) {
+        if (!d) return "gfl2";
+        if (d.universe === "nikke" || d.game_version === "NIKKE") return "nikke";
+        if (d.game_version === "GFL1") return "gfl1";
+        return "gfl2";
+    }
+    function getDollBaseLevel(d) { return getDollUpgType(d) === "gfl1" ? 1 : 0; }
+    function getDollMaxLevel(d) {
+        const t = getDollUpgType(d);
+        if (t === "gfl1") return 5;
+        if (t === "nikke") return 10;
+        return 6;
+    }
+
+    function sanitizeState(raw) {
+        const s = Object.assign({}, defaultState, raw || {});
+        s.targetedTickets = Math.max(0, Number(s.targetedTickets || 0));
+        s.standardTickets = Math.max(0, Number(s.standardTickets || 0));
+        s.lunchboxes = Math.max(0, Number(s.lunchboxes || 0));
+        s.cores = Math.max(0, Number(s.cores || 0));
+        s.dummyCores = Math.max(0, Number(s.dummyCores || 0));
+        s.covenantRings = Math.max(0, Number(s.covenantRings || 0));
+        s.charTargetedPity5 = Math.max(0, Number(s.charTargetedPity5 || 0));
+        s.charGuaranteedRateUp = Boolean(s.charGuaranteedRateUp);
+        s.weaponTargetedPity5 = Math.max(0, Number(s.weaponTargetedPity5 || 0));
+        s.weaponGuaranteedRateUp = Boolean(s.weaponGuaranteedRateUp);
+        s.standardPity5 = Math.max(0, Number(s.standardPity5 || 0));
+        s.standardTotalPulls = Math.max(0, Number(s.standardTotalPulls || 0));
+        s.standard260Claimed = Math.max(0, Number(s.standard260Claimed || 0));
+        s.gfl1Pity5 = Math.max(0, Number(s.gfl1Pity5 || 0));
+        s.gfl1GuaranteedRateUp = Boolean(s.gfl1GuaranteedRateUp);
+        s.gfl1TargetId = String(s.gfl1TargetId || "");
+        s.gfl1Currency = s.gfl1Currency === "standard" ? "standard" : "targeted";
+        s.lunchboxPity5 = Math.max(0, Number(s.lunchboxPity5 || 0));
+        s.totalPulls = Math.max(0, Number(s.totalPulls || 0));
+        s.weekOffset = Number(s.weekOffset || 0) || 0;
+        s.cutsceneMode = ["gfl2", "gfl1"].includes(s.cutsceneMode) ? s.cutsceneMode : "gfl2";
+        s.selectedBanner = BANNERS.some((b) => b.id === s.selectedBanner) ? s.selectedBanner : "targeted_doll";
+        s.standardSubMode = s.standardSubMode === "weapon" ? "weapon" : "doll";
+        s.selectiveTargetId = SELECTIVE_DOLL_IDS.includes(s.selectiveTargetId) ? s.selectiveTargetId : (SELECTIVE_DOLL_IDS[0] || "doll_voymastina");
+        s.targetedDollTargetId = String(s.targetedDollTargetId || "");
+        s.targetedWeaponTargetId = Number(s.targetedWeaponTargetId || 0) || 0;
+        s.eraWeaponTargetId = Number(s.eraWeaponTargetId || 0) || 0;
+        s.seasonWeaponTargetId = Number(s.seasonWeaponTargetId || 286) || 286;
+        s.pullHistory = Array.isArray(s.pullHistory) ? s.pullHistory.slice(0, 100) : [];
+        s.ownedDolls = (s.ownedDolls && typeof s.ownedDolls === "object") ? s.ownedDolls : {};
+        s.ownedWeapons = (s.ownedWeapons && typeof s.ownedWeapons === "object") ? s.ownedWeapons : {};
+        s.dollUpgrade = (s.dollUpgrade && typeof s.dollUpgrade === "object") ? Object.assign({}, s.dollUpgrade) : {};
+        s.dollDupes = (s.dollDupes && typeof s.dollDupes === "object") ? Object.assign({}, s.dollDupes) : {};
+        s.weaponUpgrade = (s.weaponUpgrade && typeof s.weaponUpgrade === "object") ? Object.assign({}, s.weaponUpgrade) : {};
+        s.weaponDupes = (s.weaponDupes && typeof s.weaponDupes === "object") ? Object.assign({}, s.weaponDupes) : {};
+        s.trashDiscovered = (s.trashDiscovered && typeof s.trashDiscovered === "object") ? s.trashDiscovered : {};
+        s.trashStock = (s.trashStock && typeof s.trashStock === "object") ? s.trashStock : {};
+        s.dailyShopBought = Object.assign({}, defaultDailyShop, s.dailyShopBought || {});
+        s.prodRes = Object.assign({}, defaultProdRes, s.prodRes || {});
+        s.prodBays = Array.isArray(s.prodBays) && s.prodBays.length === 4 ? s.prodBays : [null, null, null, null];
+        s.lnClaimedChapters = (s.lnClaimedChapters && typeof s.lnClaimedChapters === "object" && !Array.isArray(s.lnClaimedChapters))
+            ? Object.assign({}, s.lnClaimedChapters)
+            : {};
+        s.oaths = (s.oaths && typeof s.oaths === "object" && !Array.isArray(s.oaths)) ? Object.assign({}, s.oaths) : {};
+        s.claimedAchievements = (s.claimedAchievements && typeof s.claimedAchievements === "object" && !Array.isArray(s.claimedAchievements))
+            ? Object.assign({}, s.claimedAchievements)
+            : {};
+        if (!Array.isArray(s.squads) || s.squads.length !== 3) {
+            s.squads = [makeEmptySquad(), makeEmptySquad(), makeEmptySquad()];
+        } else {
+            s.squads = s.squads.map((sq) => {
+                const arr = Array.isArray(sq) ? sq.slice(0, 4) : [];
+                while (arr.length < 4) arr.push({ dollId: "", weaponId: 0 });
+                return arr.map((sl) => ({
+                    dollId: (sl && sl.dollId && dollById[sl.dollId] && (s.ownedDolls[sl.dollId] || 0) > 0) ? String(sl.dollId) : "",
+                    weaponId: (sl && Number(sl.weaponId) && weaponById[Number(sl.weaponId)] && (s.ownedWeapons[Number(sl.weaponId)] || 0) > 0) ? Number(sl.weaponId) : 0,
+                }));
+            });
+        }
+        s.activeSquadIdx = Math.max(0, Math.min(2, Number(s.activeSquadIdx || 0) || 0));
+        if (!Array.isArray(s.squadPositions) || s.squadPositions.length !== 3) {
+            s.squadPositions = [makeDefaultSquadPositions(), makeDefaultSquadPositions(), makeDefaultSquadPositions()];
+        } else {
+            s.squadPositions = s.squadPositions.map((posList) => sanitizeSquadPosList(posList));
+        }
+        let savedBg = s.squadStageBg || "";
+        if (!savedBg) {
+            try { savedBg = localStorage.getItem(SQUAD_BG_STORAGE_KEY) || ""; } catch (_) {}
+        }
+        s.squadStageBg = SQUAD_STAGE_BGS.some((b) => b.id === savedBg) ? savedBg : "elmo_deck";
+        const rawLuck = (s.luckStats && typeof s.luckStats === "object") ? s.luckStats : {};
+        s.luckStats = {
+            star5Pities: Array.isArray(rawLuck.star5Pities) ? rawLuck.star5Pities.map((x) => Number(x)).filter((x) => x > 0).slice(0, 200) : [],
+            wins5050: Math.max(0, Number(rawLuck.wins5050 || 0)),
+            losses5050: Math.max(0, Number(rawLuck.losses5050 || 0)),
+            wins7525: Math.max(0, Number(rawLuck.wins7525 || 0)),
+            losses7525: Math.max(0, Number(rawLuck.losses7525 || 0)),
+        };
+
+        // Di cư dữ liệu cũ sang kho bản sao & cấp nâng cấp (tương thích Save Code cũ)
+        const needDollDupeSeed = !(raw && raw.dollDupes && typeof raw.dollDupes === "object");
+        Object.keys(s.ownedDolls).forEach((did) => {
+            const cnt = Math.max(0, Number(s.ownedDolls[did] || 0));
+            if (cnt <= 0) return;
+            const d = dollById[did];
+            const minL = getDollBaseLevel(d);
+            const maxL = getDollMaxLevel(d);
+            const curL = s.dollUpgrade[did] !== undefined ? Number(s.dollUpgrade[did]) : minL;
+            s.dollUpgrade[did] = Math.max(minL, Math.min(maxL, Number.isNaN(curL) ? minL : curL));
+            if (needDollDupeSeed && cnt > 1) {
+                s.dollDupes[did] = cnt - 1;
+            } else {
+                s.dollDupes[did] = Math.max(0, Number(s.dollDupes[did] || 0));
+            }
+        });
+        const needWeapDupeSeed = !(raw && raw.weaponDupes && typeof raw.weaponDupes === "object");
+        Object.keys(s.ownedWeapons).forEach((wid) => {
+            const cnt = Math.max(0, Number(s.ownedWeapons[wid] || 0));
+            if (cnt <= 0) return;
+            const curR = s.weaponUpgrade[wid] !== undefined ? Number(s.weaponUpgrade[wid]) : 1;
+            s.weaponUpgrade[wid] = Math.max(1, Math.min(6, Number.isNaN(curR) ? 1 : curR));
+            if (needWeapDupeSeed && cnt > 1) {
+                s.weaponDupes[wid] = cnt - 1;
+            } else {
+                s.weaponDupes[wid] = Math.max(0, Number(s.weaponDupes[wid] || 0));
+            }
+        });
+        return s;
+    }
+
+    let state = sanitizeState(null);
+    try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (raw && typeof raw === "object") {
+            state = sanitizeState(raw);
+        } else {
+            const old = JSON.parse(localStorage.getItem("elmo_gacha_state_v2") || localStorage.getItem("elmo_gacha_state_v1") || "null");
+            if (old && typeof old === "object") {
+                state = sanitizeState({
+                    ownedWeapons: old.ownedWeapons || {},
+                    trashDiscovered: old.trashDiscovered || {},
+                    trashStock: old.trashStock || {},
+                    cores: Number(old.cores || 0),
+                    targetedTickets: Number(old.targetedTickets || 0),
+                    standardTickets: Number(old.standardTickets || 0),
+                    lunchboxes: Number(old.lunchboxes || 0),
+                    charTargetedPity5: Number(old.targetedPity5 || 0),
+                    standardPity5: Number(old.standardPity5 || 0),
+                    standardTotalPulls: Number(old.standardTotalPulls || 0),
+                    lunchboxPity5: Number(old.lunchboxPity5 || 0),
+                    totalPulls: Number(old.totalPulls || 0),
+                    lastDailyDate: old.lastDailyDate || "",
+                });
+            }
+        }
+    } catch (_) {}
+
+    function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+        window.__elmoOwnedWeaponIds = state.ownedWeapons;
+        if (typeof window.__elmoSyncOwnedFilterCount === "function") {
+            window.__elmoSyncOwnedFilterCount();
+        }
+        if (window.__elmoAch && typeof window.__elmoAch.evaluate === "function") {
+            window.__elmoAch.evaluate(false);
+        }
+    }
+
+    function encodeSaveCode(st) {
+        const payload = Object.assign({}, st);
+        if (window.__elmoAch && typeof window.__elmoAch.exportData === "function") {
+            payload.ach = window.__elmoAch.exportData();
+        }
+        const jsonStr = JSON.stringify(payload);
+        const bytes = new TextEncoder().encode(jsonStr);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return "ELMO1:" + btoa(bin);
+    }
+
+    function decodeSaveCode(codeStr) {
+        let s = String(codeStr || "").trim().replace(/\s+/g, "");
+        if (!s) throw new Error("Save Code trống!");
+        if (s.startsWith("ELMO1:")) s = s.slice(6);
+        const bin = atob(s);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const jsonStr = new TextDecoder().decode(bytes);
+        const parsed = JSON.parse(jsonStr);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+            throw new Error("Dữ liệu Save Code không hợp lệ!");
+        }
+        const res = sanitizeState(parsed);
+        if (parsed.ach && typeof parsed.ach === "object") {
+            res._achImport = parsed.ach;
+        }
+        return res;
+    }
+
+    let dailyClaimedNow = false;
+    function checkDailyRollover(forceReset = false) {
+        const today = todayYMD();
+        if (forceReset || state.lastDailyDate !== today) {
+            state.targetedTickets += 10;
+            state.standardTickets += 10;
+            state.lunchboxes += 2;
+            state.lastDailyDate = today;
+            dailyClaimedNow = true;
+        }
+        if (forceReset || state.dailyShopDate !== today) {
+            state.dailyShopDate = today;
+            state.dailyShopBought = Object.assign({}, defaultDailyShop);
+        }
+        saveState();
+    }
+    checkDailyRollover(false);
+
+    // === HỆ THỐNG NÂNG CẤP TRÙNG LẶP CHUẨN 4 GAME (GFL2 V0–V6 · GFL1 x1–x5 · NIKKE MLB/CORE · WEAPON R1–R6) ===
+    function getDollLevel(d) {
+        if (!d) return 0;
+        const base = getDollBaseLevel(d);
+        if (!(state.ownedDolls[d.id] > 0)) return base;
+        const raw = state.dollUpgrade[d.id];
+        if (raw === undefined) return base;
+        return Math.max(base, Math.min(getDollMaxLevel(d), Number(raw)));
+    }
+    function isDollMaxed(d) {
+        if (!d || !(state.ownedDolls[d.id] > 0)) return false;
+        return getDollLevel(d) >= getDollMaxLevel(d);
+    }
+    function getDollNextCost(d) {
+        if (!d || !(state.ownedDolls[d.id] > 0) || isDollMaxed(d)) return null;
+        const type = getDollUpgType(d);
+        const lvl = getDollLevel(d);
+        if (type === "gfl2") {
+            return { dupes: 1, dummyCores: 0, nextLabel: `V${lvl + 1}` };
+        }
+        if (type === "gfl1") {
+            const step = Math.max(0, Math.min(3, lvl - 1));
+            const dupes = [1, 1, 2, 3][step];
+            const coreTable = d.rarity === 5 ? [15, 15, 30, 45] : [9, 9, 18, 27];
+            return { dupes, dummyCores: coreTable[step], nextLabel: `x${lvl + 1}` };
+        }
+        const nextLabel = lvl === 0 ? "LB1 ★" : (lvl === 1 ? "LB2 ★★" : (lvl === 2 ? "MLB ★★★" : `Core +${lvl - 2}`));
+        return { dupes: 1, dummyCores: 0, nextLabel };
+    }
+    function formatDollLevel(d, compact = true) {
+        const type = getDollUpgType(d);
+        const lvl = getDollLevel(d);
+        if (type === "gfl2") return compact ? `V${lvl}` : (lvl >= 6 ? "V6 (MAX)" : `V${lvl} / V6`);
+        if (type === "gfl1") return compact ? `x${lvl}` : (lvl >= 5 ? "x5 (MAX)" : `x${lvl} / x5`);
+        if (lvl === 0) return compact ? "LB0" : "LB0";
+        if (lvl === 1) return compact ? "★" : "LB1 ★";
+        if (lvl === 2) return compact ? "★★" : "LB2 ★★";
+        if (lvl === 3) return compact ? "MLB" : "MLB ★★★";
+        const c = lvl - 3;
+        return compact ? `C+${c}` : (c >= 7 ? "Core +7 (MAX)" : `Core +${c}`);
+    }
+    function canUpgradeDoll(d) {
+        if (!d || !(state.ownedDolls[d.id] > 0)) return false;
+        const cost = getDollNextCost(d);
+        if (!cost) return false;
+        const dupes = state.dollDupes[d.id] || 0;
+        if (dupes >= cost.dupes) return true;
+        if (cost.dummyCores > 0 && state.dummyCores >= cost.dummyCores) return true;
+        return false;
+    }
+    function renderDollUpgradeBadgeHtml(d) {
+        if (!d || !(state.ownedDolls[d.id] > 0)) return "";
+        const type = getDollUpgType(d);
+        const maxed = isDollMaxed(d);
+        const ready = canUpgradeDoll(d);
+        const txt = formatDollLevel(d, true) + (ready ? " ▲" : "");
+        return `<span class="upg-badge ${type} ${maxed ? "max" : ""} ${ready ? "ready" : ""}" title="${esc(formatDollLevel(d, false))}">${esc(txt)}</span>`;
+    }
+
+    function getWeaponLevel(wid) {
+        if (!(state.ownedWeapons[wid] > 0)) return 1;
+        const raw = state.weaponUpgrade[wid];
+        if (raw === undefined) return 1;
+        return Math.max(1, Math.min(6, Number(raw)));
+    }
+    function isWeaponMaxed(wid) { return (state.ownedWeapons[wid] > 0) && getWeaponLevel(wid) >= 6; }
+    function canUpgradeWeapon(wid) {
+        return (state.ownedWeapons[wid] > 0) && !isWeaponMaxed(wid) && (state.weaponDupes[wid] || 0) >= 1;
+    }
+    function renderWeaponUpgradeBadgeHtml(wid) {
+        if (!(state.ownedWeapons[wid] > 0)) return "";
+        const lvl = getWeaponLevel(wid);
+        const maxed = lvl >= 6;
+        const ready = canUpgradeWeapon(wid);
+        return `<span class="upg-badge weap ${maxed ? "max" : ""} ${ready ? "ready" : ""}" title="Calibration R${lvl}/R6 · Bản sao dư: ${state.weaponDupes[wid] || 0}">R${lvl}${ready ? " ▲" : ""}</span>`;
+    }
+
+    function buildDollUpgradePanelHtml(d) {
+        const owned = state.ownedDolls[d.id] || 0;
+        const type = getDollUpgType(d);
+        const lvl = getDollLevel(d);
+        const maxed = isDollMaxed(d);
+        const dupes = state.dollDupes[d.id] || 0;
+        const cost = getDollNextCost(d);
+
+        if (!owned) {
+            const sysName = type === "gfl2" ? "Fortification V0 → V6" : (type === "gfl1" ? "Dummy Link x1 → x5" : "Limit Break & Core Enhancement");
+            return `
+                <div class="upg-panel ${type}">
+                    <div class="upg-head">
+                        <span class="upg-title">${sysName}</span>
+                        <span class="upg-note">Chưa sở hữu</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        if (type === "gfl2") {
+            const segs = Array.from({ length: 6 }, (_, i) => {
+                const on = lvl >= (i + 1);
+                return `<div class="upg-seg ${on ? "on-gfl2" : ""}">S${i + 1}</div>`;
+            }).join("");
+            return `
+                <div class="upg-panel gfl2">
+                    <div class="upg-head">
+                        <span class="upg-title">FORTIFICATION <span class="upg-badge gfl2 ${maxed ? "max" : ""}">${esc(formatDollLevel(d, false))}</span></span>
+                        <span class="upg-stock-chip">Bản sao: <strong style="color:#ffb38a;">${dupes}</strong></span>
+                    </div>
+                    <div class="upg-seg-bar cols-6">${segs}</div>
+                    <div class="upg-actions">
+                        ${maxed
+                            ? `<span class="upg-note" style="color:#fde047; font-weight:700;">★ ĐẠT TỐI ĐA V6 — Quay trùng thưởng gấp đôi Mảnh (×2)!</span>`
+                            : `<button type="button" class="upg-btn" data-upg-doll="${esc(d.id)}" data-upg-method="dupe" ${dupes >= 1 ? "" : "disabled"}>Nâng ${esc(cost.nextLabel)} (1 Bản sao)</button>
+                               <span class="upg-note">Chuẩn GFL2: chỉ nâng bằng bản sao trùng (Gacha / đổi 300 Mảnh)</span>`}
+                    </div>
+                </div>
+            `;
+        }
+
+        if (type === "gfl1") {
+            const segs = Array.from({ length: 5 }, (_, i) => {
+                const on = lvl >= (i + 1);
+                return `<div class="upg-seg ${on ? "on-gfl1" : ""}">x${i + 1}</div>`;
+            }).join("");
+            return `
+                <div class="upg-panel gfl1">
+                    <div class="upg-head">
+                        <span class="upg-title">DUMMY LINK <span class="upg-badge gfl1 ${maxed ? "max" : ""}">${esc(formatDollLevel(d, false))}</span></span>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <span class="upg-stock-chip">Bản sao: <strong style="color:#fef08a;">${dupes}</strong></span>
+                            <span class="upg-stock-chip">${ico("gfl1_dummy_core", "sm")} Core: <strong style="color:#fef08a;">${state.dummyCores}</strong></span>
+                        </div>
+                    </div>
+                    <div class="upg-seg-bar cols-5">${segs}</div>
+                    <div class="upg-actions">
+                        ${maxed
+                            ? `<span class="upg-note" style="color:#fef08a; font-weight:700;">★ ĐẠT TỐI ĐA DUMMY LINK x5 — Quay trùng thưởng gấp đôi Mảnh (×2)!</span>`
+                            : `<button type="button" class="upg-btn" data-upg-doll="${esc(d.id)}" data-upg-method="dupe" ${dupes >= cost.dupes ? "" : "disabled"}>Nâng ${esc(cost.nextLabel)} (${cost.dupes} Bản sao)</button>
+                               <button type="button" class="upg-btn gfl1-core" data-upg-doll="${esc(d.id)}" data-upg-method="core" ${state.dummyCores >= cost.dummyCores ? "" : "disabled"}>${ico("gfl1_dummy_core", "sm")} Dùng ${cost.dummyCores} Dummy Core</button>`}
+                    </div>
+                </div>
+            `;
+        }
+
+        // NIKKE (Doro): Limit Break (3★ MLB) + Core Enhancement (+1..+7 MAX)
+        const lbStars = Array.from({ length: 3 }, (_, i) =>
+            `<span class="nikke-star ${lvl >= (i + 1) ? "lit" : ""}">★</span>`
+        ).join("");
+        const coreSegs = Array.from({ length: 7 }, (_, i) => {
+            const on = lvl >= (4 + i);
+            return `<div class="upg-seg ${on ? "on-nikke" : ""}">+${i + 1}</div>`;
+        }).join("");
+        return `
+            <div class="upg-panel nikke">
+                <div class="upg-head">
+                    <span class="upg-title" style="color:#f9a8d4;">NIKKE LIMIT BREAK &amp; CORE <span class="upg-badge nikke ${maxed ? "max" : ""}">${esc(formatDollLevel(d, false))}</span></span>
+                    <span class="upg-stock-chip" style="border-color:rgba(255,77,148,0.45);">Bản sao: <strong style="color:#f9a8d4;">${dupes}</strong></span>
+                </div>
+                <div class="nikke-stars-row">
+                    <span style="font-family:var(--font-mono); font-size:10.5px; color:#f9a8d4; font-weight:700;">LIMIT BREAK:</span>
+                    <span>${lbStars}</span>
+                    ${lvl >= 3 ? `<span class="upg-badge nikke max">MLB</span>` : `<span class="upg-note">(${lvl}/3 MLB)</span>`}
+                </div>
+                <div class="upg-seg-bar cols-7">${coreSegs}</div>
+                <div class="upg-actions">
+                    ${maxed
+                        ? `<span class="upg-note" style="color:#f9a8d4; font-weight:700;">★ CORE MAX (+7) — Quay trùng thưởng gấp đôi Mảnh (×2)!</span>`
+                        : `<button type="button" class="upg-btn nikke-btn" data-upg-doll="${esc(d.id)}" data-upg-method="dupe" ${dupes >= 1 ? "" : "disabled"}>Nâng ${esc(cost.nextLabel)} (1 Bản sao)</button>
+                           <span class="upg-note">3 bản sao = MLB ★★★ · 7 bản sao tiếp = Core +7 MAX</span>`}
+                </div>
+            </div>
+        `;
+    }
+
+    function performDollUpgrade(dollId, method) {
+        const d = dollById[dollId];
+        if (!d || !(state.ownedDolls[d.id] > 0)) return;
+        const cost = getDollNextCost(d);
+        if (!cost) return;
+        if (method === "core") {
+            if (cost.dummyCores <= 0 || state.dummyCores < cost.dummyCores) {
+                notify(`Chưa đủ ${cost.dummyCores} Dummy Core!`);
+                return;
+            }
+            state.dummyCores -= cost.dummyCores;
+        } else {
+            const dupes = state.dollDupes[d.id] || 0;
+            if (dupes < cost.dupes) {
+                notify(`Chưa đủ ${cost.dupes} bản sao trùng!`);
+                return;
+            }
+            state.dollDupes[d.id] = dupes - cost.dupes;
+        }
+        state.dollUpgrade[d.id] = getDollLevel(d) + 1;
+        saveState();
+        renderHud();
+        renderStageBanner();
+        if (activeGachaSub === "shop") renderTradingPost();
+        if (activeGachaSub === "prod") renderProduction();
+        if (activeGachaSub === "dex") renderDex();
+        playSfx(d.universe === "gfl1" ? "gfl1" : "gfl2");
+        notify(`★ Nâng cấp thành công ${d.name} lên ${formatDollLevel(d, false)}!`);
+        openDollDossierModal(d.id, false);
+    }
+
+    function renderWeaponUpgradePanel(wid, hostEl) {
+        if (!hostEl) return;
+        const w = weaponById[wid];
+        if (!w) { hostEl.innerHTML = ""; return; }
+        const owned = state.ownedWeapons[wid] || 0;
+        if (!owned) {
+            hostEl.innerHTML = "";
+            return;
+        }
+        const lvl = getWeaponLevel(wid);
+        const maxed = lvl >= 6;
+        const dupes = state.weaponDupes[wid] || 0;
+        const segs = Array.from({ length: 6 }, (_, i) => {
+            const on = lvl >= (i + 1);
+            const cls = on ? (maxed ? "on-weap-max" : "on-weap") : "";
+            return `<div class="upg-seg ${cls}">R${i + 1}</div>`;
+        }).join("");
+
+        hostEl.innerHTML = `
+            <div class="upg-panel weap">
+                <div class="upg-head">
+                    <span class="upg-title">WEAPON CALIBRATION <span class="upg-badge weap ${maxed ? "max" : ""}">R${lvl}${maxed ? " (MAX)" : " / R6"}</span></span>
+                    <span class="upg-stock-chip">Đã quay: x${owned} &middot; Bản sao nâng: <strong style="color:#7dd3fc;">${dupes}</strong></span>
+                </div>
+                <div class="upg-seg-bar cols-6">${segs}</div>
+                <div class="upg-actions">
+                    ${maxed
+                        ? `<span class="upg-note" style="color:#fde047; font-weight:700;">★ ĐẠT TỐI ĐA CALIBRATION R6 — Quay trùng thưởng gấp đôi Mảnh (×2)!</span>`
+                        : `<button type="button" class="upg-btn weap-btn" id="btnWeapCalUpgrade" ${dupes >= 1 ? "" : "disabled"}>Nâng Cấp R${lvl} → R${lvl + 1} (1 Bản sao)</button>
+                           <span class="upg-note">Cần 5 bản sao trùng (tổng 6 khẩu) để max R6</span>`}
+                </div>
+            </div>
+        `;
+        const btn = hostEl.querySelector("#btnWeapCalUpgrade");
+        if (btn) {
+            btn.addEventListener("click", () => {
+                if ((state.weaponDupes[wid] || 0) < 1 || getWeaponLevel(wid) >= 6) return;
+                state.weaponDupes[wid] = (state.weaponDupes[wid] || 0) - 1;
+                state.weaponUpgrade[wid] = getWeaponLevel(wid) + 1;
+                saveState();
+                renderHud();
+                renderStageBanner();
+                if (activeGachaSub === "dex") renderDex();
+                playSfx(w.universe || "gfl2");
+                notify(`★ Hiệu chuẩn ${w.display_title || w.raw_heading} lên R${state.weaponUpgrade[wid]}!`);
+                renderWeaponUpgradePanel(wid, hostEl);
+            });
+        }
+    }
+
+    window.__elmoGetWeaponUpgradeInfo = function (wid) {
+        const owned = state.ownedWeapons[wid] || 0;
+        const level = getWeaponLevel(wid);
+        const dupes = state.weaponDupes[wid] || 0;
+        return { owned, level, dupes, canUpgrade: owned > 0 && level < 6 && dupes >= 1 };
+    };
+    window.__elmoRenderWeaponUpgradePanel = renderWeaponUpgradePanel;
+
+    // === HỆ THỐNG NHẠC NỀN (PLAYLIST 6 BÀI KHO KHÍ TÀI + PLAYLIST 4 BÀI KHÔNG LỜI TAB TRUYỆN + BGM GACHA) & AUDIO DUCKING ===
+    let bgmEnabled = true;
+    let bgmVolume = 0.35;
+    let gachaBgmPref = "shop_gacha";
+    let armoryBgmTrackId = ARMORY_PLAYLIST[0] ? ARMORY_PLAYLIST[0].id : "refitting_room";
+    let storyBgmTrackId = STORY_PLAYLIST[0] ? STORY_PLAYLIST[0].id : "story_refitting";
+    try {
+        const be = localStorage.getItem(BGM_EN_KEY);
+        if (be !== null) bgmEnabled = be === "1";
+        const bv = parseFloat(localStorage.getItem(BGM_VOL_KEY) || "0.35");
+        if (!Number.isNaN(bv) && bv >= 0 && bv <= 1) bgmVolume = bv;
+        const bp = localStorage.getItem(BGM_PREF_KEY);
+        if (bp && ["shop_gacha", "gfl2", "gfl1"].includes(bp)) gachaBgmPref = bp;
+        const at = localStorage.getItem(ARMORY_BGM_KEY);
+        if (at && ARMORY_PLAYLIST.some((t) => t.id === at)) {
+            armoryBgmTrackId = at;
+        } else if (at) {
+            try { localStorage.setItem(ARMORY_BGM_KEY, armoryBgmTrackId); } catch (_) {}
+        }
+        const st = localStorage.getItem(STORY_BGM_KEY);
+        if (st && STORY_PLAYLIST.some((t) => t.id === st)) {
+            storyBgmTrackId = st;
+        } else if (st) {
+            try { localStorage.setItem(STORY_BGM_KEY, storyBgmTrackId); } catch (_) {}
+        }
+    } catch (_) {}
+
+    const BGM_LABELS = {
+        refitting: "Refitting Room",
+        shop_gacha: "ShopGacha",
+        gfl2: "GFL2 Theme",
+        gfl1: "GFL1 X5",
+        fallout: "Fallout Jazz",
+    };
+
+    const bgmAudio = new Audio();
+    bgmAudio.loop = true;
+    bgmAudio.preload = "auto";
+    let currentBgmKey = "";
+    let activeMainTab = "armory";
+    let activeGachaSub = "summon";
+    let bgmDuckLevel = 1.0;
+    let bgmFadeTimer = null;
+    let bgmCrossfadeSeq = 0;
+    let sceneBgmOverride = null; // { src, label } khi đang đọc Hồi Chính Truyện bật "Nhạc theo cảnh"
+    const failedArmoryTracks = new Set();
+    const failedStoryTracks = new Set();
+    const failedSceneTracks = new Set();
+
+    // Kênh phát riêng cho Voice Chip / Holotape / SFX đặc trưng trong Chính Truyện
+    const cueAudio = new Audio();
+    cueAudio.preload = "none";
+    let activeCueSrc = "";
+    let activeCueBtn = null;
+
+    function clearCueBtnState() {
+        if (activeCueBtn) {
+            activeCueBtn.classList.remove("playing");
+            if (activeCueBtn.classList.contains("ln-comp-chip")) {
+                const nameEl = activeCueBtn.querySelector(".ln-comp-name");
+                if (nameEl && activeCueBtn.dataset.origNameHtml) {
+                    nameEl.innerHTML = activeCueBtn.dataset.origNameHtml;
+                }
+            } else if (activeCueBtn.dataset.origLabel) {
+                activeCueBtn.textContent = activeCueBtn.dataset.origLabel;
+            }
+            activeCueBtn = null;
+        }
+    }
+
+    function stopCueAudio(restoreBgm = true) {
+        try {
+            cueAudio.onended = null;
+            cueAudio.onerror = null;
+            cueAudio.pause();
+            cueAudio.currentTime = 0;
+        } catch (_) {}
+        activeCueSrc = "";
+        clearCueBtnState();
+        if (restoreBgm && typeof window.__elmoDuckBgm === "function") window.__elmoDuckBgm(false);
+    }
+
+    window.__elmoStopCueAudio = stopCueAudio;
+    window.__elmoPlayCueAudio = function (src, btnEl) {
+        if (!src) return;
+        // Nếu bấm lại đúng nút đang phát -> dừng gọn và phục hồi BGM 100%
+        if (activeCueSrc === src && !cueAudio.paused) {
+            stopCueAudio(true);
+            return;
+        }
+        stopCueAudio(false);
+        if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
+        const cfg = (typeof window.__elmoGetAudioConfig === "function") ? window.__elmoGetAudioConfig() : { enabled: true, volume: 0.7 };
+        if (!cfg.enabled || cfg.volume <= 0) {
+            notify("🔇 Đang tắt SFX — hãy bật nút 🔊 SFX ở thanh trên để nghe Voice Chip / Holotape!");
+            return;
+        }
+        activeCueSrc = src;
+        if (btnEl) {
+            btnEl.classList.add("playing");
+            if (btnEl.classList.contains("ln-comp-chip")) {
+                // TUYỆT ĐỐI KHÔNG ghi đè btnEl.textContent (tránh phá ảnh Chibi & HTML con!)
+                const nameEl = btnEl.querySelector(".ln-comp-name");
+                if (nameEl) {
+                    if (!btnEl.dataset.origNameHtml) btnEl.dataset.origNameHtml = nameEl.innerHTML;
+                    const baseName = (btnEl.dataset.lnCompName || nameEl.textContent || "").replace(/\s*[🔊⏹].*$/, "").trim();
+                    nameEl.innerHTML = `${baseName} <span class="ln-comp-spk-active">⏹</span>`;
+                }
+            } else if (btnEl.classList.contains("ln-cue-btn")) {
+                if (!btnEl.dataset.origLabel) btnEl.dataset.origLabel = btnEl.textContent;
+                btnEl.textContent = "⏹ Đang phát...";
+            }
+            activeCueBtn = btnEl;
+        }
+        try {
+            cueAudio.volume = Math.max(0.05, Math.min(1, cfg.volume));
+            cueAudio.src = src;
+            cueAudio.currentTime = 0;
+            if (typeof window.__elmoDuckBgm === "function") window.__elmoDuckBgm("voice");
+            cueAudio.onended = () => {
+                stopCueAudio(true);
+            };
+            cueAudio.onerror = () => {
+                stopCueAudio(true);
+                notify(`⚠️ Chưa tìm thấy file âm thanh: ${src}`);
+            };
+            const p = cueAudio.play();
+            if (p && typeof p.catch === "function") {
+                p.catch(() => {
+                    stopCueAudio(true);
+                });
+            }
+        } catch (_) {
+            stopCueAudio(true);
+        }
+    };
+
+    function getArmoryTrackObj(trackId) {
+        return ARMORY_PLAYLIST.find((t) => t.id === (trackId || armoryBgmTrackId)) || ARMORY_PLAYLIST[0];
+    }
+    function getStoryTrackObj(trackId) {
+        return STORY_PLAYLIST.find((t) => t.id === (trackId || storyBgmTrackId)) || STORY_PLAYLIST[0];
+    }
+
+    function stepArmoryTrack(delta, silent = false) {
+        if (!ARMORY_PLAYLIST.length) return;
+        const curIdx = Math.max(0, ARMORY_PLAYLIST.findIndex((t) => t.id === armoryBgmTrackId));
+        const nextIdx = (curIdx + delta + ARMORY_PLAYLIST.length) % ARMORY_PLAYLIST.length;
+        const nextTrack = ARMORY_PLAYLIST[nextIdx];
+        armoryBgmTrackId = nextTrack.id;
+        try { localStorage.setItem(ARMORY_BGM_KEY, armoryBgmTrackId); } catch (_) {}
+        syncBgmUiAndAudio();
+        if (!silent) notify(`🎵 Nhạc nền Kho Khí Tài: ${nextTrack.title}`);
+    }
+
+    function stepStoryTrack(delta, silent = false) {
+        if (!STORY_PLAYLIST.length) return;
+        // Người dùng chủ động bấm đổi bài trên thanh BGM -> nhả override nhạc theo cảnh
+        sceneBgmOverride = null;
+        const curIdx = Math.max(0, STORY_PLAYLIST.findIndex((t) => t.id === storyBgmTrackId));
+        const nextIdx = (curIdx + delta + STORY_PLAYLIST.length) % STORY_PLAYLIST.length;
+        const nextTrack = STORY_PLAYLIST[nextIdx];
+        storyBgmTrackId = nextTrack.id;
+        try { localStorage.setItem(STORY_BGM_KEY, storyBgmTrackId); } catch (_) {}
+        syncBgmUiAndAudio();
+        if (!silent) notify(`🎵 Nhạc nền Tab Truyện (Không lời): ${nextTrack.title}`);
+    }
+
+    function handleArmoryTrackMissing(track) {
+        if (!track || activeMainTab !== "armory") return;
+        failedArmoryTracks.add(track.id);
+        notify(`⚠️ Thiếu file assets/bgm/${track.filename} — tự chuyển sang bài kế tiếp!`);
+        const curIdx = Math.max(0, ARMORY_PLAYLIST.findIndex((t) => t.id === track.id));
+        for (let step = 1; step < ARMORY_PLAYLIST.length; step++) {
+            const cand = ARMORY_PLAYLIST[(curIdx + step) % ARMORY_PLAYLIST.length];
+            if (!failedArmoryTracks.has(cand.id) && cand.available !== false) {
+                armoryBgmTrackId = cand.id;
+                try { localStorage.setItem(ARMORY_BGM_KEY, armoryBgmTrackId); } catch (_) {}
+                currentBgmKey = "";
+                syncBgmUiAndAudio();
+                return;
+            }
+        }
+    }
+
+    function handleStoryTrackMissing(track) {
+        if (!track || activeMainTab !== "story") return;
+        failedStoryTracks.add(track.id);
+        const curIdx = Math.max(0, STORY_PLAYLIST.findIndex((t) => t.id === track.id));
+        for (let step = 1; step < STORY_PLAYLIST.length; step++) {
+            const cand = STORY_PLAYLIST[(curIdx + step) % STORY_PLAYLIST.length];
+            if (!failedStoryTracks.has(cand.id) && cand.available !== false) {
+                storyBgmTrackId = cand.id;
+                try { localStorage.setItem(STORY_BGM_KEY, storyBgmTrackId); } catch (_) {}
+                currentBgmKey = "";
+                syncBgmUiAndAudio();
+                return;
+            }
+        }
+    }
+
+    bgmAudio.addEventListener("error", () => {
+        if (activeMainTab === "armory") {
+            const tr = getArmoryTrackObj();
+            if (tr && !failedArmoryTracks.has(tr.id)) handleArmoryTrackMissing(tr);
+        } else if (activeMainTab === "story") {
+            if (sceneBgmOverride && sceneBgmOverride.src) {
+                failedSceneTracks.add(sceneBgmOverride.src);
+                sceneBgmOverride = null;
+                currentBgmKey = "";
+                syncBgmUiAndAudio();
+                return;
+            }
+            const tr = getStoryTrackObj();
+            if (tr && !failedStoryTracks.has(tr.id)) handleStoryTrackMissing(tr);
+        }
+    });
+
+    function desiredBgmSpec() {
+        if (activeMainTab === "armory") {
+            const tr = getArmoryTrackObj();
+            return { key: `armory:${tr.id}`, src: `assets/bgm/${tr.filename}`, label: tr.shortTitle, armoryTrack: tr, storyTrack: null, isScene: false };
+        }
+        if (activeMainTab === "story") {
+            if (sceneBgmOverride && sceneBgmOverride.src && !failedSceneTracks.has(sceneBgmOverride.src)) {
+                return {
+                    key: `scene:${sceneBgmOverride.src}`,
+                    src: sceneBgmOverride.src,
+                    label: sceneBgmOverride.label || "Scene Ambient",
+                    armoryTrack: null,
+                    storyTrack: null,
+                    isScene: true,
+                };
+            }
+            const str = getStoryTrackObj();
+            return { key: `story:${str.id}`, src: `assets/bgm/${str.filename}`, label: str.shortTitle, armoryTrack: null, storyTrack: str, isScene: false };
+        }
+        if (activeGachaSub === "prod") return { key: "gfl1", src: BGMS.gfl1, label: BGM_LABELS.gfl1, armoryTrack: null, storyTrack: null, isScene: false };
+        if (activeGachaSub === "summon" && state.selectedBanner === "lunchbox") return { key: "fallout", src: BGMS.fallout, label: BGM_LABELS.fallout, armoryTrack: null, storyTrack: null, isScene: false };
+        const gk = gachaBgmPref || "shop_gacha";
+        return { key: gk, src: BGMS[gk] || BGMS.shop_gacha, label: BGM_LABELS[gk] || "OST", armoryTrack: null, storyTrack: null, isScene: false };
+    }
+
+    function fadeBgmVolumeTo(targetVol, durationMs = 340, onDone = null) {
+        if (bgmFadeTimer) { clearInterval(bgmFadeTimer); bgmFadeTimer = null; }
+        const startVol = bgmAudio.volume;
+        const steps = 12;
+        const stepMs = Math.max(16, Math.round(durationMs / steps));
+        let cur = 0;
+        bgmFadeTimer = setInterval(() => {
+            cur += 1;
+            const t = Math.min(1, cur / steps);
+            try { bgmAudio.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * t)); } catch (_) {}
+            if (cur >= steps) {
+                clearInterval(bgmFadeTimer);
+                bgmFadeTimer = null;
+                if (typeof onDone === "function") onDone();
+            }
+        }, stepMs);
+    }
+
+    function crossfadeBgmTo(spec, totalMs = 400) {
+        const mySeq = ++bgmCrossfadeSeq;
+        const targetV = bgmVolume * bgmDuckLevel;
+        const halfMs = Math.max(120, Math.round(totalMs / 2));
+        const swapAndFadeIn = () => {
+            if (mySeq !== bgmCrossfadeSeq) return;
+            currentBgmKey = spec.key;
+            bgmAudio.src = spec.src;
+            bgmAudio.currentTime = 0;
+            try { bgmAudio.volume = 0.001; } catch (_) {}
+            const p = bgmAudio.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+            fadeBgmVolumeTo(targetV, halfMs);
+        };
+        if (!bgmAudio.paused && currentBgmKey) {
+            fadeBgmVolumeTo(0, halfMs, swapAndFadeIn);
+        } else {
+            swapAndFadeIn();
+        }
+    }
+
+    window.__elmoSetSceneBgm = function (src, label) {
+        if (!src) {
+            if (!sceneBgmOverride) return;
+            sceneBgmOverride = null;
+            syncBgmUiAndAudio(true);
+            return;
+        }
+        if (failedSceneTracks.has(src)) return;
+        if (sceneBgmOverride && sceneBgmOverride.src === src) return;
+        sceneBgmOverride = { src, label: label || "Scene Ambient" };
+        if (activeMainTab === "story") {
+            syncBgmUiAndAudio(true);
+        }
+    };
+
+    function syncBgmUiAndAudio(useCrossfade = false) {
+        const spec = desiredBgmSpec();
+        const pct = Math.round(bgmVolume * 100);
+        const curArmoryTrack = getArmoryTrackObj();
+        const curStoryTrack = getStoryTrackObj();
+
+        const gBtn = document.getElementById("gBgmToggleBtn");
+        const gCyc = document.getElementById("gBgmCycleBtn");
+        const gSl = document.getElementById("gBgmVolume");
+        const gPct = document.getElementById("gBgmVolPct");
+        if (gBtn) {
+            gBtn.textContent = bgmEnabled ? "BGM ON" : "BGM OFF";
+            gBtn.classList.toggle("muted", !bgmEnabled);
+            gBtn.setAttribute("aria-pressed", bgmEnabled ? "true" : "false");
+        }
+        if (gCyc) gCyc.textContent = (spec.armoryTrack || spec.storyTrack || spec.isScene) ? (BGM_LABELS[gachaBgmPref] || "ShopGacha") : spec.label;
+        if (gSl) gSl.value = String(pct);
+        if (gPct) gPct.textContent = `${pct}%`;
+
+        const aBtn = document.getElementById("armoryBgmToggleBtn");
+        const aTrackEl = document.getElementById("armoryBgmTrackName");
+        const aSl = document.getElementById("armoryBgmVolume");
+        const aPct = document.getElementById("armoryBgmVolPct");
+        if (aBtn) {
+            aBtn.textContent = bgmEnabled ? "🎵 BGM" : "🔇 BGM";
+            aBtn.classList.toggle("muted", !bgmEnabled);
+            aBtn.setAttribute("aria-pressed", bgmEnabled ? "true" : "false");
+        }
+        if (aTrackEl && curArmoryTrack) {
+            aTrackEl.textContent = curArmoryTrack.shortTitle;
+            aTrackEl.title = `${curArmoryTrack.title} (assets/bgm/${curArmoryTrack.filename})`;
+        }
+        if (aSl) aSl.value = String(pct);
+        if (aPct) aPct.textContent = `${pct}%`;
+
+        const sBtn = document.getElementById("storyBgmToggleBtn");
+        const sTrackEl = document.getElementById("storyBgmTrackName");
+        const sSl = document.getElementById("storyBgmVolume");
+        const sPct = document.getElementById("storyBgmVolPct");
+        if (sBtn) {
+            sBtn.textContent = bgmEnabled ? "🎵 BGM" : "🔇 BGM";
+            sBtn.classList.toggle("muted", !bgmEnabled);
+            sBtn.setAttribute("aria-pressed", bgmEnabled ? "true" : "false");
+        }
+        if (sTrackEl) {
+            if (spec.isScene) {
+                sTrackEl.textContent = `🎬 ${spec.label}`;
+                sTrackEl.title = `Nhạc theo cảnh: ${spec.label} (${spec.src})`;
+            } else if (curStoryTrack) {
+                sTrackEl.textContent = curStoryTrack.shortTitle;
+                sTrackEl.title = `${curStoryTrack.title} (assets/bgm/${curStoryTrack.filename})`;
+            }
+        }
+        if (sSl) sSl.value = String(pct);
+        if (sPct) sPct.textContent = `${pct}%`;
+
+        if (!bgmEnabled || bgmVolume <= 0) {
+            try { bgmAudio.pause(); } catch (_) {}
+            return;
+        }
+        if (spec.armoryTrack && spec.armoryTrack.available === false && !failedArmoryTracks.has(spec.armoryTrack.id)) {
+            handleArmoryTrackMissing(spec.armoryTrack);
+            return;
+        }
+        if (spec.storyTrack && spec.storyTrack.available === false && !failedStoryTracks.has(spec.storyTrack.id)) {
+            handleStoryTrackMissing(spec.storyTrack);
+            return;
+        }
+        if (currentBgmKey !== spec.key) {
+            if (useCrossfade) {
+                crossfadeBgmTo(spec, 400);
+                return;
+            }
+            bgmCrossfadeSeq += 1;
+            currentBgmKey = spec.key;
+            bgmAudio.src = spec.src;
+            bgmAudio.currentTime = 0;
+        }
+        const targetV = bgmVolume * bgmDuckLevel;
+        if (bgmAudio.paused) {
+            bgmAudio.volume = targetV;
+            const p = bgmAudio.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+        } else {
+            fadeBgmVolumeTo(targetV, 240);
+        }
+    }
+
+    function unlockBgmOnFirstGesture() {
+        if (bgmEnabled && bgmVolume > 0 && bgmAudio.paused) {
+            syncBgmUiAndAudio();
+        }
+    }
+    document.addEventListener("pointerdown", unlockBgmOnFirstGesture, { once: true });
+    document.addEventListener("keydown", unlockBgmOnFirstGesture, { once: true });
+
+    window.__elmoDuckBgm = function (mode) {
+        if (mode === "video") bgmDuckLevel = 0.0;
+        else if (mode === "voice" || mode === true) bgmDuckLevel = 0.10;
+        else bgmDuckLevel = 1.0;
+        if (!bgmEnabled || bgmAudio.paused) return;
+        fadeBgmVolumeTo(bgmVolume * bgmDuckLevel, mode ? 150 : 500);
+    };
+
+    function toggleBgm() {
+        bgmEnabled = !bgmEnabled;
+        try { localStorage.setItem(BGM_EN_KEY, bgmEnabled ? "1" : "0"); } catch (_) {}
+        syncBgmUiAndAudio();
+    }
+    function setBgmVolumeFromPct(valPct) {
+        bgmVolume = Math.max(0, Math.min(1, Number(valPct) / 100));
+        if (bgmVolume > 0 && !bgmEnabled) {
+            bgmEnabled = true;
+            try { localStorage.setItem(BGM_EN_KEY, "1"); } catch (_) {}
+        }
+        try { localStorage.setItem(BGM_VOL_KEY, String(bgmVolume)); } catch (_) {}
+        syncBgmUiAndAudio();
+    }
+
+    // === DOM REFS ===
+    const mainTabBtns = Array.from(document.querySelectorAll(".main-tab-btn"));
+    const armoryView = document.getElementById("armoryView");
+    const gachaView = document.getElementById("gachaView");
+    const storyView = document.getElementById("storyView");
+    const tabGachaPill = document.getElementById("tabGachaPill");
+
+    const armoryBgmToggleBtn = document.getElementById("armoryBgmToggleBtn");
+    const armoryBgmPrevBtn = document.getElementById("armoryBgmPrevBtn");
+    const armoryBgmNextBtn = document.getElementById("armoryBgmNextBtn");
+    const armoryBgmVolume = document.getElementById("armoryBgmVolume");
+    const storyBgmToggleBtn = document.getElementById("storyBgmToggleBtn");
+    const storyBgmPrevBtn = document.getElementById("storyBgmPrevBtn");
+    const storyBgmNextBtn = document.getElementById("storyBgmNextBtn");
+    const storyBgmVolume = document.getElementById("storyBgmVolume");
+
+    const gTargetedCount = document.getElementById("gTargetedCount");
+    const gStandardCount = document.getElementById("gStandardCount");
+    const gLunchboxCount = document.getElementById("gLunchboxCount");
+    const gCoreCount = document.getElementById("gCoreCount");
+    const gDummyCoreCount = document.getElementById("gDummyCoreCount");
+    const gDexBadge = document.getElementById("gDexBadge");
+    const gSquadBadge = document.getElementById("gSquadBadge");
+    const gSaveCodeBtn = document.getElementById("gSaveCodeBtn");
+    const gBgmToggleBtn = document.getElementById("gBgmToggleBtn");
+    const gBgmCycleBtn = document.getElementById("gBgmCycleBtn");
+    const gBgmVolume = document.getElementById("gBgmVolume");
+
+    const gSubtabBtns = Array.from(document.querySelectorAll(".g-subtab-btn"));
+    const gSubSummon = document.getElementById("gSubSummon");
+    const gSubShop = document.getElementById("gSubShop");
+    const gSubProd = document.getElementById("gSubProd");
+    const gSubDex = document.getElementById("gSubDex");
+    const gSubSquad = document.getElementById("gSubSquad");
+
+    const gWeekLabel = document.getElementById("gWeekLabel");
+    const gNextWeekBtn = document.getElementById("gNextWeekBtn");
+    const gResetWeekBtn = document.getElementById("gResetWeekBtn");
+    const gSeasonJumpSelect = document.getElementById("gSeasonJumpSelect");
+    const gSideCharList = document.getElementById("gSideCharList");
+    const gSideWeapList = document.getElementById("gSideWeapList");
+
+    const gStagePanel = document.getElementById("gStagePanel");
+    const gBannerKicker = document.getElementById("gBannerKicker");
+    const gBannerTitle = document.getElementById("gBannerTitle");
+    const gRatesStrip = document.getElementById("gRatesStrip");
+    const gStdModeSwitch = document.getElementById("gStdModeSwitch");
+    const gStdDollBtn = document.getElementById("gStdDollBtn");
+    const gStdWeapBtn = document.getElementById("gStdWeapBtn");
+    const gGfl1CurrSwitch = document.getElementById("gGfl1CurrSwitch");
+    const gStdMilestoneBar = document.getElementById("gStdMilestoneBar");
+    const gFeaturedLabel = document.getElementById("gFeaturedLabel");
+    const gFeaturedShowcase = document.getElementById("gFeaturedShowcase");
+
+    const gPityText = document.getElementById("gPityText");
+    const gPityBar = document.getElementById("gPityBar");
+    const gRuleBadge = document.getElementById("gRuleBadge");
+    const gGuaranteePill = document.getElementById("gGuaranteePill");
+    const gSoftPityPill = document.getElementById("gSoftPityPill");
+    const gHistoryBtn = document.getElementById("gHistoryBtn");
+    const gCutsceneSwitch = document.getElementById("gCutsceneSwitch");
+    const gActiveTargetChip = document.getElementById("gActiveTargetChip");
+    const gLunchboxModeNote = document.getElementById("gLunchboxModeNote");
+    const modeBtns = Array.from(document.querySelectorAll(".mode-btn"));
+    const gPullButtons = document.getElementById("gPullButtons");
+    const gUnboxArena = document.getElementById("gUnboxArena");
+    const gDailyStatus = document.getElementById("gDailyStatus");
+    const gMaylingBtn = document.getElementById("gMaylingBtn");
+    const gDismantleBtn = document.getElementById("gDismantleBtn");
+
+    const tpCoreVal = document.getElementById("tpCoreVal");
+    const tpDummyCoreVal = document.getElementById("tpDummyCoreVal");
+    const tpRingVal = document.getElementById("tpRingVal");
+    const tpAchieveRingBar = document.getElementById("tpAchieveRingBar");
+    const tpResetCountdown = document.getElementById("tpResetCountdown");
+    const tpResetDayBtn = document.getElementById("tpResetDayBtn");
+    const tpDailyGrid = document.getElementById("tpDailyGrid");
+    const tpPermGrid = document.getElementById("tpPermGrid");
+
+    const prodStockMP = document.getElementById("prodStockMP");
+    const prodStockAM = document.getElementById("prodStockAM");
+    const prodStockRA = document.getElementById("prodStockRA");
+    const prodStockPA = document.getElementById("prodStockPA");
+    const prodDummyCoreVal = document.getElementById("prodDummyCoreVal");
+    const prodBuyCoreBtn = document.getElementById("prodBuyCoreBtn");
+    const prodInMP = document.getElementById("prodInMP");
+    const prodInAM = document.getElementById("prodInAM");
+    const prodInRA = document.getElementById("prodInRA");
+    const prodInPA = document.getElementById("prodInPA");
+    const prodForecastText = document.getElementById("prodForecastText");
+    const prodStartBtn = document.getElementById("prodStartBtn");
+    const prodRefillBtn = document.getElementById("prodRefillBtn");
+    const prodQuickAllBtn = document.getElementById("prodQuickAllBtn");
+    const prodBaysGrid = document.getElementById("prodBaysGrid");
+    const prodRecipeBtns = Array.from(document.querySelectorAll(".prod-recipe-btn"));
+
+    const bannerInfoModal = document.getElementById("bannerInfoModal");
+    const bannerInfoKicker = document.getElementById("bannerInfoKicker");
+    const bannerInfoTitle = document.getElementById("bannerInfoTitle");
+    const bannerInfoBody = document.getElementById("bannerInfoBody");
+    const closeBannerInfoBtn = document.getElementById("closeBannerInfoBtn");
+
+    const dexDollVal = document.getElementById("dexDollVal");
+    const dexDollBar = document.getElementById("dexDollBar");
+    const dexModVal = document.getElementById("dexModVal");
+    const dexModBar = document.getElementById("dexModBar");
+    const dexTrashVal = document.getElementById("dexTrashVal");
+    const dexTrashBar = document.getElementById("dexTrashBar");
+    const dexTabDolls = document.getElementById("dexTabDolls");
+    const dexTabWeapons = document.getElementById("dexTabWeapons");
+    const dexTabTrash = document.getElementById("dexTabTrash");
+    const dexFilterBtns = Array.from(gSubDex.querySelectorAll(".dex-fbtn"));
+    const dexSearchInput = document.getElementById("dexSearchInput");
+    const dexGrid = document.getElementById("dexGrid");
+
+    const gachaVideoOverlay = document.getElementById("gachaVideoOverlay");
+    const gachaVideoEl = document.getElementById("gachaVideoEl");
+    const gachaVideoSkipBtn = document.getElementById("gachaVideoSkipBtn");
+    const gachaVideoTag = document.getElementById("gachaVideoTag");
+    const gachaWhiteFlash = document.getElementById("gachaWhiteFlash");
+
+    const firstRevealOverlay = document.getElementById("firstRevealOverlay");
+    const frSlashBeam = document.getElementById("frSlashBeam");
+    const frSkipAllBtn = document.getElementById("frSkipAllBtn");
+    const frStage = document.getElementById("frStage");
+    const frHint = document.getElementById("frHint");
+
+    const roastModal = document.getElementById("roastModal");
+    const roastDialog = document.getElementById("roastDialog");
+    const dollModal = document.getElementById("dollModal");
+    const dollDialog = document.getElementById("dollDialog");
+
+    const core5Modal = document.getElementById("core5Modal");
+    const core5SubKicker = document.getElementById("core5SubKicker");
+    const core5HeadTitle = document.getElementById("core5HeadTitle");
+    const core5M260Tabs = document.getElementById("core5M260Tabs");
+    const core5Search = document.getElementById("core5Search");
+    const core5Grid = document.getElementById("core5Grid");
+    const closeCore5Btn = document.getElementById("closeCore5Btn");
+
+    const historyModal = document.getElementById("historyModal");
+    const historyAnalyticsHost = document.getElementById("historyAnalyticsHost");
+    const histFilterBtns = document.getElementById("histFilterBtns");
+    const historySummaryMeta = document.getElementById("historySummaryMeta");
+    const historyList = document.getElementById("historyList");
+    const closeHistoryBtn = document.getElementById("closeHistoryBtn");
+
+    const saveCodeModal = document.getElementById("saveCodeModal");
+    const saveCodeExport = document.getElementById("saveCodeExport");
+    const btnCopySaveCode = document.getElementById("btnCopySaveCode");
+    const saveCodeImport = document.getElementById("saveCodeImport");
+    const btnImportSaveCode = document.getElementById("btnImportSaveCode");
+    const closeSaveCodeBtn = document.getElementById("closeSaveCodeBtn");
+    const btnInitSoftReset = document.getElementById("btnInitSoftReset");
+    const btnInitHardReset = document.getElementById("btnInitHardReset");
+    const saveResetConfirmBox = document.getElementById("saveResetConfirmBox");
+    const saveResetConfirmTitle = document.getElementById("saveResetConfirmTitle");
+    const saveResetConfirmDesc = document.getElementById("saveResetConfirmDesc");
+    const saveResetRescueCode = document.getElementById("saveResetRescueCode");
+    const btnCopyRescueCode = document.getElementById("btnCopyRescueCode");
+    const btnCancelReset = document.getElementById("btnCancelReset");
+    const btnConfirmResetFinal = document.getElementById("btnConfirmResetFinal");
+
+    const m260DollTabBtn = document.getElementById("m260DollTabBtn");
+    const m260WeapTabBtn = document.getElementById("m260WeapTabBtn");
+
+    const squadPresetTabs = document.getElementById("squadPresetTabs");
+    const squadSummaryBar = document.getElementById("squadSummaryBar");
+    const squadSlotsGrid = document.getElementById("squadSlotsGrid");
+    const squadBgPicker = document.getElementById("squadBgPicker");
+    const squad3dBgImg = document.getElementById("squad3dBgImg");
+    const squad3dBoard = document.getElementById("squad3dBoard");
+    const squad3dSelectionHint = document.getElementById("squad3dSelectionHint");
+    const btnSquadAutoFill = document.getElementById("btnSquadAutoFill");
+    const btnSquadClear = document.getElementById("btnSquadClear");
+    const squadPickerModal = document.getElementById("squadPickerModal");
+    const squadPickerKicker = document.getElementById("squadPickerKicker");
+    const squadPickerTitle = document.getElementById("squadPickerTitle");
+    const squadPickerSearch = document.getElementById("squadPickerSearch");
+    const squadPickerGrid = document.getElementById("squadPickerGrid");
+    const closeSquadPickerBtn = document.getElementById("closeSquadPickerBtn");
+
+    let pendingResetMode = null;
+    let squadPickerCtx = null;
+    let selected3dSlotIdx = -1;
+    let dragged3dSlotIdx = -1;
+    let squad3dSpeechTimer = null;
+
+    let activeDexFilter = "dolls";
+    let activeHistFilter = "all";
+    let m260Tab = "doll";
+    let isAnimating = false;
+    let currentBatch = [];
+    let activeVideoDoneFn = null;
+    let showcaseQueue = [];
+    let showcaseIndex = 0;
+    let showcaseFinishCallback = null;
+    let typewriterTimer = null;
+    let core5ClaimMode = "cores_doll";
+
+    // === TÍNH XOAY TUA TUẦN, RATE-UP & CHỌN MỤC TIÊU BẮT BUỘC ===
+    function getActiveRotation() {
+        if (!ROTATIONS.length) return { label: "GLOBAL 2ND ANNI", dolls: [], weapons: [] };
+        const idx = ((state.weekOffset % ROTATIONS.length) + ROTATIONS.length) % ROTATIONS.length;
+        return ROTATIONS[idx];
+    }
+
+    function getActiveEraTheme() {
+        const wInfo = getISOWeekInfo(state.weekOffset);
+        const idx = ((wInfo.seed % ERA_THEMES.length) + ERA_THEMES.length) % ERA_THEMES.length;
+        return ERA_THEMES[idx];
+    }
+
+    function getBannerContext(bannerId) {
+        const def = BANNERS.find((b) => b.id === (bannerId || state.selectedBanner)) || BANNERS[0];
+        const rot = getActiveRotation();
+        const wInfo = getISOWeekInfo(state.weekOffset);
+
+        if (def.kind === "season_doll") {
+            const cfg = SEASON_BANNERS[def.id] || {};
+            const feats = (cfg.dolls5 || []).map((id) => dollById[id]).filter(Boolean);
+            const ru4 = (cfg.dolls4 || []).map((id) => dollById[id]).filter(Boolean);
+            return { def, rot, era: null, seasonCfg: cfg, featuredDolls: feats, rateUp4Dolls: ru4, featuredWeapons: [], rateUp4Weapons: [] };
+        }
+        if (def.kind === "season_weapon") {
+            const cfg = SEASON_BANNERS[def.id] || {};
+            const feats = (cfg.weapons5 || []).map((id) => weaponById[id]).filter(Boolean);
+            const ru4 = (cfg.weapons4 || []).map((id) => weaponById[id]).filter(Boolean);
+            return { def, rot, era: null, seasonCfg: cfg, featuredDolls: [], rateUp4Dolls: [], featuredWeapons: feats, rateUp4Weapons: ru4 };
+        }
+        if (def.id === "targeted_doll") {
+            const feats = (rot.dolls || []).map((id) => dollById[id]).filter(Boolean);
+            return { def, rot, era: null, featuredDolls: feats, featuredWeapons: [] };
+        }
+        if (def.id === "selective_doll") {
+            const feats = SELECTIVE_DOLL_IDS.map((id) => dollById[id]).filter(Boolean);
+            return { def, rot, era: null, featuredDolls: feats, featuredWeapons: [] };
+        }
+        if (def.id === "standard_doll") {
+            return { def, rot, era: null, featuredDolls: standardDolls5, featuredWeapons: standardWeapons5 };
+        }
+        if (def.id === "griffin_legacy") {
+            const feats = seededShuffle(gfl1Dolls5, wInfo.seed * 67 + 313).slice(0, Math.min(5, gfl1Dolls5.length || 5));
+            return { def, rot, era: null, featuredDolls: feats, featuredWeapons: [] };
+        }
+        if (def.id === "targeted_weapon") {
+            const feats = (rot.weapons || []).map((id) => weaponById[id]).filter(Boolean);
+            return { def, rot, era: null, featuredDolls: [], featuredWeapons: feats };
+        }
+        if (def.id === "era_weapon") {
+            const era = getActiveEraTheme();
+            const era5 = weaponPool5.filter((w) => w._gEras.includes(era.id));
+            const feats = seededShuffle(era5.length ? era5 : weaponPool5, wInfo.seed * 53 + 211).slice(0, Math.min(5, era5.length || 5));
+            return { def, rot, era, featuredDolls: [], featuredWeapons: feats };
+        }
+        const lb5 = weaponPool5.filter((w) => w._gLunchbox);
+        const feats = seededShuffle(lb5.length ? lb5 : weaponPool5, wInfo.seed * 89 + 409).slice(0, 4);
+        return { def, rot, era: null, featuredDolls: [], featuredWeapons: feats };
+    }
+
+    function getActiveTarget(ctx) {
+        if (!ctx || !ctx.def) return { kind: null, item: null, label: "" };
+        if (ctx.def.kind === "season_doll") {
+            const chosen = (ctx.featuredDolls || [])[0] || null;
+            return { kind: "doll", item: chosen, label: chosen ? chosen.name : "" };
+        }
+        if (ctx.def.kind === "season_weapon") {
+            const list = ctx.featuredWeapons || [];
+            let chosen = list.find((w) => w.id === Number(state.seasonWeaponTargetId)) || list[0] || null;
+            if (chosen && Number(state.seasonWeaponTargetId) !== chosen.id) state.seasonWeaponTargetId = chosen.id;
+            return { kind: "weapon", item: chosen, label: chosen ? (chosen.display_title || chosen.raw_heading) : "" };
+        }
+        if (ctx.def.id === "targeted_doll") {
+            const list = ctx.featuredDolls || [];
+            let chosen = list.find((d) => d.id === state.targetedDollTargetId) || list[0] || null;
+            if (chosen && state.targetedDollTargetId !== chosen.id) state.targetedDollTargetId = chosen.id;
+            return { kind: "doll", item: chosen, label: chosen ? chosen.name : "" };
+        }
+        if (ctx.def.id === "selective_doll") {
+            const list = ctx.featuredDolls || [];
+            let chosen = list.find((d) => d.id === state.selectiveTargetId) || list[0] || null;
+            if (chosen && state.selectiveTargetId !== chosen.id) state.selectiveTargetId = chosen.id;
+            return { kind: "doll", item: chosen, label: chosen ? chosen.name : "" };
+        }
+        if (ctx.def.id === "griffin_legacy") {
+            const list = ctx.featuredDolls || [];
+            let chosen = list.find((d) => d.id === state.gfl1TargetId) || list[0] || null;
+            if (chosen && state.gfl1TargetId !== chosen.id) state.gfl1TargetId = chosen.id;
+            return { kind: "doll", item: chosen, label: chosen ? chosen.name : "" };
+        }
+        if (ctx.def.id === "targeted_weapon") {
+            const list = ctx.featuredWeapons || [];
+            let chosen = list.find((w) => w.id === Number(state.targetedWeaponTargetId)) || list[0] || null;
+            if (chosen && Number(state.targetedWeaponTargetId) !== chosen.id) state.targetedWeaponTargetId = chosen.id;
+            return { kind: "weapon", item: chosen, label: chosen ? (chosen.display_title || chosen.raw_heading) : "" };
+        }
+        if (ctx.def.id === "era_weapon") {
+            const list = ctx.featuredWeapons || [];
+            let chosen = list.find((w) => w.id === Number(state.eraWeaponTargetId)) || list[0] || null;
+            if (chosen && Number(state.eraWeaponTargetId) !== chosen.id) state.eraWeaponTargetId = chosen.id;
+            return { kind: "weapon", item: chosen, label: chosen ? (chosen.display_title || chosen.raw_heading) : "" };
+        }
+        return { kind: null, item: null, label: "" };
+    }
+
+    function recordPullHistory(bannerLabel, res, note, luckMeta = null) {
+        let name = "";
+        if (res.kind === "doll" && res.doll) name = res.doll.name;
+        else if (res.kind === "weapon" && res.weapon) name = res.weapon.display_title || res.weapon.raw_heading;
+        else if (res.kind === "trash" && res.trash) name = res.trash.name;
+        state.pullHistory.unshift({
+            ts: nowTimestampShort(),
+            banner: bannerLabel,
+            name,
+            kind: res.kind,
+            rarity: res.rarity,
+            note: note || "",
+            offRate: Boolean(res.offRate),
+            pityAt: (luckMeta && luckMeta.pityAt) ? Number(luckMeta.pityAt) : 0,
+        });
+        if (state.pullHistory.length > 100) state.pullHistory.length = 100;
+        if (luckMeta && res.rarity === 5) {
+            if (!state.luckStats || typeof state.luckStats !== "object") {
+                state.luckStats = { star5Pities: [], wins5050: 0, losses5050: 0, wins7525: 0, losses7525: 0 };
+            }
+            if (luckMeta.pityAt > 0) {
+                state.luckStats.star5Pities.unshift(Number(luckMeta.pityAt));
+                if (state.luckStats.star5Pities.length > 200) state.luckStats.star5Pities.length = 200;
+            }
+            if (luckMeta.rule === "5050") {
+                if (luckMeta.won) state.luckStats.wins5050 += 1;
+                else state.luckStats.losses5050 += 1;
+                if (window.__elmoAch) window.__elmoAch.record("gacha_5050", luckMeta.won ? "win" : "lose");
+            } else if (luckMeta.rule === "7525") {
+                if (luckMeta.won) state.luckStats.wins7525 += 1;
+                else state.luckStats.losses7525 += 1;
+            }
+        }
+    }
+
+    // === THUẬT TOÁN QUAY CHUẨN GFL2: KHÓA MỤC TIÊU BẮT BUỘC + KHÓA CỨNG BỂ LỆCH STANDARD ===
+    function getChar5Rate(pity5) {
+        const pullNum = pity5 + 1;
+        if (pullNum >= 80) return 100.0;
+        if (pullNum >= 58) return Math.min(100.0, 0.6 + (pullNum - 57) * 4.7);
+        return 0.6;
+    }
+
+    function getWeapon5Rate(pity5) {
+        const pullNum = pity5 + 1;
+        if (pullNum >= 70) return 100.0;
+        if (pullNum >= 50) return Math.min(100.0, 0.7 + (pullNum - 49) * 4.9);
+        return 0.7;
+    }
+
+    function grantDoll(doll, isRateUp, offRate) {
+        const prev = state.ownedDolls[doll.id] || 0;
+        state.ownedDolls[doll.id] = prev + 1;
+        let bonusCores = 0;
+        let bonusDummyCores = 0;
+        let maxDupeBonus = false;
+        let dupeAdded = false;
+        if (prev === 0) {
+            state.dollUpgrade[doll.id] = getDollBaseLevel(doll);
+        } else {
+            const basePieces = doll.rarity === 5 ? 30 : 8;
+            if (isDollMaxed(doll)) {
+                bonusCores = basePieces * 2;
+                maxDupeBonus = true;
+            } else {
+                bonusCores = basePieces;
+                state.dollDupes[doll.id] = (state.dollDupes[doll.id] || 0) + 1;
+                dupeAdded = true;
+            }
+            state.cores += bonusCores;
+            if (doll.game_version === "GFL1") {
+                bonusDummyCores = doll.rarity === 5 ? 5 : 3;
+                state.dummyCores += bonusDummyCores;
+            }
+        }
+        return { kind: "doll", rarity: doll.rarity, doll, isNew: prev === 0, count: prev + 1, isRateUp, offRate, bonusCores, bonusDummyCores, maxDupeBonus, dupeAdded };
+    }
+
+    function grantWeapon(w, rarity, isRateUp, offRate, isFoilSlot = false) {
+        const prev = state.ownedWeapons[w.id] || 0;
+        state.ownedWeapons[w.id] = prev + 1;
+        let bonusCores = 0;
+        let maxDupeBonus = false;
+        let dupeAdded = false;
+        if (prev === 0) {
+            state.weaponUpgrade[w.id] = 1;
+        } else {
+            const basePieces = rarity === 5 ? 30 : 8;
+            if (isWeaponMaxed(w.id)) {
+                bonusCores = basePieces * 2;
+                maxDupeBonus = true;
+            } else {
+                bonusCores = basePieces;
+                state.weaponDupes[w.id] = (state.weaponDupes[w.id] || 0) + 1;
+                dupeAdded = true;
+            }
+            state.cores += bonusCores;
+        }
+        return { kind: "weapon", rarity, weapon: w, isNew: prev === 0, count: prev + 1, isRateUp, offRate, bonusCores, maxDupeBonus, dupeAdded, isFoilSlot };
+    }
+
+    function grantTrash(rarity, isFoilSlot = false) {
+        const list = fo4ByRarity[rarity] || FO4_POOL;
+        const trash = list[Math.floor(Math.random() * list.length)];
+        const prevDisc = state.trashDiscovered[trash.id] || 0;
+        state.trashDiscovered[trash.id] = prevDisc + 1;
+        state.trashStock[trash.id] = (state.trashStock[trash.id] || 0) + 1;
+        return { kind: "trash", rarity, trash, isNew: prevDisc === 0, count: prevDisc + 1, isRateUp: false, offRate: false, bonusCores: 0, isFoilSlot };
+    }
+
+    function rollSingle(ctx, forceMin4) {
+        const isStd = ctx.def.id === "standard_doll";
+        const isGfl1Legacy = ctx.def.id === "griffin_legacy";
+        const isCharLimited = ctx.def.id === "targeted_doll" || ctx.def.id === "selective_doll" || ctx.def.kind === "season_doll";
+        const isWeaponLimited = ctx.def.id === "targeted_weapon" || ctx.def.id === "era_weapon" || ctx.def.kind === "season_weapon";
+        const useCharCurve = isStd || isCharLimited || isGfl1Legacy;
+
+        const pityBefore = isStd
+            ? state.standardPity5
+            : (isGfl1Legacy ? state.gfl1Pity5 : (isCharLimited ? state.charTargetedPity5 : state.weaponTargetedPity5));
+        const pityAt = pityBefore + 1;
+        const rate5 = useCharCurve ? getChar5Rate(pityBefore) : getWeapon5Rate(pityBefore);
+        const r = Math.random() * 100;
+
+        let rarity = 1;
+        if (r < rate5) {
+            rarity = 5;
+        } else {
+            const rem = Math.max(0.001, 100 - rate5);
+            const scaled = ((r - rate5) / rem) * (100 - (useCharCurve ? 0.6 : 0.7));
+            if (scaled < 6.0) rarity = 4;
+            else if (scaled < 24.0) rarity = 3;
+            else if (scaled < 58.0) rarity = 2;
+            else rarity = 1;
+            if (forceMin4 && rarity < 4) {
+                rarity = Math.random() < (rate5 / (rate5 + 6.0)) ? 5 : 4;
+            }
+        }
+
+        state.totalPulls += 1;
+        if (isStd) state.standardTotalPulls += 1;
+
+        if (rarity === 5) {
+            if (isStd) state.standardPity5 = 0;
+            else if (isGfl1Legacy) state.gfl1Pity5 = 0;
+            else if (isCharLimited) state.charTargetedPity5 = 0;
+            else state.weaponTargetedPity5 = 0;
+        } else {
+            if (isStd) state.standardPity5 += 1;
+            else if (isGfl1Legacy) state.gfl1Pity5 += 1;
+            else if (isCharLimited) state.charTargetedPity5 += 1;
+            else state.weaponTargetedPity5 += 1;
+        }
+
+        const banLogTitle = isStd
+            ? (state.standardSubMode === "weapon" ? "Standard (Vũ Khí)" : "Standard (Nhân Vật)")
+            : ctx.def.title;
+
+        if (rarity < 4) {
+            const res = grantTrash(rarity, false);
+            recordPullHistory(banLogTitle, res, "");
+            return res;
+        }
+
+        // GRIFFIN LEGACY (GFL1 5★): 100% BỂ 32 T-DOLL 5★ GFL1 & 63 T-DOLL 4★ GFL1 — THẮNG 50/50 = MỤC TIÊU, LỆCH = T-DOLL 5★ GFL1 KHÁC (KHÔNG BAO GIỜ GFL2 / DORO!)
+        if (isGfl1Legacy) {
+            if (rarity === 5) {
+                const targetObj = getActiveTarget(ctx).item || ctx.featuredDolls[0] || gfl1Dolls5[0];
+                const wasGuar = state.gfl1GuaranteedRateUp;
+                const hit = wasGuar || (Math.random() < 0.50);
+                if (hit && targetObj) {
+                    state.gfl1GuaranteedRateUp = false;
+                    const res = grantDoll(targetObj, true, false);
+                    recordPullHistory(banLogTitle, res, `Pity ${pityAt} · ${wasGuar ? "Bảo hiểm 100% GFL1" : "Trúng 50/50 GFL1"}`, { pityAt, rule: wasGuar ? null : "5050", won: true });
+                    return res;
+                }
+                state.gfl1GuaranteedRateUp = true;
+                const offPool = gfl1Dolls5.filter((d) => !targetObj || d.id !== targetObj.id);
+                const src = offPool.length ? offPool : gfl1Dolls5;
+                const offDoll = src[Math.floor(Math.random() * src.length)];
+                const res = grantDoll(offDoll, false, true);
+                recordPullHistory(banLogTitle, res, `Pity ${pityAt} · Lệch GFL1 5★`, { pityAt, rule: "5050", won: false });
+                return res;
+            }
+            const d4Pool = gfl1Dolls4.length ? gfl1Dolls4 : nonGuestDollPool4;
+            const chosen4 = d4Pool[Math.floor(Math.random() * d4Pool.length)];
+            const res = grantDoll(chosen4, false, false);
+            recordPullHistory(banLogTitle, res, "GFL1 4★");
+            return res;
+        }
+
+        // STANDARD BANNER: HỖ TRỢ CÔNG TẮC NHÂN VẬT (9 STANDARD 5★) / VŨ KHÍ (6 STANDARD 5★)
+        if (isStd) {
+            if (state.standardSubMode === "weapon") {
+                if (rarity === 5) {
+                    const chosen = standardWeapons5[Math.floor(Math.random() * standardWeapons5.length)] || weaponPool5[0];
+                    const res = grantWeapon(chosen, 5, false, false);
+                    recordPullHistory(banLogTitle, res, `Pity ${pityAt} · Standard 5★`, { pityAt });
+                    return res;
+                }
+                const w4 = weaponPool4[Math.floor(Math.random() * weaponPool4.length)];
+                const res = grantWeapon(w4, 4, false, false);
+                recordPullHistory(banLogTitle, res, "");
+                return res;
+            }
+            if (rarity === 5) {
+                const chosen = standardDolls5[Math.floor(Math.random() * standardDolls5.length)] || dollPool5[0];
+                const res = grantDoll(chosen, false, false);
+                recordPullHistory(banLogTitle, res, `Pity ${pityAt} · Standard 5★`, { pityAt });
+                return res;
+            }
+            const d4Pool = nonGuestDollPool4.length ? nonGuestDollPool4 : dollPool4;
+            const d4 = d4Pool[Math.floor(Math.random() * d4Pool.length)];
+            const res = grantDoll(d4, false, false);
+            recordPullHistory(banLogTitle, res, "");
+            return res;
+        }
+
+        // TARGETED DOLL, MÙA 5 & SELECTIVE DOLL: 100% ĐÚNG MỤC TIÊU KHI THẮNG 50/50 · LỆCH CHỈ RƠI 9 STANDARD DOLL 5★
+        if (isCharLimited) {
+            if (rarity === 5) {
+                const targetObj = getActiveTarget(ctx).item || ctx.featuredDolls[0] || standardDolls5[0];
+                const wasGuar = state.charGuaranteedRateUp;
+                const hit = wasGuar || (Math.random() < 0.50);
+                if (hit && targetObj) {
+                    state.charGuaranteedRateUp = false;
+                    const res = grantDoll(targetObj, true, false);
+                    recordPullHistory(banLogTitle, res, `Pity ${pityAt} · ${wasGuar ? "Bảo hiểm 100%" : "Trúng 50/50"}`, { pityAt, rule: wasGuar ? null : "5050", won: true });
+                    return res;
+                }
+                state.charGuaranteedRateUp = true;
+                const offPool = standardDolls5.filter((d) => !targetObj || d.id !== targetObj.id);
+                const src = offPool.length ? offPool : standardDolls5;
+                const offDoll = src[Math.floor(Math.random() * src.length)];
+                const res = grantDoll(offDoll, false, true);
+                recordPullHistory(banLogTitle, res, `Pity ${pityAt} · Lệch Standard`, { pityAt, rule: "5050", won: false });
+                return res;
+            }
+            const ru4 = Array.isArray(ctx.rateUp4Dolls) ? ctx.rateUp4Dolls : [];
+            const hitRu4 = ru4.length > 0 && Math.random() < 0.50;
+            const d4Pool = hitRu4 ? ru4 : (nonGuestDollPool4.length ? nonGuestDollPool4 : dollPool4);
+            const chosen4 = d4Pool[Math.floor(Math.random() * d4Pool.length)];
+            const res = grantDoll(chosen4, hitRu4, false);
+            recordPullHistory(banLogTitle, res, hitRu4 ? "Rate-Up 4★ Mùa 5" : "");
+            return res;
+        }
+
+        // TARGETED WEAPON, MÙA 5 ARSENAL & KỶ NGUYÊN: 100% ĐÚNG MỤC TIÊU KHI THẮNG 75/25 · LỆCH CHỈ RƠI 6 STANDARD WEAPON 5★!
+        if (rarity === 5) {
+            const targetW = getActiveTarget(ctx).item || ctx.featuredWeapons[0] || standardWeapons5[0];
+            const wasGuar = state.weaponGuaranteedRateUp;
+            const hit = wasGuar || (Math.random() < 0.75);
+            if (hit && targetW) {
+                state.weaponGuaranteedRateUp = false;
+                const res = grantWeapon(targetW, 5, true, false);
+                recordPullHistory(banLogTitle, res, `Pity ${pityAt} · ${wasGuar ? "Bảo hiểm 100%" : "Trúng 75/25"}`, { pityAt, rule: wasGuar ? null : "7525", won: true });
+                return res;
+            }
+            state.weaponGuaranteedRateUp = true;
+            const offPool = standardWeapons5.filter((w) => !targetW || w.id !== targetW.id);
+            const src = offPool.length ? offPool : standardWeapons5;
+            const offW = src[Math.floor(Math.random() * src.length)];
+            const res = grantWeapon(offW, 5, false, true);
+            recordPullHistory(banLogTitle, res, `Pity ${pityAt} · Lệch Standard`, { pityAt, rule: "7525", won: false });
+            return res;
+        }
+        let src4 = weaponPool4;
+        let hitRu4W = false;
+        if (Array.isArray(ctx.rateUp4Weapons) && ctx.rateUp4Weapons.length && Math.random() < 0.50) {
+            src4 = ctx.rateUp4Weapons;
+            hitRu4W = true;
+        } else if (ctx.def.id === "era_weapon" && ctx.era) {
+            const era4 = weaponPool4.filter((w) => w._gEras.includes(ctx.era.id));
+            if (era4.length && Math.random() < 0.55) src4 = era4;
+        }
+        const res4 = grantWeapon(src4[Math.floor(Math.random() * src4.length)], 4, hitRu4W, false);
+        recordPullHistory(banLogTitle, res4, hitRu4W ? "Rate-Up 4★ Mùa 5" : "");
+        return res4;
+    }
+
+    function executeStandardOrTargetedBatch(count) {
+        const ctx = getBannerContext();
+        const batch = [];
+        let has4Plus = false;
+        for (let i = 0; i < count; i++) {
+            const need4 = (count >= 10) && (i === count - 1) && !has4Plus;
+            const res = rollSingle(ctx, need4);
+            if (res.rarity >= 4) has4Plus = true;
+            batch.push(res);
+        }
+        saveState();
+        if (window.__elmoAch) {
+            const count5 = batch.filter((x) => x.rarity === 5).length;
+            window.__elmoAch.record("gacha_batch", { count5, batchSize: count });
+        }
+        return batch;
+    }
+
+    function rollLunchboxBatch() {
+        const lb5Pool = weaponPool5.filter((w) => w._gLunchbox);
+        const lb4Pool = weaponPool4.filter((w) => w._gLunchbox);
+        const batch = [];
+        let has3Plus = false;
+        for (let i = 0; i < 5; i++) {
+            const isSlot5 = (i === 4);
+            const mult = isSlot5 ? 2.0 : 1.0;
+            const pityAt = state.lunchboxPity5 + 1;
+            let rarity = 1;
+            if (state.lunchboxPity5 >= 39) {
+                rarity = 5;
+            } else {
+                const r = Math.random() * 100;
+                const r5 = 2.5 * mult;
+                const r4 = 12.0 * mult;
+                if (r < r5) rarity = 5;
+                else if (r < r5 + r4) rarity = 4;
+                else if (r < r5 + r4 + 26.0) rarity = 3;
+                else if (r < r5 + r4 + 58.0) rarity = 2;
+                else rarity = 1;
+                if (isSlot5 && !has3Plus && rarity < 3) rarity = 3;
+            }
+            if (rarity >= 3) has3Plus = true;
+            state.totalPulls += 1;
+            if (rarity === 5) state.lunchboxPity5 = 0;
+            else state.lunchboxPity5 += 1;
+
+            let res;
+            if (rarity >= 4) {
+                const src = rarity === 5 ? (lb5Pool.length ? lb5Pool : weaponPool5) : (lb4Pool.length ? lb4Pool : weaponPool4);
+                res = grantWeapon(src[Math.floor(Math.random() * src.length)], rarity, false, false, isSlot5);
+            } else {
+                res = grantTrash(rarity, isSlot5);
+            }
+            const note = rarity === 5 ? `Pity ${pityAt} · Lunchbox` : (isSlot5 ? "Lá #5 ×2" : "");
+            recordPullHistory("Vault-Tec Lunchbox", res, note, rarity === 5 ? { pityAt } : null);
+            batch.push(res);
+        }
+        saveState();
+        return batch;
+    }
+
+    function calcTrashDismantleStats() {
+        let itemsCount = 0, coreGain = 0, dummyCoreGain = 0;
+        FO4_POOL.forEach((t) => {
+            const stk = state.trashStock[t.id] || 0;
+            if (stk > 0) {
+                itemsCount += stk;
+                coreGain += stk * t.cores;
+                dummyCoreGain += stk * Math.max(1, t.rarity || 1);
+            }
+        });
+        return { itemsCount, coreGain, dummyCoreGain };
+    }
+
+    // === RENDER HUD, SIDEBAR 6 BANNER & SÂN KHẤU ===
+    function renderHud() {
+        gTargetedCount.textContent = String(state.targetedTickets);
+        gStandardCount.textContent = String(state.standardTickets);
+        gLunchboxCount.textContent = String(state.lunchboxes);
+        gCoreCount.textContent = String(state.cores);
+        if (gDummyCoreCount) gDummyCoreCount.textContent = String(state.dummyCores);
+        if (tpCoreVal) tpCoreVal.textContent = String(state.cores);
+        if (tpDummyCoreVal) tpDummyCoreVal.textContent = String(state.dummyCores);
+        if (tpRingVal) tpRingVal.textContent = String(state.covenantRings || 0);
+        if (prodDummyCoreVal) prodDummyCoreVal.textContent = String(state.dummyCores);
+        if (prodBuyCoreBtn) prodBuyCoreBtn.disabled = state.cores < 8;
+
+        if (tabGachaPill) {
+            tabGachaPill.innerHTML = `${ico("targeted", "sm")}${state.targetedTickets} &middot; ${ico("standard", "sm")}${state.standardTickets} &middot; ${ico("lunchbox", "sm")}${state.lunchboxes}`;
+        }
+
+        const ownedDollsCnt = Object.keys(state.ownedDolls).filter((k) => state.ownedDolls[k] > 0).length;
+        const ownedModCnt = Object.keys(state.ownedWeapons).filter((k) => state.ownedWeapons[k] > 0).length;
+        const ownedTrashCnt = Object.keys(state.trashDiscovered).filter((k) => state.trashDiscovered[k] > 0).length;
+        const totalDex = DOLL_ROSTER.length + WEAPONS.length + FO4_POOL.length;
+        gDexBadge.textContent = `${ownedDollsCnt + ownedModCnt + ownedTrashCnt}/${totalDex}`;
+        if (gSquadBadge) {
+            const curSq = (state.squads && state.squads[state.activeSquadIdx]) || [];
+            const filled = curSq.filter((sl) => sl && sl.dollId).length;
+            gSquadBadge.textContent = `${filled}/4`;
+        }
+        if (gStdDollBtn) gStdDollBtn.textContent = `Nhân Vật (${standardDolls5.length} Standard 5★)`;
+        if (gStdWeapBtn) gStdWeapBtn.textContent = `Vũ Khí (${standardWeapons5.length} Standard 5★)`;
+        if (m260DollTabBtn) m260DollTabBtn.textContent = `${standardDolls5.length} Nhân Vật 5★`;
+        if (m260WeapTabBtn) m260WeapTabBtn.textContent = `${standardWeapons5.length} Vũ Khí 5★`;
+
+        const ctx = getBannerContext();
+        const activeTgt = getActiveTarget(ctx);
+        if (ctx.def.id === "targeted_doll" || ctx.def.id === "selective_doll" || ctx.def.kind === "season_doll") {
+            const rate = getChar5Rate(state.charTargetedPity5);
+            gPityText.textContent = `PITY NHÂN VẬT: ${state.charTargetedPity5} / 80`;
+            gPityBar.style.width = `${Math.min(100, (state.charTargetedPity5 / 80) * 100)}%`;
+            gRuleBadge.textContent = `50/50 · LỆCH ${standardDolls5.length} STANDARD`;
+            gRuleBadge.style.display = "inline-flex";
+            gGuaranteePill.style.display = state.charGuaranteedRateUp ? "inline-flex" : "none";
+            gGuaranteePill.textContent = "BẢO HIỂM 100% MỤC TIÊU";
+            gSoftPityPill.style.display = state.charTargetedPity5 >= 57 ? "inline-flex" : "none";
+            gSoftPityPill.textContent = `SOFT PITY (${rate.toFixed(1)}%)`;
+        } else if (ctx.def.id === "griffin_legacy") {
+            const rate = getChar5Rate(state.gfl1Pity5);
+            gPityText.textContent = `PITY GFL1: ${state.gfl1Pity5} / 80`;
+            gPityBar.style.width = `${Math.min(100, (state.gfl1Pity5 / 80) * 100)}%`;
+            gRuleBadge.textContent = `50/50 · ${gfl1Dolls5.length} GFL1 5★`;
+            gRuleBadge.style.display = "inline-flex";
+            gGuaranteePill.style.display = state.gfl1GuaranteedRateUp ? "inline-flex" : "none";
+            gGuaranteePill.textContent = "BẢO HIỂM 100% MỤC TIÊU";
+            gSoftPityPill.style.display = state.gfl1Pity5 >= 57 ? "inline-flex" : "none";
+            gSoftPityPill.textContent = `SOFT PITY (${rate.toFixed(1)}%)`;
+        } else if (ctx.def.id === "standard_doll") {
+            const rate = getChar5Rate(state.standardPity5);
+            gPityText.textContent = `PITY STANDARD: ${state.standardPity5} / 80`;
+            gPityBar.style.width = `${Math.min(100, (state.standardPity5 / 80) * 100)}%`;
+            gRuleBadge.textContent = state.standardSubMode === "weapon" ? `${standardWeapons5.length} VŨ KHÍ STANDARD 5★` : `${standardDolls5.length} NHÂN VẬT STANDARD 5★`;
+            gRuleBadge.style.display = "inline-flex";
+            gGuaranteePill.style.display = "none";
+            gSoftPityPill.style.display = state.standardPity5 >= 57 ? "inline-flex" : "none";
+            gSoftPityPill.textContent = `SOFT PITY (${rate.toFixed(1)}%)`;
+        } else if (ctx.def.mode === "weapon") {
+            const rate = getWeapon5Rate(state.weaponTargetedPity5);
+            gPityText.textContent = `PITY VŨ KHÍ: ${state.weaponTargetedPity5} / 70`;
+            gPityBar.style.width = `${Math.min(100, (state.weaponTargetedPity5 / 70) * 100)}%`;
+            gRuleBadge.textContent = `75/25 · LỆCH ${standardWeapons5.length} STANDARD`;
+            gRuleBadge.style.display = "inline-flex";
+            gGuaranteePill.style.display = state.weaponGuaranteedRateUp ? "inline-flex" : "none";
+            gGuaranteePill.textContent = "BẢO HIỂM 100% TRẤN PHÁI";
+            gSoftPityPill.style.display = state.weaponTargetedPity5 >= 49 ? "inline-flex" : "none";
+            gSoftPityPill.textContent = `SOFT PITY (${rate.toFixed(1)}%)`;
+        } else {
+            gPityText.textContent = `PITY LUNCHBOX: ${state.lunchboxPity5} / 40`;
+            gPityBar.style.width = `${Math.min(100, (state.lunchboxPity5 / 40) * 100)}%`;
+            gRuleBadge.textContent = "5 LÁ · LÁ #5 ×2";
+            gRuleBadge.style.display = "inline-flex";
+            gGuaranteePill.style.display = "none";
+            gSoftPityPill.style.display = "none";
+        }
+
+        if (activeTgt && activeTgt.label) {
+            gActiveTargetChip.style.display = "inline-flex";
+            gActiveTargetChip.textContent = `🎯 Mục tiêu: ${shortName(activeTgt.label, 24)}`;
+            gActiveTargetChip.title = `Mục tiêu Rate-Up đang khóa: ${activeTgt.label}`;
+        } else if (ctx.def.id === "standard_doll") {
+            gActiveTargetChip.style.display = "inline-flex";
+            gActiveTargetChip.textContent = state.standardSubMode === "weapon" ? `🎯 Standard · Vũ Khí (${standardWeapons5.length} 5★)` : `🎯 Standard · Nhân Vật (${standardDolls5.length} 5★)`;
+            gActiveTargetChip.title = "Chuyển giữa Nhân Vật và Vũ Khí bằng công tắc ở góc trên banner Standard";
+        } else {
+            gActiveTargetChip.style.display = "none";
+        }
+
+        const { itemsCount, coreGain, dummyCoreGain } = calcTrashDismantleStats();
+        gDismantleBtn.innerHTML = `${ico("piece", "sm")} Rã rác FO4 (${itemsCount} ➔ +${coreGain}${dummyCoreGain ? ` · +${dummyCoreGain} Core` : ""})`;
+        gDismantleBtn.disabled = itemsCount === 0;
+        gDailyStatus.textContent = `Điểm danh: +10/+10/+2 · Tổng quay: ${state.totalPulls}`;
+
+        renderPullButtons();
+        syncBgmUiAndAudio();
+    }
+
+    function renderSidebar() {
+        const rot = getActiveRotation();
+        gWeekLabel.textContent = state.weekOffset === 0 ? "2ND ANNI · 19/11–09/12" : `XOAY TUA · +${state.weekOffset} TUẦN`;
+        gResetWeekBtn.style.display = state.weekOffset !== 0 ? "inline-flex" : "none";
+        const activeEra = getActiveEraTheme();
+
+        const buildItem = (b) => {
+            const isAct = b.id === state.selectedBanner;
+            const accent = (b.id === "era_weapon" && activeEra) ? activeEra.accent : b.accent;
+            let pityStr = "";
+            if (b.id === "targeted_doll" || b.id === "selective_doll" || b.kind === "season_doll") pityStr = `${state.charTargetedPity5}/80`;
+            else if (b.id === "griffin_legacy") pityStr = `${state.gfl1Pity5}/80`;
+            else if (b.id === "standard_doll") pityStr = `${state.standardPity5}/80`;
+            else if (b.mode === "weapon") pityStr = `${state.weaponTargetedPity5}/70`;
+            else pityStr = `${state.lunchboxPity5}/40`;
+
+            let sub = b.sidebar_sub;
+            if (b.id === "targeted_doll" && rot.dolls && rot.dolls.length) {
+                const names = rot.dolls.map((id) => dollById[id]?.name).filter(Boolean);
+                if (names.length) sub = names.join(" + ");
+            } else if (b.id === "selective_doll") {
+                const sel = dollById[state.selectiveTargetId];
+                if (sel) sub = `🎯 ${sel.name} (50/50)`;
+            } else if (b.id === "griffin_legacy") {
+                const gCtx = getBannerContext("griffin_legacy");
+                const gTgt = getActiveTarget(gCtx).item;
+                sub = gTgt ? `🎯 ${gTgt.name} · ${gfl1Dolls5.length} GFL1 5★` : `${gfl1Dolls5.length} T-Doll 5★ GFL1 · 50/50`;
+            } else if (b.id === "standard_doll") {
+                sub = state.standardSubMode === "weapon" ? `Vũ Khí (${standardWeapons5.length} Standard 5★) · Mốc 260` : `Nhân Vật (${standardDolls5.length} Standard 5★) · Mốc 260`;
+            } else if (b.id === "era_weapon" && activeEra) {
+                sub = activeEra.title;
+            }
+
+            return `
+                <button type="button" class="g-ban-item ${isAct ? "active" : ""}" data-banner-id="${esc(b.id)}" style="--ban-accent:${esc(accent)}">
+                    <div class="g-ban-row">
+                        <span class="g-ban-name">${esc(b.title)}</span>
+                        <span class="g-ban-pity">${pityStr}</span>
+                    </div>
+                    <div class="g-ban-sub">${esc(sub)}</div>
+                </button>
+            `;
+        };
+
+        gSideCharList.innerHTML = BANNERS.filter((b) => b.group === "character").map(buildItem).join("");
+        gSideWeapList.innerHTML = BANNERS.filter((b) => b.group === "weapon").map(buildItem).join("");
+        syncSeasonJumpSelect();
+    }
+
+    function syncSeasonJumpSelect() {
+        if (!gSeasonJumpSelect) return;
+        const seasonOpts = Object.keys(SEASON_BANNERS).map((bid) => {
+            const b = BANNERS.find((x) => x.id === bid);
+            return b ? `<option value="banner:${esc(bid)}">⚡ ${esc(b.title)}</option>` : "";
+        }).join("");
+        const rotOpts = ROTATIONS.map((r, idx) =>
+            `<option value="rot:${idx}">${idx === 0 ? "★ Global 2nd Anni (W0)" : `W${idx} · ${esc(r.label.replace(/^TUẦN XOAY TUA · /, ""))}`}</option>`
+        ).join("");
+        gSeasonJumpSelect.innerHTML = `
+            <optgroup label="🗓️ Chọn Mùa Sự Kiện Gun Fact">
+                ${seasonOpts}
+            </optgroup>
+            <optgroup label="📅 Đợt Xoay Tua Global">
+                ${rotOpts}
+            </optgroup>
+        `;
+        if (SEASON_BANNERS[state.selectedBanner]) {
+            gSeasonJumpSelect.value = `banner:${state.selectedBanner}`;
+        } else {
+            const curIdx = ((state.weekOffset % Math.max(1, ROTATIONS.length)) + Math.max(1, ROTATIONS.length)) % Math.max(1, ROTATIONS.length);
+            gSeasonJumpSelect.value = `rot:${curIdx}`;
+        }
+    }
+
+    function openBannerInfoModal() {
+        const ctx = getBannerContext();
+        const isStd = ctx.def.id === "standard_doll";
+        const isStdWeapon = isStd && state.standardSubMode === "weapon";
+        const accent = ctx.era ? ctx.era.accent : ctx.def.accent;
+        const dialog = document.getElementById("bannerInfoDialog");
+        if (dialog) dialog.style.setProperty("--stage-accent", accent);
+        if (bannerInfoKicker) bannerInfoKicker.textContent = `${ctx.def.code} // LUẬT PITY & TỶ LỆ`;
+        if (bannerInfoTitle) bannerInfoTitle.textContent = ctx.era ? `Kỷ Nguyên — ${ctx.era.title}` : ctx.def.title;
+
+        let descTxt = ctx.era ? ctx.era.desc : ctx.def.desc;
+        let rulesHtml = "";
+        if (isStd) {
+            descTxt = isStdWeapon
+                ? "Banner Standard Vũ Khí dùng Vé Thường (Access Permission), chung Pity 0/80 và Mốc 260 với Standard Nhân Vật."
+                : "Banner Standard Nhân Vật gồm 8 T-Doll 5★ gốc GFL2 (Qiongjiu, Mosin-Nagant, Sabrina, Vepley, Peritya, Tololo, Harpsy, Faye).";
+            rulesHtml = `
+                <ul class="rules-list">
+                    <li><strong>Tỷ lệ 5★ cơ bản:</strong> 0.6% · <strong>Soft Pity:</strong> từ lượt 58 (+4.7%/lượt) · <strong>Hard Pity:</strong> chắc chắn 5★ ở lượt 80.</li>
+                    <li><strong>Tỷ lệ 4★:</strong> 6.0% (Quay x10 đảm bảo ≥1 món 4★ trở lên).</li>
+                    <li><strong>Mốc 260 lượt:</strong> Tích đủ 260 lượt Standard được chọn miễn phí 1 trong ${standardDolls5.length} Nhân Vật 5★ hoặc ${standardWeapons5.length} Vũ Khí 5★ gốc (gồm Faye &amp; #283 CZ 75B).</li>
+                </ul>
+            `;
+        } else if (ctx.def.id === "griffin_legacy") {
+            rulesHtml = `
+                <ul class="rules-list">
+                    <li><strong>Tỷ lệ 5★ cơ bản:</strong> 0.6% · <strong>Soft Pity:</strong> lượt 58 (+4.7%/lượt) · <strong>Hard Pity:</strong> lượt 80 (Pity riêng GFL1: <code>gfl1Pity5</code>).</li>
+                    <li><strong>Bể rơi 100% GFL1:</strong> Đủ <strong>${gfl1Dolls5.length} T-Doll 5★ GFL1</strong> &amp; <strong>${gfl1Dolls4.length} T-Doll 4★ GFL1</strong> (tuyệt đối không lẫn GFL2 hay Doro).</li>
+                    <li><strong>Xoay tua tuần &amp; 50/50:</strong> Mỗi tuần nổi bật 5 T-Doll 5★ GFL1 để khóa 1 mục tiêu; thắng 50/50 rơi đúng mục tiêu, lệch rơi ngẫu nhiên 1 trong ${gfl1Dolls5.length - 1} T-Doll 5★ GFL1 còn lại và kích hoạt <strong>Bảo hiểm 100%</strong>!</li>
+                    <li><strong>Loại vé linh hoạt:</strong> Hỗ trợ cả <strong>Vé Giới Hạn</strong> lẫn gạt sang <strong>Vé Thường</strong>; tự động chọn cutscene <strong>GFL1 Drop</strong>.</li>
+                </ul>
+            `;
+        } else if (ctx.def.mode === "doll") {
+            rulesHtml = `
+                <ul class="rules-list">
+                    <li><strong>Tỷ lệ 5★ cơ bản:</strong> 0.6% · <strong>Soft Pity:</strong> lượt 58 (+4.7%/lượt) · <strong>Hard Pity:</strong> lượt 80.</li>
+                    <li><strong>Tỷ lệ 4★:</strong> 6.0% (Quay x10 chắc chắn ≥1 Nhân Vật 4★+).</li>
+                    <li><strong>Luật 50/50 &amp; Bảo hiểm:</strong> Thắng 50/50 rơi 100% mục tiêu đã khóa; lệch rơi 1 trong 8 Standard 5★ và kích hoạt <strong>Bảo hiểm 100%</strong> cho lần 5★ tiếp theo.</li>
+                    <li><strong>Trùng lặp:</strong> Tích bản sao nâng cấp (GFL2 V0–V6 · GFL1 Dummy Link x1–x5 · NIKKE MLB/Core) + Mảnh (+30/5★, +8/4★; MAX cấp ×2 Mảnh!).</li>
+                </ul>
+            `;
+        } else if (ctx.def.mode === "weapon") {
+            rulesHtml = `
+                <ul class="rules-list">
+                    <li><strong>Tỷ lệ 5★ cơ bản:</strong> 0.7% · <strong>Soft Pity:</strong> lượt 50 (+4.9%/lượt) · <strong>Hard Pity:</strong> lượt 70.</li>
+                    <li><strong>Tỷ lệ 4★:</strong> 6.0% (100% vũ khí từ kho ${WEAPONS.length} mod Fallout 4).</li>
+                    <li><strong>Luật 75/25 &amp; Bảo hiểm:</strong> Thắng 75/25 rơi chính xác Trấn Phái đang khóa; lệch rơi 1 trong ${standardWeapons5.length} Standard Weapon 5★ và kích hoạt <strong>Bảo hiểm 100%</strong>.</li>
+                    <li><strong>Trùng lặp:</strong> Tích bản sao hiệu chuẩn <strong>R1 → R6</strong> (+30 Mảnh/5★, +8 Mảnh/4★; R6 MAX thưởng ×2 Mảnh!).</li>
+                </ul>
+            `;
+        } else {
+            rulesHtml = `
+                <ul class="rules-list">
+                    <li><strong>Mỗi hộp 5 lá:</strong> Đảm bảo ≥1 lá 3★ trở lên; <strong>Lá #5 nhân đôi (×2)</strong> tỷ lệ nổ 4★ (24%) và 5★ (5%).</li>
+                    <li><strong>Hard Pity 40 lá:</strong> Chắc chắn nổ Vũ Khí 5★ Đất Hoang / Mod vô chủ ở lá thứ 40.</li>
+                    <li><strong>Rã phế liệu FO4:</strong> Nhận Mảnh Tái Cấu Trúc (+1/+3/+6) và <strong>Dummy Core GFL1</strong> (+1/+2/+3).</li>
+                </ul>
+            `;
+        }
+        if (bannerInfoBody) {
+            bannerInfoBody.innerHTML = `<p style="margin:0;">${esc(descTxt)}</p>${rulesHtml}`;
+        }
+        if (bannerInfoModal) bannerInfoModal.classList.add("open");
+    }
+
+    function renderStageBanner() {
+        renderSidebar();
+        const ctx = getBannerContext();
+        const activeTgt = getActiveTarget(ctx);
+        const accent = ctx.era ? ctx.era.accent : ctx.def.accent;
+        gStagePanel.style.setProperty("--stage-accent", accent);
+
+        const isStd = ctx.def.id === "standard_doll";
+        const isGfl1Legacy = ctx.def.id === "griffin_legacy";
+        const isStdWeapon = isStd && state.standardSubMode === "weapon";
+
+        if (ctx.def.kind === "season_doll") {
+            const cfg = ctx.seasonCfg || {};
+            gBannerKicker.textContent = cfg.kicker || "MÙA 5 // RATE-UP DOLL";
+            gBannerTitle.textContent = ctx.def.title || "MÙA 5 · RATE-UP DOLL";
+        } else if (ctx.def.kind === "season_weapon") {
+            const cfg = ctx.seasonCfg || {};
+            gBannerKicker.textContent = cfg.kicker || "MÙA 5 // RATE-UP ARSENAL";
+            gBannerTitle.textContent = ctx.def.title || "MÙA 5 · RATE-UP ARSENAL";
+        } else if (ctx.def.id === "targeted_doll") {
+            gBannerKicker.textContent = `${ctx.rot.label} // TARGETED DOLL`;
+            gBannerTitle.textContent = "TARGETED DOLL";
+        } else if (ctx.def.id === "selective_doll") {
+            gBannerKicker.textContent = "2ND ANNIVERSARY // SELECTIVE DOLL";
+            gBannerTitle.textContent = "SELECTIVE DOLL (ĐỘI ELMO)";
+        } else if (isGfl1Legacy) {
+            gBannerKicker.textContent = `GRIFFIN & KRYUGER // LEGACY ${gfl1Dolls5.length} T-DOLL 5★ GFL1`;
+            gBannerTitle.textContent = "GRIFFIN LEGACY — T-DOLL 5★ GFL1";
+        } else if (isStd) {
+            gBannerKicker.textContent = isStdWeapon ? `STANDARD // ${standardWeapons5.length} VŨ KHÍ 5★ GỐC` : `STANDARD // ${standardDolls5.length} NHÂN VẬT 5★ GỐC`;
+            gBannerTitle.textContent = isStdWeapon ? "STANDARD WEAPON" : "STANDARD DOLL";
+        } else if (ctx.def.id === "targeted_weapon") {
+            gBannerKicker.textContent = `${ctx.rot.label} // MILITARY UPGRADE`;
+            gBannerTitle.textContent = "TARGETED WEAPON";
+        } else if (ctx.def.id === "era_weapon" && ctx.era) {
+            gBannerKicker.textContent = `${ctx.era.tag} // KỶ NGUYÊN & ĐA VŨ TRỤ`;
+            gBannerTitle.textContent = ctx.era.title;
+        } else {
+            gBannerKicker.textContent = "VAULT-TEC SUPPLY // FALLOUT";
+            gBannerTitle.textContent = "VAULT-TEC LUNCHBOX";
+        }
+
+        // Công tắc Standard (Nhân Vật / Vũ Khí) & Công tắc Vé Griffin Legacy (Giới Hạn / Thường)
+        gStdModeSwitch.style.display = isStd ? "inline-flex" : "none";
+        if (isStd) {
+            gStdModeSwitch.querySelectorAll("[data-std-mode]").forEach((btn) => {
+                btn.classList.toggle("active", btn.dataset.stdMode === state.standardSubMode);
+            });
+        }
+        if (gGfl1CurrSwitch) {
+            gGfl1CurrSwitch.style.display = isGfl1Legacy ? "inline-flex" : "none";
+            if (isGfl1Legacy) {
+                gGfl1CurrSwitch.querySelectorAll("[data-gfl1-curr]").forEach((btn) => {
+                    btn.classList.toggle("active", btn.dataset.gfl1Curr === state.gfl1Currency);
+                });
+            }
+        }
+
+        const qBtn = `<button type="button" class="g-info-qbtn" id="gBannerInfoBtn" title="Xem chi tiết luật Pity & tỷ lệ banner">?</button>`;
+        // Dải chip tỷ lệ tối giản chuẩn game + nút [?] bật popup chi tiết
+        if (isStd) {
+            gRatesStrip.innerHTML = `
+                <span class="g-rate-chip gold">5★ 0.6%</span>
+                <span class="g-rate-chip">Soft 58 / Hard 80</span>
+                <span class="g-rate-chip purple">4★ 6.0%</span>
+                <span class="g-rate-chip">Mốc 260</span>
+                ${qBtn}
+            `;
+            gCutsceneSwitch.style.display = "inline-flex";
+            gLunchboxModeNote.style.display = "none";
+        } else if (isGfl1Legacy) {
+            gRatesStrip.innerHTML = `
+                <span class="g-rate-chip gold">5★ 0.6% (${gfl1Dolls5.length} GFL1)</span>
+                <span class="g-rate-chip">Soft 58 / Hard 80</span>
+                <span class="g-rate-chip purple">4★ 6.0% (${gfl1Dolls4.length} GFL1)</span>
+                <span class="g-rate-chip">50/50 · GFL1 Drop</span>
+                ${qBtn}
+            `;
+            gCutsceneSwitch.style.display = "inline-flex";
+            gLunchboxModeNote.style.display = "none";
+        } else if (ctx.def.mode === "doll") {
+            const ru4Tag = ctx.def.kind === "season_doll" ? "50/50 · Chung Pity · 4★ UP" : "50/50";
+            gRatesStrip.innerHTML = `
+                <span class="g-rate-chip gold">5★ 0.6%</span>
+                <span class="g-rate-chip">Soft 58 / Hard 80</span>
+                <span class="g-rate-chip purple">4★ 6.0%</span>
+                <span class="g-rate-chip">${ru4Tag}</span>
+                ${qBtn}
+            `;
+            gCutsceneSwitch.style.display = "inline-flex";
+            gLunchboxModeNote.style.display = "none";
+        } else if (ctx.def.mode === "weapon") {
+            const ru4Tag = ctx.def.kind === "season_weapon" ? "75/25 · Chung Pity · 4★ UP" : "75/25";
+            gRatesStrip.innerHTML = `
+                <span class="g-rate-chip gold">5★ 0.7%</span>
+                <span class="g-rate-chip">Soft 50 / Hard 70</span>
+                <span class="g-rate-chip purple">4★ 6.0%</span>
+                <span class="g-rate-chip">${ru4Tag}</span>
+                ${qBtn}
+            `;
+            gCutsceneSwitch.style.display = "inline-flex";
+            gLunchboxModeNote.style.display = "none";
+        } else {
+            gRatesStrip.innerHTML = `
+                <span class="g-rate-chip gold">5★ 2.5% (Lá #5: 5%)</span>
+                <span class="g-rate-chip">Hard 40</span>
+                <span class="g-rate-chip purple">4★ 12%</span>
+                <span class="g-rate-chip">5 Lá / Hộp</span>
+                ${qBtn}
+            `;
+            gCutsceneSwitch.style.display = "none";
+            gLunchboxModeNote.style.display = "block";
+        }
+
+        // Mốc 260 Standard (chọn từ Standard Doll HOẶC Standard Weapon)
+        if (isStd) {
+            const avail260 = Math.floor(state.standardTotalPulls / 260) - state.standard260Claimed;
+            const prog = state.standardTotalPulls % 260;
+            gStdMilestoneBar.style.display = "flex";
+            gStdMilestoneBar.innerHTML = `
+                <span>Mốc Standard 260: <strong>${avail260 > 0 ? "ĐỦ MỐC!" : `${prog} / 260`}</strong> (Tổng: ${state.standardTotalPulls})</span>
+                <button type="button" class="g-btn ${avail260 > 0 ? "claim-260" : ""}" id="btnClaim260" ${avail260 > 0 ? "" : "disabled"}>
+                    ${avail260 > 0 ? `Nhận 5★ Tự Chọn (${avail260})` : `Thiếu ${260 - prog} lượt`}
+                </button>
+            `;
+            const cBtn = document.getElementById("btnClaim260");
+            if (cBtn) cBtn.addEventListener("click", () => openCore5Modal("milestone260"));
+        } else {
+            gStdMilestoneBar.style.display = "none";
+        }
+
+        // Artwork Showcase
+        const showDolls = (ctx.def.mode === "doll" && !isStdWeapon);
+        if (showDolls) {
+            const isSeasonDoll = ctx.def.kind === "season_doll";
+            const isSelectable = (ctx.def.id === "targeted_doll" || ctx.def.id === "selective_doll" || ctx.def.id === "griffin_legacy");
+            const isDuo = ctx.def.id === "targeted_doll";
+            const isSolo = isSeasonDoll && ctx.featuredDolls.length === 1;
+            const selId = activeTgt.item ? activeTgt.item.id : "";
+            gFeaturedLabel.innerHTML = isSeasonDoll
+                ? `<span>★ TIÊU ĐIỂM MÙA — T-DOLL 5★ RATE-UP 50/50 (CHUNG PITY VỚI TARGETED DOLL)</span>`
+                : (ctx.def.id === "griffin_legacy"
+                    ? `<span>CHỌN MỤC TIÊU RATE-UP 50/50 (XOAY TUA TUẦN · 5/${gfl1Dolls5.length} T-DOLL 5★ GFL1)</span>`
+                    : (isSelectable
+                        ? `<span>CHỌN MỤC TIÊU RATE-UP 50/50</span>`
+                        : `<span>${standardDolls5.length} NHÂN VẬT STANDARD 5★ GỐC</span>`));
+
+            const ru4Dolls = ctx.rateUp4Dolls || [];
+            const ru4DollStrip = ru4Dolls.length ? `
+                <div class="g-rateup4-strip">
+                    <div class="g-rateup4-head">★★★★ RATE-UP TÍM TRONG BANNER MÙA (50% KHI NỔ 4★)</div>
+                    <div class="g-rateup4-row">
+                        ${ru4Dolls.map((d4) => {
+                            const own4 = state.ownedDolls[d4.id] || 0;
+                            const thumb = d4.chibi_url || d4.portrait_url || d4.full_image_url || "";
+                            return `
+                                <button type="button" class="g-rateup4-chip" data-open-doll="${esc(d4.id)}" title="Xem hồ sơ ${esc(d4.name)} (4★)">
+                                    <span class="g-rateup4-thumb"><img src="${esc(thumb)}" alt="${esc(d4.name)}" loading="lazy" referrerpolicy="no-referrer"></span>
+                                    <span>${esc(d4.name)} <span style="color:#c084fc; font-family:var(--font-mono); font-size:10.5px;">★★★★${own4 ? ` · ×${own4}` : ""}</span></span>
+                                </button>
+                            `;
+                        }).join("")}
+                    </div>
+                </div>
+            ` : "";
+
+            gFeaturedShowcase.innerHTML = `
+                <div class="g-hero-doll-grid ${isSolo ? "solo" : (isDuo ? "duo" : "")}">
+                    ${ctx.featuredDolls.map((d) => {
+                        const owned = state.ownedDolls[d.id] || 0;
+                        const isTarget = isSelectable && d.id === selId;
+                        let topTag = "";
+                        if (isSeasonDoll) {
+                            topTag = `<span class="g-pill-tag hot">★ RATE-UP 5★</span>`;
+                        } else if (isSelectable) {
+                            topTag = isTarget
+                                ? `<span class="g-pill-tag hot">🎯 MỤC TIÊU</span>`
+                                : `<span class="g-pill-tag">CHỌN</span>`;
+                        } else {
+                            topTag = `<span class="g-pill-tag">STD 5★</span>`;
+                        }
+                        const ownTag = owned ? renderDollUpgradeBadgeHtml(d) : "";
+                        const sub = d.gfl1_name ? `${d.gfl1_name} · ${d.wclass}` : `${d.game_version} · ${d.wclass}`;
+                        return `
+                            <div class="g-hero-doll-card ${(isTarget || isSeasonDoll) ? "selected-target" : ""}" data-hero-doll="${esc(d.id)}" data-selectable="${isSelectable ? "1" : "0"}">
+                                <img class="full-art" src="${esc(d.full_image_url || d.portrait_url)}" alt="${esc(d.name)}" loading="lazy" referrerpolicy="no-referrer">
+                                <div class="g-hero-doll-grad"></div>
+                                <div class="g-hero-doll-top">${topTag}${ownTag}</div>
+                                <div class="g-hero-doll-foot">
+                                    <div class="g-hero-doll-name">${esc(d.name)}</div>
+                                    <div class="g-hero-doll-meta">
+                                        <span>${esc(sub)}</span>
+                                        <button type="button" class="g-mini-info-btn" data-open-doll="${esc(d.id)}">Hồ sơ</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join("")}
+                </div>
+                ${ru4DollStrip}
+            `;
+        } else {
+            const isSeasonWeapon = ctx.def.kind === "season_weapon";
+            const isSelectableW = (ctx.def.id === "targeted_weapon" || ctx.def.id === "era_weapon" || isSeasonWeapon);
+            const selWid = activeTgt.item ? Number(activeTgt.item.id) : 0;
+            gFeaturedLabel.innerHTML = isSeasonWeapon
+                ? `<span>★ CHỌN 1 TRONG ${ctx.featuredWeapons.length} VŨ KHÍ 5★ RATE-UP 75/25 (CHUNG PITY VỚI TARGETED WEAPON)</span>`
+                : (ctx.def.id === "lunchbox"
+                    ? `<span>TIÊU ĐIỂM VAULT-TEC 5★</span>`
+                    : (isStdWeapon
+                        ? `<span>${standardWeapons5.length} VŨ KHÍ STANDARD 5★</span>`
+                        : `<span>CHỌN TRẤN PHÁI RATE-UP 75/25</span>`));
+
+            const ru4Weapons = ctx.rateUp4Weapons || [];
+            const ru4WeapStrip = ru4Weapons.length ? `
+                <div class="g-rateup4-strip">
+                    <div class="g-rateup4-head">★★★★ VŨ KHÍ 4★ TÍM RATE-UP MÙA (${ru4Weapons.length} KHẨU · 50% KHI NỔ 4★)</div>
+                    <div class="g-rateup4-row">
+                        ${ru4Weapons.map((w4) => {
+                            const img4 = w4.weapon_image_url || w4.mod_cover_image_url || "";
+                            const dk4 = isDarkImgStage(w4, img4) ? "" : "light";
+                            const own4 = state.ownedWeapons[w4.id] || 0;
+                            const idPad = "#" + String(w4.id).padStart(3, "0");
+                            return `
+                                <button type="button" class="g-rateup4-chip" data-open-wid="${w4.id}" title="Xem hồ sơ ${idPad} ${esc(w4.display_title)} (4★)">
+                                    <span class="g-rateup4-thumb ${dk4}"><img src="${esc(img4)}" alt="${esc(w4.display_title)}" loading="lazy" referrerpolicy="no-referrer"></span>
+                                    <span>${idPad} ${esc(w4.display_title)} <span style="color:#c084fc; font-family:var(--font-mono); font-size:10.5px;">★★★★${own4 ? ` · ×${own4}` : ""}</span></span>
+                                </button>
+                            `;
+                        }).join("")}
+                    </div>
+                </div>
+            ` : "";
+
+            gFeaturedShowcase.innerHTML = `
+                <div class="g-hero-weapon-grid">
+                    ${ctx.featuredWeapons.map((fw) => {
+                        const img = fw.weapon_image_url || fw.mod_cover_image_url || "";
+                        const dk = isDarkImgStage(fw, img) ? "dark" : "";
+                        const owned = state.ownedWeapons[fw.id] || 0;
+                        const isTarget = isSelectableW && fw.id === selWid;
+                        let topTag = "";
+                        if (isSelectableW) {
+                            topTag = isTarget
+                                ? `<span class="g-pill-tag hot">🎯 MỤC TIÊU</span>`
+                                : `<span class="g-pill-tag">CHỌN</span>`;
+                        } else if (isStdWeapon) {
+                            topTag = `<span class="g-pill-tag">STD 5★</span>`;
+                        }
+                        const ownTag = owned ? renderWeaponUpgradeBadgeHtml(fw.id) : `<span style="font-family:var(--font-mono); font-size:9.5px; color:#fbbf24;">★★★★★</span>`;
+                        return `
+                            <div class="g-hero-weapon-card ${isTarget ? "selected-target" : ""}" data-hero-wid="${fw.id}" data-selectable-w="${isSelectableW ? "1" : "0"}" title="${isSelectableW ? "Bấm chọn làm mục tiêu 75/25" : "Bấm xem hồ sơ"}">
+                                ${topTag ? `<div class="g-hero-weapon-top">${topTag}${ownTag}</div>` : (owned ? `<div class="g-hero-weapon-top"><span></span>${ownTag}</div>` : "")}
+                                <div class="g-hero-weapon-img ${dk}"><img src="${esc(img)}" alt="${esc(fw.display_title)}" loading="lazy" referrerpolicy="no-referrer"></div>
+                                <div class="g-hero-weapon-title">${esc(fw.display_title)}</div>
+                                <div class="g-hero-weapon-meta">
+                                    <span>${esc(fw.tdoll_name || UNIVERSE_LABELS[fw.universe] || "5★")}</span>
+                                    <button type="button" class="g-mini-info-btn" data-open-wid="${fw.id}">Hồ sơ</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join("")}
+                </div>
+                ${ru4WeapStrip}
+            `;
+        }
+        renderPullButtons();
+    }
+
+    function getBannerCutscenePolicy(ctxArg) {
+        const ctx = ctxArg || getBannerContext();
+        if (!ctx || !ctx.def) return { locked: true, mode: "gfl2", label: "🎬 GFL2 POD (Cố định)" };
+        if (ctx.def.mode === "lunchbox") return { locked: true, mode: "lunchbox", label: "" };
+        if (ctx.def.id === "griffin_legacy") {
+            return { locked: true, mode: "gfl1", label: "🎬 GFL1 DROP (Cố định)" };
+        }
+        const isStdWeapon = ctx.def.id === "standard_doll" && state.standardSubMode === "weapon";
+        if (ctx.def.mode === "weapon" || isStdWeapon) {
+            return { locked: false, mode: state.cutsceneMode === "gfl1" ? "gfl1" : "gfl2", label: "" };
+        }
+        // Tất cả Banner Nhân Vật GFL2 (Targeted Doll, Selective Doll, Mùa 5 Doll, Standard Nhân Vật) -> KHÓA CỨNG GFL2 POD
+        return { locked: true, mode: "gfl2", label: "🎬 GFL2 POD (Cố định)" };
+    }
+
+    function renderPullButtons() {
+        const ctx = getBannerContext();
+        const cPol = getBannerCutscenePolicy(ctx);
+        const lockPillEl = document.getElementById("gCutsceneLockPill");
+        if (cPol.mode === "lunchbox") {
+            gCutsceneSwitch.style.display = "none";
+        } else {
+            gCutsceneSwitch.style.display = "inline-flex";
+            gCutsceneSwitch.classList.toggle("locked", cPol.locked);
+            if (cPol.locked) {
+                state.cutsceneMode = cPol.mode;
+                modeBtns.forEach((b) => {
+                    b.style.display = "none";
+                    b.classList.toggle("active", b.dataset.mode === cPol.mode);
+                });
+                if (lockPillEl) {
+                    lockPillEl.style.display = "inline-flex";
+                    lockPillEl.className = `mode-lock-pill ${cPol.mode}`;
+                    lockPillEl.textContent = cPol.label;
+                }
+            } else {
+                modeBtns.forEach((b) => {
+                    b.style.display = "";
+                    b.classList.toggle("active", b.dataset.mode === state.cutsceneMode);
+                });
+                if (lockPillEl) lockPillEl.style.display = "none";
+            }
+        }
+        const activeTgt = getActiveTarget(ctx);
+        const tgtSuffix = activeTgt.label ? ` · ${shortName(activeTgt.label, 14)}` : "";
+
+        if (ctx.def.mode === "lunchbox") {
+            gPullButtons.innerHTML = `
+                <button type="button" class="pull-cta lunchbox-cta" id="btnOpenLunchbox" ${isAnimating || state.lunchboxes < 1 ? "disabled" : ""}>
+                    ${ico("lunchbox")} Mở 1 Lunchbox (Còn ${state.lunchboxes})
+                </button>
+            `;
+            return;
+        }
+        const isStd = ctx.def.currency === "standard";
+        const useStdTicket = isStd || (ctx.def.id === "griffin_legacy" && state.gfl1Currency === "standard");
+        const curr = useStdTicket ? state.standardTickets : state.targetedTickets;
+        const iconKey = useStdTicket ? "standard" : "targeted";
+        const cls10 = useStdTicket ? "std-x10" : "pod-x10";
+        const suffix10 = isStd ? (state.standardSubMode === "weapon" ? " · Vũ Khí" : " · Nhân Vật") : tgtSuffix;
+        gPullButtons.innerHTML = `
+            <button type="button" class="pull-cta pod-x1" id="btnPodX1" ${isAnimating || curr < 1 ? "disabled" : ""}>${ico(iconKey)} Quay x1</button>
+            <button type="button" class="pull-cta ${cls10}" id="btnPodX10" ${isAnimating || curr < 10 ? "disabled" : ""}>${ico(iconKey)} Quay x10${esc(suffix10)}</button>
+        `;
+    }
+
+    function renderArenaIdle() {
+        const ctx = getBannerContext();
+        const isStdWeapon = ctx.def.id === "standard_doll" && state.standardSubMode === "weapon";
+        if (ctx.def.mode === "lunchbox") {
+            gUnboxArena.innerHTML = `
+                <div class="arena-idle">
+                    <img src="${esc(LUNCHBOX_IMG)}" alt="Vault-Tec Lunchbox" class="lunchbox-prop" id="idleLunchboxProp">
+                    <div style="font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:15.5px; font-weight:700; color:#fde047;">BẤM HỘP ĐỂ MỞ VAULT-TEC LUNCHBOX (5 LÁ)</div>
+                </div>
+            `;
+        } else if (ctx.def.id === "griffin_legacy") {
+            gUnboxArena.innerHTML = `
+                <div class="arena-idle">
+                    <div style="font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:15.5px; font-weight:700; color:#fef08a;">SẴN SÀNG TRIỆU HỒI GRIFFIN LEGACY (${gfl1Dolls5.length} T-DOLL 5★ GFL1 &middot; ${gfl1Dolls4.length} T-DOLL 4★ GFL1)</div>
+                </div>
+            `;
+        } else if (ctx.def.mode === "doll" && !isStdWeapon) {
+            gUnboxArena.innerHTML = `
+                <div class="arena-idle">
+                    <div style="font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:15.5px; font-weight:700; color:#ff9a62;">SẴN SÀNG TRIỆU HỒI NHÂN VẬT (${DOLL_ROSTER.length} T-DOLL &amp; ELMO)</div>
+                </div>
+            `;
+        } else {
+            gUnboxArena.innerHTML = `
+                <div class="arena-idle">
+                    <div style="font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:15.5px; font-weight:700; color:#38bdf8;">SẴN SÀNG TIẾP TẾ VŨ KHÍ (${WEAPONS.length} MOD SÚNG)</div>
+                </div>
+            `;
+        }
+    }
+
+    // === FULL-SCREEN FIRST-TIME ACQUISITION / 5★ SHOWCASE (VIỆT HÓA MẶC ĐỊNH + [VI/EN]) ===
+    function renderShowcaseItem(idx) {
+        if (typewriterTimer) { clearInterval(typewriterTimer); typewriterTimer = null; }
+        const res = showcaseQueue[idx];
+        if (!res) { closeShowcase(); return; }
+
+        const is5 = res.rarity === 5;
+        firstRevealOverlay.classList.toggle("tier4", !is5);
+        frSlashBeam.style.animation = "none";
+        void frSlashBeam.offsetWidth;
+        frSlashBeam.style.animation = "";
+
+        const starsHtml = Array.from({ length: res.rarity }, (_, si) =>
+            `<span class="fr-star-item" style="animation-delay:${0.28 + si * 0.10}s;">★</span>`
+        ).join("");
+
+        let visualUrl = "", nameTxt = "", subTxt = "", stampText = "", voiceUrl = "", sfxKey = "gfl2", extraCardHtml = "", quoteBoxHtml = "";
+        let qPair = { vi: "", en: "" };
+        const isWeapon = res.kind === "weapon";
+
+        if (res.kind === "doll") {
+            const d = res.doll;
+            visualUrl = d.full_image_url || d.portrait_url || "";
+            nameTxt = d.name;
+            const g1 = d.gfl1_name ? ` (${d.gfl1_name})` : "";
+            const dupTag = res.bonusCores
+                ? ` · ${res.maxDupeBonus ? "MAX ×2" : "+1 Bản sao"} (+${res.bonusCores} Mảnh${res.bonusDummyCores ? ` · +${res.bonusDummyCores} Core` : ""})`
+                : "";
+            subTxt = `${d.game_version}${g1} · ${d.wclass} · ${formatDollLevel(d, true)}${dupTag}`;
+            stampText = res.isNew
+                ? (is5 ? "NEW 5★ T-DOLL ACQUISITION" : "NEW T-DOLL ACQUISITION")
+                : (res.isRateUp ? "5★ RATE-UP ACQUISITION" : "5★ ELITE T-DOLL");
+            voiceUrl = d.voice_url || "";
+            sfxKey = d.universe || "gfl2";
+            qPair = getQuotePair(d, "doll");
+
+            const linkedW = (d.weapon_ids && d.weapon_ids.length) ? weaponById[d.weapon_ids[0]] : null;
+            if (linkedW) {
+                const wimg = linkedW.weapon_image_url || linkedW.mod_cover_image_url || "";
+                const dk = isDarkImgStage(linkedW, wimg) ? "dark" : "";
+                extraCardHtml = `
+                    <div class="fr-weapon-card">
+                        <div class="fr-weapon-thumb ${dk}"><img src="${esc(wimg)}" alt="${esc(linkedW.display_title)}" referrerpolicy="no-referrer"></div>
+                        <div style="min-width:0;">
+                            <div style="font-family:var(--font-ui); font-size:15px; font-weight:700; color:#fff;">${esc(linkedW.display_title)}</div>
+                        </div>
+                    </div>
+                `;
+            }
+            quoteBoxHtml = `
+                <div class="fr-quote-box">
+                    <span class="fr-quote-corner">
+                        ${voiceUrl ? `<button type="button" class="fr-replay-btn" id="frReplayVoiceBtn" title="Phát lại giọng nói">🔊 Nghe lại</button>` : ""}
+                        <button type="button" class="g-lang-toggle" id="frLangToggle" data-lang="vi" title="Đổi Tiếng Việt / Tiếng Anh">[VI/EN]</button>
+                    </span>
+                    <div id="frQuoteTypewriter"></div>
+                </div>
+            `;
+        } else {
+            const w = res.weapon;
+            const img = w.weapon_image_url || w.mod_cover_image_url || "";
+            visualUrl = img;
+            nameTxt = w.display_title || w.raw_heading;
+            const dupTag = res.bonusCores
+                ? ` · ${res.maxDupeBonus ? "R6 MAX ×2" : "+1 Bản sao"} (+${res.bonusCores} Mảnh)`
+                : "";
+            subTxt = `${w.category_label} · ${UNIVERSE_LABELS[w.universe] || "MOD FO4"} · R${getWeaponLevel(w.id)}${dupTag}`;
+            stampText = res.isNew
+                ? (is5 ? "NEW 5★ WEAPON ACQUISITION" : "NEW WEAPON ACQUISITION")
+                : (res.isRateUp ? "5★ SIGNATURE RATE-UP (75/25)" : "5★ LEGENDARY WEAPON");
+            // Chuẩn 100% GFL2: rớt Vũ Khí KHÔNG có khung chủ sở hữu, KHÔNG có hộp thoại và KHÔNG phát giọng nói nhân vật!
+            voiceUrl = "";
+            sfxKey = w.universe || "gfl2";
+            extraCardHtml = "";
+            quoteBoxHtml = "";
+        }
+
+        frStage.innerHTML = `
+            <div class="fr-visual-col">
+                <img class="fr-portrait" src="${esc(visualUrl)}" alt="${esc(nameTxt)}" referrerpolicy="no-referrer">
+            </div>
+            <div class="fr-info-col">
+                <div class="fr-stamp">${stampText}</div>
+                <div class="fr-stars">${starsHtml}</div>
+                <h2 class="fr-name">${esc(nameTxt)}</h2>
+                <div class="fr-sub">${esc(subTxt)}</div>
+                ${extraCardHtml}
+                ${quoteBoxHtml}
+            </div>
+        `;
+        frHint.textContent = `${idx + 1} / ${showcaseQueue.length} · Bấm bất kỳ đâu để tiếp tục`;
+
+        if (!isWeapon) {
+            const twEl = document.getElementById("frQuoteTypewriter");
+            const langBtn = document.getElementById("frLangToggle");
+            if (twEl) {
+                const fullText = `"${qPair.vi}"`;
+                let pos = 0;
+                twEl.textContent = "";
+                typewriterTimer = setInterval(() => {
+                    pos += 2;
+                    twEl.textContent = fullText.slice(0, pos);
+                    if (pos >= fullText.length) { clearInterval(typewriterTimer); typewriterTimer = null; }
+                }, 20);
+            }
+            if (langBtn && twEl) {
+                langBtn.addEventListener("click", (ev) => {
+                    ev.stopPropagation();
+                    if (typewriterTimer) { clearInterval(typewriterTimer); typewriterTimer = null; }
+                    const nextLang = langBtn.dataset.lang === "vi" ? "en" : "vi";
+                    langBtn.dataset.lang = nextLang;
+                    langBtn.classList.toggle("is-en", nextLang === "en");
+                    langBtn.textContent = nextLang === "vi" ? "[VI/EN]" : "[EN/VI]";
+                    twEl.textContent = `"${nextLang === "vi" ? qPair.vi : qPair.en}"`;
+                });
+            }
+        }
+
+        const replayBtn = document.getElementById("frReplayVoiceBtn");
+        const triggerShowcaseVoice = () => {
+            if (!voiceUrl || typeof window.__elmoPlayTdollVoice !== "function") return;
+            window.__elmoPlayTdollVoice(
+                voiceUrl,
+                () => { if (replayBtn) { replayBtn.classList.add("speaking"); replayBtn.textContent = "🔊 Đang nói..."; } },
+                () => { if (replayBtn) { replayBtn.classList.remove("speaking"); replayBtn.textContent = "🔊 Nghe lại"; } }
+            );
+        };
+        if (replayBtn) {
+            replayBtn.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                triggerShowcaseVoice();
+            });
+        }
+
+        if (voiceUrl && typeof window.__elmoPlayTdollVoice === "function") {
+            triggerShowcaseVoice();
+        } else {
+            playSfx(sfxKey);
+        }
+    }
+
+    function openFirstRevealShowcase(items, onDone) {
+        if (!items.length) { if (typeof onDone === "function") onDone(); return; }
+        showcaseQueue = items;
+        showcaseIndex = 0;
+        showcaseFinishCallback = onDone;
+        firstRevealOverlay.classList.add("open");
+        renderShowcaseItem(0);
+    }
+
+    function closeShowcase() {
+        if (typewriterTimer) { clearInterval(typewriterTimer); typewriterTimer = null; }
+        firstRevealOverlay.classList.remove("open");
+        if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
+        const cb = showcaseFinishCallback;
+        showcaseFinishCallback = null;
+        showcaseQueue = [];
+        if (typeof cb === "function") cb();
+    }
+
+    firstRevealOverlay.addEventListener("click", (e) => {
+        if (e.target.closest("#frSkipAllBtn") || e.target.closest("#frLangToggle") || e.target.closest("#frReplayVoiceBtn")) return;
+        showcaseIndex += 1;
+        if (showcaseIndex < showcaseQueue.length) renderShowcaseItem(showcaseIndex);
+        else closeShowcase();
+    });
+    frSkipAllBtn.addEventListener("click", (e) => { e.stopPropagation(); closeShowcase(); });
+
+    // === VOICE SPOTLIGHT CHO THẺ NHÂN VẬT (VIỆT HÓA MẶC ĐỊNH + [VI/EN]) ===
+    function showDollVoiceSpotlight(d, autoPlay = true) {
+        const host = document.getElementById("gVoiceSpotlightHost");
+        if (!host || !d) return;
+        const hasVoice = Boolean(d.voice_url);
+        const qPair = getQuotePair(d, "doll");
+        const linkedWid = (d.weapon_ids && d.weapon_ids.length) ? d.weapon_ids[0] : 0;
+
+        host.innerHTML = `
+            <div class="voice-spotlight ${d.rarity === 4 ? "r4-spot" : ""}">
+                <div class="vs-portrait" id="gSpotPortrait" title="${hasVoice ? "Bấm phát lại giọng nói" : ""}">
+                    <img src="${esc(d.full_image_url || d.portrait_url)}" alt="${esc(d.name)}" referrerpolicy="no-referrer">
+                </div>
+                <div class="vs-info">
+                    <div class="vs-kicker">
+                        <span>${starsText(d.rarity)} T-DOLL ACQUISITION SPOTLIGHT</span>
+                        <span class="chat-avatar-tag ${d.universe === "gfl2" ? "gfl2" : (d.universe === "nikke" ? "nikke" : "gfl1")}">${esc(d.voice_label || d.game_version)}</span>
+                    </div>
+                    <h3 class="vs-name">${esc(d.name)} ${d.gfl1_name ? `<span style="font-size:13px; color:var(--text-soft);">(${esc(d.gfl1_name)})</span>` : ""}</h3>
+                    <div class="vs-quote vs-quote-wrap">
+                        <span class="vs-quote-text" id="gSpotQuoteText">"${esc(qPair.vi)}"</span>
+                        <button type="button" class="g-lang-toggle" id="gSpotLangToggle" data-lang="vi" title="Đổi Tiếng Việt / Tiếng Anh">[VI/EN]</button>
+                    </div>
+                    <div class="vs-actions">
+                        ${hasVoice ? `<button type="button" class="g-btn accent" id="gSpotReplayBtn">Phát lại giọng nói</button>` : ""}
+                        <button type="button" class="g-btn" id="gSpotOpenDollBtn">Hồ sơ Nhân Vật</button>
+                        ${linkedWid ? `<button type="button" class="g-btn" id="gSpotOpenWeapBtn">Mở Hồ Sơ Súng</button>` : ""}
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const langBtn = document.getElementById("gSpotLangToggle");
+        const qTextEl = document.getElementById("gSpotQuoteText");
+        if (langBtn && qTextEl) {
+            langBtn.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                const nextLang = langBtn.dataset.lang === "vi" ? "en" : "vi";
+                langBtn.dataset.lang = nextLang;
+                langBtn.classList.toggle("is-en", nextLang === "en");
+                langBtn.textContent = nextLang === "vi" ? "[VI/EN]" : "[EN/VI]";
+                qTextEl.textContent = `"${nextLang === "vi" ? qPair.vi : qPair.en}"`;
+            });
+        }
+
+        const triggerVoice = () => {
+            if (!hasVoice || typeof window.__elmoPlayTdollVoice !== "function") return;
+            const pEl = document.getElementById("gSpotPortrait");
+            window.__elmoPlayTdollVoice(
+                d.voice_url,
+                () => { if (pEl) pEl.classList.add("speaking"); },
+                () => { if (pEl) pEl.classList.remove("speaking"); }
+            );
+        };
+        const replayBtn = document.getElementById("gSpotReplayBtn");
+        const portEl = document.getElementById("gSpotPortrait");
+        const dollBtn = document.getElementById("gSpotOpenDollBtn");
+        const weapBtn = document.getElementById("gSpotOpenWeapBtn");
+        if (replayBtn) replayBtn.addEventListener("click", triggerVoice);
+        if (portEl && hasVoice) portEl.addEventListener("click", triggerVoice);
+        if (dollBtn) dollBtn.addEventListener("click", () => openDollDossierModal(d.id));
+        if (weapBtn && linkedWid) weapBtn.addEventListener("click", () => { if (typeof window.__elmoOpenWeaponById === "function") window.__elmoOpenWeaponById(linkedWid, true, true); });
+        if (autoPlay && hasVoice) triggerVoice();
+    }
+
+    // === DỰNG THẺ KẾT QUẢ ===
+    function buildResultCardHtml(res, idx, startFlipped) {
+        const rColor = RARITY_COLOR[res.rarity] || "#94a3b8";
+        let badge = "";
+        if (res.isRateUp && res.rarity === 5) badge = `<span class="gcard-tag rateup">RATE-UP</span>`;
+        else if (res.offRate && res.rarity === 5) badge = `<span class="gcard-tag offrate">${res.kind === "doll" && res.doll && res.doll.game_version === "GFL1" ? "LỆCH GFL1" : "LỆCH STD"}</span>`;
+        else if (res.isNew) badge = `<span class="gcard-tag new">NEW</span>`;
+        else if (res.maxDupeBonus) badge = `<span class="gcard-tag rateup">MAX +${res.bonusCores}${ico("piece", "sm")}</span>`;
+        else if (res.bonusCores > 0) badge = `<span class="gcard-tag dupe">+${res.bonusCores}${ico("piece", "sm")}</span>`;
+        else badge = `<span class="gcard-tag dupe">x${res.count}</span>`;
+
+        const delayMs = startFlipped ? idx * 45 : idx * 65;
+
+        if (res.kind === "doll") {
+            const d = res.doll;
+            const artUrl = d.full_image_url || d.portrait_url || "";
+            const sub = d.gfl1_name ? `${d.game_version} · ${d.gfl1_name}` : `${d.game_version} · ${d.wclass}`;
+            const upgBadge = renderDollUpgradeBadgeHtml(d);
+            return `
+                <div class="gacha-card-slot ${startFlipped ? "flipped pop-in" : "pop-in"}"
+                     style="--rarity-color:${rColor}; animation-delay:${delayMs}ms;"
+                     data-slot-idx="${idx}" data-rarity="${res.rarity}" data-open-doll="${esc(d.id)}">
+                    <div class="gacha-card-inner">
+                        <div class="gcard-face gcard-back ${res.rarity === 5 ? "r5-back" : ""}">
+                            <div class="gcard-back-emblem">★</div>
+                            <div class="gcard-back-txt">T-DOLL</div>
+                            <div class="gcard-back-hint">Bấm lật thẻ</div>
+                        </div>
+                        <div class="gcard-face gcard-front doll-full r${res.rarity}">
+                            <div class="gcard-doll-bg"></div>
+                            <img class="gcard-doll-art" src="${esc(artUrl)}" alt="${esc(d.name)}" loading="lazy" referrerpolicy="no-referrer">
+                            <div class="gcard-doll-grad"></div>
+                            <div class="gcard-top">
+                                <span class="gcard-stars">${starsText(res.rarity)}</span>
+                                ${badge}
+                            </div>
+                            <div class="gcard-body">
+                                <div class="gcard-title">${esc(d.name)}</div>
+                                <div class="gcard-sub">${esc(sub)}</div>
+                                <div class="gcard-cta">
+                                    ${upgBadge || `<span>${esc(d.wclass)}</span>`}
+                                    <span style="color:${rColor}; font-weight:700;">${esc(d.wclass)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        let title = "", sub = "", img = "", isDark = false, openAttr = "", ctaLeft = "Chẩn đoán 2077", ctaRight = `${res.rarity}★`;
+        if (res.kind === "weapon") {
+            const w = res.weapon;
+            title = w.display_title || w.raw_heading;
+            sub = w.tdoll_name ? `${w.tdoll_name}` : (UNIVERSE_LABELS[w.universe] || w.category_label);
+            img = w.weapon_image_url || w.mod_cover_image_url || "";
+            isDark = isDarkImgStage(w, img);
+            openAttr = `data-open-wid="${w.id}"`;
+            ctaLeft = renderWeaponUpgradeBadgeHtml(w.id) || "Hồ Sơ Súng";
+        } else {
+            const t = res.trash;
+            title = t.name;
+            sub = `${t.origin} · +${t.cores} Mảnh`;
+            img = t.image;
+            isDark = true;
+            openAttr = `data-open-trash="${esc(t.id)}"`;
+        }
+
+        const backHint = res.isFoilSlot ? "LÁ #5 (×2 RATE)" : `Lá #${idx + 1}`;
+        return `
+            <div class="gacha-card-slot ${startFlipped ? "flipped pop-in" : "pop-in"}"
+                 style="--rarity-color:${rColor}; animation-delay:${delayMs}ms;"
+                 data-slot-idx="${idx}" data-rarity="${res.rarity}" ${openAttr}>
+                <div class="gacha-card-inner">
+                    <div class="gcard-face gcard-back ${res.rarity === 5 || res.isFoilSlot ? "r5-back" : ""}">
+                        <div class="gcard-back-emblem">${res.isFoilSlot ? "★" : "☢"}</div>
+                        <div class="gcard-back-txt">VAULT-TEC</div>
+                        <div class="gcard-back-hint">${backHint}</div>
+                    </div>
+                    <div class="gcard-face gcard-front r${res.rarity}">
+                        <div class="gcard-top">
+                            <span class="gcard-stars">${starsText(res.rarity)}</span>
+                            ${badge}
+                        </div>
+                        <div class="gcard-img-box ${isDark ? "dark" : ""}">
+                            <img src="${esc(img)}" alt="${esc(title)}" loading="lazy" referrerpolicy="no-referrer">
+                        </div>
+                        <div class="gcard-body">
+                            <div class="gcard-title">${esc(title)}</div>
+                            <div class="gcard-sub">${esc(sub)}</div>
+                            <div class="gcard-cta">
+                                <span>${ctaLeft}</span>
+                                <span style="color:${rColor}; font-weight:700;">${ctaRight}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function spawnConfetti(container) {
+        const layer = document.createElement("div");
+        layer.className = "confetti-layer";
+        const colors = ["#facc15", "#ff6b2b", "#38bdf8", "#a855f7", "#34d399", "#f43f5e", "#ffffff"];
+        for (let i = 0; i < 62; i++) {
+            const p = document.createElement("span");
+            p.className = "confetti-piece";
+            const angle = Math.random() * Math.PI * 2;
+            const dist = 90 + Math.random() * 250;
+            p.style.background = colors[i % colors.length];
+            p.style.setProperty("--dx", `${Math.round(Math.cos(angle) * dist)}px`);
+            p.style.setProperty("--dy", `${Math.round(Math.sin(angle) * dist - 40)}px`);
+            p.style.setProperty("--rot", `${Math.round((Math.random() - 0.5) * 900)}deg`);
+            p.style.setProperty("--dur", `${(0.85 + Math.random() * 0.65).toFixed(2)}s`);
+            layer.appendChild(p);
+        }
+        container.appendChild(layer);
+        setTimeout(() => { layer.remove(); }, 1700);
+    }
+
+    function buildRepeatBarHtml() {
+        const ctx = getBannerContext();
+        const activeTgt = getActiveTarget(ctx);
+        const tgtSuffix = activeTgt.label ? ` · ${shortName(activeTgt.label, 14)}` : "";
+        if (ctx.def.mode === "lunchbox") {
+            return `<div class="repeat-bar"><button type="button" class="pull-cta lunchbox-cta" id="btnRepeatLunchbox" ${state.lunchboxes < 1 ? "disabled" : ""}>${ico("lunchbox")} Mở Tiếp 1 Hộp Lunchbox (Còn ${state.lunchboxes})</button></div>`;
+        }
+        const isStd = ctx.def.currency === "standard";
+        const curr = isStd ? state.standardTickets : state.targetedTickets;
+        const ic = ico(isStd ? "standard" : "targeted");
+        const cls10 = isStd ? "std-x10" : "pod-x10";
+        const stdTag = isStd ? (state.standardSubMode === "weapon" ? " · Vũ Khí" : " · Nhân Vật") : tgtSuffix;
+        return `
+            <div class="repeat-bar">
+                <button type="button" class="pull-cta pod-x1" id="btnRepeatX1" ${curr < 1 ? "disabled" : ""}>${ic} Quay Tiếp x1</button>
+                <button type="button" class="pull-cta ${cls10}" id="btnRepeatX10" ${curr < 10 ? "disabled" : ""}>${ic} Quay Tiếp x10${esc(stdTag)}</button>
+            </div>
+        `;
+    }
+
+    function triggerWhiteFlash(atPeakCallback) {
+        gachaWhiteFlash.classList.remove("flashing");
+        void gachaWhiteFlash.offsetWidth;
+        gachaWhiteFlash.classList.add("flashing");
+        setTimeout(() => { if (typeof atPeakCallback === "function") atPeakCallback(); }, 135);
+        setTimeout(() => { gachaWhiteFlash.classList.remove("flashing"); }, 680);
+    }
+
+    // === MỞ HỘP VAULT-TEC LUNCHBOX ===
+    function runLunchboxPull() {
+        if (isAnimating) return;
+        if (state.lunchboxes < 1) { notify("Hết Hộp Lunchbox! Đổi thêm tại Trading Post hoặc Reset Ngày Thử."); return; }
+        state.lunchboxes -= 1;
+        isAnimating = true;
+        currentBatch = rollLunchboxBatch();
+        if (window.__elmoAch) window.__elmoAch.record("lunchbox_open", 1);
+        renderHud();
+        renderStageBanner();
+
+        gUnboxArena.innerHTML = `
+            <div class="arena-idle">
+                <img src="${esc(LUNCHBOX_IMG)}" alt="Vault-Tec Lunchbox" class="lunchbox-prop shaking" id="animLunchbox">
+                <div style="font-family:var(--font-mono); font-size:12.5px; color:#fde047;">ĐANG BẬT CHỐT HỘP CƠM VAULT-TEC...</div>
+            </div>
+        `;
+        playLunchboxSfx("lb_drag");
+        setTimeout(() => playLunchboxSfx("lb_beeps", 0.9), 220);
+
+        setTimeout(() => {
+            const box = document.getElementById("animLunchbox");
+            if (box) { box.classList.remove("shaking"); box.classList.add("popping"); }
+            spawnConfetti(gUnboxArena);
+            playLunchboxSfx("lb_open");
+            setTimeout(() => playLunchboxSfx("lb_fullmix"), 110);
+        }, 720);
+
+        setTimeout(() => {
+            const maxR = Math.max(...currentBatch.map((x) => x.rarity));
+            const maxColor = RARITY_COLOR[maxR];
+            gUnboxArena.innerHTML = `
+                <div class="reveal-toolbar">
+                    <span class="reveal-summary">Vault-Tec Lunchbox (5 lá) · Cao nhất: <strong style="color:${maxColor};">${RARITY_NAME[maxR]}</strong></span>
+                    <button type="button" class="g-btn accent" id="btnFlipAll">Lật tất cả</button>
+                </div>
+                <div class="pull-grid">
+                    ${currentBatch.map((res, idx) => buildResultCardHtml(res, idx, false)).join("")}
+                </div>
+                ${buildRepeatBarHtml()}
+            `;
+            isAnimating = false;
+            renderHud();
+            if (maxR === 5) notify("NỔ VÀNG 5★ TRONG HỘP VAULT-TEC! Bấm lật các lá phát sáng!");
+        }, 1180);
+    }
+
+    // === QUAY BANNER NHÂN VẬT / VŨ KHÍ ===
+    function renderVideoSummaryGrid() {
+        const batch = currentBatch;
+        const maxR = Math.max(...batch.map((x) => x.rarity));
+        const maxColor = RARITY_COLOR[maxR];
+        const c5 = batch.filter((x) => x.rarity === 5).length;
+        const c4 = batch.filter((x) => x.rarity === 4).length;
+        const ctx = getBannerContext();
+        const isDollSummary = (ctx.def.mode === "doll" && !(ctx.def.id === "standard_doll" && state.standardSubMode === "weapon"));
+
+        gUnboxArena.innerHTML = `
+            <div id="gVoiceSpotlightHost" style="width:100%;"></div>
+            <div class="reveal-toolbar">
+                <span class="reveal-summary">${esc(ctx.def.title)} (${batch.length} lá):
+                    ${c5 ? `<strong style="color:#fbbf24;">${c5}× 5★</strong> · ` : ""}${c4 ? `<strong style="color:#c084fc;">${c4}× 4★</strong> · ` : ""}Đỉnh điểm: <strong style="color:${maxColor};">${RARITY_NAME[maxR]}</strong>
+                </span>
+                <span style="font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted);">${isDollSummary ? "Bấm thẻ Nhân Vật nghe giọng & mở hồ sơ" : "Bấm thẻ Vũ Khí mở Hồ Sơ Gun Fact"}</span>
+            </div>
+            <div class="pull-grid ${batch.length === 1 ? "single-pull" : ""}">
+                ${batch.map((res, idx) => buildResultCardHtml(res, idx, true)).join("")}
+            </div>
+            ${buildRepeatBarHtml()}
+        `;
+        isAnimating = false;
+        renderHud();
+        renderStageBanner();
+
+        const star5Doll = batch.find((x) => x.kind === "doll" && x.rarity === 5);
+        if (star5Doll) showDollVoiceSpotlight(star5Doll.doll, false);
+    }
+
+    function finishVideoReveal() {
+        if (!activeVideoDoneFn) return;
+        activeVideoDoneFn = null;
+        try { gachaVideoEl.pause(); gachaVideoEl.removeAttribute("src"); gachaVideoEl.load(); } catch (_) {}
+        window.__elmoDuckBgm(false);
+
+        const isSinglePull = currentBatch.length === 1;
+        const highlights = currentBatch.filter((res) =>
+            (res.kind === "doll" && (res.rarity === 5 || res.isNew || (isSinglePull && res.rarity >= 4)))
+            || (res.kind === "weapon" && res.rarity === 5)
+        );
+
+        triggerWhiteFlash(() => {
+            gachaVideoOverlay.classList.remove("open");
+            if (highlights.length) openFirstRevealShowcase(highlights, renderVideoSummaryGrid);
+            else renderVideoSummaryGrid();
+        });
+    }
+
+    function runVideoPull(count) {
+        if (isAnimating) return;
+        const ctx = getBannerContext();
+        if (ctx.def.mode === "lunchbox") { runLunchboxPull(); return; }
+        if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+        const useStdTicket = (ctx.def.currency === "standard") || (ctx.def.id === "griffin_legacy" && state.gfl1Currency === "standard");
+        if (useStdTicket) {
+            if (state.standardTickets < count) { notify(`Không đủ ${count} Vé Thường! Bấm 'Xin Mayling ứng vé' ở chân trang nhé!`); return; }
+            state.standardTickets -= count;
+        } else {
+            if (state.targetedTickets < count) { notify(`Không đủ ${count} Vé Giới Hạn! Bấm 'Xin Mayling ứng vé' ở chân trang nhé!`); return; }
+            state.targetedTickets -= count;
+        }
+
+        isAnimating = true;
+        currentBatch = executeStandardOrTargetedBatch(count);
+        renderHud();
+        renderStageBanner();
+
+        if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
+        window.__elmoDuckBgm("video");
+
+        const cPol = getBannerCutscenePolicy(ctx);
+        const effectiveCutsceneMode = cPol.locked ? cPol.mode : state.cutsceneMode;
+        const has5Star = currentBatch.some((x) => x.rarity === 5);
+        let vidSrc = VIDEOS.gfl2_purple;
+        let tagTxt = `GFL2: EXILIUM // ${ctx.def.code}`;
+        if (effectiveCutsceneMode === "gfl1") {
+            vidSrc = VIDEOS.gfl1;
+            tagTxt = "GFL1: GRIFFIN // KALINA AIRDROP";
+        } else if (has5Star) {
+            vidSrc = VIDEOS.gfl2_gold;
+            tagTxt = "GFL2: EXILIUM // ★ 5★ LEGENDARY SIGNAL — MAYLING ★";
+        }
+
+        const audioCfg = typeof window.__elmoGetAudioConfig === "function"
+            ? window.__elmoGetAudioConfig() : { enabled: true, volume: 0.45 };
+        gachaVideoTag.textContent = tagTxt;
+        gachaVideoEl.muted = !audioCfg.enabled;
+        gachaVideoEl.volume = audioCfg.volume;
+        gachaVideoEl.src = vidSrc;
+        gachaVideoEl.currentTime = 0;
+
+        activeVideoDoneFn = finishVideoReveal;
+        gachaVideoOverlay.classList.add("open");
+        const p = gachaVideoEl.play();
+        if (p && typeof p.catch === "function") {
+            p.catch(() => {
+                gachaVideoEl.muted = true;
+                gachaVideoEl.play().catch(() => { if (activeVideoDoneFn) activeVideoDoneFn(); });
+            });
+        }
+    }
+
+    gachaVideoEl.addEventListener("ended", () => { if (activeVideoDoneFn) activeVideoDoneFn(); });
+    gachaVideoEl.addEventListener("error", () => { if (activeVideoDoneFn) activeVideoDoneFn(); });
+    gachaVideoSkipBtn.addEventListener("click", () => { if (activeVideoDoneFn) activeVideoDoneFn(); });
+
+    // === SUB-TAB 2: TRADING POST SHOP (GỌN SẠCH + DUMMY CORE GFL1 + NHẪN THỆ ƯỚC) ===
+    function renderTradingPost() {
+        checkDailyRollover(false);
+        if (tpCoreVal) tpCoreVal.textContent = String(state.cores);
+        if (tpDummyCoreVal) tpDummyCoreVal.textContent = String(state.dummyCores);
+        if (tpRingVal) tpRingVal.textContent = String(state.covenantRings || 0);
+        if (tpAchieveRingBar) {
+            const hasMaxDoll = DOLL_ROSTER.some((d) => isDollOathEligible(d));
+            const achReady = !state.claimedAchievements.firstRing && (hasMaxDoll || state.totalPulls >= 50);
+            if (!state.claimedAchievements.firstRing) {
+                tpAchieveRingBar.style.display = "flex";
+                tpAchieveRingBar.innerHTML = `
+                    <span>🏆 Thành Tựu Thệ Ước (Nâng 1 nhân vật MAX cấp hoặc quay ≥ 50 lượt · hiện ${state.totalPulls}/50): <strong>${achReady ? "ĐỦ ĐIỀU KIỆN!" : "Chưa mở khóa"}</strong></span>
+                    <button type="button" class="g-btn ${achReady ? "claim-260" : ""}" id="btnClaimAchieveRing" ${achReady ? "" : "disabled"}>
+                        ${achReady ? "💍 Nhận +1 Nhẫn Miễn Phí" : "Chưa đạt"}
+                    </button>
+                `;
+                const aBtn = document.getElementById("btnClaimAchieveRing");
+                if (aBtn) {
+                    aBtn.addEventListener("click", () => {
+                        if (state.claimedAchievements.firstRing) return;
+                        state.claimedAchievements.firstRing = true;
+                        state.covenantRings = (state.covenantRings || 0) + 1;
+                        saveState(); renderHud(); renderTradingPost();
+                        playLunchboxSfx("lb_collect");
+                        notify("💍 Đã nhận thưởng Thành Tựu: +1 Nhẫn Thệ Ước! Mở Hồ Sơ nhân vật MAX cấp để trao nhẫn!");
+                    });
+                }
+            } else {
+                tpAchieveRingBar.style.display = "none";
+            }
+        }
+        const dailyItems = [
+            { key: "targeted50", icon: "targeted", title: "+1 Vé Giới Hạn", desc: "Giảm 50% · Banner Giới Hạn", cost: 15, limit: 5 },
+            { key: "standard50", icon: "standard", title: "+1 Vé Thường", desc: "Banner Standard · Mốc 260", cost: 10, limit: 5 },
+            { key: "lunchbox50", icon: "lunchbox", title: "+1 Lunchbox", desc: "Gói 5 lá Fallout · Pity 40", cost: 25, limit: 2 },
+            { key: "dummyCore50", icon: "gfl1_dummy_core", title: "+15 Dummy Core", desc: "Nâng Dummy Link GFL1 (x1–x5)", cost: 6, limit: 5 },
+        ];
+        tpDailyGrid.innerHTML = dailyItems.map((it) => {
+            const bought = state.dailyShopBought[it.key] || 0;
+            const rem = Math.max(0, it.limit - bought);
+            const dis = rem <= 0 || state.cores < it.cost;
+            return `
+                <div class="tp-card daily">
+                    <div class="tp-card-head">
+                        <div class="tp-card-title">${ico(it.icon)} ${it.title}</div>
+                        <span class="tp-limit ${rem === 0 ? "soldout" : ""}">${rem}/${it.limit}</span>
+                    </div>
+                    <p class="tp-desc">${it.desc}</p>
+                    <button type="button" class="tp-buy-btn" data-tp-daily="${it.key}" ${dis ? "disabled" : ""}>
+                        ${rem === 0 ? "Hết lượt" : `${ico("piece", "sm")} ${it.cost} Mảnh`}
+                    </button>
+                </div>
+            `;
+        }).join("");
+
+        const permItems = [
+            { key: "perm_targeted", icon: "targeted", title: "+1 Vé Giới Hạn", desc: "Targeted Access Permission", cost: 30 },
+            { key: "perm_standard", icon: "standard", title: "+1 Vé Thường", desc: "Access Permission", cost: 20 },
+            { key: "perm_ring", emoji: "💍", title: "Nhẫn Thệ Ước", desc: `Trao cho nhân vật MAX cấp (V6 / x5 / MLB) · Đang có: ${state.covenantRings || 0}`, cost: 150 },
+            { key: "perm_doll5", icon: "doll_selector", title: "Nhân Vật 5★ Tự Chọn", desc: "Chọn thẳng T-Doll 5★ / bản sao", cost: 300 },
+            { key: "perm_weap5", icon: "weapon_selector", title: "Vũ Khí 5★ Tự Chọn", desc: "Chọn thẳng vũ khí 5★ / bản sao", cost: 300 },
+        ];
+        tpPermGrid.innerHTML = permItems.map((it) => {
+            const dis = state.cores < it.cost;
+            const badgeIco = it.emoji ? `<span style="font-size:16px;">${it.emoji}</span>` : ico(it.icon);
+            return `
+                <div class="tp-card perm" ${it.key === "perm_ring" ? 'style="border-top-color:#f472b6;"' : ""}>
+                    <div class="tp-card-head">
+                        <div class="tp-card-title">${badgeIco} ${it.title}</div>
+                        <span class="tp-limit" style="color:#fde68a; border-color:rgba(245,158,11,0.45); background:rgba(245,158,11,0.10);">∞</span>
+                    </div>
+                    <p class="tp-desc">${it.desc}</p>
+                    <button type="button" class="tp-buy-btn" data-tp-perm="${it.key}" ${dis ? "disabled" : ""}>
+                        ${ico("piece", "sm")} ${it.cost} Mảnh
+                    </button>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function updateMidnightCountdown() {
+        const now = new Date();
+        const nextMid = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+        const diffSec = Math.max(0, Math.floor((nextMid - now) / 1000));
+        const hh = String(Math.floor(diffSec / 3600)).padStart(2, "0");
+        const mm = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
+        const ss = String(diffSec % 60).padStart(2, "0");
+        if (tpResetCountdown) tpResetCountdown.textContent = `Reset 00:00 sau ${hh}:${mm}:${ss}`;
+    }
+    setInterval(updateMidnightCountdown, 1000);
+    updateMidnightCountdown();
+
+    // === SUB-TAB 3: XƯỞNG CHẾ TẠO GFL1 (ICON GAME THẬT + ĐẾM NGƯỢC LIVE 1s + CHẶN DORO) ===
+    function parseProdSec(ts) {
+        const parts = String(ts || "03:50:00").split(":").map(Number);
+        if (parts.length !== 3) return 13800;
+        return parts[0] * 3600 + parts[1] * 60 + parts[2];
+    }
+    function formatHMS(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const hh = String(Math.floor(s / 3600)).padStart(2, "0");
+        const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+        const ss = String(s % 60).padStart(2, "0");
+        return `${hh}:${mm}:${ss}`;
+    }
+
+    function classifyRecipe(mp, am, ra, pa) {
+        const total = mp + am + ra + pa;
+        if (total <= 920) return { classes: ["HG"], label: "HG (Súng lục · Thời gian ~00:50 – 01:10)" };
+        if (mp >= 550 && am >= 550 && pa >= 300) return { classes: ["MG", "SG"], label: "MG / SG Heavy (Hạng nặng · Thời gian ~06:10 – 08:15)" };
+        if (mp >= 380 && ra >= 380 && am <= 250) return { classes: ["RF"], label: "RF (Súng trường & Bắn tỉa · Thời gian ~04:20 – 04:55)" };
+        return { classes: ["AR", "SMG"], label: "SMG / AR (Tiểu liên & Tấn công · Thời gian ~02:15 – 04:09)" };
+    }
+
+    function updateProdForecast() {
+        const mp = Math.max(30, Math.min(999, Number(prodInMP.value) || 30));
+        const am = Math.max(30, Math.min(999, Number(prodInAM.value) || 30));
+        const ra = Math.max(30, Math.min(999, Number(prodInRA.value) || 30));
+        const pa = Math.max(30, Math.min(999, Number(prodInPA.value) || 30));
+        const info = classifyRecipe(mp, am, ra, pa);
+        prodForecastText.textContent = `Dự đoán bể rơi: ${info.label}`;
+    }
+
+    function renderProduction() {
+        prodStockMP.textContent = String(state.prodRes.mp);
+        prodStockAM.textContent = String(state.prodRes.am);
+        prodStockRA.textContent = String(state.prodRes.ra);
+        prodStockPA.textContent = String(state.prodRes.pa);
+        if (prodDummyCoreVal) prodDummyCoreVal.textContent = String(state.dummyCores);
+        if (prodBuyCoreBtn) prodBuyCoreBtn.disabled = state.cores < 8;
+        updateProdForecast();
+
+        const activeCount = state.prodBays.filter(Boolean).length;
+        prodQuickAllBtn.style.display = activeCount > 1 ? "inline-flex" : "none";
+
+        const nowMs = Date.now();
+        prodBaysGrid.innerHTML = state.prodBays.map((bay, idx) => {
+            if (!bay) {
+                return `
+                    <div class="prod-bay">
+                        <div>
+                            <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); font-weight:700;">BUỒNG SẢN XUẤT #0${idx + 1}</div>
+                            <div style="font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:15px; color:#64748b; margin-top:3px;">ĐANG TRỐNG — CHỜ CÔNG THỨC</div>
+                        </div>
+                        <span style="font-family:var(--font-mono); font-size:11px; color:#475569;">IDLE</span>
+                    </div>
+                `;
+            }
+            const remSec = Math.max(0, Math.ceil((bay.endMs - nowMs) / 1000));
+            const btnLbl = remSec > 0 ? "Phiếu Tăng Tốc" : "Nhận T-Doll Ngay";
+            return `
+                <div class="prod-bay active">
+                    <div>
+                        <div style="font-family:var(--font-mono); font-size:10.5px; color:#eab308; font-weight:700;">BUỒNG #0${idx + 1} · HẠNG ${esc(bay.wclass)} · CÔNG THỨC ${esc(bay.recipeStr)}</div>
+                        <div class="prod-timer" data-bay-timer="${idx}">${formatHMS(remSec)}</div>
+                        <div class="prod-bay-meta">Khung giờ chuẩn GFL1: <strong>${esc(bay.prodTime)}</strong></div>
+                    </div>
+                    <button type="button" class="prod-quick-btn" data-bay-finish="${idx}">${ico("gfl1_quickprod", "sm")} <span data-bay-btnlbl="${idx}">${btnLbl}</span></button>
+                </div>
+            `;
+        }).join("");
+    }
+
+    setInterval(() => {
+        if (activeGachaSub !== "prod") return;
+        const nowMs = Date.now();
+        state.prodBays.forEach((bay, idx) => {
+            if (!bay) return;
+            const remSec = Math.max(0, Math.ceil((bay.endMs - nowMs) / 1000));
+            const el = prodBaysGrid.querySelector(`[data-bay-timer="${idx}"]`);
+            if (el) el.textContent = formatHMS(remSec);
+            if (remSec === 0) {
+                const lbl = prodBaysGrid.querySelector(`[data-bay-btnlbl="${idx}"]`);
+                if (lbl && lbl.textContent !== "Nhận T-Doll Ngay") lbl.textContent = "Nhận T-Doll Ngay";
+            }
+        });
+    }, 1000);
+
+    function startGfl1Production() {
+        const slotIdx = state.prodBays.findIndex((b) => !b);
+        if (slotIdx < 0) { notify("Cả 4 buồng chế tạo đều đang chạy! Hãy bấm 'Phiếu Tăng Tốc' để mở ra nhé!"); return; }
+        const mp = Math.max(30, Math.min(999, Number(prodInMP.value) || 30));
+        const am = Math.max(30, Math.min(999, Number(prodInAM.value) || 30));
+        const ra = Math.max(30, Math.min(999, Number(prodInRA.value) || 30));
+        const pa = Math.max(30, Math.min(999, Number(prodInPA.value) || 30));
+        if (state.prodRes.mp < mp || state.prodRes.am < am || state.prodRes.ra < ra || state.prodRes.pa < pa) {
+            notify("Không đủ tài nguyên xưởng! Bấm 'Tiếp tế hậu cần' để nạp đầy nhé!");
+            return;
+        }
+        state.prodRes.mp -= mp; state.prodRes.am -= am; state.prodRes.ra -= ra; state.prodRes.pa -= pa;
+
+        const clsInfo = classifyRecipe(mp, am, ra, pa);
+        const r5Prob = (mp + am + ra + pa >= 1500) ? 0.22 : 0.14;
+        const wantRarity = Math.random() < r5Prob ? 5 : 4;
+        // Lọc 100% T-Doll quân sự chính chủ (KHÔNG BAO GIỜ rơi nhân vật khách mời special_guest như Doro!)
+        let pool = militaryDollRoster.filter((d) => clsInfo.classes.includes(d.wclass) && d.rarity === wantRarity);
+        if (!pool.length) pool = militaryDollRoster.filter((d) => clsInfo.classes.includes(d.wclass));
+        if (!pool.length) pool = militaryDollRoster;
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+
+        const durSec = parseProdSec(chosen.prod_time);
+        state.prodBays[slotIdx] = {
+            dollId: chosen.id,
+            wclass: chosen.wclass,
+            prodTime: chosen.prod_time || "03:50:00",
+            recipeStr: `${mp}/${am}/${ra}/${pa}`,
+            endMs: Date.now() + durSec * 1000,
+        };
+        saveState();
+        renderProduction();
+        playSfx("gfl1");
+        notify(`Buồng #0${slotIdx + 1} bắt đầu chế tạo! Khung giờ GFL1: ${chosen.prod_time}`);
+    }
+
+    function finishProdBays(indices) {
+        if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+        const reveals = [];
+        indices.forEach((idx) => {
+            const bay = state.prodBays[idx];
+            if (!bay) return;
+            state.prodBays[idx] = null;
+            const d = dollById[bay.dollId];
+            if (d) {
+                const res = grantDoll(d, false, false);
+                recordPullHistory("Xưởng GFL1", res, `Giờ ${bay.prodTime}`);
+                reveals.push(res);
+            }
+        });
+        if (!reveals.length) return;
+        saveState();
+        if (window.__elmoAch) window.__elmoAch.record("prod_done", reveals.length);
+        renderHud();
+        renderProduction();
+        if (!gSubDex.classList.contains("hidden")) renderDex();
+        triggerWhiteFlash(() => {
+            openFirstRevealShowcase(reveals, () => {
+                renderHud();
+                renderProduction();
+            });
+        });
+    }
+
+    // === HỆ THỐNG THỆ ƯỚC CHIẾN HỮU (COVENANT RING — MỞ KHÓA KHI MAX CẤP V6 / x5 / MLB) ===
+    function isDollOathEligible(d) {
+        if (!d || !(state.ownedDolls[d.id] > 0)) return false;
+        const type = getDollUpgType(d);
+        const lvl = getDollLevel(d);
+        if (type === "gfl2") return lvl >= 6;   // MAX V6
+        if (type === "gfl1") return lvl >= 5;   // MAX Dummy Link x5
+        return lvl >= 3;                         // NIKKE MLB (★★★+)
+    }
+    function getDollOathReqText(d) {
+        if (!d) return "";
+        const type = getDollUpgType(d);
+        if (!(state.ownedDolls[d.id] > 0)) {
+            const target = type === "gfl2" ? "V6" : (type === "gfl1" ? "Dummy Link x5" : "MLB");
+            return `Cần sở hữu & nâng MAX (${target}) để mở khóa Thệ Ước`;
+        }
+        const lvl = getDollLevel(d);
+        if (type === "gfl2") return `Cần đạt MAX V6 để Thệ Ước (hiện V${lvl} / V6)`;
+        if (type === "gfl1") return `Cần đạt Dummy Link x5 để Thệ Ước (hiện x${lvl} / x5)`;
+        return `Cần đạt MLB ★★★ để Thệ Ước (hiện ${formatDollLevel(d, false)})`;
+    }
+    function getDollOathQuote(d) {
+        if (d && d.oath_quote_vi) return d.oath_quote_vi;
+        const n = (d && d.name) || "T-Doll";
+        const w = (d && (d.weapon_title || d.gfl1_name || d.signature_weapon)) || "khẩu súng bên hông";
+        return `Chiếc nhẫn này còn quý giá hơn mọi chiến lợi phẩm giữa Đất Hoang, Chỉ huy... Từ hôm nay, ${n} cùng ${w} xin giao phó trọn vẹn sinh mệnh và lời thề này cho riêng ngài trên chiến xa Elmo!`;
+    }
+    function pickCovenantVoice(d, isDorothyForm = false, avoidUrl = "") {
+        const achApi = window.__elmoAch || null;
+        const dorProf = (isDorothyForm && achApi && achApi.dorothyProfile) ? achApi.dorothyProfile : null;
+        if (dorProf && dorProf.bond10VoiceUrl) {
+            return {
+                label: "Lobby Idle (Bond Lv. 10)",
+                url: dorProf.bond10VoiceUrl,
+                quote_en: dorProf.bond10En || dorProf.quoteEn,
+                quote_vi: dorProf.bond10Vi || dorProf.quoteVi,
+                poolCount: 1,
+            };
+        }
+        const list = (d && Array.isArray(d.oath_voices)) ? d.oath_voices.filter((x) => x && x.url) : [];
+        if (list.length) {
+            const cands = (list.length > 1 && avoidUrl) ? list.filter((x) => x.url !== avoidUrl) : list;
+            const pick = cands[Math.floor(Math.random() * cands.length)] || list[0];
+            return {
+                label: pick.label || (getDollUpgType(d) === "gfl2" ? "Affinity 06–08" : "OATH"),
+                url: pick.url,
+                quote_en: pick.quote_en || getDollOathQuote(d),
+                quote_vi: pick.quote_vi || pick.quote_en || getDollOathQuote(d),
+                poolCount: list.length,
+            };
+        }
+        return {
+            label: getDollUpgType(d) === "gfl2" ? "Covenant" : "OATH",
+            url: (d && d.voice_url) || "",
+            quote_en: (d && d.voice_quote) || getDollOathQuote(d),
+            quote_vi: getDollOathQuote(d),
+            poolCount: 0,
+        };
+    }
+    function buildDollOathPanelHtml(d, isDorothyForm = false, activeOathV = null) {
+        const oath = (state.oaths && state.oaths[d.id]) || null;
+        if (oath) {
+            const ov = activeOathV || pickCovenantVoice(d, isDorothyForm);
+            const hasOathAudio = Boolean(ov && ov.url);
+            const poolHint = ov.poolCount > 1 ? ` · Ngẫu nhiên 1/${ov.poolCount}` : "";
+            const qVi = ov.quote_vi || getDollOathQuote(d);
+            const qEn = ov.quote_en || qVi;
+            const hasDiffLang = qEn && qVi && qEn !== qVi;
+            return `
+                <div class="oath-panel oathed">
+                    <div class="oath-head">
+                        <span class="oath-title">${oathRingSvg(15)} ĐÃ KẾT THỆ ƯỚC · COVENANT SEALED</span>
+                        <span style="font-family:var(--font-mono); font-size:10px; color:#fde68a;">${esc(oath.ts || "MBV Elmo")}</span>
+                    </div>
+                    <div class="oath-voice-bar">
+                        <span class="oath-voice-tag" id="oathVoiceLabelTag">🎙️ ${esc(ov.label)}${poolHint}</span>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            ${hasDiffLang ? `<button type="button" class="g-lang-toggle" id="oathQuoteLangToggle" data-lang="vi" title="Đổi Tiếng Việt / Tiếng Anh">[VI/EN]</button>` : ""}
+                            ${hasOathAudio ? `<button type="button" class="g-mini-btn" id="btnPlayOathVoice" style="border-color:#f472b6; color:#fbcfe8;">🔊 Nghe lời Thệ Ước</button>` : ""}
+                        </div>
+                    </div>
+                    <p class="oath-quote-box" id="oathQuoteTextEl">"${esc(qVi)}"</p>
+                    <div class="oath-nick-row">
+                        <input type="text" id="oathNicknameInput" class="oath-nick-input" maxlength="24" value="${esc(oath.nickname || "")}" placeholder="Đặt biệt danh riêng cho ${esc(isDorothyForm ? "Dorothy" : d.name)}...">
+                        <button type="button" class="g-btn accent" id="btnSaveOathNick">💾 Lưu biệt danh</button>
+                    </div>
+                </div>
+            `;
+        }
+        const eligible = isDollOathEligible(d);
+        const rings = state.covenantRings || 0;
+        const reqTxt = getDollOathReqText(d);
+        return `
+            <div class="oath-panel">
+                <div class="oath-head">
+                    <span class="oath-title">${oathRingSvg(15)} Thệ Ước Chiến Hữu (Covenant Ring)</span>
+                    <span style="font-family:var(--font-mono); font-size:10.5px; color:#f9a8d4;">Nhẫn hiện có: <strong>${rings}</strong></span>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                    <span style="font-size:12px; color:${eligible ? "#fde68a" : "#94a3b8"};">${eligible ? "✨ Đã đạt MAX cấp! Sẵn sàng trao Nhẫn Thệ Ước!" : `🔒 ${esc(reqTxt)}`}</span>
+                    <button type="button" class="oath-btn" id="btnGiftOathRing" ${eligible ? "" : "disabled"}>
+                        ${eligible ? (rings > 0 ? `${oathRingSvg(14)} Trao Nhẫn Thệ Ước` : `${oathRingSvg(14)} Cần 1 Nhẫn (150 Mảnh)`) : "🔒 Chưa đủ MAX cấp"}
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    // === MODALS: HỒ SƠ NHÂN VẬT T-DOLL FULL-BODY (NÂNG CẤP V0–V6 / x1–x5 / NIKKE + 1% DOROTHY MIRACLE + 3 GIỌNG DOROTHY + COVENANT AFFINITY 06-08 / OATH) ===
+    function openDollDossierModal(dollId, playOpenSfx = true, dorothyMode = "auto") {
+        const d = dollById[dollId];
+        if (!d) return;
+        const achApi = window.__elmoAch || null;
+        if (achApi) achApi.record("doll_open", d.id);
+
+        const dorothyProf = (d.id === "doll_doro" && achApi && achApi.dorothyProfile) ? achApi.dorothyProfile : null;
+        let isDorothyForm = false;
+        let justTriggeredMiracle = false;
+        if (dorothyProf) {
+            if (dorothyMode === "dorothy") {
+                isDorothyForm = true;
+            } else if (dorothyMode === "doro") {
+                isDorothyForm = false;
+            } else if (achApi && achApi.rollDorothy1Pct(false)) {
+                isDorothyForm = true;
+                justTriggeredMiracle = true;
+            } else if (achApi && typeof achApi.isDorothyFormActive === "function" && achApi.isDorothyFormActive()) {
+                isDorothyForm = true;
+            }
+            if (achApi && typeof achApi.setDorothyFormActive === "function" && (dorothyMode === "dorothy" || dorothyMode === "doro" || justTriggeredMiracle)) {
+                achApi.setDorothyFormActive(isDorothyForm);
+            }
+        }
+        const canToggleDorothy = Boolean(dorothyProf && (isDorothyForm || (achApi && achApi.isDorothyUnlocked())));
+
+        const rColor = isDorothyForm ? "#f472b6" : (d.universe === "nikke" ? "#ff4d94" : (RARITY_COLOR[d.rarity] || "#f59e0b"));
+        const owned = state.ownedDolls[d.id] || 0;
+        const linkedWid = (d.weapon_ids && d.weapon_ids.length) ? d.weapon_ids[0] : 0;
+        const linkedW = linkedWid ? weaponById[linkedWid] : null;
+        const activeVoiceUrl = isDorothyForm ? (dorothyProf.recruitedVoiceUrl || dorothyProf.voiceUrl) : (d.voice_url || "");
+        const hasVoice = Boolean(activeVoiceUrl);
+        const greetVoice = isDorothyForm ? (dorothyProf.lobbyTapVoiceUrl || dorothyProf.voiceUrl) : (d.greeting_voice_url || d.voice_url || "");
+        const mainArtUrl = isDorothyForm ? dorothyProf.fullImg : (d.full_image_url || d.portrait_url);
+        const chibiUrl = isDorothyForm ? dorothyProf.chibiImg : (d.chibi_url || d.portrait_url || d.full_image_url || "");
+        const qPair = isDorothyForm
+            ? { vi: dorothyProf.quoteVi, en: dorothyProf.quoteEn }
+            : getQuotePair(d, "doll");
+        const greetVi = isDorothyForm ? dorothyProf.greetVi : ((d.greeting_quote_vi || "").trim() || qPair.vi);
+        const greetEn = isDorothyForm ? dorothyProf.greetEn : ((d.greeting_quote_en || "").trim() || qPair.en);
+        const upgPanelHtml = buildDollUpgradePanelHtml(d);
+        let currentOathVoice = pickCovenantVoice(d, isDorothyForm);
+        const oathPanelHtml = buildDollOathPanelHtml(d, isDorothyForm, currentOathVoice);
+        const oathRec = (state.oaths && state.oaths[d.id]) || null;
+        const displayNick = oathRec && oathRec.nickname
+            ? ` <span class="oath-ring-pill">${oathRingSvg(12)}${esc(oathRec.nickname)}</span>`
+            : (oathRec ? ` <span class="oath-ring-pill">${oathRingSvg(12)}THỆ ƯỚC</span>` : "");
+
+        const headerKicker = isDorothyForm
+            ? `✨ PILGRIM MIRACLE (1%) · ★★★★★ · ${esc(dorothyProf.subtitle)}`
+            : `HỒ SƠ NHÂN VẬT · ${starsText(d.rarity)} · ${esc(d.game_version)} · ${esc(d.wclass)} ${owned ? `· ${esc(formatDollLevel(d, true))}` : ""}`;
+        const headerTitleHtml = isDorothyForm
+            ? `${esc(dorothyProf.title)}${displayNick}`
+            : `${esc(d.name)} ${d.gfl1_name ? `<span style="font-size:14px; color:var(--text-soft); font-weight:500;">(${esc(d.gfl1_name)})</span>` : ""}${displayNick}`;
+        const toggleDorothyHtml = canToggleDorothy
+            ? `<button type="button" class="dorothy-toggle-btn" id="btnToggleDorothyForm" title="Chuyển đổi tự do giữa Doro Meme và ✨ Nữ Thần Dorothy (NIKKE)">🔄 Doro ⇄ ✨ Dorothy</button>`
+            : "";
+        const weaponLine = isDorothyForm ? dorothyProf.weaponTitle : (d.weapon_title || d.gfl1_name || d.name);
+        const roleLine = isDorothyForm ? dorothyProf.roleNote : (d.role_note || "");
+
+        dollDialog.classList.toggle("dorothy-pilgrim", isDorothyForm);
+        dollDialog.style.setProperty("--rarity-color", (oathRec || isDorothyForm) ? "#f472b6" : rColor);
+        dollDialog.innerHTML = `
+            <div class="roast-header">
+                <div style="min-width:0; flex:1;">
+                    <div style="font-family:var(--font-mono); font-size:11px; color:${(oathRec || isDorothyForm) ? "#f9a8d4" : rColor}; font-weight:700;">
+                        ${headerKicker}
+                    </div>
+                    <h3 style="margin:2px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:21px; color:#fff; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                        ${headerTitleHtml}
+                    </h3>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:nowrap; flex-shrink:0;">
+                    ${toggleDorothyHtml}
+                    <button type="button" class="icon-btn close-btn" id="closeDollModalBtn">&times;</button>
+                </div>
+            </div>
+            <div class="roast-scroll">
+                <div class="doll-modal-grid">
+                    <div class="doll-left-col">
+                        <div class="doll-modal-artbox" ${(oathRec || isDorothyForm) ? 'style="border-color:#f9a8d4; box-shadow:0 0 28px rgba(244,114,182,0.42);"' : ""}>
+                            <img src="${esc(mainArtUrl)}" alt="${esc(isDorothyForm ? "Dorothy (NIKKE)" : d.name)}" referrerpolicy="no-referrer">
+                        </div>
+                        <div class="doll-chibi-card">
+                            <div class="doll-chibi-stage" id="dollModalChibiStage" title="Bấm vào bé Chibi để nhảy &amp; nghe lời chào!">
+                                <img class="doll-chibi-img idle-anim" id="dollModalChibiImg" src="${esc(chibiUrl)}" alt="${esc(isDorothyForm ? "Dorothy Chibi" : d.name + " Chibi")}" referrerpolicy="no-referrer">
+                            </div>
+                            <div class="doll-chibi-hint">${isDorothyForm ? "✨ Bấm Chibi Dorothy — Lobby Tap Voice!" : (greetVoice ? "🔊 Bấm bé Chibi để nhảy &amp; nghe chào!" : "Bấm bé Chibi để tương tác!")}</div>
+                            <div class="doll-chibi-bubble" id="dollModalChibiBubble">
+                                <button type="button" class="g-lang-toggle chibi-lang-corner" id="dollChibiLangToggle" data-lang="vi" title="Đổi phụ đề Tiếng Việt / Tiếng Anh">[VI/EN]</button>
+                                <span id="dollChibiBubbleText">"${esc(greetVi)}"</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:11px;">
+                        <div class="modal-meta-strip">
+                            <span class="meta-chip"><strong>Hạng:</strong> ${isDorothyForm ? "★★★★★ PILGRIM" : starsText(d.rarity)}</span>
+                            <span class="meta-chip"><strong>Lớp:</strong> ${isDorothyForm ? "AR · Burst I" : esc(d.wclass)}</span>
+                            <span class="meta-chip"><strong>${isDorothyForm ? "Trận doanh" : "Giờ GFL1"}:</strong> ${isDorothyForm ? "Eden · Inherit" : esc(d.prod_time || "—")}</span>
+                            <span class="meta-chip"><strong>Sở hữu:</strong> ${owned ? `x${owned}` : "Chưa có"}</span>
+                        </div>
+                        ${upgPanelHtml}
+                        ${oathPanelHtml}
+                        <section class="dossier-section">
+                            <div class="dossier-head specs-head">${isDorothyForm ? "✨ HỒ SƠ PILGRIM — GODDESS OF VICTORY: NIKKE" : "THÔNG TIN TÁC CHIẾN &amp; VAI TRÒ"}</div>
+                            <div class="dossier-content">
+                                <p><strong>Vũ khí gắn liền:</strong> ${esc(weaponLine)}</p>
+                                ${roleLine ? `<p>${esc(roleLine)}</p>` : ""}
+                            </div>
+                        </section>
+                        <div class="doll-quote-card">
+                            <button type="button" class="g-lang-toggle doll-quote-lang-corner" id="dollModalLangToggle" data-lang="vi" title="Đổi Tiếng Việt / Tiếng Anh">[VI/EN]</button>
+                            <p id="dollModalQuoteText" style="margin:0 0 10px; font-style:italic; font-size:14px; color:#f1f5f9; line-height:1.6;">"${esc(qPair.vi)}"</p>
+                            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                                ${hasVoice ? `<button type="button" class="g-btn accent" id="dollModalVoiceBtn">🔊 ${isDorothyForm ? "Phát giọng Recruited" : "Phát giọng nói"}</button>` : ""}
+                                ${linkedW ? `<button type="button" class="g-btn" id="dollModalOpenWeapBtn">Hồ Sơ Súng: ${esc(linkedW.display_title)}</button>` : ""}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        dollModal.classList.add("open");
+        if (isDorothyForm) {
+            if (justTriggeredMiracle) {
+                spawnConfetti(dollDialog);
+                notify("✨ 1% MIRACLE!! Doro vừa hóa thân thành Nữ Thần Thắng Lợi DOROTHY — PILGRIM 5★ (NIKKE)!");
+            }
+            if ((playOpenSfx || justTriggeredMiracle) && activeVoiceUrl && typeof window.__elmoPlayTdollVoice === "function") {
+                if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+                window.__elmoPlayTdollVoice(activeVoiceUrl, null, null);
+            }
+        } else if (playOpenSfx) {
+            playSfx(d.universe === "gfl1" ? "gfl1" : "gfl2");
+        }
+
+        const toggleDorBtn = document.getElementById("btnToggleDorothyForm");
+        if (toggleDorBtn) {
+            toggleDorBtn.addEventListener("click", () => {
+                if (isDorothyForm) {
+                    openDollDossierModal("doll_doro", true, "doro");
+                    if (activeGachaSub === "squad") renderSquad3dStage();
+                } else {
+                    if (achApi) {
+                        achApi.triggerDorothyFlash();
+                        achApi.playSfx("dorothy");
+                    }
+                    openDollDossierModal("doll_doro", true, "dorothy");
+                    if (activeGachaSub === "squad") renderSquad3dStage();
+                }
+            });
+        }
+
+        const closeBtn = document.getElementById("closeDollModalBtn");
+        if (closeBtn) closeBtn.addEventListener("click", () => {
+            if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
+            dollModal.classList.remove("open");
+        });
+        dollDialog.querySelectorAll("[data-upg-doll]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                performDollUpgrade(btn.dataset.upgDoll, btn.dataset.upgMethod || "dupe");
+            });
+        });
+        const giftRingBtn = document.getElementById("btnGiftOathRing");
+        if (giftRingBtn) {
+            giftRingBtn.addEventListener("click", () => {
+                if (!isDollOathEligible(d)) { notify(`🔒 ${getDollOathReqText(d)}`); return; }
+                if ((state.covenantRings || 0) < 1) {
+                    notify("Bạn chưa có Nhẫn Thệ Ước! Hãy vào Trading Post đổi (150 Mảnh) hoặc nhận miễn phí từ Thành Tựu!");
+                    return;
+                }
+                state.covenantRings -= 1;
+                state.oaths[d.id] = { nickname: "", ts: nowTimestampShort() };
+                saveState();
+                renderHud();
+                if (activeGachaSub === "shop") renderTradingPost();
+                if (activeGachaSub === "dex") renderDex();
+                if (activeGachaSub === "squad") renderSquad();
+                openDollDossierModal(d.id, false, isDorothyForm ? "dorothy" : "doro");
+                dollDialog.classList.remove("oath-celebrate");
+                void dollDialog.offsetWidth;
+                dollDialog.classList.add("oath-celebrate");
+                spawnConfetti(dollDialog);
+                const cov = pickCovenantVoice(d, isDorothyForm);
+                const qTxtEl = document.getElementById("oathQuoteTextEl");
+                const lblEl = document.getElementById("oathVoiceLabelTag");
+                if (qTxtEl && cov) qTxtEl.textContent = `"${cov.quote_vi || cov.quote_en}"`;
+                if (lblEl && cov) lblEl.textContent = `🎙️ ${cov.label}${cov.poolCount > 1 ? ` · Ngẫu nhiên 1/${cov.poolCount}` : ""}`;
+                if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+                if (cov && cov.url && typeof window.__elmoPlayTdollVoice === "function") {
+                    window.__elmoPlayTdollVoice(cov.url, null, null);
+                } else {
+                    playLunchboxSfx("lb_collect");
+                }
+                notify(`💍 CHÚC MỪNG THỆ ƯỚC! Bạn đã trao Nhẫn Thệ Ước thành công cho ${isDorothyForm ? "Dorothy" : d.name}!`);
+            });
+        }
+        const playOathBtn = document.getElementById("btnPlayOathVoice");
+        const oathLangBtn = document.getElementById("oathQuoteLangToggle");
+        const oathQuoteEl = document.getElementById("oathQuoteTextEl");
+        const oathLblTag = document.getElementById("oathVoiceLabelTag");
+        if (oathLangBtn && oathQuoteEl) {
+            oathLangBtn.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                const nextLang = oathLangBtn.dataset.lang === "vi" ? "en" : "vi";
+                oathLangBtn.dataset.lang = nextLang;
+                oathLangBtn.classList.toggle("is-en", nextLang === "en");
+                oathLangBtn.textContent = nextLang === "vi" ? "[VI/EN]" : "[EN/VI]";
+                const txt = nextLang === "vi" ? (currentOathVoice.quote_vi || currentOathVoice.quote_en) : (currentOathVoice.quote_en || currentOathVoice.quote_vi);
+                oathQuoteEl.textContent = `"${txt}"`;
+            });
+        }
+        if (playOathBtn) {
+            playOathBtn.addEventListener("click", () => {
+                currentOathVoice = pickCovenantVoice(d, isDorothyForm, currentOathVoice ? currentOathVoice.url : "");
+                if (oathLblTag && currentOathVoice) {
+                    const pHint = currentOathVoice.poolCount > 1 ? ` · Ngẫu nhiên 1/${currentOathVoice.poolCount}` : "";
+                    oathLblTag.textContent = `🎙️ ${currentOathVoice.label}${pHint}`;
+                }
+                if (oathQuoteEl && currentOathVoice) {
+                    const useEn = oathLangBtn && oathLangBtn.dataset.lang === "en";
+                    const txt = useEn ? (currentOathVoice.quote_en || currentOathVoice.quote_vi) : (currentOathVoice.quote_vi || currentOathVoice.quote_en);
+                    oathQuoteEl.textContent = `"${txt}"`;
+                }
+                if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+                if (currentOathVoice && currentOathVoice.url && typeof window.__elmoPlayTdollVoice === "function") {
+                    window.__elmoPlayTdollVoice(
+                        currentOathVoice.url,
+                        () => { playOathBtn.textContent = "🔊 Đang phát..."; },
+                        () => { playOathBtn.textContent = "🔊 Nghe lời Thệ Ước"; }
+                    );
+                }
+            });
+        }
+        const saveNickBtn = document.getElementById("btnSaveOathNick");
+        const nickInput = document.getElementById("oathNicknameInput");
+        if (saveNickBtn && nickInput) {
+            saveNickBtn.addEventListener("click", () => {
+                if (!state.oaths[d.id]) return;
+                state.oaths[d.id].nickname = String(nickInput.value || "").trim().slice(0, 24);
+                saveState();
+                if (activeGachaSub === "dex") renderDex();
+                if (activeGachaSub === "squad") renderSquad();
+                openDollDossierModal(d.id, false, isDorothyForm ? "dorothy" : "doro");
+                notify(`💍 Đã lưu biệt danh Thệ Ước cho ${d.name}!`);
+            });
+        }
+        const chibiImgEl = document.getElementById("dollModalChibiImg");
+        const chibiStageEl = document.getElementById("dollModalChibiStage");
+        const chibiBubbleEl = document.getElementById("dollModalChibiBubble");
+        const chibiBubbleTxt = document.getElementById("dollChibiBubbleText");
+        const chibiLangBtn = document.getElementById("dollChibiLangToggle");
+        if (chibiLangBtn && chibiBubbleTxt) {
+            chibiLangBtn.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                const nextLang = chibiLangBtn.dataset.lang === "vi" ? "en" : "vi";
+                chibiLangBtn.dataset.lang = nextLang;
+                chibiLangBtn.classList.toggle("is-en", nextLang === "en");
+                chibiLangBtn.textContent = nextLang === "vi" ? "[VI/EN]" : "[EN/VI]";
+                chibiBubbleTxt.textContent = `"${nextLang === "vi" ? greetVi : greetEn}"`;
+            });
+        }
+        if (chibiStageEl && chibiImgEl) {
+            chibiStageEl.addEventListener("click", () => {
+                if (achApi) achApi.record("chibi_poke", d.id);
+                if (d.id === "doll_doro" && !isDorothyForm && achApi && achApi.rollDorothy1Pct(false)) {
+                    openDollDossierModal("doll_doro", true, "dorothy");
+                    spawnConfetti(dollDialog);
+                    notify("✨ 1% MIRACLE!! Chọc bé Doro và phép màu Nữ Thần DOROTHY đã giáng lâm!");
+                    return;
+                }
+                chibiImgEl.classList.remove("chibi-bounce");
+                void chibiImgEl.offsetWidth;
+                chibiImgEl.classList.add("chibi-bounce");
+                setTimeout(() => chibiImgEl.classList.remove("chibi-bounce"), 580);
+                if (chibiBubbleEl) chibiBubbleEl.classList.add("open");
+                if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+                if (greetVoice && typeof window.__elmoPlayTdollVoice === "function") {
+                    window.__elmoPlayTdollVoice(greetVoice, null, null);
+                } else {
+                    playSfx(d.universe === "gfl1" ? "gfl1" : "gfl2");
+                }
+            });
+        }
+        const langBtn = document.getElementById("dollModalLangToggle");
+        const qEl = document.getElementById("dollModalQuoteText");
+        if (langBtn && qEl) {
+            langBtn.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                const nextLang = langBtn.dataset.lang === "vi" ? "en" : "vi";
+                langBtn.dataset.lang = nextLang;
+                langBtn.classList.toggle("is-en", nextLang === "en");
+                langBtn.textContent = nextLang === "vi" ? "[VI/EN]" : "[EN/VI]";
+                qEl.textContent = `"${nextLang === "vi" ? qPair.vi : qPair.en}"`;
+            });
+        }
+        const vBtn = document.getElementById("dollModalVoiceBtn");
+        if (vBtn && hasVoice) {
+            vBtn.addEventListener("click", () => {
+                if (typeof window.__elmoPlayTdollVoice === "function") {
+                    window.__elmoPlayTdollVoice(
+                        activeVoiceUrl,
+                        () => { vBtn.textContent = "🔊 Đang phát..."; },
+                        () => { vBtn.textContent = isDorothyForm ? "🔊 Phát giọng Recruited" : "🔊 Phát giọng nói"; }
+                    );
+                }
+            });
+        }
+        const wBtn = document.getElementById("dollModalOpenWeapBtn");
+        if (wBtn && linkedWid) {
+            wBtn.addEventListener("click", () => {
+                dollModal.classList.remove("open");
+                if (typeof window.__elmoOpenWeaponById === "function") window.__elmoOpenWeaponById(linkedWid, true, true);
+            });
+        }
+    }
+    dollModal.addEventListener("click", (e) => {
+        if (e.target === dollModal) {
+            if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
+            dollModal.classList.remove("open");
+        }
+    });
+
+    window.__elmoOpenDollById = function (dollId) {
+        if (dollId && dollById[dollId]) openDollDossierModal(dollId, true);
+    };
+    window.__elmoOpenDoroModal = function (mode) {
+        if (dollById["doll_doro"]) openDollDossierModal("doll_doro", true, mode || "auto");
+    };
+    window.__elmoOpenDollBySpeakerKey = function (speakerKey) {
+        const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const nk = norm(speakerKey);
+        if (!nk) return;
+        if (nk === "groza") { openDollDossierModal("gfl2_groza", true); return; }
+        if (nk === "ots14" || nk === "ots14s" || nk === "grozaalter") { openDollDossierModal("gfl2_ots14s", true); return; }
+        if (nk === "mayling" || nk === "maylingshen") { openDollDossierModal("doll_mayling", true); return; }
+        const found = DOLL_ROSTER.find((d) => norm(d.name) === nk || norm(d.gfl1_name) === nk || norm(d.id) === nk);
+        if (found) openDollDossierModal(found.id, true);
+    };
+    window.__elmoOpenDollByWeapon = function (w) {
+        if (!w) return;
+        const wid = Number(w.id);
+        const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const n1 = norm(w.tdoll_name);
+        const n2 = norm(w.tdoll_gfl1_name);
+        let found = null;
+        // 1. Ưu tiên khớp chính xác tên T-Doll (phân tách tuyệt đối Groza 4★ vs OTs-14s 5★ Alter)
+        if (n1 === "groza") {
+            found = DOLL_ROSTER.find((d) => d.id === "gfl2_groza") || null;
+        } else if (n1 === "ots14s" || n1 === "ots14" || n1 === "grozaalter") {
+            found = DOLL_ROSTER.find((d) => d.id === "gfl2_ots14s") || null;
+        }
+        if (!found && n1) {
+            found = DOLL_ROSTER.find((d) => norm(d.name) === n1)
+                || DOLL_ROSTER.find((d) => norm(d.gfl1_name) === n1)
+                || null;
+        }
+        if (!found && n2) {
+            found = DOLL_ROSTER.find((d) => norm(d.name) === n2 || norm(d.gfl1_name) === n2) || null;
+        }
+        // 2. Fallback sang danh sách weapon_ids của hồ sơ Doll
+        if (!found && wid) {
+            found = DOLL_ROSTER.find((d) => Array.isArray(d.weapon_ids) && d.weapon_ids.includes(wid)) || null;
+        }
+        if (found) {
+            openDollDossierModal(found.id, true);
+        } else {
+            notify(`Không tìm thấy hồ sơ T-Doll cho ${w.tdoll_name || w.display_title || "khẩu súng này"}.`);
+        }
+    };
+
+    function openTrashDossierModal(trashId) {
+        const t = fo4ById[trashId];
+        if (!t) return;
+        const rColor = RARITY_COLOR[t.rarity] || "#94a3b8";
+        const stock = state.trashStock[t.id] || 0;
+        const disc = state.trashDiscovered[t.id] || 0;
+
+        const banterHtml = (t.banter || []).map(([spKey, line], bIdx) => {
+            const sp = SPEAKERS[spKey] || SPEAKERS["colphne"] || null;
+            const avatarUrl = sp ? sp.avatar_url : "";
+            const spName = sp ? sp.label : spKey;
+            const spUni = (sp && sp.universe) ? sp.universe : (spKey === "doro" ? "nikke" : "gfl2");
+            const tagCls = spUni === "nikke" ? "nikke" : (spUni === "gfl1" ? "gfl1" : "gfl2");
+            const tagTxt = spUni === "nikke" ? "NIKKE · Doro" : (spUni === "gfl1" ? "GFL1 Chibi" : "GFL2 Chibi");
+            return `
+                <div class="chat-card" data-universe="${esc(spUni)}">
+                    <div class="chibi-avatar-box">${avatarUrl ? `<img class="chibi-img idle-anim" style="animation-delay:${(bIdx * 0.45).toFixed(2)}s" src="${esc(avatarUrl)}" alt="${esc(spName)}" referrerpolicy="no-referrer">` : `<span class="chibi-monogram">EL</span>`}</div>
+                    <div class="chat-body">
+                        <div class="chat-speaker-row">
+                            <span class="chat-speaker-name">${esc(spName)}</span>
+                            <span class="chat-avatar-tag ${tagCls}">${tagTxt}</span>
+                        </div>
+                        <div class="chat-lines"><p>"${esc(line)}"</p></div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        roastDialog.style.setProperty("--rarity-color", rColor);
+        roastDialog.innerHTML = `
+            <div class="roast-header">
+                <div>
+                    <div style="font-family:var(--font-mono); font-size:11px; color:${rColor}; font-weight:700;">
+                        HỒ SƠ PHẾ LIỆU 2077 · ${starsText(t.rarity)} · ${esc(t.origin)}
+                    </div>
+                    <h3 style="margin:2px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:21px; color:#fff;">${esc(t.name)} <span style="font-size:13px; color:var(--text-soft); font-weight:500;">— ${esc(t.subtitle)}</span></h3>
+                </div>
+                <button type="button" class="icon-btn close-btn" id="closeRoastBtn">&times;</button>
+            </div>
+            <div class="roast-scroll">
+                <div class="roast-stage"><img src="${esc(t.image)}" alt="${esc(t.name)}"></div>
+                <div class="modal-meta-strip">
+                    <span class="meta-chip"><strong>Hạng:</strong> ${starsText(t.rarity)}</span>
+                    <span class="meta-chip"><strong>Nguồn:</strong> ${esc(t.origin)}</span>
+                    <span class="meta-chip"><strong>Đã mở:</strong> x${disc} (Tồn rã: ${stock})</span>
+                    <span class="meta-chip"><strong>Giá trị rã:</strong> +${t.cores} Mảnh</span>
+                </div>
+                <section class="dossier-section">
+                    <div class="dossier-head specs-head">CHẨN ĐOÁN CƠ KHÍ 2077</div>
+                    <div class="dossier-content"><p>${esc(t.specs_diagnosis)}</p></div>
+                </section>
+                <section class="dossier-section">
+                    <div class="dossier-head banter-head">BÌNH LUẬN TUNG HỨNG TẠI XƯỞNG ELMO</div>
+                    <div class="dossier-content">${banterHtml}</div>
+                </section>
+            </div>
+        `;
+        roastModal.classList.add("open");
+        playSfx("fo3");
+        const closeBtn = document.getElementById("closeRoastBtn");
+        if (closeBtn) closeBtn.addEventListener("click", () => roastModal.classList.remove("open"));
+    }
+    roastModal.addEventListener("click", (e) => { if (e.target === roastModal) roastModal.classList.remove("open"); });
+
+    // === MODAL LỊCH SỬ QUAY + BÁO CÁO NHÂN PHẨM CHỈ HUY (LUCK ANALYTICS) ===
+    function computeLuckAnalytics() {
+        const ls = state.luckStats || { star5Pities: [], wins5050: 0, losses5050: 0, wins7525: 0, losses7525: 0 };
+        let pities = Array.isArray(ls.star5Pities) ? ls.star5Pities.slice() : [];
+        let w50 = Number(ls.wins5050 || 0), l50 = Number(ls.losses5050 || 0);
+        let w75 = Number(ls.wins7525 || 0), l75 = Number(ls.losses7525 || 0);
+
+        // Khôi phục từ pullHistory cho các Save Code đời cũ chưa có trường luckStats
+        if (!pities.length && Array.isArray(state.pullHistory) && state.pullHistory.length) {
+            state.pullHistory.forEach((h) => {
+                if (h.rarity !== 5) return;
+                const m = String(h.note || "").match(/Pity\s+(\d+)/i);
+                if (m) pities.push(Number(m[1]));
+                if (/Trúng 50\/50/i.test(h.note || "")) w50 += 1;
+                else if (/Lệch/i.test(h.note || "") && h.kind === "doll") l50 += 1;
+                else if (/Trúng 75\/25/i.test(h.note || "")) w75 += 1;
+                else if (/Lệch/i.test(h.note || "") && h.kind === "weapon") l75 += 1;
+            });
+        }
+        const star5Count = Math.max(pities.length, (state.pullHistory || []).filter((x) => x.rarity === 5).length);
+        const avgPity = pities.length ? (pities.reduce((a, b) => a + b, 0) / pities.length) : 0;
+        const minPity = pities.length ? Math.min(...pities) : 0;
+        const tot50 = w50 + l50;
+        const tot75 = w75 + l75;
+        const pct50 = tot50 ? Math.round((w50 / tot50) * 100) : null;
+        const pct75 = tot75 ? Math.round((w75 / tot75) * 100) : null;
+        const combinedWinPct = (tot50 + tot75) ? Math.round(((w50 + w75) / (tot50 + tot75)) * 100) : null;
+
+        let perk = "🔧 SCROUNGER";
+        let perkDesc = "Thợ săn khí tài Đất Hoang — hãy quay thêm để kích hoạt phân tích Nhân Phẩm!";
+        if (star5Count > 0) {
+            if (avgPity > 0 && avgPity <= 38 && (combinedWinPct === null || combinedWinPct >= 60)) {
+                perk = "👑 CON CƯNG ELMO";
+                perkDesc = "Nhân phẩm tối thượng! Nổ Vàng sớm liên tục và làm chủ tỷ lệ Rate-Up!";
+            } else if ((avgPity > 0 && avgPity <= 48) || (minPity > 0 && minPity <= 12)) {
+                perk = "🍀 LUCK 10";
+                perkDesc = "S.P.E.C.I.A.L Luck chạm nóc 10/10 — tỷ lệ nổ sớm khiến Mayling phải trầm trồ!";
+            } else if ((tot50 >= 2 && pct50 < 40) || avgPity >= 62) {
+                perk = "💀 IDIOT SAVANT";
+                perkDesc = "Lệch rate hơi đau tim hoặc cày sát Hard Pity, nhưng đã nổ là xứng đáng từng tấm vé!";
+            } else {
+                perk = "🔧 SCROUNGER";
+                perkDesc = "Chỉ huy vững tay chèo — tỷ lệ nổ 5★ ổn định đúng chuẩn kỹ sư chiến xa Elmo!";
+            }
+        }
+        return { totalPulls: state.totalPulls || 0, star5Count, avgPity, minPity, w50, tot50, pct50, w75, tot75, pct75, perk, perkDesc };
+    }
+
+    function renderHistoryModal() {
+        if (historyAnalyticsHost) {
+            const st = computeLuckAnalytics();
+            const r50Txt = st.tot50 ? `${st.pct50}% (${st.w50}/${st.tot50})` : "—";
+            const r75Txt = st.tot75 ? `${st.pct75}% (${st.w75}/${st.tot75})` : "—";
+            historyAnalyticsHost.innerHTML = `
+                <div class="luck-top-row">
+                    <span class="luck-perk-badge" id="luckPerkBadge">${esc(st.perk)}</span>
+                    <span class="luck-perk-desc">${esc(st.perkDesc)}</span>
+                </div>
+                <div class="luck-kpi-grid">
+                    <div class="luck-kpi"><span class="luck-kpi-lbl">Tổng lượt quay</span><span class="luck-kpi-val">${st.totalPulls}</span></div>
+                    <div class="luck-kpi"><span class="luck-kpi-lbl">Tổng 5★ nổ</span><span class="luck-kpi-val gold">${st.star5Count}</span></div>
+                    <div class="luck-kpi"><span class="luck-kpi-lbl">Pity TB 5★</span><span class="luck-kpi-val cyan">${st.avgPity ? st.avgPity.toFixed(1) : "—"}</span></div>
+                    <div class="luck-kpi"><span class="luck-kpi-lbl">Thắng 50/50</span><span class="luck-kpi-val mint">${r50Txt}</span></div>
+                    <div class="luck-kpi"><span class="luck-kpi-lbl">Thắng 75/25</span><span class="luck-kpi-val mint">${r75Txt}</span></div>
+                    <div class="luck-kpi"><span class="luck-kpi-lbl">Nổ sớm nhất</span><span class="luck-kpi-val gold">${st.minPity ? `Pity ${st.minPity}` : "—"}</span></div>
+                </div>
+            `;
+        }
+        const list = (state.pullHistory || []).filter((item) => {
+            if (activeHistFilter === "5") return item.rarity === 5;
+            if (activeHistFilter === "4plus") return item.rarity >= 4;
+            return true;
+        });
+        const total5 = (state.pullHistory || []).filter((x) => x.rarity === 5).length;
+        historySummaryMeta.textContent = `Hiển thị ${list.length} / ${state.pullHistory.length} lượt gần nhất (${total5}× 5★)`;
+
+        if (!list.length) {
+            historyList.innerHTML = `<div class="empty-state"><h3>Chưa có dữ liệu trong bộ lọc này</h3><p>Hãy thực hiện lượt quay ở tab Procurement để ghi nhận lịch sử!</p></div>`;
+            return;
+        }
+        historyList.innerHTML = list.map((h) => {
+            const rColor = RARITY_COLOR[h.rarity] || "#94a3b8";
+            const rowCls = h.rarity === 5 ? "r5" : (h.rarity === 4 ? "r4" : "");
+            const noteHtml = h.note ? `<span class="hist-note ${h.offRate ? "off" : ""}">${esc(h.note)}</span>` : "";
+            return `
+                <div class="hist-row ${rowCls}" style="--rarity-color:${rColor};">
+                    <span class="hist-ts">${esc(h.ts)}</span>
+                    <span class="hist-ban" title="${esc(h.banner)}">${esc(h.banner)}</span>
+                    <span class="hist-item" title="${esc(h.name)}">${esc(h.name)}</span>
+                    <span class="hist-meta">
+                        ${noteHtml}
+                        <span style="color:${rColor}; font-weight:700;">${starsText(h.rarity)}</span>
+                    </span>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function openHistoryModal() {
+        renderHistoryModal();
+        historyModal.classList.add("open");
+        playSfx("gfl2");
+    }
+
+    // === MODAL SAVE CODE (XUẤT / NHẬP BASE64 + RESET AN TOÀN 2 BƯỚC) ===
+    function openSaveCodeModal() {
+        saveCodeExport.value = encodeSaveCode(state);
+        saveCodeImport.value = "";
+        pendingResetMode = null;
+        if (saveResetConfirmBox) saveResetConfirmBox.classList.remove("open");
+        saveCodeModal.classList.add("open");
+        playSfx("gfl2");
+    }
+
+    function openResetConfirmStep(mode) {
+        pendingResetMode = mode;
+        if (!saveResetConfirmBox) return;
+        saveResetRescueCode.value = encodeSaveCode(state);
+        if (mode === "soft") {
+            saveResetConfirmTitle.textContent = "♻️ BƯỚC 2: XÁC NHẬN RESET VÉ, PITY & LỊCH SỬ (GIỮ SỔ SƯU TẦM)";
+            saveResetConfirmDesc.textContent = "Sẽ đặt lại toàn bộ Vé, Mảnh, Pity, Lịch sử quay và Xưởng GFL1 (tặng lại gói điểm danh ngày +10/+10/+2). Toàn bộ Nhân vật, Vũ khí, Cấp nâng, Nhẫn Thệ Ước & Đội hình được GIỮ NGUYÊN 100%!";
+        } else {
+            saveResetConfirmTitle.textContent = "🔥 BƯỚC 2: XÁC NHẬN RESET SẠCH 100% (TẠO ACC MỚI TỪ CON SỐ 0)";
+            saveResetConfirmDesc.textContent = "Sẽ XÓA TOÀN BỘ Sổ Sưu Tầm, Nhân vật, Vũ khí, Nhẫn Thệ Ước, Đội hình, Vé, Pity và Lịch sử quay để bắt đầu tài khoản mới tinh! Hãy copy Chuỗi Save Code Cứu Hộ bên dưới trước khi bấm Xác nhận.";
+        }
+        saveResetConfirmBox.classList.add("open");
+    }
+
+    function executeGachaReset() {
+        if (!pendingResetMode) return;
+        const mode = pendingResetMode;
+        pendingResetMode = null;
+        if (mode === "soft") {
+            const preserved = {
+                ownedDolls: state.ownedDolls,
+                ownedWeapons: state.ownedWeapons,
+                dollUpgrade: state.dollUpgrade,
+                dollDupes: state.dollDupes,
+                weaponUpgrade: state.weaponUpgrade,
+                weaponDupes: state.weaponDupes,
+                trashDiscovered: state.trashDiscovered,
+                oaths: state.oaths,
+                covenantRings: state.covenantRings,
+                claimedAchievements: state.claimedAchievements,
+                squads: state.squads,
+                squadPositions: state.squadPositions,
+                squadStageBg: state.squadStageBg,
+                activeSquadIdx: state.activeSquadIdx,
+                lnClaimedChapters: state.lnClaimedChapters,
+                selectedBanner: state.selectedBanner,
+            };
+            state = sanitizeState(preserved);
+            checkDailyRollover(true);
+            notify("♻️ Đã Reset Vé, Pity & Lịch sử thành công! Toàn bộ Sổ Sưu Tầm & Đội hình vẫn nguyên vẹn.");
+        } else {
+            state = sanitizeState(null);
+            if (window.__elmoAch && typeof window.__elmoAch.resetData === "function") {
+                window.__elmoAch.resetData(true);
+            }
+            checkDailyRollover(true);
+            notify("🔥 Đã Reset sạch 100% — chào mừng Chỉ huy bắt đầu tài khoản Elmo mới tinh (+10/+10/+2 vé khởi đầu)!");
+        }
+        if (saveResetConfirmBox) saveResetConfirmBox.classList.remove("open");
+        saveCodeModal.classList.remove("open");
+        renderHud();
+        renderStageBanner();
+        renderArenaIdle();
+        renderTradingPost();
+        renderProduction();
+        renderDex();
+        renderSquad();
+        if (typeof window.__elmoRefreshLnLobby === "function") window.__elmoRefreshLnLobby();
+        playSfx("gfl2");
+    }
+
+    // === SUB-TAB 4: SỔ SƯU TẦM ===
+    function renderDex() {
+        if (dexTabDolls) dexTabDolls.textContent = `Nhân Vật (${DOLL_ROSTER.length})`;
+        if (dexTabWeapons) dexTabWeapons.textContent = `Vũ Khí Mod (${WEAPONS.length})`;
+        if (dexTabTrash) dexTabTrash.textContent = `Phế Liệu FO4 (${FO4_POOL.length})`;
+
+        const ownedDollsCnt = DOLL_ROSTER.filter((d) => (state.ownedDolls[d.id] || 0) > 0).length;
+        const ownedModCnt = WEAPONS.filter((w) => (state.ownedWeapons[w.id] || 0) > 0).length;
+        const ownedTrashCnt = FO4_POOL.filter((t) => (state.trashDiscovered[t.id] || 0) > 0).length;
+
+        dexDollVal.textContent = `${ownedDollsCnt} / ${DOLL_ROSTER.length} (${Math.round((ownedDollsCnt / Math.max(1, DOLL_ROSTER.length)) * 100)}%)`;
+        dexDollBar.style.width = `${(ownedDollsCnt / Math.max(1, DOLL_ROSTER.length)) * 100}%`;
+        dexModVal.textContent = `${ownedModCnt} / ${WEAPONS.length} (${Math.round((ownedModCnt / Math.max(1, WEAPONS.length)) * 100)}%)`;
+        dexModBar.style.width = `${(ownedModCnt / Math.max(1, WEAPONS.length)) * 100}%`;
+        dexTrashVal.textContent = `${ownedTrashCnt} / ${FO4_POOL.length}`;
+        dexTrashBar.style.width = `${(ownedTrashCnt / Math.max(1, FO4_POOL.length)) * 100}%`;
+
+        const q = (dexSearchInput.value || "").trim().toLowerCase();
+        const entries = [];
+        const addDolls = () => DOLL_ROSTER.forEach((d) => {
+            const cnt = state.ownedDolls[d.id] || 0;
+            entries.push({
+                kind: "doll", rarity: d.rarity, owned: cnt > 0, count: cnt, id: d.id,
+                name: d.name, sub: d.gfl1_name || d.wclass,
+                img: d.full_image_url || d.portrait_url || "", isDark: true,
+                haystack: `${d.name} ${d.gfl1_name || ""} ${d.wclass} ${d.game_version}`.toLowerCase(),
+            });
+        });
+        const addWeapons = () => WEAPONS.forEach((w) => {
+            const cnt = state.ownedWeapons[w.id] || 0;
+            const img = w.weapon_image_url || w.mod_cover_image_url || "";
+            entries.push({
+                kind: "weapon", rarity: w._gRarity, owned: cnt > 0, count: cnt, id: w.id,
+                name: w.display_title || w.raw_heading, sub: w.tdoll_name || w.category_label,
+                img, isDark: isDarkImgStage(w, img),
+                haystack: `${w.display_title} ${w.tdoll_name || ""} ${w.universe || ""}`.toLowerCase(),
+            });
+        });
+        const addTrash = () => FO4_POOL.forEach((t) => {
+            const cnt = state.trashDiscovered[t.id] || 0;
+            entries.push({
+                kind: "trash", rarity: t.rarity, owned: cnt > 0, count: cnt, id: t.id,
+                name: t.name, sub: t.origin, img: t.image, isDark: true,
+                haystack: `${t.name} ${t.subtitle} ${t.origin}`.toLowerCase(),
+            });
+        });
+
+        if (activeDexFilter === "dolls") addDolls();
+        else if (activeDexFilter === "weapons") addWeapons();
+        else if (activeDexFilter === "trash") addTrash();
+        else { addDolls(); addWeapons(); addTrash(); }
+
+        const filtered = entries.filter((e) => {
+            if (activeDexFilter === "owned" && !e.owned) return false;
+            if (activeDexFilter === "missing" && e.owned) return false;
+            if (activeDexFilter === "r5" && e.rarity !== 5) return false;
+            if (q && !e.haystack.includes(q)) return false;
+            return true;
+        });
+        filtered.sort((a, b) => (Number(b.owned) - Number(a.owned)) || (b.rarity - a.rarity));
+
+        if (!filtered.length) {
+            dexGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>Chưa có mục phù hợp trong bộ lọc</h3><p>Hãy quay Procurement hoặc chế tạo tại Xưởng GFL1 nhé!</p></div>`;
+            return;
+        }
+        dexGrid.innerHTML = filtered.map((e) => {
+            const rColor = RARITY_COLOR[e.rarity] || "#94a3b8";
+            const attr = e.kind === "doll" ? `data-dex-doll="${esc(e.id)}"`
+                : (e.kind === "weapon" ? `data-dex-wid="${e.id}"` : `data-dex-trash="${esc(e.id)}"`);
+            const imgCls = e.kind === "doll" ? "dex-card-img doll-tall" : (e.isDark ? "dex-card-img dark" : "dex-card-img");
+            const oathRec = (e.kind === "doll" && state.oaths && state.oaths[e.id]) ? state.oaths[e.id] : null;
+            let rightTag = `<span style="color:#64748b;">Chưa có</span>`;
+            if (e.owned) {
+                if (e.kind === "doll" && dollById[e.id]) {
+                    rightTag = renderDollUpgradeBadgeHtml(dollById[e.id]);
+                } else if (e.kind === "weapon") {
+                    rightTag = renderWeaponUpgradeBadgeHtml(e.id);
+                } else {
+                    rightTag = `<span class="dex-count">x${e.count}</span>`;
+                }
+            }
+            const nameHtml = oathRec && oathRec.nickname
+                ? `${oathRingSvg(12)}${esc(oathRec.nickname)} (${esc(e.name)})`
+                : (oathRec ? `${oathRingSvg(12)}${esc(e.name)}` : esc(e.name));
+            return `
+                <article class="dex-card ${e.owned ? "" : "locked"} ${oathRec ? "oathed" : ""}" style="--rarity-color:${oathRec ? "#f472b6" : rColor}" ${attr}>
+                    <div class="${imgCls}"><img src="${esc(e.img)}" alt="${esc(e.name)}" loading="lazy" referrerpolicy="no-referrer"></div>
+                    <div class="dex-card-body">
+                        <div class="dex-card-name">${nameHtml}</div>
+                        <div class="dex-card-meta">
+                            <span style="color:${rColor}; font-weight:700;">${starsText(e.rarity)}</span>
+                            ${rightTag}
+                        </div>
+                    </div>
+                </article>
+            `;
+        }).join("");
+    }
+
+    // === SUB-TAB 5: ĐỘI HÌNH 4 NGƯỜI (ELMO TACTICAL SQUAD + SIGNATURE SYNC) ===
+    function normMatchKey(s) {
+        return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    }
+    function isSignatureMatch(doll, weapon) {
+        if (!doll || !weapon) return false;
+        const wid = Number(weapon.id);
+        if (Array.isArray(doll.weapon_ids) && doll.weapon_ids.includes(wid)) return true;
+        const dn1 = normMatchKey(doll.name);
+        const dn2 = normMatchKey(doll.gfl1_name);
+        const wn1 = normMatchKey(weapon.tdoll_name);
+        const wn2 = normMatchKey(weapon.tdoll_gfl1_name);
+        if (dn1 === "groza" && wn1 === "ots14s") return false;
+        if (dn1 === "ots14s" && wn1 === "groza") return false;
+        if (wn1 && (wn1 === dn1 || (dn2 && wn1 === dn2))) return true;
+        if (wn2 && (wn2 === dn1 || (dn2 && wn2 === dn2))) return true;
+        return false;
+    }
+
+    function calcSquadSlotStats(slot) {
+        const d = slot && slot.dollId ? dollById[slot.dollId] : null;
+        const w = slot && slot.weaponId ? weaponById[Number(slot.weaponId)] : null;
+        if (!d) return { atk: 0, def: 0, tech: 0, power: 0, sigSync: false };
+        const dType = getDollUpgType(d);
+        const dLvl = getDollLevel(d);
+        const maxL = getDollMaxLevel(d);
+        const normLvl = dType === "gfl1" ? (dLvl - 1) / Math.max(1, maxL - 1) : (dLvl / Math.max(1, maxL));
+        const rMult = d.rarity === 5 ? 1.25 : 1.0;
+        const cls = String(d.wclass || "").toUpperCase();
+
+        let atk = Math.round((cls.includes("RF") || cls.includes("MG") || cls.includes("AR") ? 420 : 340) * rMult * (1 + normLvl * 0.62));
+        let def = Math.round((cls.includes("SG") || cls.includes("SMG") || cls.includes("BULWARK") ? 380 : 250) * rMult * (1 + normLvl * 0.54));
+        let tech = Math.round((cls.includes("HG") || cls.includes("SUPPORT") || cls.includes("HẬU") ? 410 : 300) * rMult * (1 + normLvl * 0.58));
+
+        if (state.oaths && state.oaths[d.id]) {
+            atk = Math.round(atk * 1.08);
+            def = Math.round(def * 1.08);
+            tech = Math.round(tech * 1.08);
+        }
+        if (w) {
+            const wLvl = getWeaponLevel(w.id);
+            const wR = w._gRarity === 5 ? 1.28 : 1.0;
+            atk += Math.round(230 * wR * (1 + (wLvl - 1) * 0.16));
+            def += Math.round(75 * wR * (1 + (wLvl - 1) * 0.12));
+            tech += Math.round(145 * wR * (1 + (wLvl - 1) * 0.14));
+        }
+        const sigSync = isSignatureMatch(d, w);
+        let power = Math.round(atk * 1.55 + def * 1.25 + tech * 1.35);
+        if (sigSync) {
+            power = Math.round(power * 1.25);
+        }
+        return { atk, def, tech, power, sigSync };
+    }
+
+    function renderSquad() {
+        if (!squadSlotsGrid || !squadSummaryBar) return;
+        const sqIdx = Math.max(0, Math.min(2, state.activeSquadIdx || 0));
+        const squad = state.squads[sqIdx] || makeEmptySquad();
+        if (squadPresetTabs) {
+            squadPresetTabs.querySelectorAll("[data-squad-idx]").forEach((btn) => {
+                btn.classList.toggle("active", Number(btn.dataset.squadIdx) === sqIdx);
+            });
+        }
+        let totAtk = 0, totDef = 0, totTech = 0, totPow = 0, syncCnt = 0;
+        const slotStats = squad.map((sl) => {
+            const st = calcSquadSlotStats(sl);
+            totAtk += st.atk; totDef += st.def; totTech += st.tech; totPow += st.power;
+            if (st.sigSync) syncCnt += 1;
+            return st;
+        });
+
+        squadSummaryBar.innerHTML = `
+            <div class="squad-stat-card power"><span class="squad-stat-lbl">⚡ TỔNG POWER</span><span class="squad-stat-val">${totPow.toLocaleString("vi-VN")}</span></div>
+            <div class="squad-stat-card"><span class="squad-stat-lbl">⚔️ TỔNG ATK</span><span class="squad-stat-val" style="color:#fb923c;">${totAtk.toLocaleString("vi-VN")}</span></div>
+            <div class="squad-stat-card"><span class="squad-stat-lbl">🛡️ TỔNG DEF</span><span class="squad-stat-val" style="color:#38bdf8;">${totDef.toLocaleString("vi-VN")}</span></div>
+            <div class="squad-stat-card"><span class="squad-stat-lbl">🔧 TỔNG TECH</span><span class="squad-stat-val" style="color:#34d399;">${totTech.toLocaleString("vi-VN")}</span></div>
+            <div class="squad-stat-card"><span class="squad-stat-lbl">★ SIGNATURE SYNC</span><span class="squad-stat-val" style="color:${syncCnt ? "#fde047" : "#64748b"};">${syncCnt} / 4</span></div>
+        `;
+
+        squadSlotsGrid.innerHTML = squad.map((sl, i) => {
+            const d = sl.dollId ? dollById[sl.dollId] : null;
+            const w = sl.weaponId ? weaponById[Number(sl.weaponId)] : null;
+            const st = slotStats[i];
+            const oathRec = d && state.oaths && state.oaths[d.id] ? state.oaths[d.id] : null;
+            const wImg = w ? (w.weapon_image_url || w.mod_cover_image_url || "") : "";
+            const wDk = w && isDarkImgStage(w, wImg) ? "dark" : "";
+
+            const achApiSq = window.__elmoAch || null;
+            const isDorCard = Boolean(d && d.id === "doll_doro" && achApiSq && typeof achApiSq.isDorothyFormActive === "function" && achApiSq.isDorothyFormActive() && achApiSq.dorothyProfile);
+            const cardArt = isDorCard ? achApiSq.dorothyProfile.fullImg : (d ? (d.full_image_url || d.portrait_url) : "");
+            const cardName = isDorCard ? "✨ Dorothy" : (d ? (oathRec && oathRec.nickname ? oathRec.nickname : d.name) : "");
+            const dollStageHtml = d ? `
+                <div class="squad-doll-stage" data-pick-doll="${i}" title="Bấm để đổi nhân vật">
+                    <img src="${esc(cardArt)}" alt="${esc(cardName)}" loading="lazy" referrerpolicy="no-referrer">
+                    <div class="squad-doll-overlay">
+                        <div class="squad-doll-name">${oathRec ? oathRingSvg(13) : ""}${esc(cardName)}</div>
+                        <div class="squad-doll-sub">
+                            <span>${isDorCard ? "PILGRIM · AR" : `${esc(d.game_version)} · ${esc(d.wclass)}`}</span>
+                            ${renderDollUpgradeBadgeHtml(d)}
+                        </div>
+                    </div>
+                </div>
+            ` : `
+                <div class="squad-doll-stage" data-pick-doll="${i}" title="Chọn nhân vật đã sở hữu">
+                    <div class="squad-empty-cta">
+                        <span class="squad-empty-plus">+</span>
+                        <span>Chọn Nhân Vật</span>
+                    </div>
+                </div>
+            `;
+
+            const weapBoxHtml = w ? `
+                <div class="squad-weap-box" data-pick-weap="${i}" title="Bấm để đổi vũ khí trang bị">
+                    <div class="squad-weap-thumb ${wDk}"><img src="${esc(wImg)}" alt="${esc(w.display_title)}" loading="lazy" referrerpolicy="no-referrer"></div>
+                    <div class="squad-weap-info">
+                        <div class="squad-weap-name">${esc(w.display_title)}</div>
+                        <div class="squad-weap-meta">${starsText(w._gRarity)} · R${getWeaponLevel(w.id)} ${st.sigSync ? "· ★ TRẤN PHÁI" : ""}</div>
+                    </div>
+                </div>
+            ` : `
+                <div class="squad-weap-box" data-pick-weap="${i}" title="${d ? "Gắn vũ khí đã sở hữu cho ô này" : "Hãy chọn Nhân vật trước"}">
+                    <div class="squad-weap-thumb dark" style="color:#64748b; font-size:16px;">🔫</div>
+                    <div class="squad-weap-info">
+                        <div class="squad-weap-name" style="color:#94a3b8;">+ Gắn Vũ Khí</div>
+                        <div class="squad-weap-meta">${d ? "Chọn từ Kho Vũ Khí đã quay" : "Chưa có nhân vật"}</div>
+                    </div>
+                </div>
+            `;
+
+            const syncStripHtml = st.sigSync
+                ? `<div class="squad-sync-banner active">★ SIGNATURE SYNC (+25% POWER)</div>`
+                : `<div class="squad-sync-banner neutral">${d ? "• TRANG BỊ TIÊU CHUẨN" : "• VỊ TRÍ TRỐNG"}</div>`;
+
+            return `
+                <div class="squad-slot ${st.sigSync ? "sig-sync" : ""} ${oathRec ? "oathed" : ""}">
+                    <div class="squad-slot-head">
+                        <span>VỊ TRÍ #0${i + 1}</span>
+                        <span style="color:${st.power ? "#fde047" : "#64748b"}; font-weight:700;">⚡ ${st.power.toLocaleString("vi-VN")}</span>
+                    </div>
+                    ${dollStageHtml}
+                    ${syncStripHtml}
+                    ${weapBoxHtml}
+                    <div class="squad-slot-stats">
+                        <div class="squad-mini-st">ATK<strong>${st.atk}</strong></div>
+                        <div class="squad-mini-st">DEF<strong>${st.def}</strong></div>
+                        <div class="squad-mini-st">TECH<strong>${st.tech}</strong></div>
+                        <div class="squad-mini-st">PWR<strong style="color:#fde047;">${st.power}</strong></div>
+                    </div>
+                    <div class="squad-slot-acts">
+                        <button type="button" class="g-mini-btn" data-pick-doll="${i}">👤 Doll</button>
+                        <button type="button" class="g-mini-btn" data-pick-weap="${i}" ${d ? "" : "disabled"}>🔫 Súng</button>
+                        <button type="button" class="g-mini-btn" data-clear-slot="${i}" ${d || w ? "" : "disabled"}>✕ Gỡ</button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+        renderSquad3dStage();
+        renderHud();
+    }
+
+    function renderSquadBgPicker() {
+        if (!squadBgPicker) return;
+        const activeId = state.squadStageBg || "elmo_deck";
+        const activeBg = SQUAD_STAGE_BGS.find((b) => b.id === activeId) || SQUAD_STAGE_BGS[0];
+        if (squad3dBgImg && activeBg) {
+            squad3dBgImg.src = activeBg.img;
+            squad3dBgImg.alt = activeBg.label;
+        }
+        squadBgPicker.innerHTML = SQUAD_STAGE_BGS.map((bg) => `
+            <button type="button" class="squad-bg-pill ${bg.id === activeBg.id ? "active" : ""}" data-squad-bg="${esc(bg.id)}">${esc(bg.label)}</button>
+        `).join("");
+    }
+
+    function moveSquad3dUnit(slotIdx, targetR, targetC) {
+        const sqIdx = Math.max(0, Math.min(2, state.activeSquadIdx || 0));
+        const posList = state.squadPositions[sqIdx] || makeDefaultSquadPositions();
+        const squad = state.squads[sqIdx] || makeEmptySquad();
+        if (slotIdx < 0 || slotIdx > 3 || !squad[slotIdx] || !squad[slotIdx].dollId) return;
+        const r = Math.max(0, Math.min(3, Number(targetR)));
+        const c = Math.max(0, Math.min(3, Number(targetC)));
+        const cur = posList[slotIdx];
+        if (cur && cur.r === r && cur.c === c) return;
+        // Nếu ô đích đã có bé Chibi khác -> hoán đổi vị trí mượt mà!
+        const occupantIdx = posList.findIndex((p, idx) => idx !== slotIdx && squad[idx] && squad[idx].dollId && p.r === r && p.c === c);
+        if (occupantIdx >= 0 && cur) {
+            posList[occupantIdx] = { r: cur.r, c: cur.c };
+        }
+        posList[slotIdx] = { r, c };
+        state.squadPositions[sqIdx] = sanitizeSquadPosList(posList);
+        selected3dSlotIdx = -1;
+        saveState();
+        renderSquad3dStage();
+        playSfx("gfl2");
+    }
+
+    function playSquad3dChibiGreeting(slotIdx, unitEl) {
+        const sqIdx = Math.max(0, Math.min(2, state.activeSquadIdx || 0));
+        const squad = state.squads[sqIdx] || makeEmptySquad();
+        const sl = squad[slotIdx];
+        const d = sl && sl.dollId ? dollById[sl.dollId] : null;
+        if (!d) return;
+        const achApi = window.__elmoAch || null;
+        const useDorothy = Boolean(d.id === "doll_doro" && achApi && typeof achApi.isDorothyFormActive === "function" && achApi.isDorothyFormActive());
+        const dorProf = (useDorothy && achApi && achApi.dorothyProfile) ? achApi.dorothyProfile : null;
+        const greetVoice = dorProf ? (dorProf.lobbyTapVoiceUrl || dorProf.voiceUrl) : (d.greeting_voice_url || d.voice_url || "");
+        const greetTxt = dorProf ? dorProf.greetVi : ((d.greeting_quote_vi || "").trim() || getQuotePair(d, "doll").vi);
+        if (achApi) achApi.record("chibi_poke", d.id);
+        if (unitEl) {
+            const img = unitEl.querySelector(".squad-3d-chibi-img");
+            if (img) {
+                img.classList.remove("chibi-bounce");
+                void img.offsetWidth;
+                img.classList.add("chibi-bounce");
+                setTimeout(() => img.classList.remove("chibi-bounce"), 580);
+            }
+            if (squad3dBoard) squad3dBoard.querySelectorAll(".squad-3d-speech.open").forEach((s) => s.classList.remove("open"));
+            const sp = unitEl.querySelector(".squad-3d-speech");
+            if (sp) {
+                sp.textContent = `"${greetTxt}"`;
+                sp.classList.add("open");
+                clearTimeout(squad3dSpeechTimer);
+                squad3dSpeechTimer = setTimeout(() => sp.classList.remove("open"), 3600);
+            }
+        }
+        if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+        if (greetVoice && typeof window.__elmoPlayTdollVoice === "function") {
+            window.__elmoPlayTdollVoice(greetVoice, null, null);
+        } else {
+            playSfx(d.universe === "gfl1" ? "gfl1" : "gfl2");
+        }
+    }
+
+    function renderSquad3dStage() {
+        if (!squad3dBoard) return;
+        renderSquadBgPicker();
+        const sqIdx = Math.max(0, Math.min(2, state.activeSquadIdx || 0));
+        const squad = state.squads[sqIdx] || makeEmptySquad();
+        const posList = sanitizeSquadPosList(state.squadPositions[sqIdx]);
+        state.squadPositions[sqIdx] = posList;
+        const achApi = window.__elmoAch || null;
+        const dorothyFormOn = Boolean(achApi && typeof achApi.isDorothyFormActive === "function" && achApi.isDorothyFormActive());
+        const dorProf = (dorothyFormOn && achApi && achApi.dorothyProfile) ? achApi.dorothyProfile : null;
+
+        if (selected3dSlotIdx >= 0 && (!squad[selected3dSlotIdx] || !squad[selected3dSlotIdx].dollId)) {
+            selected3dSlotIdx = -1;
+        }
+        const unitByCoord = {};
+        let activeCount = 0;
+        squad.forEach((sl, slotIdx) => {
+            if (!sl || !sl.dollId || !dollById[sl.dollId]) return;
+            activeCount += 1;
+            const p = posList[slotIdx];
+            unitByCoord[`${p.r},${p.c}`] = slotIdx;
+        });
+
+        if (squad3dSelectionHint) {
+            if (activeCount === 0) {
+                squad3dSelectionHint.textContent = "Hãy xếp nhân vật vào Đội Hình (hoặc bấm ⚡ Tự xếp mạnh nhất) để triển khai Chibi 3D lên bàn cờ 4×4!";
+            } else if (selected3dSlotIdx >= 0) {
+                const sd = dollById[squad[selected3dSlotIdx].dollId];
+                const sName = (sd && sd.id === "doll_doro" && dorProf) ? "✨ Dorothy" : (sd ? sd.name : "");
+                squad3dSelectionHint.textContent = `🎯 Đang chọn ${sName} — Bấm ô A1–D4 bất kỳ để di chuyển/hoán đổi (hoặc bấm lại để nghe Greeting)!`;
+            } else {
+                squad3dSelectionHint.textContent = `Đội ${sqIdx + 1} (${activeCount}/4 Chibi) · Kéo-thả hoặc Bấm chọn Chibi ➔ Bấm ô A1–D4 để dàn trận · Bấm đúp nghe Greeting!`;
+            }
+        }
+
+        const ROW_LBL = ["A", "B", "C", "D"];
+        const cells = [];
+        for (let r = 0; r < 4; r++) {
+            for (let c = 0; c < 4; c++) {
+                const coord = `${ROW_LBL[r]}${c + 1}`;
+                const slotIdx = unitByCoord[`${r},${c}`];
+                const hasUnit = slotIdx !== undefined;
+                const isSel = hasUnit && slotIdx === selected3dSlotIdx;
+                const isTarget = selected3dSlotIdx >= 0 && !isSel;
+                let unitHtml = "";
+                if (hasUnit) {
+                    const sl = squad[slotIdx];
+                    const d = dollById[sl.dollId];
+                    const w = sl.weaponId ? weaponById[Number(sl.weaponId)] : null;
+                    const st = calcSquadSlotStats(sl);
+                    const isDor = Boolean(d.id === "doll_doro" && dorProf);
+                    const chibiSrc = isDor ? dorProf.chibiImg : (d.chibi_url || d.portrait_url || d.full_image_url || "");
+                    const oathRec = (state.oaths && state.oaths[d.id]) || null;
+                    const dispName = isDor ? "✨ Dorothy" : (oathRec && oathRec.nickname ? oathRec.nickname : d.name);
+                    const tagCls = isDor ? "dorothy" : (st.sigSync ? "sync" : "");
+                    const delay = (slotIdx * 0.35).toFixed(2);
+                    unitHtml = `
+                        <div class="squad-3d-unit ${isSel ? "selected" : ""}" draggable="true"
+                             data-unit-slot="${slotIdx}" data-r="${r}" data-c="${c}"
+                             title="${esc(dispName)} (${coord}) — Kéo thả để chuyển ô · Bấm đúp nghe giọng Greeting!">
+                            <div class="squad-3d-shadow"></div>
+                            <div class="squad-3d-standee">
+                                <div class="squad-3d-speech"></div>
+                                <img class="squad-3d-chibi-img idle-anim" style="animation-delay:${delay}s" src="${esc(chibiSrc)}" alt="${esc(dispName)}" referrerpolicy="no-referrer">
+                                <div class="squad-3d-base-tag ${tagCls}">
+                                    ${oathRec ? oathRingSvg(11) : ""}<span>${esc(shortName(dispName, 12))}</span>
+                                    <span class="squad-3d-wcls">${st.sigSync ? "★" : ""}${esc(d.wclass || "UNIT")}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                cells.push(`
+                    <div class="squad-3d-cell ${hasUnit ? "occupied" : ""} ${isSel ? "selected-cell" : ""} ${isTarget ? "move-target" : ""}"
+                         data-cell-r="${r}" data-cell-c="${c}" data-coord="${coord}">
+                        <span class="squad-3d-coord">${coord}</span>
+                        ${unitHtml}
+                    </div>
+                `);
+            }
+        }
+        squad3dBoard.innerHTML = cells.join("");
+    }
+
+    function openSquadPicker(kind, slotIdx) {
+        const sq = state.squads[state.activeSquadIdx] || makeEmptySquad();
+        if (kind === "weapon" && !sq[slotIdx].dollId) {
+            notify("Hãy chọn Nhân vật cho vị trí này trước khi gắn Vũ khí!");
+            return;
+        }
+        squadPickerCtx = { kind, slotIdx };
+        squadPickerSearch.value = "";
+        renderSquadPicker();
+        squadPickerModal.classList.add("open");
+    }
+
+    function renderSquadPicker() {
+        if (!squadPickerCtx || !squadPickerGrid) return;
+        const { kind, slotIdx } = squadPickerCtx;
+        const sq = state.squads[state.activeSquadIdx] || makeEmptySquad();
+        const q = (squadPickerSearch.value || "").trim().toLowerCase();
+
+        if (kind === "doll") {
+            squadPickerKicker.textContent = `ĐỘI ${state.activeSquadIdx + 1} · VỊ TRÍ #0${slotIdx + 1} · NHÂN VẬT ĐÃ SỞ HỮU`;
+            squadPickerTitle.textContent = "CHỌN NHÂN VẬT RA TRẬN";
+            const usedIds = new Set(sq.map((s, idx) => (idx === slotIdx ? "" : s.dollId)).filter(Boolean));
+            const list = DOLL_ROSTER.filter((d) => (state.ownedDolls[d.id] || 0) > 0 && (!q || `${d.name} ${d.gfl1_name || ""} ${d.wclass}`.toLowerCase().includes(q)));
+            list.sort((a, b) => (b.rarity - a.rarity) || (getDollLevel(b) - getDollLevel(a)) || a.name.localeCompare(b.name));
+            if (!list.length) {
+                squadPickerGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>Chưa có Nhân Vật nào được sở hữu</h3><p>Hãy quay tab Procurement hoặc chế tạo tại Xưởng GFL1 trước nhé!</p></div>`;
+                return;
+            }
+            squadPickerGrid.innerHTML = list.map((d) => {
+                const used = usedIds.has(d.id);
+                const oath = state.oaths && state.oaths[d.id];
+                return `
+                    <div class="sel5-card squad-picker-card ${used ? "used-pick" : ""}">
+                        <div class="sel5-img doll-tall"><img src="${esc(d.full_image_url || d.portrait_url)}" alt="${esc(d.name)}" loading="lazy" referrerpolicy="no-referrer"></div>
+                        <div class="sel5-name">${oath ? oathRingSvg(12) : ""}${esc(d.name)}</div>
+                        <div style="font-family:var(--font-mono); font-size:9.5px; color:#34d399;">${starsText(d.rarity)} · ${esc(formatDollLevel(d, true))} · ${esc(d.wclass)}</div>
+                        <button type="button" class="sel5-claim" data-sq-pick-doll="${esc(d.id)}" ${used ? "disabled" : ""}>${used ? "Đang ở ô khác" : "Chọn vào đội"}</button>
+                    </div>
+                `;
+            }).join("");
+            return;
+        }
+
+        const slotDoll = dollById[sq[slotIdx].dollId];
+        squadPickerKicker.textContent = `ĐỘI ${state.activeSquadIdx + 1} · VŨ KHÍ CHO ${(slotDoll ? slotDoll.name : "").toUpperCase()}`;
+        squadPickerTitle.textContent = "CHỌN VŨ KHÍ TRANG BỊ (★ TRẤN PHÁI +25% POWER)";
+        const usedWids = new Set(sq.map((s, idx) => (idx === slotIdx ? 0 : Number(s.weaponId || 0))).filter(Boolean));
+        const list = WEAPONS.filter((w) => (state.ownedWeapons[w.id] || 0) > 0 && (!q || `${w.display_title} ${w.tdoll_name || ""} ${w.category_label || ""}`.toLowerCase().includes(q)));
+        list.sort((a, b) => (Number(isSignatureMatch(slotDoll, b)) - Number(isSignatureMatch(slotDoll, a))) || (b._gRarity - a._gRarity) || (getWeaponLevel(b.id) - getWeaponLevel(a.id)));
+        if (!list.length) {
+            squadPickerGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>Chưa có Vũ Khí nào trong kho</h3><p>Hãy quay Banner Vũ Khí hoặc mở Vault-Tec Lunchbox để trang bị cho đội hình nhé!</p></div>`;
+            return;
+        }
+        squadPickerGrid.innerHTML = list.map((w) => {
+            const used = usedWids.has(w.id);
+            const sig = isSignatureMatch(slotDoll, w);
+            const img = w.weapon_image_url || w.mod_cover_image_url || "";
+            const dk = isDarkImgStage(w, img) ? "dark" : "";
+            return `
+                <div class="sel5-card squad-picker-card ${sig ? "sig-pick" : ""} ${used ? "used-pick" : ""}">
+                    <div class="sel5-img ${dk}"><img src="${esc(img)}" alt="${esc(w.display_title)}" loading="lazy" referrerpolicy="no-referrer"></div>
+                    <div class="sel5-name">${sig ? "★ " : ""}${esc(w.display_title)}</div>
+                    <div style="font-family:var(--font-mono); font-size:9.5px; color:${sig ? "#fde047" : "#38bdf8"};">${starsText(w._gRarity)} · R${getWeaponLevel(w.id)} ${sig ? "· TRẤN +25%" : ""}</div>
+                    <button type="button" class="sel5-claim" data-sq-pick-weap="${w.id}" ${used ? "disabled" : ""}>${used ? "Đang dùng ở ô khác" : (sig ? "★ Trang bị Trấn" : "Trang bị")}</button>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function autoFillBestSquad() {
+        const ownedD = DOLL_ROSTER.filter((d) => (state.ownedDolls[d.id] || 0) > 0);
+        if (!ownedD.length) { notify("Bạn chưa sở hữu Nhân Vật nào để tự xếp đội hình!"); return; }
+        const ownedW = WEAPONS.filter((w) => (state.ownedWeapons[w.id] || 0) > 0);
+        ownedD.sort((a, b) => calcSquadSlotStats({ dollId: b.id, weaponId: 0 }).power - calcSquadSlotStats({ dollId: a.id, weaponId: 0 }).power);
+        const top4 = ownedD.slice(0, 4);
+        const usedW = new Set();
+        const nextSq = makeEmptySquad();
+        top4.forEach((d, idx) => {
+            let pickW = ownedW.find((w) => !usedW.has(w.id) && isSignatureMatch(d, w));
+            if (!pickW) {
+                const availW = ownedW.filter((w) => !usedW.has(w.id));
+                availW.sort((a, b) => (b._gRarity - a._gRarity) || (getWeaponLevel(b.id) - getWeaponLevel(a.id)));
+                pickW = availW[0] || null;
+            }
+            if (pickW) usedW.add(pickW.id);
+            nextSq[idx] = { dollId: d.id, weaponId: pickW ? pickW.id : 0 };
+        });
+        state.squads[state.activeSquadIdx] = nextSq;
+        saveState();
+        renderSquad();
+        playSfx("gfl2");
+        notify(`⚡ Đã tự động xếp Đội ${state.activeSquadIdx + 1} mạnh nhất từ Kho đang sở hữu!`);
+    }
+
+    // === MODAL ĐỔI 5★ TỰ CHỌN (300 MẢNH HOẶC MỐC 260 STANDARD: 9 DOLL HOẶC 6 WEAPON) ===
+    function renderCore5Selector() {
+        const isFree260 = core5ClaimMode === "milestone260";
+        const isDollPick = isFree260 ? (m260Tab !== "weapon") : (core5ClaimMode === "cores_doll");
+        const avail260 = Math.floor(state.standardTotalPulls / 260) - state.standard260Claimed;
+
+        core5M260Tabs.style.display = isFree260 ? "inline-flex" : "none";
+        if (isFree260) {
+            core5M260Tabs.querySelectorAll("[data-m260-tab]").forEach((btn) => {
+                btn.classList.toggle("active", btn.dataset.m260Tab === m260Tab);
+            });
+            core5SubKicker.textContent = `MỐC STANDARD 260 LƯỢT · MIỄN PHÍ (CÒN ${Math.max(0, avail260)} LƯỢT CHỌN)`;
+            core5HeadTitle.textContent = isDollPick
+                ? `MỐC 260 — CHỌN 1 TRONG ${standardDolls5.length} STANDARD DOLL 5★`
+                : `MỐC 260 — CHỌN 1 TRONG ${standardWeapons5.length} STANDARD WEAPON 5★`;
+        } else if (isDollPick) {
+            core5SubKicker.textContent = `TRADING POST · 300 MẢNH / NHÂN VẬT (HIỆN CÓ: ${state.cores} MẢNH)`;
+            core5HeadTitle.textContent = "ĐỔI THẲNG 1 NHÂN VẬT 5★ TỰ CHỌN (300 MẢNH)";
+        } else {
+            core5SubKicker.textContent = `TRADING POST · 300 MẢNH / VŨ KHÍ (HIỆN CÓ: ${state.cores} MẢNH)`;
+            core5HeadTitle.textContent = "ĐỔI THẲNG 1 VŨ KHÍ 5★ TỰ CHỌN (300 MẢNH)";
+        }
+
+        const q = (core5Search.value || "").trim().toLowerCase();
+        const canClaim = isFree260 ? (avail260 > 0) : (state.cores >= 300);
+
+        if (isDollPick) {
+            const base = isFree260 ? standardDolls5 : dollPool5;
+            const list = base.filter((d) => !q || `${d.name} ${d.gfl1_name || ""} ${d.wclass}`.toLowerCase().includes(q));
+            list.sort((a, b) => ((state.ownedDolls[a.id] ? 1 : 0) - (state.ownedDolls[b.id] ? 1 : 0)) || a.name.localeCompare(b.name));
+            core5Grid.innerHTML = list.map((d) => {
+                const owned = state.ownedDolls[d.id] || 0;
+                return `
+                    <div class="sel5-card">
+                        <div class="sel5-img doll-tall"><img src="${esc(d.full_image_url || d.portrait_url)}" alt="${esc(d.name)}" loading="lazy" referrerpolicy="no-referrer"></div>
+                        <div class="sel5-name">${esc(d.name)}</div>
+                        <div style="font-family:var(--font-mono); font-size:9.5px; color:${owned ? "#34d399" : "#fbbf24"};">
+                            ${esc(d.game_version)} · ${esc(d.wclass)} · ${owned ? `${esc(formatDollLevel(d, true))} (x${owned})` : "Chưa có"}
+                        </div>
+                        <button type="button" class="sel5-claim" data-claim-doll="${esc(d.id)}" ${canClaim ? "" : "disabled"}>
+                            ${isFree260 ? (canClaim ? "Nhận miễn phí (Mốc 260)" : "Đã nhận hết") : (canClaim ? "Đổi ngay (300 Mảnh)" : "Cần 300 Mảnh")}
+                        </button>
+                    </div>
+                `;
+            }).join("");
+            return;
+        }
+
+        const baseW = isFree260 ? standardWeapons5 : weaponPool5;
+        const list = baseW.filter((w) => !q || `${w.display_title} ${w.tdoll_name || ""} ${w.universe || ""}`.toLowerCase().includes(q));
+        list.sort((a, b) => ((state.ownedWeapons[a.id] ? 1 : 0) - (state.ownedWeapons[b.id] ? 1 : 0)) || (a.id - b.id));
+        core5Grid.innerHTML = list.map((w) => {
+            const img = w.weapon_image_url || w.mod_cover_image_url || "";
+            const dk = isDarkImgStage(w, img) ? "dark" : "";
+            const owned = state.ownedWeapons[w.id] || 0;
+            return `
+                <div class="sel5-card">
+                    <div class="sel5-img ${dk}"><img src="${esc(img)}" alt="${esc(w.display_title)}" loading="lazy" referrerpolicy="no-referrer"></div>
+                    <div class="sel5-name">${esc(w.display_title)}</div>
+                    <div style="font-family:var(--font-mono); font-size:9.5px; color:${owned ? "#34d399" : "#fbbf24"};">
+                        ${esc(w.tdoll_name || UNIVERSE_LABELS[w.universe] || "5★")} · ${owned ? `R${getWeaponLevel(w.id)} (x${owned})` : "Chưa có"}
+                    </div>
+                    <button type="button" class="sel5-claim" data-claim-wid="${w.id}" ${canClaim ? "" : "disabled"}>
+                        ${isFree260 ? (canClaim ? "Nhận miễn phí (Mốc 260)" : "Đã nhận hết") : (canClaim ? "Đổi ngay (300 Mảnh)" : "Cần 300 Mảnh")}
+                    </button>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function openCore5Modal(mode) {
+        core5ClaimMode = mode;
+        if (mode === "milestone260") m260Tab = state.standardSubMode === "weapon" ? "weapon" : "doll";
+        core5Search.value = "";
+        renderCore5Selector();
+        core5Modal.classList.add("open");
+    }
+
+    // === EVENT LISTENERS ===
+    mainTabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const tab = btn.dataset.tab;
+            activeMainTab = tab;
+            mainTabBtns.forEach((b) => b.classList.toggle("active", b === btn));
+            if (armoryView) armoryView.classList.toggle("hidden", tab !== "armory");
+            if (gachaView) gachaView.classList.toggle("hidden", tab !== "gacha");
+            if (storyView) storyView.classList.toggle("hidden", tab !== "story");
+            if (tab !== "story") {
+                stopCueAudio(true);
+                if (sceneBgmOverride) sceneBgmOverride = null;
+            }
+            if (tab === "gacha") {
+                renderHud();
+                renderStageBanner();
+                if (activeGachaSub === "shop") renderTradingPost();
+                if (activeGachaSub === "prod") renderProduction();
+                if (activeGachaSub === "dex") renderDex();
+                if (activeGachaSub === "squad") renderSquad();
+                syncBgmUiAndAudio();
+            } else if (tab === "story") {
+                syncBgmUiAndAudio();
+                if (typeof window.__elmoOnStoryTabActivated === "function") window.__elmoOnStoryTabActivated();
+            } else {
+                syncBgmUiAndAudio();
+            }
+        });
+    });
+
+    if (gBgmToggleBtn) gBgmToggleBtn.addEventListener("click", toggleBgm);
+    if (gBgmVolume) gBgmVolume.addEventListener("input", () => setBgmVolumeFromPct(gBgmVolume.value));
+    if (armoryBgmToggleBtn) armoryBgmToggleBtn.addEventListener("click", toggleBgm);
+    if (armoryBgmPrevBtn) armoryBgmPrevBtn.addEventListener("click", () => stepArmoryTrack(-1));
+    if (armoryBgmNextBtn) armoryBgmNextBtn.addEventListener("click", () => stepArmoryTrack(1));
+    if (armoryBgmVolume) armoryBgmVolume.addEventListener("input", () => setBgmVolumeFromPct(armoryBgmVolume.value));
+    if (storyBgmToggleBtn) storyBgmToggleBtn.addEventListener("click", toggleBgm);
+    if (storyBgmPrevBtn) storyBgmPrevBtn.addEventListener("click", () => stepStoryTrack(-1));
+    if (storyBgmNextBtn) storyBgmNextBtn.addEventListener("click", () => stepStoryTrack(1));
+    if (storyBgmVolume) storyBgmVolume.addEventListener("input", () => setBgmVolumeFromPct(storyBgmVolume.value));
+
+    if (gRatesStrip) {
+        gRatesStrip.addEventListener("click", (e) => {
+            if (e.target.closest("#gBannerInfoBtn")) openBannerInfoModal();
+        });
+    }
+    if (closeBannerInfoBtn) closeBannerInfoBtn.addEventListener("click", () => bannerInfoModal.classList.remove("open"));
+    if (bannerInfoModal) bannerInfoModal.addEventListener("click", (e) => { if (e.target === bannerInfoModal) bannerInfoModal.classList.remove("open"); });
+
+    if (gBgmCycleBtn) {
+        gBgmCycleBtn.addEventListener("click", () => {
+            const order = ["shop_gacha", "gfl2", "gfl1"];
+            const nextIdx = (order.indexOf(gachaBgmPref) + 1) % order.length;
+            gachaBgmPref = order[nextIdx];
+            try { localStorage.setItem(BGM_PREF_KEY, gachaBgmPref); } catch (_) {}
+            syncBgmUiAndAudio();
+            notify(`Nhạc nền Gacha: ${BGM_LABELS[gachaBgmPref]}`);
+        });
+    }
+
+    if (gSaveCodeBtn) gSaveCodeBtn.addEventListener("click", openSaveCodeModal);
+    if (gHistoryBtn) gHistoryBtn.addEventListener("click", openHistoryModal);
+
+    gSubtabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            activeGachaSub = btn.dataset.gsub || "summon";
+            gSubtabBtns.forEach((b) => b.classList.toggle("active", b === btn));
+            gSubSummon.classList.toggle("hidden", activeGachaSub !== "summon");
+            gSubShop.classList.toggle("hidden", activeGachaSub !== "shop");
+            gSubProd.classList.toggle("hidden", activeGachaSub !== "prod");
+            gSubDex.classList.toggle("hidden", activeGachaSub !== "dex");
+            if (gSubSquad) gSubSquad.classList.toggle("hidden", activeGachaSub !== "squad");
+            if (activeGachaSub === "summon") {
+                if (state.selectedBanner === "griffin_legacy") state.cutsceneMode = "gfl1";
+                else if (state.selectedBanner !== "lunchbox") state.cutsceneMode = "gfl2";
+                renderPullButtons();
+            }
+            if (activeGachaSub === "shop") renderTradingPost();
+            if (activeGachaSub === "prod") {
+                state.cutsceneMode = "gfl1";
+                renderPullButtons();
+                renderProduction();
+            }
+            if (activeGachaSub === "dex") renderDex();
+            if (activeGachaSub === "squad") renderSquad();
+            syncBgmUiAndAudio();
+        });
+    });
+
+    function onSidebarBannerClick(e) {
+        const btn = e.target.closest(".g-ban-item");
+        if (!btn || isAnimating) return;
+        state.selectedBanner = btn.dataset.bannerId;
+        // Tự động khóa chế độ Video Cutscene khớp theo game của Banner (vẫn giữ nút chuyển tay cho người dùng)
+        if (state.selectedBanner === "griffin_legacy") {
+            state.cutsceneMode = "gfl1";
+        } else if (state.selectedBanner !== "lunchbox") {
+            state.cutsceneMode = "gfl2";
+        }
+        saveState();
+        renderHud();
+        renderStageBanner();
+        renderArenaIdle();
+        if (state.selectedBanner === "lunchbox") playLunchboxSfx("lb_beeps");
+        else if (state.selectedBanner === "griffin_legacy") playSfx("gfl1");
+        else playSfx("gfl2");
+    }
+    gSideCharList.addEventListener("click", onSidebarBannerClick);
+    gSideWeapList.addEventListener("click", onSidebarBannerClick);
+
+    if (gSeasonJumpSelect) {
+        gSeasonJumpSelect.addEventListener("change", () => {
+            if (isAnimating) return;
+            const val = gSeasonJumpSelect.value || "";
+            if (val.startsWith("banner:")) {
+                const bid = val.slice(7);
+                if (BANNERS.some((b) => b.id === bid)) {
+                    state.selectedBanner = bid;
+                    state.cutsceneMode = bid === "griffin_legacy" ? "gfl1" : "gfl2";
+                }
+            } else if (val.startsWith("rot:")) {
+                const idx = Number(val.slice(4)) || 0;
+                state.weekOffset = idx;
+                if (SEASON_BANNERS[state.selectedBanner] || state.selectedBanner === "lunchbox") {
+                    state.selectedBanner = "targeted_doll";
+                }
+                state.cutsceneMode = state.selectedBanner === "griffin_legacy" ? "gfl1" : "gfl2";
+            }
+            saveState();
+            renderHud();
+            renderStageBanner();
+            renderArenaIdle();
+            playSfx("gfl2");
+        });
+    }
+
+    gStdModeSwitch.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-std-mode]");
+        if (!btn || isAnimating) return;
+        state.standardSubMode = btn.dataset.stdMode === "weapon" ? "weapon" : "doll";
+        if (state.standardSubMode === "doll") state.cutsceneMode = "gfl2";
+        saveState();
+        renderHud();
+        renderStageBanner();
+        renderArenaIdle();
+        playSfx("gfl2");
+    });
+
+    if (gGfl1CurrSwitch) {
+        gGfl1CurrSwitch.addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-gfl1-curr]");
+            if (!btn || isAnimating) return;
+            state.gfl1Currency = btn.dataset.gfl1Curr === "standard" ? "standard" : "targeted";
+            saveState();
+            renderHud();
+            renderStageBanner();
+            playSfx("gfl1");
+            notify(state.gfl1Currency === "standard" ? "Griffin Legacy: Đã chuyển sang dùng Vé Thường!" : "Griffin Legacy: Đã chuyển sang dùng Vé Giới Hạn!");
+        });
+    }
+
+    gNextWeekBtn.addEventListener("click", () => {
+        state.weekOffset += 1; saveState(); renderHud(); renderStageBanner(); playSfx("gfl1");
+    });
+    gResetWeekBtn.addEventListener("click", () => {
+        state.weekOffset = 0; saveState(); renderHud(); renderStageBanner();
+    });
+
+    gFeaturedShowcase.addEventListener("click", (e) => {
+        const infoDollBtn = e.target.closest("[data-open-doll]");
+        if (infoDollBtn) {
+            e.stopPropagation();
+            openDollDossierModal(infoDollBtn.dataset.openDoll);
+            return;
+        }
+        const infoWeapBtn = e.target.closest("[data-open-wid]");
+        if (infoWeapBtn) {
+            e.stopPropagation();
+            const wid = Number(infoWeapBtn.dataset.openWid);
+            if (wid && typeof window.__elmoOpenWeaponById === "function") window.__elmoOpenWeaponById(wid, true, true);
+            return;
+        }
+        const dollCard = e.target.closest("[data-hero-doll]");
+        if (dollCard) {
+            const did = dollCard.dataset.heroDoll;
+            if (dollCard.dataset.selectable === "1") {
+                if (state.selectedBanner === "targeted_doll") state.targetedDollTargetId = did;
+                else if (state.selectedBanner === "selective_doll") state.selectiveTargetId = did;
+                else if (state.selectedBanner === "griffin_legacy") state.gfl1TargetId = did;
+                saveState();
+                renderHud();
+                renderStageBanner();
+                playSfx(state.selectedBanner === "griffin_legacy" ? "gfl1" : "gfl2");
+                const d = dollById[did];
+                if (d) notify(`🎯 Đã khóa mục tiêu Rate-Up 50/50: ${d.name}`);
+            } else {
+                openDollDossierModal(did);
+            }
+            return;
+        }
+        const wCard = e.target.closest("[data-hero-wid]");
+        if (wCard) {
+            const wid = Number(wCard.dataset.heroWid);
+            if (wCard.dataset.selectableW === "1") {
+                if (state.selectedBanner === "targeted_weapon") state.targetedWeaponTargetId = wid;
+                else if (state.selectedBanner === "era_weapon") state.eraWeaponTargetId = wid;
+                else if (SEASON_BANNERS[state.selectedBanner]) state.seasonWeaponTargetId = wid;
+                saveState();
+                renderHud();
+                renderStageBanner();
+                playSfx("gfl2");
+                const fw = weaponById[wid];
+                if (fw) notify(`🎯 Đã khóa mục tiêu Trấn Phái 75/25: ${fw.display_title}`);
+            } else if (wid && typeof window.__elmoOpenWeaponById === "function") {
+                window.__elmoOpenWeaponById(wid, true, true);
+            }
+        }
+    });
+
+    modeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            if (isAnimating) return;
+            const cPol = getBannerCutscenePolicy();
+            if (cPol.locked) return;
+            state.cutsceneMode = btn.dataset.mode;
+            saveState();
+            renderPullButtons();
+        });
+    });
+
+    gPullButtons.addEventListener("click", (e) => {
+        if (e.target.closest("#btnOpenLunchbox")) runLunchboxPull();
+        else if (e.target.closest("#btnPodX1")) runVideoPull(1);
+        else if (e.target.closest("#btnPodX10")) runVideoPull(10);
+    });
+
+    let maylingVoiceIdx = 0;
+    const MAYLING_TICKET_VOICES = [
+        { url: "assets/sfx/mayling_bonus.mp3", msg: "Mayling: 'Nghỉ phép hay tiền thưởng đây Chỉ huy? Ơ, không có cả hai à... Thôi cầm +10/+10 vé đi, đừng để Groza biết nhé!'" },
+        { url: "assets/sfx/mayling_overtime.mp3", msg: "Mayling: 'Tính đến hôm nay là 187 ngày tăng ca liên tiếp rồi... Đây +10 Vé Giới Hạn & +10 Vé Thường cho Chỉ huy đó!'" },
+        { url: "assets/sfx/mayling_done.mp3", msg: "Mayling: 'Vừa tưởng xong việc tan ca đúng giờ thì Chỉ huy lại sang ứng +10/+10 vé!! Hảảả?! Đùa nhau đấy à!!'" },
+    ];
+    gMaylingBtn.addEventListener("click", () => {
+        if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+        state.targetedTickets += 10;
+        state.standardTickets += 10;
+        saveState();
+        renderHud();
+        const clip = MAYLING_TICKET_VOICES[maylingVoiceIdx % MAYLING_TICKET_VOICES.length];
+        maylingVoiceIdx += 1;
+        if (typeof window.__elmoPlayTdollVoice === "function") {
+            window.__elmoPlayTdollVoice(clip.url, null, null);
+        } else {
+            playSfx("gfl2");
+        }
+        notify(clip.msg);
+        if (window.__elmoAch) window.__elmoAch.record("mayling_beg");
+    });
+
+    gDismantleBtn.addEventListener("click", () => {
+        const { itemsCount, coreGain, dummyCoreGain } = calcTrashDismantleStats();
+        if (!itemsCount) return;
+        FO4_POOL.forEach((t) => { state.trashStock[t.id] = 0; });
+        state.cores += coreGain;
+        state.dummyCores += dummyCoreGain;
+        saveState();
+        if (window.__elmoAch) window.__elmoAch.record("dismantle", itemsCount);
+        renderHud();
+        if (activeGachaSub === "shop") renderTradingPost();
+        if (activeGachaSub === "prod") renderProduction();
+        if (activeGachaSub === "dex") renderDex();
+        playSfx("fo2");
+        notify(`Đã rã ${itemsCount} món phế liệu FO4 ➔ +${coreGain} Mảnh & +${dummyCoreGain} Dummy Core GFL1!`);
+    });
+
+    function playLunchboxCardFlipWithHit(rarity, volScale = 1.0) {
+        const r = Number(rarity || 1);
+        playLunchboxSfx("lb_card_flip", volScale);
+        const hitKey = r >= 5 ? "lb_card_hit_5" : (r === 4 ? "lb_card_hit_4" : "lb_card_hit_1");
+        setTimeout(() => playLunchboxSfx(hitKey, volScale), 165);
+    }
+
+    gUnboxArena.addEventListener("click", (e) => {
+        if (e.target.closest("#idleLunchboxProp") || e.target.closest("#btnRepeatLunchbox")) { runLunchboxPull(); return; }
+        if (e.target.closest("#btnRepeatX1")) { runVideoPull(1); return; }
+        if (e.target.closest("#btnRepeatX10")) { runVideoPull(10); return; }
+
+        const flipAll = e.target.closest("#btnFlipAll");
+        if (flipAll) {
+            const unflipped = Array.from(gUnboxArena.querySelectorAll(".gacha-card-slot:not(.flipped)"));
+            unflipped.forEach((slot, i) => {
+                setTimeout(() => {
+                    if (!slot.classList.contains("flipped")) {
+                        slot.classList.add("flipped");
+                        const r = Number(slot.dataset.rarity || 1);
+                        playLunchboxCardFlipWithHit(r, i === unflipped.length - 1 ? 1.0 : 0.85);
+                    }
+                }, i * 140);
+            });
+            flipAll.disabled = true;
+            return;
+        }
+
+        const slot = e.target.closest(".gacha-card-slot");
+        if (!slot) return;
+        if (!slot.classList.contains("flipped")) {
+            slot.classList.add("flipped");
+            const r = Number(slot.dataset.rarity || 1);
+            playLunchboxCardFlipWithHit(r, 1.0);
+            return;
+        }
+        const did = slot.dataset.openDoll;
+        if (did && dollById[did]) {
+            const d = dollById[did];
+            if (d.voice_url) showDollVoiceSpotlight(d, true);
+            else openDollDossierModal(did);
+            return;
+        }
+        const wid = Number(slot.dataset.openWid || 0);
+        if (wid && typeof window.__elmoOpenWeaponById === "function") {
+            window.__elmoOpenWeaponById(wid, true, true);
+            return;
+        }
+        const tid = slot.dataset.openTrash;
+        if (tid) openTrashDossierModal(tid);
+    });
+
+    // Trading Post events
+    tpResetDayBtn.addEventListener("click", () => {
+        checkDailyRollover(true);
+        renderHud();
+        renderTradingPost();
+        playLunchboxSfx("lb_collect");
+        notify("Đã reset ngày: Làm mới Daily Shop & +10 Vé Giới Hạn, +10 Vé Thường, +2 Lunchbox!");
+    });
+    tpDailyGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-tp-daily]");
+        if (!btn || btn.disabled) return;
+        const key = btn.dataset.tpDaily;
+        const map = {
+            targeted50: { cost: 15, limit: 5, label: "+1 Vé Giới Hạn", sfx: "gfl2", fn: () => { state.targetedTickets += 1; } },
+            standard50: { cost: 10, limit: 5, label: "+1 Vé Thường", sfx: "gfl2", fn: () => { state.standardTickets += 1; } },
+            lunchbox50: { cost: 25, limit: 2, label: "+1 Hộp Lunchbox", sfx: "lb_collect", fn: () => { state.lunchboxes += 1; } },
+            dummyCore50: { cost: 6, limit: 5, label: "+15 Dummy Core GFL1", sfx: "gfl1", fn: () => { state.dummyCores += 15; } },
+        };
+        const cfg = map[key];
+        const bought = state.dailyShopBought[key] || 0;
+        if (!cfg || bought >= cfg.limit || state.cores < cfg.cost) return;
+        state.cores -= cfg.cost;
+        state.dailyShopBought[key] = bought + 1;
+        cfg.fn();
+        saveState(); renderHud(); renderTradingPost();
+        if (window.__elmoAch) window.__elmoAch.record("shop_buy");
+        if (cfg.sfx === "lb_collect") playLunchboxSfx("lb_collect");
+        else playSfx(cfg.sfx);
+        notify(`Trading Post: Đổi thành công ${cfg.label} (-${cfg.cost} Mảnh)!`);
+    });
+    tpPermGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-tp-perm]");
+        if (!btn || btn.disabled) return;
+        const key = btn.dataset.tpPerm;
+        if (key === "perm_doll5") { openCore5Modal("cores_doll"); return; }
+        if (key === "perm_weap5") { openCore5Modal("cores_weapon"); return; }
+        if (key === "perm_ring" && state.cores >= 150) {
+            state.cores -= 150; state.covenantRings = (state.covenantRings || 0) + 1;
+            saveState(); renderHud(); renderTradingPost(); playLunchboxSfx("lb_collect");
+            if (window.__elmoAch) window.__elmoAch.record("shop_buy");
+            notify(`💍 Đã đổi 150 Mảnh lấy +1 Nhẫn Thệ Ước! (Hiện có: ${state.covenantRings} nhẫn)`);
+        } else if (key === "perm_targeted" && state.cores >= 30) {
+            state.cores -= 30; state.targetedTickets += 1; saveState(); renderHud(); renderTradingPost(); playSfx("gfl2");
+            if (window.__elmoAch) window.__elmoAch.record("shop_buy");
+            notify("Đã đổi 30 Mảnh lấy +1 Vé Giới Hạn!");
+        } else if (key === "perm_standard" && state.cores >= 20) {
+            state.cores -= 20; state.standardTickets += 1; saveState(); renderHud(); renderTradingPost(); playSfx("gfl2");
+            if (window.__elmoAch) window.__elmoAch.record("shop_buy");
+            notify("Đã đổi 20 Mảnh lấy +1 Vé Thường!");
+        }
+    });
+
+    // Production GFL1 events
+    [prodInMP, prodInAM, prodInRA, prodInPA].forEach((el) => el.addEventListener("input", updateProdForecast));
+    prodRecipeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const [mp, am, ra, pa] = (btn.dataset.recipe || "404,404,404,230").split(",");
+            prodInMP.value = mp; prodInAM.value = am; prodInRA.value = ra; prodInPA.value = pa;
+            updateProdForecast();
+            playSfx("gfl1");
+        });
+    });
+    prodStartBtn.addEventListener("click", startGfl1Production);
+    if (prodBuyCoreBtn) {
+        prodBuyCoreBtn.addEventListener("click", () => {
+            if (state.cores < 8) { notify("Cần 8 Mảnh Tái Cấu Trúc để đổi +15 Dummy Core!"); return; }
+            state.cores -= 8;
+            state.dummyCores += 15;
+            saveState(); renderHud(); renderProduction();
+            if (window.__elmoAch) window.__elmoAch.record("shop_buy");
+            if (activeGachaSub === "shop") renderTradingPost();
+            playSfx("gfl1");
+            notify("Xưởng GFL1: Đã đổi 8 Mảnh lấy +15 Dummy Core!");
+        });
+    }
+    prodRefillBtn.addEventListener("click", () => {
+        state.prodRes.mp += 5000; state.prodRes.am += 5000; state.prodRes.ra += 5000; state.prodRes.pa += 5000;
+        saveState(); renderProduction(); playSfx("gfl1");
+        notify("Hậu cần Griffin đã tiếp tế +5000 mỗi loại tài nguyên xưởng!");
+    });
+    prodQuickAllBtn.addEventListener("click", () => {
+        const idxs = state.prodBays.map((b, i) => (b ? i : -1)).filter((i) => i >= 0);
+        finishProdBays(idxs);
+    });
+    prodBaysGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-bay-finish]");
+        if (!btn) return;
+        finishProdBays([Number(btn.dataset.bayFinish)]);
+    });
+
+    // Core 5★ Selector events
+    closeCore5Btn.addEventListener("click", () => core5Modal.classList.remove("open"));
+    core5Modal.addEventListener("click", (e) => { if (e.target === core5Modal) core5Modal.classList.remove("open"); });
+    core5Search.addEventListener("input", renderCore5Selector);
+    core5M260Tabs.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-m260-tab]");
+        if (!btn) return;
+        m260Tab = btn.dataset.m260Tab === "weapon" ? "weapon" : "doll";
+        renderCore5Selector();
+    });
+    core5Grid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".sel5-claim");
+        if (!btn || btn.disabled) return;
+        if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+        const claimDoll = btn.dataset.claimDoll;
+        const claimWid = Number(btn.dataset.claimWid || 0);
+        if (core5ClaimMode === "milestone260") {
+            const avail = Math.floor(state.standardTotalPulls / 260) - state.standard260Claimed;
+            if (avail <= 0) return;
+            state.standard260Claimed += 1;
+        } else {
+            if (state.cores < 300) return;
+            state.cores -= 300;
+            if (window.__elmoAch) window.__elmoAch.record("shop_buy");
+        }
+        let rev = null;
+        if (claimDoll && dollById[claimDoll]) {
+            rev = grantDoll(dollById[claimDoll], true, false);
+        } else if (claimWid && weaponById[claimWid]) {
+            rev = grantWeapon(weaponById[claimWid], 5, true, false);
+        }
+        if (rev) recordPullHistory(core5ClaimMode === "milestone260" ? "Mốc 260 Standard" : "Trading Post 300 Mảnh", rev, "Tự Chọn 5★");
+        saveState(); renderHud(); renderStageBanner();
+        if (activeGachaSub === "shop") renderTradingPost();
+        if (activeGachaSub === "dex") renderDex();
+        core5Modal.classList.remove("open");
+        if (rev) openFirstRevealShowcase([rev], () => {});
+    });
+
+    // History Modal events
+    closeHistoryBtn.addEventListener("click", () => historyModal.classList.remove("open"));
+    historyModal.addEventListener("click", (e) => { if (e.target === historyModal) historyModal.classList.remove("open"); });
+    histFilterBtns.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-histf]");
+        if (!btn) return;
+        activeHistFilter = btn.dataset.histf || "all";
+        histFilterBtns.querySelectorAll("[data-histf]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderHistoryModal();
+    });
+
+    // Save Code Modal events
+    closeSaveCodeBtn.addEventListener("click", () => saveCodeModal.classList.remove("open"));
+    saveCodeModal.addEventListener("click", (e) => { if (e.target === saveCodeModal) saveCodeModal.classList.remove("open"); });
+    btnCopySaveCode.addEventListener("click", () => {
+        if (window.__elmoAch) window.__elmoAch.record("save_export");
+        const val = saveCodeExport.value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(
+                () => notify("Đã copy Save Code vào Clipboard!"),
+                () => { saveCodeExport.select(); document.execCommand("copy"); notify("Đã copy Save Code!"); }
+            );
+        } else {
+            saveCodeExport.select();
+            document.execCommand("copy");
+            notify("Đã copy Save Code!");
+        }
+    });
+    btnImportSaveCode.addEventListener("click", () => {
+        try {
+            const loaded = decodeSaveCode(saveCodeImport.value);
+            const achImp = loaded._achImport || null;
+            delete loaded._achImport;
+            state = loaded;
+            if (achImp && window.__elmoAch && typeof window.__elmoAch.importData === "function") {
+                window.__elmoAch.importData(achImp);
+            }
+            saveState();
+            renderHud();
+            renderStageBanner();
+            renderArenaIdle();
+            renderTradingPost();
+            renderProduction();
+            renderDex();
+            renderSquad();
+            if (typeof window.__elmoRefreshLnLobby === "function") window.__elmoRefreshLnLobby();
+            saveCodeModal.classList.remove("open");
+            playSfx("gfl2");
+            notify(`Đã nạp Save Code thành công! (Tổng quay: ${state.totalPulls} · Vé Giới Hạn: ${state.targetedTickets} · Mảnh: ${state.cores})`);
+        } catch (err) {
+            notify(`Lỗi nạp Save Code: ${err && err.message ? err.message : "Chuỗi mã không hợp lệ!"}`);
+        }
+    });
+
+    if (btnInitSoftReset) btnInitSoftReset.addEventListener("click", () => openResetConfirmStep("soft"));
+    if (btnInitHardReset) btnInitHardReset.addEventListener("click", () => openResetConfirmStep("hard"));
+    if (btnCancelReset) btnCancelReset.addEventListener("click", () => {
+        pendingResetMode = null;
+        if (saveResetConfirmBox) saveResetConfirmBox.classList.remove("open");
+    });
+    if (btnCopyRescueCode && saveResetRescueCode) {
+        btnCopyRescueCode.addEventListener("click", () => {
+            if (window.__elmoAch) window.__elmoAch.record("save_export");
+            const val = saveResetRescueCode.value;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(val).then(
+                    () => notify("📋 Đã copy Chuỗi Save Code Cứu Hộ vào Clipboard!"),
+                    () => { saveResetRescueCode.select(); document.execCommand("copy"); notify("📋 Đã copy Mã Cứu Hộ!"); }
+                );
+            } else {
+                saveResetRescueCode.select(); document.execCommand("copy"); notify("📋 Đã copy Mã Cứu Hộ!");
+            }
+        });
+    }
+    if (btnConfirmResetFinal) btnConfirmResetFinal.addEventListener("click", executeGachaReset);
+
+    // Squad Builder events
+    if (squadPresetTabs) {
+        squadPresetTabs.addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-squad-idx]");
+            if (!btn) return;
+            state.activeSquadIdx = Math.max(0, Math.min(2, Number(btn.dataset.squadIdx) || 0));
+            selected3dSlotIdx = -1;
+            saveState();
+            renderSquad();
+            playSfx("gfl2");
+        });
+    }
+    if (btnSquadAutoFill) btnSquadAutoFill.addEventListener("click", autoFillBestSquad);
+    if (btnSquadClear) {
+        btnSquadClear.addEventListener("click", () => {
+            state.squads[state.activeSquadIdx] = makeEmptySquad();
+            selected3dSlotIdx = -1;
+            saveState();
+            renderSquad();
+            notify(`🧹 Đã xóa trống Đội ${state.activeSquadIdx + 1}.`);
+        });
+    }
+    if (squadBgPicker) {
+        squadBgPicker.addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-squad-bg]");
+            if (!btn) return;
+            const bgId = btn.dataset.squadBg;
+            if (!SQUAD_STAGE_BGS.some((b) => b.id === bgId)) return;
+            state.squadStageBg = bgId;
+            try { localStorage.setItem(SQUAD_BG_STORAGE_KEY, bgId); } catch (_) {}
+            saveState();
+            renderSquadBgPicker();
+            playSfx("gfl2");
+        });
+    }
+    if (squad3dBoard) {
+        // HTML5 Drag & Drop mượt mà trên 16 ô 4×4
+        squad3dBoard.addEventListener("dragstart", (e) => {
+            const unit = e.target.closest(".squad-3d-unit[data-unit-slot]");
+            if (!unit) return;
+            dragged3dSlotIdx = Number(unit.dataset.unitSlot);
+            if (e.dataTransfer) {
+                e.dataTransfer.effectAllowed = "move";
+                e.dataTransfer.setData("text/plain", String(dragged3dSlotIdx));
+            }
+        });
+        squad3dBoard.addEventListener("dragover", (e) => {
+            const cell = e.target.closest(".squad-3d-cell[data-cell-r]");
+            if (!cell || dragged3dSlotIdx < 0) return;
+            e.preventDefault();
+            if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+            squad3dBoard.querySelectorAll(".squad-3d-cell.drop-hover").forEach((c) => { if (c !== cell) c.classList.remove("drop-hover"); });
+            cell.classList.add("drop-hover");
+        });
+        squad3dBoard.addEventListener("dragleave", (e) => {
+            const cell = e.target.closest(".squad-3d-cell");
+            if (cell) cell.classList.remove("drop-hover");
+        });
+        squad3dBoard.addEventListener("drop", (e) => {
+            const cell = e.target.closest(".squad-3d-cell[data-cell-r]");
+            if (!cell) return;
+            e.preventDefault();
+            cell.classList.remove("drop-hover");
+            const slotIdx = dragged3dSlotIdx >= 0 ? dragged3dSlotIdx : Number(e.dataTransfer ? e.dataTransfer.getData("text/plain") : -1);
+            dragged3dSlotIdx = -1;
+            if (slotIdx >= 0) {
+                moveSquad3dUnit(slotIdx, Number(cell.dataset.cellR), Number(cell.dataset.cellC));
+            }
+        });
+        squad3dBoard.addEventListener("dragend", () => {
+            dragged3dSlotIdx = -1;
+            squad3dBoard.querySelectorAll(".squad-3d-cell.drop-hover").forEach((c) => c.classList.remove("drop-hover"));
+        });
+        // Bấm chọn Chibi -> Bấm ô trống (hoặc ô khác) để di chuyển/hoán đổi; bấm lại cùng Chibi -> nghe Greeting!
+        squad3dBoard.addEventListener("click", (e) => {
+            const cell = e.target.closest(".squad-3d-cell[data-cell-r]");
+            if (!cell) return;
+            const unit = cell.querySelector(".squad-3d-unit[data-unit-slot]");
+            const r = Number(cell.dataset.cellR);
+            const c = Number(cell.dataset.cellC);
+            if (selected3dSlotIdx >= 0) {
+                if (unit && Number(unit.dataset.unitSlot) === selected3dSlotIdx) {
+                    playSquad3dChibiGreeting(selected3dSlotIdx, unit);
+                    selected3dSlotIdx = -1;
+                    cell.classList.remove("selected-cell");
+                    unit.classList.remove("selected");
+                    return;
+                }
+                moveSquad3dUnit(selected3dSlotIdx, r, c);
+                return;
+            }
+            if (unit) {
+                selected3dSlotIdx = Number(unit.dataset.unitSlot);
+                renderSquad3dStage();
+                const freshUnit = squad3dBoard.querySelector(`.squad-3d-unit[data-unit-slot="${selected3dSlotIdx}"]`);
+                playSquad3dChibiGreeting(selected3dSlotIdx, freshUnit);
+            }
+        });
+        // Bấm đúp Chibi -> nhảy cẫng & phát giọng Greeting ngay!
+        squad3dBoard.addEventListener("dblclick", (e) => {
+            const unit = e.target.closest(".squad-3d-unit[data-unit-slot]");
+            if (!unit) return;
+            e.preventDefault();
+            selected3dSlotIdx = -1;
+            playSquad3dChibiGreeting(Number(unit.dataset.unitSlot), unit);
+        });
+    }
+    if (squadSlotsGrid) {
+        squadSlotsGrid.addEventListener("click", (e) => {
+            const clr = e.target.closest("[data-clear-slot]");
+            if (clr && !clr.disabled) {
+                const idx = Number(clr.dataset.clearSlot);
+                state.squads[state.activeSquadIdx][idx] = { dollId: "", weaponId: 0 };
+                saveState();
+                renderSquad();
+                return;
+            }
+            const pd = e.target.closest("[data-pick-doll]");
+            if (pd) { openSquadPicker("doll", Number(pd.dataset.pickDoll)); return; }
+            const pw = e.target.closest("[data-pick-weap]");
+            if (pw && !pw.disabled) { openSquadPicker("weapon", Number(pw.dataset.pickWeap)); }
+        });
+    }
+    if (closeSquadPickerBtn) closeSquadPickerBtn.addEventListener("click", () => squadPickerModal.classList.remove("open"));
+    if (squadPickerModal) squadPickerModal.addEventListener("click", (e) => { if (e.target === squadPickerModal) squadPickerModal.classList.remove("open"); });
+    if (squadPickerSearch) squadPickerSearch.addEventListener("input", renderSquadPicker);
+    if (squadPickerGrid) {
+        squadPickerGrid.addEventListener("click", (e) => {
+            if (!squadPickerCtx) return;
+            const { slotIdx } = squadPickerCtx;
+            const pd = e.target.closest("[data-sq-pick-doll]");
+            if (pd && !pd.disabled) {
+                state.squads[state.activeSquadIdx][slotIdx].dollId = pd.dataset.sqPickDoll;
+                saveState();
+                squadPickerModal.classList.remove("open");
+                renderSquad();
+                playSfx("gfl2");
+                return;
+            }
+            const pw = e.target.closest("[data-sq-pick-weap]");
+            if (pw && !pw.disabled) {
+                state.squads[state.activeSquadIdx][slotIdx].weaponId = Number(pw.dataset.sqPickWeap);
+                saveState();
+                squadPickerModal.classList.remove("open");
+                renderSquad();
+                const d = dollById[state.squads[state.activeSquadIdx][slotIdx].dollId];
+                const w = weaponById[Number(pw.dataset.sqPickWeap)];
+                if (isSignatureMatch(d, w)) {
+                    playLunchboxSfx("lb_collect");
+                    notify(`★ SIGNATURE SYNC KÍCH HOẠT! ${d.name} × ${w.display_title} (+25% POWER)!`);
+                } else {
+                    playSfx("gfl2");
+                }
+            }
+        });
+    }
+
+    // Dex events
+    dexFilterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            dexFilterBtns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeDexFilter = btn.dataset.dexf || "dolls";
+            renderDex();
+        });
+    });
+    dexSearchInput.addEventListener("input", renderDex);
+    dexGrid.addEventListener("click", (e) => {
+        const card = e.target.closest(".dex-card");
+        if (!card) return;
+        if (card.dataset.dexDoll) { openDollDossierModal(card.dataset.dexDoll); return; }
+        const wid = Number(card.dataset.dexWid || 0);
+        if (wid && typeof window.__elmoOpenWeaponById === "function") { window.__elmoOpenWeaponById(wid, true, true); return; }
+        if (card.dataset.dexTrash) openTrashDossierModal(card.dataset.dexTrash);
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            if (gachaVideoOverlay.classList.contains("open") && activeVideoDoneFn) { activeVideoDoneFn(); return; }
+            if (firstRevealOverlay.classList.contains("open")) { closeShowcase(); return; }
+            if (roastModal.classList.contains("open")) roastModal.classList.remove("open");
+            if (dollModal.classList.contains("open")) {
+                if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
+                dollModal.classList.remove("open");
+            }
+            if (core5Modal.classList.contains("open")) core5Modal.classList.remove("open");
+            if (historyModal.classList.contains("open")) historyModal.classList.remove("open");
+            if (saveCodeModal.classList.contains("open")) saveCodeModal.classList.remove("open");
+            if (squadPickerModal && squadPickerModal.classList.contains("open")) squadPickerModal.classList.remove("open");
+            if (bannerInfoModal && bannerInfoModal.classList.contains("open")) bannerInfoModal.classList.remove("open");
+        }
+    });
+
+    // Bridge cho mô-đun 100 Thành Tựu Đa Vũ Trụ (assets/data/elmo_achievements.js)
+    window.__elmoGetGachaAchSnapshot = function () {
+        const ownedDolls = state.ownedDolls || {};
+        const ownedDollCount = Object.keys(ownedDolls).filter((k) => ownedDolls[k] > 0).length;
+        const XOVER_UNIS = new Set(["metro", "mgsv", "tlou", "rust", "gits", "psychopass"]);
+        let ownedCrossoverWeapons = 0;
+        Object.keys(state.ownedWeapons || {}).forEach((wid) => {
+            if (state.ownedWeapons[wid] > 0) {
+                const w = weaponById[Number(wid)];
+                if (w && XOVER_UNIS.has(String(w.universe || "").toLowerCase())) ownedCrossoverWeapons += 1;
+            }
+        });
+        const ls = state.luckStats || {};
+        const pities = Array.isArray(ls.star5Pities) ? ls.star5Pities : [];
+        const star5Count = Math.max(pities.length, (state.pullHistory || []).filter((x) => x.rarity === 5).length);
+        const minPity = pities.length ? Math.min(...pities) : 0;
+        const maxPity = pities.length ? Math.max(...pities) : 0;
+        let maxGfl2Lvl = 0, maxGfl1Lvl = 1, maxWeaponLvl = 1;
+        DOLL_ROSTER.forEach((d) => {
+            if (!(ownedDolls[d.id] > 0)) return;
+            const lv = getDollLevel(d);
+            const tp = getDollUpgType(d);
+            if (tp === "gfl2") maxGfl2Lvl = Math.max(maxGfl2Lvl, lv);
+            else if (tp === "gfl1") maxGfl1Lvl = Math.max(maxGfl1Lvl, lv);
+        });
+        Object.keys(state.ownedWeapons || {}).forEach((wid) => {
+            if (state.ownedWeapons[wid] > 0) maxWeaponLvl = Math.max(maxWeaponLvl, getWeaponLevel(Number(wid)));
+        });
+        const oathCount = Object.keys(state.oaths || {}).length;
+        let bestSquadFilled = 0, bestSquadSync = 0, bestSquadPower = 0, fullSquadPresets = 0;
+        (state.squads || []).forEach((sq) => {
+            if (!Array.isArray(sq)) return;
+            let filled = 0, sync = 0, pow = 0;
+            sq.forEach((sl) => {
+                if (sl && sl.dollId) filled += 1;
+                const st = calcSquadSlotStats(sl);
+                if (st.sigSync) sync += 1;
+                pow += st.power;
+            });
+            if (filled >= 4) fullSquadPresets += 1;
+            bestSquadFilled = Math.max(bestSquadFilled, filled);
+            bestSquadSync = Math.max(bestSquadSync, sync);
+            bestSquadPower = Math.max(bestSquadPower, pow);
+        });
+        return {
+            ownedDolls,
+            ownedDollCount,
+            ownedCrossoverWeapons,
+            totalPulls: Number(state.totalPulls || 0),
+            star5Count,
+            minPity,
+            maxPity,
+            losses5050: Number(ls.losses5050 || 0),
+            standard260Claimed: Number(state.standard260Claimed || 0),
+            maxGfl2Lvl,
+            maxGfl1Lvl,
+            maxWeaponLvl,
+            oathCount,
+            lnClaimed: Object.assign({}, state.lnClaimedChapters || {}),
+            bestSquadFilled,
+            bestSquadSync,
+            bestSquadPower,
+            fullSquadPresets,
+        };
+    };
+    window.__elmoGrantAchReward = function (rew) {
+        if (!rew || typeof rew !== "object") return;
+        if (rew.targeted) state.targetedTickets += Number(rew.targeted) || 0;
+        if (rew.standard) state.standardTickets += Number(rew.standard) || 0;
+        if (rew.lunchbox) state.lunchboxes += Number(rew.lunchbox) || 0;
+        if (rew.cores) state.cores += Number(rew.cores) || 0;
+        if (rew.dummyCores) state.dummyCores += Number(rew.dummyCores) || 0;
+        if (rew.rings) state.covenantRings = (state.covenantRings || 0) + (Number(rew.rings) || 0);
+        saveState();
+        renderHud();
+        if (activeGachaSub === "shop") renderTradingPost();
+        if (activeGachaSub === "prod") renderProduction();
+        if (activeGachaSub === "squad") renderSquad();
+    };
+
+    // Bridge thưởng hoàn thành Chương Chính Truyện Light Novel (lưu luôn vào localStorage & Save Code)
+    window.__elmoGetClaimedChapters = function () {
+        return Object.assign({}, state.lnClaimedChapters || {});
+    };
+    window.__elmoGrantChapterReward = function (chapNum, chapTitle) {
+        const key = String(chapNum);
+        if (!state.lnClaimedChapters || typeof state.lnClaimedChapters !== "object") {
+            state.lnClaimedChapters = {};
+        }
+        if (state.lnClaimedChapters[key]) {
+            return { granted: false, alreadyClaimed: true };
+        }
+        state.lnClaimedChapters[key] = true;
+        state.targetedTickets += 10;
+        state.lunchboxes += 1;
+        saveState();
+        renderHud();
+        if (activeGachaSub === "shop") renderTradingPost();
+        playLunchboxSfx("lb_collect");
+        const titlePart = chapTitle ? ` — ${chapTitle}` : "";
+        notify(`🏆 Hoàn thành Chương ${key}${titlePart}! Thưởng nóng: +10 Vé Giới Hạn & +1 Vault-Tec Lunchbox!`);
+        return { granted: true, alreadyClaimed: false, targetedTickets: state.targetedTickets, lunchboxes: state.lunchboxes };
+    };
+
+    // Khởi tạo ban đầu
+    renderHud();
+    renderStageBanner();
+    renderArenaIdle();
+    renderProduction();
+    if (typeof window.__elmoSyncOwnedFilterCount === "function") window.__elmoSyncOwnedFilterCount();
+    if (dailyClaimedNow) {
+        setTimeout(() => {
+            playLunchboxSfx("lb_collect");
+            notify("Điểm danh ngày: +10 Vé Giới Hạn · +10 Vé Thường · +2 Hộp Vault-Tec Lunchbox!");
+        }, 450);
+    }
+})();
