@@ -443,5 +443,722 @@
   },
   "gfl1_vp70": {
     "vi": "Theo kết quả quét của tôi, chương trình vận hành của ngài khá ổn định và tỷ lệ phát sinh lỗi thấp. Ngài là ứng viên phù hợp nhất để làm Chỉ huy của tôi."
+  },
+  "_greetings_by_doll_id": {
+    "gfl2_alva": {
+      "en": "Give your orders, Commander. DEFY will not let you down.",
+      "vi": "Hãy ra lệnh đi, Chỉ huy. Biệt đội DEFY sẽ không làm ngài thất vọng đâu.",
+      "voice": "Alva_Daily01_JP.ogg"
+    },
+    "gfl2_asteria": {
+      "en": "Commander, are today's operations prepared? I'm available on standby.",
+      "vi": "Chỉ huy, kế hoạch tác chiến hôm nay đã sẵn sàng chưa? Tôi đang trong trạng thái chờ lệnh.",
+      "voice": "AR15_HELLO_JP.ogg"
+    },
+    "doll_balthilde": {
+      "en": "...Keep smiling, don't glare, keep smiling... What the heck, do I still look like I'm mean-mugging everyone? ...Hmph,you won't be able to say that again after today! ...Ah, no, got to keep smiling...",
+      "vi": "...Cười lên nào, đừng lườm nữa, phải cười lên... Quái lạ, trông tôi vẫn cứ như đang hăm dọa người ta à? ...Hừm, sau hôm nay sẽ chẳng ai dám nói thế nữa đâu! ...Á không, phải giữ nụ cười...",
+      "voice": "Balthilde_Daily01_JP.ogg"
+    },
+    "gfl2_basti": {
+      "en": "Darling~ Darling! That word means you can have all of me~",
+      "vi": "Darling~ Darling! Từ đó có nghĩa là anh có thể sở hữu trọn vẹn em đấy~",
+      "voice": "Mk23_HELLO_JP.ogg"
+    },
+    "gfl2_belka": {
+      "en": "I will be counting on you today too Commander.",
+      "vi": "Hôm nay cũng xin nhờ Chỉ huy chỉ giáo nhé.",
+      "voice": "G28_HELLO_JP.ogg"
+    },
+    "gfl2_centaureissi": {
+      "en": "Welcome back, Master. Today, I've prepared Darjeeling tea, grown in our lab. It's similar to a variety that used to be naturally cultivated and has a delicate grape aroma. I hope you enjoy it.",
+      "vi": "Chào mừng Chủ nhân trở lại. Hôm nay tôi đã pha trà Darjeeling trồng trong phòng thí nghiệm — hương vị gần giống giống trà trồng tự nhiên ngày xưa với thoang thoảng mùi nho thanh tao. Mong ngài sẽ thích.",
+      "voice": "Centaureissi_Login_JP.ogg"
+    },
+    "gfl2_cheyanne": {
+      "en": "Welcome back, we've compiled all of the mission reward reports. Please check them.",
+      "vi": "Chào mừng trở lại, em đã tổng hợp xong toàn bộ báo cáo phần thưởng nhiệm vụ rồi. Xin hãy kiểm tra ạ.",
+      "voice": "M200_HELLO_JP.ogg"
+    },
+    "gfl2_eagletta": {
+      "en": "Commander, I've arranged my shooting schedule for today. Please approve it.",
+      "vi": "Chỉ huy, tôi đã sắp xếp xong lịch quay hôm nay rồi. Xin hãy phê duyệt nhé.",
+      "voice": "DesertEagle_HELLO_JP.ogg"
+    },
+    "doll_faelynn": {
+      "en": "Ah, it's master. What we're going to do today? Praise me first!",
+      "vi": "Á, Chủ nhân đến rồi! Hôm nay chúng ta làm gì đây? Khen em trước đi đã!",
+      "voice": "G41_HELLO_JP.ogg"
+    },
+    "doll_faye": {
+      "en": "Tch, you're finally here. I was getting sick of waiting!",
+      "vi": "Chậc, cuối cùng cũng chịu ló mặt ra rồi à. Em đợi đến phát ngán lên rồi đấy!",
+      "voice": "CZ75_HELLO_JP.ogg"
+    },
+    "doll_florence": {
+      "en": "Oh my, you're not feeling well, Commander? Shall I give you a checkup?",
+      "vi": "Ôi chà, Chỉ huy thấy trong người không khỏe sao? Để em khám sức khỏe cho ngài một chút nhé?",
+      "voice": "Florence_Daily01_JP.ogg"
+    },
+    "gfl2_harpsy": {
+      "en": "Gotta be careful today...eh?! Commander?! S-Since when did you show up...",
+      "vi": "Hôm nay phải thật cẩn thận mới được... Ế?! Chỉ huy?! N-Ngài xuất hiện từ lúc nào thế...",
+      "voice": "TMP_HELLO_JP.ogg"
+    },
+    "doll_helen": {
+      "en": "The Elmo is like a big family, and you're the head of the household. Has your stress been building up lately? Want to lean on me a little more?",
+      "vi": "Tàu Elmo giống như một đại gia đình, còn ngài chính là trụ cột vậy. Dạo này ngài có bị tích tụ căng thẳng không? Muốn dựa vào vai tôi thêm chút nữa nhé?",
+      "voice": "Helen_Daily01_JP.ogg"
+    },
+    "gfl2_jiangyu": {
+      "en": "Commander, give me more opportunities to shine. I'll behave and listen to Leader Groza's orders!",
+      "vi": "Chỉ huy, hãy cho em thêm nhiều cơ hội tỏa sáng nhé! Em sẽ ngoan ngoãn nghe theo mệnh lệnh của Đội trưởng Groza!",
+      "voice": "Jiangyu_Daily01_JP.ogg"
+    },
+    "gfl2_klukai": {
+      "en": "What am I doing, you ask? Isn't it obvious... Budget requests, regular record-keeping, pre-commissions investigations and preparations... There's so much to do as a team leader. And unlike Groza or Mayling, I don't have such capable assistants by my side.",
+      "vi": "Ngài hỏi tôi đang làm gì à? Chẳng phải quá rõ ràng sao... Đề xuất ngân sách, lưu trữ hồ sơ định kỳ, điều tra chuẩn bị trước ủy thác... Làm đội trưởng có biết bao việc phải lo. Mà đâu như Groza hay Mayling, bên cạnh tôi làm gì có trợ lý đắc lực đến thế.",
+      "voice": "HK416_HELLO_JP.ogg"
+    },
+    "gfl2_koleda": {
+      "en": "Is that you, Commander? I didn't even have to look.",
+      "vi": "Là ngài đấy à, Chỉ huy? Tôi thậm chí còn chẳng cần mở mắt nhìn đâu~",
+      "voice": "AK12_HELLO_JP.ogg"
+    },
+    "doll_lainie": {
+      "en": "Commander, today's secretary is UMP40, do remember it well~",
+      "vi": "Chỉ huy, thư ký hôm nay là UMP40 đấy, nhớ cho kỹ vào nhé~",
+      "voice": "UMP40_HELLO_JP.ogg"
+    },
+    "doll_lenna": {
+      "en": "Good morning Commander. Please inform me of today's plan at your earliest convenience.",
+      "vi": "Chào buổi sáng Chỉ huy. Xin hãy thông báo kế hoạch hôm nay cho em sớm nhất có thể nhé.",
+      "voice": "UMP9_HELLO_JP.ogg"
+    },
+    "gfl2_leva": {
+      "en": "Preparing to work hard? Hope you can still make it in time hehe...♪",
+      "vi": "Chuẩn bị làm việc chăm chỉ rồi à? Hy vọng ngài vẫn kịp giờ nhé, hehe...♪",
+      "voice": "UMP45_HELLO_JP.ogg"
+    },
+    "gfl2_lewis": {
+      "en": "Eh, Commander? Ah! I forgot about the mission!",
+      "vi": "Ế, Chỉ huy?! Á! Em quên khuấy mất vụ nhiệm vụ rồi!",
+      "voice": "Lewis_HELLO_JP.ogg"
+    },
+    "gfl2_lind": {
+      "en": "Consuming too much sugar will make me malfunction, but I'll scrap myself on the spot if I don't get any right now, so I guess I should have some... Nom.",
+      "vi": "Ăn nhiều đường quá sẽ làm tôi trục trặc mất, nhưng ngay lúc này mà không có tí đường nào thì tôi tự rã xác tại chỗ mất, nên chắc ăn một miếng thôi... Nhoàm.",
+      "voice": "Lind_Daily01_JP.ogg"
+    },
+    "gfl1_m4a1": {
+      "en": "Welcome back.",
+      "vi": "Chào mừng ngài trở lại.",
+      "voice": "M4A1_HELLO_JP.ogg"
+    },
+    "gfl2_makiatto": {
+      "en": "Hey, hey! I've called you several times but got no response! Yikes, what's with those dark circles? If you're not feeling well, go rest immediately!!!",
+      "vi": "Này, này! Tôi gọi ngài mấy lần rồi mà chẳng thấy trả lời gì cả! Trời ơi, quầng thâm mắt kia là sao thế? Nếu thấy không khỏe thì mau đi nghỉ ngay lập tức đi!!!",
+      "voice": "WA2000_HELLO_JP.ogg"
+    },
+    "gfl2_mechty": {
+      "en": "Uwah! It's amazing... The Elmo is basically... Heaven!",
+      "vi": "Uwaa! Tuyệt đỉnh luôn... Tàu Elmo đúng nghĩa là... Thiên đường mà!",
+      "voice": "G11_HELLO_JP.ogg"
+    },
+    "gfl2_mityl": {
+      "en": "First things first, let's peak in to see what the others are doing!",
+      "vi": "Việc đầu tiên là phải ngó xem mấy người kia đang làm gì đã!",
+      "voice": "P90_HELLO_JP.ogg"
+    },
+    "gfl2_mosin_nagant": {
+      "en": "Negotiating with clients and writing reports—those tasks must be difficult, right? But if it's you, Commander, I'm sure you can handle it!",
+      "vi": "Đàm phán với khách hàng rồi viết báo cáo — những việc đó chắc vất vả lắm nhỉ? Nhưng nếu là ngài, Chỉ huy, tôi tin ngài nhất định làm tốt!",
+      "voice": "Mosinnagant_Daily01_JP.ogg"
+    },
+    "gfl2_ots14s": {
+      "en": "Would you like to check today's schedule? Or would you like a cup of tea first?",
+      "vi": "Ngài muốn kiểm tra lịch trình hôm nay trước, hay muốn dùng một tách trà trước đã?",
+      "voice": "OTs-14_Login_JP.ogg"
+    },
+    "gfl2_papasha": {
+      "en": "Hey, do you need my help? Don't hesitate to ask!",
+      "vi": "Này, có cần tôi giúp một tay không? Đừng ngại, cứ lên tiếng nhé!",
+      "voice": "Papasha_Daily01_JP.ogg"
+    },
+    "gfl2_peri": {
+      "en": "Please guide me today too.",
+      "vi": "Hôm nay cũng xin nhờ Chỉ huy chỉ dẫn ạ.",
+      "voice": "MP5_HELLO_JP.ogg"
+    },
+    "doll_peritya": {
+      "en": "You're late!",
+      "vi": "Ngài đến trễ rồi đấy!",
+      "voice": "PKP_HELLO_JP.ogg"
+    },
+    "gfl2_qiongjiu": {
+      "en": "Mission reports should be filed numerically, and clothes sorted by color and style. Isn't that just common sense?",
+      "vi": "Báo cáo nhiệm vụ phải đánh số lưu trữ đàng hoàng, còn quần áo thì phân theo màu sắc và kiểu dáng. Chẳng phải đó là lẽ thường tình sao?",
+      "voice": "Qiongjiu_Daily01_JP.ogg"
+    },
+    "gfl2_robella": {
+      "en": "Good morning Commander, this is today's report, please review.",
+      "vi": "Chào buổi sáng Chỉ huy, đây là báo cáo hôm nay, xin ngài xem qua.",
+      "voice": "RO635_HELLO_JP.ogg"
+    },
+    "gfl2_sabrina": {
+      "en": "Let's go, Commander! I'll do my best today!",
+      "vi": "Xuất phát thôi, Chỉ huy! Hôm nay em sẽ cố gắng hết sức!",
+      "voice": "SPAS-12_HELLO_JP.ogg"
+    },
+    "doll_soppo": {
+      "en": "Uwaa—— Commander you're here! Hurry hurry, let's start a new battle!",
+      "vi": "Uwaa—— Chỉ huy đến rồi kìa! Nhanh nhanh lên, mở trận đánh mới thôi nào!",
+      "voice": "M4_SOPMOD_II_HELLO_JP.ogg"
+    },
+    "gfl2_springfield": {
+      "en": "The profits of our café are up again this month. Everyone has been hard at work, so I can't slack off either.",
+      "vi": "Doanh thu quán cà phê tháng này lại tăng nữa rồi. Mọi người đều chăm chỉ làm việc nên tôi cũng không thể lơ là được.",
+      "voice": "Springfield_Daily01_JP.ogg"
+    },
+    "gfl2_suomi": {
+      "en": "Commander, regarding the storeroom utilization improvement we discussed last time...I've created a detailed area plan, please have a look.",
+      "vi": "Chỉ huy, về phương án cải thiện hiệu suất nhà kho lần trước ta bàn... Em đã lập xong bản quy hoạch khu vực chi tiết rồi, xin ngài xem qua ạ.",
+      "voice": "Suomi_Daily01_JP.ogg"
+    },
+    "doll_tololo": {
+      "en": "What seems distant is never truly out of reach. If humanity can reach for the stars, then we can certainly achieve our ultimate dreams.",
+      "vi": "Những gì tưởng như xa xôi thực ra chẳng bao giờ ngoài tầm với. Nếu nhân loại có thể vươn tới các vì sao, thì chúng ta chắc chắn cũng sẽ chạm tới giấc mơ tối thượng của mình.",
+      "voice": "Tololo_Daily01_CN.ogg"
+    },
+    "gfl2_vector": {
+      "en": "I'm the secretary today... Heh, disappointed?",
+      "vi": "Hôm nay tôi làm thư ký... Hừm, thất vọng rồi à?",
+      "voice": "Vector_HELLO_JP.ogg"
+    },
+    "gfl2_vepley": {
+      "en": "Hmm-hmm~hmm... Huh? That tune's an old favorite of mine. Do you like it, Commander? Do you?",
+      "vi": "Hừm-hứm~hưm... Ơ? Giai điệu đó là bài tủ ngày xưa của em đấy. Chỉ huy có thích không? Thích không nào?",
+      "voice": "Vepley_Daily01_JP.ogg"
+    },
+    "doll_voymastina": {
+      "en": "Commander, do you understand the meaning of the name \"Team Defy\"? No... I just don't understand why Dr. Shaw would design such a fundamental logic for a doll. Isn't unconditionaI obedience to orders a Doll's greatest advantage?",
+      "vi": "Chỉ huy, ngài có hiểu ý nghĩa cái tên \"Biệt đội DEFY\" không? Không... tôi chỉ không hiểu tại sao Tiến sĩ Shaw lại thiết kế một logic nền tảng như vậy cho T-Doll. Chẳng phải phục tùng mệnh lệnh vô điều kiện mới là ưu thế lớn nhất của một T-Doll sao?",
+      "voice": "Voymastina_Daily01_JP.ogg"
+    },
+    "gfl2_welrod": {
+      "en": "Commander, I'm waiting for you. Please start today's work immediately.",
+      "vi": "Tôi đang đợi ngài đấy, Chỉ huy. Xin hãy bắt đầu công việc hôm nay ngay lập tức.",
+      "voice": "Welrod_HELLO_JP.ogg"
+    },
+    "gfl2_cheeta": {
+      "en": "Hmm? Is there anything you need help with?",
+      "vi": "Hửm? Có chuyện gì cần thiên tài này giúp không?",
+      "voice": "MP7_HELLO_JP.ogg"
+    },
+    "doll_colphne": {
+      "en": "Hi~ Commander? Anything you need help with? I'm free as a bird now~",
+      "vi": "Hi~ Chỉ huy? Có việc gì cần em giúp không nào? Giờ em đang rảnh rang như chim trời đây~",
+      "voice": "Colphne_Daily01_JP.ogg"
+    },
+    "gfl2_groza": {
+      "en": "In a rush? Don't worry. Groza is at your service.",
+      "vi": "Ngài đang vội sao? Đừng lo lắng. Groza luôn sẵn sàng phục vụ ngài.",
+      "voice": "Groza_Login_JP.ogg"
+    },
+    "doll_krolik": {
+      "en": "Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!",
+      "vi": "Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!",
+      "voice": "Krolik_Daily01_JP.ogg"
+    },
+    "gfl2_ksenia": {
+      "en": "Extra work? Sure thing, but remember to pay for my overtime~",
+      "vi": "Làm thêm giờ à? Được thôi, nhưng nhớ thanh toán đủ tiền tăng ca cho em đấy nhé~",
+      "voice": "Ksenia_Daily01_JP.ogg"
+    },
+    "gfl2_nagant": {
+      "en": "No matter what you do, you must do it with dignity! That's the most important lesson I've learned as a senior!",
+      "vi": "Dù làm việc gì cũng phải giữ trọn phong thái uy nghiêm! Đó là bài học quan trọng nhất ta rút ra với tư cách một tiền bối!",
+      "voice": "M1895_HELLO_JP.ogg"
+    },
+    "doll_sharkry": {
+      "en": "Commander, do you want Sharkry's summertime limited edition Shine on Stage Sweet Latte? It's really popular in Zucchero, you know~ Incidentally, this one was handmade by Sharkry♥",
+      "vi": "Chỉ huy, ngài có muốn dùng món Latte Ngọt Ngào Tỏa Sáng Sân Khấu bản giới hạn mùa hè của Sharkry không? Món này cực kỳ nổi tiếng ở quán Zucchero đấy nhé~ Nhân tiện thì ly này là do chính tay Sharkry pha chế luôn♥",
+      "voice": "Sharkry_Daily01_JP.ogg"
+    },
+    "doll_doro": {
+      "en": "Doro! Doro!",
+      "vi": "Doro! Doro! (Vẫy tai chào Chỉ huy đầy hào hứng!)",
+      "voice": ""
+    },
+    "gfl1_ak_74u": {
+      "en": "Boss, what were you doing just now? Heh, anyways, do you need me for something?",
+      "vi": "Sếp ơi, nãy giờ sếp làm gì thế? Hề, dù sao thì sếp có cần em giúp việc gì không?",
+      "voice": "AK74U_HELLO_JP.ogg"
+    },
+    "gfl1_as_val": {
+      "en": "Hello.",
+      "vi": "Xin chào.",
+      "voice": "ASVAL_HELLO_JP.ogg"
+    },
+    "gfl1_aug": {
+      "en": "Well then......It's time to move out.",
+      "vi": "Vậy thì... Đã đến lúc xuất kích rồi.",
+      "voice": "AUG_HELLO_JP.ogg"
+    },
+    "gfl1_c_ms": {
+      "en": "Finally here huh~",
+      "vi": "Cuối cùng cũng chịu đến rồi hả~",
+      "voice": "CBJMS_HELLO_JP.ogg"
+    },
+    "gfl1_caws": {
+      "en": "Good morning. Hm? Isn't that a typical greeting?",
+      "vi": "Chào buổi sáng. Hửm? Chẳng phải đó là câu chào bình thường nhất sao?",
+      "voice": "HKCAWS_HELLO_JP.ogg"
+    },
+    "gfl1_colt_walker": {
+      "en": "A wonderful day starts with half a cup of whisky on the rocks.",
+      "vi": "Một ngày tuyệt vời luôn bắt đầu bằng nửa ly whisky đá.",
+      "voice": "ColtWalker_HELLO_JP.ogg"
+    },
+    "gfl1_contender": {
+      "en": "The plan for entire day has been prepared since morning, let's start our work immediately.",
+      "vi": "Kế hoạch cả ngày đã được chuẩn bị sẵn từ sáng rồi, ta bắt tay vào việc ngay lập tức thôi.",
+      "voice": "Contender_HELLO_JP.ogg"
+    },
+    "gfl1_fal": {
+      "en": "What's the plan for today? If you are free, you'd better fulfill your duty as Commander rather than hanging around.",
+      "vi": "Hôm nay có kế hoạch gì nào? Nếu rảnh rỗi thì ngài nên làm tròn bổn phận Chỉ huy thay vì lượn lờ đi nhé.",
+      "voice": "FNFAL_HELLO_JP.ogg"
+    },
+    "gfl1_hk433": {
+      "en": "The next time you accept combat reports, please make an extra copy for me.",
+      "vi": "Lần tới khi ngài duyệt báo cáo tác chiến, xin hãy chừa thêm một bản sao cho tôi nhé.",
+      "voice": ""
+    },
+    "gfl1_howa_type_89": {
+      "en": "Good morning, Commander! Let's start right away!",
+      "vi": "Chào buổi sáng, Chỉ huy! Ta bắt đầu ngay thôi nào!",
+      "voice": "HowaType89_HELLO_JP.ogg"
+    },
+    "gfl1_hp_35": {
+      "en": "Welcome back. How do you feel today?",
+      "vi": "Chào mừng ngài trở lại. Hôm nay trong người ngài thấy thế nào?",
+      "voice": "BrowningHP_HELLO_JP.ogg"
+    },
+    "gfl1_kar98k": {
+      "en": "Greetings, Commander.",
+      "vi": "Kính chào Chỉ huy.",
+      "voice": "98K_HELLO_JP.ogg"
+    },
+    "gfl1_lee_enfield": {
+      "en": "Reporting in! There is no abnormalities!",
+      "vi": "Xin báo cáo! Không có bất thường nào xảy ra!",
+      "voice": "MLEMK1_HELLO_JP.ogg"
+    },
+    "gfl1_m16a1": {
+      "en": "Ooh, welcome back. Should I accompany you for a drink?",
+      "vi": "Ồ, chào mừng trở lại. Để tôi làm một ly cùng ngài nhé?",
+      "voice": "M16A1_HELLO_JP.ogg"
+    },
+    "gfl1_m1887": {
+      "en": "Commander, your order?",
+      "vi": "Chỉ huy, mệnh lệnh của ngài là gì?",
+      "voice": "M1887_HELLO_JP.ogg"
+    },
+    "gfl1_m82a1": {
+      "en": "Commander, I've been always waiting for you.",
+      "vi": "Chỉ huy, tôi vẫn luôn chờ ngài.",
+      "voice": "M82A1_HELLO_JP.ogg"
+    },
+    "gfl1_m870": {
+      "en": "Did your toy car gett in an accident with a turtle?",
+      "vi": "Xe đồ chơi của ngài vừa tông phải con rùa ngoài đường hay sao mà giờ mới tới thế?",
+      "voice": "M870P_HELLO_JP.ogg"
+    },
+    "gfl1_m950a": {
+      "en": "What do you want to do today? I'm fine with anything though.",
+      "vi": "Hôm nay ngài muốn làm gì nào? Tôi thì sao cũng được hết.",
+      "voice": "M950A_HELLO_JP.ogg"
+    },
+    "gfl1_maxim_9": {
+      "en": "Welcome back, Lord Commander. Betty and I have been waiting a long time for you.",
+      "vi": "Chào mừng Ngài Chỉ huy trở lại. Betty và tôi đã đợi ngài rất lâu rồi đấy.",
+      "voice": ""
+    },
+    "doll_negev": {
+      "en": "Good morning Commander. My expertise will keep you at ease anywhere.",
+      "vi": "Chào buổi sáng Chỉ huy. Tay nghề chuyên môn của tôi sẽ giúp ngài an tâm ở bất cứ đâu.",
+      "voice": "NEGEV_HELLO_JP.ogg"
+    },
+    "gfl1_ntw_20": {
+      "en": "Are you back at last? I've been waiting a long time for you, Commander.",
+      "vi": "Cuối cùng ngài cũng trở lại rồi à? Tôi đã đợi ngài lâu lắm rồi đấy, Chỉ huy.",
+      "voice": "NTW20_HELLO_JP.ogg"
+    },
+    "gfl1_python": {
+      "en": "Commander, have you decided on today's prey?",
+      "vi": "Chỉ huy, hôm nay ngài đã chọn được con mồi nào chưa?",
+      "voice": "Python_HELLO_JP.ogg"
+    },
+    "gfl1_qbu_191": {
+      "en": "Let me know if you need anything. I'm always here.",
+      "vi": "Cần gì thì cứ nói với tôi nhé. Tôi lúc nào cũng ở ngay đây.",
+      "voice": ""
+    },
+    "gfl1_saiga_12": {
+      "en": "Welcome back, Commander. Before jumping right into strategizing, how about a nice bath first?",
+      "vi": "Chào mừng trở lại, Chỉ huy. Trước khi lao đầu vào bày binh bố trận, ngâm mình tắm một cái thật thoải mái trước đã nhé?",
+      "voice": "Saiga-12_HELLO_JP.ogg"
+    },
+    "gfl1_scar_h": {
+      "en": "Today and yesterday are much the same, just like the new world and the old world.",
+      "vi": "Hôm nay và hôm qua chẳng khác nhau là mấy, cũng hệt như thế giới mới và thế giới cũ vậy.",
+      "voice": "SCARH_HELLO_JP.ogg"
+    },
+    "gfl1_scar_l": {
+      "en": "Good morning, Commander. It's a great day for sunshine, isn't it?",
+      "vi": "Chào buổi sáng, Chỉ huy. Hôm nay là một ngày nắng đẹp thật đấy, phải không?",
+      "voice": "SCARL_HELLO_JP.ogg"
+    },
+    "gfl1_sr_2": {
+      "en": "Hello, Commander, let's go break something.",
+      "vi": "Chào Chỉ huy, đi đập phá thứ gì đó thôi nào.",
+      "voice": "SR2_HELLO_JP.ogg"
+    },
+    "gfl1_thompson": {
+      "en": "Boss! You're finally back.",
+      "vi": "Ông chủ! Cuối cùng ngài cũng về rồi.",
+      "voice": "M1928A1_HELLO_JP.ogg"
+    },
+    "gfl1_type_79": {
+      "en": "Welcome back Commander. Your orders today?",
+      "vi": "Chào mừng Chỉ huy trở lại. Mệnh lệnh hôm nay của ngài là gì?",
+      "voice": "79type_HELLO_JP.ogg"
+    },
+    "gfl1_unica_6": {
+      "en": "Good to see you again, Commander. Ready to let the Unica Rangers shine today?",
+      "vi": "Rất vui gặp lại ngài, Chỉ huy. Hôm nay sẵn sàng để biệt đội Unica Rangers tỏa sáng chưa nào?",
+      "voice": ""
+    },
+    "gfl1_x95": {
+      "en": "Commander, isn't there anything I can do?",
+      "vi": "Chỉ huy, có việc gì tôi có thể làm không ạ?",
+      "voice": "X95_HELLO_JP.ogg"
+    },
+    "gfl1_6p62": {
+      "en": "Commander, let's work harder today for victory!",
+      "vi": "Chỉ huy, hôm nay chúng ta hãy cố gắng hơn nữa vì chiến thắng nhé!",
+      "voice": "6P62_HELLO_JP.ogg"
+    },
+    "gfl1_ak_5": {
+      "en": "Greetings, Commander. What's on your schedule for today?",
+      "vi": "Xin chào, Chỉ huy. Lịch trình hôm nay của ngài có những gì ạ?",
+      "voice": "Ak_5_HELLO_JP.ogg"
+    },
+    "gfl1_ak_47": {
+      "en": "Hey! Where'd you run off to?",
+      "vi": "Này! Ngài chạy biến đi đâu thế hả?",
+      "voice": "AK47_HELLO_JP.ogg"
+    },
+    "gfl1_ar_18": {
+      "en": "You're late, Commander. Today's training schedule is as packed as ever.",
+      "vi": "Ngài đến trễ rồi, Chỉ huy. Lịch huấn luyện hôm nay vẫn dày đặc như mọi khi đấy.",
+      "voice": "AR18_HELLO_JP.ogg"
+    },
+    "gfl1_ash_12_7": {
+      "en": "Do you really need a commander in my world?",
+      "vi": "Trong thế giới của tôi, liệu có thực sự cần đến một người chỉ huy không?",
+      "voice": "ASh-12.7_HELLO_JP.ogg"
+    },
+    "gfl1_bren": {
+      "en": "You came. Then let's start the strategy meeting immediately.",
+      "vi": "Ngài đến rồi. Vậy ta bắt đầu cuộc họp tác chiến ngay lập tức thôi.",
+      "voice": "BrenMK_HELLO_JP.ogg"
+    },
+    "gfl1_c14": {
+      "en": "You're quite punctual, Commander.",
+      "vi": "Ngài đúng giờ thật đấy, Chỉ huy.",
+      "voice": "C14_HELLO_JP.ogg"
+    },
+    "gfl1_c96": {
+      "en": "Hey hey, what are you doing?",
+      "vi": "Này này, ngài đang làm gì thế?",
+      "voice": "C96_HELLO_JP.ogg"
+    },
+    "gfl1_colt_revolver": {
+      "en": "Commander, did you already drink your cola today ?",
+      "vi": "Chỉ huy ơi, hôm nay ngài đã uống cola chưa thế?",
+      "voice": "M1873_HELLO_JP.ogg"
+    },
+    "gfl1_cz52": {
+      "en": "Commander, nothing's more reassuring than having you around.",
+      "vi": "Chỉ huy, chẳng gì khiến tôi yên tâm hơn việc có ngài ở bên.",
+      "voice": "CZ52_HELLO_JP.ogg"
+    },
+    "gfl1_em_2": {
+      "en": "Good afternoon, Commander. What kind of test should we conduct on the base today?",
+      "vi": "Chào buổi chiều, Chỉ huy. Hôm nay ta nên tiến hành bài thử nghiệm nào tại căn cứ đây?",
+      "voice": "EM2_HELLO_JP.ogg"
+    },
+    "gfl1_famas": {
+      "en": "Welcome back, my Commander.",
+      "vi": "Chào mừng trở lại, Chỉ huy của tôi.",
+      "voice": "FAMAS_HELLO_JP.ogg"
+    },
+    "gfl1_fnc": {
+      "en": "Welcome back! (Noming noise)",
+      "vi": "Chào mừng trở lại! (Tiếng nhai sô-cô-la rộp rộp)",
+      "voice": "FNFNC_HELLO_JP.ogg"
+    },
+    "gfl1_g3": {
+      "en": "Welcome back, commander.",
+      "vi": "Chào mừng trở lại, Chỉ huy.",
+      "voice": "G3_HELLO_JP.ogg"
+    },
+    "gfl1_g43": {
+      "en": "How are you doing today?",
+      "vi": "Hôm nay ngài thấy thế nào?",
+      "voice": "G43_HELLO_JP.ogg"
+    },
+    "gfl1_galil": {
+      "en": "I've been waiting for you",
+      "vi": "Em vẫn luôn đợi ngài đấy.",
+      "voice": "AR_HELLO_JP.ogg"
+    },
+    "gfl1_glock_17": {
+      "en": "Boss, if this week's schedule seems to be too tough, I can help you?",
+      "vi": "Sếp ơi, nếu lịch trình tuần này nặng quá thì để em phụ một tay nhé?",
+      "voice": "Glock17_HELLO_JP.ogg"
+    },
+    "gfl1_hk45": {
+      "en": "Wow! I've been waiting for you! I'll start work!",
+      "vi": "Ôi! Em chờ ngài mãi đấy! Em bắt đầu làm việc ngay đây!",
+      "voice": "HK45_HELLO_JP.ogg"
+    },
+    "gfl1_honey_badger": {
+      "en": "An urgent mission has been submitted, so let's take care of that first.",
+      "vi": "Có nhiệm vụ khẩn cấp vừa được gửi tới, ta xử lý việc đó trước nhé.",
+      "voice": "PDW_HELLO_JP.ogg"
+    },
+    "gfl1_ks_23": {
+      "en": "You're surprisingly early, commander. I won't bite you so come here...",
+      "vi": "Hôm nay ngài đến sớm bất ngờ đấy, Chỉ huy. Tôi có cắn ngài đâu, lại gần đây nào...",
+      "voice": "KS23_HELLO_JP.ogg"
+    },
+    "gfl1_l85a1": {
+      "en": "Good Morningafternoonevening to you~",
+      "vi": "Chào buổi sángchiềutối luôn một thể nhé~",
+      "voice": "L85A1_HELLO_JP.ogg"
+    },
+    "gfl1_m1_garand": {
+      "en": "Thank you for your hard work.",
+      "vi": "Cảm ơn ngài đã vất vả rồi.",
+      "voice": "M1_HELLO_JP.ogg"
+    },
+    "gfl1_m14": {
+      "en": "Feeling good, commander? I've been waiting for you.",
+      "vi": "Hôm nay tinh thần tốt chứ, Chỉ huy? Em vẫn đang chờ ngài đây.",
+      "voice": "M14_HELLO_JP.ogg"
+    },
+    "gfl1_m1897": {
+      "en": "Ah, you've come, commander!",
+      "vi": "Á, ngài đến rồi, Chỉ huy!",
+      "voice": "M1897_HELLO_JP.ogg"
+    },
+    "gfl1_m1911": {
+      "en": "Hey there~ So, what are we going to do today ?",
+      "vi": "Chào nhé~ Nào, hôm nay chúng ta định làm gì đây?",
+      "voice": "M1911_HELLO_JP.ogg"
+    },
+    "gfl1_m1918": {
+      "en": "Welcome back!",
+      "vi": "Chào mừng trở lại!",
+      "voice": "M1918_HELLO_JP.ogg"
+    },
+    "gfl1_m1a1": {
+      "en": "Good morning, Commander. What are your plans for today? Is there...anything I can do?",
+      "vi": "Chào buổi sáng, Chỉ huy. Kế hoạch hôm nay của ngài là gì? Có... việc gì em giúp được không ạ?",
+      "voice": "M1A1_HELLO_JP.ogg"
+    },
+    "gfl1_m2hb": {
+      "en": "Welcome back.",
+      "vi": "Chào mừng trở lại.",
+      "voice": "M2HB_HELLO_JP.ogg"
+    },
+    "gfl1_m3": {
+      "en": "Commander, I've been waiting for you. Welcome back.",
+      "vi": "Chỉ huy, em vẫn luôn chờ ngài. Chào mừng ngài trở lại.",
+      "voice": "M3_HELLO_JP.ogg"
+    },
+    "gfl1_m37": {
+      "en": "Ahh Commander, I'm the secretary today, looking forward to it?",
+      "vi": "Á Chỉ huy, hôm nay em làm thư ký đấy, ngài có mong chờ không nào?",
+      "voice": "Ithaca37_HELLO_JP.ogg"
+    },
+    "gfl1_m45": {
+      "en": "Commander, good morning. Would you like some freshly baked bread?",
+      "vi": "Chào buổi sáng Chỉ huy. Ngài có muốn dùng chút bánh mì mới nướng không ạ?",
+      "voice": "M45_HELLO_JP.ogg"
+    },
+    "gfl1_m500": {
+      "en": "Hello! Ready for combat? I'm looking forward to today's mission.",
+      "vi": "Xin chào! Sẵn sàng chiến đấu chưa? Tôi đang rất mong chờ nhiệm vụ hôm nay đấy.",
+      "voice": "M500_HELLO_JP.ogg"
+    },
+    "gfl1_m9": {
+      "en": "Welcome back, commander!",
+      "vi": "Chào mừng trở lại, Chỉ huy!",
+      "voice": "M9_HELLO_JP.ogg"
+    },
+    "gfl1_mac_10": {
+      "en": "Welcome back.",
+      "vi": "Chào mừng ngài trở lại.",
+      "voice": "MAC10_HELLO_JP.ogg"
+    },
+    "gfl1_makarov": {
+      "en": "Geez, I'm tired of waiting.",
+      "vi": "Thật tình, tôi đợi đến mỏi cả người rồi đấy.",
+      "voice": "PM_HELLO_JP.ogg"
+    },
+    "gfl1_mas_38": {
+      "en": "Are my bags so distracting...? If exquisite and beautiful things can bring you happiness, why should you suppress your impulse of getting more of them?",
+      "vi": "Mấy chiếc túi xách của tôi làm ngài phân tâm đến thế sao...? Nếu những món đồ tinh xảo xinh đẹp mang lại hạnh phúc, việc gì phải kìm nén ham muốn mua thêm chứ?",
+      "voice": "MAS38_HELLO_JP.ogg"
+    },
+    "gfl1_mg42": {
+      "en": "Hoaaammm... Good morning Commander.",
+      "vi": "Hoaaammm... Chào buổi sáng Chỉ huy.",
+      "voice": "MG42_HELLO_JP.ogg"
+    },
+    "gfl1_micro_uzi": {
+      "en": "I-I wasn't waiting here by myself!",
+      "vi": "E-Em đâu có đứng đây đợi một mình đâu nhé!",
+      "voice": "MicroUZI_HELLO_JP.ogg"
+    },
+    "gfl1_mini_14": {
+      "en": "You must be really forgetful if you left an elite Doll like me here.",
+      "vi": "Ngài đúng là hay quên thật đấy, dám bỏ rơi một T-Doll tinh nhuệ như tôi ở đây.",
+      "voice": ""
+    },
+    "gfl1_mk_12": {
+      "en": "Okay okay, I get it.",
+      "vi": "Được rồi được rồi, tôi hiểu mà.",
+      "voice": "Mk12_HELLO_JP.ogg"
+    },
+    "gfl1_mk_18": {
+      "en": "The tide's coming in...",
+      "vi": "Thủy triều đang lên rồi...",
+      "voice": ""
+    },
+    "gfl1_mk3a1": {
+      "en": "Commander, I've made some slight modifications to your scheduling system. Now you can arrange your to-do list in order of importance. Let's work hard together!",
+      "vi": "Chỉ huy, tôi đã tinh chỉnh nhẹ lại hệ thống lịch trình của ngài. Giờ ngài có thể sắp xếp danh sách công việc theo mức độ quan trọng rồi. Hãy cùng làm việc thật chăm chỉ nhé!",
+      "voice": "MK3A1_HELLO_JP.ogg"
+    },
+    "gfl1_mp_443": {
+      "en": "Good morning, Commander. I look forward to today's mission.",
+      "vi": "Chào buổi sáng, Chỉ huy. Tôi rất mong chờ nhiệm vụ hôm nay.",
+      "voice": "MP443_HELLO_JP.ogg"
+    },
+    "gfl1_mp40": {
+      "en": "You've returned, Commander.",
+      "vi": "Ngài đã trở về rồi, Chỉ huy.",
+      "voice": "MP40_HELLO_JP.ogg"
+    },
+    "gfl1_p08": {
+      "en": "Welcome back, Commander! Nothing out of the ordinary happened here.",
+      "vi": "Chào mừng trở lại, Chỉ huy! Ở đây không có chuyện gì bất thường xảy ra cả.",
+      "voice": "P08_HELLO_JP.ogg"
+    },
+    "gfl1_p38": {
+      "en": "I was waiting for you! Tehee~♪",
+      "vi": "Em chờ ngài nãy giờ đấy! Hihi~♪",
+      "voice": "P38_HELLO_JP.ogg"
+    },
+    "gfl1_pk": {
+      "en": "Where did you go? You're late!",
+      "vi": "Ngài đi đâu thế? Trễ giờ rồi đấy!",
+      "voice": "PK_HELLO_JP.ogg"
+    },
+    "gfl1_pm_9": {
+      "en": "Slacking off is prohibited, Commander!",
+      "vi": "Cấm lười biếng đấy nhé, Chỉ huy!",
+      "voice": "PM9_HELLO_JP.ogg"
+    },
+    "gfl1_pp_19": {
+      "en": "Morning Commander! What is this? Come on wake yourself up, we're starting the work.",
+      "vi": "Chào buổi sáng Chỉ huy! Gì thế này? Mau tỉnh táo lại đi nào, ta bắt đầu công việc thôi.",
+      "voice": "PP19_HELLO_JP.ogg"
+    },
+    "gfl1_ppk": {
+      "en": "Oh my, aren't we specially late? Did you get things prepared?",
+      "vi": "Ôi chà, hôm nay ta chẳng phải đến đặc biệt muộn sao? Ngài đã chuẩn bị mọi thứ sẵn sàng chưa đấy?",
+      "voice": "PPK_HELLO_JP.ogg"
+    },
+    "gfl1_pps_43": {
+      "en": "Let's get this started! I don't like waiting.",
+      "vi": "Bắt đầu ngay thôi! Tôi không thích chờ đợi đâu.",
+      "voice": "PPS43_HELLO_JP.ogg"
+    },
+    "gfl1_ptrd": {
+      "en": "You're so late. What were you doing.",
+      "vi": "Ngài đến muộn quá. Nãy giờ làm gì thế.",
+      "voice": "PTRD_HELLO_JP.ogg"
+    },
+    "gfl1_rpd": {
+      "en": "Commander, is there any mission today? I'm ready anytime.",
+      "vi": "Chỉ huy, hôm nay có nhiệm vụ nào không? Tôi sẵn sàng bất cứ lúc nào.",
+      "voice": "RPD_HELLO_JP.ogg"
+    },
+    "gfl1_simonov": {
+      "en": "Did you happen to miss me again?",
+      "vi": "Ngài lại nhớ đến tôi rồi phải không?",
+      "voice": "SKS_HELLO_JP.ogg"
+    },
+    "gfl1_skorpion": {
+      "en": "Commander! Nice timing, let's go train.",
+      "vi": "Chỉ huy! Đúng lúc quá, ta đi tập luyện thôi nào.",
+      "voice": "VZ61_HELLO_JP.ogg"
+    },
+    "gfl1_sten_mkii": {
+      "en": "We've met again.",
+      "vi": "Chúng ta lại gặp nhau rồi.",
+      "voice": "StenMK2_HELLO_JP.ogg"
+    },
+    "gfl1_sterling": {
+      "en": "Sshhh — the miracle-coveting Army of Darkness is waiting for us.",
+      "vi": "Suỵt — Binh đoàn Bóng Tối thèm khát phép màu đang rình chờ chúng ta đấy.",
+      "voice": "Sterling_HELLO_JP.ogg"
+    },
+    "gfl1_stg44": {
+      "en": "So carefree enough, eh?",
+      "vi": "Thong thả thoải mái quá nhỉ?",
+      "voice": "STG44_HELLO_JP.ogg"
+    },
+    "gfl1_sv_98": {
+      "en": "Welcome back.",
+      "vi": "Chào mừng ngài trở lại.",
+      "voice": "SV98_HELLO_JP.ogg"
+    },
+    "gfl1_svd": {
+      "en": "Commander, be grateful that I can assist in today's operation.",
+      "vi": "Chỉ huy, hãy thấy biết ơn vì tôi có thể hỗ trợ chiến dịch hôm nay đi nhé.",
+      "voice": "SVD_HELLO_JP.ogg"
+    },
+    "gfl1_tec_9": {
+      "en": "Ah, it's just you, Commander. Haa... I too will work harder.",
+      "vi": "À, chỉ là Chỉ huy thôi à. Hàa... Tôi cũng sẽ cố gắng làm việc chăm chỉ hơn.",
+      "voice": "TEC9_HELLO_JP.ogg"
+    },
+    "gfl1_usas_12": {
+      "en": "I'm a T-doll who received high level training, let show you how it's done~",
+      "vi": "Tôi là T-Doll đã qua huấn luyện cao cấp, để tôi cho ngài thấy tay nghề thực thụ nhé~",
+      "voice": "USAS-12_HELLO_JP.ogg"
+    },
+    "gfl1_vp70": {
+      "en": "May today be a peaceful and uneventful day.",
+      "vi": "Chúc hôm nay là một ngày bình yên, không sóng gió.",
+      "voice": "VP70_HELLO_JP.ogg"
+    }
   }
 }
