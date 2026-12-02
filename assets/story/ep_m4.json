@@ -1,1 +1,843 @@
-{"id":"ep_m4","number":"M4","season":6,"season_short":"⚔️ Melee Fact","season_title":"⚔️ Elmo Melee Fact — Biên Niên Binh Khí Cận Chiến & Quyền Giáp (M1–M7)","is_ex":false,"tag":"⚔️ MELEE FACT · TẬP M4 // KIẾM LỬA SHISHKEBAB & BỘ TỨ CROSS_BLADES (#345–#352)","title":"Từ Kiếm Sĩ Quan Trung Hoa & Kiếm Lửa Địa Ngục Gehenna Đến Bộ Tứ Khoa Học Viễn Tưởng CROSS_Blades","title_theme":"cyber-neon","title_html":"⚔️ Tập M4: <span class=\"t-accent\">Shishkebab · Gehenna</span> &amp; Bộ Tứ <span class=\"t-cyan\">CROSS_Blades</span>","summary":"8 thanh bảo kiếm (#345–#352): Chinese Officer Sword (Jiangyu & Qiongjiu), Katana GRA (Krolik), Shishkebab & Gehenna lửa xanh (Vector) cùng bộ tứ CROSS_Blades của Niero: BER2 Laser Sword, Plasma Katana (đối đầu Krolik – Sweeper), Crucible Blade & Phi Đao Plasma!","cover_bg":"assets/story/covers/ep_m4.jpg","accent":"#06b6d4","weapon_ids":[345,346,347,348,349,350,351,352],"lead_dolls":["gfl2_vector","gfl2_phaetusa","gfl2_jiangyu"],"cast_keys":["krolik","mayling shen","jiangyu","qiongjiu","springfield","balthilde","vector","persica","phaetusa","cheeta","leva","voymastina","asteria","klukai","soppo"],"blocks":[{"type":"narration","text_html":"<strong>Elmo Melee Fact — Tập M4: Kiếm Cổ, Lửa Địa Ngục &amp; Tứ Đại Siêu Đao Năng Lượng</strong>"},{"type":"narration","text_html":"Nói chuyện lãn lơ · Khoang Khí Tài Tàu Elmo · Ngoại Truyện Binh Khí Lạnh — Director&#x27;s Cut (8 tuyệt phẩm lưỡi kiếm, chờ cấp mã #ID)"},{"type":"narration","text_html":"<strong>KENG—XOẸT!!</strong>"},{"type":"narration","text_html":"<span class=\"story-act\">(Tiếng rút kiếm vang lanh lảnh khắp khoang xưởng, ánh thép sắc lạnh phản chiếu lên đôi mắt rực sáng của Krolik.)</span>"},{"type":"dialogue","speaker_key":"krolik","speaker_label":"Krolik (Charolic)","doll_id":"doll_krolik","universe":"gfl2","chibi_url":"assets/chibis/doll_krolik.webp","greeting_voice_url":"https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg","greeting_quote_vi":"Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!","greeting_quote_en":"Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!","lines_html":["<span class=\"story-act\">(đứng giữa vòng người, thanh Katana vừa rút khỏi vỏ nằm ngang trước ngực, hai tai thỏ dựng đứng vì phấn khích)</span> &quot;Là thép thật!! Hồi nãy toàn cánh quạt trực thăng với bảng hiệu nước ngọt làm tôi tức muốn bốc khói — nghe tiếng rút vỏ này đi, chỉ có kiếm sĩ mới hiểu thứ âm thanh này!&quot;"]},{"type":"dialogue","speaker_key":"mayling shen","speaker_label":"Mayling Shen","doll_id":"doll_mayling","universe":"gfl2","chibi_url":"assets/chibis/speaker_mayling.webp","greeting_voice_url":"assets/sfx/mayling_bonus.mp3","greeting_quote_vi":"Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...","greeting_quote_en":"Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...","lines_html":["<span class=\"story-act\">(ôm cuốn sổ kiểm kê chạy vọt tới, dậm chân kêu oai oái)</span> &quot;Chị Krolik!! Hộp còn chưa khui xong mà chị đã rút kiếm ra rồi! Kiểm kê trước, múa sau ạ!!&quot;"]},{"type":"dialogue","speaker_key":"jiangyu","speaker_label":"Jiangyu (Type 97)","doll_id":"gfl2_jiangyu","universe":"gfl2","chibi_url":"assets/chibis/gfl2_jiangyu.webp","greeting_voice_url":"https://iopwiki.com/images/8/8f/Jiangyu_Daily01_JP.ogg","greeting_quote_vi":"Chỉ huy, hãy cho em thêm nhiều cơ hội tỏa sáng nhé! Em sẽ ngoan ngoãn nghe theo mệnh lệnh của Đội trưởng Groza!","greeting_quote_en":"Commander, give me more opportunities to shine. I'll behave and listen to Leader Groza's orders!","lines_html":["<span class=\"story-act\">(chen phắt vào giữa, giơ cao tay như học sinh xin phát biểu)</span> &quot;Đúng đó!! Theo đúng thứ tự danh sách thì thanh kiếm sĩ quan phương Đông của em phải lên sân khấu trước chứ, sao chị lại giành chỗ đứng đầu?&quot;"]},{"type":"dialogue","speaker_key":"qiongjiu","speaker_label":"Qiongjiu (QBZ-191)","doll_id":"gfl2_qiongjiu","universe":"gfl2","chibi_url":"assets/chibis/gfl2_qiongjiu.webp","greeting_voice_url":"https://iopwiki.com/images/7/7a/Qiongjiu_Daily01_JP.ogg","greeting_quote_vi":"Báo cáo nhiệm vụ phải đánh số lưu trữ đàng hoàng, còn quần áo thì phân theo màu sắc và kiểu dáng. Chẳng phải đó là lẽ thường tình sao?","greeting_quote_en":"Mission reports should be filed numerically, and clothes sorted by color and style. Isn't that just common sense?","lines_html":["<span class=\"story-act\">(khoanh tay đứng sát bàn, giọng điềm đạm nhưng đầy uy lực)</span> &quot;Theo sổ thì Jiangyu nói đúng. Krolik, tra thanh Katana về hộp. Đến lượt mình hẵng rút.&quot;"]},{"type":"dialogue","speaker_key":"krolik","speaker_label":"Krolik (Charolic)","doll_id":"doll_krolik","universe":"gfl2","chibi_url":"assets/chibis/doll_krolik.webp","greeting_voice_url":"https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg","greeting_quote_vi":"Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!","greeting_quote_en":"Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!","lines_html":["<span class=\"story-act\">(miễn cưỡng tra kiếm vào vỏ kêu TÁCH, hừ mũi)</span> &quot;Hừ… Tôi chỉ thử độ sắc thôi, đã chém ai đâu!&quot;"]},{"type":"dialogue","speaker_key":"mayling shen","speaker_label":"Mayling Shen","doll_id":"doll_mayling","universe":"gfl2","chibi_url":"assets/chibis/speaker_mayling.webp","greeting_voice_url":"assets/sfx/mayling_bonus.mp3","greeting_quote_vi":"Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...","greeting_quote_en":"Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...","lines_html":["<span class=\"story-act\">(lật trang sổ mới, thở phào nhẹ nhõm)</span> &quot;Được rồi, ghi sổ! Chốt hạ buổi kiểm kê hôm nay là <strong>tám tuyệt phẩm lưỡi kiếm độc lập</strong> — mở hàng hòm đầu tiên từ hộp thép cổ điển và lửa địa ngục trước nha!&quot;"]},{"type":"scene","title":"CỤM 1: KIẾM THÉP CỔ ĐIỂN & LỬA ĐỊA NGỤC (CLASSIC MELEE PACK)"},{"type":"weapon","weapon_id":345,"title":"Chinese Officer Sword — Kiếm Sĩ Quan Trung Hoa","category":"Cận chiến","universe":"fo3","image":"custom_images/p2_m4_chinese_sword.png","tdoll_name":"","tdoll_version":"","excerpt":"Thanh kiếm một lưỡi cổ điển mang phom dáng đao/kiếm sĩ quan Trung Hoa của Fallout 3 / New Vegas — vũ khí tiêu chuẩn của đội biệt kích Crimson Dragoons tiền chiến trong lore Fallo…","specs_html":["<strong>Lịch sử &amp; Thông số: </strong>Thanh kiếm một lưỡi cổ điển mang phom dáng đao/kiếm sĩ quan Trung Hoa của Fallout 3 / New Vegas — vũ khí tiêu chuẩn của đội biệt kích Crimson Dragoons tiền chiến trong lore Fallout, nổi tiếng với thanh độc bản nhiễm điện Jingwei&#x27;s Shocksword trong chiến dịch Operation: Anchorage. Thân lưỡi mỏng, trọng lượng nhẹ, cân bằng tốt và cho tốc độ chém lia rất nhanh.","<strong>T-Doll / Nhân sự gắn liền: </strong>Vũ khí thuần vũ trụ Fallout 3 / FNV — cực kỳ hợp phong vị võ thuật phương Đông của <strong>🥋 Jiangyu (Type 97)</strong> và sự nghiêm nghị chuẩn mực của <strong>🌿 Qiongjiu (QBZ-191)</strong> (cả hai đều <strong>đang có mặt trên tàu Elmo</strong>)."]},{"type":"dialogue","speaker_key":"jiangyu","speaker_label":"Jiangyu (Type 97)","doll_id":"gfl2_jiangyu","universe":"gfl2","chibi_url":"assets/chibis/gfl2_jiangyu.webp","greeting_voice_url":"https://iopwiki.com/images/8/8f/Jiangyu_Daily01_JP.ogg","greeting_quote_vi":"Chỉ huy, hãy cho em thêm nhiều cơ hội tỏa sáng nhé! Em sẽ ngoan ngoãn nghe theo mệnh lệnh của Đội trưởng Groza!","greeting_quote_en":"Commander, give me more opportunities to shine. I'll behave and listen to Leader Groza's orders!","lines_html":["<span class=\"story-act\">(rút phắt thanh kiếm khỏi vỏ, múa liền một đường kiếm pháp phim hành động gió rít VÙ—VÙ khiến cả phòng vỗ tay rào rào)</span> &quot;Hây da!! Xem này Chỉ huy ơi — nhẹ tay, trọng tâm mượt mà, cảnh quay thế này mà đưa lên màn ảnh là phòng vé bùng nổ luôn!&quot;"]},{"type":"dialogue","speaker_key":"qiongjiu","speaker_label":"Qiongjiu (QBZ-191)","doll_id":"gfl2_qiongjiu","universe":"gfl2","chibi_url":"assets/chibis/gfl2_qiongjiu.webp","greeting_voice_url":"https://iopwiki.com/images/7/7a/Qiongjiu_Daily01_JP.ogg","greeting_quote_vi":"Báo cáo nhiệm vụ phải đánh số lưu trữ đàng hoàng, còn quần áo thì phân theo màu sắc và kiểu dáng. Chẳng phải đó là lẽ thường tình sao?","greeting_quote_en":"Mission reports should be filed numerically, and clothes sorted by color and style. Isn't that just common sense?","lines_html":["<span class=\"story-act\">(khẽ gật đầu công nhận nhưng ánh mắt vẫn cực kỳ sắc lạnh theo sát đầu mũi kiếm)</span> &quot;Độ cân bằng chuẩn mực, tôi công nhận. Nhưng múa xong thì tra vào bao ngay đi, Jiangyu — mũi kiếm em vừa sượt cách bảng điều khiển của Mayling đúng hai phân đấy.&quot;"]},{"type":"dialogue","speaker_key":"mayling shen","speaker_label":"Mayling Shen","doll_id":"doll_mayling","universe":"gfl2","chibi_url":"assets/chibis/speaker_mayling.webp","greeting_voice_url":"assets/sfx/mayling_bonus.mp3","greeting_quote_vi":"Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...","greeting_quote_en":"Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...","lines_html":["<span class=\"story-act\">(ôm chặt bảng điều khiển vào ngực, lùi hẳn ra sau lưng ghế)</span> &quot;Chị Jiangyu… làm ơn lần sau múa hướng ra phía cửa sổ giùm em với ạ…&quot;"]},{"type":"weapon","weapon_id":346,"title":"Katana — Kiếm Nhật Gun Runners' Arsenal","category":"Cận chiến","universe":"fnv","image":"custom_images/p2_m4_katana_gra.png","tdoll_name":"","tdoll_version":"","excerpt":"Thanh Katana cổ điển trứ danh được đội ngũ Gun Runners tại vùng Mojave chế tác trong Fallout: New Vegas (GRA): rèn thuần thép truyền thống không cần mạch điện tương lai, nổi tiến…","specs_html":["<strong>Lịch sử &amp; Thông số: </strong>Thanh <strong>Katana</strong> cổ điển trứ danh được đội ngũ Gun Runners tại vùng Mojave chế tác trong Fallout: New Vegas (GRA): rèn thuần thép truyền thống không cần mạch điện tương lai, nổi tiếng nhờ tốc độ xuất chiêu nhanh như chớp và tỷ lệ chí mạng cực cao. Có thể nâng cấp thêm vỏ bọc cân bằng, lưỡi gia cố thép đặc và chuôi quấn lụa chuẩn kiếm đạo.","<strong>T-Doll / Nhân sự gắn liền: </strong>Vũ khí thuần vũ trụ Fallout: New Vegas — chạm đúng dây tự tôn kiếm đạo của <strong>🐰 Krolik (Charolic)</strong> (<strong>đang có mặt trên tàu Elmo</strong>)."]},{"type":"dialogue","speaker_key":"krolik","speaker_label":"Krolik (Charolic)","doll_id":"doll_krolik","universe":"gfl2","chibi_url":"assets/chibis/doll_krolik.webp","greeting_voice_url":"https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg","greeting_quote_vi":"Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!","greeting_quote_en":"Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!","lines_html":["<span class=\"story-act\">(nâng thanh Katana thép thuần khiết bằng hai tay ngắm ánh thép sáng loáng dưới đèn xưởng, giọng trầm xuống đầy tôn trọng)</span> &quot;Không cần mạch điện hay lò lửa màu mè — chỉ riêng đường rèn thép thuần túy, sống kiếm sắc gọn này thôi cũng đủ khiến mọi kiếm sĩ phải kính trọng rồi!&quot;"]},{"type":"dialogue","speaker_key":"springfield","speaker_label":"Springfield","doll_id":"gfl2_springfield","universe":"gfl2","chibi_url":"assets/chibis/gfl2_springfield.webp","greeting_voice_url":"https://iopwiki.com/images/3/3e/Springfield_Daily01_JP.ogg","greeting_quote_vi":"Doanh thu quán cà phê tháng này lại tăng nữa rồi. Mọi người đều chăm chỉ làm việc nên tôi cũng không thể lơ là được.","greeting_quote_en":"The profits of our café are up again this month. Everyone has been hard at work, so I can't slack off either.","lines_html":["<span class=\"story-act\">(mỉm cười hiền hậu rót tách trà nóng đặt ngay bên cạnh cô)</span> &quot;Ara ara~ Hiếm khi nào thấy em giữ được phong thái điềm tĩnh và tao nhã thế này đó, Krolik. Uống chút trà ấm rồi hãy ngắm tiếp nhé~&quot;"]},{"type":"dialogue","speaker_key":"krolik","speaker_label":"Krolik (Charolic)","doll_id":"doll_krolik","universe":"gfl2","chibi_url":"assets/chibis/doll_krolik.webp","greeting_voice_url":"https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg","greeting_quote_vi":"Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!","greeting_quote_en":"Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!","lines_html":["<span class=\"story-act\">(tai thỏ khẽ giật, hắng giọng nhưng tay vẫn không rời chuôi kiếm)</span> &quot;T-Tôi vốn lúc nào cũng điềm tĩnh! Chỉ là hôm nay thép tốt quá thôi!&quot;"]},{"type":"weapon","weapon_id":347,"title":"Shishkebab — Kiếm Lửa Tự Chế Cổ Điển (FO3 / FNV)","category":"Cận chiến","universe":"fo3","image":"custom_images/p2_m4_shishkebab.png","tdoll_name":"","tdoll_version":"","excerpt":"Khác hẳn với thanh Katana đốt gas bóng bẩy ở vùng Commonwealth, phiên bản Shishkebab cổ điển của Fallout 3 / New Vegas mang đậm chất cơ khí tự chế điên rồ: ghép trực tiếp từ lưỡi…","specs_html":["<strong>Lịch sử &amp; Thông số: </strong>Khác hẳn với thanh Katana đốt gas bóng bẩy ở vùng Commonwealth, phiên bản <strong>Shishkebab cổ điển của Fallout 3 / New Vegas</strong> mang đậm chất cơ khí tự chế điên rồ: ghép trực tiếp từ <strong>lưỡi máy cắt cỏ, tay phanh xe mô-tô, đèn mồi lửa và bình xăng gắn thẳng kèm găng tay cách nhiệt</strong> bảo vệ tay! Bóp tay phanh là xăng phun dọc sống lưỡi bùng cháy ngùn ngụt, chém tới đâu thiêu rụi tới đó.","<strong>T-Doll / Nhân sự gắn liền: </strong>Vũ khí biểu tượng vũ trụ Fallout — giao điểm hoàn hảo giữa <strong>🔥 Vector</strong> (hệ Lửa) và <strong>🔧 Balthilde (LS/26)</strong> (thợ độ cơ khí — cả hai đều <strong>đang có mặt trên tàu Elmo</strong>)."]},{"type":"dialogue","speaker_key":"balthilde","speaker_label":"Balthilde (LS/26)","doll_id":"doll_balthilde","universe":"gfl2","chibi_url":"assets/chibis/doll_balthilde.webp","greeting_voice_url":"https://iopwiki.com/images/4/4d/Balthilde_Daily01_JP.ogg","greeting_quote_vi":"...Cười lên nào, đừng lườm nữa, phải cười lên... Quái lạ, trông tôi vẫn cứ như đang hăm dọa người ta à? ...Hừm, sau hôm nay sẽ chẳng ai dám nói thế nữa đâu! ...Á không, phải giữ nụ cười...","greeting_quote_en":"...Keep smiling, don't glare, keep smiling... What the heck, do I still look like I'm mean-mugging everyone? ...Hmph,you won't be able to say that again after today! ...Ah, no, got to keep smiling...","lines_html":["<span class=\"story-act\">(cười khoái chí vỗ bốp một cái lên vai Vector làm cô hơi khựng lại, chỉ vào cụm tay phanh nối ống xăng)</span> &quot;Ha ha!! Lưỡi máy cắt cỏ ghép tay phanh xe máy ra cây kiếm lửa! Tay kỹ sư nào nghĩ ra đúng là thiên tài thực dụng — hỏng chỗ nào ra bãi phế liệu nhặt đồ thay chỗ đó!&quot;"]},{"type":"dialogue","speaker_key":"vector","speaker_label":"Vector","doll_id":"gfl2_vector","universe":"gfl2","chibi_url":"assets/chibis/gfl2_vector.webp","greeting_voice_url":"https://iopwiki.com/images/a/a5/Vector_HELLO_JP.ogg","greeting_quote_vi":"Hôm nay tôi làm thư ký... Hừm, thất vọng rồi à?","greeting_quote_en":"I'm the secretary today... Heh, disappointed?","lines_html":["<span class=\"story-act\">(lặng lẽ đeo chiếc găng cách nhiệt vào, bóp nhẹ tay phanh cho ngọn lửa cam bùng lên soi vào đôi mắt lạnh tanh)</span> &quot;Cấu trúc thô sơ. Nhưng lửa bén nhanh và dễ tiếp nhiên liệu — dùng được.&quot;"]},{"type":"dialogue","speaker_key":"balthilde","speaker_label":"Balthilde (LS/26)","doll_id":"doll_balthilde","universe":"gfl2","chibi_url":"assets/chibis/doll_balthilde.webp","greeting_voice_url":"https://iopwiki.com/images/4/4d/Balthilde_Daily01_JP.ogg","greeting_quote_vi":"...Cười lên nào, đừng lườm nữa, phải cười lên... Quái lạ, trông tôi vẫn cứ như đang hăm dọa người ta à? ...Hừm, sau hôm nay sẽ chẳng ai dám nói thế nữa đâu! ...Á không, phải giữ nụ cười...","greeting_quote_en":"...Keep smiling, don't glare, keep smiling... What the heck, do I still look like I'm mean-mugging everyone? ...Hmph,you won't be able to say that again after today! ...Ah, no, got to keep smiling...","lines_html":["<span class=\"story-act\">(chỉ vào ngọn lửa, cười vang hơn nữa)</span> &quot;Nghe chưa cả phòng?! &#x27;Dùng được&#x27; là lời khen cao nhất của bà chị hệ Lửa đó, quý lắm nha!&quot;"]},{"type":"dialogue","speaker_key":"mayling shen","speaker_label":"Mayling Shen","doll_id":"doll_mayling","universe":"gfl2","chibi_url":"assets/chibis/speaker_mayling.webp","greeting_voice_url":"assets/sfx/mayling_bonus.mp3","greeting_quote_vi":"Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...","greeting_quote_en":"Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...","lines_html":["<span class=\"story-act\">(đứng nép sát bình chữa cháy, nuốt nước bọt nhìn ngọn lửa bập bùng)</span> &quot;Chị Vector ơi test một giây thôi rồi nhả tay phanh giùm em với, mùi xăng bốc nồng khắp khoang rồi ạ!&quot;"]},{"type":"weapon","weapon_id":348,"title":"Gehenna — Kiếm Lửa Địa Ngục Độc Bản","category":"Cận chiến","universe":"fnv","image":"custom_images/p2_m4_gehenna.png","tdoll_name":"","tdoll_version":"","excerpt":"Phiên bản độc bản tối thượng của Shishkebab trong Fallout: New Vegas (Gun Runners' Arsenal), đặt tên theo thung lũng lửa địa ngục Gehenna. Sử dụng hỗn hợp nhiên liệu đốt cháy ở n…","specs_html":["<strong>Lịch sử &amp; Thông số: </strong>Phiên bản độc bản tối thượng của Shishkebab trong Fallout: New Vegas <span class=\"story-act\">(Gun Runners&#x27; Arsenal)</span>, đặt tên theo thung lũng lửa địa ngục Gehenna. Sử dụng hỗn hợp nhiên liệu đốt cháy ở nhiệt độ cực cao khiến <strong>ngọn lửa dọc lưỡi kiếm bừng sáng sắc XANH DƯƠNG rực rỡ</strong> thay vì lửa cam thường — tăng vọt sát thương thiêu đốt và khả năng đốt xuyên giáp mục tiêu!","<strong>T-Doll / Nhân sự gắn liền: </strong>Vũ khí độc bản Fallout: New Vegas (khiến cả <strong>🔥 Vector</strong> lẫn <strong>🐰 Krolik</strong> đều phải để mắt — cả hai đều <strong>đang có mặt trên tàu Elmo</strong>).","<strong>CẠCH—XÌ!</strong>","<span class=\"story-act\">(Mayling gập nắp hộp kiếm thép cổ điển, Balthilde dập tắt tàn lửa của thanh Gehenna bằng bình chữa cháy mini. Một bộ va-li hợp kim đen lạnh toát được kéo lên bàn, ánh sáng xanh tím rò ra qua khe nắp.)</span>","<span class=\"story-act\">(Đúng lúc đó, cánh cửa trượt khoang khí tài khẽ mở — 🎭 Phaetusa vừa kết thúc chuyến tuần tra dài ngày bước vào, bên hông đeo gọn thanh CyberOut 77 lõi Ăn mòn xanh lục cô vừa ghé kho nhận từ hôm trước.)</span>"]},{"type":"dialogue","speaker_key":"vector","speaker_label":"Vector","doll_id":"gfl2_vector","universe":"gfl2","chibi_url":"assets/chibis/gfl2_vector.webp","greeting_voice_url":"https://iopwiki.com/images/a/a5/Vector_HELLO_JP.ogg","greeting_quote_vi":"Hôm nay tôi làm thư ký... Hừm, thất vọng rồi à?","greeting_quote_en":"I'm the secretary today... Heh, disappointed?","lines_html":["<span class=\"story-act\">(nhìn ngọn lửa xanh dương cháy rít gần như không một gợn khói, khóe môi khẽ nhếch lên một đường cực mảnh hiếm hoi)</span> &quot;Nhiệt độ đốt hoàn toàn. Sạch sẽ và triệt để hơn bản thường.&quot;"]},{"type":"dialogue","speaker_key":"krolik","speaker_label":"Krolik (Charolic)","doll_id":"doll_krolik","universe":"gfl2","chibi_url":"assets/chibis/doll_krolik.webp","greeting_voice_url":"https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg","greeting_quote_vi":"Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!","greeting_quote_en":"Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!","lines_html":["<span class=\"story-act\">(nhíu mày, siết chặt chuôi Katana với vẻ ganh đua lộ rõ)</span> &quot;Hừm… Lửa xanh thì sao chứ?! Mạch gia nhiệt trên kiếm của tôi cũng chẳng thua ai đâu!&quot;"]},{"type":"dialogue","speaker_key":"vector","speaker_label":"Vector","doll_id":"gfl2_vector","universe":"gfl2","chibi_url":"assets/chibis/gfl2_vector.webp","greeting_voice_url":"https://iopwiki.com/images/a/a5/Vector_HELLO_JP.ogg","greeting_quote_vi":"Hôm nay tôi làm thư ký... Hừm, thất vọng rồi à?","greeting_quote_en":"I'm the secretary today... Heh, disappointed?","lines_html":["<span class=\"story-act\">(không quay đầu, nhả tay phanh tắt lửa rồi đáp bằng giọng phẳng lặng)</span> &quot;Chưa ai nói cô thua. Kiếm của cô là để chém. Thứ này là để đốt.&quot;"]},{"type":"dialogue","speaker_key":"mayling shen","speaker_label":"Mayling Shen","doll_id":"doll_mayling","universe":"gfl2","chibi_url":"assets/chibis/speaker_mayling.webp","greeting_voice_url":"assets/sfx/mayling_bonus.mp3","greeting_quote_vi":"Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...","greeting_quote_en":"Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...","lines_html":["<span class=\"story-act\">(đeo đôi găng cách điện vào, giọng đầy nghiêm trọng)</span> &quot;Hết thép, hết lửa rồi. Giờ bước sang đồ năng lượng tương lai! Tiến sĩ Persica ơi, làm ơn đặt cốc cà phê ra thật xa cái hộp này — thứ bên trong mà dính nước chập mạch là em khóc thật đó nha!&quot;"]},{"type":"dialogue","speaker_key":"persica","speaker_label":"Tiến sĩ Persica","doll_id":"","universe":"gfl1","chibi_url":"assets/chibis/speaker_persica.webp","greeting_voice_url":"","greeting_quote_vi":"Ừm… chờ tôi pha thêm ly cà phê đậm đặc mười viên đường nữa rồi mình mổ xẻ tiếp khẩu này nhé, Chỉ huy.","greeting_quote_en":"Mm... wait while I brew another extra-sweet coffee, then we'll dissect this firearm, Commander.","lines_html":["<span class=\"story-act\">(ôm sát cốc cà phê đen vào ngực, lùi đúng nửa bước với đôi mắt thâm quầng sáng quắc)</span> &quot;Yên tâm, cà phê tôi bảo vệ còn kỹ hơn bo mạch khoang lab dã chiến nữa. …Mà mở nhanh lên đi Mayling, tôi sắp không chịu nổi tò mò rồi!&quot;"]},{"type":"dialogue","speaker_key":"phaetusa","speaker_label":"Phaetusa","doll_id":"gfl2_phaetusa","universe":"gfl2","chibi_url":"assets/chibis/gfl2_phaetusa.webp","greeting_voice_url":"https://iopwiki.com/images/9/95/Phaetusa_Login_JP.ogg","greeting_quote_vi":"Mừng ngài trở lại, Chỉ huy. Lưỡi đao của tôi lẫn Nyxie đều đã mài sắc sẵn sàng rồi.","greeting_quote_en":"Welcome back, Commander. My blades are already sharpened.","lines_html":["<span class=\"story-act\">(mỉm cười dịu dàng gật đầu chào Chỉ huy và cả phòng)</span> &quot;Quản trị viên, mọi người, tôi vừa hoàn tất ca tuần tra ngoài trạm về rồi đây. Nghe nói trong khoang đang khui lô siêu đao năng lượng nên tôi ghé qua xem thử ngay — thanh lưỡi Ăn mòn hôm trước mọi người để dành rất vừa tay đấy ạ.&quot;"]},{"type":"scene","title":"CỤM 2: TỨ ĐẠI SIÊU PHẨM NĂNG LƯỢNG (CROSS_BLADES)"},{"type":"narration","text_html":"<strong>Ghi chú công nghệ chung: </strong>Cả ba thanh siêu đao trong gói này đều sở hữu cơ chế nâng cấp nhiều bậc khiến hiệu ứng lưỡi năng lượng mạnh dần lên, và đặc biệt <strong>sát thương năng lượng vẫn cộng thẳng theo chỉ số Sức mạnh (Strength)</strong> — khắc phục triệt để điểm yếu cố hữu của Shishkebab bản gốc Commonwealth!"},{"type":"weapon","weapon_id":349,"title":"BER2 \"Laser Sword\" — Kiếm Laser General Atomics","category":"Cận chiến","universe":"default","image":"custom_images/p2_m4_ber2_laser.png","tdoll_name":"","tdoll_version":"","excerpt":"Món vũ khí mang giai thoại hài hước nhất lịch sử công nghiệp tiền chiến (thuần nâng cấp theo nhánh Science!, sát thương năng lượng cộng thẳng theo Strength): ban đầu được tập đoà…","specs_html":["<strong>Lịch sử &amp; Thông số: </strong>Món vũ khí mang giai thoại hài hước nhất lịch sử công nghiệp tiền chiến <span class=\"story-act\">(thuần nâng cấp theo nhánh Science!, sát thương năng lượng cộng thẳng theo Strength)</span>: ban đầu được tập đoàn <strong>General Atomics</strong> phát triển làm… <strong>máy tỉa hàng rào Laser dân dụng</strong>, nhưng sau hàng loạt <strong>vụ cháy nhà thảm khốc lúc thử nghiệm thực địa</strong>, hãng bèn xoay trục độ lại thành <strong>BER2</strong> rồi dùng quan hệ vận động Lầu Năm Góc mang đi thử nghiệm quân sự! Chính cái tên <strong>&quot;Laser Sword&quot;</strong> ra đời từ câu chửi để đời của kẻ phản đối gay gắt nhất buổi thử nghiệm — <strong>Trung tá Hatte Neuspauper</strong>: &quot;Tôi đếch quan tâm nó có nóng hơn mặt trời hay không, chúng ta không còn dùng kiếm nữa rồi!&quot;","<strong>T-Doll / Nhân sự gắn liền: </strong>Công nghệ viễn tưởng Fallout — làm <strong>🧨 Cheeta (MP7)</strong>, <strong>☕ Tiến sĩ Persica</strong> và <strong>🦊 Leva</strong> bật cười nghiêng ngả."]},{"type":"dialogue","speaker_key":"cheeta","speaker_label":"Cheeta (MP7)","doll_id":"gfl2_cheeta","universe":"gfl2","chibi_url":"assets/chibis/gfl2_cheeta.webp","greeting_voice_url":"https://iopwiki.com/images/2/21/MP7_HELLO_JP.ogg","greeting_quote_vi":"Hửm? Có chuyện gì cần thiên tài này giúp không?","greeting_quote_en":"Hmm? Is there anything you need help with?","lines_html":["<span class=\"story-act\">(đọc xong tờ hồ sơ tiền chiến thì ôm bụng cười lăn lộn trên sàn)</span> &quot;Á há há!! Từ máy cắt hàng rào làm cháy trụi nhà hàng xóm đem đổi tên bán thẳng cho quân đội?! General Atomics đúng là thiên tài lùa gà thời tiền chiến!&quot;"]},{"type":"dialogue","speaker_key":"persica","speaker_label":"Tiến sĩ Persica","doll_id":"","universe":"gfl1","chibi_url":"assets/chibis/speaker_persica.webp","greeting_voice_url":"","greeting_quote_vi":"Ừm… chờ tôi pha thêm ly cà phê đậm đặc mười viên đường nữa rồi mình mổ xẻ tiếp khẩu này nhé, Chỉ huy.","greeting_quote_en":"Mm... wait while I brew another extra-sweet coffee, then we'll dissect this firearm, Commander.","lines_html":["<span class=\"story-act\">(suýt sặc ngụm cà phê, vội lau khóe miệng cười bất lực)</span> &quot;Khụ… Về mặt kỹ thuật thì cái tên &#x27;Laser Sword&#x27; là thành quả của một câu chửi thề. Phải ghi thẳng vào biên niên sử công nghiệp mới được!&quot;"]},{"type":"dialogue","speaker_key":"leva","speaker_label":"Leva (UMP45)","doll_id":"gfl2_leva","universe":"gfl2","chibi_url":"assets/chibis/gfl2_leva.webp","greeting_voice_url":"https://iopwiki.com/images/5/5a/UMP45_HELLO_JP.ogg","greeting_quote_vi":"Chuẩn bị làm việc chăm chỉ rồi à? Hy vọng ngài vẫn kịp giờ nhé, hehe...♪","greeting_quote_en":"Preparing to work hard? Hope you can still make it in time hehe...♪","lines_html":["<span class=\"story-act\">(nhún vai, nở nụ cười nửa miệng xoay đồng Caps)</span> &quot;Fufu~ Cái ông Trung tá kia mà rơi sang Commonwealth thấy bọn Deathclaw lao thẳng vào mặt lúc hết đạn thì chắc quay xe đặt mua liền ba cây &#x27;máy tỉa hàng rào&#x27; này đấy~&quot;"]},{"type":"weapon","weapon_id":350,"title":"Plasma Katana — Katana Tinh Thể Plasma REPCONN","category":"Cận chiến","universe":"default","image":"custom_images/p2_m4_plasma_katana.png","tdoll_name":"","tdoll_version":"","excerpt":"Do REPCONN Aerospace thiết kế theo đơn đặt hàng thử nghiệm vũ khí cận chiến hợp hạch của chính phủ Mỹ (kết hợp nâng cấp cả Science! lẫn Blacksmithing, sát thương năng lượng cộng…","specs_html":["<strong>Lịch sử &amp; Thông số: </strong>Do <strong>REPCONN Aerospace</strong> thiết kế theo đơn đặt hàng thử nghiệm vũ khí cận chiến hợp hạch của chính phủ Mỹ <span class=\"story-act\">(kết hợp nâng cấp cả Science! lẫn Blacksmithing, sát thương năng lượng cộng thẳng theo Strength)</span>. Thay vì dùng khí nóng đơn thuần, lưỡi kiếm được đúc từ <strong>tinh thể Plasma kết tinh <span class=\"story-act\">(crystallized plasma)</span></strong> có thể gia nhiệt siêu tốc lên mức chém ngọt mọi lớp giáp. Tuy cực kỳ sắc bén, dự án cuối cùng vẫn bị hủy bỏ chỉ vì <strong>chi phí chế tạo một khối tinh thể Plasma đủ lớn làm nguyên lưỡi kiếm quá đắt đỏ đến mức phá sản</strong>.","<strong>T-Doll / Nhân sự gắn liền: </strong>Vũ khí công nghệ đỉnh cao khớp tuyệt đối với <strong>🐰 Krolik (Charolic)</strong>, cặp song nhân cách <strong>🎭 Phaetusa / Sweeper</strong>, <strong>☕ Tiến sĩ Persica</strong> và khiến quản lý ngân sách <strong>🌿 Qiongjiu</strong> phải giật mình (tất cả đều <strong>đang có mặt trên tàu Elmo</strong>).","<strong>⚔️ Sweeper (&quot;Nyxie&quot;): </strong><span class=\"story-act\">(nhân cách thứ hai đột ngột tiếp quản khung DUAL DSI-9, nụ cười dịu dàng biến mất nhường chỗ cho ánh mắt sắc lạnh đầy khiêu khích hướng thẳng sang Krolik)</span> &quot;Đẹp thì ích gì nếu không chém đôi được giáp địch? Này con thỏ nóng tính — thanh tinh thể này với thanh lưỡi Ăn mòn bên hông tôi, ra boong sau so xem ai chém ngọt hơn không?&quot;"]},{"type":"dialogue","speaker_key":"krolik","speaker_label":"Krolik (Charolic)","doll_id":"doll_krolik","universe":"gfl2","chibi_url":"assets/chibis/doll_krolik.webp","greeting_voice_url":"https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg","greeting_quote_vi":"Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!","greeting_quote_en":"Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!","lines_html":["<span class=\"story-act\">(kích hoạt lưỡi tinh thể Plasma sáng xanh rực rỡ kêu ong ong, hai mắt lấp lánh như vừa tìm thấy báu vật đời mình)</span> &quot;Đẹp quá… Tinh thể Plasma kết tinh nguyên khối uốn đúng dáng Katana! Đây mới là thanh kiếm xứng với đường kiếm của tôi chứ!&quot;"]},{"type":"dialogue","speaker_key":"persica","speaker_label":"Tiến sĩ Persica","doll_id":"","universe":"gfl1","chibi_url":"assets/chibis/speaker_persica.webp","greeting_voice_url":"","greeting_quote_vi":"Ừm… chờ tôi pha thêm ly cà phê đậm đặc mười viên đường nữa rồi mình mổ xẻ tiếp khẩu này nhé, Chỉ huy.","greeting_quote_en":"Mm... wait while I brew another extra-sweet coffee, then we'll dissect this firearm, Commander.","lines_html":["<span class=\"story-act\">(vội chụp kính bảo hộ xuống mắt, rướn người lại gần với máy đo quang phổ trên tay)</span> &quot;Đừng nhúc nhích Krolik! Tinh thể kết tinh cỡ này, phổ phát xạ chắc chắn đẹp hơn sách giáo khoa nhiều — giữ nguyên ba giây cho tôi đo bước sóng!&quot;"]},{"type":"dialogue","speaker_key":"phaetusa","speaker_label":"Phaetusa","doll_id":"gfl2_phaetusa","universe":"gfl2","chibi_url":"assets/chibis/gfl2_phaetusa.webp","greeting_voice_url":"https://iopwiki.com/images/9/95/Phaetusa_Login_JP.ogg","greeting_quote_vi":"Mừng ngài trở lại, Chỉ huy. Lưỡi đao của tôi lẫn Nyxie đều đã mài sắc sẵn sàng rồi.","greeting_quote_en":"Welcome back, Commander. My blades are already sharpened.","lines_html":["<span class=\"story-act\">(nghiêng đầu ngắm lưỡi tinh thể xanh phát sáng, đôi mắt ánh lên vẻ say mê kỳ lạ)</span> &quot;Ôi chao… tinh thể Plasma kết tinh nguyên khối đẹp hệt như mầm cây ánh sáng trong khu vườn lý tưởng vậy. Quản trị viên ơi, tôi có thể mượn ngắm gần một chút không?&quot;"]},{"type":"dialogue","speaker_key":"krolik","speaker_label":"Krolik (Charolic)","doll_id":"doll_krolik","universe":"gfl2","chibi_url":"assets/chibis/doll_krolik.webp","greeting_voice_url":"https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg","greeting_quote_vi":"Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!","greeting_quote_en":"Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!","lines_html":["<span class=\"story-act\">(hai tai thỏ dựng thẳng tắp, mặt đỏ bừng vì máu ăn thua)</span> &quot;Ai sợ cô hả Sweeper?! Chém thì chém, tôi chấp cả hai nhân cách nhà cô luôn!&quot;"]},{"type":"dialogue","speaker_key":"mayling shen","speaker_label":"Mayling Shen","doll_id":"doll_mayling","universe":"gfl2","chibi_url":"assets/chibis/speaker_mayling.webp","greeting_voice_url":"assets/sfx/mayling_bonus.mp3","greeting_quote_vi":"Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...","greeting_quote_en":"Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...","lines_html":["<span class=\"story-act\">(ngó xuống dòng đơn giá sản xuất trong tờ hồ sơ, giọng đột ngột nhỏ dần vì choáng váng)</span> &quot;Báo cáo Đội trưởng Qiongjiu… chi phí chế tạo một khối tinh thể đủ đúc nguyên lưỡi kiếm… đắt đến mức dự án phá sản luôn ạ…&quot;"]},{"type":"dialogue","speaker_key":"qiongjiu","speaker_label":"Qiongjiu (QBZ-191)","doll_id":"gfl2_qiongjiu","universe":"gfl2","chibi_url":"assets/chibis/gfl2_qiongjiu.webp","greeting_voice_url":"https://iopwiki.com/images/7/7a/Qiongjiu_Daily01_JP.ogg","greeting_quote_vi":"Báo cáo nhiệm vụ phải đánh số lưu trữ đàng hoàng, còn quần áo thì phân theo màu sắc và kiểu dáng. Chẳng phải đó là lẽ thường tình sao?","greeting_quote_en":"Mission reports should be filed numerically, and clothes sorted by color and style. Isn't that just common sense?","lines_html":["<span class=\"story-act\">(gập cuốn sổ ngân sách đánh CẠCH một tiếng lạnh buốt)</span> &quot;Đã ghi nhận. Hỏng là chia đôi trừ thẳng vào lương hai cô ra đền. Cấm tuyệt đối cả Krolik lẫn Sweeper mang ra chém đá hay so kiếm thử độ bền!&quot;"]},{"type":"dialogue","speaker_key":"krolik","speaker_label":"Krolik (Charolic)","doll_id":"doll_krolik","universe":"gfl2","chibi_url":"assets/chibis/doll_krolik.webp","greeting_voice_url":"https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg","greeting_quote_vi":"Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!","greeting_quote_en":"Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!","lines_html":["<span class=\"story-act\">(ôm chặt thanh kiếm lùi lại hai bước, rối rít xua tay)</span> &quot;Tôi nào có định chém đá!! …Chắc vậy.&quot;"]},{"type":"weapon","weapon_id":351,"title":"Crucible Blade — Đại Kiếm Lò Luyện","category":"Cận chiến","universe":"default","image":"custom_images/p2_m4_crucible_blade.png","tdoll_name":"","tdoll_version":"","excerpt":"Thanh chiến kiếm rực lửa mang hơi hướng lưỡi đao ác quỷ (DOOM Crucible), thuần nâng cấp theo tay nghề thợ rèn (Blacksmithing, sát thương cộng thẳng theo Strength) với sức công ph…","specs_html":["<strong>Lịch sử &amp; Thông số: </strong>Thanh chiến kiếm rực lửa mang hơi hướng lưỡi đao ác quỷ <span class=\"story-act\">(DOOM Crucible)</span>, thuần nâng cấp theo tay nghề thợ rèn <span class=\"story-act\">(Blacksmithing, sát thương cộng thẳng theo Strength)</span> với sức công phá sau khi tôi luyện vượt xa cả bảo vật cổ Kremvh&#x27;s Tooth. Cơ chế độc nhất vô nhị của nó là cho phép <strong>chuyển đổi linh hoạt giữa thế cầm 1 tay <span class=\"story-act\">(vung chém nhanh, tầm ngắn)</span> và thế cầm 2 tay <span class=\"story-act\">(vung chậm nhưng quét tầm siêu dài, bổ nát mọi hàng phòng ngự)</span></strong>!","<strong>T-Doll / Nhân sự gắn liền: </strong>Vũ khí thuần rèn hạng nặng hợp tay <strong>🐺 Voymastina (AK-15)</strong> và thợ rèn <strong>🔧 Balthilde (LS/26)</strong> (cả hai đều <strong>đang có mặt trên tàu Elmo</strong>; đồng thời gợi nhắc khí chất đại kiếm nặng đô kiểu kiếm sĩ <strong>Ullrid</strong> — <strong>chưa có mặt trên tàu Elmo</strong>)."]},{"type":"dialogue","speaker_key":"balthilde","speaker_label":"Balthilde (LS/26)","doll_id":"doll_balthilde","universe":"gfl2","chibi_url":"assets/chibis/doll_balthilde.webp","greeting_voice_url":"https://iopwiki.com/images/4/4d/Balthilde_Daily01_JP.ogg","greeting_quote_vi":"...Cười lên nào, đừng lườm nữa, phải cười lên... Quái lạ, trông tôi vẫn cứ như đang hăm dọa người ta à? ...Hừm, sau hôm nay sẽ chẳng ai dám nói thế nữa đâu! ...Á không, phải giữ nụ cười...","greeting_quote_en":"...Keep smiling, don't glare, keep smiling... What the heck, do I still look like I'm mean-mugging everyone? ...Hmph,you won't be able to say that again after today! ...Ah, no, got to keep smiling...","lines_html":["<span class=\"story-act\">(vỗ bốp lên sống kiếm khiến tiếng thép ngân vang khắp khoang, cười khoái chí)</span> &quot;Nhìn đi!! Món năng lượng duy nhất tôn vinh thuần túy tay nghề rèn thép, chẳng cần mạch vi tính rườm rà hay tinh thể đắt như quỷ. Chị cực ưa kiểu này!&quot;"]},{"type":"dialogue","speaker_key":"voymastina","speaker_label":"Voymastina (AK-15)","doll_id":"doll_voymastina","universe":"gfl2","chibi_url":"assets/chibis/doll_voymastina.webp","greeting_voice_url":"https://iopwiki.com/images/e/eb/Voymastina_Daily01_JP.ogg","greeting_quote_vi":"Chỉ huy, ngài có hiểu ý nghĩa cái tên \"Biệt đội DEFY\" không? Không... tôi chỉ không hiểu tại sao Tiến sĩ Shaw lại thiết kế một logic nền tảng như vậy cho T-Doll. Chẳng phải phục tùng mệnh lệnh vô điều kiện mới là ưu thế lớn nhất của một T-Doll sao?","greeting_quote_en":"Commander, do you understand the meaning of the name \"Team Defy\"? No... I just don't understand why Dr. Shaw would design such a fundamental logic for a doll. Isn't unconditionaI obedience to orders a Doll's greatest advantage?","lines_html":["<span class=\"story-act\">(bước lên thử vung một đường rồi đổi phắt từ thế cầm hai tay sang một tay nhẹ bẫng, gật đầu ngắn gọn)</span> &quot;Một tay đánh hành lang hẹp. Hai tay chém Deathclaw. Đạt chuẩn.&quot;"]},{"type":"dialogue","speaker_key":"balthilde","speaker_label":"Balthilde (LS/26)","doll_id":"doll_balthilde","universe":"gfl2","chibi_url":"assets/chibis/doll_balthilde.webp","greeting_voice_url":"https://iopwiki.com/images/4/4d/Balthilde_Daily01_JP.ogg","greeting_quote_vi":"...Cười lên nào, đừng lườm nữa, phải cười lên... Quái lạ, trông tôi vẫn cứ như đang hăm dọa người ta à? ...Hừm, sau hôm nay sẽ chẳng ai dám nói thế nữa đâu! ...Á không, phải giữ nụ cười...","greeting_quote_en":"...Keep smiling, don't glare, keep smiling... What the heck, do I still look like I'm mean-mugging everyone? ...Hmph,you won't be able to say that again after today! ...Ah, no, got to keep smiling...","lines_html":["<span class=\"story-act\">(cười ha hả chỉ vào lưỡi kiếm rực đỏ)</span> &quot;Cô nàng <strong>Ullrid</strong> mà có mặt ở đây thì chắc giành bằng được cây này với 15 rồi — thôi cứ để nó nằm cạnh lá cánh quạt trực thăng cho đủ bộ!&quot;"]},{"type":"weapon","weapon_id":352,"title":"Plasma-Infused Throwing Knives — Phi Đao Tẩm Tinh Thể Plasma","category":"Cận chiến","universe":"default","image":"custom_images/p2_m4_plasma_knives.png","tdoll_name":"","tdoll_version":"","excerpt":"Giải pháp \"chữa cháy kinh tế\" thông minh ra đời từ chính thất bại quá đắt đỏ của dự án Plasma Katana: vì đúc cả lưỡi kiếm tinh thể tốn cả gia tài, kỹ sư REPCONN bèn cắt nhỏ tinh…","specs_html":["<strong>Lịch sử &amp; Thông số: </strong>Giải pháp &quot;chữa cháy kinh tế&quot; thông minh ra đời từ chính thất bại quá đắt đỏ của dự án Plasma Katana: vì đúc cả lưỡi kiếm tinh thể tốn cả gia tài, kỹ sư REPCONN bèn cắt nhỏ tinh thể ra gắn dọc mép <strong>những lưỡi phi đao phóng tay</strong> — chỉ tốn một phần nhỏ vật liệu nhưng mép lưỡi vẫn siêu nóng cắt xuyên giáp và <strong>phát nổ xung nhiệt khi găm trúng mục tiêu <span class=\"story-act\">(cộng hưởng trực tiếp theo Perk Explosives!)</span></strong>.","<strong>T-Doll / Nhân sự gắn liền: </strong>Tuyệt phẩm ám sát tầm trung dành riêng cho <strong>🗡️ Asteria <span class=\"story-act\">(ST AR-15)</span></strong> <span class=\"story-act\">(chuyên gia chất nổ)</span>, <strong>🍀 Klukai (HK416)</strong> và <strong>🕵️‍♀️ Welrod</strong> (tất cả đều <strong>đang có mặt trên tàu Elmo</strong>)."]},{"type":"dialogue","speaker_key":"asteria","speaker_label":"Asteria (ST AR-15)","doll_id":"gfl2_asteria","universe":"gfl2","chibi_url":"assets/chibis/gfl2_asteria.webp","greeting_voice_url":"https://iopwiki.com/images/7/72/AR15_HELLO_JP.ogg","greeting_quote_vi":"Chỉ huy, kế hoạch tác chiến hôm nay đã sẵn sàng chưa? Tôi đang trong trạng thái chờ lệnh.","greeting_quote_en":"Commander, are today's operations prepared? I'm available on standby.","lines_html":["<span class=\"story-act\">(xoay nhẹ con phi đao có mép sáng xanh lục trên đầu ngón tay, nhếch môi thích thú)</span> &quot;Cắt vụn tinh thể Plasma để giảm giá thành, găm trúng là nổ xung nhiệt lại cộng hưởng thẳng với chuyên môn Chất Nổ của tôi… Món này thì tôi duyệt.&quot;"]},{"type":"dialogue","speaker_key":"klukai","speaker_label":"Klukai (HK416)","doll_id":"gfl2_klukai","universe":"gfl2","chibi_url":"assets/chibis/gfl2_klukai.webp","greeting_voice_url":"https://iopwiki.com/images/6/63/HK416_HELLO_JP.ogg","greeting_quote_vi":"Ngài hỏi tôi đang làm gì à? Chẳng phải quá rõ ràng sao... Đề xuất ngân sách, lưu trữ hồ sơ định kỳ, điều tra chuẩn bị trước ủy thác... Làm đội trưởng có biết bao việc phải lo. Mà đâu như Groza hay Mayling, bên cạnh tôi làm gì có trợ lý đắc lực đến thế.","greeting_quote_en":"What am I doing, you ask? Isn't it obvious... Budget requests, regular record-keeping, pre-commissions investigations and preparations... There's so much to do as a team leader. And unlike Groza or Mayling, I don't have such capable assistants by my side.","lines_html":["<span class=\"story-act\">(nhận lấy một bộ gài ngay ngắn vào dây đeo chiến thuật trước ngực rồi liếc xéo sang phía sau)</span> &quot;Gọn, im lặng và xuyên giáp tốt. Còn <strong>Soppo</strong>, đừng có hòng mượn bộ này ném bừa trong khoang tàu nhé!&quot;"]},{"type":"dialogue","speaker_key":"soppo","speaker_label":"Soppo (M4 SOPMOD II)","doll_id":"doll_soppo","universe":"gfl2","chibi_url":"assets/chibis/doll_soppo.webp","greeting_voice_url":"https://iopwiki.com/images/a/af/M4_SOPMOD_II_HELLO_JP.ogg","greeting_quote_vi":"Uwaa—— Chỉ huy đến rồi kìa! Nhanh nhanh lên, mở trận đánh mới thôi nào!","greeting_quote_en":"Uwaa—— Commander you're here! Hurry hurry, let's start a new battle!","lines_html":["<span class=\"story-act\">(giơ hai tay đầu hàng, hai đuôi tóc xụ xuống tiu nghỉu)</span> &quot;Em đã nói gì đâu!! …Chỉ ném thử đúng một con xem lúc nổ xung nhiệt có giống pháo hoa không thôi cũng không được hả chị 416?&quot;"]},{"type":"dialogue","speaker_key":"asteria","speaker_label":"Asteria (ST AR-15)","doll_id":"gfl2_asteria","universe":"gfl2","chibi_url":"assets/chibis/gfl2_asteria.webp","greeting_voice_url":"https://iopwiki.com/images/7/72/AR15_HELLO_JP.ogg","greeting_quote_vi":"Chỉ huy, kế hoạch tác chiến hôm nay đã sẵn sàng chưa? Tôi đang trong trạng thái chờ lệnh.","greeting_quote_en":"Commander, are today's operations prepared? I'm available on standby.","lines_html":["<span class=\"story-act\">(cất gọn bộ phi đao vào bao, giọng nhẹ tênh)</span> &quot;Một con cũng là một vụ nổ nhỏ rồi, nhóc.&quot;"]},{"type":"scene","title":"BẢNG TỔNG HỢP KIỂM KÊ CẬN CHIẾN (ELMO MELEE FACT — TẬP M4)"},{"type":"narration","text_html":"<strong>BỘP—CẠCH!</strong>"},{"type":"dialogue","speaker_key":"mayling shen","speaker_label":"Mayling Shen","doll_id":"doll_mayling","universe":"gfl2","chibi_url":"assets/chibis/speaker_mayling.webp","greeting_voice_url":"assets/sfx/mayling_bonus.mp3","greeting_quote_vi":"Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...","greeting_quote_en":"Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...","lines_html":["<span class=\"story-act\">(đóng cuốn sổ kiểm kê đánh bộp một tiếng, ngả lưng thở phào sung sướng)</span> &quot;Chốt sổ trọn vẹn tám tuyệt phẩm lưỡi kiếm, từ thép cổ điển tới tinh thể Plasma — hoàn tất toàn bộ đợt kiểm kê binh khí lạnh mà chưa sứt mẻ cái bàn nào rồi Chỉ huy ơi!!&quot;"]},{"type":"dialogue","speaker_key":"vector","speaker_label":"Vector","doll_id":"gfl2_vector","universe":"gfl2","chibi_url":"assets/chibis/gfl2_vector.webp","greeting_voice_url":"https://iopwiki.com/images/a/a5/Vector_HELLO_JP.ogg","greeting_quote_vi":"Hôm nay tôi làm thư ký... Hừm, thất vọng rồi à?","greeting_quote_en":"I'm the secretary today... Heh, disappointed?","lines_html":["<span class=\"story-act\">(đóng nắp bình xăng cây Shishkebab rồi cài chặt thanh Gehenna lên giá riêng cạnh lối ra, giọng phẳng lặng)</span> &quot;Thứ tự ưa thích của tôi: lửa xanh, lửa cam, rồi mới tới mấy món còn lại. Hôm nào đi dọn tổ quái vật ở phía Nam sẽ mang thanh lửa xanh theo kiểm thử.&quot;"]},{"type":"dialogue","speaker_key":"krolik","speaker_label":"Krolik (Charolic)","doll_id":"doll_krolik","universe":"gfl2","chibi_url":"assets/chibis/doll_krolik.webp","greeting_voice_url":"https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg","greeting_quote_vi":"Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!","greeting_quote_en":"Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!","lines_html":["<span class=\"story-act\">(một tay ôm thanh Katana thuần thép, tay kia giữ chặt hộp Plasma Katana rồi lườm sang Vector)</span> &quot;Thép và kiếm đạo vẫn là nhất, không bàn cãi!&quot;"]},{"type":"dialogue","speaker_key":"qiongjiu","speaker_label":"Qiongjiu (QBZ-191)","doll_id":"gfl2_qiongjiu","universe":"gfl2","chibi_url":"assets/chibis/gfl2_qiongjiu.webp","greeting_voice_url":"https://iopwiki.com/images/7/7a/Qiongjiu_Daily01_JP.ogg","greeting_quote_vi":"Báo cáo nhiệm vụ phải đánh số lưu trữ đàng hoàng, còn quần áo thì phân theo màu sắc và kiểu dáng. Chẳng phải đó là lẽ thường tình sao?","greeting_quote_en":"Mission reports should be filed numerically, and clothes sorted by color and style. Isn't that just common sense?","lines_html":["<span class=\"story-act\">(đặt cây bút xuống, khép cuốn sổ ngân sách đánh cạch một tiếng dứt khoát)</span> &quot;Hai người tranh nhau thì tự trả tiền bảo dưỡng. Còn tám món này, không món nào được rời khỏi khoang xưởng khi chưa có chữ ký phê duyệt của tôi.&quot;"]},{"type":"dialogue","speaker_key":"mayling shen","speaker_label":"Mayling Shen","doll_id":"doll_mayling","universe":"gfl2","chibi_url":"assets/chibis/speaker_mayling.webp","greeting_voice_url":"assets/sfx/mayling_bonus.mp3","greeting_quote_vi":"Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...","greeting_quote_en":"Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...","lines_html":["<span class=\"story-act\">(vội vàng rót thêm một cốc cà phê đen bốc khói mang tới cho Tiến sĩ Persica đang đứng cạnh hộp kiếm Plasma, cười tươi rói)</span> &quot;Để em đi tiếp thêm cà phê cho Tiến sĩ Persica đã — nghỉ tay một chút rồi tụi mình lại chuẩn bị đón hòm súng mới nhé Chỉ huy!&quot;"]}]}
+{
+  "id": "ep_m4",
+  "number": "M4",
+  "season": 6,
+  "season_short": "⚔️ Melee Fact",
+  "season_title": "⚔️ Elmo Melee Fact — Biên Niên Binh Khí Cận Chiến & Quyền Giáp (M1–M7)",
+  "is_ex": false,
+  "tag": "⚔️ MELEE FACT · TẬP M4 // KIẾM LỬA SHISHKEBAB & BỘ TỨ CROSS_BLADES (#345–#352)",
+  "title": "Từ Kiếm Sĩ Quan Trung Hoa & Kiếm Lửa Địa Ngục Gehenna Đến Bộ Tứ Khoa Học Viễn Tưởng CROSS_Blades",
+  "title_theme": "cyber-neon",
+  "title_html": "⚔️ Tập M4: <span class=\"t-accent\">Shishkebab · Gehenna</span> &amp; Bộ Tứ <span class=\"t-cyan\">CROSS_Blades</span>",
+  "summary": "8 thanh bảo kiếm (#345–#352): Chinese Officer Sword (Jiangyu & Qiongjiu), Katana GRA (Krolik), Shishkebab & Gehenna lửa xanh (Vector) cùng bộ tứ CROSS_Blades của Niero: BER2 Laser Sword, Plasma Katana (đối đầu Krolik – Sweeper), Crucible Blade & Phi Đao Plasma!",
+  "cover_bg": "assets/story/covers/ep_m4.jpg",
+  "accent": "#06b6d4",
+  "weapon_ids": [
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352
+  ],
+  "lead_dolls": [
+    "gfl2_vector",
+    "gfl2_phaetusa",
+    "gfl2_jiangyu"
+  ],
+  "cast_keys": [
+    "krolik",
+    "mayling shen",
+    "jiangyu",
+    "qiongjiu",
+    "springfield",
+    "balthilde",
+    "vector",
+    "persica",
+    "phaetusa",
+    "cheeta",
+    "leva",
+    "voymastina",
+    "asteria",
+    "klukai",
+    "soppo",
+    "sweeper"
+  ],
+  "blocks": [
+    {
+      "type": "narration",
+      "text_html": "<strong>Elmo Melee Fact — Tập M4: Kiếm Cổ, Lửa Địa Ngục &amp; Tứ Đại Siêu Đao Năng Lượng</strong>"
+    },
+    {
+      "type": "narration",
+      "text_html": "Nói chuyện lãn lơ · Khoang Khí Tài Tàu Elmo · Ngoại Truyện Binh Khí Lạnh — Director&#x27;s Cut (8 tuyệt phẩm lưỡi kiếm, chờ cấp mã #ID)"
+    },
+    {
+      "type": "narration",
+      "text_html": "<strong>KENG—XOẸT!!</strong>"
+    },
+    {
+      "type": "narration",
+      "text_html": "<span class=\"story-act\">(Tiếng rút kiếm vang lanh lảnh khắp khoang xưởng, ánh thép sắc lạnh phản chiếu lên đôi mắt rực sáng của Krolik.)</span>"
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "krolik",
+      "speaker_label": "Krolik (Charolic)",
+      "doll_id": "doll_krolik",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_krolik.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg",
+      "greeting_quote_vi": "Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!",
+      "greeting_quote_en": "Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!",
+      "lines_html": [
+        "<span class=\"story-act\">(đứng giữa vòng người, thanh Katana vừa rút khỏi vỏ nằm ngang trước ngực, hai tai thỏ dựng đứng vì phấn khích)</span> &quot;Là thép thật!! Hồi nãy toàn cánh quạt trực thăng với bảng hiệu nước ngọt làm tôi tức muốn bốc khói — nghe tiếng rút vỏ này đi, chỉ có kiếm sĩ mới hiểu thứ âm thanh này!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "mayling shen",
+      "speaker_label": "Mayling Shen",
+      "doll_id": "doll_mayling",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "greeting_voice_url": "assets/sfx/mayling_bonus.mp3",
+      "greeting_quote_vi": "Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...",
+      "greeting_quote_en": "Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...",
+      "lines_html": [
+        "<span class=\"story-act\">(ôm cuốn sổ kiểm kê chạy vọt tới, dậm chân kêu oai oái)</span> &quot;Chị Krolik!! Hộp còn chưa khui xong mà chị đã rút kiếm ra rồi! Kiểm kê trước, múa sau ạ!!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "jiangyu",
+      "speaker_label": "Jiangyu (Type 97)",
+      "doll_id": "gfl2_jiangyu",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_jiangyu.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/8/8f/Jiangyu_Daily01_JP.ogg",
+      "greeting_quote_vi": "Chỉ huy, hãy cho em thêm nhiều cơ hội tỏa sáng nhé! Em sẽ ngoan ngoãn nghe theo mệnh lệnh của Đội trưởng Groza!",
+      "greeting_quote_en": "Commander, give me more opportunities to shine. I'll behave and listen to Leader Groza's orders!",
+      "lines_html": [
+        "<span class=\"story-act\">(chen phắt vào giữa, giơ cao tay như học sinh xin phát biểu)</span> &quot;Đúng đó!! Theo đúng thứ tự danh sách thì thanh kiếm sĩ quan phương Đông của em phải lên sân khấu trước chứ, sao chị lại giành chỗ đứng đầu?&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "qiongjiu",
+      "speaker_label": "Qiongjiu (QBZ-191)",
+      "doll_id": "gfl2_qiongjiu",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_qiongjiu.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/7/7a/Qiongjiu_Daily01_JP.ogg",
+      "greeting_quote_vi": "Báo cáo nhiệm vụ phải đánh số lưu trữ đàng hoàng, còn quần áo thì phân theo màu sắc và kiểu dáng. Chẳng phải đó là lẽ thường tình sao?",
+      "greeting_quote_en": "Mission reports should be filed numerically, and clothes sorted by color and style. Isn't that just common sense?",
+      "lines_html": [
+        "<span class=\"story-act\">(khoanh tay đứng sát bàn, giọng điềm đạm nhưng đầy uy lực)</span> &quot;Theo sổ thì Jiangyu nói đúng. Krolik, tra thanh Katana về hộp. Đến lượt mình hẵng rút.&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "krolik",
+      "speaker_label": "Krolik (Charolic)",
+      "doll_id": "doll_krolik",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_krolik.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg",
+      "greeting_quote_vi": "Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!",
+      "greeting_quote_en": "Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!",
+      "lines_html": [
+        "<span class=\"story-act\">(miễn cưỡng tra kiếm vào vỏ kêu TÁCH, hừ mũi)</span> &quot;Hừ… Tôi chỉ thử độ sắc thôi, đã chém ai đâu!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "mayling shen",
+      "speaker_label": "Mayling Shen",
+      "doll_id": "doll_mayling",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "greeting_voice_url": "assets/sfx/mayling_bonus.mp3",
+      "greeting_quote_vi": "Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...",
+      "greeting_quote_en": "Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...",
+      "lines_html": [
+        "<span class=\"story-act\">(lật trang sổ mới, thở phào nhẹ nhõm)</span> &quot;Được rồi, ghi sổ! Chốt hạ buổi kiểm kê hôm nay là <strong>tám tuyệt phẩm lưỡi kiếm độc lập</strong> — mở hàng hòm đầu tiên từ hộp thép cổ điển và lửa địa ngục trước nha!&quot;"
+      ]
+    },
+    {
+      "type": "scene",
+      "title": "CỤM 1: KIẾM THÉP CỔ ĐIỂN & LỬA ĐỊA NGỤC (CLASSIC MELEE PACK)"
+    },
+    {
+      "type": "weapon",
+      "weapon_id": 345,
+      "title": "Chinese Officer Sword — Kiếm Sĩ Quan Trung Hoa",
+      "category": "Cận chiến",
+      "universe": "fo3",
+      "image": "custom_images/p2_m4_chinese_sword.png",
+      "tdoll_name": "",
+      "tdoll_version": "",
+      "excerpt": "Thanh kiếm một lưỡi cổ điển mang phom dáng đao/kiếm sĩ quan Trung Hoa của Fallout 3 / New Vegas — vũ khí tiêu chuẩn của đội biệt kích Crimson Dragoons tiền chiến trong lore Fallo…",
+      "specs_html": [
+        "<strong>Lịch sử &amp; Thông số: </strong>Thanh kiếm một lưỡi cổ điển mang phom dáng đao/kiếm sĩ quan Trung Hoa của Fallout 3 / New Vegas — vũ khí tiêu chuẩn của đội biệt kích Crimson Dragoons tiền chiến trong lore Fallout, nổi tiếng với thanh độc bản nhiễm điện Jingwei&#x27;s Shocksword trong chiến dịch Operation: Anchorage. Thân lưỡi mỏng, trọng lượng nhẹ, cân bằng tốt và cho tốc độ chém lia rất nhanh.",
+        "<strong>T-Doll / Nhân sự gắn liền: </strong>Vũ khí thuần vũ trụ Fallout 3 / FNV — cực kỳ hợp phong vị võ thuật phương Đông của <strong>🥋 Jiangyu (Type 97)</strong> và sự nghiêm nghị chuẩn mực của <strong>🌿 Qiongjiu (QBZ-191)</strong> (cả hai đều <strong>đang có mặt trên tàu Elmo</strong>)."
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "jiangyu",
+      "speaker_label": "Jiangyu (Type 97)",
+      "doll_id": "gfl2_jiangyu",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_jiangyu.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/8/8f/Jiangyu_Daily01_JP.ogg",
+      "greeting_quote_vi": "Chỉ huy, hãy cho em thêm nhiều cơ hội tỏa sáng nhé! Em sẽ ngoan ngoãn nghe theo mệnh lệnh của Đội trưởng Groza!",
+      "greeting_quote_en": "Commander, give me more opportunities to shine. I'll behave and listen to Leader Groza's orders!",
+      "lines_html": [
+        "<span class=\"story-act\">(rút phắt thanh kiếm khỏi vỏ, múa liền một đường kiếm pháp phim hành động gió rít VÙ—VÙ khiến cả phòng vỗ tay rào rào)</span> &quot;Hây da!! Xem này Chỉ huy ơi — nhẹ tay, trọng tâm mượt mà, cảnh quay thế này mà đưa lên màn ảnh là phòng vé bùng nổ luôn!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "qiongjiu",
+      "speaker_label": "Qiongjiu (QBZ-191)",
+      "doll_id": "gfl2_qiongjiu",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_qiongjiu.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/7/7a/Qiongjiu_Daily01_JP.ogg",
+      "greeting_quote_vi": "Báo cáo nhiệm vụ phải đánh số lưu trữ đàng hoàng, còn quần áo thì phân theo màu sắc và kiểu dáng. Chẳng phải đó là lẽ thường tình sao?",
+      "greeting_quote_en": "Mission reports should be filed numerically, and clothes sorted by color and style. Isn't that just common sense?",
+      "lines_html": [
+        "<span class=\"story-act\">(khẽ gật đầu công nhận nhưng ánh mắt vẫn cực kỳ sắc lạnh theo sát đầu mũi kiếm)</span> &quot;Độ cân bằng chuẩn mực, tôi công nhận. Nhưng múa xong thì tra vào bao ngay đi, Jiangyu — mũi kiếm em vừa sượt cách bảng điều khiển của Mayling đúng hai phân đấy.&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "mayling shen",
+      "speaker_label": "Mayling Shen",
+      "doll_id": "doll_mayling",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "greeting_voice_url": "assets/sfx/mayling_bonus.mp3",
+      "greeting_quote_vi": "Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...",
+      "greeting_quote_en": "Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...",
+      "lines_html": [
+        "<span class=\"story-act\">(ôm chặt bảng điều khiển vào ngực, lùi hẳn ra sau lưng ghế)</span> &quot;Chị Jiangyu… làm ơn lần sau múa hướng ra phía cửa sổ giùm em với ạ…&quot;"
+      ]
+    },
+    {
+      "type": "weapon",
+      "weapon_id": 346,
+      "title": "Katana — Kiếm Nhật Gun Runners' Arsenal",
+      "category": "Cận chiến",
+      "universe": "fnv",
+      "image": "custom_images/p2_m4_katana_gra.png",
+      "tdoll_name": "",
+      "tdoll_version": "",
+      "excerpt": "Thanh Katana cổ điển trứ danh được đội ngũ Gun Runners tại vùng Mojave chế tác trong Fallout: New Vegas (GRA): rèn thuần thép truyền thống không cần mạch điện tương lai, nổi tiến…",
+      "specs_html": [
+        "<strong>Lịch sử &amp; Thông số: </strong>Thanh <strong>Katana</strong> cổ điển trứ danh được đội ngũ Gun Runners tại vùng Mojave chế tác trong Fallout: New Vegas (GRA): rèn thuần thép truyền thống không cần mạch điện tương lai, nổi tiếng nhờ tốc độ xuất chiêu nhanh như chớp và tỷ lệ chí mạng cực cao. Có thể nâng cấp thêm vỏ bọc cân bằng, lưỡi gia cố thép đặc và chuôi quấn lụa chuẩn kiếm đạo.",
+        "<strong>T-Doll / Nhân sự gắn liền: </strong>Vũ khí thuần vũ trụ Fallout: New Vegas — chạm đúng dây tự tôn kiếm đạo của <strong>🐰 Krolik (Charolic)</strong> (<strong>đang có mặt trên tàu Elmo</strong>)."
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "krolik",
+      "speaker_label": "Krolik (Charolic)",
+      "doll_id": "doll_krolik",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_krolik.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg",
+      "greeting_quote_vi": "Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!",
+      "greeting_quote_en": "Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!",
+      "lines_html": [
+        "<span class=\"story-act\">(nâng thanh Katana thép thuần khiết bằng hai tay ngắm ánh thép sáng loáng dưới đèn xưởng, giọng trầm xuống đầy tôn trọng)</span> &quot;Không cần mạch điện hay lò lửa màu mè — chỉ riêng đường rèn thép thuần túy, sống kiếm sắc gọn này thôi cũng đủ khiến mọi kiếm sĩ phải kính trọng rồi!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "springfield",
+      "speaker_label": "Springfield",
+      "doll_id": "gfl2_springfield",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_springfield.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/3/3e/Springfield_Daily01_JP.ogg",
+      "greeting_quote_vi": "Doanh thu quán cà phê tháng này lại tăng nữa rồi. Mọi người đều chăm chỉ làm việc nên tôi cũng không thể lơ là được.",
+      "greeting_quote_en": "The profits of our café are up again this month. Everyone has been hard at work, so I can't slack off either.",
+      "lines_html": [
+        "<span class=\"story-act\">(mỉm cười hiền hậu rót tách trà nóng đặt ngay bên cạnh cô)</span> &quot;Ara ara~ Hiếm khi nào thấy em giữ được phong thái điềm tĩnh và tao nhã thế này đó, Krolik. Uống chút trà ấm rồi hãy ngắm tiếp nhé~&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "krolik",
+      "speaker_label": "Krolik (Charolic)",
+      "doll_id": "doll_krolik",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_krolik.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg",
+      "greeting_quote_vi": "Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!",
+      "greeting_quote_en": "Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!",
+      "lines_html": [
+        "<span class=\"story-act\">(tai thỏ khẽ giật, hắng giọng nhưng tay vẫn không rời chuôi kiếm)</span> &quot;T-Tôi vốn lúc nào cũng điềm tĩnh! Chỉ là hôm nay thép tốt quá thôi!&quot;"
+      ]
+    },
+    {
+      "type": "weapon",
+      "weapon_id": 347,
+      "title": "Shishkebab — Kiếm Lửa Tự Chế Cổ Điển (FO3 / FNV)",
+      "category": "Cận chiến",
+      "universe": "fo3",
+      "image": "custom_images/p2_m4_shishkebab.png",
+      "tdoll_name": "",
+      "tdoll_version": "",
+      "excerpt": "Khác hẳn với thanh Katana đốt gas bóng bẩy ở vùng Commonwealth, phiên bản Shishkebab cổ điển của Fallout 3 / New Vegas mang đậm chất cơ khí tự chế điên rồ: ghép trực tiếp từ lưỡi…",
+      "specs_html": [
+        "<strong>Lịch sử &amp; Thông số: </strong>Khác hẳn với thanh Katana đốt gas bóng bẩy ở vùng Commonwealth, phiên bản <strong>Shishkebab cổ điển của Fallout 3 / New Vegas</strong> mang đậm chất cơ khí tự chế điên rồ: ghép trực tiếp từ <strong>lưỡi máy cắt cỏ, tay phanh xe mô-tô, đèn mồi lửa và bình xăng gắn thẳng kèm găng tay cách nhiệt</strong> bảo vệ tay! Bóp tay phanh là xăng phun dọc sống lưỡi bùng cháy ngùn ngụt, chém tới đâu thiêu rụi tới đó.",
+        "<strong>T-Doll / Nhân sự gắn liền: </strong>Vũ khí biểu tượng vũ trụ Fallout — giao điểm hoàn hảo giữa <strong>🔥 Vector</strong> (hệ Lửa) và <strong>🔧 Balthilde (LS/26)</strong> (thợ độ cơ khí — cả hai đều <strong>đang có mặt trên tàu Elmo</strong>)."
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "balthilde",
+      "speaker_label": "Balthilde (LS/26)",
+      "doll_id": "doll_balthilde",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/4/4d/Balthilde_Daily01_JP.ogg",
+      "greeting_quote_vi": "...Cười lên nào, đừng lườm nữa, phải cười lên... Quái lạ, trông tôi vẫn cứ như đang hăm dọa người ta à? ...Hừm, sau hôm nay sẽ chẳng ai dám nói thế nữa đâu! ...Á không, phải giữ nụ cười...",
+      "greeting_quote_en": "...Keep smiling, don't glare, keep smiling... What the heck, do I still look like I'm mean-mugging everyone? ...Hmph,you won't be able to say that again after today! ...Ah, no, got to keep smiling...",
+      "lines_html": [
+        "<span class=\"story-act\">(cười khoái chí vỗ bốp một cái lên vai Vector làm cô hơi khựng lại, chỉ vào cụm tay phanh nối ống xăng)</span> &quot;Ha ha!! Lưỡi máy cắt cỏ ghép tay phanh xe máy ra cây kiếm lửa! Tay kỹ sư nào nghĩ ra đúng là thiên tài thực dụng — hỏng chỗ nào ra bãi phế liệu nhặt đồ thay chỗ đó!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "vector",
+      "speaker_label": "Vector",
+      "doll_id": "gfl2_vector",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_vector.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/a/a5/Vector_HELLO_JP.ogg",
+      "greeting_quote_vi": "Hôm nay tôi làm thư ký... Hừm, thất vọng rồi à?",
+      "greeting_quote_en": "I'm the secretary today... Heh, disappointed?",
+      "lines_html": [
+        "<span class=\"story-act\">(lặng lẽ đeo chiếc găng cách nhiệt vào, bóp nhẹ tay phanh cho ngọn lửa cam bùng lên soi vào đôi mắt lạnh tanh)</span> &quot;Cấu trúc thô sơ. Nhưng lửa bén nhanh và dễ tiếp nhiên liệu — dùng được.&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "balthilde",
+      "speaker_label": "Balthilde (LS/26)",
+      "doll_id": "doll_balthilde",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/4/4d/Balthilde_Daily01_JP.ogg",
+      "greeting_quote_vi": "...Cười lên nào, đừng lườm nữa, phải cười lên... Quái lạ, trông tôi vẫn cứ như đang hăm dọa người ta à? ...Hừm, sau hôm nay sẽ chẳng ai dám nói thế nữa đâu! ...Á không, phải giữ nụ cười...",
+      "greeting_quote_en": "...Keep smiling, don't glare, keep smiling... What the heck, do I still look like I'm mean-mugging everyone? ...Hmph,you won't be able to say that again after today! ...Ah, no, got to keep smiling...",
+      "lines_html": [
+        "<span class=\"story-act\">(chỉ vào ngọn lửa, cười vang hơn nữa)</span> &quot;Nghe chưa cả phòng?! &#x27;Dùng được&#x27; là lời khen cao nhất của bà chị hệ Lửa đó, quý lắm nha!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "mayling shen",
+      "speaker_label": "Mayling Shen",
+      "doll_id": "doll_mayling",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "greeting_voice_url": "assets/sfx/mayling_bonus.mp3",
+      "greeting_quote_vi": "Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...",
+      "greeting_quote_en": "Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...",
+      "lines_html": [
+        "<span class=\"story-act\">(đứng nép sát bình chữa cháy, nuốt nước bọt nhìn ngọn lửa bập bùng)</span> &quot;Chị Vector ơi test một giây thôi rồi nhả tay phanh giùm em với, mùi xăng bốc nồng khắp khoang rồi ạ!&quot;"
+      ]
+    },
+    {
+      "type": "weapon",
+      "weapon_id": 348,
+      "title": "Gehenna — Kiếm Lửa Địa Ngục Độc Bản",
+      "category": "Cận chiến",
+      "universe": "fnv",
+      "image": "custom_images/p2_m4_gehenna.png",
+      "tdoll_name": "",
+      "tdoll_version": "",
+      "excerpt": "Phiên bản độc bản tối thượng của Shishkebab trong Fallout: New Vegas (Gun Runners' Arsenal), đặt tên theo thung lũng lửa địa ngục Gehenna. Sử dụng hỗn hợp nhiên liệu đốt cháy ở n…",
+      "specs_html": [
+        "<strong>Lịch sử &amp; Thông số: </strong>Phiên bản độc bản tối thượng của Shishkebab trong Fallout: New Vegas <span class=\"story-act\">(Gun Runners&#x27; Arsenal)</span>, đặt tên theo thung lũng lửa địa ngục Gehenna. Sử dụng hỗn hợp nhiên liệu đốt cháy ở nhiệt độ cực cao khiến <strong>ngọn lửa dọc lưỡi kiếm bừng sáng sắc XANH DƯƠNG rực rỡ</strong> thay vì lửa cam thường — tăng vọt sát thương thiêu đốt và khả năng đốt xuyên giáp mục tiêu!",
+        "<strong>T-Doll / Nhân sự gắn liền: </strong>Vũ khí độc bản Fallout: New Vegas (khiến cả <strong>🔥 Vector</strong> lẫn <strong>🐰 Krolik</strong> đều phải để mắt — cả hai đều <strong>đang có mặt trên tàu Elmo</strong>).",
+        "<strong>CẠCH—XÌ!</strong>",
+        "<span class=\"story-act\">(Mayling gập nắp hộp kiếm thép cổ điển, Balthilde dập tắt tàn lửa của thanh Gehenna bằng bình chữa cháy mini. Một bộ va-li hợp kim đen lạnh toát được kéo lên bàn, ánh sáng xanh tím rò ra qua khe nắp.)</span>",
+        "<span class=\"story-act\">(Đúng lúc đó, cánh cửa trượt khoang khí tài khẽ mở — 🎭 Phaetusa vừa kết thúc chuyến tuần tra dài ngày bước vào, bên hông đeo gọn thanh CyberOut 77 lõi Ăn mòn xanh lục cô vừa ghé kho nhận từ hôm trước.)</span>"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "vector",
+      "speaker_label": "Vector",
+      "doll_id": "gfl2_vector",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_vector.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/a/a5/Vector_HELLO_JP.ogg",
+      "greeting_quote_vi": "Hôm nay tôi làm thư ký... Hừm, thất vọng rồi à?",
+      "greeting_quote_en": "I'm the secretary today... Heh, disappointed?",
+      "lines_html": [
+        "<span class=\"story-act\">(nhìn ngọn lửa xanh dương cháy rít gần như không một gợn khói, khóe môi khẽ nhếch lên một đường cực mảnh hiếm hoi)</span> &quot;Nhiệt độ đốt hoàn toàn. Sạch sẽ và triệt để hơn bản thường.&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "krolik",
+      "speaker_label": "Krolik (Charolic)",
+      "doll_id": "doll_krolik",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_krolik.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg",
+      "greeting_quote_vi": "Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!",
+      "greeting_quote_en": "Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!",
+      "lines_html": [
+        "<span class=\"story-act\">(nhíu mày, siết chặt chuôi Katana với vẻ ganh đua lộ rõ)</span> &quot;Hừm… Lửa xanh thì sao chứ?! Mạch gia nhiệt trên kiếm của tôi cũng chẳng thua ai đâu!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "vector",
+      "speaker_label": "Vector",
+      "doll_id": "gfl2_vector",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_vector.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/a/a5/Vector_HELLO_JP.ogg",
+      "greeting_quote_vi": "Hôm nay tôi làm thư ký... Hừm, thất vọng rồi à?",
+      "greeting_quote_en": "I'm the secretary today... Heh, disappointed?",
+      "lines_html": [
+        "<span class=\"story-act\">(không quay đầu, nhả tay phanh tắt lửa rồi đáp bằng giọng phẳng lặng)</span> &quot;Chưa ai nói cô thua. Kiếm của cô là để chém. Thứ này là để đốt.&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "mayling shen",
+      "speaker_label": "Mayling Shen",
+      "doll_id": "doll_mayling",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "greeting_voice_url": "assets/sfx/mayling_bonus.mp3",
+      "greeting_quote_vi": "Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...",
+      "greeting_quote_en": "Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...",
+      "lines_html": [
+        "<span class=\"story-act\">(đeo đôi găng cách điện vào, giọng đầy nghiêm trọng)</span> &quot;Hết thép, hết lửa rồi. Giờ bước sang đồ năng lượng tương lai! Tiến sĩ Persica ơi, làm ơn đặt cốc cà phê ra thật xa cái hộp này — thứ bên trong mà dính nước chập mạch là em khóc thật đó nha!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "persica",
+      "speaker_label": "Tiến sĩ Persica",
+      "doll_id": "",
+      "universe": "gfl1",
+      "chibi_url": "assets/chibis/speaker_persica.webp",
+      "greeting_voice_url": "",
+      "greeting_quote_vi": "Ừm… chờ tôi pha thêm ly cà phê đậm đặc mười viên đường nữa rồi mình mổ xẻ tiếp khẩu này nhé, Chỉ huy.",
+      "greeting_quote_en": "Mm... wait while I brew another extra-sweet coffee, then we'll dissect this firearm, Commander.",
+      "lines_html": [
+        "<span class=\"story-act\">(ôm sát cốc cà phê đen vào ngực, lùi đúng nửa bước với đôi mắt thâm quầng sáng quắc)</span> &quot;Yên tâm, cà phê tôi bảo vệ còn kỹ hơn bo mạch khoang lab dã chiến nữa. …Mà mở nhanh lên đi Mayling, tôi sắp không chịu nổi tò mò rồi!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "phaetusa",
+      "speaker_label": "Phaetusa",
+      "doll_id": "gfl2_phaetusa",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_phaetusa.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/9/95/Phaetusa_Login_JP.ogg",
+      "greeting_quote_vi": "Mừng ngài trở lại, Chỉ huy. Lưỡi đao của tôi lẫn Nyxie đều đã mài sắc sẵn sàng rồi.",
+      "greeting_quote_en": "Welcome back, Commander. My blades are already sharpened.",
+      "lines_html": [
+        "<span class=\"story-act\">(mỉm cười dịu dàng gật đầu chào Chỉ huy và cả phòng)</span> &quot;Quản trị viên, mọi người, tôi vừa hoàn tất ca tuần tra ngoài trạm về rồi đây. Nghe nói trong khoang đang khui lô siêu đao năng lượng nên tôi ghé qua xem thử ngay — thanh lưỡi Ăn mòn hôm trước mọi người để dành rất vừa tay đấy ạ.&quot;"
+      ]
+    },
+    {
+      "type": "scene",
+      "title": "CỤM 2: TỨ ĐẠI SIÊU PHẨM NĂNG LƯỢNG (CROSS_BLADES)"
+    },
+    {
+      "type": "narration",
+      "text_html": "<strong>Ghi chú công nghệ chung: </strong>Cả ba thanh siêu đao trong gói này đều sở hữu cơ chế nâng cấp nhiều bậc khiến hiệu ứng lưỡi năng lượng mạnh dần lên, và đặc biệt <strong>sát thương năng lượng vẫn cộng thẳng theo chỉ số Sức mạnh (Strength)</strong> — khắc phục triệt để điểm yếu cố hữu của Shishkebab bản gốc Commonwealth!"
+    },
+    {
+      "type": "weapon",
+      "weapon_id": 349,
+      "title": "BER2 \"Laser Sword\" — Kiếm Laser General Atomics",
+      "category": "Cận chiến",
+      "universe": "default",
+      "image": "custom_images/p2_m4_ber2_laser.png",
+      "tdoll_name": "",
+      "tdoll_version": "",
+      "excerpt": "Món vũ khí mang giai thoại hài hước nhất lịch sử công nghiệp tiền chiến (thuần nâng cấp theo nhánh Science!, sát thương năng lượng cộng thẳng theo Strength): ban đầu được tập đoà…",
+      "specs_html": [
+        "<strong>Lịch sử &amp; Thông số: </strong>Món vũ khí mang giai thoại hài hước nhất lịch sử công nghiệp tiền chiến <span class=\"story-act\">(thuần nâng cấp theo nhánh Science!, sát thương năng lượng cộng thẳng theo Strength)</span>: ban đầu được tập đoàn <strong>General Atomics</strong> phát triển làm… <strong>máy tỉa hàng rào Laser dân dụng</strong>, nhưng sau hàng loạt <strong>vụ cháy nhà thảm khốc lúc thử nghiệm thực địa</strong>, hãng bèn xoay trục độ lại thành <strong>BER2</strong> rồi dùng quan hệ vận động Lầu Năm Góc mang đi thử nghiệm quân sự! Chính cái tên <strong>&quot;Laser Sword&quot;</strong> ra đời từ câu chửi để đời của kẻ phản đối gay gắt nhất buổi thử nghiệm — <strong>Trung tá Hatte Neuspauper</strong>: &quot;Tôi đếch quan tâm nó có nóng hơn mặt trời hay không, chúng ta không còn dùng kiếm nữa rồi!&quot;",
+        "<strong>T-Doll / Nhân sự gắn liền: </strong>Công nghệ viễn tưởng Fallout — làm <strong>🧨 Cheeta (MP7)</strong>, <strong>☕ Tiến sĩ Persica</strong> và <strong>🦊 Leva</strong> bật cười nghiêng ngả."
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "cheeta",
+      "speaker_label": "Cheeta (MP7)",
+      "doll_id": "gfl2_cheeta",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_cheeta.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/2/21/MP7_HELLO_JP.ogg",
+      "greeting_quote_vi": "Hửm? Có chuyện gì cần thiên tài này giúp không?",
+      "greeting_quote_en": "Hmm? Is there anything you need help with?",
+      "lines_html": [
+        "<span class=\"story-act\">(đọc xong tờ hồ sơ tiền chiến thì ôm bụng cười lăn lộn trên sàn)</span> &quot;Á há há!! Từ máy cắt hàng rào làm cháy trụi nhà hàng xóm đem đổi tên bán thẳng cho quân đội?! General Atomics đúng là thiên tài lùa gà thời tiền chiến!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "persica",
+      "speaker_label": "Tiến sĩ Persica",
+      "doll_id": "",
+      "universe": "gfl1",
+      "chibi_url": "assets/chibis/speaker_persica.webp",
+      "greeting_voice_url": "",
+      "greeting_quote_vi": "Ừm… chờ tôi pha thêm ly cà phê đậm đặc mười viên đường nữa rồi mình mổ xẻ tiếp khẩu này nhé, Chỉ huy.",
+      "greeting_quote_en": "Mm... wait while I brew another extra-sweet coffee, then we'll dissect this firearm, Commander.",
+      "lines_html": [
+        "<span class=\"story-act\">(suýt sặc ngụm cà phê, vội lau khóe miệng cười bất lực)</span> &quot;Khụ… Về mặt kỹ thuật thì cái tên &#x27;Laser Sword&#x27; là thành quả của một câu chửi thề. Phải ghi thẳng vào biên niên sử công nghiệp mới được!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "leva",
+      "speaker_label": "Leva (UMP45)",
+      "doll_id": "gfl2_leva",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_leva.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/5/5a/UMP45_HELLO_JP.ogg",
+      "greeting_quote_vi": "Chuẩn bị làm việc chăm chỉ rồi à? Hy vọng ngài vẫn kịp giờ nhé, hehe...♪",
+      "greeting_quote_en": "Preparing to work hard? Hope you can still make it in time hehe...♪",
+      "lines_html": [
+        "<span class=\"story-act\">(nhún vai, nở nụ cười nửa miệng xoay đồng Caps)</span> &quot;Fufu~ Cái ông Trung tá kia mà rơi sang Commonwealth thấy bọn Deathclaw lao thẳng vào mặt lúc hết đạn thì chắc quay xe đặt mua liền ba cây &#x27;máy tỉa hàng rào&#x27; này đấy~&quot;"
+      ]
+    },
+    {
+      "type": "weapon",
+      "weapon_id": 350,
+      "title": "Plasma Katana — Katana Tinh Thể Plasma REPCONN",
+      "category": "Cận chiến",
+      "universe": "default",
+      "image": "custom_images/p2_m4_plasma_katana.png",
+      "tdoll_name": "",
+      "tdoll_version": "",
+      "excerpt": "Do REPCONN Aerospace thiết kế theo đơn đặt hàng thử nghiệm vũ khí cận chiến hợp hạch của chính phủ Mỹ (kết hợp nâng cấp cả Science! lẫn Blacksmithing, sát thương năng lượng cộng…",
+      "specs_html": [
+        "<strong>Lịch sử &amp; Thông số: </strong>Do <strong>REPCONN Aerospace</strong> thiết kế theo đơn đặt hàng thử nghiệm vũ khí cận chiến hợp hạch của chính phủ Mỹ <span class=\"story-act\">(kết hợp nâng cấp cả Science! lẫn Blacksmithing, sát thương năng lượng cộng thẳng theo Strength)</span>. Thay vì dùng khí nóng đơn thuần, lưỡi kiếm được đúc từ <strong>tinh thể Plasma kết tinh <span class=\"story-act\">(crystallized plasma)</span></strong> có thể gia nhiệt siêu tốc lên mức chém ngọt mọi lớp giáp. Tuy cực kỳ sắc bén, dự án cuối cùng vẫn bị hủy bỏ chỉ vì <strong>chi phí chế tạo một khối tinh thể Plasma đủ lớn làm nguyên lưỡi kiếm quá đắt đỏ đến mức phá sản</strong>.",
+        "<strong>T-Doll / Nhân sự gắn liền: </strong>Vũ khí công nghệ đỉnh cao khớp tuyệt đối với <strong>🐰 Krolik (Charolic)</strong>, cặp song nhân cách <strong>🎭 Phaetusa / Sweeper</strong>, <strong>☕ Tiến sĩ Persica</strong> và khiến quản lý ngân sách <strong>🌿 Qiongjiu</strong> phải giật mình (tất cả đều <strong>đang có mặt trên tàu Elmo</strong>)."
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "krolik",
+      "speaker_label": "Krolik (Charolic)",
+      "doll_id": "doll_krolik",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_krolik.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg",
+      "greeting_quote_vi": "Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!",
+      "greeting_quote_en": "Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!",
+      "lines_html": [
+        "<span class=\"story-act\">(kích hoạt lưỡi tinh thể Plasma sáng xanh rực rỡ kêu ong ong, hai mắt lấp lánh như vừa tìm thấy báu vật đời mình)</span> &quot;Đẹp quá… Tinh thể Plasma kết tinh nguyên khối uốn đúng dáng Katana! Đây mới là thanh kiếm xứng với đường kiếm của tôi chứ!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "persica",
+      "speaker_label": "Tiến sĩ Persica",
+      "doll_id": "",
+      "universe": "gfl1",
+      "chibi_url": "assets/chibis/speaker_persica.webp",
+      "greeting_voice_url": "",
+      "greeting_quote_vi": "Ừm… chờ tôi pha thêm ly cà phê đậm đặc mười viên đường nữa rồi mình mổ xẻ tiếp khẩu này nhé, Chỉ huy.",
+      "greeting_quote_en": "Mm... wait while I brew another extra-sweet coffee, then we'll dissect this firearm, Commander.",
+      "lines_html": [
+        "<span class=\"story-act\">(vội chụp kính bảo hộ xuống mắt, rướn người lại gần với máy đo quang phổ trên tay)</span> &quot;Đừng nhúc nhích Krolik! Tinh thể kết tinh cỡ này, phổ phát xạ chắc chắn đẹp hơn sách giáo khoa nhiều — giữ nguyên ba giây cho tôi đo bước sóng!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "phaetusa",
+      "speaker_label": "Phaetusa",
+      "doll_id": "gfl2_phaetusa",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_phaetusa.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/9/95/Phaetusa_Login_JP.ogg",
+      "greeting_quote_vi": "Mừng ngài trở lại, Chỉ huy. Lưỡi đao của tôi lẫn Nyxie đều đã mài sắc sẵn sàng rồi.",
+      "greeting_quote_en": "Welcome back, Commander. My blades are already sharpened.",
+      "lines_html": [
+        "<span class=\"story-act\">(nghiêng đầu ngắm lưỡi tinh thể xanh phát sáng, đôi mắt ánh lên vẻ say mê kỳ lạ)</span> &quot;Ôi chao… tinh thể Plasma kết tinh nguyên khối đẹp hệt như mầm cây ánh sáng trong khu vườn lý tưởng vậy. Quản trị viên ơi, tôi có thể mượn ngắm gần một chút không?&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "sweeper",
+      "speaker_label": "Sweeper (\"Nyxie\")",
+      "doll_id": "gfl2_phaetusa",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_phaetusa.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/9/95/Phaetusa_Login_JP.ogg",
+      "greeting_quote_vi": "Hừ, đừng đứng chắn đường vung đao của ta. Mọi lưỡi kiếm trên tàu này đều để ta thẩm định.",
+      "greeting_quote_en": "Hmph, stay out of my blade's path. Let me test every blade on this ship.",
+      "lines": [
+        "(nhân cách thứ hai đột ngột tiếp quản khung DUAL DSI-9, nụ cười dịu dàng biến mất nhường chỗ cho ánh mắt sắc lạnh đầy khiêu khích hướng thẳng sang Krolik) \"Đẹp thì ích gì nếu không chém đôi được giáp địch? Này con thỏ nóng tính — thanh tinh thể này với thanh lưỡi Ăn mòn bên hông tôi, ra boong sau so xem ai chém ngọt hơn không?\""
+      ],
+      "lines_html": [
+        "<span class=\"story-act\">(nhân cách thứ hai đột ngột tiếp quản khung DUAL DSI-9, nụ cười dịu dàng biến mất nhường chỗ cho ánh mắt sắc lạnh đầy khiêu khích hướng thẳng sang Krolik)</span> &quot;Đẹp thì ích gì nếu không chém đôi được giáp địch? Này con thỏ nóng tính — thanh tinh thể này với thanh lưỡi Ăn mòn bên hông tôi, ra boong sau so xem ai chém ngọt hơn không?&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "krolik",
+      "speaker_label": "Krolik (Charolic)",
+      "doll_id": "doll_krolik",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_krolik.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg",
+      "greeting_quote_vi": "Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!",
+      "greeting_quote_en": "Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!",
+      "lines_html": [
+        "<span class=\"story-act\">(hai tai thỏ dựng thẳng tắp, mặt đỏ bừng vì máu ăn thua)</span> &quot;Ai sợ cô hả Sweeper?! Chém thì chém, tôi chấp cả hai nhân cách nhà cô luôn!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "mayling shen",
+      "speaker_label": "Mayling Shen",
+      "doll_id": "doll_mayling",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "greeting_voice_url": "assets/sfx/mayling_bonus.mp3",
+      "greeting_quote_vi": "Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...",
+      "greeting_quote_en": "Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...",
+      "lines_html": [
+        "<span class=\"story-act\">(ngó xuống dòng đơn giá sản xuất trong tờ hồ sơ, giọng đột ngột nhỏ dần vì choáng váng)</span> &quot;Báo cáo Đội trưởng Qiongjiu… chi phí chế tạo một khối tinh thể đủ đúc nguyên lưỡi kiếm… đắt đến mức dự án phá sản luôn ạ…&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "qiongjiu",
+      "speaker_label": "Qiongjiu (QBZ-191)",
+      "doll_id": "gfl2_qiongjiu",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_qiongjiu.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/7/7a/Qiongjiu_Daily01_JP.ogg",
+      "greeting_quote_vi": "Báo cáo nhiệm vụ phải đánh số lưu trữ đàng hoàng, còn quần áo thì phân theo màu sắc và kiểu dáng. Chẳng phải đó là lẽ thường tình sao?",
+      "greeting_quote_en": "Mission reports should be filed numerically, and clothes sorted by color and style. Isn't that just common sense?",
+      "lines_html": [
+        "<span class=\"story-act\">(gập cuốn sổ ngân sách đánh CẠCH một tiếng lạnh buốt)</span> &quot;Đã ghi nhận. Hỏng là chia đôi trừ thẳng vào lương hai cô ra đền. Cấm tuyệt đối cả Krolik lẫn Sweeper mang ra chém đá hay so kiếm thử độ bền!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "krolik",
+      "speaker_label": "Krolik (Charolic)",
+      "doll_id": "doll_krolik",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_krolik.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg",
+      "greeting_quote_vi": "Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!",
+      "greeting_quote_en": "Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!",
+      "lines_html": [
+        "<span class=\"story-act\">(ôm chặt thanh kiếm lùi lại hai bước, rối rít xua tay)</span> &quot;Tôi nào có định chém đá!! …Chắc vậy.&quot;"
+      ]
+    },
+    {
+      "type": "weapon",
+      "weapon_id": 351,
+      "title": "Crucible Blade — Đại Kiếm Lò Luyện",
+      "category": "Cận chiến",
+      "universe": "default",
+      "image": "custom_images/p2_m4_crucible_blade.png",
+      "tdoll_name": "",
+      "tdoll_version": "",
+      "excerpt": "Thanh chiến kiếm rực lửa mang hơi hướng lưỡi đao ác quỷ (DOOM Crucible), thuần nâng cấp theo tay nghề thợ rèn (Blacksmithing, sát thương cộng thẳng theo Strength) với sức công ph…",
+      "specs_html": [
+        "<strong>Lịch sử &amp; Thông số: </strong>Thanh chiến kiếm rực lửa mang hơi hướng lưỡi đao ác quỷ <span class=\"story-act\">(DOOM Crucible)</span>, thuần nâng cấp theo tay nghề thợ rèn <span class=\"story-act\">(Blacksmithing, sát thương cộng thẳng theo Strength)</span> với sức công phá sau khi tôi luyện vượt xa cả bảo vật cổ Kremvh&#x27;s Tooth. Cơ chế độc nhất vô nhị của nó là cho phép <strong>chuyển đổi linh hoạt giữa thế cầm 1 tay <span class=\"story-act\">(vung chém nhanh, tầm ngắn)</span> và thế cầm 2 tay <span class=\"story-act\">(vung chậm nhưng quét tầm siêu dài, bổ nát mọi hàng phòng ngự)</span></strong>!",
+        "<strong>T-Doll / Nhân sự gắn liền: </strong>Vũ khí thuần rèn hạng nặng hợp tay <strong>🐺 Voymastina (AK-15)</strong> và thợ rèn <strong>🔧 Balthilde (LS/26)</strong> (cả hai đều <strong>đang có mặt trên tàu Elmo</strong>; đồng thời gợi nhắc khí chất đại kiếm nặng đô kiểu kiếm sĩ <strong>Ullrid</strong> — <strong>chưa có mặt trên tàu Elmo</strong>)."
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "balthilde",
+      "speaker_label": "Balthilde (LS/26)",
+      "doll_id": "doll_balthilde",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/4/4d/Balthilde_Daily01_JP.ogg",
+      "greeting_quote_vi": "...Cười lên nào, đừng lườm nữa, phải cười lên... Quái lạ, trông tôi vẫn cứ như đang hăm dọa người ta à? ...Hừm, sau hôm nay sẽ chẳng ai dám nói thế nữa đâu! ...Á không, phải giữ nụ cười...",
+      "greeting_quote_en": "...Keep smiling, don't glare, keep smiling... What the heck, do I still look like I'm mean-mugging everyone? ...Hmph,you won't be able to say that again after today! ...Ah, no, got to keep smiling...",
+      "lines_html": [
+        "<span class=\"story-act\">(vỗ bốp lên sống kiếm khiến tiếng thép ngân vang khắp khoang, cười khoái chí)</span> &quot;Nhìn đi!! Món năng lượng duy nhất tôn vinh thuần túy tay nghề rèn thép, chẳng cần mạch vi tính rườm rà hay tinh thể đắt như quỷ. Chị cực ưa kiểu này!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "voymastina",
+      "speaker_label": "Voymastina (AK-15)",
+      "doll_id": "doll_voymastina",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_voymastina.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/e/eb/Voymastina_Daily01_JP.ogg",
+      "greeting_quote_vi": "Chỉ huy, ngài có hiểu ý nghĩa cái tên \"Biệt đội DEFY\" không? Không... tôi chỉ không hiểu tại sao Tiến sĩ Shaw lại thiết kế một logic nền tảng như vậy cho T-Doll. Chẳng phải phục tùng mệnh lệnh vô điều kiện mới là ưu thế lớn nhất của một T-Doll sao?",
+      "greeting_quote_en": "Commander, do you understand the meaning of the name \"Team Defy\"? No... I just don't understand why Dr. Shaw would design such a fundamental logic for a doll. Isn't unconditionaI obedience to orders a Doll's greatest advantage?",
+      "lines_html": [
+        "<span class=\"story-act\">(bước lên thử vung một đường rồi đổi phắt từ thế cầm hai tay sang một tay nhẹ bẫng, gật đầu ngắn gọn)</span> &quot;Một tay đánh hành lang hẹp. Hai tay chém Deathclaw. Đạt chuẩn.&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "balthilde",
+      "speaker_label": "Balthilde (LS/26)",
+      "doll_id": "doll_balthilde",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/4/4d/Balthilde_Daily01_JP.ogg",
+      "greeting_quote_vi": "...Cười lên nào, đừng lườm nữa, phải cười lên... Quái lạ, trông tôi vẫn cứ như đang hăm dọa người ta à? ...Hừm, sau hôm nay sẽ chẳng ai dám nói thế nữa đâu! ...Á không, phải giữ nụ cười...",
+      "greeting_quote_en": "...Keep smiling, don't glare, keep smiling... What the heck, do I still look like I'm mean-mugging everyone? ...Hmph,you won't be able to say that again after today! ...Ah, no, got to keep smiling...",
+      "lines_html": [
+        "<span class=\"story-act\">(cười ha hả chỉ vào lưỡi kiếm rực đỏ)</span> &quot;Cô nàng <strong>Ullrid</strong> mà có mặt ở đây thì chắc giành bằng được cây này với 15 rồi — thôi cứ để nó nằm cạnh lá cánh quạt trực thăng cho đủ bộ!&quot;"
+      ]
+    },
+    {
+      "type": "weapon",
+      "weapon_id": 352,
+      "title": "Plasma-Infused Throwing Knives — Phi Đao Tẩm Tinh Thể Plasma",
+      "category": "Cận chiến",
+      "universe": "default",
+      "image": "custom_images/p2_m4_plasma_knives.png",
+      "tdoll_name": "",
+      "tdoll_version": "",
+      "excerpt": "Giải pháp \"chữa cháy kinh tế\" thông minh ra đời từ chính thất bại quá đắt đỏ của dự án Plasma Katana: vì đúc cả lưỡi kiếm tinh thể tốn cả gia tài, kỹ sư REPCONN bèn cắt nhỏ tinh…",
+      "specs_html": [
+        "<strong>Lịch sử &amp; Thông số: </strong>Giải pháp &quot;chữa cháy kinh tế&quot; thông minh ra đời từ chính thất bại quá đắt đỏ của dự án Plasma Katana: vì đúc cả lưỡi kiếm tinh thể tốn cả gia tài, kỹ sư REPCONN bèn cắt nhỏ tinh thể ra gắn dọc mép <strong>những lưỡi phi đao phóng tay</strong> — chỉ tốn một phần nhỏ vật liệu nhưng mép lưỡi vẫn siêu nóng cắt xuyên giáp và <strong>phát nổ xung nhiệt khi găm trúng mục tiêu <span class=\"story-act\">(cộng hưởng trực tiếp theo Perk Explosives!)</span></strong>.",
+        "<strong>T-Doll / Nhân sự gắn liền: </strong>Tuyệt phẩm ám sát tầm trung dành riêng cho <strong>🗡️ Asteria <span class=\"story-act\">(ST AR-15)</span></strong> <span class=\"story-act\">(chuyên gia chất nổ)</span>, <strong>🍀 Klukai (HK416)</strong> và <strong>🕵️‍♀️ Welrod</strong> (tất cả đều <strong>đang có mặt trên tàu Elmo</strong>)."
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "asteria",
+      "speaker_label": "Asteria (ST AR-15)",
+      "doll_id": "gfl2_asteria",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_asteria.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/7/72/AR15_HELLO_JP.ogg",
+      "greeting_quote_vi": "Chỉ huy, kế hoạch tác chiến hôm nay đã sẵn sàng chưa? Tôi đang trong trạng thái chờ lệnh.",
+      "greeting_quote_en": "Commander, are today's operations prepared? I'm available on standby.",
+      "lines_html": [
+        "<span class=\"story-act\">(xoay nhẹ con phi đao có mép sáng xanh lục trên đầu ngón tay, nhếch môi thích thú)</span> &quot;Cắt vụn tinh thể Plasma để giảm giá thành, găm trúng là nổ xung nhiệt lại cộng hưởng thẳng với chuyên môn Chất Nổ của tôi… Món này thì tôi duyệt.&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "klukai",
+      "speaker_label": "Klukai (HK416)",
+      "doll_id": "gfl2_klukai",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_klukai.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/6/63/HK416_HELLO_JP.ogg",
+      "greeting_quote_vi": "Ngài hỏi tôi đang làm gì à? Chẳng phải quá rõ ràng sao... Đề xuất ngân sách, lưu trữ hồ sơ định kỳ, điều tra chuẩn bị trước ủy thác... Làm đội trưởng có biết bao việc phải lo. Mà đâu như Groza hay Mayling, bên cạnh tôi làm gì có trợ lý đắc lực đến thế.",
+      "greeting_quote_en": "What am I doing, you ask? Isn't it obvious... Budget requests, regular record-keeping, pre-commissions investigations and preparations... There's so much to do as a team leader. And unlike Groza or Mayling, I don't have such capable assistants by my side.",
+      "lines_html": [
+        "<span class=\"story-act\">(nhận lấy một bộ gài ngay ngắn vào dây đeo chiến thuật trước ngực rồi liếc xéo sang phía sau)</span> &quot;Gọn, im lặng và xuyên giáp tốt. Còn <strong>Soppo</strong>, đừng có hòng mượn bộ này ném bừa trong khoang tàu nhé!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "soppo",
+      "speaker_label": "Soppo (M4 SOPMOD II)",
+      "doll_id": "doll_soppo",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_soppo.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/a/af/M4_SOPMOD_II_HELLO_JP.ogg",
+      "greeting_quote_vi": "Uwaa—— Chỉ huy đến rồi kìa! Nhanh nhanh lên, mở trận đánh mới thôi nào!",
+      "greeting_quote_en": "Uwaa—— Commander you're here! Hurry hurry, let's start a new battle!",
+      "lines_html": [
+        "<span class=\"story-act\">(giơ hai tay đầu hàng, hai đuôi tóc xụ xuống tiu nghỉu)</span> &quot;Em đã nói gì đâu!! …Chỉ ném thử đúng một con xem lúc nổ xung nhiệt có giống pháo hoa không thôi cũng không được hả chị 416?&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "asteria",
+      "speaker_label": "Asteria (ST AR-15)",
+      "doll_id": "gfl2_asteria",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_asteria.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/7/72/AR15_HELLO_JP.ogg",
+      "greeting_quote_vi": "Chỉ huy, kế hoạch tác chiến hôm nay đã sẵn sàng chưa? Tôi đang trong trạng thái chờ lệnh.",
+      "greeting_quote_en": "Commander, are today's operations prepared? I'm available on standby.",
+      "lines_html": [
+        "<span class=\"story-act\">(cất gọn bộ phi đao vào bao, giọng nhẹ tênh)</span> &quot;Một con cũng là một vụ nổ nhỏ rồi, nhóc.&quot;"
+      ]
+    },
+    {
+      "type": "scene",
+      "title": "BẢNG TỔNG HỢP KIỂM KÊ CẬN CHIẾN (ELMO MELEE FACT — TẬP M4)"
+    },
+    {
+      "type": "narration",
+      "text_html": "<strong>BỘP—CẠCH!</strong>"
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "mayling shen",
+      "speaker_label": "Mayling Shen",
+      "doll_id": "doll_mayling",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "greeting_voice_url": "assets/sfx/mayling_bonus.mp3",
+      "greeting_quote_vi": "Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...",
+      "greeting_quote_en": "Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...",
+      "lines_html": [
+        "<span class=\"story-act\">(đóng cuốn sổ kiểm kê đánh bộp một tiếng, ngả lưng thở phào sung sướng)</span> &quot;Chốt sổ trọn vẹn tám tuyệt phẩm lưỡi kiếm, từ thép cổ điển tới tinh thể Plasma — hoàn tất toàn bộ đợt kiểm kê binh khí lạnh mà chưa sứt mẻ cái bàn nào rồi Chỉ huy ơi!!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "vector",
+      "speaker_label": "Vector",
+      "doll_id": "gfl2_vector",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_vector.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/a/a5/Vector_HELLO_JP.ogg",
+      "greeting_quote_vi": "Hôm nay tôi làm thư ký... Hừm, thất vọng rồi à?",
+      "greeting_quote_en": "I'm the secretary today... Heh, disappointed?",
+      "lines_html": [
+        "<span class=\"story-act\">(đóng nắp bình xăng cây Shishkebab rồi cài chặt thanh Gehenna lên giá riêng cạnh lối ra, giọng phẳng lặng)</span> &quot;Thứ tự ưa thích của tôi: lửa xanh, lửa cam, rồi mới tới mấy món còn lại. Hôm nào đi dọn tổ quái vật ở phía Nam sẽ mang thanh lửa xanh theo kiểm thử.&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "krolik",
+      "speaker_label": "Krolik (Charolic)",
+      "doll_id": "doll_krolik",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_krolik.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/f/fe/Krolik_Daily01_JP.ogg",
+      "greeting_quote_vi": "Chậc, chiến đấu là phải xông thẳng lên phía trước. Núp lùm bắn lén từ phía sau thì có gì hay ho chứ?!",
+      "greeting_quote_en": "Tsk, combat is about charging head-on. What's the point of hiding and taking potshots from behind?!",
+      "lines_html": [
+        "<span class=\"story-act\">(một tay ôm thanh Katana thuần thép, tay kia giữ chặt hộp Plasma Katana rồi lườm sang Vector)</span> &quot;Thép và kiếm đạo vẫn là nhất, không bàn cãi!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "qiongjiu",
+      "speaker_label": "Qiongjiu (QBZ-191)",
+      "doll_id": "gfl2_qiongjiu",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_qiongjiu.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/7/7a/Qiongjiu_Daily01_JP.ogg",
+      "greeting_quote_vi": "Báo cáo nhiệm vụ phải đánh số lưu trữ đàng hoàng, còn quần áo thì phân theo màu sắc và kiểu dáng. Chẳng phải đó là lẽ thường tình sao?",
+      "greeting_quote_en": "Mission reports should be filed numerically, and clothes sorted by color and style. Isn't that just common sense?",
+      "lines_html": [
+        "<span class=\"story-act\">(đặt cây bút xuống, khép cuốn sổ ngân sách đánh cạch một tiếng dứt khoát)</span> &quot;Hai người tranh nhau thì tự trả tiền bảo dưỡng. Còn tám món này, không món nào được rời khỏi khoang xưởng khi chưa có chữ ký phê duyệt của tôi.&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "mayling shen",
+      "speaker_label": "Mayling Shen",
+      "doll_id": "doll_mayling",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "greeting_voice_url": "assets/sfx/mayling_bonus.mp3",
+      "greeting_quote_vi": "Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...",
+      "greeting_quote_en": "Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...",
+      "lines_html": [
+        "<span class=\"story-act\">(vội vàng rót thêm một cốc cà phê đen bốc khói mang tới cho Tiến sĩ Persica đang đứng cạnh hộp kiếm Plasma, cười tươi rói)</span> &quot;Để em đi tiếp thêm cà phê cho Tiến sĩ Persica đã — nghỉ tay một chút rồi tụi mình lại chuẩn bị đón hòm súng mới nhé Chỉ huy!&quot;"
+      ]
+    }
+  ],
+  "dialogue_count": 45
+}

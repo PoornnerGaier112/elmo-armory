@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090e16">
+<link rel="icon" type="image/png" href="assets/logo_elmo.png">
 <link rel="manifest" href="manifest.json">
 <title>ELMO × FALLOUT 4 // Bách Khoa Khí Tài Toàn Tập</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -188,17 +189,21 @@
                     <div class="g-stage" id="gStagePanel">
                         <div class="g-stage-head">
                             <div>
-                                <div class="g-stage-kicker" id="gBannerKicker">GLOBAL 2ND ANNI // TARGETED DOLL</div>
-                                <h2 class="g-stage-title" id="gBannerTitle">TARGETED DOLL</h2>
+                                <div class="g-stage-kicker" id="gBannerKicker">MÙA LORELEY (TẬP 40) // RATE-UP DOLL</div>
+                                <h2 class="g-stage-title" id="gBannerTitle">RATE-UP DOLL · THEO TẬP</h2>
                                 <div class="g-rates-row" id="gRatesStrip"></div>
                             </div>
-                            <div class="g-std-switch" id="gStdModeSwitch" style="display:none;" role="tablist" aria-label="Chuyển chế độ Standard">
-                                <button type="button" class="g-std-mode-btn active" data-std-mode="doll" id="gStdDollBtn">Nhân Vật (8 Standard 5★)</button>
-                                <button type="button" class="g-std-mode-btn" data-std-mode="weapon" id="gStdWeapBtn">Vũ Khí (6 Standard 5★)</button>
-                            </div>
-                            <div class="g-std-switch" id="gGfl1CurrSwitch" style="display:none;" role="tablist" aria-label="Chọn loại vé quay Griffin Legacy">
-                                <button type="button" class="g-std-mode-btn active" data-gfl1-curr="targeted"><img class="g-ico sm" src="assets/icons/icon_targeted.png" alt="" decoding="async"> Vé Giới Hạn</button>
-                                <button type="button" class="g-std-mode-btn" data-gfl1-curr="standard"><img class="g-ico sm" src="assets/icons/icon_standard.png" alt="" decoding="async"> Vé Thường</button>
+                            <div class="g-stage-head-right">
+                                <button type="button" class="g-btn accent tgm-cheat-only" id="gTgmCustomBannerBtn" style="display:none;" title="God Mode: Chọn tự do 1–4 mục tiêu Rate-Up bất kỳ để quay test">🛠️ Tùy chỉnh Banner</button>
+                                <button type="button" class="g-mini-btn tgm-cheat-only" id="gTgmResetCustomBtn" style="display:none; border-color:rgba(244,63,94,0.55); color:#fda4af;" title="Gỡ Custom Banner TGM và quay về lịch xoay tua gốc">↺ Về Xoay Tua Gốc</button>
+                                <div class="g-std-switch" id="gStdModeSwitch" style="display:none;" role="tablist" aria-label="Chuyển chế độ Standard">
+                                    <button type="button" class="g-std-mode-btn active" data-std-mode="doll" id="gStdDollBtn">Nhân Vật (8 Standard 5★)</button>
+                                    <button type="button" class="g-std-mode-btn" data-std-mode="weapon" id="gStdWeapBtn">Vũ Khí (6 Standard 5★)</button>
+                                </div>
+                                <div class="g-std-switch" id="gGfl1CurrSwitch" style="display:none;" role="tablist" aria-label="Chọn loại vé quay Griffin Legacy">
+                                    <button type="button" class="g-std-mode-btn active" data-gfl1-curr="targeted"><img class="g-ico sm" src="assets/icons/icon_targeted.png" alt="" decoding="async"> Vé Giới Hạn</button>
+                                    <button type="button" class="g-std-mode-btn" data-gfl1-curr="standard"><img class="g-ico sm" src="assets/icons/icon_standard.png" alt="" decoding="async"> Vé Thường</button>
+                                </div>
                             </div>
                         </div>
 
@@ -453,7 +458,7 @@
                 </div>
             </div>
 
-            <!-- SẢNH CHỌN TẬP (GU A: GFL2 EVENT ARCHIVE — 5 MÙA · 37 TẬP + EX) -->
+            <!-- SẢNH CHỌN TẬP (GU A: GFL2 EVENT ARCHIVE — 5 Mùa + Melee · 48 Tập + EX) -->
             <div id="storyLobbyView">
                 <div id="storyGunfactArchive" style="display:flex; flex-direction:column; gap:13px;">
                     <!-- DẢI "▶ ĐỌC TIẾP & MỚI NHẤT" (2 CỘT GỌN NGAY ĐẦU TAB TRUYỆN) -->
@@ -616,7 +621,7 @@
         <div class="roast-dialog" id="roastDialog"></div>
     </div>
 
-    <!-- Modal Hồ Sơ Nhân Vật T-Doll Full-Body (147 T-Doll & Elmo + Voice IOP Wiki + Thoại Việt hóa) -->
+    <!-- Modal Hồ Sơ Nhân Vật T-Doll Full-Body (Toàn bộ DOLL_ROSTER + Voice IOP Wiki + Thoại Việt hóa) -->
     <div id="dollModal" class="gacha-modal-backdrop" role="dialog" aria-modal="true">
         <div class="roast-dialog" id="dollDialog"></div>
     </div>
@@ -639,6 +644,34 @@
                 </div>
             </div>
             <div class="selector-scroll" id="core5Grid"></div>
+        </div>
+    </div>
+
+    <!-- Modal God Mode (TGM): Bộ Tự Chỉnh Banner Tự Do (1–4 Mục Tiêu Rate-Up) -->
+    <div id="tgmCustomBannerModal" class="gacha-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tgmCustomTitle">
+        <div class="tgm-custom-dialog">
+            <div class="selector-head" style="border-bottom-color: rgba(251, 191, 36, 0.45);">
+                <div>
+                    <div id="tgmCustomKicker" style="font-family:var(--font-mono); font-size:11px; color:#fbbf24; font-weight:800;">GOD MODE // CUSTOM RATE-UP BUILDER</div>
+                    <h3 id="tgmCustomTitle" style="margin:2px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:19px; color:#fff;">🛠️ Tùy Chỉnh Banner Tự Do (1–4 Mục Tiêu)</h3>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <span id="tgmCustomCountBadge" style="font-family:var(--font-mono); font-size:11.5px; font-weight:800; color:#fef08a;">Đã chọn: 0/4</span>
+                    <button type="button" class="icon-btn close-btn" id="closeTgmCustomBtn" title="Đóng (Esc)">&times;</button>
+                </div>
+            </div>
+            <div class="tgm-custom-toolbar">
+                <div class="tgm-filter-chips" id="tgmCustomFilterRow"></div>
+                <input type="text" id="tgmCustomSearch" class="search-input" style="width:220px; padding:5px 10px;" placeholder="Tìm tên T-Doll / vũ khí / Sweeper..." autocomplete="off">
+            </div>
+            <div class="tgm-custom-grid" id="tgmCustomGrid"></div>
+            <div class="tgm-custom-foot">
+                <div class="tgm-picked-pills" id="tgmCustomPickedPills"></div>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <button type="button" class="g-btn" id="tgmCustomResetModalBtn" style="border-color:rgba(244,63,94,0.55); color:#fda4af;">↺ Về Xoay Tua Gốc</button>
+                    <button type="button" class="g-btn accent" id="tgmCustomApplyBtn">✅ Áp dụng (0)</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -959,7 +992,7 @@
         </div>
     </div>
 
-    <!-- MODAL TRẠNG THÁI CANON TÀU ELMO (#lnStatusModal — CH.0 / CH.1 / CH.2, 0 SPOILER) -->
+    <!-- MODAL TRẠNG THÁI CANON TÀU ELMO (#lnStatusModal — CH.0–CH.3, 0 SPOILER) -->
     <div id="lnStatusModal" class="ln-status-modal" role="dialog" aria-modal="true" aria-labelledby="lnStatusTitle">
         <div class="ln-status-dialog">
             <div class="ln-status-head">
@@ -982,13 +1015,14 @@
         </div>
     </div>
 
-    <!-- MỤC LỤC "BĂNG ĐẠN" TRƯỢT NHANH CHO TẬP GUN FACT / MELEE FACT -->
-    <aside id="storyAmmoToc" class="story-ammo-toc" aria-label="Mục lục Băng Đạn các vũ khí trong tập"></aside>
-    <button type="button" id="storyAmmoFab" class="story-ammo-fab" title="Mở Mục lục Băng Đạn nhảy nhanh tới từng vũ khí">🔫 0</button>
+    <!-- MỤC LỤC TRƯỢT NHANH CHO TẬP GUN FACT / MELEE FACT -->
+    <aside id="storyAmmoToc" class="story-ammo-toc" aria-label="Mục lục các vũ khí trong tập"></aside>
+    <button type="button" id="storyAmmoEdgeTab" class="story-ammo-edge-tab" title="Hiện Mục lục tập truyện" aria-label="Hiện Mục lục">📑</button>
+    <button type="button" id="storyAmmoFab" class="story-ammo-fab" title="Mở Mục lục nhảy nhanh tới từng vũ khí">📑 0</button>
     <div id="storyAmmoBackdrop" class="story-ammo-backdrop" aria-hidden="true"></div>
-    <div id="storyAmmoSheet" class="story-ammo-sheet" role="dialog" aria-label="Chọn nhanh vũ khí trong tập">
+    <div id="storyAmmoSheet" class="story-ammo-sheet" role="dialog" aria-label="Mục lục vũ khí trong tập">
         <div class="story-ammo-sheet-head">
-            <span id="storyAmmoSheetTitle">🔖 BĂNG ĐẠN TẬP NÀY</span>
+            <span id="storyAmmoSheetTitle">📑 MỤC LỤC</span>
             <button type="button" class="g-mini-btn" id="storyAmmoSheetCloseBtn">&times; Đóng</button>
         </div>
         <div class="story-ammo-sheet-list" id="storyAmmoSheetList"></div>
@@ -1587,7 +1621,7 @@
     function isTransparentSpotlightImg(w, url) {
         if (!url) return false;
         const clean = url.split("?")[0].split("/revision/")[0].toLowerCase();
-        if (!clean.endsWith(".png")) return false;
+        if (!clean.endsWith(".png") && !clean.endsWith(".webp")) return false;
         const hostMatch = /\/(fallout|metro2033|psychopass|metalgear|rust)\//i.test(url);
         const uniMatch = ["fo1", "fo2", "fo3", "fnv", "metro", "mgsv", "rust", "psychopass"].includes(w.universe || "");
         return hostMatch || uniMatch;
@@ -1750,11 +1784,16 @@
         });
     }
 
+    function isArmoryTabActive() {
+        const av = document.getElementById("armoryView");
+        return !av || !av.classList.contains("hidden");
+    }
+
     function renderCompareTray() {
         if (!compareTrayEl) return;
-        if (!compareIds.length) {
+        if (!compareIds.length || !isArmoryTabActive()) {
             compareTrayEl.classList.remove("open");
-            compareTrayEl.innerHTML = "";
+            if (!compareIds.length) compareTrayEl.innerHTML = "";
             return;
         }
         const pinned = compareIds.map((id) => WEAPONS.find((x) => Number(x.id) === id)).filter(Boolean);
@@ -1779,6 +1818,11 @@
         `;
         compareTrayEl.classList.add("open");
     }
+    document.querySelectorAll(".main-tab-btn").forEach((tbtn) => {
+        tbtn.addEventListener("click", () => {
+            setTimeout(renderCompareTray, 0);
+        });
+    });
 
     function toggleCompareById(weaponId) {
         const wid = Number(weaponId);
@@ -1903,12 +1947,14 @@
         }
         renderCompareModal();
         compareModalEl.classList.add("open");
+        document.body.style.overflow = "hidden";
         playUiSfx("modal_open");
     }
 
     function closeCompareModal() {
         if (!compareModalEl) return;
         compareModalEl.classList.remove("open");
+        document.body.style.overflow = (modalEl && modalEl.classList.contains("open")) ? "hidden" : "";
     }
     renderCompareTray();
 
@@ -2109,8 +2155,10 @@
 
         const modCoverUrl = w.mod_cover_image_url || "";
         const realImgUrl = w.weapon_image_url || "";
+        const secSideModUrl = !w.tdoll_image_url ? getSecondaryModImage(w) : "";
         const isModPrimary = Boolean(realImgUrl && modCoverUrl && realImgUrl === modCoverUrl);
-        const hasModSwitcher = Boolean(modCoverUrl && realImgUrl && !isModPrimary);
+        // Tránh hiện trùng 2 tấm ảnh Mod giống hệt nhau cạnh nhau trên Modal vũ khí vô chủ (VD: #337 Vertiblade)
+        const hasModSwitcher = Boolean(modCoverUrl && realImgUrl && !isModPrimary && secSideModUrl !== modCoverUrl);
 
         const switcherHtml = hasModSwitcher
             ? `<div class="media-switcher" role="tablist"><button type="button" class="switch-btn active" data-view="real">Ảnh nguyên mẫu</button><button type="button" class="switch-btn" data-view="mod">Ảnh trong Mod Fallout 4</button></div>`
@@ -2194,7 +2242,7 @@
         }
         linkChips.push(`<span class="meta-chip"><strong>Word:</strong> p#${w.paragraph_index}</span>`);
         if (realImgUrl) {
-            linkChips.push(`<span class="meta-chip"><a href="${esc(realImgUrl)}" target="_blank" rel="noopener">Ảnh súng &#8599;</a></span>`);
+            linkChips.push(`<span class="meta-chip"><a href="${esc(realImgUrl)}" target="_blank" rel="noopener">Ảnh vũ khí &#8599;</a></span>`);
         }
         if (w.tdoll_image_url) {
             linkChips.push(`<span class="meta-chip"><a href="${esc(w.tdoll_image_url)}" target="_blank" rel="noopener">Ảnh T-Doll &#8599;</a></span>`);
@@ -2209,9 +2257,11 @@
             const mentionHtml = mentions.length
                 ? `<span class="gf-mention-lbl">💬 Nhắc tới ở:</span>` + mentions.map((m) => `<button type="button" class="gf-mention-chip" data-jump-gf-ep="${esc(m.ep_id)}" title="${esc(m.title || m.label)}">${esc(m.label)} &#8599;</button>`).join("")
                 : "";
+            const isMeleeRef = (w.category === "melee") || String(pr.ep_id || "").startsWith("ep_m");
+            const gfHeadText = isMeleeRef ? "⚔️ Xuất hiện trong Elmo Melee Fact" : "📖 Xuất hiện trong Elmo Gun Fact";
             gunfactLinksHtml = `
                 <div class="modal-gunfact-bar">
-                    <div class="modal-gunfact-head">📖 Xuất hiện trong Elmo Gun Fact</div>
+                    <div class="modal-gunfact-head">${gfHeadText}</div>
                     <div class="modal-gunfact-row">
                         <button type="button" class="gf-primary-btn" data-jump-gf-ep="${esc(pr.ep_id)}" title="Mở ngay ${esc(pr.label)} — ${esc(pr.title)}">
                             ★ Tập kiểm kê chính: ${esc(pr.label)} — ${esc(shortTitle)} &#8599;
@@ -2551,12 +2601,6 @@
             }
         });
     }
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && compareModalEl && compareModalEl.classList.contains("open")) {
-            closeCompareModal();
-        }
-    });
-
     modalFavBtn.addEventListener("click", () => {
         if (activeModalWeaponId > 0) {
             toggleFavoriteById(activeModalWeaponId);
@@ -2568,14 +2612,18 @@
     prevBtn.addEventListener("click", () => { if (!modalOpenedFromGacha && activeFilteredIndex > 0) openModal(activeFilteredIndex - 1, true); });
     nextBtn.addEventListener("click", () => { if (!modalOpenedFromGacha && activeFilteredIndex >= 0 && activeFilteredIndex < filteredWeapons.length - 1) openModal(activeFilteredIndex + 1, true); });
     document.addEventListener("keydown", (e) => {
-        if (!modalEl.classList.contains("open")) return;
-        // Chỉ đóng #detailModal khi KHÔNG có bất kỳ modal nào cao hơn đang mở phía trên
-        const UPPER_MODAL_IDS = [
+        // Xử lý Escape hợp nhất theo thứ tự ưu tiên z-index (tránh đóng cùng lúc #compareModal và #detailModal!)
+        const HIGHER_THAN_COMPARE = [
             "pipRadioModal", "lnMapModal", "pullPlannerModal", "historyModal",
             "saveCodeModal", "achievementModal", "dollModal", "npcModal",
-            "lnStatusModal", "compareModal", "core5Modal", "squadPickerModal", "bannerInfoModal", "roastModal"
+            "lnStatusModal", "core5Modal", "squadPickerModal", "bannerInfoModal", "roastModal"
         ];
-        if (UPPER_MODAL_IDS.some((id) => { const m = document.getElementById(id); return m && m.classList.contains("open"); })) return;
+        if (HIGHER_THAN_COMPARE.some((id) => { const m = document.getElementById(id); return m && m.classList.contains("open"); })) return;
+        if (e.key === "Escape" && compareModalEl && compareModalEl.classList.contains("open")) {
+            closeCompareModal();
+            return;
+        }
+        if (!modalEl.classList.contains("open")) return;
         if (e.key === "Escape") closeModal();
         else if (!modalOpenedFromGacha && e.key === "ArrowLeft" && activeFilteredIndex > 0) openModal(activeFilteredIndex - 1, true);
         else if (!modalOpenedFromGacha && e.key === "ArrowRight" && activeFilteredIndex >= 0 && activeFilteredIndex < filteredWeapons.length - 1) openModal(activeFilteredIndex + 1, true);

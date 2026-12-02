@@ -48,6 +48,7 @@
     const storyLatestMeleeChip = document.getElementById("storyLatestMeleeChip");
 
     const storyAmmoToc = document.getElementById("storyAmmoToc");
+    const storyAmmoEdgeTab = document.getElementById("storyAmmoEdgeTab");
     const storyAmmoFab = document.getElementById("storyAmmoFab");
     const storyAmmoBackdrop = document.getElementById("storyAmmoBackdrop");
     const storyAmmoSheet = document.getElementById("storyAmmoSheet");
@@ -57,7 +58,7 @@
     const storyViewEl = document.getElementById("storyView");
 
     // Đưa các overlay position:fixed ra trực tiếp dưới <body> tránh bị .shell kẹp!
-    [storyAmmoToc, storyAmmoFab, storyAmmoBackdrop, storyAmmoSheet].forEach((el) => {
+    [storyAmmoToc, storyAmmoEdgeTab, storyAmmoFab, storyAmmoBackdrop, storyAmmoSheet].forEach((el) => {
         if (el && el.parentElement !== document.body) {
             document.body.appendChild(el);
         }
@@ -919,7 +920,12 @@
     }
     window.__elmoRefreshResumeStrip = renderResumeStrip;
 
-    // === MỤC LỤC "BĂNG ĐẠN" (FLOATING AMMO-BELT TOC + MOBILE SHEET) ===
+    // === MỤC LỤC TRƯỢT NHANH CÓ NÚT ẨN/THU GỌN (elmo_toc_collapsed_v1) ===
+    const TOC_COLLAPSED_KEY = "elmo_toc_collapsed_v1";
+    let tocCollapsed = false;
+    let tocHasItems = false;
+    try { tocCollapsed = localStorage.getItem(TOC_COLLAPSED_KEY) === "1"; } catch (_) {}
+
     function closeAmmoSheet() {
         if (storyAmmoSheet) storyAmmoSheet.classList.remove("open");
         if (storyAmmoBackdrop) storyAmmoBackdrop.classList.remove("open");
@@ -928,11 +934,32 @@
         if (storyAmmoSheet) storyAmmoSheet.classList.add("open");
         if (storyAmmoBackdrop) storyAmmoBackdrop.classList.add("open");
     }
+    function syncTocDisplay() {
+        const readerOpen = Boolean(
+            tocHasItems &&
+            storyViewEl && !storyViewEl.classList.contains("hidden") &&
+            storyReaderView && !storyReaderView.classList.contains("hidden")
+        );
+        if (!readerOpen) {
+            if (storyAmmoToc) storyAmmoToc.classList.remove("visible");
+            if (storyAmmoEdgeTab) storyAmmoEdgeTab.classList.remove("visible");
+            if (storyAmmoFab) storyAmmoFab.classList.remove("visible");
+            return;
+        }
+        if (storyAmmoFab) storyAmmoFab.classList.add("visible");
+        if (storyAmmoToc) storyAmmoToc.classList.toggle("visible", !tocCollapsed);
+        if (storyAmmoEdgeTab) storyAmmoEdgeTab.classList.toggle("visible", tocCollapsed);
+    }
+    function setTocCollapsed(val) {
+        tocCollapsed = Boolean(val);
+        try { localStorage.setItem(TOC_COLLAPSED_KEY, tocCollapsed ? "1" : "0"); } catch (_) {}
+        syncTocDisplay();
+    }
     function hideAmmoBeltToc() {
         closeAmmoSheet();
+        tocHasItems = false;
         if (ammoObserver) { ammoObserver.disconnect(); ammoObserver = null; }
-        if (storyAmmoToc) storyAmmoToc.classList.remove("visible");
-        if (storyAmmoFab) storyAmmoFab.classList.remove("visible");
+        syncTocDisplay();
     }
     function setActiveAmmoTocItem(anchorId) {
         if (!anchorId) return;
@@ -943,10 +970,10 @@
             });
         });
     }
-    function renderAmmoBeltToc(ammoList, isMelee) {
+    function renderAmmoBeltToc(ammoList) {
         hideAmmoBeltToc();
         if (!ammoList || !ammoList.length) return;
-        const icon = isMelee ? "⚔️" : "🔫";
+        tocHasItems = true;
         const itemsHtml = ammoList.map((w, idx) => `
             <button type="button" class="story-ammo-item ${idx === 0 ? "active" : ""}" data-ammo-jump="${esc(w.anchorId)}" title="${esc(w.title)}">
                 <span class="story-ammo-num">#${String(w.weapon_id).padStart(3, "0")}</span>
@@ -954,19 +981,18 @@
             </button>
         `).join("");
         if (storyAmmoToc) {
-            storyAmmoToc.innerHTML = `<div class="story-ammo-toc-hdr">${icon} BĂNG ĐẠN (${ammoList.length})</div>${itemsHtml}`;
-            storyAmmoToc.classList.add("visible");
+            storyAmmoToc.innerHTML = `<div class="story-ammo-toc-hdr"><span>📑 MỤC LỤC (${ammoList.length})</span><button type="button" class="story-toc-collapse-btn" id="storyTocCollapseBtn" title="Ẩn Mục lục" aria-label="Ẩn Mục lục">&times;</button></div>${itemsHtml}`;
         }
         if (storyAmmoFab) {
-            storyAmmoFab.textContent = `${icon} ${ammoList.length}`;
-            storyAmmoFab.classList.add("visible");
+            storyAmmoFab.textContent = `📑 ${ammoList.length}`;
         }
         if (storyAmmoSheetTitle) {
-            storyAmmoSheetTitle.textContent = `${icon} BĂNG ĐẠN TẬP NÀY (${ammoList.length} KHÍ TÀI)`;
+            storyAmmoSheetTitle.textContent = `📑 MỤC LỤC (${ammoList.length})`;
         }
         if (storyAmmoSheetList) {
             storyAmmoSheetList.innerHTML = itemsHtml;
         }
+        syncTocDisplay();
         if (typeof IntersectionObserver !== "undefined") {
             ammoObserver = new IntersectionObserver((entries) => {
                 const visible = entries.filter((en) => en.isIntersecting);
@@ -1210,7 +1236,7 @@
         storyLobbyView.classList.add("hidden");
         storyReaderView.classList.remove("hidden");
 
-        renderAmmoBeltToc(ammoList, Number(ep.season) === 6);
+        renderAmmoBeltToc(ammoList);
         readerCore.closeLorePopover();
         readerCore.setActiveReader({
             kind: "story",
@@ -1238,20 +1264,20 @@
         });
     }
 
-    // Đóng gọn thanh tiến độ / Băng đạn / Popover khi chuyển rời khỏi Tab Truyện
+    // Đóng gọn thanh tiến độ / Mục lục / Popover khi chuyển rời khỏi Tab Truyện
     document.querySelectorAll(".main-tab-btn").forEach((tbtn) => {
         tbtn.addEventListener("click", () => {
             if (tbtn.dataset.tab !== "story") {
-                hideAmmoBeltToc();
+                closeAmmoSheet();
+                if (storyAmmoToc) storyAmmoToc.classList.remove("visible");
+                if (storyAmmoEdgeTab) storyAmmoEdgeTab.classList.remove("visible");
+                if (storyAmmoFab) storyAmmoFab.classList.remove("visible");
                 readerCore.closeLorePopover();
                 readerCore.updateProgressBarNow();
             } else {
                 setTimeout(() => {
                     readerCore.updateProgressBarNow();
-                    if (storyReaderView && !storyReaderView.classList.contains("hidden") && storyAmmoToc && storyAmmoToc.children.length > 1) {
-                        storyAmmoToc.classList.add("visible");
-                        if (storyAmmoFab) storyAmmoFab.classList.add("visible");
-                    }
+                    syncTocDisplay();
                 }, 40);
             }
         });
@@ -1313,8 +1339,13 @@
         });
     }
 
-    // Sự kiện Mục lục Băng Đạn (PC Rail + Mobile FAB & Sheet)
+    // Sự kiện Mục lục (PC Rail + Nút Ẩn/Mở + Mobile FAB & Sheet)
     function handleAmmoJumpClick(e) {
+        if (e.target.closest("#storyTocCollapseBtn")) {
+            if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+            setTocCollapsed(true);
+            return;
+        }
         const btn = e.target.closest("[data-ammo-jump]");
         if (!btn) return;
         const targetId = btn.dataset.ammoJump;
@@ -1327,6 +1358,12 @@
         }
     }
     if (storyAmmoToc) storyAmmoToc.addEventListener("click", handleAmmoJumpClick);
+    if (storyAmmoEdgeTab) {
+        storyAmmoEdgeTab.addEventListener("click", () => {
+            if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+            setTocCollapsed(false);
+        });
+    }
     if (storyAmmoSheetList) storyAmmoSheetList.addEventListener("click", handleAmmoJumpClick);
     if (storyAmmoFab) storyAmmoFab.addEventListener("click", openAmmoSheet);
     if (storyAmmoBackdrop) storyAmmoBackdrop.addEventListener("click", closeAmmoSheet);
@@ -2154,12 +2191,15 @@
         if (lnStatusModal && lnStatusModal.classList.contains("open")) renderElmoStatusModal(activeStatusCh);
     };
 
-    function applyEpisodeSceneBgm(ep) {
+    function applyEpisodeSceneBgm(ep, opts = {}) {
         if (typeof window.__elmoSetSceneBgm !== "function") return;
+        const o = (opts && typeof opts === "object") ? opts : {};
         if (sceneBgmEnabled && ep && ep.bgm && ep.bgm.exists && ep.bgm.file) {
-            window.__elmoSetSceneBgm(ep.bgm.file, ep.bgm.label);
+            window.__elmoSetSceneBgm(ep.bgm.file, ep.bgm.label, o);
+        } else if (!sceneBgmEnabled && ep) {
+            window.__elmoSetSceneBgm(null, "", { userDisabled: true });
         } else {
-            window.__elmoSetSceneBgm(null);
+            window.__elmoSetSceneBgm(null, "", {});
         }
     }
 
@@ -2861,7 +2901,7 @@
 
         if (lnMapCalibInfo && activeNode) {
             lnMapCalibInfo.textContent = activeNode.id === "red_zone"
-                ? `⚙ Chọn 1 trong 10 mốc Commonwealth và kéo thả trực tiếp để chỉnh tọa độ!`
+                ? `⚙ Chọn 1 trong ${nodes.length} mốc Commonwealth và kéo thả trực tiếp để chỉnh tọa độ!`
                 : `⚙ Kéo thả trực tiếp các mốc · Đang chọn #${activeNode.order} ${activeNode.name} (${activeNode.xp}%, ${activeNode.yp}%)`;
         }
 
@@ -3040,7 +3080,7 @@
             const payload = JSON.stringify(nodes.map((n) => ({ id: n.id, name: n.name, xp: n.xp, yp: n.yp })), null, 2);
             if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
                 navigator.clipboard.writeText(payload).then(() => {
-                    if (typeof window.__elmoShowToast === "function") window.__elmoShowToast("📋 Đã copy JSON tọa độ 10 điểm mốc Commonwealth vào Clipboard!");
+                    if (typeof window.__elmoShowToast === "function") window.__elmoShowToast(`📋 Đã copy JSON tọa độ ${nodes.length} điểm mốc Commonwealth vào Clipboard!`);
                 }).catch(() => {});
             } else if (typeof window.__elmoShowToast === "function") {
                 window.__elmoShowToast("📋 Tọa độ đã in trong Console (F12).");
@@ -3051,6 +3091,7 @@
     if (lnMapResetCoordsBtn) {
         lnMapResetCoordsBtn.addEventListener("click", () => {
             try { localStorage.removeItem(LN_MAP_COORDS_KEY); } catch (_) {}
+            const nCnt = (lnIndexData && Array.isArray(lnIndexData.map_nodes)) ? lnIndexData.map_nodes.length : 16;
             if (lnIndexData && Array.isArray(lnIndexData.map_nodes)) {
                 lnIndexData.map_nodes.forEach((n) => {
                     if (defaultMapCoords[n.id]) {
@@ -3060,7 +3101,7 @@
                 });
             }
             renderPipboyMap();
-            if (typeof window.__elmoShowToast === "function") window.__elmoShowToast("↺ Đã khôi phục tọa độ mặc định cho 10 địa danh Commonwealth!");
+            if (typeof window.__elmoShowToast === "function") window.__elmoShowToast(`↺ Đã khôi phục tọa độ mặc định cho ${nCnt} địa danh Commonwealth!`);
         });
     }
 
@@ -3266,7 +3307,12 @@
             sceneBgmEnabled = !sceneBgmEnabled;
             try { localStorage.setItem(LN_SCENE_BGM_KEY, sceneBgmEnabled ? "1" : "0"); } catch (_) {}
             syncSceneBgmToggleUi();
-            applyEpisodeSceneBgm(activeLnEp);
+            applyEpisodeSceneBgm(activeLnEp, sceneBgmEnabled ? { userReEnabled: true } : { userDisabled: true });
+            if (typeof window.__elmoShowToast === "function") {
+                window.__elmoShowToast(sceneBgmEnabled
+                    ? `🎵 Đã bật nhạc nền theo cảnh${activeLnEp && activeLnEp.bgm ? `: ${activeLnEp.bgm.label}` : ""}`
+                    : "🔇 Đã tắt nhạc nền theo cảnh (sẽ giữ nguyên khi chuyển Hồi)");
+            }
         });
     }
     if (lnFontDecBtn) {
