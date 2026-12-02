@@ -55,6 +55,11 @@
         { id: "story_calm_zucchero_cafe", title: "Zucchero Café (Amidst Wings of Gray)", shortTitle: "Zucchero Café", filename: "calm/zucchero_cafe.mp3", available: true },
         { id: "story_refitting", title: "Refitting Room (Calm)", shortTitle: "Refitting Room", filename: "refitting_room.mp3", available: true },
     ];
+    const RADIO_CATALOG = GACHA.radioCatalog || { channels: [], tracks: [] };
+    const RADIO_CHANNELS = Array.isArray(RADIO_CATALOG.channels) ? RADIO_CATALOG.channels : [];
+    const RADIO_TRACKS = Array.isArray(RADIO_CATALOG.tracks) ? RADIO_CATALOG.tracks : [];
+    const RADIO_TRACK_BY_ID = {};
+    RADIO_TRACKS.forEach((t) => { RADIO_TRACK_BY_ID[t.id] = t; });
 
     const STORAGE_KEY = "elmo_gacha_state_v3";
     const BGM_EN_KEY = "elmo_gacha_bgm_en_v1";
@@ -62,6 +67,8 @@
     const BGM_PREF_KEY = "elmo_gacha_bgm_pref_v1";
     const ARMORY_BGM_KEY = "elmo_armory_bgm_track_v1";
     const STORY_BGM_KEY = "elmo_story_bgm_track_v1";
+    const RADIO_STORAGE_KEY = "elmo_pip_radio_v1";
+    const REAL_GACHA_KEY = "elmo_real_gacha_v1";
 
     const RARITY_COLOR = { 1: "#94a3b8", 2: "#34d399", 3: "#38bdf8", 4: "#a855f7", 5: "#f59e0b" };
     const RARITY_NAME = {
@@ -202,14 +209,14 @@
     const defaultProdRes = { mp: 5000, am: 5000, ra: 5000, pa: 5000 };
     const SQUAD_BG_STORAGE_KEY = "elmo_squad_stage_bg_v1";
     const SQUAD_STAGE_BGS = [
-        { id: "elmo_deck", label: "🚂 Khoang Tàu Elmo", img: "assets/bg/bg_gfl2.jpg" },
-        { id: "elmo_lounge", label: "🛋️ Phòng Chờ Elmo", img: "assets/ln/scenes/elmo_workshop_night.jpg" },
-        { id: "red_zone", label: "☢️ Vùng Đỏ", img: "assets/ln/scenes/red_zone.jpg" },
-        { id: "sanctuary", label: "🏡 Sanctuary Hills", img: "assets/ln/scenes/sanctuary_hills.jpg" },
-        { id: "concord", label: "🏛️ Thị Trấn Concord", img: "assets/ln/scenes/concord_museum.jpg" },
-        { id: "corvega", label: "🏭 Nhà Máy Corvega", img: "assets/ln/scenes/lexington_corvega.jpg" },
+        { id: "elmo_deck", label: "🚂 Khoang Tàu Elmo", img: "assets/bg/bg_gfl2.webp" },
+        { id: "elmo_lounge", label: "🛋️ Phòng Chờ Elmo", img: "assets/ln/scenes/elmo_workshop_night.webp" },
+        { id: "red_zone", label: "☢️ Vùng Đỏ", img: "assets/ln/scenes/red_zone.webp" },
+        { id: "sanctuary", label: "🏡 Sanctuary Hills", img: "assets/ln/scenes/sanctuary_hills.webp" },
+        { id: "concord", label: "🏛️ Thị Trấn Concord", img: "assets/ln/scenes/concord_museum.webp" },
+        { id: "corvega", label: "🏭 Nhà Máy Corvega", img: "assets/ln/scenes/lexington_corvega.webp" },
         { id: "boston_night", label: "🌃 Đêm Boston", img: "assets/squad_bg/boston_night.jpg" },
-        { id: "red_rocket", label: "⛽ Red Rocket", img: "assets/ln/scenes/red_rocket.jpg" },
+        { id: "red_rocket", label: "⛽ Red Rocket", img: "assets/ln/scenes/red_rocket.webp" },
     ];
     function makeEmptySquad() {
         return [
@@ -480,6 +487,12 @@
         if (window.__elmoAch && typeof window.__elmoAch.exportData === "function") {
             payload.ach = window.__elmoAch.exportData();
         }
+        if (typeof window.__elmoExportLnState === "function") {
+            payload.ln = window.__elmoExportLnState();
+        }
+        if (typeof window.__elmoExportRadioState === "function") {
+            payload.radio = window.__elmoExportRadioState();
+        }
         const jsonStr = JSON.stringify(payload);
         const bytes = new TextEncoder().encode(jsonStr);
         let bin = "";
@@ -502,6 +515,12 @@
         const res = sanitizeState(parsed);
         if (parsed.ach && typeof parsed.ach === "object") {
             res._achImport = parsed.ach;
+        }
+        if (parsed.ln && typeof parsed.ln === "object") {
+            res._lnImport = parsed.ln;
+        }
+        if (parsed.radio && typeof parsed.radio === "object") {
+            res._radioImport = parsed.radio;
         }
         return res;
     }
@@ -835,6 +854,138 @@
     const failedArmoryTracks = new Set();
     const failedStoryTracks = new Set();
     const failedSceneTracks = new Set();
+    const failedRadioTracks = new Set();
+
+    // === TRẠNG THÁI ELMO PIP-RADIO & CUSTOM PLAYLIST (LƯU localStorage + Save Code) ===
+    let radioChannel = "auto";      // "auto" | "gfl2" | "gfl1" | "fo3" | "fnv" | "fo4" | "custom"
+    let radioPlayMode = "loop_list"; // "loop_list" | "loop_one" | "shuffle"
+    let radioTrackId = "";
+    let radioCustomIds = [];
+    let radioViewChannel = "gfl2";
+    let radioIsSeeking = false;
+    try {
+        const rawRadio = JSON.parse(localStorage.getItem(RADIO_STORAGE_KEY) || "null");
+        if (rawRadio && typeof rawRadio === "object") {
+            if (typeof rawRadio.channel === "string" && ["auto", "gfl2", "gfl1", "fo3", "fnv", "fo4", "custom"].includes(rawRadio.channel)) {
+                radioChannel = rawRadio.channel;
+            }
+            if (typeof rawRadio.playMode === "string" && ["loop_list", "loop_one", "shuffle"].includes(rawRadio.playMode)) {
+                radioPlayMode = rawRadio.playMode;
+            }
+            if (typeof rawRadio.trackId === "string" && RADIO_TRACK_BY_ID[rawRadio.trackId]) {
+                radioTrackId = rawRadio.trackId;
+            }
+            if (Array.isArray(rawRadio.customIds)) {
+                radioCustomIds = rawRadio.customIds.filter((id) => Boolean(RADIO_TRACK_BY_ID[id]));
+            }
+        }
+    } catch (_) {}
+    radioViewChannel = radioChannel === "auto" ? "gfl2" : radioChannel;
+    let showWaitingRadioSlots = false;
+    const localRadioObjectUrls = [];
+    let savedRadioResume = { key: "", time: 0 };
+
+    // Vùng Khóa Nhạc Gốc (MIỄN NHIỄM 100% với Pip-Radio): Chiêu Mộ (summon), Trading Post (shop), Xưởng Chế Tạo (prod)
+    function isGachaLockedAudioZone() {
+        return activeMainTab === "gacha" && (activeGachaSub === "summon" || activeGachaSub === "shop" || activeGachaSub === "prod");
+    }
+
+    function saveRadioState() {
+        try {
+            const persistCustomIds = radioCustomIds.filter((id) => !(RADIO_TRACK_BY_ID[id] && RADIO_TRACK_BY_ID[id].isLocal));
+            const persistTrackId = (RADIO_TRACK_BY_ID[radioTrackId] && RADIO_TRACK_BY_ID[radioTrackId].isLocal) ? "" : radioTrackId;
+            localStorage.setItem(RADIO_STORAGE_KEY, JSON.stringify({
+                channel: radioChannel,
+                playMode: radioPlayMode,
+                trackId: persistTrackId,
+                customIds: persistCustomIds,
+            }));
+        } catch (_) {}
+    }
+
+    window.__elmoExportRadioState = function () {
+        return {
+            channel: radioChannel,
+            playMode: radioPlayMode,
+            trackId: radioTrackId,
+            customIds: radioCustomIds.slice(),
+        };
+    };
+    window.__elmoImportRadioState = function (obj) {
+        if (!obj || typeof obj !== "object") return;
+        if (typeof obj.channel === "string" && ["auto", "gfl2", "gfl1", "fo3", "fnv", "fo4", "custom"].includes(obj.channel)) {
+            radioChannel = obj.channel;
+        }
+        if (typeof obj.playMode === "string" && ["loop_list", "loop_one", "shuffle"].includes(obj.playMode)) {
+            radioPlayMode = obj.playMode;
+        }
+        if (typeof obj.trackId === "string" && RADIO_TRACK_BY_ID[obj.trackId]) {
+            radioTrackId = obj.trackId;
+        }
+        if (Array.isArray(obj.customIds)) {
+            radioCustomIds = obj.customIds.filter((id) => Boolean(RADIO_TRACK_BY_ID[id]));
+        }
+        radioViewChannel = radioChannel === "auto" ? "gfl2" : radioChannel;
+        saveRadioState();
+        syncBgmUiAndAudio(false);
+        renderPipRadioModal();
+    };
+
+    function getPlayableTracksForChannel(chId) {
+        if (chId === "custom") {
+            return radioCustomIds
+                .map((id) => RADIO_TRACK_BY_ID[id])
+                .filter((t) => t && t.available && !failedRadioTracks.has(t.id));
+        }
+        return RADIO_TRACKS.filter((t) => t.channel === chId && t.available && !failedRadioTracks.has(t.id));
+    }
+
+    function getActiveRadioTrack() {
+        if (radioChannel === "auto") return null;
+        const list = getPlayableTracksForChannel(radioChannel);
+        if (!list.length) return null;
+        const hit = list.find((t) => t.id === radioTrackId);
+        if (hit) return hit;
+        radioTrackId = list[0].id;
+        return list[0];
+    }
+
+    function stepRadioTrack(delta = 1, silent = false) {
+        if (radioChannel === "auto") {
+            if (activeMainTab === "story") stepStoryTrack(delta, silent);
+            else stepArmoryTrack(delta, silent);
+            return;
+        }
+        const list = getPlayableTracksForChannel(radioChannel);
+        if (!list.length) return;
+        let nextTrack;
+        if (radioPlayMode === "shuffle" && list.length > 1) {
+            const cands = list.filter((t) => t.id !== radioTrackId);
+            nextTrack = cands[Math.floor(Math.random() * cands.length)] || list[0];
+        } else {
+            const curIdx = Math.max(0, list.findIndex((t) => t.id === radioTrackId));
+            nextTrack = list[(curIdx + delta + list.length) % list.length];
+        }
+        radioTrackId = nextTrack.id;
+        saveRadioState();
+        currentBgmKey = "";
+        syncBgmUiAndAudio(false);
+        renderPipRadioModal();
+        if (!silent) notify(`📻 Pip-Radio: ${nextTrack.title}`);
+    }
+
+    function formatAudioTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function playModeMeta(mode) {
+        if (mode === "loop_one") return { icon: "🔂", label: "🔂 Loop 1 bài" };
+        if (mode === "shuffle") return { icon: "🔀", label: "🔀 Shuffle" };
+        return { icon: "🔁", label: "🔁 Loop List" };
+    }
 
     // Kênh phát riêng cho Voice Chip / Holotape / SFX đặc trưng trong Chính Truyện
     const cueAudio = new Audio();
@@ -990,6 +1141,14 @@
     }
 
     bgmAudio.addEventListener("error", () => {
+        if (!isGachaLockedAudioZone() && radioChannel !== "auto") {
+            const rt = getActiveRadioTrack();
+            if (rt && !failedRadioTracks.has(rt.id)) {
+                failedRadioTracks.add(rt.id);
+                stepRadioTrack(1, true);
+                return;
+            }
+        }
         if (activeMainTab === "armory") {
             const tr = getArmoryTrackObj();
             if (tr && !failedArmoryTracks.has(tr.id)) handleArmoryTrackMissing(tr);
@@ -1006,12 +1165,93 @@
         }
     });
 
+    bgmAudio.addEventListener("ended", () => {
+        if (!bgmEnabled || bgmVolume <= 0) return;
+        if (radioPlayMode === "loop_one") {
+            bgmAudio.currentTime = 0;
+            const p = bgmAudio.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+            return;
+        }
+        if (!isGachaLockedAudioZone() && radioChannel !== "auto") {
+            stepRadioTrack(1, true);
+            return;
+        }
+        if (activeMainTab === "armory") {
+            if (radioPlayMode === "shuffle" && ARMORY_PLAYLIST.length > 1) {
+                const avail = ARMORY_PLAYLIST.filter((t) => t.available !== false && !failedArmoryTracks.has(t.id) && t.id !== armoryBgmTrackId);
+                if (avail.length) {
+                    armoryBgmTrackId = avail[Math.floor(Math.random() * avail.length)].id;
+                    try { localStorage.setItem(ARMORY_BGM_KEY, armoryBgmTrackId); } catch (_) {}
+                    currentBgmKey = "";
+                    syncBgmUiAndAudio();
+                    return;
+                }
+            }
+            stepArmoryTrack(1, true);
+        } else if (activeMainTab === "story" && !sceneBgmOverride) {
+            if (radioPlayMode === "shuffle" && STORY_PLAYLIST.length > 1) {
+                const avail = STORY_PLAYLIST.filter((t) => t.available !== false && !failedStoryTracks.has(t.id) && t.id !== storyBgmTrackId);
+                if (avail.length) {
+                    storyBgmTrackId = avail[Math.floor(Math.random() * avail.length)].id;
+                    try { localStorage.setItem(STORY_BGM_KEY, storyBgmTrackId); } catch (_) {}
+                    currentBgmKey = "";
+                    syncBgmUiAndAudio();
+                    return;
+                }
+            }
+            stepStoryTrack(1, true);
+        } else {
+            bgmAudio.currentTime = 0;
+            const p = bgmAudio.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+        }
+    });
+
+    function syncPipRadioSeekUi() {
+        const modal = document.getElementById("pipRadioModal");
+        if (!modal || !modal.classList.contains("open")) return;
+        const seek = document.getElementById("prSeekBar");
+        const curEl = document.getElementById("prCurTime");
+        const durEl = document.getElementById("prDurTime");
+        const dur = Number.isFinite(bgmAudio.duration) && bgmAudio.duration > 0 ? bgmAudio.duration : 0;
+        const cur = Number.isFinite(bgmAudio.currentTime) ? bgmAudio.currentTime : 0;
+        if (curEl) curEl.textContent = formatAudioTime(cur);
+        if (durEl) durEl.textContent = formatAudioTime(dur);
+        if (seek && !radioIsSeeking) {
+            seek.value = dur > 0 ? String(Math.round((cur / dur) * 1000)) : "0";
+        }
+    }
+    bgmAudio.addEventListener("timeupdate", syncPipRadioSeekUi);
+    bgmAudio.addEventListener("loadedmetadata", syncPipRadioSeekUi);
+    bgmAudio.addEventListener("play", () => { syncPipRadioDeckUi(); });
+    bgmAudio.addEventListener("pause", () => { syncPipRadioDeckUi(); });
+
     let gachaPullThemeBanner = null;
 
     function desiredBgmSpec() {
+        const lockedZone = isGachaLockedAudioZone();
+        if (!lockedZone && radioChannel !== "auto") {
+            const rt = getActiveRadioTrack();
+            if (rt) {
+                const chObj = RADIO_CHANNELS.find((c) => c.id === radioChannel);
+                return {
+                    key: `radio:${rt.id}`,
+                    src: rt.src,
+                    label: rt.title,
+                    artist: rt.artist || (chObj ? chObj.fullName : "Elmo Pip-Radio"),
+                    channelLabel: chObj ? chObj.label : "📻 Pip-Radio",
+                    armoryTrack: null,
+                    storyTrack: null,
+                    isScene: false,
+                    isRadio: true,
+                    radioTrack: rt,
+                };
+            }
+        }
         if (activeMainTab === "armory") {
             const tr = getArmoryTrackObj();
-            return { key: `armory:${tr.id}`, src: `assets/bgm/${tr.filename}`, label: tr.shortTitle, armoryTrack: tr, storyTrack: null, isScene: false };
+            return { key: `armory:${tr.id}`, src: `assets/bgm/${tr.filename}`, label: tr.shortTitle, fullTitle: tr.title, artist: "GFL2: Exilium OST", channelLabel: "🎛️ Tự động · Kho Khí Tài", armoryTrack: tr, storyTrack: null, isScene: false, isRadio: false };
         }
         if (activeMainTab === "story") {
             if (sceneBgmOverride && sceneBgmOverride.src && !failedSceneTracks.has(sceneBgmOverride.src)) {
@@ -1019,29 +1259,44 @@
                     key: `scene:${sceneBgmOverride.src}`,
                     src: sceneBgmOverride.src,
                     label: sceneBgmOverride.label || "Scene Ambient",
+                    fullTitle: sceneBgmOverride.label || "Scene Ambient",
+                    artist: "Chính Truyện Ambient",
+                    channelLabel: "🎬 Nhạc Theo Cảnh LN",
                     armoryTrack: null,
                     storyTrack: null,
                     isScene: true,
+                    isRadio: false,
                 };
             }
             const str = getStoryTrackObj();
-            return { key: `story:${str.id}`, src: `assets/bgm/${str.filename}`, label: str.shortTitle, armoryTrack: null, storyTrack: str, isScene: false };
+            return { key: `story:${str.id}`, src: `assets/bgm/${str.filename}`, label: str.shortTitle, fullTitle: str.title, artist: "Nhạc Không Lời Tab Truyện", channelLabel: "🎛️ Tự động · Tab Truyện", armoryTrack: null, storyTrack: str, isScene: false, isRadio: false };
         }
-        // Khóa cứng nhạc nền theo đúng khu vực Gacha:
-        // 1. Griffin Legacy & Xưởng Chế Tạo Doll -> luôn khóa GFL1 X5
+        // Khóa cứng nhạc nền gốc cho Chiêu Mộ, Trading Post & Xưởng Chế Tạo Doll (và fallback Gacha):
         if (activeGachaSub === "prod" || (activeGachaSub === "summon" && state.selectedBanner === "griffin_legacy")) {
-            return { key: "gfl1", src: BGMS.gfl1, label: BGM_LABELS.gfl1, armoryTrack: null, storyTrack: null, isScene: false };
+            return { key: "gfl1", src: BGMS.gfl1, label: BGM_LABELS.gfl1, fullTitle: "Griffin & Kryuger X5 Procurement", artist: "GFL1 · Vanguard Sound", channelLabel: lockedZone ? "🔒 Nhạc gốc · GFL1" : "🎛️ Tự động · GFL1", armoryTrack: null, storyTrack: null, isScene: false, isRadio: false };
         }
-        // 2. Vault-Tec Lunchbox -> luôn khóa Fallout riêng
         if (activeGachaSub === "summon" && state.selectedBanner === "lunchbox") {
-            return { key: "fallout", src: BGMS.fallout, label: BGM_LABELS.fallout, armoryTrack: null, storyTrack: null, isScene: false };
+            return { key: "fallout", src: BGMS.fallout, label: BGM_LABELS.fallout, fullTitle: "Vault-Tec Lunchbox Jazz", artist: "Fallout Shelter OST", channelLabel: lockedZone ? "🔒 Nhạc gốc · Fallout" : "🎛️ Tự động · Fallout", armoryTrack: null, storyTrack: null, isScene: false, isRadio: false };
         }
-        // 3. Sau khi bấm Quay trên banner GFL2/Weapon -> giữ GFL2 Theme cho đến khi chuyển sang banner khác
         if (activeGachaSub === "summon" && gachaPullThemeBanner && gachaPullThemeBanner === state.selectedBanner) {
-            return { key: "gfl2", src: BGMS.gfl2, label: BGM_LABELS.gfl2, armoryTrack: null, storyTrack: null, isScene: false };
+            return { key: "gfl2", src: BGMS.gfl2, label: BGM_LABELS.gfl2, fullTitle: "Neural Integration (GFL2 Gacha)", artist: "GFL2: Exilium OST", channelLabel: lockedZone ? "🔒 Nhạc gốc · Chiêu Mộ" : "🎛️ Tự động · Chiêu Mộ", armoryTrack: null, storyTrack: null, isScene: false, isRadio: false };
         }
-        // 4. Trading Post, Sổ Sưu Tầm, Đội Hình & toàn bộ Banner GFL2/Weapon mặc định -> ShopGacha
-        return { key: "shop_gacha", src: BGMS.shop_gacha, label: BGM_LABELS.shop_gacha, armoryTrack: null, storyTrack: null, isScene: false };
+        return { key: "shop_gacha", src: BGMS.shop_gacha, label: BGM_LABELS.shop_gacha, fullTitle: "Procurement & Trading Post", artist: "GFL2: Exilium OST", channelLabel: lockedZone ? "🔒 Nhạc gốc · Trading Post / Chiêu Mộ" : "🎛️ Tự động · Chiêu Mộ", armoryTrack: null, storyTrack: null, isScene: false, isRadio: false };
+    }
+
+    function applyBgmResumeTime(spec) {
+        if (!spec || !spec.isRadio) return;
+        if (savedRadioResume.key !== spec.key || !(savedRadioResume.time > 0.5)) return;
+        const targetSec = savedRadioResume.time;
+        savedRadioResume = { key: "", time: 0 };
+        const seekNow = () => {
+            try {
+                const dur = Number.isFinite(bgmAudio.duration) ? bgmAudio.duration : 0;
+                bgmAudio.currentTime = (dur > 1) ? Math.min(targetSec, dur - 0.5) : targetSec;
+            } catch (_) {}
+        };
+        if (bgmAudio.readyState >= 1) seekNow();
+        else bgmAudio.addEventListener("loadedmetadata", seekNow, { once: true });
     }
 
     function fadeBgmVolumeTo(targetVol, durationMs = 340, onDone = null) {
@@ -1071,6 +1326,7 @@
             currentBgmKey = spec.key;
             bgmAudio.src = spec.src;
             bgmAudio.currentTime = 0;
+            applyBgmResumeTime(spec);
             try { bgmAudio.volume = 0.001; } catch (_) {}
             const p = bgmAudio.play();
             if (p && typeof p.catch === "function") p.catch(() => {});
@@ -1098,19 +1354,207 @@
         }
     };
 
+    function syncPipRadioDeckUi() {
+        const spec = desiredBgmSpec();
+        const pct = Math.round(bgmVolume * 100);
+        const nowT = document.getElementById("prNowTitle");
+        const nowCh = document.getElementById("prNowChannelBadge");
+        const nowArt = document.getElementById("prNowArtist");
+        const playBtn = document.getElementById("prPlayPauseBtn");
+        const modeBtn = document.getElementById("prModeBtn");
+        const prVol = document.getElementById("prVolumeSlider");
+        const prPct = document.getElementById("prVolumePct");
+        if (nowT) nowT.textContent = spec.fullTitle || spec.label || "Elmo Pip-Radio";
+        if (nowCh) nowCh.textContent = spec.channelLabel || "🎛️ Tự động";
+        if (nowArt) nowArt.textContent = spec.artist || "MBV Elmo Audio Deck";
+        if (playBtn) playBtn.textContent = (bgmEnabled && !bgmAudio.paused) ? "⏸ Tạm dừng" : "▶ Phát";
+        if (modeBtn) modeBtn.textContent = playModeMeta(radioPlayMode).label;
+        if (prVol) prVol.value = String(pct);
+        if (prPct) prPct.textContent = `${pct}%`;
+        syncPipRadioSeekUi();
+    }
+
+    function renderPipRadioModal() {
+        const modal = document.getElementById("pipRadioModal");
+        const tabsEl = document.getElementById("prChannelTabs");
+        const listEl = document.getElementById("prTrackList");
+        const sumEl = document.getElementById("prListSummary");
+        const clrBtn = document.getElementById("prClearCustomBtn");
+        const toggleWaitBtn = document.getElementById("prToggleWaitingBtn");
+        const srchEl = document.getElementById("prSearchInput");
+        if (!modal || !tabsEl || !listEl) return;
+
+        syncPipRadioDeckUi();
+        const spec = desiredBgmSpec();
+        const customSet = new Set(radioCustomIds);
+
+        tabsEl.innerHTML = RADIO_CHANNELS.map((ch) => {
+            const isSel = (ch.id === "auto" && radioChannel === "auto" && radioViewChannel === "auto") || (ch.id === radioViewChannel);
+            const isPlayingCh = ch.id === radioChannel;
+            let cntTxt = "";
+            if (ch.id === "custom") {
+                cntTxt = `<span class="pr-ch-cnt">${radioCustomIds.length}</span>`;
+            } else if (ch.id !== "auto") {
+                const av = RADIO_TRACKS.filter((t) => t.channel === ch.id && t.available).length;
+                cntTxt = `<span class="pr-ch-cnt">${av}</span>`;
+            }
+            const dot = isPlayingCh ? "● " : "";
+            return `<button type="button" class="pr-ch-btn ${isSel ? "active" : ""}" data-pr-ch="${esc(ch.id)}" style="--pr-acc:${esc(ch.accent || "#34d399")}">${dot}${esc(ch.label)} ${cntTxt}</button>`;
+        }).join("");
+
+        if (clrBtn) clrBtn.style.display = (radioViewChannel === "custom" && radioCustomIds.length > 0) ? "inline-flex" : "none";
+
+        if (radioViewChannel === "auto") {
+            if (toggleWaitBtn) toggleWaitBtn.style.display = "none";
+            if (sumEl) sumEl.textContent = "Đang bật chế độ Tự động đổi nhạc theo khu vực (Kho Khí Tài / Chiêu Mộ / Truyện LN)";
+            listEl.innerHTML = `
+                <div style="padding:16px; border-radius:10px; border:1px solid rgba(251,191,36,0.35); background:rgba(251,191,36,0.08); color:#fef3c7; font-size:13px; line-height:1.65;">
+                    <div style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#fbbf24; margin-bottom:6px;">🎛️ CHẾ ĐỘ TỰ ĐỘNG THEO KHU VỰC (AUTO-CONTEXT)</div>
+                    • <strong>Kho Khí Tài:</strong> Phát playlist nhạc nền Elmo (Refitting Room, Your Story, Zucchero Café...).<br>
+                    • <strong>Chiêu Mộ / Trading Post / Xưởng:</strong> Luôn giữ cứng nhạc gốc đặc trưng của từng khu vực (miễn nhiễm Pip-Radio).<br>
+                    • <strong>Chính Truyện LN:</strong> Tự động chuyển êm sang nhạc Ambient riêng của từng Hồi (GFL2 trên tàu Elmo × Fallout 4 ngoài đất hoang).<br><br>
+                    👉 Chọn kênh bất kỳ phía trên hoặc bấm <strong>📂 Nạp nhạc cục bộ (.mp3/.ogg)</strong> để nạp thẳng nhạc từ máy PC vào Custom Playlist!
+                </div>
+            `;
+            return;
+        }
+
+        const q = String((srchEl && srchEl.value) || "").trim().toLowerCase();
+        let viewTracks = [];
+        if (radioViewChannel === "custom") {
+            viewTracks = radioCustomIds.map((id) => RADIO_TRACK_BY_ID[id]).filter(Boolean);
+        } else {
+            viewTracks = RADIO_TRACKS.filter((t) => t.channel === radioViewChannel);
+        }
+        if (q) {
+            viewTracks = viewTracks.filter((t) => `${t.title} ${t.artist} ${t.src}`.toLowerCase().includes(q));
+        }
+
+        const playable = viewTracks.filter((t) => t.available);
+        const waiting = viewTracks.filter((t) => !t.available);
+        if (toggleWaitBtn) {
+            if (waiting.length > 0 && radioViewChannel !== "custom") {
+                toggleWaitBtn.style.display = "inline-flex";
+                toggleWaitBtn.textContent = showWaitingRadioSlots
+                    ? `🙈 Ẩn khe chờ (${waiting.length})`
+                    : `👁️ Hiện khe chờ (${waiting.length})`;
+            } else {
+                toggleWaitBtn.style.display = "none";
+            }
+        }
+        if (sumEl) {
+            sumEl.textContent = radioViewChannel === "custom"
+                ? `${playable.length} bài trong Custom Playlist`
+                : `Sẵn sàng phát ngay: ${playable.length} bài${(waiting.length && showWaitingRadioSlots) ? ` · Đang hiện ${waiting.length} khe chờ` : ""}`;
+        }
+
+        if (!viewTracks.length) {
+            listEl.innerHTML = radioViewChannel === "custom"
+                ? `<div class="empty-state" style="padding:26px 14px;"><h3>Custom Playlist đang trống</h3><p>Hãy bấm nút <strong>📂 Nạp nhạc cục bộ (.mp3/.ogg)</strong> ở thanh trên để chọn nhạc từ máy PC, hoặc bấm biểu tượng <strong>☆</strong> ở các bài trong kênh <strong>🛰️ GFL2</strong> / <strong>⚙️ GFL1</strong> / <strong>💎 FO4</strong>!</p></div>`
+                : `<div class="empty-state" style="padding:26px 14px;"><h3>Không tìm thấy bài hát khớp từ khóa</h3></div>`;
+            return;
+        }
+
+        const renderPlayableRow = (t) => {
+            const isCur = spec.src === t.src;
+            const starred = customSet.has(t.id);
+            const srcLabel = t.isLocal ? "File cục bộ (PC)" : t.src;
+            return `
+                <div class="pr-track-row playable ${isCur ? "playing" : ""}" data-pr-play="${esc(t.id)}">
+                    <div class="pr-track-main">
+                        <div class="pr-track-title">${isCur ? "🔊 " : (t.isLocal ? "💿 " : "🎵 ")}${esc(t.title)}</div>
+                        <div class="pr-track-meta">${esc(t.artist)} · ${esc(srcLabel)}</div>
+                    </div>
+                    <button type="button" class="pr-star-btn ${starred ? "starred" : ""}" data-pr-star="${esc(t.id)}" title="${starred ? "Gỡ khỏi Custom Playlist" : "Thêm vào Custom Playlist"}">${starred ? "★" : "☆"}</button>
+                </div>
+            `;
+        };
+        const renderWaitingRow = (t) => `
+            <div class="pr-track-row waiting" title="Thả file vào đúng đường dẫn này hoặc chạy tools/extract_fo4_radio.py rồi rebuild">
+                <div class="pr-track-main">
+                    <div class="pr-track-title">📁 ${esc(t.title)}</div>
+                    <div class="pr-track-meta">${esc(t.artist)} · Khe chờ: <code>${esc(t.src)}</code></div>
+                </div>
+                <span class="pr-wait-pill">Chờ thả .mp3</span>
+            </div>
+        `;
+
+        let htmlOut = playable.map(renderPlayableRow).join("");
+        if (!playable.length && waiting.length && !showWaitingRadioSlots) {
+            htmlOut = `
+                <div class="empty-state" style="padding:22px 16px;">
+                    <h3>Kênh này chưa có file .mp3 sẵn trong thư mục</h3>
+                    <p>Đang ẩn gọn <strong>${waiting.length} khe chờ</strong> để giao diện sạch sẽ. Chỉ huy có thể bấm <strong>📂 Nạp nhạc cục bộ (.mp3/.ogg)</strong> để phát ngay nhạc từ PC, dùng script <code>tools/extract_fo4_radio.py</code> gom nhạc từ <code>Fallout4 - Sounds.ba2</code>, hoặc bấm nút <strong>👁️ Hiện khe chờ file (${waiting.length} bài)</strong> ở góc trên để xem checklist!</p>
+                </div>
+            `;
+        } else if (waiting.length && showWaitingRadioSlots) {
+            htmlOut += `<div class="pr-section-sep">📂 KHE NHẠC CHỜ THẢ FILE .MP3 (${waiting.length} BÀI — XEM <code>assets/bgm/RADIO_PLAYLIST_CHECKLIST.txt</code> HOẶC CHẠY <code>tools/extract_fo4_radio.py</code>)</div>`;
+            htmlOut += waiting.map(renderWaitingRow).join("");
+        }
+        listEl.innerHTML = htmlOut;
+    }
+
+    function openPipRadioModal() {
+        if (isGachaLockedAudioZone()) {
+            notify("🔒 Khu vực Chiêu Mộ / Trading Post / Xưởng luôn giữ nhạc gốc riêng — hãy chuyển sang Sổ Sưu Tầm, Đội Hình, Kho Khí Tài hoặc Truyện Elmo để mở Pip-Radio!");
+            return;
+        }
+        const modal = document.getElementById("pipRadioModal");
+        if (!modal) return;
+        radioViewChannel = radioChannel === "auto" ? "gfl2" : radioChannel;
+        renderPipRadioModal();
+        modal.classList.add("open");
+        playUiSfx("modal_open");
+        if (window.__elmoAch) window.__elmoAch.record("radio_open", radioChannel);
+    }
+    function closePipRadioModal() {
+        const modal = document.getElementById("pipRadioModal");
+        if (modal) modal.classList.remove("open");
+        playUiSfx("modal_close");
+    }
+    window.__elmoOpenPipRadio = openPipRadioModal;
+
     function syncBgmUiAndAudio(useCrossfade = false) {
+        const lockedZone = isGachaLockedAudioZone();
         const spec = desiredBgmSpec();
         const pct = Math.round(bgmVolume * 100);
         const curArmoryTrack = getArmoryTrackObj();
         const curStoryTrack = getStoryTrackObj();
+        const isRadioMode = Boolean(spec.isRadio);
+        const modeIco = playModeMeta(radioPlayMode).icon;
+
+        // Khi bước vào Vùng Khóa Nhạc Gốc từ bài Pip-Radio đang phát -> lưu lại mốc thời gian để phát tiếp mượt mà khi quay ra!
+        if (lockedZone && currentBgmKey && currentBgmKey.startsWith("radio:")) {
+            const curT = Number.isFinite(bgmAudio.currentTime) ? bgmAudio.currentTime : 0;
+            savedRadioResume = { key: currentBgmKey, time: curT };
+            const prMod = document.getElementById("pipRadioModal");
+            if (prMod && prMod.classList.contains("open")) prMod.classList.remove("open");
+        }
+
+        // Cập nhật thuộc tính loop theo 3 chế độ phát (Loop 1 / Loop List / Shuffle)
+        bgmAudio.loop = (radioPlayMode === "loop_one") || (!isRadioMode && activeMainTab === "gacha");
 
         const gBtn = document.getElementById("gBgmToggleBtn");
+        const gRadioBtn = document.getElementById("gRadioOpenBtn");
         const gSl = document.getElementById("gBgmVolume");
         const gPct = document.getElementById("gBgmVolPct");
         if (gBtn) {
             gBtn.textContent = bgmEnabled ? "BGM ON" : "BGM OFF";
             gBtn.classList.toggle("muted", !bgmEnabled);
             gBtn.setAttribute("aria-pressed", bgmEnabled ? "true" : "false");
+        }
+        if (gRadioBtn) {
+            if (lockedZone) {
+                gRadioBtn.textContent = "🔒 Nhạc gốc";
+                gRadioBtn.disabled = true;
+                gRadioBtn.classList.add("locked-zone");
+                gRadioBtn.title = "Chiêu Mộ / Trading Post / Xưởng luôn giữ nhạc gốc riêng";
+            } else {
+                gRadioBtn.disabled = false;
+                gRadioBtn.classList.remove("locked-zone");
+                gRadioBtn.textContent = isRadioMode ? `📻 ${spec.label.slice(0, 14)}${spec.label.length > 14 ? "…" : ""}` : "📻 Radio";
+                gRadioBtn.title = `Elmo Pip-Radio (${spec.channelLabel || "Tự động"}) · ${spec.fullTitle || spec.label} · ${modeIco}`;
+            }
         }
         if (gSl) gSl.value = String(pct);
         if (gPct) gPct.textContent = `${pct}%`;
@@ -1124,9 +1568,14 @@
             aBtn.classList.toggle("muted", !bgmEnabled);
             aBtn.setAttribute("aria-pressed", bgmEnabled ? "true" : "false");
         }
-        if (aTrackEl && curArmoryTrack) {
-            aTrackEl.textContent = curArmoryTrack.shortTitle;
-            aTrackEl.title = `${curArmoryTrack.title} (assets/bgm/${curArmoryTrack.filename})`;
+        if (aTrackEl) {
+            if (isRadioMode) {
+                aTrackEl.textContent = `📻 ${spec.label}`;
+                aTrackEl.title = `Elmo Pip-Radio (${spec.channelLabel}): ${spec.label} — Bấm để mở bảng Pip-Radio`;
+            } else if (curArmoryTrack) {
+                aTrackEl.textContent = curArmoryTrack.shortTitle;
+                aTrackEl.title = `${curArmoryTrack.title} — Bấm để mở Elmo Pip-Radio & Custom Playlist`;
+            }
         }
         if (aSl) aSl.value = String(pct);
         if (aPct) aPct.textContent = `${pct}%`;
@@ -1141,16 +1590,21 @@
             sBtn.setAttribute("aria-pressed", bgmEnabled ? "true" : "false");
         }
         if (sTrackEl) {
-            if (spec.isScene) {
+            if (isRadioMode) {
+                sTrackEl.textContent = `📻 ${spec.label}`;
+                sTrackEl.title = `Elmo Pip-Radio (${spec.channelLabel}): ${spec.label} — Bấm để mở bảng Pip-Radio`;
+            } else if (spec.isScene) {
                 sTrackEl.textContent = `🎬 ${spec.label}`;
                 sTrackEl.title = `Nhạc theo cảnh: ${spec.label} (${spec.src})`;
             } else if (curStoryTrack) {
                 sTrackEl.textContent = curStoryTrack.shortTitle;
-                sTrackEl.title = `${curStoryTrack.title} (assets/bgm/${curStoryTrack.filename})`;
+                sTrackEl.title = `${curStoryTrack.title} — Bấm để mở Elmo Pip-Radio & Custom Playlist`;
             }
         }
         if (sSl) sSl.value = String(pct);
         if (sPct) sPct.textContent = `${pct}%`;
+
+        syncPipRadioDeckUi();
 
         if (!bgmEnabled || bgmVolume <= 0) {
             try { bgmAudio.pause(); } catch (_) {}
@@ -1173,6 +1627,7 @@
             currentBgmKey = spec.key;
             bgmAudio.src = spec.src;
             bgmAudio.currentTime = 0;
+            applyBgmResumeTime(spec);
         }
         const targetV = bgmVolume * bgmDuckLevel;
         if (bgmAudio.paused) {
@@ -1386,6 +1841,10 @@
 
     const m260DollTabBtn = document.getElementById("m260DollTabBtn");
     const m260WeapTabBtn = document.getElementById("m260WeapTabBtn");
+    if (gStdDollBtn) gStdDollBtn.textContent = `Nhân Vật (${standardDolls5.length} Standard 5★)`;
+    if (gStdWeapBtn) gStdWeapBtn.textContent = `Vũ Khí (${standardWeapons5.length} Standard 5★)`;
+    if (m260DollTabBtn) m260DollTabBtn.textContent = `${standardDolls5.length} Nhân Vật 5★`;
+    if (m260WeapTabBtn) m260WeapTabBtn.textContent = `${standardWeapons5.length} Vũ Khí 5★`;
 
     const squadPresetTabs = document.getElementById("squadPresetTabs");
     const squadSummaryBar = document.getElementById("squadSummaryBar");
@@ -1826,11 +2285,22 @@
     function rollLunchboxBatch() {
         const lb5Pool = weaponPool5.filter((w) => w._gLunchbox);
         const lb4Pool = weaponPool4.filter((w) => w._gLunchbox);
+        const doroDoll = dollById["doll_doro"] || null;
         const batch = [];
         let has3Plus = false;
         for (let i = 0; i < 5; i++) {
             const isSlot5 = (i === 4);
             const mult = isSlot5 ? 2.0 : 1.0;
+            // Tỷ lệ ẩn 1% 'Đi Lậu Vé' rơi khách mời đặc biệt Doro (5★) trong Vault-Tec Lunchbox (không ăn Pity vũ khí!)
+            if (doroDoll && Math.random() < 0.01) {
+                has3Plus = true;
+                state.totalPulls += 1;
+                const dRes = grantDoll(doroDoll, true, false);
+                dRes.isStowawayDoro = true;
+                recordPullHistory("Vault-Tec Lunchbox", dRes, "🎀 Đi Lậu Vé 1% · Doro!");
+                batch.push(dRes);
+                continue;
+            }
             const pityAt = state.lunchboxPity5 + 1;
             let rarity = 1;
             if (state.lunchboxPity5 >= 39) {
@@ -1892,7 +2362,8 @@
         if (prodDummyCoreVal) prodDummyCoreVal.textContent = String(state.dummyCores);
 
         if (tabGachaPill) {
-            tabGachaPill.innerHTML = `${ico("targeted", "sm")}${state.targetedTickets} &middot; ${ico("standard", "sm")}${state.standardTickets} &middot; ${ico("lunchbox", "sm")}${state.lunchboxes}`;
+            tabGachaPill.textContent = "CHIÊU MỘ";
+            tabGachaPill.title = `Vé Giới Hạn: ${state.targetedTickets} · Vé Thường: ${state.standardTickets} · Lunchbox: ${state.lunchboxes}`;
         }
 
         const ownedDollsCnt = Object.keys(state.ownedDolls).filter((k) => state.ownedDolls[k] > 0).length;
@@ -1900,6 +2371,9 @@
         const ownedTrashCnt = Object.keys(state.trashDiscovered).filter((k) => state.trashDiscovered[k] > 0).length;
         const totalDex = DOLL_ROSTER.length + WEAPONS.length + FO4_POOL.length;
         gDexBadge.textContent = `${ownedDollsCnt + ownedModCnt + ownedTrashCnt}/${totalDex}`;
+        if (dexTabDolls) dexTabDolls.textContent = `Nhân Vật (${DOLL_ROSTER.length})`;
+        if (dexTabWeapons) dexTabWeapons.textContent = `Vũ Khí Mod (${WEAPONS.length})`;
+        if (dexTabTrash) dexTabTrash.textContent = `Phế Liệu FO4 (${FO4_POOL.length})`;
         if (gSquadBadge) {
             const curSq = (state.squads && state.squads[state.activeSquadIdx]) || [];
             const filled = curSq.filter((sl) => sl && sl.dollId).length;
@@ -2092,7 +2566,7 @@
                 <ul class="rules-list">
                     <li><strong>Tỷ lệ 5★ cơ bản:</strong> 0.6% · <strong>Soft Pity:</strong> lượt 58 (+4.7%/lượt) · <strong>Hard Pity:</strong> lượt 80.</li>
                     <li><strong>Tỷ lệ 4★:</strong> 6.0% (Quay x10 chắc chắn ≥1 Nhân Vật 4★+).</li>
-                    <li><strong>Luật 50/50 &amp; Bảo hiểm:</strong> Thắng 50/50 rơi 100% mục tiêu đã khóa; lệch rơi 1 trong 8 Standard 5★ và kích hoạt <strong>Bảo hiểm 100%</strong> cho lần 5★ tiếp theo.</li>
+                    <li><strong>Luật 50/50 &amp; Bảo hiểm:</strong> Thắng 50/50 rơi 100% mục tiêu đã khóa; lệch rơi 1 trong ${standardDolls5.length} Standard 5★ và kích hoạt <strong>Bảo hiểm 100%</strong> cho lần 5★ tiếp theo.</li>
                     <li><strong>Trùng lặp:</strong> Tích bản sao nâng cấp (GFL2 V0–V6 · GFL1 Dummy Link x1–x5 · NIKKE MLB/Core) + Mảnh (+30/5★, +8/4★; MAX cấp ×2 Mảnh!).</li>
                 </ul>
             `;
@@ -2713,7 +3187,8 @@
     function buildResultCardHtml(res, idx, startFlipped) {
         const rColor = RARITY_COLOR[res.rarity] || "#94a3b8";
         let badge = "";
-        if (res.isRateUp && res.rarity === 5) badge = `<span class="gcard-tag rateup">RATE-UP</span>`;
+        if (res.isStowawayDoro) badge = `<span class="gcard-tag rateup" style="background:linear-gradient(90deg,#ec4899,#f59e0b); color:#fff;">🎀 ĐI LẬU VÉ</span>`;
+        else if (res.isRateUp && res.rarity === 5) badge = `<span class="gcard-tag rateup">RATE-UP</span>`;
         else if (res.offRate && res.rarity === 5) badge = `<span class="gcard-tag offrate">${res.kind === "doll" && res.doll && res.doll.game_version === "GFL1" ? "LỆCH GFL1" : "LỆCH STD"}</span>`;
         else if (res.isNew) badge = `<span class="gcard-tag new">NEW</span>`;
         else if (res.maxDupeBonus) badge = `<span class="gcard-tag rateup">MAX +${res.bonusCores}${ico("piece", "sm")}</span>`;
@@ -2901,7 +3376,12 @@
             `;
             isAnimating = false;
             renderHud();
-            if (maxR === 5) notify("NỔ VÀNG 5★ TRONG HỘP VAULT-TEC! Bấm lật các lá phát sáng!");
+            const hasDoroStow = currentBatch.some((x) => x.isStowawayDoro);
+            if (hasDoroStow) {
+                notify("🎀 PHÁT HIỆN KẺ ĐI LẬU VÉ MÀU HỒNG (1%)! Doro vừa chui ra từ Hộp Cơm Vault-Tec!");
+            } else if (maxR === 5) {
+                notify("NỔ VÀNG 5★ TRONG HỘP VAULT-TEC! Bấm lật các lá phát sáng!");
+            }
         }, 1180);
     }
 
@@ -3075,17 +3555,9 @@
             `;
         }).join("");
 
-        const papOwn = state.ownedDolls["gfl2_papasha"] || 0;
-        const papObj = dollById["gfl2_papasha"];
-        const papLvlTxt = (papObj && papOwn > 0) ? `Đang có ${formatDollLevel(papObj, true)}` : "Chưa sở hữu";
-        const balOwn = state.ownedDolls["doll_balthilde"] || 0;
-        const balObj = dollById["doll_balthilde"];
-        const balLvlTxt = (balObj && balOwn > 0) ? `Đang có ${formatDollLevel(balObj, true)}` : "Chưa sở hữu";
         const permItems = [
             { key: "perm_targeted", icon: "targeted", title: "+1 Vé Giới Hạn", desc: "Targeted Access Permission", cost: 30 },
             { key: "perm_standard", icon: "standard", title: "+1 Vé Thường", desc: "Access Permission", cost: 20 },
-            { key: "perm_papasha", badgeHtml: `<span style="font-size:15px;">🚩</span>`, title: "Papasha (Quỹ Trung Đội)", desc: `Doll Độc Quyền Quỹ Trung Đội · ${papLvlTxt}`, cost: 180, accent: "#fb923c" },
-            { key: "perm_balthilde", badgeHtml: `<span style="font-size:15px;">🔧</span>`, title: "Balthilde (Quỹ Trung Đội)", desc: `Doll Độc Quyền Quỹ Trung Đội · ${balLvlTxt}`, cost: 180, accent: "#f97316" },
             { key: "perm_ring", badgeHtml: oathRingSvg(16), title: "Nhẫn Thệ Ước", desc: `Trao cho nhân vật MAX cấp (V6 / x5 / MLB) · Đang có: ${state.covenantRings || 0}`, cost: 150, accent: "#f472b6" },
             { key: "perm_doll5", icon: "doll_selector", title: "Nhân Vật 5★ Tự Chọn", desc: "Chọn thẳng T-Doll 5★ / bản sao", cost: 300 },
             { key: "perm_weap5", icon: "weapon_selector", title: "Vũ Khí 5★ Tự Chọn", desc: "Chọn thẳng vũ khí 5★ / bản sao", cost: 300 },
@@ -3417,6 +3889,7 @@
         renderProduction();
         playSfx("gfl1");
         notify(`Buồng #0${slotIdx + 1} bắt đầu ${isHeavy ? "Chế Tạo Hạng Nặng" : "chế tạo"}! Thời gian: ${chosen.prod_time}`);
+        try { document.dispatchEvent(new CustomEvent("elmo:prod-start", { detail: { mp, am, ra, pa, isHeavy, recipeStr: `${mp}/${am}/${ra}/${pa}` } })); } catch (_) {}
     }
 
     function finishProdBays(indices) {
@@ -3493,8 +3966,8 @@
             return {
                 label: pick.label || (getDollUpgType(d) === "gfl2" ? "Affinity 06–08" : "OATH"),
                 url: pick.url,
-                quote_en: pick.quote_en || getDollOathQuote(d),
-                quote_vi: pick.quote_vi || pick.quote_en || getDollOathQuote(d),
+                quote_en: pick.quote_en || (d && d.voice_quote) || getDollOathQuote(d),
+                quote_vi: pick.quote_vi || getDollOathQuote(d),
                 poolCount: list.length,
             };
         }
@@ -3514,11 +3987,11 @@
             const poolHint = ov.poolCount > 1 ? ` · Ngẫu nhiên 1/${ov.poolCount}` : "";
             const qVi = ov.quote_vi || getDollOathQuote(d);
             const qEn = ov.quote_en || qVi;
-            const hasDiffLang = qEn && qVi && qEn !== qVi;
+            const hasDiffLang = Boolean(qEn && qVi && qEn !== qVi);
             return `
                 <div class="oath-panel oathed">
                     <div class="oath-head">
-                        <span class="oath-title">${oathRingSvg(15)} ĐÃ KẾT THỆ ƯỚC · COVENANT SEALED</span>
+                        <span class="oath-title">${oathRingSvg(15)} ĐÃ KẾT THỆ ƯỚC</span>
                         <span style="font-family:var(--font-mono); font-size:10px; color:#fde68a;">${esc(oath.ts || "MBV Elmo")}</span>
                     </div>
                     <div class="oath-voice-bar">
@@ -3658,7 +4131,7 @@
                         </div>
                         <div class="doll-chibi-card">
                             <div class="doll-chibi-stage" id="dollModalChibiStage" title="${isDoroStandard ? "🔊 Chạm bé Doro để nghe tiếng kêu Doro!" : "Chạm Chibi để tương tác"}">
-                                <img class="doll-chibi-img idle-anim" id="dollModalChibiImg" src="${esc(chibiUrl)}" alt="${esc(isDorothyForm ? "Dorothy Chibi" : d.name + " Chibi")}" decoding="async" referrerpolicy="no-referrer">
+                                <img class="doll-chibi-img idle-anim ${(!isDorothyForm && d.chibi_portrait_mode) ? "portrait-mode" : ""}" id="dollModalChibiImg" src="${esc(chibiUrl)}" alt="${esc(isDorothyForm ? "Dorothy Chibi" : d.name + " Chibi")}" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${esc(d.portrait_url || d.full_image_url || "")}';this.classList.add('portrait-mode');">
                             </div>
                             <div class="doll-chibi-hint">${isDorothyForm ? "✨ Chạm Dorothy" : (greetVoice ? "🔊 Chạm Chibi" : "✨ Chạm Chibi")}</div>
                             <div class="doll-chibi-bubble" id="dollModalChibiBubble">
@@ -3919,13 +4392,82 @@
     window.__elmoOpenDoroModal = function (mode) {
         if (dollById["doll_doro"]) openDollDossierModal("doll_doro", true, mode || "auto");
     };
+    const SPEAKER_ALIAS_TO_DOLL_ID = {
+        groza: "gfl2_groza", ots14: "gfl2_groza",
+        ots14s: "gfl2_ots14s", grozaalter: "gfl2_ots14s", ots14alter: "gfl2_ots14s",
+        mayling: "doll_mayling", maylingshen: "doll_mayling",
+        m200: "gfl2_cheyanne", cheyanne: "gfl2_cheyanne",
+        dp12: "doll_helen", helen: "doll_helen",
+        pa15: "doll_florence", florence: "doll_florence",
+        aa12: "gfl2_lind", lind: "gfl2_lind",
+        pkpsp: "doll_peritya", pkp: "doll_peritya", peritya: "doll_peritya",
+        ls26: "doll_balthilde", balthilde: "doll_balthilde",
+        sweeper: "gfl2_phaetusa", nyxie: "gfl2_phaetusa", phaetusa: "gfl2_phaetusa",
+        m590: "gfl1_m590",
+        sharkry: "doll_sharkry",
+        qbz191: "gfl2_qiongjiu", qiongjiu: "gfl2_qiongjiu",
+        akalfa: "doll_tololo", tololo: "doll_tololo",
+        type97: "gfl2_jiangyu", jiangyu: "gfl2_jiangyu",
+        g36: "gfl2_centaureissi", centaureissi: "gfl2_centaureissi",
+        g36k: "gfl2_andoris", andoris: "gfl2_andoris",
+        wa2000: "gfl2_makiatto", makiatto: "gfl2_makiatto",
+        g11: "gfl2_mechty", mechty: "gfl2_mechty",
+        mk23: "gfl2_basti", basti: "gfl2_basti",
+        hk416: "gfl2_klukai", klukai: "gfl2_klukai",
+        ump45: "gfl2_leva", leva: "gfl2_leva",
+        ump9: "doll_lenna", lenna: "doll_lenna",
+        ump40: "doll_lainie", lainie: "doll_lainie",
+        ak12: "gfl2_koleda", koleda: "gfl2_koleda",
+        an94: "gfl2_alva", alva: "gfl2_alva",
+        ak15: "doll_voymastina", voymastina: "doll_voymastina",
+        star15: "gfl2_asteria", asteria: "gfl2_asteria",
+        m4sopmodii: "doll_soppo", sopmodii: "doll_soppo", soppo: "doll_soppo",
+        spas12: "gfl2_sabrina", sabrina: "gfl2_sabrina",
+        ro635: "gfl2_robella", robella: "gfl2_robella",
+        mp7: "gfl2_cheeta", cheeta: "gfl2_cheeta",
+        mp5: "gfl2_peri", peri: "gfl2_peri",
+        p90: "gfl2_mityl", mityl: "gfl2_mityl",
+        ppsh41: "gfl2_papasha", papasha: "gfl2_papasha",
+        cz75: "doll_faye", faye: "doll_faye",
+        g28: "gfl2_belka", belka: "gfl2_belka",
+        g41: "doll_faelynn", faelynn: "doll_faelynn",
+        tmp: "gfl2_harpsy", harpsy: "gfl2_harpsy",
+        stechkin: "gfl2_ksenia", ksenia: "gfl2_ksenia",
+        deserteagle: "gfl2_eagletta", eagletta: "gfl2_eagletta",
+        doro: "doll_doro", dorothy: "doll_doro",
+        m4a1: "gfl1_m4a1",
+        ntw20: "gfl1_ntw_20",
+        leeenfield: "gfl1_lee_enfield",
+        m1garand: "gfl1_m1_garand",
+        mosinnagant: "gfl2_mosin_nagant", mosin: "gfl2_mosin_nagant",
+        negev: "doll_negev",
+        suomi: "gfl2_suomi",
+        springfield: "gfl2_springfield",
+        welrod: "gfl2_welrod",
+        nagant: "gfl2_nagant",
+        colphne: "doll_colphne",
+        krolik: "doll_krolik",
+        vepley: "gfl2_vepley",
+        vector: "gfl2_vector",
+        lewis: "gfl2_lewis",
+        m249saw: "gfl1_m249_saw", m249: "gfl1_m249_saw",
+        tokarev: "gfl1_tokarev", tt33: "gfl1_tokarev",
+        fo12: "gfl1_fo12",
+        m60: "gfl1_m60",
+        f2000: "gfl1_f2000", bp50: "gfl1_f2000",
+        xm8: "gfl1_xm8",
+        vhs: "gfl1_vhs", vhs2: "gfl1_vhs",
+        sigmcx: "gfl1_sig_mcx", mcx: "gfl1_sig_mcx",
+        dp28: "gfl1_dp28",
+        px4storm: "gfl1_px4_storm", px4: "gfl1_px4_storm",
+        loreley: "gfl2_loreley", dsr50: "gfl2_loreley",
+    };
     window.__elmoOpenDollBySpeakerKey = function (speakerKey) {
         const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
         const nk = norm(speakerKey);
         if (!nk) return;
-        if (nk === "groza") { openDollDossierModal("gfl2_groza", true); return; }
-        if (nk === "ots14" || nk === "ots14s" || nk === "grozaalter") { openDollDossierModal("gfl2_ots14s", true); return; }
-        if (nk === "mayling" || nk === "maylingshen") { openDollDossierModal("doll_mayling", true); return; }
+        const mappedId = SPEAKER_ALIAS_TO_DOLL_ID[nk];
+        if (mappedId && dollById[mappedId]) { openDollDossierModal(mappedId, true); return; }
         const found = DOLL_ROSTER.find((d) => norm(d.name) === nk || norm(d.gfl1_name) === nk || norm(d.id) === nk);
         if (found) openDollDossierModal(found.id, true);
     };
@@ -4070,8 +4612,804 @@
                 perkDesc = "Chỉ huy vững tay chèo — tỷ lệ nổ 5★ ổn định đúng chuẩn kỹ sư chiến xa Elmo!";
             }
         }
-        return { totalPulls: state.totalPulls || 0, star5Count, avgPity, minPity, w50, tot50, pct50, w75, tot75, pct75, perk, perkDesc };
+        return { totalPulls: state.totalPulls || 0, star5Count, avgPity, minPity, pities, w50, tot50, pct50, w75, tot75, pct75, perk, perkDesc };
     }
+
+    // === MỤC 2.12A: TAB ⚔️ ĐỌ NHÂN PHẨM (GAME THẬT VS. WEB) ===
+    const REAL_STD_DOLL_NAMES = new Set([
+        "qiongjiu", "qbz-191", "tololo", "ak-alfa", "peritya", "pkp",
+        "sabrina", "spas-12", "vepley", "mosin-nagant", "mosin", "faye", "cz75", "papasha", "ppsh-41",
+    ]);
+    const REAL_STD_WEAP_NAMES = new Set([
+        "golden melody", "planeta", "optical illusion", "mezzaluna", "samosek", "heart seeker", "svarog", "heschel",
+    ]);
+    const SAMPLE_REAL_GACHA_JSON = {
+        schema: "elmo_real_gacha_v1",
+        source: "GFL2: Exilium (Dữ liệu mẫu Exilium Tracker)",
+        uid: "ELMO-SAMPLE-001",
+        exported_at: "2026-12-02 12:00:00",
+        total_pulls: 318,
+        pulls: [
+            { time: "2026-09-12 20:14:05", banner_type: "character", banner_name: "Targeted Procurement — Suomi", name: "Suomi", rarity: 5, pity: 62, won_rateup: true, guaranteed: false },
+            { time: "2026-10-03 21:08:44", banner_type: "weapon", banner_name: "Military Upgrade — Unspoken Calling", name: "Unspoken Calling", rarity: 5, pity: 54, won_rateup: true, guaranteed: false },
+            { time: "2026-10-28 19:45:19", banner_type: "character", banner_name: "Targeted Procurement — Makiatto", name: "Peritya", rarity: 5, pity: 68, won_rateup: false, guaranteed: false },
+            { time: "2026-10-29 08:12:33", banner_type: "character", banner_name: "Targeted Procurement — Makiatto", name: "Makiatto", rarity: 5, pity: 17, won_rateup: true, guaranteed: true },
+            { time: "2026-11-19 22:30:11", banner_type: "character", banner_name: "Targeted Procurement — Klukai", name: "Klukai", rarity: 5, pity: 64, won_rateup: true, guaranteed: false },
+            { time: "2026-11-20 09:05:52", banner_type: "weapon", banner_name: "Military Upgrade — Skylla", name: "Skylla", rarity: 5, pity: 53, won_rateup: true, guaranteed: false },
+        ],
+    };
+
+    let activeHistModeTab = "web"; // "web" | "clash"
+    let activeClashInputMode = "json"; // "json" | "manual"
+    let realGachaData = null;
+    try {
+        const rawReal = JSON.parse(localStorage.getItem(REAL_GACHA_KEY) || "null");
+        if (rawReal && typeof rawReal === "object" && Array.isArray(rawReal.pities)) {
+            realGachaData = rawReal;
+        }
+    } catch (_) {}
+
+    function saveRealGachaData(data) {
+        realGachaData = data;
+        try {
+            if (data) localStorage.setItem(REAL_GACHA_KEY, JSON.stringify(data));
+            else localStorage.removeItem(REAL_GACHA_KEY);
+        } catch (_) {}
+    }
+
+    function erfApprox(x) {
+        const sign = x < 0 ? -1 : 1;
+        const ax = Math.abs(x);
+        const t = 1 / (1 + 0.3275911 * ax);
+        const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-ax * ax);
+        return sign * y;
+    }
+
+    // Xếp hạng Top X% Luck theo đường cong xác suất chuẩn GFL2 (E[pity] ≈ 52.8, SD ≈ 21.1 + 50/50 & 75/25)
+    function computeGfl2LuckPercentile(pities, w50, tot50, w75, tot75) {
+        if (!Array.isArray(pities) || !pities.length) return null;
+        const n = pities.length;
+        const avg = pities.reduce((a, b) => a + b, 0) / n;
+        // z > 0 nghĩa là may mắn hơn trung bình (pity thấp hơn 52.8 & thắng 50/50 hoặc 75/25 nhiều hơn kỳ vọng)
+        const zPity = (52.8 - avg) / (21.15 / Math.sqrt(n));
+        let zSum = zPity;
+        let weightSum = 1.0;
+        if (tot50 > 0) {
+            const z50 = (w50 - tot50 * 0.50) / Math.sqrt(tot50 * 0.25);
+            zSum += z50 * 0.65;
+            weightSum += 0.65;
+        }
+        if (tot75 > 0) {
+            const z75 = (w75 - tot75 * 0.75) / Math.sqrt(tot75 * 0.1875);
+            zSum += z75 * 0.45;
+            weightSum += 0.45;
+        }
+        const zFinal = zSum / Math.sqrt(weightSum);
+        const cdf = 0.5 * (1 + erfApprox(zFinal / Math.SQRT2));
+        // Top X% nhỏ hơn = đỏ hơn (Top 1% siêu đỏ, Top 99% siêu đen)
+        const topPct = Math.max(0.5, Math.min(99.5, (1 - cdf) * 100));
+        return Math.round(topPct * 10) / 10;
+    }
+
+    function normalizeBannerKind(raw) {
+        const s = String(raw || "").toLowerCase().trim();
+        if (s === "3" || s === "301" || s === "400" || s.includes("char") || s.includes("doll") || s.includes("targeted") || s.includes("limited") || s.includes("nhân vật")) return "character";
+        if (s === "4" || s === "302" || s.includes("weap") || s.includes("arm") || s.includes("vũ khí") || s.includes("military")) return "weapon";
+        if (s === "1" || s === "200" || s.includes("std") || s.includes("standard") || s.includes("regular")) return "standard";
+        return "character";
+    }
+
+    function parseRealGachaJson(rawText) {
+        const parsed = JSON.parse(String(rawText || "").trim());
+        if (!parsed || typeof parsed !== "object") throw new Error("Dữ liệu JSON không hợp lệ!");
+
+        let source = parsed.source || (parsed.info && (parsed.info.export_app || parsed.info.uigf_version)) || "Import JSON cục bộ";
+        let uid = parsed.uid || (parsed.info && parsed.info.uid) || "";
+        let rawList = [];
+
+        if (Array.isArray(parsed)) {
+            rawList = parsed;
+            source = "Script đọc cục bộ PC (Array)";
+        } else if (Array.isArray(parsed.pulls)) {
+            rawList = parsed.pulls;
+        } else if (Array.isArray(parsed.list)) {
+            rawList = parsed.list;
+            if (parsed.info && parsed.info.uigf_version) source = `UIGF ${parsed.info.uigf_version}`;
+        } else if (parsed.data && Array.isArray(parsed.data.list)) {
+            rawList = parsed.data.list;
+            source = "Exilium Tracker (data.list)";
+        } else if (Array.isArray(parsed.records)) {
+            rawList = parsed.records;
+            source = "Exilium Tracker (records)";
+        } else if (Array.isArray(parsed.gfl2) && parsed.gfl2.length) {
+            source = "UIGF v4 (GFL2)";
+            parsed.gfl2.forEach((acc) => {
+                if (acc && acc.uid && !uid) uid = String(acc.uid);
+                if (acc && Array.isArray(acc.list)) rawList.push(...acc.list);
+            });
+        } else if (parsed.pools && typeof parsed.pools === "object") {
+            source = "Exilium Tracker (pools)";
+            Object.keys(parsed.pools).forEach((pk) => {
+                const arr = parsed.pools[pk];
+                if (Array.isArray(arr)) arr.forEach((it) => rawList.push(Object.assign({ banner_type: pk }, it)));
+            });
+        } else if (parsed.gacha && typeof parsed.gacha === "object") {
+            source = "Exilium Tracker (gacha)";
+            Object.keys(parsed.gacha).forEach((pk) => {
+                const arr = parsed.gacha[pk];
+                if (Array.isArray(arr)) arr.forEach((it) => rawList.push(Object.assign({ banner_type: pk }, it)));
+            });
+        }
+
+        if (!rawList.length) {
+            throw new Error("Không tìm thấy danh sách lượt quay (pulls / list / records / pools) trong file JSON!");
+        }
+
+        const pities = [];
+        const charPities = [];
+        const weapPities = [];
+        let w50 = 0, l50 = 0, w75 = 0, l75 = 0;
+        let totalPulls = Number(parsed.total_pulls || 0);
+
+        const hasPrecomputedPity = rawList.some((x) => Number(x && (x.pity || x.pity_count)) > 0);
+        if (hasPrecomputedPity && rawList.every((x) => Number(x.rarity || x.rank || x.rank_type || 5) === 5)) {
+            // Dạng gọn chỉ chứa các mốc nổ 5★ đã tính sẵn pity (như tools/real_gacha_schema_example.json)
+            rawList.forEach((it) => {
+                const bType = normalizeBannerKind(it.banner_type || it.pool_type || it.gacha_type || it.uigf_gacha_type || it.type);
+                const pt = Math.max(1, Math.min(80, Number(it.pity || it.pity_count || 1)));
+                pities.push(pt);
+                if (bType === "weapon") weapPities.push(pt);
+                else charPities.push(pt);
+                const guar = Boolean(it.guaranteed || it.is_guaranteed);
+                if (!guar && typeof it.won_rateup === "boolean") {
+                    if (bType === "character") { if (it.won_rateup) w50 += 1; else l50 += 1; }
+                    else if (bType === "weapon") { if (it.won_rateup) w75 += 1; else l75 += 1; }
+                }
+            });
+            if (!totalPulls) totalPulls = pities.reduce((a, b) => a + b, 0);
+        } else {
+            // Dạng lịch sử đầy đủ mọi lượt quay (UIGF / Exilium Tracker / PC Log) -> tự tính pity & 50/50 theo thời gian!
+            const sorted = rawList.slice().sort((a, b) => {
+                const ta = String(a.time || a.timestamp || a.created_at || "");
+                const tb = String(b.time || b.timestamp || b.created_at || "");
+                if (ta !== tb) return ta.localeCompare(tb);
+                return String(a.id || "").localeCompare(String(b.id || ""));
+            });
+            totalPulls = Math.max(totalPulls, sorted.length);
+            const poolPity = { character: 0, weapon: 0, standard: 0 };
+            const poolGuar = { character: false, weapon: false };
+            sorted.forEach((it) => {
+                const bType = normalizeBannerKind(it.banner_type || it.pool_type || it.gacha_type || it.uigf_gacha_type || it.type);
+                const rar = Number(it.rarity || it.rank || it.rank_type || 3);
+                poolPity[bType] = (poolPity[bType] || 0) + 1;
+                if (rar >= 5) {
+                    const pt = Number(it.pity || it.pity_count) > 0 ? Math.min(80, Number(it.pity || it.pity_count)) : Math.min(80, poolPity[bType]);
+                    pities.push(pt);
+                    if (bType === "weapon") weapPities.push(pt);
+                    else charPities.push(pt);
+                    poolPity[bType] = 0;
+
+                    if (bType === "character" || bType === "weapon") {
+                        const nm = String(it.name || it.item_name || "").toLowerCase().trim();
+                        let won = null;
+                        if (typeof it.won_rateup === "boolean") won = it.won_rateup;
+                        else if (nm) {
+                            const isStd = bType === "character" ? REAL_STD_DOLL_NAMES.has(nm) : REAL_STD_WEAP_NAMES.has(nm);
+                            won = !isStd;
+                        }
+                        if (won !== null) {
+                            if (poolGuar[bType]) {
+                                poolGuar[bType] = false;
+                            } else {
+                                if (bType === "character") { if (won) w50 += 1; else { l50 += 1; poolGuar.character = true; } }
+                                else { if (won) w75 += 1; else { l75 += 1; poolGuar.weapon = true; } }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        const avgPity = pities.length ? (pities.reduce((a, b) => a + b, 0) / pities.length) : 0;
+        const minPity = pities.length ? Math.min(...pities) : 0;
+        const tot50 = w50 + l50;
+        const tot75 = w75 + l75;
+        return {
+            source: String(source),
+            uid: String(uid || ""),
+            importedAt: nowTimestampShort(),
+            totalPulls,
+            star5Count: pities.length,
+            avgPity,
+            minPity,
+            pities,
+            charPities,
+            weapPities,
+            w50,
+            tot50,
+            pct50: tot50 ? Math.round((w50 / tot50) * 100) : null,
+            w75,
+            tot75,
+            pct75: tot75 ? Math.round((w75 / tot75) * 100) : null,
+        };
+    }
+
+    function buildSoftPityBuckets(pities) {
+        const defs = [
+            { label: "1–20", min: 1, max: 20, soft: false },
+            { label: "21–57", min: 21, max: 57, soft: false },
+            { label: "58–62", min: 58, max: 62, soft: true },
+            { label: "63–67", min: 63, max: 67, soft: true },
+            { label: "68–72", min: 68, max: 72, soft: true },
+            { label: "73–76", min: 73, max: 76, soft: true },
+            { label: "77–80", min: 77, max: 80, soft: true },
+        ];
+        return defs.map((d) => ({
+            ...d,
+            count: (pities || []).filter((p) => p >= d.min && p <= d.max).length,
+        }));
+    }
+
+    function pickClashRoast(realSt, webSt, realTop, webTop) {
+        const chibiColphne = (dollById["doll_colphne"] && dollById["doll_colphne"].chibi_url) || "assets/chibis/doll_colphne.webp";
+        const chibiLeva = (dollById["gfl2_leva"] && dollById["gfl2_leva"].chibi_url) || "assets/chibis/gfl2_leva.webp";
+        const chibiMayling = (dollById["doll_mayling"] && dollById["doll_mayling"].chibi_url) || "assets/chibis/speaker_mayling.webp";
+
+        if (!realSt || !realSt.star5Count) {
+            return {
+                speaker: "Leva (UMP45)",
+                chibi: chibiLeva,
+                quote: "Chưa nạp dữ liệu Game Thật kìa, Chỉ huy~ Sợ bị bóc phốt lệch 50/50 hay sao? Bấm 'Nạp Dữ Liệu Mẫu' hoặc kéo thả file JSON Exilium Tracker vào đây đi!",
+            };
+        }
+        if (!webSt.star5Count) {
+            return {
+                speaker: "Mayling Shen",
+                chibi: chibiMayling,
+                quote: `Em đã nạp xong ${realSt.star5Count} mốc 5★ Game Thật (Top ${realTop !== null ? realTop : "—"}% Luck)! Giờ Chỉ huy quay vài nháy ở bản Web để hai bên chính thức lên sàn so găng nhé!`,
+            };
+        }
+        const diff = (realTop || 50) - (webTop || 50); // âm => Game Thật đỏ hơn Web; dương => Web đỏ hơn Game Thật
+        if (realTop <= 25 && webTop <= 25) {
+            return {
+                speaker: "Mayling Shen",
+                chibi: chibiMayling,
+                quote: `Trời ơi đất hỡi!! Game Thật đạt Top ${realTop}% mà Web cũng tận Top ${webTop}% Luck! Chỉ huy đúng chuẩn Con Cưng MICA xuyên đa vũ trụ — cho em sờ tay xin vía để lò phản ứng Elmo chạy êm cả năm với!`,
+            };
+        }
+        if (realTop >= 70 && webTop >= 70) {
+            return {
+                speaker: "Mayling Shen",
+                chibi: chibiMayling,
+                quote: `Cả Game Thật (Top ${realTop}%) lẫn Web (Top ${webTop}%) đều bám sát Hard Pity thế này... Thôi để em pha ấm trà đặc, Chỉ huy nghỉ tay rồi mở 🧮 Pull Planner tính lại ngân sách tích vé nhé!`,
+            };
+        }
+        if (diff >= 18) {
+            return {
+                speaker: "Colphne",
+                chibi: chibiColphne,
+                quote: `Ái chà~ Trên Web thì nổ vàng rợp trời (Top ${webTop}%, Pity TB ${webSt.avgPity.toFixed(1)}), còn vào Game Thật lại ăn Pity TB ${realSt.avgPity.toFixed(1)} (Top ${realTop}%) à Chỉ huy? Hết sạch nhân phẩm trên web rồi — để em tiêm một mũi an thần cấp cứu ví tiền nhé~!`,
+            };
+        }
+        if (diff <= -18) {
+            return {
+                speaker: "Leva (UMP45)",
+                chibi: chibiLeva,
+                quote: `Hóa ra toàn bộ vận may xịn của Chỉ huy đều để dành cho Game Thật rồi à (Top ${realTop}% so với Web Top ${webTop}%)? Khôn lắm đấy~ Đã thế bên chiến xa Elmo tôi phải thu thêm phí hoa hồng mới được.`,
+            };
+        }
+        return {
+            speaker: "Leva (UMP45)",
+            chibi: chibiLeva,
+            quote: `Nhân phẩm Game Thật (Top ${realTop}% · Pity TB ${realSt.avgPity.toFixed(1)}) và bản Web (Top ${webTop}% · Pity TB ${webSt.avgPity.toFixed(1)}) cân tài cân sức từng ly từng tý — quả nhiên Chỉ huy vẫn là Chỉ huy ở mọi vũ trụ.`,
+        };
+    }
+
+    function renderClashTab() {
+        const host = document.getElementById("historyClashPane");
+        if (!host) return;
+        const webSt = computeLuckAnalytics();
+        const webTop = computeGfl2LuckPercentile(webSt.pities, webSt.w50, webSt.tot50, webSt.w75, webSt.tot75);
+        const realSt = realGachaData;
+        const realTop = realSt ? computeGfl2LuckPercentile(realSt.pities, realSt.w50, realSt.tot50, realSt.w75, realSt.tot75) : null;
+        const roast = pickClashRoast(realSt, webSt, realTop, webTop);
+
+        const realB = buildSoftPityBuckets(realSt ? realSt.pities : []);
+        const webB = buildSoftPityBuckets(webSt.pities || []);
+        const maxBar = Math.max(1, ...realB.map((b) => b.count), ...webB.map((b) => b.count));
+
+        const fmt50 = (s) => (s && s.tot50) ? `${s.pct50}% (${s.w50}/${s.tot50})` : "—";
+        const fmt75 = (s) => (s && s.tot75) ? `${s.pct75}% (${s.w75}/${s.tot75})` : "—";
+        const realWinAvg = Boolean(realSt && realSt.avgPity > 0 && webSt.avgPity > 0 && realSt.avgPity < webSt.avgPity);
+        const webWinAvg = Boolean(realSt && realSt.avgPity > 0 && webSt.avgPity > 0 && webSt.avgPity < realSt.avgPity);
+        const realWin50 = Boolean(realSt && realSt.pct50 !== null && webSt.pct50 !== null && realSt.pct50 > webSt.pct50);
+        const webWin50 = Boolean(realSt && realSt.pct50 !== null && webSt.pct50 !== null && webSt.pct50 > realSt.pct50);
+        const realWin75 = Boolean(realSt && realSt.pct75 !== null && webSt.pct75 !== null && realSt.pct75 > webSt.pct75);
+        const webWin75 = Boolean(realSt && realSt.pct75 !== null && webSt.pct75 !== null && webSt.pct75 > realSt.pct75);
+        const realWinMin = Boolean(realSt && realSt.minPity > 0 && webSt.minPity > 0 && realSt.minPity < webSt.minPity);
+        const webWinMin = Boolean(realSt && realSt.minPity > 0 && webSt.minPity > 0 && webSt.minPity < realSt.minPity);
+        const realWinTop = Boolean(realTop !== null && webTop !== null && realTop < webTop);
+        const webWinTop = Boolean(realTop !== null && webTop !== null && webTop < realTop);
+
+        const barsHtml = realB.map((rb, idx) => {
+            const wb = webB[idx];
+            const rh = Math.round((rb.count / maxBar) * 100);
+            const wh = Math.round((wb.count / maxBar) * 100);
+            return `
+                <div class="clash-bar-group">
+                    <div class="clash-bar-pair">
+                        <div class="clash-bar real" style="height:${Math.max(rb.count ? 8 : 2, rh)}%;" title="Game Thật (${rb.label}): ${rb.count}× 5★">
+                            ${rb.count ? `<span class="clash-bar-num">${rb.count}</span>` : ""}
+                        </div>
+                        <div class="clash-bar web" style="height:${Math.max(wb.count ? 8 : 2, wh)}%;" title="Web (${wb.label}): ${wb.count}× 5★">
+                            ${wb.count ? `<span class="clash-bar-num">${wb.count}</span>` : ""}
+                        </div>
+                    </div>
+                    <span class="clash-bar-lbl ${rb.soft ? "soft" : ""}">${rb.label}</span>
+                </div>
+            `;
+        }).join("");
+
+        host.innerHTML = `
+            <div class="clash-roast-card">
+                <div class="clash-roast-ava"><img src="${esc(roast.chibi)}" alt="${esc(roast.speaker)}" decoding="async"></div>
+                <div style="display:flex; flex-direction:column; gap:3px; min-width:0;">
+                    <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:#fbbf24;">💬 ${esc(roast.speaker)} — NHẬN ĐỊNH NHÂN PHẨM</span>
+                    <div style="font-size:13px; color:#f1f5f9; line-height:1.5;">"${esc(roast.quote)}"</div>
+                </div>
+            </div>
+
+            <div class="clash-vs-grid">
+                <div class="clash-col-card real-side">
+                    <div class="clash-col-head">
+                        <strong style="color:#fde68a; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:15px;">🎮 GAME THẬT (GFL2)</strong>
+                        <span style="font-family:var(--font-mono); font-size:10px; color:#94a3b8;">${realSt ? esc(realSt.source) : "Chưa Import"}</span>
+                    </div>
+                    <div class="clash-stat-row"><span>Tổng lượt quay / 5★</span><span class="clash-stat-val">${realSt ? `${realSt.totalPulls} · ${realSt.star5Count}★` : "—"}</span></div>
+                    <div class="clash-stat-row ${realWinAvg ? "win" : ""}"><span>Pity 5★ trung bình</span><span class="clash-stat-val">${realSt && realSt.avgPity ? realSt.avgPity.toFixed(1) : "—"}</span></div>
+                    <div class="clash-stat-row ${realWin50 ? "win" : ""}"><span>Thắng 50/50 (Nhân vật)</span><span class="clash-stat-val">${fmt50(realSt)}</span></div>
+                    <div class="clash-stat-row ${realWin75 ? "win" : ""}"><span>Thắng 75/25 (Vũ khí)</span><span class="clash-stat-val">${fmt75(realSt)}</span></div>
+                    <div class="clash-stat-row ${realWinMin ? "win" : ""}"><span>Kỷ lục nổ sớm nhất</span><span class="clash-stat-val">${realSt && realSt.minPity ? `Pity ${realSt.minPity}` : "—"}</span></div>
+                    <div class="clash-stat-row ${realWinTop ? "win" : ""}"><span>Xếp hạng Luck (Curve GFL2)</span><span class="clash-stat-val">${realTop !== null ? `Top ${realTop}%` : "—"}</span></div>
+                </div>
+
+                <div class="clash-col-card web-side">
+                    <div class="clash-col-head">
+                        <strong style="color:#7dd3fc; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:15px;">🌐 WEB ELMO ARMORY</strong>
+                        <span style="font-family:var(--font-mono); font-size:10px; color:#94a3b8;">Giả lập cục bộ</span>
+                    </div>
+                    <div class="clash-stat-row"><span>Tổng lượt quay / 5★</span><span class="clash-stat-val">${webSt.totalPulls} · ${webSt.star5Count}★</span></div>
+                    <div class="clash-stat-row ${webWinAvg ? "win" : ""}"><span>Pity 5★ trung bình</span><span class="clash-stat-val">${webSt.avgPity ? webSt.avgPity.toFixed(1) : "—"}</span></div>
+                    <div class="clash-stat-row ${webWin50 ? "win" : ""}"><span>Thắng 50/50 (Nhân vật)</span><span class="clash-stat-val">${fmt50(webSt)}</span></div>
+                    <div class="clash-stat-row ${webWin75 ? "win" : ""}"><span>Thắng 75/25 (Vũ khí)</span><span class="clash-stat-val">${fmt75(webSt)}</span></div>
+                    <div class="clash-stat-row ${webWinMin ? "win" : ""}"><span>Kỷ lục nổ sớm nhất</span><span class="clash-stat-val">${webSt.minPity ? `Pity ${webSt.minPity}` : "—"}</span></div>
+                    <div class="clash-stat-row ${webWinTop ? "win" : ""}"><span>Xếp hạng Luck (Curve GFL2)</span><span class="clash-stat-val">${webTop !== null ? `Top ${webTop}%` : "—"}</span></div>
+                </div>
+            </div>
+
+            <div class="clash-chart-box">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                    <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#fde68a;">📊 PHÂN BỐ NỔ 5★ &amp; VÙNG SOFT PITY (NHÁY 58–80)</span>
+                    <span style="font-family:var(--font-mono); font-size:10.5px; color:#94a3b8;">
+                        <span style="color:#fbbf24;">■</span> Game Thật &nbsp; <span style="color:#38bdf8;">■</span> Web Elmo
+                    </span>
+                </div>
+                <div class="clash-bars-grid">${barsHtml}</div>
+            </div>
+
+            <div class="clash-import-box" id="clashDropZone">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                    <div class="clash-submode-tabs" role="tablist" aria-label="Chọn cách nhập lịch sử Gacha Game Thật">
+                        <button type="button" class="clash-submode-btn ${activeClashInputMode === "json" ? "active" : ""}" data-clash-inmode="json">📥 Import JSON (PC / VN)</button>
+                        <button type="button" class="clash-submode-btn ${activeClashInputMode === "manual" ? "active" : ""}" data-clash-inmode="manual">✍️ Nhập Nhanh Thủ Công</button>
+                    </div>
+                    <div style="display:inline-flex; gap:6px; flex-wrap:wrap;">
+                        <button type="button" class="g-mini-btn" id="clashLoadSampleBtn" style="border-color:#fbbf24; background:rgba(251,191,36,0.16); color:#fef08a; font-weight:700;">🧪 Nạp dữ liệu mẫu</button>
+                        ${realSt ? `<button type="button" class="g-mini-btn" id="clashClearRealBtn" style="border-color:rgba(244,63,94,0.5); color:#fda4af;">🗑 Xóa Game Thật</button>` : ""}
+                    </div>
+                </div>
+
+                <div id="clashJsonPane" style="display:${activeClashInputMode === "json" ? "flex" : "none"}; flex-direction:column; gap:9px;">
+                    <div class="clash-guide-steps" style="font-size:11.5px; color:#cbd5e1; background:rgba(7,12,22,0.72); border:1px solid rgba(56,189,248,0.28); border-radius:8px; padding:8px 11px; line-height:1.6;">
+                        <div style="font-family:var(--font-mono); font-size:10.5px; color:#7dd3fc; font-weight:700; margin-bottom:3px;">📖 HƯỚNG DẪN XUẤT &amp; NHẬP LỊCH SỬ GFL2 (BẢN VN / HAOPLAY / DARKWINTER):</div>
+                        <div><strong>Cách 1 (1-Click PC):</strong> Chạy <code>tools/Xuat_Gacha_GFL2_VN.bat</code> (Read-Only, tự nhận diện máy chủ Bản VN / Haoplay / Darkwinter, không đọc mật khẩu) để tạo <code>my_gfl2_pulls.json</code> rồi kéo-thả vào đây.</div>
+                        <div><strong>Cách 2 (Tracker):</strong> Hỗ trợ trực tiếp file <code>.json</code> từ <strong>Exilium Tracker</strong>, <strong>UIGF (v2–v4)</strong> hoặc dán JSON vào ô bên dưới.</div>
+                        <div><strong>Cách 3 (Mobile / Không chạy script):</strong> Chuyển sang tab <strong>✍️ Nhập Nhanh Thủ Công</strong> ở ngay phía trên!</div>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                        <label class="g-mini-btn" style="cursor:pointer; border-color:#38bdf8; color:#e0f2fe;">
+                            📂 Chọn File .json
+                            <input type="file" id="clashFileInput" accept=".json,application/json" style="display:none;">
+                        </label>
+                        <span style="font-family:var(--font-mono); font-size:10.5px; color:#94a3b8;">Hoặc kéo-thả trực tiếp tệp <code>my_gfl2_pulls.json</code> vào khung này</span>
+                    </div>
+                    <textarea id="clashJsonTextarea" class="clash-textarea" placeholder='Dán JSON từ tools/Xuat_Gacha_GFL2_VN.bat, Exilium Tracker, UIGF hoặc tools/real_gacha_schema_example.json vào đây...'></textarea>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="g-mini-btn" id="clashOpenPlannerShortcut" style="border-color:rgba(251,191,36,0.5); color:#fde68a;">🧮 Mở Pull Planner (10.000 kịch bản)</button>
+                        <button type="button" class="g-btn accent" id="clashParseBtn">⚔️ Import &amp; So Găng Ngay</button>
+                    </div>
+                </div>
+
+                <div id="clashManualPane" style="display:${activeClashInputMode === "manual" ? "flex" : "none"}; flex-direction:column; gap:10px;">
+                    <div style="font-size:11.5px; color:#fde68a; background:rgba(42,26,10,0.48); border:1px solid rgba(251,191,36,0.34); border-radius:8px; padding:8px 11px; line-height:1.55;">
+                        ✍️ <strong>Chế độ Nhập Nhanh Thủ Công (GFL2 Bản Việt Nam / Mobile):</strong> Không cần chạy script PC! Chỉ cần nhập Tổng lượt quay, danh sách số nháy nổ từng 5★ và số lần thắng/thua 50/50 để so găng 2 cột &amp; vẽ biểu đồ Soft Pity (58–80) ngay lập tức.
+                    </div>
+                    <div class="clash-manual-grid">
+                        <div class="clash-manual-field">
+                            <label for="clashManTotal">Tổng lượt quay (để trống = tự cộng theo pity)</label>
+                            <input type="number" id="clashManTotal" class="clash-manual-input" min="1" max="50000" placeholder="VD: 250" value="${realSt && realSt.totalPulls ? esc(String(realSt.totalPulls)) : ""}">
+                        </div>
+                        <div class="clash-manual-field">
+                            <label for="clashManServer">Nhãn máy chủ (tùy chọn)</label>
+                            <input type="text" id="clashManServer" class="clash-manual-input" placeholder="GFL2 Bản Việt Nam" value="${esc((realSt && realSt.manualServer) || "GFL2 Bản Việt Nam (Nhập tay)")}">
+                        </div>
+                        <div class="clash-manual-field full">
+                            <label for="clashManPities">Chuỗi số nháy nổ từng 5★ (cách nhau bằng dấu phẩy, mỗi số 1–80)</label>
+                            <input type="text" id="clashManPities" class="clash-manual-input" placeholder="VD: 72, 64, 18, 75" value="${realSt && Array.isArray(realSt.pities) && realSt.pities.length ? esc(realSt.pities.join(", ")) : ""}">
+                        </div>
+                        <div class="clash-manual-field">
+                            <label for="clashManWin50">Số lần THẮNG 50/50 (Nhân vật)</label>
+                            <input type="number" id="clashManWin50" class="clash-manual-input" min="0" max="999" placeholder="VD: 3" value="${realSt ? esc(String(realSt.w50 || 0)) : "0"}">
+                        </div>
+                        <div class="clash-manual-field">
+                            <label for="clashManLose50">Số lần THUA / Lệch 50/50 (Nhân vật)</label>
+                            <input type="number" id="clashManLose50" class="clash-manual-input" min="0" max="999" placeholder="VD: 1" value="${realSt ? esc(String(Math.max(0, (realSt.tot50 || 0) - (realSt.w50 || 0)))) : "0"}">
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="g-mini-btn" id="clashOpenPlannerShortcut2" style="border-color:rgba(251,191,36,0.5); color:#fde68a;">🧮 Mở Pull Planner</button>
+                        <button type="button" class="g-btn accent" id="clashManualApplyBtn">⚔️ Áp Dụng &amp; So Găng Ngay</button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const dropZone = document.getElementById("clashDropZone");
+        const fileIn = document.getElementById("clashFileInput");
+        const txtArea = document.getElementById("clashJsonTextarea");
+        const parseBtn = document.getElementById("clashParseBtn");
+        const sampleBtn = document.getElementById("clashLoadSampleBtn");
+        const clearBtn = document.getElementById("clashClearRealBtn");
+        const plannerShort = document.getElementById("clashOpenPlannerShortcut");
+        const plannerShort2 = document.getElementById("clashOpenPlannerShortcut2");
+        const manualApplyBtn = document.getElementById("clashManualApplyBtn");
+
+        host.querySelectorAll("[data-clash-inmode]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                activeClashInputMode = btn.dataset.clashInmode === "manual" ? "manual" : "json";
+                renderClashTab();
+            });
+        });
+
+        const doImportText = (rawStr) => {
+            try {
+                const parsed = parseRealGachaJson(rawStr);
+                saveRealGachaData(parsed);
+                renderClashTab();
+                playSfx("gfl2");
+                if (window.__elmoAch) window.__elmoAch.record("clash_import", parsed.totalPulls);
+                notify(`⚔️ Đã nạp dữ liệu Game Thật (${parsed.totalPulls} lượt · ${parsed.star5Count}× 5★ · Pity TB ${parsed.avgPity.toFixed(1)})!`);
+            } catch (err) {
+                notify(`⚠️ Lỗi Import JSON: ${err && err.message ? err.message : "Định dạng không hợp lệ!"}`);
+            }
+        };
+
+        if (manualApplyBtn) {
+            manualApplyBtn.addEventListener("click", () => {
+                const rawPities = String(document.getElementById("clashManPities")?.value || "");
+                const pities = rawPities
+                    .split(/[\s,;|/]+/)
+                    .map((x) => parseInt(x.trim(), 10))
+                    .filter((n) => !Number.isNaN(n) && n >= 1 && n <= 80);
+                if (!pities.length) {
+                    notify("⚠️ Hãy nhập ít nhất 1 số nháy nổ 5★ hợp lệ (1–80), ví dụ: 72, 64, 18, 75!");
+                    return;
+                }
+                const sumPity = pities.reduce((a, b) => a + b, 0);
+                const rawTotal = parseInt(String(document.getElementById("clashManTotal")?.value || "0"), 10) || 0;
+                const totalPulls = Math.max(sumPity, rawTotal);
+                const w50 = Math.max(0, parseInt(String(document.getElementById("clashManWin50")?.value || "0"), 10) || 0);
+                const l50 = Math.max(0, parseInt(String(document.getElementById("clashManLose50")?.value || "0"), 10) || 0);
+                const tot50 = w50 + l50;
+                const srv = String(document.getElementById("clashManServer")?.value || "GFL2 Bản Việt Nam (Nhập tay)").trim() || "GFL2 Bản Việt Nam (Nhập tay)";
+                const avgPity = sumPity / pities.length;
+                const minPity = Math.min(...pities);
+                const manualObj = {
+                    source: srv,
+                    manualServer: srv,
+                    uid: "MANUAL",
+                    importedAt: nowTimestampShort(),
+                    totalPulls,
+                    star5Count: pities.length,
+                    avgPity,
+                    minPity,
+                    pities,
+                    charPities: pities.slice(),
+                    weapPities: [],
+                    w50,
+                    tot50,
+                    pct50: tot50 ? Math.round((w50 / tot50) * 100) : null,
+                    w75: 0,
+                    tot75: 0,
+                    pct75: null,
+                };
+                saveRealGachaData(manualObj);
+                renderClashTab();
+                playSfx("gfl2");
+                if (window.__elmoAch) window.__elmoAch.record("clash_import", manualObj.totalPulls);
+                notify(`✍️ Đã nhập thủ công ${manualObj.totalPulls} lượt (${manualObj.star5Count}× 5★ · Pity TB ${manualObj.avgPity.toFixed(1)}) — Bảng Đọ Nhân Phẩm đã cập nhật!`);
+            });
+        }
+
+        if (parseBtn && txtArea) {
+            parseBtn.addEventListener("click", () => doImportText(txtArea.value));
+        }
+        if (sampleBtn) {
+            sampleBtn.addEventListener("click", () => doImportText(JSON.stringify(SAMPLE_REAL_GACHA_JSON)));
+        }
+        if (clearBtn) {
+            clearBtn.addEventListener("click", () => {
+                saveRealGachaData(null);
+                renderClashTab();
+                notify("🗑 Đã xóa dữ liệu Gacha Game Thật (lịch sử bản Web vẫn giữ nguyên 100%).");
+            });
+        }
+        [plannerShort, plannerShort2].forEach((pb) => {
+            if (!pb) return;
+            pb.addEventListener("click", () => {
+                historyModal.classList.remove("open");
+                openPullPlannerModal();
+            });
+        });
+        if (fileIn) {
+            fileIn.addEventListener("change", () => {
+                const f = fileIn.files && fileIn.files[0];
+                if (!f) return;
+                const reader = new FileReader();
+                reader.onload = () => doImportText(String(reader.result || ""));
+                reader.readAsText(f);
+            });
+        }
+        if (dropZone) {
+            dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("drag-over"); });
+            dropZone.addEventListener("dragleave", () => dropZone.classList.remove("drag-over"));
+            dropZone.addEventListener("drop", (e) => {
+                e.preventDefault();
+                dropZone.classList.remove("drag-over");
+                const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+                if (!f) return;
+                const reader = new FileReader();
+                reader.onload = () => doImportText(String(reader.result || ""));
+                reader.readAsText(f);
+            });
+        }
+    }
+
+    // === MỤC 2.12B: MÁY TÍNH TÍCH VÉ GFL2 — MONTE CARLO 10.000 KỊCH BẢN (PULL PLANNER) ===
+    const PP_CHAR_PROBS = new Float64Array(80);
+    for (let i = 0; i < 80; i++) PP_CHAR_PROBS[i] = getChar5Rate(i) / 100.0;
+    const PP_WEAP_PROBS = new Float64Array(70);
+    for (let i = 0; i < 70; i++) PP_WEAP_PROBS[i] = getWeapon5Rate(i) / 100.0;
+
+    function runPullPlannerMonteCarlo(cfg) {
+        const TRIALS = 10000;
+        const cp = Math.max(0, Math.floor(Number(cfg.collapsePieces) || 0));
+        const tix = Math.max(0, Math.floor(Number(cfg.tickets) || 0));
+        const budget = tix + Math.floor(cp / 150);
+        const initCharPity = Math.max(0, Math.min(79, Math.floor(Number(cfg.charPity) || 0)));
+        const initWeapPity = Math.max(0, Math.min(69, Math.floor(Number(cfg.weapPity) || 0)));
+        const initCharGuar = Boolean(cfg.charGuar);
+        const initWeapGuar = Boolean(cfg.weapGuar);
+        const charGoal = Math.max(0, Math.min(7, Math.floor(Number(cfg.charGoal) || 0)));
+        const weapGoal = Math.max(0, Math.min(6, Math.floor(Number(cfg.weapGoal) || 0)));
+
+        if (charGoal === 0 && weapGoal === 0) {
+            return { budget, cpTickets: Math.floor(cp / 150), empty: true };
+        }
+
+        const results = new Int32Array(TRIALS);
+        let hitsWithinBudget = 0;
+        let sumPulls = 0;
+
+        for (let t = 0; t < TRIALS; t++) {
+            let spent = 0;
+            // 1. Mô phỏng Nhân vật (0.6% base, soft 58, hard 80, 50/50)
+            if (charGoal > 0) {
+                let got = 0;
+                let pity = initCharPity;
+                let guar = initCharGuar;
+                while (got < charGoal) {
+                    spent += 1;
+                    const pRate = PP_CHAR_PROBS[pity < 80 ? pity : 79];
+                    if (Math.random() < pRate) {
+                        pity = 0;
+                        if (guar || Math.random() < 0.5) {
+                            got += 1;
+                            guar = false;
+                        } else {
+                            guar = true;
+                        }
+                    } else {
+                        pity += 1;
+                    }
+                }
+            }
+            // 2. Mô phỏng Vũ khí trấn (0.7% base, soft 50, hard 70, 75/25)
+            if (weapGoal > 0) {
+                let got = 0;
+                let pity = initWeapPity;
+                let guar = initWeapGuar;
+                while (got < weapGoal) {
+                    spent += 1;
+                    const pRate = PP_WEAP_PROBS[pity < 70 ? pity : 69];
+                    if (Math.random() < pRate) {
+                        pity = 0;
+                        if (guar || Math.random() < 0.75) {
+                            got += 1;
+                            guar = false;
+                        } else {
+                            guar = true;
+                        }
+                    } else {
+                        pity += 1;
+                    }
+                }
+            }
+            results[t] = spent;
+            sumPulls += spent;
+            if (spent <= budget) hitsWithinBudget += 1;
+        }
+
+        results.sort();
+        const probPct = (hitsWithinBudget / TRIALS) * 100;
+        const meanPulls = Math.round(sumPulls / TRIALS);
+        const p50 = results[Math.floor(TRIALS * 0.50)];
+        const p80 = results[Math.floor(TRIALS * 0.80)];
+        const p95 = results[Math.floor(TRIALS * 0.95)];
+        const minObserved = results[0];
+        const maxObserved = results[TRIALS - 1];
+        const worstChar = charGoal > 0 ? ((initCharGuar ? 80 : 160) - initCharPity) + (charGoal - 1) * 160 : 0;
+        const worstWeap = weapGoal > 0 ? ((initWeapGuar ? 70 : 140) - initWeapPity) + (weapGoal - 1) * 140 : 0;
+        const worstCase = worstChar + worstWeap;
+
+        // Dựng 16 cột phân bố mật độ từ minObserved -> p95+
+        const binCnt = 16;
+        const lo = minObserved;
+        const hi = Math.max(lo + binCnt, results[Math.floor(TRIALS * 0.985)]);
+        const span = Math.max(1, hi - lo);
+        const bins = new Array(binCnt).fill(0);
+        for (let i = 0; i < TRIALS; i++) {
+            const v = results[i];
+            if (v > hi) continue;
+            const bi = Math.min(binCnt - 1, Math.floor(((v - lo) / span) * binCnt));
+            bins[bi] += 1;
+        }
+
+        return {
+            empty: false,
+            trials: TRIALS,
+            budget,
+            cpTickets: Math.floor(cp / 150),
+            probPct,
+            meanPulls,
+            p50,
+            p80,
+            p95,
+            need80: Math.max(0, p80 - budget),
+            need95: Math.max(0, p95 - budget),
+            worstCase,
+            minObserved,
+            maxObserved,
+            bins,
+            lo,
+            hi,
+        };
+    }
+
+    function renderPullPlannerResult() {
+        const cpEl = document.getElementById("ppCollapsePieces");
+        const tixEl = document.getElementById("ppTickets");
+        const cPityEl = document.getElementById("ppCharPity");
+        const wPityEl = document.getElementById("ppWeapPity");
+        const cGuarEl = document.getElementById("ppCharGuar");
+        const wGuarEl = document.getElementById("ppWeapGuar");
+        const cGoalEl = document.getElementById("ppCharGoal");
+        const wGoalEl = document.getElementById("ppWeapGoal");
+        const cpOutEl = document.getElementById("ppCpTicketsVal");
+        const budOutEl = document.getElementById("ppTotalBudgetVal");
+        const host = document.getElementById("ppResultHost");
+        if (!host || !cpEl || !tixEl) return;
+
+        const sim = runPullPlannerMonteCarlo({
+            collapsePieces: cpEl.value,
+            tickets: tixEl.value,
+            charPity: cPityEl ? cPityEl.value : 0,
+            weapPity: wPityEl ? wPityEl.value : 0,
+            charGuar: cGuarEl ? cGuarEl.checked : false,
+            weapGuar: wGuarEl ? wGuarEl.checked : false,
+            charGoal: cGoalEl ? cGoalEl.value : 1,
+            weapGoal: wGoalEl ? wGoalEl.value : 0,
+        });
+        if (cpOutEl) cpOutEl.textContent = String(sim.cpTickets || 0);
+        if (budOutEl) budOutEl.textContent = String(sim.budget || 0);
+
+        if (sim.empty) {
+            host.innerHTML = `<div class="empty-state" style="padding:20px;"><h3>Chưa chọn mục tiêu quay</h3><p>Hãy chọn ít nhất 1 mục tiêu Nhân vật (V0–V6) hoặc Vũ khí trấn (R1–R6)!</p></div>`;
+            return;
+        }
+
+        const p = sim.probPct;
+        let barColor = "linear-gradient(90deg, #ef4444, #f97316)";
+        let verdict = "⚠️ Rủi ro cao — nên tích thêm vé trước khi xuống tay!";
+        if (p >= 95) { barColor = "linear-gradient(90deg, #f59e0b, #fde047)"; verdict = "👑 Chắc kèo (≥ 95%) — Chỉ huy hoàn toàn yên tâm bốc hàng!"; }
+        else if (p >= 80) { barColor = "linear-gradient(90deg, #10b981, #34d399)"; verdict = "✅ Ngưỡng An Toàn (≥ 80%) — Rất sáng cửa đạt trọn mục tiêu!"; }
+        else if (p >= 50) { barColor = "linear-gradient(90deg, #38bdf8, #818cf8)"; verdict = "🎲 Kèo 50/50 — Phụ thuộc vào nhân phẩm thắng lệch rate!"; }
+
+        const maxBin = Math.max(1, ...sim.bins);
+        const step = (sim.hi - sim.lo) / sim.bins.length;
+        const histHtml = sim.bins.map((cnt, idx) => {
+            const binEnd = Math.round(sim.lo + (idx + 1) * step);
+            const hPct = Math.max(3, Math.round((cnt / maxBin) * 100));
+            const within = binEnd <= sim.budget;
+            return `<div class="pp-hbar ${within ? "within-budget" : ""}" style="height:${hPct}%;" title="~${Math.round(sim.lo + idx * step)}–${binEnd} vé: ${cnt}/10.000 kịch bản"></div>`;
+        }).join("");
+
+        host.innerHTML = `
+            <div class="pp-gauge-card">
+                <div style="display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                    <span style="font-family:var(--font-mono); font-size:11.5px; font-weight:700; color:#7dd3fc;">XÁC SUẤT ĐẠT MỤC TIÊU (10.000 KỊCH BẢN · QUỸ ${sim.budget} VÉ)</span>
+                    <span style="font-family:'Chakra Petch',var(--font-mono),sans-serif; font-size:28px; font-weight:900; color:#fef08a;">${p.toFixed(1)}%</span>
+                </div>
+                <div class="pp-prob-track"><div class="pp-prob-fill" style="width:${Math.max(1, Math.min(100, p)).toFixed(1)}%; background:${barColor};"></div></div>
+                <div style="font-size:13px; color:#e2e8f0; font-weight:600;">${verdict}</div>
+
+                <div class="pp-kpi-grid">
+                    <div class="pp-kpi">
+                        <span class="pp-kpi-lbl">TRUNG VỊ (50% ĐẠT)</span>
+                        <span class="pp-kpi-val" style="color:#7dd3fc;">${sim.p50} vé</span>
+                        <span class="pp-kpi-sub">Trung bình: ${sim.meanPulls} vé</span>
+                    </div>
+                    <div class="pp-kpi" style="border-color:rgba(52,211,153,0.45);">
+                        <span class="pp-kpi-lbl">MỐC AN TOÀN 80%</span>
+                        <span class="pp-kpi-val" style="color:#6ee7b7;">${sim.p80} vé</span>
+                        <span class="pp-kpi-sub">${sim.need80 > 0 ? `Cần tích thêm <strong style="color:#fde68a;">+${sim.need80} vé</strong> (${(sim.need80 * 150).toLocaleString("vi-VN")} CP)` : "✅ Quỹ hiện tại đã vượt mốc 80%!"}</span>
+                    </div>
+                    <div class="pp-kpi" style="border-color:rgba(251,191,36,0.50);">
+                        <span class="pp-kpi-lbl">MỐC CHẮC KÈO 95%</span>
+                        <span class="pp-kpi-val" style="color:#fde047;">${sim.p95} vé</span>
+                        <span class="pp-kpi-sub">${sim.need95 > 0 ? `Cần tích thêm <strong style="color:#fb923c;">+${sim.need95} vé</strong> (${(sim.need95 * 150).toLocaleString("vi-VN")} CP)` : "👑 Quỹ hiện tại đã chắc kèo 95%!"}</span>
+                    </div>
+                    <div class="pp-kpi">
+                        <span class="pp-kpi-lbl">KỊCH BẢN ĐEN NHẤT</span>
+                        <span class="pp-kpi-val" style="color:#fda4af;">${sim.worstCase} vé</span>
+                        <span class="pp-kpi-sub">Đen nhất 10k lượt: ${sim.maxObserved} vé</span>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px; color:#94a3b8; margin-bottom:3px;">
+                        <span>📈 Phân bố số vé tiêu hao (${sim.lo} ➔ ${sim.hi} vé)</span>
+                        <span><span style="color:#34d399;">■</span> Trong quỹ (${sim.budget} vé) &nbsp; <span style="color:#38bdf8;">■</span> Vượt quỹ</span>
+                    </div>
+                    <div class="pp-hist-bars">${histHtml}</div>
+                </div>
+            </div>
+        `;
+    }
+
+    function openPullPlannerModal() {
+        const modal = document.getElementById("pullPlannerModal");
+        if (!modal) return;
+        renderPullPlannerResult();
+        modal.classList.add("open");
+        playUiSfx("modal_open");
+    }
+    function closePullPlannerModal() {
+        const modal = document.getElementById("pullPlannerModal");
+        if (modal) modal.classList.remove("open");
+        playUiSfx("modal_close");
+    }
+    window.__elmoOpenPullPlanner = openPullPlannerModal;
 
     function renderHistoryModal() {
         if (historyAnalyticsHost) {
@@ -4123,8 +5461,24 @@
         }).join("");
     }
 
-    function openHistoryModal() {
+    function syncHistoryModeUi() {
+        const webPane = document.getElementById("historyWebPane");
+        const clashPane = document.getElementById("historyClashPane");
+        const tabsEl = document.getElementById("histModeTabs");
+        if (webPane) webPane.style.display = activeHistModeTab === "web" ? "flex" : "none";
+        if (clashPane) clashPane.style.display = activeHistModeTab === "clash" ? "flex" : "none";
+        if (tabsEl) {
+            tabsEl.querySelectorAll("[data-hist-tab]").forEach((b) => {
+                b.classList.toggle("active", b.dataset.histTab === activeHistModeTab);
+            });
+        }
+        if (activeHistModeTab === "clash") renderClashTab();
+    }
+
+    function openHistoryModal(defaultTab = "web") {
+        activeHistModeTab = defaultTab === "clash" ? "clash" : "web";
         renderHistoryModal();
+        syncHistoryModeUi();
         historyModal.classList.add("open");
         playUiSfx("modal_open");
     }
@@ -4389,7 +5743,8 @@
         if (wc === "AR") return cat === "rifle" || cat === "energy";
         if (wc === "RF") return cat === "sniper" || cat === "energy";
         if (wc === "MG") return cat === "heavy";
-        if (wc.includes("HẬU") || wc.includes("SUPPORT")) return cat === "pistol" || cat === "smg";
+        if (wc === "BLD" || wc === "BLADE" || wc === "MELEE" || doll.id === "doll_krolik" || doll.id === "gfl2_phaetusa") return cat === "melee";
+        if (wc.includes("HẬU") || wc.includes("SUPPORT")) return cat === "pistol" || cat === "smg" || cat === "melee";
         return false;
     }
 
@@ -4879,7 +6234,7 @@
                             <div class="squad-3d-shadow"></div>
                             <div class="squad-3d-standee">
                                 <div class="squad-3d-speech"></div>
-                                <img class="squad-3d-chibi-img idle-anim" style="animation-delay:${delay}s" src="${esc(chibiSrc)}" alt="${esc(dispName)}" decoding="async" referrerpolicy="no-referrer">
+                                <img class="squad-3d-chibi-img idle-anim ${(!isDor && d.chibi_portrait_mode) ? "portrait-mode" : ""}" style="animation-delay:${delay}s" src="${esc(chibiSrc)}" alt="${esc(dispName)}" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${esc(d.portrait_url || d.full_image_url || "")}';this.classList.add('portrait-mode');">
                                 <div class="squad-3d-base-tag ${tagCls}">
                                     ${oathRec ? oathRingSvg(11) : ""}<span>${esc(shortName(dispName, 12))}</span>
                                     <span class="squad-3d-wcls">${st.sigSync ? "★" : ""}${esc(d.wclass || "UNIT")}</span>
@@ -5002,11 +6357,16 @@
         notify(`⚡ Đã tự động xếp Đội ${state.activeSquadIdx + 1} mạnh nhất & rải vị trí tối ưu 4×4 (Trấn +75% · Đúng lớp +50% · Vị trí +15–25%)!`);
     }
 
-    // === MODAL ĐỔI 5★ TỰ CHỌN (300 MẢNH HOẶC MỐC 260 STANDARD: 8 DOLL HOẶC 6 WEAPON) ===
+    // === MODAL ĐỔI 5★ TỰ CHỌN (300 MẢNH HOẶC MỐC 260 STANDARD ĐỘNG THEO ROSTER) ===
     function renderCore5Selector() {
         const isFree260 = core5ClaimMode === "milestone260";
         const isDollPick = isFree260 ? (m260Tab !== "weapon") : (core5ClaimMode === "cores_doll");
         const avail260 = Math.floor(state.standardTotalPulls / 260) - state.standard260Claimed;
+
+        if (gStdDollBtn) gStdDollBtn.textContent = `Nhân Vật (${standardDolls5.length} Standard 5★)`;
+        if (gStdWeapBtn) gStdWeapBtn.textContent = `Vũ Khí (${standardWeapons5.length} Standard 5★)`;
+        if (m260DollTabBtn) m260DollTabBtn.textContent = `${standardDolls5.length} Nhân Vật 5★`;
+        if (m260WeapTabBtn) m260WeapTabBtn.textContent = `${standardWeapons5.length} Vũ Khí 5★`;
 
         core5M260Tabs.style.display = isFree260 ? "inline-flex" : "none";
         if (isFree260) {
@@ -5104,26 +6464,204 @@
                 if (activeGachaSub === "prod") renderProduction();
                 if (activeGachaSub === "dex") renderDex();
                 if (activeGachaSub === "squad") renderSquad();
-                syncBgmUiAndAudio();
+                syncBgmUiAndAudio(true);
             } else if (tab === "story") {
-                syncBgmUiAndAudio();
+                syncBgmUiAndAudio(true);
                 if (typeof window.__elmoOnStoryTabActivated === "function") window.__elmoOnStoryTabActivated();
             } else {
-                syncBgmUiAndAudio();
+                syncBgmUiAndAudio(true);
             }
+            try { document.dispatchEvent(new CustomEvent("elmo:tab-change", { detail: { tab, gachaSub: activeGachaSub } })); } catch (_) {}
         });
     });
 
     if (gBgmToggleBtn) gBgmToggleBtn.addEventListener("click", toggleBgm);
     if (gBgmVolume) gBgmVolume.addEventListener("input", () => setBgmVolumeFromPct(gBgmVolume.value));
     if (armoryBgmToggleBtn) armoryBgmToggleBtn.addEventListener("click", toggleBgm);
-    if (armoryBgmPrevBtn) armoryBgmPrevBtn.addEventListener("click", () => stepArmoryTrack(-1));
-    if (armoryBgmNextBtn) armoryBgmNextBtn.addEventListener("click", () => stepArmoryTrack(1));
+    if (armoryBgmPrevBtn) armoryBgmPrevBtn.addEventListener("click", () => radioChannel !== "auto" ? stepRadioTrack(-1) : stepArmoryTrack(-1));
+    if (armoryBgmNextBtn) armoryBgmNextBtn.addEventListener("click", () => radioChannel !== "auto" ? stepRadioTrack(1) : stepArmoryTrack(1));
     if (armoryBgmVolume) armoryBgmVolume.addEventListener("input", () => setBgmVolumeFromPct(armoryBgmVolume.value));
     if (storyBgmToggleBtn) storyBgmToggleBtn.addEventListener("click", toggleBgm);
-    if (storyBgmPrevBtn) storyBgmPrevBtn.addEventListener("click", () => stepStoryTrack(-1));
-    if (storyBgmNextBtn) storyBgmNextBtn.addEventListener("click", () => stepStoryTrack(1));
+    if (storyBgmPrevBtn) storyBgmPrevBtn.addEventListener("click", () => radioChannel !== "auto" ? stepRadioTrack(-1) : stepStoryTrack(-1));
+    if (storyBgmNextBtn) storyBgmNextBtn.addEventListener("click", () => radioChannel !== "auto" ? stepRadioTrack(1) : stepStoryTrack(1));
     if (storyBgmVolume) storyBgmVolume.addEventListener("input", () => setBgmVolumeFromPct(storyBgmVolume.value));
+
+    // === SỰ KIỆN ELMO PIP-RADIO & CUSTOM PLAYLIST PLAYER ===
+    ["armoryRadioOpenBtn", "gRadioOpenBtn", "storyRadioOpenBtn", "armoryBgmTrackName", "storyBgmTrackName"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", openPipRadioModal);
+    });
+    const pipRadioModalEl = document.getElementById("pipRadioModal");
+    const closePipRadioBtnEl = document.getElementById("closePipRadioBtn");
+    const prPrevBtnEl = document.getElementById("prPrevBtn");
+    const prPlayPauseBtnEl = document.getElementById("prPlayPauseBtn");
+    const prNextBtnEl = document.getElementById("prNextBtn");
+    const prModeBtnEl = document.getElementById("prModeBtn");
+    const prVolEl = document.getElementById("prVolumeSlider");
+    const prSeekEl = document.getElementById("prSeekBar");
+    const prTabsEl = document.getElementById("prChannelTabs");
+    const prListEl = document.getElementById("prTrackList");
+    const prSearchEl = document.getElementById("prSearchInput");
+    const prClearCustomEl = document.getElementById("prClearCustomBtn");
+    const prToggleWaitingEl = document.getElementById("prToggleWaitingBtn");
+    const prLocalFilesEl = document.getElementById("prLocalFilesInput");
+
+    if (closePipRadioBtnEl) closePipRadioBtnEl.addEventListener("click", closePipRadioModal);
+    if (pipRadioModalEl) pipRadioModalEl.addEventListener("click", (e) => { if (e.target === pipRadioModalEl) closePipRadioModal(); });
+    if (prPrevBtnEl) prPrevBtnEl.addEventListener("click", () => stepRadioTrack(-1, true));
+    if (prNextBtnEl) prNextBtnEl.addEventListener("click", () => stepRadioTrack(1, true));
+    if (prPlayPauseBtnEl) prPlayPauseBtnEl.addEventListener("click", () => { toggleBgm(); syncPipRadioDeckUi(); });
+    if (prModeBtnEl) {
+        prModeBtnEl.addEventListener("click", () => {
+            const modes = ["loop_list", "loop_one", "shuffle"];
+            radioPlayMode = modes[(modes.indexOf(radioPlayMode) + 1) % modes.length];
+            saveRadioState();
+            syncBgmUiAndAudio(false);
+            notify(`📻 Chế độ phát: ${playModeMeta(radioPlayMode).label}`);
+            if (window.__elmoAch) window.__elmoAch.record("radio_mode", radioPlayMode);
+        });
+    }
+    if (prVolEl) prVolEl.addEventListener("input", () => setBgmVolumeFromPct(prVolEl.value));
+    if (prSeekEl) {
+        prSeekEl.addEventListener("pointerdown", () => { radioIsSeeking = true; });
+        prSeekEl.addEventListener("pointerup", () => { radioIsSeeking = false; });
+        prSeekEl.addEventListener("change", () => {
+            radioIsSeeking = false;
+            const dur = Number.isFinite(bgmAudio.duration) && bgmAudio.duration > 0 ? bgmAudio.duration : 0;
+            if (dur > 0) {
+                try { bgmAudio.currentTime = (Number(prSeekEl.value) / 1000) * dur; } catch (_) {}
+            }
+            syncPipRadioSeekUi();
+        });
+    }
+    if (prSearchEl) prSearchEl.addEventListener("input", renderPipRadioModal);
+    if (prToggleWaitingEl) {
+        prToggleWaitingEl.addEventListener("click", () => {
+            showWaitingRadioSlots = !showWaitingRadioSlots;
+            playUiSfx("filter");
+            renderPipRadioModal();
+        });
+    }
+    if (prLocalFilesEl) {
+        prLocalFilesEl.addEventListener("change", () => {
+            const files = Array.from(prLocalFilesEl.files || []).filter((f) => f && (/^audio\//i.test(f.type) || /\.(mp3|ogg|wav|m4a|flac|opus)$/i.test(f.name)));
+            if (!files.length) {
+                notify("⚠️ Không tìm thấy file âm thanh (.mp3/.ogg/.wav) hợp lệ nào!");
+                return;
+            }
+            const stamp = Date.now();
+            let firstNewId = "";
+            files.forEach((f, idx) => {
+                const objUrl = URL.createObjectURL(f);
+                localRadioObjectUrls.push(objUrl);
+                const cleanTitle = String(f.name || `Track ${idx + 1}`).replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
+                const tid = `local_${stamp}_${idx}`;
+                const trObj = {
+                    id: tid,
+                    channel: "custom",
+                    title: cleanTitle || `Local Track ${idx + 1}`,
+                    artist: "Nhạc Cục Bộ (PC)",
+                    src: objUrl,
+                    available: true,
+                    isLocal: true,
+                };
+                RADIO_TRACKS.push(trObj);
+                RADIO_TRACK_BY_ID[tid] = trObj;
+                radioCustomIds.push(tid);
+                if (!firstNewId) firstNewId = tid;
+            });
+            prLocalFilesEl.value = "";
+            radioViewChannel = "custom";
+            radioChannel = "custom";
+            if (firstNewId) radioTrackId = firstNewId;
+            if (!bgmEnabled) { bgmEnabled = true; try { localStorage.setItem(BGM_EN_KEY, "1"); } catch (_) {} }
+            saveRadioState();
+            currentBgmKey = "";
+            syncBgmUiAndAudio(false);
+            renderPipRadioModal();
+            notify(`📂 Đã nạp ${files.length} bài nhạc cục bộ vào Custom Playlist và phát ngay!`);
+            if (window.__elmoAch) window.__elmoAch.record("radio_local", files.length);
+        });
+    }
+    if (prClearCustomEl) {
+        prClearCustomEl.addEventListener("click", () => {
+            while (localRadioObjectUrls.length) {
+                try { URL.revokeObjectURL(localRadioObjectUrls.pop()); } catch (_) {}
+            }
+            for (let i = RADIO_TRACKS.length - 1; i >= 0; i--) {
+                if (RADIO_TRACKS[i] && RADIO_TRACKS[i].isLocal) {
+                    delete RADIO_TRACK_BY_ID[RADIO_TRACKS[i].id];
+                    RADIO_TRACKS.splice(i, 1);
+                }
+            }
+            radioCustomIds = [];
+            if (radioChannel === "custom") radioChannel = "auto";
+            saveRadioState();
+            syncBgmUiAndAudio(false);
+            renderPipRadioModal();
+            notify("⭐ Đã xóa sạch danh sách Custom Playlist!");
+        });
+    }
+    if (prTabsEl) {
+        prTabsEl.addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-pr-ch]");
+            if (!btn) return;
+            const ch = btn.dataset.prCh;
+            radioViewChannel = ch;
+            if (ch === "auto") {
+                radioChannel = "auto";
+                saveRadioState();
+                currentBgmKey = "";
+                syncBgmUiAndAudio(true);
+                notify("🎛️ Pip-Radio: Chế độ Tự động đổi nhạc theo khu vực!");
+            } else {
+                const playable = getPlayableTracksForChannel(ch);
+                if (playable.length) {
+                    radioChannel = ch;
+                    if (!playable.some((t) => t.id === radioTrackId)) radioTrackId = playable[0].id;
+                    if (!bgmEnabled) { bgmEnabled = true; try { localStorage.setItem(BGM_EN_KEY, "1"); } catch (_) {} }
+                    saveRadioState();
+                    currentBgmKey = "";
+                    syncBgmUiAndAudio(true);
+                }
+            }
+            if (window.__elmoAch) window.__elmoAch.record("radio_channel", ch);
+            renderPipRadioModal();
+        });
+    }
+    if (prListEl) {
+        prListEl.addEventListener("click", (e) => {
+            const starBtn = e.target.closest("[data-pr-star]");
+            if (starBtn) {
+                e.stopPropagation();
+                const tid = starBtn.dataset.prStar;
+                const idx = radioCustomIds.indexOf(tid);
+                if (idx >= 0) {
+                    radioCustomIds.splice(idx, 1);
+                    if (radioChannel === "custom" && !radioCustomIds.length) radioChannel = "auto";
+                } else {
+                    radioCustomIds.push(tid);
+                }
+                saveRadioState();
+                renderPipRadioModal();
+                return;
+            }
+            const row = e.target.closest("[data-pr-play]");
+            if (row) {
+                const tid = row.dataset.prPlay;
+                const tr = RADIO_TRACK_BY_ID[tid];
+                if (!tr || !tr.available) return;
+                radioChannel = radioViewChannel === "custom" ? "custom" : tr.channel;
+                radioTrackId = tid;
+                if (!bgmEnabled) { bgmEnabled = true; try { localStorage.setItem(BGM_EN_KEY, "1"); } catch (_) {} }
+                saveRadioState();
+                currentBgmKey = "";
+                syncBgmUiAndAudio(false);
+                renderPipRadioModal();
+            }
+        });
+    }
+    // Phím Esc được điều phối tập trung theo thứ tự z-index giảm dần bên dưới (đóng duy nhất modal trên cùng)
 
     if (gRatesStrip) {
         gRatesStrip.addEventListener("click", (e) => {
@@ -5140,6 +6678,7 @@
         tgmEnabled = Boolean(on);
         document.body.classList.toggle("elmo-tgm-on", tgmEnabled);
         try { localStorage.setItem(TGM_STORAGE_KEY, tgmEnabled ? "1" : "0"); } catch (_) {}
+        if (typeof window.__elmoRefreshLnLobby === "function") window.__elmoRefreshLnLobby();
         return tgmEnabled;
     }
     applyTgmState(tgmEnabled);
@@ -5157,7 +6696,39 @@
     }
 
     if (gSaveCodeBtn) gSaveCodeBtn.addEventListener("click", openSaveCodeModal);
-    if (gHistoryBtn) gHistoryBtn.addEventListener("click", openHistoryModal);
+    if (gHistoryBtn) gHistoryBtn.addEventListener("click", () => openHistoryModal("web"));
+    const gPullPlannerBtn = document.getElementById("gPullPlannerBtn");
+    if (gPullPlannerBtn) gPullPlannerBtn.addEventListener("click", openPullPlannerModal);
+
+    // Pull Planner Modal events
+    const ppModalEl = document.getElementById("pullPlannerModal");
+    const closePpBtnEl = document.getElementById("closePullPlannerBtn");
+    const ppRunBtnEl = document.getElementById("ppRunSimBtn");
+    const ppSyncBtnEl = document.getElementById("ppSyncFromWebBtn");
+    if (closePpBtnEl) closePpBtnEl.addEventListener("click", closePullPlannerModal);
+    if (ppModalEl) ppModalEl.addEventListener("click", (e) => { if (e.target === ppModalEl) closePullPlannerModal(); });
+    if (ppRunBtnEl) ppRunBtnEl.addEventListener("click", () => { playUiSfx("filter"); renderPullPlannerResult(); if (window.__elmoAch) window.__elmoAch.record("planner_run", 1); });
+    if (ppSyncBtnEl) {
+        ppSyncBtnEl.addEventListener("click", () => {
+            const cP = document.getElementById("ppCharPity");
+            const wP = document.getElementById("ppWeapPity");
+            const cG = document.getElementById("ppCharGuar");
+            const wG = document.getElementById("ppWeapGuar");
+            const tix = document.getElementById("ppTickets");
+            if (cP) cP.value = String(state.charTargetedPity5 || 0);
+            if (wP) wP.value = String(state.weaponTargetedPity5 || 0);
+            if (cG) cG.checked = Boolean(state.charGuaranteedRateUp);
+            if (wG) wG.checked = Boolean(state.weaponGuaranteedRateUp);
+            if (tix) tix.value = String(state.targetedTickets || 0);
+            renderPullPlannerResult();
+            playUiSfx("filter");
+            notify("↺ Đã nạp Pity, Bảo hiểm & Vé Giới Hạn hiện tại từ bản Web vào Pull Planner!");
+        });
+    }
+    ["ppCollapsePieces", "ppTickets", "ppCharPity", "ppWeapPity", "ppCharGuar", "ppWeapGuar", "ppCharGoal", "ppWeapGoal"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("change", renderPullPlannerResult);
+    });
 
     gSubtabBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -5470,33 +7041,7 @@
         const key = btn.dataset.tpPerm;
         if (key === "perm_doll5") { openCore5Modal("cores_doll"); return; }
         if (key === "perm_weap5") { openCore5Modal("cores_weapon"); return; }
-        if (key === "perm_papasha" && state.cores >= 180) {
-            const pap = dollById["gfl2_papasha"];
-            if (!pap) return;
-            if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
-            state.cores -= 180;
-            const rev = grantDoll(pap, true, false);
-            recordPullHistory("Quỹ Trung Đội (Trading Post)", rev, "Độc Quyền Papasha");
-            saveState(); renderHud(); renderTradingPost();
-            if (activeGachaSub === "dex") renderDex();
-            if (window.__elmoAch) window.__elmoAch.record("shop_buy");
-            playSfx("gfl2");
-            notify("🚩 Đã chiêu mộ Papasha từ Quỹ Trung Đội (-180 Mảnh)!");
-            openFirstRevealShowcase([rev], () => {});
-        } else if (key === "perm_balthilde" && state.cores >= 180) {
-            const bal = dollById["doll_balthilde"];
-            if (!bal) return;
-            if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
-            state.cores -= 180;
-            const rev = grantDoll(bal, true, false);
-            recordPullHistory("Quỹ Trung Đội (Trading Post)", rev, "Độc Quyền Balthilde");
-            saveState(); renderHud(); renderTradingPost();
-            if (activeGachaSub === "dex") renderDex();
-            if (window.__elmoAch) window.__elmoAch.record("shop_buy");
-            playSfx("gfl2");
-            notify("🚩 Đã chiêu mộ Balthilde từ Quỹ Trung Đội (-180 Mảnh)!");
-            openFirstRevealShowcase([rev], () => {});
-        } else if (key === "perm_ring" && state.cores >= 150) {
+        if (key === "perm_ring" && state.cores >= 150) {
             state.cores -= 150; state.covenantRings = (state.covenantRings || 0) + 1;
             saveState(); renderHud(); renderTradingPost(); playLunchboxSfx("lb_collect");
             if (window.__elmoAch) window.__elmoAch.record("shop_buy");
@@ -5606,9 +7151,19 @@
         if (rev) openFirstRevealShowcase([rev], () => {});
     });
 
-    // History Modal events
+    // History Modal events (+ Tab ⚔️ Đọ Nhân Phẩm)
     closeHistoryBtn.addEventListener("click", () => { historyModal.classList.remove("open"); playUiSfx("modal_close"); });
     historyModal.addEventListener("click", (e) => { if (e.target === historyModal) { historyModal.classList.remove("open"); playUiSfx("modal_close"); } });
+    const histModeTabsEl = document.getElementById("histModeTabs");
+    if (histModeTabsEl) {
+        histModeTabsEl.addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-hist-tab]");
+            if (!btn) return;
+            activeHistModeTab = btn.dataset.histTab === "clash" ? "clash" : "web";
+            playUiSfx("tab");
+            syncHistoryModeUi();
+        });
+    }
     histFilterBtns.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-histf]");
         if (!btn) return;
@@ -5639,10 +7194,20 @@
         try {
             const loaded = decodeSaveCode(saveCodeImport.value);
             const achImp = loaded._achImport || null;
+            const lnImp = loaded._lnImport || null;
+            const radioImp = loaded._radioImport || null;
             delete loaded._achImport;
+            delete loaded._lnImport;
+            delete loaded._radioImport;
             state = loaded;
             if (achImp && window.__elmoAch && typeof window.__elmoAch.importData === "function") {
                 window.__elmoAch.importData(achImp);
+            }
+            if (lnImp && typeof window.__elmoImportLnState === "function") {
+                window.__elmoImportLnState(lnImp);
+            }
+            if (radioImp && typeof window.__elmoImportRadioState === "function") {
+                window.__elmoImportRadioState(radioImp);
             }
             saveState();
             renderHud();
@@ -5870,20 +7435,33 @@
     });
 
     document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-            if (gachaVideoOverlay.classList.contains("open") && activeVideoDoneFn) { activeVideoDoneFn(); return; }
-            if (firstRevealOverlay.classList.contains("open")) { closeShowcase(); return; }
-            if (roastModal.classList.contains("open")) roastModal.classList.remove("open");
-            if (dollModal.classList.contains("open")) {
-                if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
-                dollModal.classList.remove("open");
-            }
-            if (core5Modal.classList.contains("open")) core5Modal.classList.remove("open");
-            if (historyModal.classList.contains("open")) historyModal.classList.remove("open");
-            if (saveCodeModal.classList.contains("open")) saveCodeModal.classList.remove("open");
-            if (squadPickerModal && squadPickerModal.classList.contains("open")) squadPickerModal.classList.remove("open");
-            if (bannerInfoModal && bannerInfoModal.classList.contains("open")) bannerInfoModal.classList.remove("open");
+        if (e.key !== "Escape") return;
+        // Đóng duy nhất 1 modal đang nổi cao nhất theo đúng thứ tự z-index giảm dần
+        if (gachaVideoOverlay.classList.contains("open") && activeVideoDoneFn) { activeVideoDoneFn(); return; }
+        if (firstRevealOverlay.classList.contains("open")) { closeShowcase(); return; }
+        if (pipRadioModalEl && pipRadioModalEl.classList.contains("open")) { closePipRadioModal(); return; }
+        const lnMapEl = document.getElementById("lnMapModal");
+        if (lnMapEl && lnMapEl.classList.contains("open")) return;
+        if (ppModalEl && ppModalEl.classList.contains("open")) { closePullPlannerModal(); return; }
+        if (historyModal.classList.contains("open")) { historyModal.classList.remove("open"); playUiSfx("modal_close"); return; }
+        if (saveCodeModal.classList.contains("open")) { saveCodeModal.classList.remove("open"); playUiSfx("modal_close"); return; }
+        const achModEl = document.getElementById("achievementModal");
+        if (achModEl && achModEl.classList.contains("open")) return;
+        if (dollModal.classList.contains("open")) {
+            if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
+            dollModal.classList.remove("open");
+            playUiSfx("modal_close");
+            return;
         }
+        const npcModEl = document.getElementById("npcModal");
+        const lnStatEl = document.getElementById("lnStatusModal");
+        if ((npcModEl && npcModEl.classList.contains("open")) || (lnStatEl && lnStatEl.classList.contains("open"))) return;
+        const detModEl = document.getElementById("detailModal");
+        if (detModEl && detModEl.classList.contains("open")) return;
+        if (roastModal.classList.contains("open")) { roastModal.classList.remove("open"); playUiSfx("modal_close"); return; }
+        if (core5Modal.classList.contains("open")) { core5Modal.classList.remove("open"); playUiSfx("modal_close"); return; }
+        if (squadPickerModal && squadPickerModal.classList.contains("open")) { squadPickerModal.classList.remove("open"); playUiSfx("modal_close"); return; }
+        if (bannerInfoModal && bannerInfoModal.classList.contains("open")) { bannerInfoModal.classList.remove("open"); playUiSfx("modal_close"); return; }
     });
 
     // Bridge cho mô-đun 100 Thành Tựu Đa Vũ Trụ (assets/data/elmo_achievements.js)
@@ -5933,6 +7511,7 @@
         });
         return {
             ownedDolls,
+            ownedWeapons: state.ownedWeapons || {},
             ownedDollCount,
             ownedCrossoverWeapons,
             totalPulls: Number(state.totalPulls || 0),
@@ -5960,12 +7539,25 @@
         if (rew.cores) state.cores += Number(rew.cores) || 0;
         if (rew.dummyCores) state.dummyCores += Number(rew.dummyCores) || 0;
         if (rew.rings) state.covenantRings = (state.covenantRings || 0) + (Number(rew.rings) || 0);
+        // Thưởng tặng 1 bản Doro gốc khi đạt Thành Tựu #095 (chọc Doro 10 lần)!
+        if (rew.doro && dollById["doll_doro"]) {
+            const cnt = Math.max(1, Number(rew.doro) || 1);
+            let lastRev = null;
+            for (let k = 0; k < cnt; k++) {
+                lastRev = grantDoll(dollById["doll_doro"], true, false);
+                recordPullHistory("Thành Tựu #095 (Chọc Doro ×10)", lastRev, "🎀 Doro Gia Nhập!");
+            }
+            if (lastRev) {
+                notify("🎀 CHÚC MỪNG! Doro (5★) đã chính thức gia nhập biên chế Tàu Elmo! (Mở Vault-Tec Lunchbox với tỷ lệ ẩn 1% 'Đi Lậu Vé' để nâng MLB / Core +7 & Thệ Ước!)");
+            }
+        }
         // Thưởng thêm tài nguyên Xưởng Chế Tạo Doll khi nhận thưởng Thành Tựu!
         addProdResources(150, true);
         saveState();
         renderHud();
         if (activeGachaSub === "shop") renderTradingPost();
         if (activeGachaSub === "prod") renderProduction();
+        if (activeGachaSub === "dex") renderDex();
         if (activeGachaSub === "squad") renderSquad();
     };
 

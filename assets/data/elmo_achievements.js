@@ -1,6 +1,6 @@
 /* ============================================================================
- * ELMO GUN FACT — HỆ THỐNG 100 THÀNH TỰU ĐA VŨ TRỤ + EASTER EGGS + 1% DOROTHY
- * File mô-đun rời: assets/data/elmo_achievements.js (không làm phình preview.html)
+ * ELMO GUN FACT — HỆ THỐNG 175 THÀNH TỰU ĐA VŨ TRỤ (100 GỐC + 60 EASTER EGG + 15 COMBO SÚNG)
+ * File mô-đun rời: assets/data/elmo_achievements.js (gộp chung duy nhất 1 Modal Thành Tựu)
  * ============================================================================ */
 (function () {
     "use strict";
@@ -16,15 +16,16 @@
         { id: "gacha", label: "Thần Tài Gacha", icon: "🎁", accent: "#f59e0b" },
         { id: "story", label: "Mọt Sách Elmo", icon: "📖", accent: "#c084fc" },
         { id: "squad", label: "Đội Hình Squad", icon: "🛡️", accent: "#10b981" },
-        { id: "secret", label: "Bí Mật & Easter Eggs", icon: "✨", accent: "#f472b6" },
+        { id: "easter_egg", label: "Bí Mật & Easter Egg", icon: "🥚", accent: "#f59e0b" },
+        { id: "weapon_combo", label: "Combo Súng", icon: "🔫", accent: "#fb923c" },
     ];
 
     const DOROTHY_PROFILE = {
         name: "Dorothy",
         title: "✨ DOROTHY — PILGRIM 5★ (GODDESS OF VICTORY)",
         subtitle: "INHERIT SQUAD · OVER ZONE · GODDESS OF VICTORY: NIKKE",
-        fullImg: "assets/chibis/nikke_dorothy_full.png",
-        chibiImg: "assets/chibis/nikke_dorothy_chibi.png",
+        fullImg: "assets/chibis/nikke_dorothy_full.webp",
+        chibiImg: "assets/chibis/nikke_dorothy_chibi.webp",
         voiceUrl: "assets/sfx/dorothy/recruited.mp3",
         recruitedVoiceUrl: "assets/sfx/dorothy/recruited.mp3",
         bond10VoiceUrl: "assets/sfx/dorothy/bond10.mp3",
@@ -145,18 +146,148 @@
         { num: 89, id: "sq_power_10k", group: "squad", title: "Lực Chiến Cấp Tiểu Đội (10.000+)", desc: "Xây dựng 1 Đội Hình có tổng chỉ số POWER đạt từ 10.000 trở lên.", reward: { targeted: 5, cores: 25 }, check: (t, g) => g.bestSquadPower >= 10000, prog: (t, g) => [Math.min(10000, g.bestSquadPower), 10000] },
         { num: 90, id: "sq_power_20k", group: "squad", title: "Hỏa Lực Hủy Diệt Elmo (20.000+)", desc: "Xây dựng 1 Đội Hình đạt từ 20.000 POWER (hoặc xếp đủ 2 đội hình 4 người).", reward: { targeted: 10, lunchbox: 3 }, check: (t, g) => g.bestSquadPower >= 20000 || g.fullSquadPresets >= 2, prog: (t, g) => [Math.min(20000, g.bestSquadPower), 20000] },
 
-        // --- NHÓM 8: BÍ MẬT & EASTER EGGS TƯƠNG TÁC VUI (10 THÀNH TỰU ẨN: #91 - #100) ---
-        { num: 91, id: "sec_logo_elmo", group: "secret", hidden: true, title: "Còi Tàu Chiến Xa MBV Elmo!", desc: "Bấm liên tiếp 7 lần vào Logo Girls' Frontline 2 / MBV Elmo trên Header.", reward: { targeted: 3, cores: 15 }, check: (t) => t.elmoLogoClicks >= 7, prog: (t) => [Math.min(7, t.elmoLogoClicks), 7] },
-        { num: 92, id: "sec_logo_fo4", group: "secret", hidden: true, title: "War... War Never Changes!", desc: "Bấm liên tiếp 7 lần vào Logo Fallout 4 trên Header.", reward: { lunchbox: 2, cores: 15 }, check: (t) => t.fo4LogoClicks >= 7, prog: (t) => [Math.min(7, t.fo4LogoClicks), 7] },
-        { num: 93, id: "sec_poke_mechty", group: "secret", hidden: true, title: "Đánh Thức Con Sâu Ngủ", desc: "Chọc liên tục vào bé Chibi Mechty (G11) 5 lần đến khi cô nàng càu nhàu đòi ngủ tiếp!", reward: { targeted: 3, cores: 15 }, check: (t) => t.mechtyPokes >= 5, prog: (t) => [Math.min(5, t.mechtyPokes), 5] },
-        { num: 94, id: "sec_mayling_5", group: "secret", hidden: true, title: "Bóc Lột Sức Lao Động Thợ Máy", desc: "Bấm nút Ứng vé Mayling (+10/+10) 5 lần khiến Mayling khóc thét đòi tăng lương!", reward: { targeted: 5, standard: 5 }, check: (t) => t.maylingBegs >= 5, prog: (t) => [Math.min(5, t.maylingBegs), 5] },
-        { num: 95, id: "sec_poke_doro", group: "secret", hidden: true, title: "Kẻ Đi Lậu Vé Màu Hồng", desc: "Chọc vào bé Chibi Doro 10 lần để nghe bản giao hưởng \"Dorororo~!\" cực vui tai!", reward: { targeted: 3, lunchbox: 1 }, check: (t) => t.doroPokes >= 10, prog: (t) => [Math.min(10, t.doroPokes), 10] },
-        { num: 96, id: "sec_kw_konami", group: "secret", hidden: true, title: "↑↑↓↓←→←→BA — Mã Bất Tử Cổ Điển", desc: "Gõ từ khóa bí mật \"konami\" vào ô tìm kiếm Kho Khí Tài.", reward: { targeted: 3, standard: 3 }, check: (t) => t.secretKeywords.includes("konami") },
-        { num: 97, id: "sec_kw_war", group: "secret", hidden: true, title: "Lời Tiên Tri Năm 2077", desc: "Gõ từ khóa bí mật \"war never changes\" vào ô tìm kiếm Kho Khí Tài.", reward: { lunchbox: 2, cores: 15 }, check: (t) => t.secretKeywords.includes("war never changes") },
-        { num: 98, id: "sec_kw_gugu", group: "secret", hidden: true, title: "Gugu Gaga — Em Bé Đất Hoang", desc: "Gõ từ khóa bí mật \"gugu gaga\" vào ô tìm kiếm Kho Khí Tài.", reward: { standard: 3, cores: 15 }, check: (t) => t.secretKeywords.includes("gugu gaga") },
-        { num: 99, id: "sec_kw_zako", group: "secret", hidden: true, title: "Zako~ Zako~ Bị Khịa Công Khai!", desc: "Gõ từ khóa bí mật \"zako\" vào ô tìm kiếm Kho Khí Tài.", reward: { targeted: 3, cores: 15 }, check: (t) => t.secretKeywords.includes("zako") },
-        { num: 100, id: "sec_dorothy_1pct", group: "secret", hidden: true, title: "✨ Huyền Thoại Nữ Thần Thắng Lợi (1% Miracle)", desc: "Kích hoạt sự kiện biến hình 1% hiếm gặp ✨ Dorothy (NIKKE: Goddess of Victory) khi mở Hồ Sơ Doro hoặc bấm Chibi Doro!", reward: { targeted: 20, rings: 1 }, check: (t) => Boolean(t.dorothyMiracle) },
+        // --- NHÓM 8 (GỘP CHUNG): 🥚 BÍ MẬT & EASTER EGG (70 THÀNH TỰU ẨN SPOILER: #91 - #160) ---
+        // --- PHÂN NHÓM S: BÍ MẬT TƯƠNG TÁC GỐC (#91 - #100) ---
+        { num: 91, id: "sec_logo_elmo", group: "easter_egg", subgroup: "Nhóm S · Bí Mật Tương Tác", hidden: true, title: "Còi Tàu Chiến Xa MBV Elmo!", hint: "Thử gõ nhịp liên tục vào huy hiệu chiến xa MBV Elmo trên nóc boong tàu xem điều gì vang lên.", desc: "Bấm liên tiếp 7 lần vào Logo Girls' Frontline 2 / MBV Elmo trên Header.", reward: { targeted: 3, cores: 15 }, check: (t) => t.elmoLogoClicks >= 7, prog: (t) => [Math.min(7, t.elmoLogoClicks), 7] },
+        { num: 92, id: "sec_logo_fo4", group: "easter_egg", subgroup: "Nhóm S · Bí Mật Tương Tác", hidden: true, title: "War... War Never Changes!", hint: "Chạm bền bỉ vào biểu tượng vùng đất hoang trên thanh tiêu đề để đánh thức lời phát thanh cổ.", desc: "Bấm liên tiếp 7 lần vào Logo Fallout 4 trên Header.", reward: { lunchbox: 2, cores: 15 }, check: (t) => t.fo4LogoClicks >= 7, prog: (t) => [Math.min(7, t.fo4LogoClicks), 7] },
+        { num: 93, id: "sec_poke_mechty", group: "easter_egg", subgroup: "Nhóm S · Bí Mật Tương Tác", hidden: true, title: "Đánh Thức Con Sâu Ngủ", hint: "Có một cô nàng mê ngủ rất ghét bị làm phiền giữa giấc nồng...", desc: "Chọc liên tục vào bé Chibi Mechty (G11) 5 lần đến khi cô nàng càu nhàu đòi ngủ tiếp!", reward: { targeted: 3, cores: 15 }, check: (t) => t.mechtyPokes >= 5, prog: (t) => [Math.min(5, t.mechtyPokes), 5] },
+        { num: 94, id: "sec_mayling_5", group: "easter_egg", subgroup: "Nhóm S · Bí Mật Tương Tác", hidden: true, title: "Bóc Lột Sức Lao Động Thợ Máy", hint: "Kỹ sư hậu cần tàu Elmo sẽ không chịu nổi nếu Chỉ huy cứ liên tục đòi ứng thêm tiếp tế.", desc: "Bấm nút Ứng vé Mayling (+10/+10) 5 lần khiến Mayling khóc thét đòi tăng lương!", reward: { targeted: 5, standard: 5 }, check: (t) => t.maylingBegs >= 5, prog: (t) => [Math.min(5, t.maylingBegs), 5] },
+        { num: 95, id: "sec_poke_doro", group: "easter_egg", subgroup: "Nhóm S · Bí Mật Tương Tác", hidden: true, title: "Kẻ Đi Lậu Vé Màu Hồng", hint: "Kiên nhẫn trêu chọc sinh vật màu hồng đáng ngờ kia xem nó có lộ bản chất không.", desc: "Chọc vào bé Chibi Doro 10 lần để nghe bản giao hưởng \"Dorororo~!\" và chiêu mộ 1 bản Doro (5★) gốc lên Tàu Elmo!", reward: { targeted: 3, lunchbox: 1, doro: 1 }, check: (t) => t.doroPokes >= 10, prog: (t) => [Math.min(10, t.doroPokes), 10] },
+        { num: 96, id: "sec_kw_konami", group: "easter_egg", subgroup: "Nhóm S · Bí Mật Tương Tác", hidden: true, title: "↑↑↓↓←→←→BA — Mã Bất Tử Cổ Điển", hint: "Huyền thoại máy chơi game cổ điển có một mật danh bất tử vang danh trong thanh tìm kiếm.", desc: "Gõ từ khóa bí mật \"konami\" vào ô tìm kiếm Kho Khí Tài.", reward: { targeted: 3, standard: 3 }, check: (t) => t.secretKeywords.includes("konami") },
+        { num: 97, id: "sec_kw_war", group: "easter_egg", subgroup: "Nhóm S · Bí Mật Tương Tác", hidden: true, title: "Lời Tiên Tri Năm 2077", hint: "Câu thoại kinh điển mở màn lịch sử hậu tận thế vẫn luôn âm ỉ chờ được gọi tên.", desc: "Gõ từ khóa bí mật \"war never changes\" vào ô tìm kiếm Kho Khí Tài.", reward: { lunchbox: 2, cores: 15 }, check: (t) => t.secretKeywords.includes("war never changes") },
+        { num: 98, id: "sec_kw_gugu", group: "easter_egg", subgroup: "Nhóm S · Bí Mật Tương Tác", hidden: true, title: "Gugu Gaga — Em Bé Đất Hoang", hint: "Tiếng kêu ngộ nghĩnh của chú chim cánh cụt dị giới dường như cũng có phản hồi trong kho súng.", desc: "Gõ từ khóa bí mật \"gugu gaga\" vào ô tìm kiếm Kho Khí Tài.", reward: { standard: 3, cores: 15 }, check: (t) => t.secretKeywords.includes("gugu gaga") },
+        { num: 99, id: "sec_kw_zako", group: "easter_egg", subgroup: "Nhóm S · Bí Mật Tương Tác", hidden: true, title: "Zako~ Zako~ Bị Khịa Công Khai!", hint: "Một câu trêu chọc tinh nghịch quen thuộc có thể đánh thức bộ đôi thích cà khịa trên tàu.", desc: "Gõ từ khóa bí mật \"zako\" vào ô tìm kiếm Kho Khí Tài.", reward: { targeted: 3, cores: 15 }, check: (t) => t.secretKeywords.includes("zako") },
+        { num: 100, id: "sec_dorothy_1pct", group: "easter_egg", subgroup: "Nhóm S · Bí Mật Tương Tác", hidden: true, title: "✨ Huyền Thoại Nữ Thần Thắng Lợi (1% Miracle)", hint: "Trong khoảnh khắc kỳ diệu hiếm hoi, bóng dáng màu hồng kia sẽ hé lộ chân thân Nữ Thần Eden.", desc: "Kích hoạt sự kiện biến hình 1% hiếm gặp ✨ Dorothy (NIKKE: Goddess of Victory) khi mở Hồ Sơ Doro hoặc bấm Chibi Doro!", reward: { targeted: 20, rings: 1 }, check: (t) => Boolean(t.dorothyMiracle) },
+
+        // --- PHÂN NHÓM A: GIAO DIỆN & PHÍM TẮT (ee_01 -> ee_15) ---
+        { num: 101, id: "ee_01", group: "easter_egg", subgroup: "Nhóm A · Giao diện & Phím tắt", hidden: true, title: "All You Need (416)", hint: "Gọi đúng danh tính nữ chiến binh tự tin nhất Biệt đội bóng ma trong thanh tìm kiếm.", desc: "Gõ mật ngữ \"416\" hoặc \"klukai\" vào ô tìm kiếm để gọi Klukai's Speed Star drift ngang màn hình.", reward: { targeted: 2, cores: 10 }, check: (t) => t.secretKeywords.includes("416") || t.secretKeywords.includes("klukai") || t.secretKeywords.includes("hk416") },
+        { num: 102, id: "ee_02", group: "easter_egg", subgroup: "Nhóm A · Giao diện & Phím tắt", hidden: true, title: "Homete! Xoa Đầu Logo ×10", hint: "Tiếp tục vỗ về huy hiệu chiến xa Elmo lâu hơn nữa cho tới khi có chú cún phấn khích chạy ra.", desc: "Xoa (bấm liên tiếp) vào Logo MBV Elmo trên thanh Header đủ 10 lần.", reward: { standard: 2, cores: 10 }, check: (t) => (t.elmoLogoClicks || 0) >= 10, prog: (t) => [Math.min(10, t.elmoLogoClicks || 0), 10] },
+        { num: 103, id: "ee_03", group: "easter_egg", subgroup: "Nhóm A · Giao diện & Phím tắt", hidden: true, title: "Phí Hoa Hồng 5.000 Caps (UMP ×3)", hint: "Cứ ghé thăm hồ sơ khẩu tiểu liên tủ của đội trưởng bóng ma mãi, coi chừng bị lập hóa đơn đấy.", desc: "Bấm mở xem hồ sơ dòng súng UMP (#280) 3 lần — Leva lập hóa đơn thu phí 5.000 Caps!", reward: { targeted: 2, cores: 10 }, check: (t) => (t.umpClicks || 0) >= 3, prog: (t) => [Math.min(3, t.umpClicks || 0), 3] },
+        { num: 104, id: "ee_04", group: "easter_egg", subgroup: "Nhóm A · Giao diện & Phím tắt", hidden: true, title: "Konami Code Huyền Thoại", hint: "Đôi tay game thủ lâu năm hẳn vẫn nhớ chuỗi phím định hướng huyền thoại trên bàn phím.", desc: "Bấm tổ hợp phím vật lý ↑ ↑ ↓ ↓ ← → ← → B A trên bàn phím (hoặc nhập mật mã Konami).", reward: { targeted: 2, standard: 2 }, check: (t) => Boolean(t.konamiPhysical) || t.secretKeywords.includes("konami") },
+        { num: 105, id: "ee_05", group: "easter_egg", subgroup: "Nhóm A · Giao diện & Phím tắt", hidden: true, title: "Dương Quá Săn Đêm (Pin <20% / Sau 0h)", hint: "Kẻ thức khuya canh tàu hoặc chiếc máy sắp cạn năng lượng sẽ nghe thấy lời nhắc nhở đặc biệt.", desc: "Mở Elmo Armory khi pin thiết bị dưới 20% hoặc duyệt web khung giờ sau nửa đêm (00:00–05:00).", reward: { standard: 3, cores: 10 }, check: (t) => Boolean(t.nightOrLowBattery) },
+        { num: 106, id: "ee_06", group: "easter_egg", subgroup: "Nhóm A · Giao diện & Phím tắt", hidden: true, title: "Bắt Dính Cục Hồng Doro!", hint: "Đôi mắt tinh tường hãy tóm gọn sinh vật màu hồng đang lướt vút ngang màn hình!", desc: "Bấm trúng cục hồng Doro đội mũ sắt đang phóng ngang màn hình trong Cutscene Doro Dash!", reward: { targeted: 3, lunchbox: 1 }, check: (t) => (t.doroCaught || 0) >= 1 },
+        { num: 107, id: "ee_07", group: "easter_egg", subgroup: "Nhóm A · Giao diện & Phím tắt", hidden: true, title: "Gỡ Mìn Cutie Bằng... Chuột!", hint: "Cẩn thận món quà nổ nhỏ xinh có chiếc nơ đặt lén dưới góc màn hình — dám chạm thử không?", desc: "Bấm kích nổ quả Mìn Cutie (Landmine Girl) của Basti (Mk23) rơi ở góc phải dưới màn hình!", reward: { targeted: 3, cores: 15 }, check: (t) => (t.mineDetonated || 0) >= 1 },
+        { num: 108, id: "ee_08", group: "easter_egg", subgroup: "Nhóm A · Giao diện & Phím tắt", hidden: true, title: "Cuộn Trang Tốc Độ Ánh Sáng (<2s)", hint: "Lao vút một mạch từ đỉnh xuống đáy trang thật chóng mặt xem ai đánh rơi đồ nghề.", desc: "Cuộn một mạch từ đỉnh xuống đáy trang dưới 2 giây khiến cờ-lê và bình rượu gạo Mayling lăn lóc!", reward: { standard: 2, cores: 10 }, check: (t) => Boolean(t.fastScrollDone) },
+        { num: 109, id: "ee_09", group: "easter_egg", subgroup: "Nhóm A · Giao diện & Phím tắt", hidden: true, title: "Cư Dân Thường Trú Tàu Elmo (30p)", hint: "Chỉ huy gắn bó lâu dài trên boong tàu Elmo sẽ sớm được cấp thẻ cư dân thường trực.", desc: "Gắn bó duyệt Kho Khí Tài / Gacha / Chính Truyện tích lũy đủ 30 phút hoạt động.", reward: { targeted: 4, cores: 20 }, check: (t) => (t.activeSeconds || 0) >= 1800, prog: (t) => [Math.min(30, Math.floor((t.activeSeconds || 0) / 60)), 30] },
+        { num: 110, id: "ee_10", group: "easter_egg", subgroup: "Nhóm A · Giao diện & Phím tắt", hidden: true, title: "Mật Ngữ Ngoài Hành Tinh", hint: "Thử gõ một đoạn mật ngữ rối rắm dài ngoằng chẳng hề tồn tại trong kho khí tài xem sao.", desc: "Gõ chuỗi tìm kiếm vô nghĩa dài hơn 15 ký tự trả về đúng 0 khí tài phù hợp.", reward: { standard: 2, cores: 5 }, check: (t) => Boolean(t.gibberishSearch) },
+        { num: 111, id: "ee_11", group: "easter_egg", subgroup: "Nhóm A · Giao diện & Phím tắt", hidden: true, title: "Test Độ Bền Switch Chuột (×10/3s)", hint: "Thử độ bền nút chuột bằng cách bấm dồn dập thật nhanh vào cùng một hồ sơ súng.", desc: "Click liên tiếp vào cùng một thẻ khí tài 10 lần trong vòng 3 giây.", reward: { standard: 2, cores: 10 }, check: (t) => Boolean(t.cardSpam10) },
+        { num: 112, id: "ee_12", group: "easter_egg", subgroup: "Nhóm A · Giao diện & Phím tắt", hidden: true, title: "Ngủ Gật Giữa Ca Trực (3 Phút Idle)", hint: "Hãy thử buông chuột đứng yên thật lâu, có ai đó sẽ tranh thủ mang chăn ra ngủ ké.", desc: "Để yên trang không thao tác trong 3 phút để đón Hộp Ngủ của Mechty trồi lên!", reward: { targeted: 2, cores: 10 }, check: (t) => Boolean(t.idle3Min) },
+        { num: 113, id: "ee_13", group: "easter_egg", subgroup: "Nhóm A · Biệt Đội Sói DEFY", hidden: true, title: "Mắt Thần Sói Bạc", hint: "Kẻ tò mò mở công cụ soi mã nguồn trình duyệt sẽ bị ánh mắt sói bạc của Biệt Đội DEFY bắt tại trận.", desc: "Bấm phím F12 Inspect trên bàn phím — Koleda (AK-12 · Biệt Đội Sói DEFY) lập tức mở Mắt Thần Sói Bạc tóm gọn Chỉ huy đang soi mã nguồn!", reward: { targeted: 2, cores: 10 }, check: (t) => Boolean(t.f12Pressed) },
+        { num: 114, id: "ee_14", group: "easter_egg", subgroup: "Nhóm A · Giao diện & Phím tắt", hidden: true, title: "Giờ Trà Chiều Café Zucchero", hint: "Ghé tàu Elmo đúng vào những khung giờ nghỉ trưa hay trà chiều ấm áp để nghe mùi hương Café Zucchero.", desc: "Ghé thăm Elmo Armory đúng khung giờ trà (12:00–13:00 hoặc 15:00–16:00).", reward: { standard: 2, cores: 10 }, check: (t) => Boolean(t.teaTimeVisit) },
+        { num: 115, id: "ee_15", group: "easter_egg", subgroup: "Nhóm A · Giao diện & Phím tắt", hidden: true, title: "Thẩm Định Siêu Tốc (4 Súng / 5s)", hint: "Chớp mắt duyệt qua liên tiếp nhiều hồ sơ khí tài khác nhau với tốc độ kiểm kê thần tốc.", desc: "Mở xem liên tiếp 4 hồ sơ vũ khí khác nhau trong vòng 5 giây.", reward: { targeted: 2, cores: 10 }, check: (t) => Boolean(t.rapid4Weapons) },
+
+        // --- PHÂN NHÓM B: BÁCH KHOA KHÍ TÀI (ee_16 -> ee_30) ---
+        { num: 116, id: "ee_16", group: "easter_egg", subgroup: "Nhóm B · Bách Khoa Khí Tài", hidden: true, title: "Kraut Space Magic (HK G11)", hint: "Tìm đến khẩu súng trường không vỏ đạn Đức nổi danh là phép màu cơ khí không gian.", desc: "Mở hồ sơ cỗ máy đồng hồ cơ khí Đức #58 Heckler & Koch G11.", reward: { standard: 2, cores: 10 }, check: (t) => hasAny(t.viewedWeapons, [58]) },
+        { num: 117, id: "ee_17", group: "easter_egg", subgroup: "Nhóm B · Bách Khoa Khí Tài", hidden: true, title: "Bóng Ma SOCOM (HK Mark 23)", hint: "Mở hồ sơ khẩu lục đặc nhiệm gắn giảm thanh từng đi cùng điệp viên huyền thoại lẫn cô nàng đặt mìn.", desc: "Mở hồ sơ khẩu lục tác chiến đặc nhiệm #1 HK Mark 23 & USP của Solid Snake & Basti.", reward: { standard: 2, cores: 10 }, check: (t) => hasAny(t.viewedWeapons, [1]) },
+        { num: 118, id: "ee_18", group: "easter_egg", subgroup: "Nhóm B · Bách Khoa Khí Tài", hidden: true, title: "Thần Sấm Anti-Tank 1918–2026", hint: "Đối chiếu những khẩu đại pháo bắn tỉa chống tăng xuyên thời đại từ thế chiến tới hiện đại.", desc: "Mở cả #219 Tankgewehr M1918 và #132 NTW-20 (hoặc #82 Barrett M82).", reward: { targeted: 2, cores: 15 }, check: (t) => hasAny(t.viewedWeapons, [219]) && hasAny(t.viewedWeapons, [132, 82]) },
+        { num: 119, id: "ee_19", group: "easter_egg", subgroup: "Nhóm B · Bách Khoa Khí Tài", hidden: true, title: "Tiếng \"PING!\" Vang Vọng Lịch Sử", hint: "Tìm lại cặp đôi súng trường Mỹ cổ điển gắn liền với tiếng kẹp đạn ngân vang lịch sử.", desc: "Mở hồ sơ bộ đôi nhà Springfield kinh điển #79 M1 Garand và #133 M1 Carbine.", reward: { standard: 2, cores: 10 }, check: (t) => hasAll(t.viewedWeapons, [79, 133]) },
+        { num: 120, id: "ee_20", group: "easter_egg", subgroup: "Nhóm B · Bách Khoa Khí Tài", hidden: true, title: "Đạo Cao Bồi Big Iron Mojave", hint: "Khám phá cặp lục ổ quay biểu tượng của những gã cao bồi sa mạc Mojave.", desc: "Mở cả hai khẩu lục ổ quay huyền thoại #194 Cattleman Revolver và #199 Ranger Sequoia.", reward: { lunchbox: 1, cores: 10 }, check: (t) => hasAll(t.viewedWeapons, [194, 199]) },
+        { num: 121, id: "ee_21", group: "easter_egg", subgroup: "Nhóm B · Bách Khoa Khí Tài", hidden: true, title: "Kho Khí Tài H.I.D.E. 404", hint: "Duyệt đủ bộ khí tài gắn liền với những bóng ma mang mật danh khuyết số.", desc: "Mở trọn bộ 4 khẩu đại diện Biệt đội 404: #279 HK416, #280 UMP, #58 G11 và #286 G36K.", reward: { targeted: 3, cores: 20 }, check: (t) => hasAll(t.viewedWeapons, [279, 280, 58, 286]), prog: (t) => [countIn(t.viewedWeapons, [279, 280, 58, 286]), 4] },
+        { num: 122, id: "ee_22", group: "easter_egg", subgroup: "Nhóm B · Bách Khoa Khí Tài", hidden: true, title: "Bảo Tàng Đồ Cổ Thế Chiến", hint: "Ghé thăm nhiều cổ vật chiến tranh lừng danh từ hai cuộc đại chiến thế giới.", desc: "Mở ít nhất 3 khẩu kinh điển Thế chiến (#112 Mauser C96, #255 Luger, #131 PPSh-41, #130 Suomi, #107 M1911, #80 Mosin).", reward: { standard: 3, cores: 15 }, check: (t) => countIn(t.viewedWeapons, [112, 255, 131, 130, 107, 80]) >= 3, prog: (t) => [Math.min(3, countIn(t.viewedWeapons, [112, 255, 131, 130, 107, 80])), 3] },
+        { num: 123, id: "ee_23", group: "easter_egg", subgroup: "Nhóm B · Bách Khoa Khí Tài", hidden: true, title: "Kiếm Sĩ Công Nghệ Cao (⚔️ Cận Chiến)", hint: "Khám phá sâu hơn bộ sưu tập vũ khí giáp lá cà sắc bén trong kho khí tài.", desc: "Mở xem ít nhất 5 món vũ khí trong hạng mục ⚔️ Cận Chiến mới nạp.", reward: { targeted: 2, cores: 15 }, check: (t) => (t.viewedMeleeIds || []).length >= 5, prog: (t) => [Math.min(5, (t.viewedMeleeIds || []).length), 5] },
+        { num: 124, id: "ee_24", group: "easter_egg", subgroup: "Nhóm B · Bách Khoa Khí Tài", hidden: true, title: "Cưa Xích & Lửa Hồng Đất Hoang", hint: "Tìm đến những lưỡi cưa gầm rú và thanh kiếm rực lửa khét tiếng nơi vùng đất hoang.", desc: "Mở ít nhất 2 trong 3 món cận chiến Fallout trứ danh: #338 Ripper, #339 Chainsaw, #347 Shishkebab.", reward: { lunchbox: 1, cores: 15 }, check: (t) => countIn(t.viewedWeapons, [338, 339, 347]) >= 2, prog: (t) => [Math.min(2, countIn(t.viewedWeapons, [338, 339, 347])), 2] },
+        { num: 125, id: "ee_25", group: "easter_egg", subgroup: "Nhóm B · Bách Khoa Khí Tài", hidden: true, title: "Thanh Long Kiếm Đạo (#369)", hint: "Tìm kiếm thanh katana ánh sáng công nghệ cao nằm tận cùng danh mục cận chiến.", desc: "Mở hồ sơ món cận chiến cuối bảng #369 AE-86 Seiryuu Beam Katana (hoặc #349 Laser Sword / #350 Plasma Katana).", reward: { targeted: 2, cores: 10 }, check: (t) => hasAny(t.viewedWeapons, [369, 349, 350]) },
+        { num: 126, id: "ee_26", group: "easter_egg", subgroup: "Nhóm B · Bách Khoa Khí Tài", hidden: true, title: "Thực Tế Hay Giả Tưởng?", hint: "Thử thu hẹp bộ lọc vũ trụ để tách riêng những mẫu khí tài mang hơi thở đời thực.", desc: "Bấm bộ lọc Vũ trụ mới 'Đời thực / Khác' (default) trên thanh Kho Khí Tài.", reward: { standard: 2, cores: 5 }, check: (t) => t.filteredUniverses.includes("default") },
+        { num: 127, id: "ee_27", group: "easter_egg", subgroup: "Nhóm B · Bách Khoa Khí Tài", hidden: true, title: "Chạm Trán Cọc Khoan Sinbreaker", hint: "Chạm trán một trong những siêu vũ khí công phá giáp nặng đủ sức rung chuyển màn hình.", desc: "Mở 1 trong 3 siêu vũ khí phá giáp kích hoạt Cutscene Sinbreaker (#265 4-Bore, #132 NTW-20, #142 6P62).", reward: { targeted: 2, cores: 15 }, check: (t) => hasAny(t.viewedWeapons, [265, 132, 142]) },
+        { num: 128, id: "ee_28", group: "easter_egg", subgroup: "Nhóm B · Bách Khoa Khí Tài", hidden: true, title: "Kỹ Sư Vũ Khí Năng Lượng", hint: "Thẩm định thêm những món vũ khí bắn tia năng lượng tối tân trong bách khoa.", desc: "Mở thẩm định ít nhất 3 món vũ khí Năng lượng (Laser / Plasma / Gauss / Holorifle).", reward: { standard: 3, cores: 10 }, check: (t) => (t.viewedEnergyIds || []).length >= 3, prog: (t) => [Math.min(3, (t.viewedEnergyIds || []).length), 3] },
+        { num: 129, id: "ee_29", group: "easter_egg", subgroup: "Nhóm B · Bách Khoa Khí Tài", hidden: true, title: "Tâm Sự Đêm Khuya Với Bé Chibi", hint: "Chăm chỉ trò chuyện cùng các bé chibi đáng yêu ngay trong khung bình luận hồ sơ súng.", desc: "Bấm vào bé Chibi (hoặc nút 👤 mở Hồ Sơ) trong khung hội thoại Hồ Sơ Vũ Khí đủ 5 lần.", reward: { standard: 2, cores: 10 }, check: (t) => (t.chibiDetailClicks || 0) >= 5, prog: (t) => [Math.min(5, t.chibiDetailClicks || 0), 5] },
+        { num: 130, id: "ee_30", group: "easter_egg", subgroup: "Nhóm B · Bách Khoa Khí Tài", hidden: true, title: "Hệ Soi Ảnh Bìa Mod Nexus", hint: "So sánh qua lại giữa ảnh nguyên mẫu thực tế và ảnh trong bản mod nhiều lần để soi từng chi tiết.", desc: "Gạt nút chuyển đổi ảnh Nguyên mẫu ↔ Bìa Mod trong Hồ Sơ Khí Tài đủ 3 lần.", reward: { standard: 2, cores: 10 }, check: (t) => (t.modSwitchClicks || 0) >= 3, prog: (t) => [Math.min(3, t.modSwitchClicks || 0), 3] },
+
+        // --- PHÂN NHÓM C: CHIÊU MỘ & ĐỘI HÌNH (ee_31 -> ee_45) ---
+        { num: 131, id: "ee_31", group: "easter_egg", subgroup: "Nhóm C · Chiêu Mộ & Đội Hình", hidden: true, title: "Mật Mã Xưởng 404/404/404/230", hint: "Vận hành buồng chế tạo với một công thức tài nguyên huyền thoại gắn liền cùng biệt đội bóng ma.", desc: "Khởi chạy buồng chế tạo Doll với đúng công thức huyền thoại 404/404/404/230!", reward: { targeted: 2, dummyCores: 10 }, check: (t) => Boolean(t.prod404Done) },
+        { num: 132, id: "ee_32", group: "easter_egg", subgroup: "Nhóm C · Chiêu Mộ & Đội Hình", hidden: true, title: "Thợ Rèn Lò Hạng Nặng", hint: "Chuyển sang dây chuyền đúc nặng tốn kém hơn trong xưởng để đón những cỗ máy uy lực.", desc: "Khởi chạy ít nhất 1 lượt Chế Tạo Hạng Nặng trong Xưởng Chế Tạo Doll.", reward: { targeted: 2, dummyCores: 15 }, check: (t) => (t.heavyProdCount || 0) >= 1 },
+        { num: 133, id: "ee_33", group: "easter_egg", subgroup: "Nhóm C · Chiêu Mộ & Đội Hình", hidden: true, title: "Săn Doll Độc Quyền Của Xưởng", hint: "Đúc thành công một trong những T-Doll đặc biệt chỉ xuất hiện ở lò chế tạo hạng nặng.", desc: "Sở hữu Papasha hoặc Balthilde thông qua Xưởng Chế Tạo Hạng Nặng.", reward: { targeted: 4, dummyCores: 15 }, check: (t, g) => Boolean((g.ownedDolls["gfl2_papasha"] || 0) > 0 || (g.ownedDolls["doll_balthilde"] || 0) > 0) },
+        { num: 134, id: "ee_34", group: "easter_egg", subgroup: "Nhóm C · Chiêu Mộ & Đội Hình", hidden: true, title: "Chuyến Tàu Có Kẻ Đi Lậu Vé", hint: "Chiêu mộ bằng được vị khách màu hồng đi lậu vé lên chiến xa Elmo.", desc: "Sở hữu Doro (5★) qua tỷ lệ ẩn 1% trong Vault-Tec Lunchbox hoặc thành tựu chọc Doro.", reward: { targeted: 3, lunchbox: 1 }, check: (t, g) => Boolean((g.ownedDolls["doll_doro"] || 0) > 0) },
+        { num: 135, id: "ee_35", group: "easter_egg", subgroup: "Nhóm C · Chiêu Mộ & Đội Hình", hidden: true, title: "Cố Vấn Xác Suất (Monte Carlo 10K)", hint: "Thử chạy mô phỏng xác suất tích vé trước khi quyết định xuống tay chiêu mộ.", desc: "Mở 🧮 Pull Planner và chạy mô phỏng 10.000 kịch bản tích vé GFL2 ít nhất 1 lần.", reward: { standard: 2, cores: 10 }, check: (t) => (t.plannerRuns || 0) >= 1 },
+        { num: 136, id: "ee_36", group: "easter_egg", subgroup: "Nhóm C · Chiêu Mộ & Đội Hình", hidden: true, title: "Lên Sàn ⚔️ Đọ Nhân Phẩm", hint: "Đặt nhân phẩm của bản thân lên bàn cân đối chiếu cùng dữ liệu chiến trường thật.", desc: "Import dữ liệu Game Thật (hoặc bấm 🧪 Nạp dữ liệu mẫu để xem thử) trong tab Đọ Nhân Phẩm.", reward: { targeted: 2, cores: 10 }, check: (t) => (t.clashImports || 0) >= 1 },
+        { num: 137, id: "ee_37", group: "easter_egg", subgroup: "Nhóm C · Chiêu Mộ & Đội Hình", hidden: true, title: "Vò Rượu Gạo Của Mayling", hint: "Liên tục trêu chọc hoặc đòi tiếp tế từ cô thợ máy vất vả nhất tàu Elmo.", desc: "Chọc bé Mayling hoặc xin Mayling ứng vé tổng cộng 5 lần khiến cờ-lê & bình rượu lăn ngang màn hình!", reward: { targeted: 2, standard: 2 }, check: (t) => ((t.maylingPokes || 0) + (t.maylingBegs || 0)) >= 5, prog: (t) => [Math.min(5, (t.maylingPokes || 0) + (t.maylingBegs || 0)), 5] },
+        { num: 138, id: "ee_38", group: "easter_egg", subgroup: "Nhóm C · Chiêu Mộ & Đội Hình", hidden: true, title: "Tướng Quân Bàn Cờ 4×4", hint: "Sắp xếp và điều động lại vị trí các chiến hữu trên sa bàn chiến thuật thu nhỏ.", desc: "Kéo thả hoặc di chuyển vị trí nhân vật trên bàn cờ chiến thuật 4×4 ít nhất 3 lần.", reward: { standard: 3, cores: 10 }, check: (t) => (t.squadMoves || 0) >= 3, prog: (t) => [Math.min(3, t.squadMoves || 0), 3] },
+        { num: 139, id: "ee_39", group: "easter_egg", subgroup: "Nhóm C · Chiêu Mộ & Đội Hình", hidden: true, title: "Đạo Diễn Sân Khấu Elmo", hint: "Thay đổi nhiều phông nền chiến trường khác nhau cho sân khấu đội hình.", desc: "Đổi phông nền sân khấu 3D Đội Hình sang ít nhất 3 bối cảnh khác nhau.", reward: { standard: 2, cores: 10 }, check: (t) => (t.squadBgs || []).length >= 3, prog: (t) => [Math.min(3, (t.squadBgs || []).length), 3] },
+        { num: 140, id: "ee_40", group: "easter_egg", subgroup: "Nhóm C · Chiêu Mộ & Đội Hình", hidden: true, title: "Đọc Lời Thề Song Ngữ [VI/EN]", hint: "Lắng nghe và chuyển đổi song ngữ những câu thoại tâm tình trong hồ sơ nhân vật.", desc: "Chuyển nút ngôn ngữ [VI/EN] trong Hồ Sơ Nhân Vật để thưởng thức câu thoại bản gốc & bản dịch Việt.", reward: { standard: 2, cores: 10 }, check: (t, g) => (t.oathLangToggles || 0) >= 1 || g.oathCount >= 1 },
+        { num: 141, id: "ee_41", group: "easter_egg", subgroup: "Nhóm C · Chiêu Mộ & Đội Hình", hidden: true, title: "Chuyên Gia Rã Phế Liệu 2077", hint: "Chăm chỉ tái chế phế liệu vùng đất hoang để thu về tài nguyên hữu ích.", desc: "Rã phế liệu Fallout 4 lấy Mảnh Tái Cấu Trúc ít nhất 3 lần.", reward: { lunchbox: 1, cores: 15 }, check: (t) => (t.dismantleCount || 0) >= 3, prog: (t) => [Math.min(3, t.dismantleCount || 0), 3] },
+        { num: 142, id: "ee_42", group: "easter_egg", subgroup: "Nhóm C · Chiêu Mộ & Đội Hình", hidden: true, title: "Giám Đốc Nhân Sự Griffin & Elmo", hint: "Dành thời gian mở xem hồ sơ của thật nhiều T-Doll khác nhau trong sổ sưu tầm.", desc: "Mở chiêm ngưỡng Hồ Sơ ít nhất 10 T-Doll khác nhau trong Sổ Sưu Tầm.", reward: { standard: 3, cores: 15 }, check: (t) => t.viewedDolls.length >= 10, prog: (t) => [Math.min(10, t.viewedDolls.length), 10] },
+        { num: 143, id: "ee_43", group: "easter_egg", subgroup: "Nhóm C · Chiêu Mộ & Đội Hình", hidden: true, title: "Hiệu Chuẩn Vũ Khí Bậc R3+", hint: "Tinh chỉnh hiệu chuẩn một khẩu vũ khí lên bậc cao hơn trong kho trang bị.", desc: "Nâng cấp Calibration ít nhất 1 khẩu vũ khí lên bậc R3 trở lên.", reward: { targeted: 3, cores: 15 }, check: (t, g) => (g.maxWeaponLvl || 1) >= 3, prog: (t, g) => [Math.min(3, g.maxWeaponLvl || 1), 3] },
+        { num: 144, id: "ee_44", group: "easter_egg", subgroup: "Nhóm C · Chiêu Mộ & Đội Hình", hidden: true, title: "Khách VIP Trading Post", hint: "Trở thành khách hàng quen thuộc thường xuyên trao đổi vật phẩm tại trạm giao dịch.", desc: "Giao dịch đổi vật phẩm tại Trading Post ít nhất 5 lần.", reward: { standard: 3, cores: 15 }, check: (t) => (t.shopBuys || 0) >= 5, prog: (t) => [Math.min(5, t.shopBuys || 0), 5] },
+        { num: 145, id: "ee_45", group: "easter_egg", subgroup: "Nhóm C · Chiêu Mộ & Đội Hình", hidden: true, title: "Đội Hình Cộng Hưởng Tinh Nhuệ", hint: "Hoàn thiện một đội hình đầy đủ với nhiều cặp cộng hưởng vũ khí trấn phái ăn ý.", desc: "Xếp đủ 4 nhân vật vào Đội Hình với ít nhất 2 vị trí kích hoạt ★ Signature Sync.", reward: { targeted: 4, cores: 20 }, check: (t, g) => g.bestSquadFilled >= 4 && g.bestSquadSync >= 2, prog: (t, g) => [Math.min(2, g.bestSquadSync || 0), 2] },
+
+        // --- PHÂN NHÓM D: TRUYỆN, PIP-RADIO & LORE (ee_46 -> ee_60) ---
+        { num: 146, id: "ee_46", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "DJ Boong Tàu Elmo", hint: "Bật chiếc đài phát thanh đa vũ trụ trên boong tàu Elmo lên nghe thử một bản nhạc.", desc: "Mở trình phát nhạc đa vũ trụ Elmo Pip-Radio (#pipRadioModal) lần đầu tiên.", reward: { standard: 2, cores: 10 }, check: (t) => (t.radioOpens || 0) >= 1 },
+        { num: 147, id: "ee_47", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Đài Phát Thanh Xuyên Vũ Trụ", hint: "Vặn núm dò sóng chuyển qua lại giữa nhiều tần số phát thanh khác nhau.", desc: "Chuyển nghe ít nhất 3 kênh Radio khác nhau trong Elmo Pip-Radio.", reward: { standard: 3, cores: 10 }, check: (t) => (t.radioChannels || []).length >= 3, prog: (t) => [Math.min(3, (t.radioChannels || []).length), 3] },
+        { num: 148, id: "ee_48", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Đĩa Nhạc Mang Từ Nhà (Local PC)", hint: "Thử nạp trực tiếp một bản nhạc yêu thích từ thiết bị cá nhân vào danh sách phát riêng.", desc: "Dùng nút 📂 Nạp nhạc cục bộ (.mp3/.ogg) để đưa nhạc từ máy PC vào Custom Playlist.", reward: { targeted: 2, cores: 15 }, check: (t) => (t.radioLocalLoads || 0) >= 1 },
+        { num: 149, id: "ee_49", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Vòng Lặp Bất Tận (Loop / Shuffle)", hint: "Đổi chế độ lặp lại hoặc phát ngẫu nhiên ngay trên bảng điều khiển đài phát thanh.", desc: "Chuyển đổi chế độ phát (Loop List / Loop 1 bài / Shuffle) trong Elmo Pip-Radio.", reward: { standard: 2, cores: 5 }, check: (t) => (t.radioModeSwitches || 0) >= 1 },
+        { num: 150, id: "ee_50", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Học Viện Cận Chiến & Gun Fact", hint: "Đọc thêm các tập ngoại truyện về vũ khí cận chiến hoặc kiến thức súng đạn trên tàu.", desc: "Mở đọc ít nhất 1 tập Elmo Melee Fact (M1–M7) hoặc tối thiểu 3 tập Ngoại Truyện Elmo.", reward: { standard: 3, cores: 10 }, check: (t) => t.readGunFactEps.some((e) => /^melee|^m[1-7]/i.test(String(e))) || t.readGunFactEps.length >= 3, prog: (t) => [Math.min(3, t.readGunFactEps.length), 3] },
+        { num: 151, id: "ee_51", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Bóng Ma Thị Trấn Covenant & Cambridge", hint: "Tiến xa hơn trên hành trình Chính Truyện hướng tới những thị trấn bí ẩn vùng Bắc Commonwealth.", desc: "Hoàn thành Ngoại Chương 2.5 hoặc Chương 3 Chính Truyện Light Novel (hoặc đã hoàn thành ≥3 chặng LN).", reward: { targeted: 3, lunchbox: 1 }, check: (t, g) => Boolean(g.lnClaimed["2.5"] || g.lnClaimed["3"]) || t.lnChaptersDone.includes("2.5") || t.lnChaptersDone.includes("3") || t.lnChaptersDone.length >= 3 },
+        { num: 152, id: "ee_52", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Mật Lệnh Tối Cao (TGM)", hint: "Một câu lệnh bất tử ngắn gọn quen thuộc của dòng game đất hoang vẫn còn tác dụng trong thanh tìm kiếm.", desc: "Nhập từ khóa bí mật \"tgm\" kích hoạt bảng điều khiển God Mode của Chỉ huy.", reward: { standard: 2, cores: 10 }, check: (t) => t.secretKeywords.includes("tgm") },
+        { num: 153, id: "ee_53", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Thám Tử Đất Hoang Commonwealth", hint: "Mở đọc hồ sơ nhiều cư dân và sinh vật bản địa khác nhau trong Chính Truyện.", desc: "Mở xem hồ sơ ít nhất 5 nhân vật NPC Fallout 4 khác nhau trong Chính Truyện.", reward: { lunchbox: 1, cores: 15 }, check: (t) => t.viewedNpcs.length >= 5, prog: (t) => [Math.min(5, t.viewedNpcs.length), 5] },
+        { num: 154, id: "ee_54", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Chiến Lược Gia Bản Đồ Pip-Boy", hint: "Thường xuyên mở tấm bản đồ hành quân để nắm rõ địa hình vùng đất hoang.", desc: "Mở Bản Đồ Hành Quân Bắc Commonwealth (#lnMapModal) ít nhất 2 lần.", reward: { standard: 2, cores: 10 }, check: (t) => (t.mapOpened || 0) >= 2, prog: (t) => [Math.min(2, t.mapOpened || 0), 2] },
+        { num: 155, id: "ee_55", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Nhà Sưu Tập Holotape Cổ", hint: "Lắng nghe nhiều cuộn băng ký ức âm thanh ẩn giấu dọc theo các hồi Chính Truyện.", desc: "Bấm phát Voice Chip / Holotape trong Chính Truyện ít nhất 3 lần.", reward: { standard: 2, cores: 10 }, check: (t) => (t.holotapePlayed || 0) >= 3, prog: (t) => [Math.min(3, t.holotapePlayed || 0), 3] },
+        { num: 156, id: "ee_56", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Nhà Phê Bình Điện Ảnh Elmo (3/8)", hint: "Tình cờ bắt gặp nhiều phân cảnh đặc biệt sống động diễn ra ngay trên màn hình.", desc: "Kích hoạt và chiêm ngưỡng ít nhất 3 trong 8 Special Cutscenes độc quyền trên trang!", reward: { targeted: 2, cores: 15 }, check: (t) => (t.cutscenesSeen || []).length >= 3, prog: (t) => [Math.min(3, (t.cutscenesSeen || []).length), 3] },
+        { num: 157, id: "ee_57", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Đạo Diễn Special Cutscenes (5/8)", hint: "Chứng kiến gần trọn bộ các phân cảnh tương tác bất ngờ ẩn giấu khắp trang web.", desc: "Kích hoạt ít nhất 5 trong 8 Special Cutscenes trên Elmo Armory!", reward: { targeted: 4, cores: 20 }, check: (t) => (t.cutscenesSeen || []).length >= 5, prog: (t) => [Math.min(5, (t.cutscenesSeen || []).length), 5] },
+        { num: 158, id: "ee_58", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Chuyên Gia Giải Mã Mật Ngữ", hint: "Giải mã liên tiếp nhiều mật ngữ bí mật khác nhau giấu trong ô tìm kiếm.", desc: "Kích hoạt ít nhất 4 từ khóa bí mật khác nhau trong ô tìm kiếm Kho Khí Tài.", reward: { targeted: 3, cores: 15 }, check: (t) => t.secretKeywords.length >= 4, prog: (t) => [Math.min(4, t.secretKeywords.length), 4] },
+        { num: 159, id: "ee_59", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Thợ Săn Trứng Phục Sinh (20/70)", hint: "Kiên trì săn lùng và mở khóa thật nhiều bí mật ẩn giấu trên khắp chiến xa Elmo.", desc: "Mở khóa thành công 20 thành tựu thuộc nhóm 🥚 Bí Mật & Easter Egg!", reward: { targeted: 5, lunchbox: 2 }, check: () => countUnlockedEasterEggs(["ee_59", "ee_60"]) >= 20, prog: () => [Math.min(20, countUnlockedEasterEggs(["ee_59", "ee_60"])), 20] },
+        { num: 160, id: "ee_60", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "👑 Bậc Thầy Bí Mật & Easter Egg (40/70)", hint: "Chinh phục phần lớn mọi bí mật và trứng phục sinh để chứng minh đẳng cấp Chỉ huy huyền thoại.", desc: "Mở khóa ít nhất 40 / 70 thành tựu trong nhóm 🥚 Bí Mật & Easter Egg — Thưởng cực khủng!", reward: { targeted: 10, rings: 1 }, check: () => countUnlockedEasterEggs(["ee_60"]) >= 40, prog: () => [Math.min(40, countUnlockedEasterEggs(["ee_60"])), 40] },
+
+        // =====================================================================
+        // --- NHÓM 10: 🔫 COMBO SÚNG (15 THÀNH TỰU BỘ SƯU TẬP: combo_01 -> combo_15) ---
+        // Mở khóa khi sở hữu đủ bộ trong Sổ Sưu Tầm Gacha HOẶC đã mở hồ sơ / đánh dấu ★ Loadout đủ bộ!
+        // =====================================================================
+        { num: 161, id: "combo_01", group: "weapon_combo", title: "Di Sản Browning", desc: "Sở hữu (hoặc mở hồ sơ / đánh dấu ★ Loadout) trọn bộ kiệt tác John Browning: M1911 (#107) + Hi-Power (#5) + M1897 (#111) + M1918 BAR (#64) hoặc M2HB (#106).", reward: { targeted: 3, cores: 15 }, check: (t, g) => hasComboSet(t, g, [107, 5, 111, [64, 106]]), prog: (t, g) => progComboSet(t, g, [107, 5, 111, [64, 106]]) },
+        { num: 162, id: "combo_02", group: "weapon_combo", title: "Bộ Tam Sát 12.7mm Mojave", desc: "Hoàn thiện tam sát cỡ đạn 12.7mm New Vegas: 12.7mm Pistol (#19) + 12.7mm SMG (#42) + 12.7mm Carbine (#101).", reward: { targeted: 3, lunchbox: 1 }, check: (t, g) => hasComboSet(t, g, [19, 42, 101]), prog: (t, g) => progComboSet(t, g, [19, 42, 101]) },
+        { num: 163, id: "combo_03", group: "weapon_combo", title: "Đồng Hồ Thụy Sĩ Đủ Bộ", desc: "Thu thập trọn 4 biến thể dòng trường Thụy Sĩ: SIG SG 550 (#160) + SG 551 (#221) + SG 552 (#292) + SG 553 (#293).", reward: { targeted: 3, cores: 15 }, check: (t, g) => hasComboSet(t, g, [160, 221, 292, 293]), prog: (t, g) => progComboSet(t, g, [160, 221, 292, 293]) },
+        { num: 164, id: "combo_04", group: "weapon_combo", title: "Kèo Chiến Tranh Mùa Đông", desc: "Đủ cặp kỳ phùng địch thủ tiểu liên băng trống: Suomi KP-31 (#130) + PPSh-41 (#131).", reward: { standard: 3, cores: 15 }, check: (t, g) => hasComboSet(t, g, [130, 131]), prog: (t, g) => progComboSet(t, g, [130, 131]) },
+        { num: 165, id: "combo_05", group: "weapon_combo", title: "Kho Đạn Biệt Đội Sói", desc: "Hoàn chỉnh kho vũ khí Nga tinh nhuệ của DEFY: AK-12 Zenit (#127) + AN-94 (#128) + AKM (#70 / #198) + RSh-12 (#134).", reward: { targeted: 4, cores: 20 }, check: (t, g) => hasComboSet(t, g, [127, 128, [70, 198], 134]), prog: (t, g) => progComboSet(t, g, [127, 128, [70, 198], 134]) },
+        { num: 166, id: "combo_06", group: "weapon_combo", title: "Huyết Thống AR Team", desc: "Quy tụ đủ 4 nòng cốt họ AR: M4A1 (#282) + M16A1 (#59) + Mk 12 SPR (#67) + Colt 9mm SMG (#60).", reward: { targeted: 4, dummyCores: 15 }, check: (t, g) => hasComboSet(t, g, [282, 59, 67, 60]), prog: (t, g) => progComboSet(t, g, [282, 59, 67, 60]) },
+        { num: 167, id: "combo_07", group: "weapon_combo", title: "Đại Chiến PDW Của Cheeta", desc: "Đủ tứ đại PDW xuyên giáp: HK MP7 (#123) + FN P90 (#28) + CBJ-MS (#29) + Honey Badger (#281).", reward: { targeted: 3, cores: 20 }, check: (t, g) => hasComboSet(t, g, [123, 28, 29, 281]), prog: (t, g) => progComboSet(t, g, [123, 28, 29, 281]) },
+        { num: 168, id: "combo_08", group: "weapon_combo", title: "Nửa Thế Kỷ Súng Lục Đức", desc: "Hoàn thành chuỗi tiến hóa súng lục Đức: Borchardt C93 (#136) + Luger P08 (#255) + Walther P.38 (#211).", reward: { standard: 3, cores: 15 }, check: (t, g) => hasComboSet(t, g, [136, 255, 211]), prog: (t, g) => progComboSet(t, g, [136, 255, 211]) },
+        { num: 169, id: "combo_09", group: "weapon_combo", title: "Hội Sát Thủ Cận Âm 9×39mm", desc: "Đủ 4 sát thủ giảm thanh cận âm 9×39mm: OTs-14 Groza (#126) + AS Val (#208) + VSS Vintorez (#209) + AMB-17 (#140).", reward: { targeted: 4, cores: 20 }, check: (t, g) => hasComboSet(t, g, [126, 208, 209, 140]), prog: (t, g) => progComboSet(t, g, [126, 208, 209, 140]) },
+        { num: 170, id: "combo_10", group: "weapon_combo", title: "Tam Đại Katana Công Nghệ", desc: "Đủ bộ ba thanh kiếm tương lai hạng Cận Chiến: CyberOut 77 Katana (#324) + Plasma Katana (#350) + AE-86 Seiryuu Beam Katana (#369).", reward: { targeted: 3, cores: 20 }, check: (t, g) => hasComboSet(t, g, [324, 350, 369]), prog: (t, g) => progComboSet(t, g, [324, 350, 369]) },
+        { num: 171, id: "combo_11", group: "weapon_combo", title: "Hội Bắn Quẹt .22 Của Colphne", desc: "Thu thập bộ tứ xả đạn .22LR vui nhộn: Ruger 10/22 (#97) + Calico M100 (#35) + American 180 (#220) + .22 Pistol Pack (#22 / #23).", reward: { standard: 4, cores: 15 }, check: (t, g) => hasComboSet(t, g, [97, 35, 220, [22, 23]]), prog: (t, g) => progComboSet(t, g, [97, 35, 220, [22, 23]]) },
+        { num: 172, id: "combo_12", group: "weapon_combo", title: "Câu Lạc Bộ Đại Bác Bẻ Vai", desc: "Đủ 5 khẩu pháo chống tăng & săn voi hạng nặng: NTW-20 (#132) + PTRD-41 (#81) + Barrett M82 (#82) + 4-Bore (#265) + KATT-AMR (#317).", reward: { targeted: 5, lunchbox: 2 }, check: (t, g) => hasComboSet(t, g, [132, 81, 82, 265, 317]), prog: (t, g) => progComboSet(t, g, [132, 81, 82, 265, 317]) },
+        { num: 173, id: "combo_13", group: "weapon_combo", title: "Huyền Thoại Sa Mạc Mojave", desc: "Hội tụ 5 bảo vật biểu tượng Fallout: New Vegas: Riot Shotgun (#55) + That Gun (#20) + Bozar (#177) + China Lake (#290) + Holorifle (#291).", reward: { targeted: 5, lunchbox: 2 }, check: (t, g) => hasComboSet(t, g, [55, 20, 177, 290, 291]), prog: (t, g) => progComboSet(t, g, [55, 20, 177, 290, 291]) },
+        { num: 174, id: "combo_14", group: "weapon_combo", title: "Đại Gia Đình Nhà Mossberg", desc: "Sưu tập trọn 4 đời shotgun bơm trứ danh nhà Mossberg: Mossberg 500 (#44) + Maverick 88 (#51) + Bryson 800 (#320) + Bryson 890 (#321).", reward: { targeted: 3, cores: 15 }, check: (t, g) => hasComboSet(t, g, [44, 51, 320, 321]), prog: (t, g) => progComboSet(t, g, [44, 51, 320, 321]) },
+        { num: 175, id: "combo_15", group: "weapon_combo", title: "Bảo Tàng Kỳ Quan Ngược", desc: "Hoàn thành bộ ba kỳ dị nhất Kho Elmo: MBA Gyrojet Mark I (#288) + Hi-Point JXP 10 (#119) + The Scrap Revolver (#25).", reward: { targeted: 3, lunchbox: 1 }, check: (t, g) => hasComboSet(t, g, [288, 119, 25]), prog: (t, g) => progComboSet(t, g, [288, 119, 25]) },
     ];
+
+    function getLoadoutFavSet() {
+        try {
+            const arr = JSON.parse(localStorage.getItem("elmo_armory_loadout_v1") || "[]");
+            if (Array.isArray(arr)) return new Set(arr.map(Number));
+        } catch (_) {}
+        return new Set();
+    }
+
+    function hasWeaponForCombo(t, g, wid, favSet) {
+        const owned = g && g.ownedWeapons && Number(g.ownedWeapons[wid] || g.ownedWeapons[String(wid)] || 0) > 0;
+        if (owned) return true;
+        if (Array.isArray(t.viewedWeapons) && t.viewedWeapons.includes(wid)) return true;
+        if (favSet && favSet.has(wid)) return true;
+        return false;
+    }
+
+    function countComboSlots(t, g, slots) {
+        const favSet = getLoadoutFavSet();
+        let hit = 0;
+        slots.forEach((slot) => {
+            if (Array.isArray(slot)) {
+                if (slot.some((wid) => hasWeaponForCombo(t, g, wid, favSet))) hit += 1;
+            } else if (hasWeaponForCombo(t, g, slot, favSet)) {
+                hit += 1;
+            }
+        });
+        return hit;
+    }
+
+    function hasComboSet(t, g, slots) {
+        return countComboSlots(t, g, slots) >= slots.length;
+    }
+
+    function progComboSet(t, g, slots) {
+        return [Math.min(slots.length, countComboSlots(t, g, slots)), slots.length];
+    }
+
+    function countUnlockedEasterEggs(excludeIds = []) {
+        return ACH_DEFS.filter((a) => a.group === "easter_egg" && !excludeIds.includes(a.id) && Boolean(achState.unlocked[a.id])).length;
+    }
 
     function hasAny(arr, ids) { return ids.some((x) => arr.includes(x)); }
     function hasAll(arr, ids) { return ids.every((x) => arr.includes(x)); }
@@ -209,6 +340,37 @@
             doroPokes: 0,
             dorothyMiracle: false,
             dorothyActiveForm: false,
+            // V3.1 — 60 Easter Egg Tracker Fields
+            umpClicks: 0,
+            konamiPhysical: false,
+            nightOrLowBattery: false,
+            doroCaught: 0,
+            mineDetonated: 0,
+            fastScrollDone: false,
+            activeSeconds: 0,
+            gibberishSearch: false,
+            cardSpam10: false,
+            idle3Min: false,
+            f12Pressed: false,
+            teaTimeVisit: false,
+            rapid4Weapons: false,
+            viewedMeleeIds: [],
+            viewedEnergyIds: [],
+            chibiDetailClicks: 0,
+            modSwitchClicks: 0,
+            prod404Done: false,
+            heavyProdCount: 0,
+            plannerRuns: 0,
+            clashImports: 0,
+            maylingPokes: 0,
+            squadMoves: 0,
+            squadBgs: [],
+            oathLangToggles: 0,
+            radioOpens: 0,
+            radioChannels: [],
+            radioLocalLoads: 0,
+            radioModeSwitches: 0,
+            cutscenesSeen: [],
         };
     }
 
@@ -225,7 +387,12 @@
         if (raw.claimed && typeof raw.claimed === "object") base.claimed = Object.assign({}, raw.claimed);
         if (raw.tracker && typeof raw.tracker === "object") {
             const tr = Object.assign(defaultTracker(), raw.tracker);
-            ["viewedWeapons", "viewedUniverses", "viewedDolls", "viewedNpcs", "filteredUniverses", "heardSfx", "readGunFactEps", "lnChaptersDone", "mapModes", "secretKeywords"].forEach((k) => {
+            [
+                "viewedWeapons", "viewedUniverses", "viewedDolls", "viewedNpcs",
+                "filteredUniverses", "heardSfx", "readGunFactEps", "lnChaptersDone",
+                "mapModes", "secretKeywords", "viewedMeleeIds", "viewedEnergyIds",
+                "squadBgs", "radioChannels", "cutscenesSeen",
+            ].forEach((k) => {
                 tr[k] = Array.isArray(tr[k]) ? Array.from(new Set(tr[k])) : [];
             });
             base.tracker = tr;
@@ -385,7 +552,7 @@
             color: #fef08a; padding: 7px 14px; border-radius: 8px;
             font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 13px; font-weight: 700;
             letter-spacing: 0.03em; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-            transition: all 0.16s ease; white-space: nowrap;
+            transition: transform 0.16s ease, border-color 0.16s ease, opacity 0.16s ease, background-color 0.16s ease, color 0.16s ease; white-space: nowrap;
             box-shadow: 0 4px 14px rgba(245, 158, 11, 0.14);
         }
         .ach-nav-btn:hover { border-color: #fde047; background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(255, 107, 43, 0.22)); color: #fff; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(251, 191, 36, 0.26); }
@@ -466,7 +633,7 @@
         .ach-fbtn {
             border: 1px solid rgba(64, 88, 118, 0.60); background: #0b121e; color: #cbd5e1;
             padding: 5px 10px; border-radius: 7px; font-family: "Chakra Petch", var(--font-ui), sans-serif;
-            font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.14s ease;
+            font-size: 12px; font-weight: 700; cursor: pointer; transition: transform 0.14s ease, border-color 0.14s ease, opacity 0.14s ease, background-color 0.14s ease, color 0.14s ease;
         }
         .ach-fbtn:hover { border-color: #fbbf24; color: #fff; }
         .ach-fbtn.active { border-color: #fbbf24; background: rgba(251, 191, 36, 0.18); color: #fef08a; }
@@ -519,7 +686,7 @@
             border: 1.5px solid #f9a8d4; background: linear-gradient(135deg, rgba(244, 114, 182, 0.28), rgba(255, 255, 255, 0.16));
             color: #fdf2f8; padding: 4px 11px; border-radius: 99px;
             font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 12px; font-weight: 700;
-            cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
+            cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease, opacity 0.16s ease; white-space: nowrap;
         }
         .dorothy-toggle-btn:hover { background: linear-gradient(135deg, #ec4899, #f9a8d4); color: #090d14; box-shadow: 0 0 16px rgba(244, 114, 182, 0.65); }
 
@@ -587,7 +754,7 @@
             border: 1.5px solid #fbbf24; background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(234, 88, 12, 0.35));
             color: #fef3c7; padding: 6px 13px; border-radius: 8px; cursor: pointer;
             font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 12.5px; font-weight: 700;
-            transition: all 0.15s ease;
+            transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
         }
         .easter-act-btn:hover { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #090d14; transform: translateY(-1px); }
         .easter-act-btn.pink { border-color: #f9a8d4; background: rgba(244, 114, 182, 0.22); color: #fdf2f8; }
@@ -614,6 +781,40 @@
             65% { transform: scale(1.22) rotate(2deg); opacity: 1; }
             100% { transform: scale(1) rotate(0deg); opacity: 1; }
         }
+        .ach-theater-btn {
+            border: 1px solid rgba(192, 132, 252, 0.55); background: rgba(88, 28, 135, 0.28);
+            color: #e9d5ff; padding: 6px 12px; border-radius: 8px;
+            font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 12.5px; font-weight: 700;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+            transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+        }
+        .ach-theater-btn:hover { border-color: #fbbf24; color: #fef08a; transform: translateY(-1px); }
+        .ach-theater-btn.active { border-color: #fbbf24; background: rgba(251, 191, 36, 0.22); color: #fef08a; }
+        .ach-theater-grid {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px;
+            padding: 14px 18px 20px; overflow-y: auto; flex: 1; align-content: start;
+        }
+        @media (max-width: 760px) { .ach-theater-grid { grid-template-columns: 1fr; } }
+        .ach-cs-card {
+            display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 11px;
+            background: rgba(13, 20, 32, 0.94); border: 1px solid rgba(71, 96, 128, 0.52);
+            border-left: 4px solid var(--cs-acc, #c084fc);
+        }
+        .ach-cs-card.locked { opacity: 0.72; }
+        .ach-cs-thumb {
+            width: 64px; height: 64px; border-radius: 9px; flex-shrink: 0;
+            background: rgba(7, 11, 19, 0.92); border: 1px solid rgba(148, 163, 184, 0.28);
+            display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 4px;
+        }
+        .ach-cs-thumb img { width: 100%; height: 100%; object-fit: contain; }
+        .ach-cs-card.locked .ach-cs-thumb img { filter: brightness(0.18) blur(1px); }
+        .ach-cs-replay {
+            border: 1px solid rgba(192, 132, 252, 0.65); background: linear-gradient(135deg, rgba(147, 51, 234, 0.38), rgba(56, 189, 248, 0.22));
+            color: #f3e8ff; padding: 5px 11px; border-radius: 7px; cursor: pointer;
+            font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 12px; font-weight: 700;
+            white-space: nowrap; transition: transform 0.14s ease, border-color 0.14s ease;
+        }
+        .ach-cs-replay:hover { border-color: #fbbf24; color: #fef08a; transform: translateY(-1px); }
     `;
 
     function injectUi() {
@@ -624,17 +825,18 @@
             document.head.appendChild(st);
         }
 
-        // Nút phụ 🏆 Thành Tựu (0/100) gắn gọn đẹp cuối hàng .hud-stats trong Header (KHÔNG làm rớt dòng 3 Tab chính!)
+        // Nút phụ 🏆 Thành Tựu (0/160) gắn gọn đẹp cuối hàng .hud-stats trong Header (KHÔNG làm rớt dòng 3 Tab chính!)
         const statsHost = document.querySelector(".hud-header .hud-stats") || document.querySelector(".hud-header");
         if (statsHost && !document.getElementById("btnOpenAchievements")) {
             const btn = document.createElement("button");
             btn.type = "button";
             btn.id = "btnOpenAchievements";
             btn.className = "ach-nav-btn";
-            btn.title = "Mở Bảng 100 Thành Tựu Đa Vũ Trụ & Nhận Thưởng Gacha";
-            btn.innerHTML = `🏆 Thành Tựu <span class="tab-pill" id="achNavCount">0/100</span><span class="ach-red-dot" id="achRedDot" aria-label="Có thưởng chưa nhận"></span>`;
+            btn.title = `Mở Bảng ${ACH_DEFS.length} Thành Tựu Đa Vũ Trụ & Easter Egg`;
+            btn.innerHTML = `🏆 Thành Tựu <span class="tab-pill" id="achNavCount">0/${ACH_DEFS.length}</span><span class="ach-red-dot" id="achRedDot" aria-label="Có thưởng chưa nhận"></span>`;
             btn.addEventListener("click", openAchievementModal);
             statsHost.appendChild(btn);
+            statsHost.classList.add("has-ach-btn");
         }
 
         if (!document.getElementById("achBannerHost")) {
@@ -662,20 +864,20 @@
                 <div class="ach-dialog">
                     <div class="ach-head">
                         <div>
-                            <div style="font-family:var(--font-mono); font-size:10.5px; color:#fbbf24; font-weight:700; letter-spacing:0.10em;">MULTIVERSE MEDALS // MBV ELMO × FALLOUT × NIKKE</div>
-                            <h3 style="margin:2px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:20px; color:#fff;">🏆 100 THÀNH TỰU ĐA VŨ TRỤ</h3>
+                            <h3 style="margin:0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:20px; color:#fff;">🏆 THÀNH TỰU</h3>
                         </div>
                         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <button type="button" class="ach-theater-btn" id="btnToggleCutsceneTheater" title="Mở Rạp Cutscene để xem lại mọi cảnh đặc biệt đã mở khóa">🎬 Rạp Cutscene (0/8)</button>
                             <button type="button" class="g-btn claim-260" id="btnClaimAllAch" style="display:none;">🎁 Nhận Tất Cả Phần Thưởng</button>
                             <button type="button" class="icon-btn close-btn" id="closeAchModalBtn">&times;</button>
                         </div>
                     </div>
-                    <div class="ach-progress-strip">
-                        <span style="font-family:'Chakra Petch',var(--font-mono),sans-serif; font-size:14px; font-weight:700; color:#fde047;" id="achProgressVal">0 / 100 (0%)</span>
+                    <div class="ach-progress-strip" id="achProgressStrip">
+                        <span style="font-family:'Chakra Petch',var(--font-mono),sans-serif; font-size:14px; font-weight:700; color:#fde047;" id="achProgressVal">0 / ${ACH_DEFS.length} (0%)</span>
                         <div class="ach-bar-track"><div class="ach-bar-fill" id="achProgressFill" style="width:0%"></div></div>
                         <span style="font-family:var(--font-mono); font-size:11px; color:#6ee7b7;" id="achUnclaimedMeta">Chưa nhận: 0</span>
                     </div>
-                    <div class="ach-filters-bar">
+                    <div class="ach-filters-bar" id="achFiltersBar">
                         <div class="ach-group-row" id="achGroupFilters"></div>
                         <div class="ach-status-row" id="achStatusFilters">
                             <button type="button" class="ach-fbtn active" data-ach-status="all">Tất cả</button>
@@ -686,6 +888,7 @@
                         </div>
                     </div>
                     <div class="ach-scroll" id="achGridHost"></div>
+                    <div class="ach-theater-grid" id="achTheaterHost" style="display:none;"></div>
                 </div>
             `;
             document.body.appendChild(modal);
@@ -693,6 +896,10 @@
             modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
             document.getElementById("closeAchModalBtn").addEventListener("click", () => modal.classList.remove("open"));
             document.getElementById("btnClaimAllAch").addEventListener("click", claimAllAchievements);
+            document.getElementById("btnToggleCutsceneTheater").addEventListener("click", () => {
+                achTheaterMode = !achTheaterMode;
+                renderAchievementModal();
+            });
             document.getElementById("achSearchInput").addEventListener("input", renderAchievementModal);
             document.getElementById("achStatusFilters").addEventListener("click", (e) => {
                 const b = e.target.closest("[data-ach-status]");
@@ -705,11 +912,24 @@
                 const c = e.target.closest("[data-claim-ach]");
                 if (c) claimOneAchievement(c.dataset.claimAch);
             });
+            document.getElementById("achTheaterHost").addEventListener("click", (e) => {
+                const rep = e.target.closest("[data-replay-cs]");
+                if (!rep) return;
+                const csId = rep.dataset.replayCs;
+                if (!csId) return;
+                modal.classList.remove("open");
+                setTimeout(() => {
+                    if (window.__elmoCutscenes && typeof window.__elmoCutscenes.trigger === "function") {
+                        window.__elmoCutscenes.trigger(csId, true, true);
+                    }
+                }, 120);
+            });
         }
     }
 
     let activeAchGroup = "all";
     let activeAchStatus = "all";
+    let achTheaterMode = false;
 
     function esc(s) {
         return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -729,6 +949,7 @@
         if (rew.cores) parts.push(`+${rew.cores} Mảnh`);
         if (rew.dummyCores) parts.push(`+${rew.dummyCores} Dummy Core`);
         if (rew.rings) parts.push(`+${rew.rings} 💍 Nhẫn Thệ Ước`);
+        if (rew.doro) parts.push(`+${rew.doro} 🎀 Doro (5★)`);
         return parts.join(" · ");
     }
 
@@ -737,7 +958,7 @@
             return window.__elmoGetGachaAchSnapshot();
         }
         return {
-            ownedDolls: {}, ownedDollCount: 0, ownedCrossoverWeapons: 0,
+            ownedDolls: {}, ownedWeapons: {}, ownedDollCount: 0, ownedCrossoverWeapons: 0,
             totalPulls: 0, star5Count: 0, minPity: 0, maxPity: 0, losses5050: 0,
             standard260Claimed: 0, maxGfl2Lvl: 0, maxGfl1Lvl: 1, maxWeaponLvl: 1,
             oathCount: 0, lnClaimed: {}, bestSquadFilled: 0, bestSquadSync: 0,
@@ -816,9 +1037,14 @@
         if (newlyUnlocked.length) {
             saveAchState();
             if (!silent) {
-                const hasMiracle = newlyUnlocked.some((a) => a.num === 100);
+                const hasMiracle = newlyUnlocked.some((a) => a.num === 100 || a.id === "ee_60");
                 playAchSfx(hasMiracle ? "dorothy" : "medal");
                 newlyUnlocked.slice(0, 3).forEach((a) => showUnlockBanner(a));
+                if (newlyUnlocked.some((a) => a.id === "gfl_404" || a.id === "ee_01" || a.id === "ee_21")) {
+                    if (window.__elmoCutscenes && typeof window.__elmoCutscenes.trigger === "function") {
+                        window.__elmoCutscenes.trigger("klukai_drift");
+                    }
+                }
             }
             const m = document.getElementById("achievementModal");
             if (m && m.classList.contains("open")) renderAchievementModal();
@@ -845,7 +1071,7 @@
     function claimAllAchievements() {
         const list = ACH_DEFS.filter((a) => Boolean(achState.unlocked[a.id]) && !achState.claimed[a.id]);
         if (!list.length) return;
-        const agg = { targeted: 0, standard: 0, lunchbox: 0, cores: 0, dummyCores: 0, rings: 0 };
+        const agg = { targeted: 0, standard: 0, lunchbox: 0, cores: 0, dummyCores: 0, rings: 0, doro: 0 };
         list.forEach((a) => {
             achState.claimed[a.id] = true;
             const r = a.reward || {};
@@ -855,6 +1081,7 @@
             agg.cores += r.cores || 0;
             agg.dummyCores += r.dummyCores || 0;
             agg.rings += r.rings || 0;
+            agg.doro += r.doro || 0;
         });
         saveAchState();
         if (typeof window.__elmoGrantAchReward === "function") {
@@ -883,8 +1110,60 @@
         if (fillEl) fillEl.style.width = `${(unlockedCnt / total) * 100}%`;
         if (uncEl) uncEl.textContent = `Chưa nhận thưởng: ${unclaimedCnt}`;
         if (claimAllBtn) {
-            claimAllBtn.style.display = unclaimedCnt > 0 ? "inline-flex" : "none";
+            claimAllBtn.style.display = (!achTheaterMode && unclaimedCnt > 0) ? "inline-flex" : "none";
             claimAllBtn.textContent = `🎁 Nhận Tất Cả Phần Thưởng (${unclaimedCnt})`;
+        }
+
+        // Đồng bộ nút 🎬 Rạp Cutscene (X/8) & chế độ hiển thị Rạp
+        const theaterBtn = document.getElementById("btnToggleCutsceneTheater");
+        const theaterHost = document.getElementById("achTheaterHost");
+        const filtersBar = document.getElementById("achFiltersBar");
+        const gridEl = document.getElementById("achGridHost");
+        const csApi = window.__elmoCutscenes;
+        const csCatalog = (csApi && typeof csApi.getCatalog === "function") ? csApi.getCatalog() : [];
+        const seenMerged = new Set([
+            ...((achState.tracker && achState.tracker.cutscenesSeen) || []),
+            ...((csApi && typeof csApi.getSeen === "function") ? csApi.getSeen() : []),
+        ]);
+        const csTotal = csCatalog.length || 8;
+        const csUnlockedCnt = csCatalog.filter((c) => seenMerged.has(c.id)).length;
+        if (theaterBtn) {
+            theaterBtn.classList.toggle("active", achTheaterMode);
+            theaterBtn.textContent = achTheaterMode
+                ? "← Quay lại Thành Tựu"
+                : `🎬 Rạp Cutscene (${csUnlockedCnt}/${csTotal})`;
+        }
+        if (filtersBar) filtersBar.style.display = achTheaterMode ? "none" : "";
+        if (gridEl) gridEl.style.display = achTheaterMode ? "none" : "";
+        if (theaterHost) {
+            theaterHost.style.display = achTheaterMode ? "grid" : "none";
+            if (achTheaterMode) {
+                theaterHost.innerHTML = csCatalog.map((c, idx) => {
+                    const isSeen = seenMerged.has(c.id);
+                    return `
+                        <div class="ach-cs-card ${isSeen ? "unlocked" : "locked"}" style="--cs-acc:${esc(c.accent || "#c084fc")}">
+                            <div class="ach-cs-thumb">
+                                <img src="${esc(c.thumb)}" alt="${esc(isSeen ? c.title : "Cutscene ẩn")}" decoding="async">
+                            </div>
+                            <div style="min-width:0; flex:1; display:flex; flex-direction:column; gap:3px;">
+                                <div style="font-family:var(--font-mono); font-size:10px; font-weight:700; color:${isSeen ? esc(c.accent || "#c084fc") : "#94a3b8"};">
+                                    #${String(idx + 1).padStart(2, "0")} · ${isSeen ? esc(c.tag) : "🔒 CHƯA MỞ KHÓA"}
+                                </div>
+                                <div style="font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:14.5px; font-weight:700; color:#f8fafc;">
+                                    ${isSeen ? esc(c.title) : "???"}
+                                </div>
+                                <div style="font-size:11.5px; color:#94a3b8; line-height:1.45;">
+                                    ${isSeen ? esc(c.desc) : "Hãy khám phá các tương tác bí mật trên tàu Elmo để mở khóa cảnh đặc biệt này!"}
+                                </div>
+                            </div>
+                            ${isSeen
+                                ? `<button type="button" class="ach-cs-replay" data-replay-cs="${esc(c.id)}">▶ Xem lại</button>`
+                                : `<span class="ach-prog-txt">🔒 Ẩn</span>`}
+                        </div>
+                    `;
+                }).join("");
+                return;
+            }
         }
 
         const grpHost = document.getElementById("achGroupFilters");
@@ -911,7 +1190,10 @@
             if (activeAchStatus === "unlocked" && !isUnl) return false;
             if (activeAchStatus === "locked" && isUnl) return false;
             if (q) {
-                const hay = `${a.num} ${a.title} ${a.desc} ${a.group}`.toLowerCase();
+                const isSecLocked = Boolean((a.hidden || a.group === "easter_egg") && !isUnl);
+                const hay = isSecLocked
+                    ? `${a.num} ??? ${a.hint || ""} ${a.group}`.toLowerCase()
+                    : `${a.num} ${a.id} ${a.title} ${a.desc} ${a.group} ${a.subgroup || ""}`.toLowerCase();
                 if (!hay.includes(q)) return false;
             }
             return true;
@@ -934,11 +1216,14 @@
             const gMeta = GROUPS.find((g) => g.id === a.group) || GROUPS[0];
             const isUnl = Boolean(achState.unlocked[a.id]);
             const isClm = Boolean(achState.claimed[a.id]);
-            const isSecretLocked = Boolean(a.hidden && !isUnl);
-            const titleTxt = isSecretLocked ? `??? Thành Tựu Ẩn #${String(a.num).padStart(3, "0")}` : a.title;
-            const descTxt = isSecretLocked ? "Tương tác bí mật với các chi tiết ẩn trên tàu Elmo để khám phá!" : a.desc;
-            const pr = (!isUnl && typeof a.prog === "function") ? a.prog(tr, gSnap) : null;
+            const isSecretLocked = Boolean((a.hidden || a.group === "easter_egg") && !isUnl);
+            const titleTxt = isSecretLocked ? "???" : a.title;
+            const descTxt = isSecretLocked
+                ? (a.hint || "Bí mật ẩn giấu trên chiến xa Elmo — hãy tiếp tục khám phá!")
+                : a.desc;
+            const pr = (!isUnl && !isSecretLocked && typeof a.prog === "function") ? a.prog(tr, gSnap) : null;
             const progHtml = pr ? `<span class="ach-prog-txt">Tiến độ: ${pr[0]} / ${pr[1]}</span>` : "";
+            const badgeLabel = isSecretLocked ? `${gMeta.label} · ẨN` : (a.subgroup || gMeta.label);
 
             let actionHtml = `<span class="ach-prog-txt">🔒 Chưa đạt</span>`;
             if (isUnl && !isClm) {
@@ -951,7 +1236,7 @@
                 <div class="ach-card ${isUnl ? (isClm ? "unlocked" : "unlocked claimable") : "locked"}" style="--g-accent:${gMeta.accent}">
                     <div class="ach-card-top">
                         <div>
-                            <div class="ach-num">#${String(a.num).padStart(3, "0")} · ${gMeta.icon} ${esc(gMeta.label)}${a.hidden ? " · ẨN" : ""}</div>
+                            <div class="ach-num">#${String(a.num).padStart(3, "0")} · ${gMeta.icon} ${esc(badgeLabel)}</div>
                             <div class="ach-title">${esc(titleTxt)}</div>
                         </div>
                         ${progHtml}
@@ -967,6 +1252,7 @@
     }
 
     function openAchievementModal() {
+        achTheaterMode = false;
         evaluateAll(true);
         renderAchievementModal();
         const m = document.getElementById("achievementModal");
@@ -1038,6 +1324,13 @@
                     } else if (tr.doroPokes % 3 === 0) {
                         playAchSfx("doro");
                     }
+                } else if (did === "doll_mayling") {
+                    tr.maylingPokes = (tr.maylingPokes || 0) + 1;
+                    if (((tr.maylingPokes || 0) + (tr.maylingBegs || 0)) >= 5) {
+                        if (window.__elmoCutscenes && typeof window.__elmoCutscenes.trigger === "function") {
+                            window.__elmoCutscenes.trigger("mayling_ricewine");
+                        }
+                    }
                 }
                 break;
             }
@@ -1049,6 +1342,9 @@
                 tr.maylingBegs = (tr.maylingBegs || 0) + 1;
                 if (tr.maylingBegs === 5) {
                     notify("😭 Mayling Shen: '5 LẦN ỨNG VÉ LIÊN TIẾP RỒI CHỈ HUY ƠI!! Tăng lương và cấp ngay 1 vò rượu gạo cho em đi!!'");
+                    if (window.__elmoCutscenes && typeof window.__elmoCutscenes.trigger === "function") {
+                        window.__elmoCutscenes.trigger("mayling_ricewine");
+                    }
                 }
                 break;
             }
@@ -1129,6 +1425,48 @@
                 tr.fontAdjusted = (tr.fontAdjusted || 0) + 1;
                 break;
             }
+            case "ee_doro_catch": {
+                tr.doroCaught = (tr.doroCaught || 0) + 1;
+                break;
+            }
+            case "ee_mine_boom": {
+                tr.mineDetonated = (tr.mineDetonated || 0) + 1;
+                break;
+            }
+            case "ee_prod_404": {
+                tr.prod404Done = true;
+                break;
+            }
+            case "cutscene_seen": {
+                const cs = String(data || "");
+                if (cs) pushUnique(tr.cutscenesSeen, cs);
+                break;
+            }
+            case "radio_open": {
+                tr.radioOpens = (tr.radioOpens || 0) + 1;
+                if (data) pushUnique(tr.radioChannels, String(data));
+                break;
+            }
+            case "radio_channel": {
+                if (data) pushUnique(tr.radioChannels, String(data));
+                break;
+            }
+            case "radio_local": {
+                tr.radioLocalLoads = (tr.radioLocalLoads || 0) + Number(data || 1);
+                break;
+            }
+            case "radio_mode": {
+                tr.radioModeSwitches = (tr.radioModeSwitches || 0) + 1;
+                break;
+            }
+            case "clash_import": {
+                tr.clashImports = (tr.clashImports || 0) + 1;
+                break;
+            }
+            case "planner_run": {
+                tr.plannerRuns = (tr.plannerRuns || 0) + 1;
+                break;
+            }
             case "gacha_state_sync": {
                 break;
             }
@@ -1139,7 +1477,7 @@
 
     // === BỘ LẮNG NGHE EASTER EGGS TRỰC TIẾP TRÊN GIAO DIỆN (LOGO ×7 & TỪ KHÓA TÌM KIẾM) ===
     function bindEasterEggs() {
-        // 1. Logo MBV Elmo ×7
+        // 1. Logo MBV Elmo ×7 (Còi tàu) & ×10 (Homete xoa đầu ee_02!)
         const elmoLogo = document.querySelector(".logo-slot.elmo-slot");
         if (elmoLogo) {
             elmoLogo.style.cursor = "pointer";
@@ -1148,15 +1486,20 @@
             elmoLogo.addEventListener("click", () => {
                 elmoTap += 1;
                 clearTimeout(elmoTimer);
-                elmoTimer = setTimeout(() => { elmoTap = 0; }, 3500);
+                elmoTimer = setTimeout(() => { elmoTap = 0; }, 4500);
                 achState.tracker.elmoLogoClicks = Math.max(achState.tracker.elmoLogoClicks || 0, elmoTap);
                 if (elmoTap === 7) {
-                    elmoTap = 0;
                     playAchSfx("elmo_horn");
                     if (typeof window.__elmoPlayTdollVoice === "function") {
                         setTimeout(() => window.__elmoPlayTdollVoice("assets/sfx/mayling_done.mp3", null, null), 520);
                     }
                     notify("🚂💨 CÒI TÀU ELMO! Mayling: 'Chỉ huy bấm còi tàu 7 lần làm cả kho súng rung lắc hết rồi kìa!! Hảảả?!'");
+                    saveAchState();
+                    evaluateAll(false);
+                } else if (elmoTap === 10) {
+                    elmoTap = 0;
+                    playAchSfx("doro");
+                    notify("🐾 Homete! Chỉ huy đã xoa đầu Logo Elmo đủ 10 lần — G41 / Faelynn vẫy đuôi rối rít!");
                     saveAchState();
                     evaluateAll(false);
                 } else if (elmoTap >= 4) {
@@ -1217,7 +1560,7 @@
                         <div class="easter-card homete">
                             <button type="button" class="easter-close-x" title="Đóng">&times;</button>
                             <div class="easter-chibi-stage">
-                                <img class="easter-chibi-img" id="easterHometeImg" src="assets/chibis/doll_faelynn.png" alt="G41 / Faelynn Chibi" decoding="async">
+                                <img class="easter-chibi-img" id="easterHometeImg" src="assets/chibis/doll_faelynn.webp" alt="G41 / Faelynn Chibi" decoding="async">
                                 <span class="easter-badge-float">✨</span>
                             </div>
                             <div class="easter-kicker">G41 / FAELYNN // HOMETE PROTOCOL</div>
@@ -1256,7 +1599,7 @@
                         <div class="easter-card mayling">
                             <button type="button" class="easter-close-x" title="Đóng">&times;</button>
                             <div class="easter-chibi-stage">
-                                <img class="easter-chibi-img" src="assets/chibis/speaker_mayling.png" alt="Mayling Shen Chibi" decoding="async">
+                                <img class="easter-chibi-img" src="assets/chibis/speaker_mayling.webp" alt="Mayling Shen Chibi" decoding="async">
                                 <span class="easter-badge-float">💦</span>
                             </div>
                             <div class="easter-kicker" style="color:#7dd3fc;">MBV ELMO MAINTENANCE // DAY 187 OVERTIME</div>
@@ -1368,6 +1711,24 @@
                     isTgm: true,
                     msg: "🛠️ God Mode (TGM) đã kích hoạt — mở khóa bảng điều khiển Chỉ huy!",
                 },
+                "416": {
+                    audioUrl: "",
+                    sfx: "medal",
+                    cutscene: "klukai_drift",
+                    msg: "🏍️ Klukai (HK416): 'Chỉ huy, 416 là tất cả những gì ngài cần!'",
+                },
+                "klukai": {
+                    audioUrl: "",
+                    sfx: "medal",
+                    cutscene: "klukai_drift",
+                    msg: "🏍️ Klukai (HK416): 'Speed Star đã sẵn sàng xuất kích!'",
+                },
+                "hk416": {
+                    audioUrl: "",
+                    sfx: "medal",
+                    cutscene: "klukai_drift",
+                    msg: "🏍️ Klukai (HK416): '416 — All You Need!'",
+                },
             };
 
             function playRealEasterFile(url, fallbackSfx) {
@@ -1416,12 +1777,26 @@
                     playRealEasterFile(hit.audioUrl, hit.sfx);
                     notify(hit.msg);
                     if (hit.popupKind) showEasterVisualPopup(hit.popupKind, hit);
+                    if (hit.cutscene && window.__elmoCutscenes && typeof window.__elmoCutscenes.trigger === "function") {
+                        window.__elmoCutscenes.trigger(hit.cutscene);
+                    }
                     if (pushUnique(achState.tracker.secretKeywords, val)) {
                         saveAchState();
                         evaluateAll(false);
                     }
                 } else if (!hit) {
                     lastKwFired = "";
+                    // ee_10: Tìm chuỗi >15 ký tự vô nghĩa trả về 0 kết quả
+                    if (val.length > 15) {
+                        setTimeout(() => {
+                            const metaTxt = (document.getElementById("resultMeta")?.textContent || "");
+                            if (/Hiển thị\s+0\s*\//.test(metaTxt) && !achState.tracker.gibberishSearch) {
+                                achState.tracker.gibberishSearch = true;
+                                saveAchState();
+                                evaluateAll(false);
+                            }
+                        }, 180);
+                    }
                 }
             }
 
@@ -1430,6 +1805,9 @@
                 const val = String(searchEl.value || "").trim().toLowerCase();
                 if (!SECRET_KW_MAP[val]) {
                     lastKwFired = "";
+                    if (val.length > 15) {
+                        kwDebounceTimer = setTimeout(triggerSecretKeywordIfMatched, 420);
+                    }
                     return;
                 }
                 kwDebounceTimer = setTimeout(triggerSecretKeywordIfMatched, 300);
@@ -1442,13 +1820,223 @@
             });
         }
 
-        // Phím Esc đóng #achievementModal
+        // === V3.1 BỘ LẮNG NGHE 60 EASTER EGGS (NHÓM A–B–C–D) ===
+        // 4. Konami Code vật lý: ↑ ↑ ↓ ↓ ← → ← → B A (ee_04)
+        const KONAMI_SEQ = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
+        let konamiIdx = 0;
         document.addEventListener("keydown", (e) => {
+            // ee_13: F12 Inspect — Mắt Thần Sói Bạc (Koleda / AK-12 · Biệt Đội Sói DEFY)
+            if (e.key === "F12") {
+                notify("🐺 Koleda (AK-12 · Biệt Đội Sói DEFY): \"Mắt Thần Sói Bạc vừa mở — định soi mã nguồn tàu Elmo lén lút sao, Chỉ huy?\"");
+                if (!achState.tracker.f12Pressed) {
+                    achState.tracker.f12Pressed = true;
+                    saveAchState();
+                    evaluateAll(false);
+                }
+                return;
+            }
+            // Esc đóng #achievementModal (chỉ khi KHÔNG có modal cao hơn z-index 270 đang mở!)
             if (e.key === "Escape") {
+                const upper = ["pipRadioModal", "lnMapModal", "pullPlannerModal", "historyModal", "saveCodeModal"];
+                if (upper.some((id) => { const el = document.getElementById(id); return el && el.classList.contains("open"); })) return;
                 const m = document.getElementById("achievementModal");
                 if (m && m.classList.contains("open")) m.classList.remove("open");
+                return;
+            }
+            const k = String(e.key || "").toLowerCase();
+            if (k === KONAMI_SEQ[konamiIdx]) {
+                konamiIdx += 1;
+                if (konamiIdx === KONAMI_SEQ.length) {
+                    konamiIdx = 0;
+                    if (!achState.tracker.konamiPhysical) {
+                        achState.tracker.konamiPhysical = true;
+                        playAchSfx("konami");
+                        notify("🎮 ↑↑↓↓←→←→BA! Mật mã Konami cổ điển đã được kích hoạt!");
+                        saveAchState();
+                        evaluateAll(false);
+                    }
+                }
+            } else {
+                konamiIdx = (k === KONAMI_SEQ[0]) ? 1 : 0;
             }
         });
+
+        // 5. Giờ hệ thống: Sau nửa đêm 00:00–05:00 (ee_05) & Giờ trà 12:00–13:00 / 15:00–16:00 (ee_14) + Pin < 20%
+        const checkTimeAndBattery = () => {
+            const hr = new Date().getHours();
+            let changed = false;
+            if ((hr >= 0 && hr < 5) && !achState.tracker.nightOrLowBattery) {
+                achState.tracker.nightOrLowBattery = true;
+                changed = true;
+            }
+            if ((hr === 12 || hr === 15) && !achState.tracker.teaTimeVisit) {
+                achState.tracker.teaTimeVisit = true;
+                changed = true;
+            }
+            if (changed) { saveAchState(); evaluateAll(false); }
+        };
+        checkTimeAndBattery();
+        if (typeof navigator !== "undefined" && typeof navigator.getBattery === "function") {
+            navigator.getBattery().then((bat) => {
+                const checkBat = () => {
+                    if (bat && typeof bat.level === "number" && bat.level < 0.20 && !achState.tracker.nightOrLowBattery) {
+                        achState.tracker.nightOrLowBattery = true;
+                        saveAchState();
+                        evaluateAll(false);
+                    }
+                };
+                checkBat();
+                if (bat && typeof bat.addEventListener === "function") bat.addEventListener("levelchange", checkBat);
+            }).catch(() => {});
+        }
+
+        // 6. Tích lũy 30 phút hoạt động (ee_09) & Treo chuột 3 phút (ee_12)
+        let lastUserActMs = Date.now();
+        const touchUserAct = () => { lastUserActMs = Date.now(); };
+        ["mousemove", "mousedown", "keydown", "scroll", "touchstart"].forEach((evN) => {
+            window.addEventListener(evN, touchUserAct, { passive: true });
+        });
+        setInterval(() => {
+            const idleSec = (Date.now() - lastUserActMs) / 1000;
+            if (idleSec >= 180 && !achState.tracker.idle3Min) {
+                achState.tracker.idle3Min = true;
+                saveAchState();
+                evaluateAll(false);
+            }
+            if (!document.hidden && idleSec < 180) {
+                achState.tracker.activeSeconds = (achState.tracker.activeSeconds || 0) + 15;
+                if (achState.tracker.activeSeconds % 60 === 0 || achState.tracker.activeSeconds >= 1800) {
+                    saveAchState();
+                    evaluateAll(false);
+                }
+            }
+        }, 15000);
+
+        // 7. Cuộn cực nhanh đỉnh -> đáy dưới 2 giây (ee_08)
+        let eeTopAt = 0;
+        window.addEventListener("scroll", () => {
+            if (achState.tracker.fastScrollDone) return;
+            const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+            const vh = window.innerHeight || 720;
+            if (docH - vh < 900) return;
+            const y = window.scrollY || window.pageYOffset || 0;
+            if (y <= 140) eeTopAt = Date.now();
+            else if (eeTopAt && (y + vh >= docH - 160)) {
+                const dt = Date.now() - eeTopAt;
+                eeTopAt = 0;
+                if (dt > 80 && dt < 2000) {
+                    achState.tracker.fastScrollDone = true;
+                    saveAchState();
+                    evaluateAll(false);
+                }
+            }
+        }, { passive: true });
+
+        // 8. Click cùng 1 thẻ vũ khí 10 lần / 3 giây (ee_11)
+        const cardsGridEl = document.getElementById("cardsGrid");
+        if (cardsGridEl) {
+            let spamCardKey = "";
+            let spamTimes = [];
+            cardsGridEl.addEventListener("click", (e) => {
+                const card = e.target.closest(".weapon-card");
+                if (!card) return;
+                const key = card.dataset.filteredIdx || card.querySelector(".card-num")?.textContent || "card";
+                const now = Date.now();
+                if (key !== spamCardKey) { spamCardKey = key; spamTimes = []; }
+                spamTimes = spamTimes.filter((t) => now - t < 3000);
+                spamTimes.push(now);
+                if (spamTimes.length >= 10 && !achState.tracker.cardSpam10) {
+                    achState.tracker.cardSpam10 = true;
+                    saveAchState();
+                    evaluateAll(false);
+                }
+            }, true);
+        }
+
+        // 9. Theo dõi mở Hồ Sơ Vũ Khí: UMP ×3 (ee_03), 4 súng / 5s (ee_15), Melee (ee_23) & Energy (ee_28)
+        let recentOpenLog = [];
+        document.addEventListener("elmo:weapon-open", (ev) => {
+            const w = ev && ev.detail;
+            if (!w) return;
+            const tr = achState.tracker;
+            const wid = Number(w.id);
+            const txt = `${w.display_title || ""} ${w.raw_heading || ""}`.toLowerCase();
+            if (wid === 280 || /\bump(?:45|9|40|\b)/i.test(txt)) {
+                tr.umpClicks = (tr.umpClicks || 0) + 1;
+                if (tr.umpClicks === 3) {
+                    notify("💸 Leva (UMP45): 'Xem hồ sơ UMP 3 lần rồi nhé Chỉ huy — phí bảo kê 5.000 Caps tính vào sổ nợ tàu Elmo!'");
+                }
+            }
+            if (w.category === "melee" && wid > 0) pushUnique(tr.viewedMeleeIds, wid);
+            if (w.category === "energy" && wid > 0) pushUnique(tr.viewedEnergyIds, wid);
+            const now = Date.now();
+            recentOpenLog = recentOpenLog.filter((item) => now - item.t < 5000);
+            if (!recentOpenLog.some((item) => item.id === wid)) recentOpenLog.push({ id: wid, t: now });
+            if (recentOpenLog.length >= 4 && !tr.rapid4Weapons) {
+                tr.rapid4Weapons = true;
+            }
+            saveAchState();
+            evaluateAll(false);
+        });
+
+        // 10. Theo dõi Xưởng Chế Tạo Hạng Nặng (ee_32) & công thức 404/404/404/230 (ee_31)
+        document.addEventListener("elmo:prod-start", (ev) => {
+            const d = ev && ev.detail;
+            if (!d) return;
+            if (d.isHeavy) achState.tracker.heavyProdCount = (achState.tracker.heavyProdCount || 0) + 1;
+            if (d.mp === 404 && d.am === 404 && d.ra === 404 && d.pa === 230) achState.tracker.prod404Done = true;
+            saveAchState();
+            evaluateAll(false);
+        });
+
+        // 11. Theo dõi tương tác trong #detailModal (Chibi ee_29 & đổi ảnh Mod ee_30), Squad 4x4 (ee_38, ee_39), và [VI/EN] (ee_40)
+        const detMod = document.getElementById("detailModal");
+        if (detMod) {
+            detMod.addEventListener("click", (e) => {
+                if (e.target.closest("[data-banter-speaker]") || e.target.closest("[data-open-speaker-dossier]")) {
+                    achState.tracker.chibiDetailClicks = (achState.tracker.chibiDetailClicks || 0) + 1;
+                    saveAchState();
+                    evaluateAll(false);
+                } else if (e.target.closest(".switch-btn")) {
+                    achState.tracker.modSwitchClicks = (achState.tracker.modSwitchClicks || 0) + 1;
+                    saveAchState();
+                    evaluateAll(false);
+                }
+            });
+        }
+        const sqBoard = document.getElementById("squad3dBoard");
+        if (sqBoard) {
+            const countSqMove = () => {
+                achState.tracker.squadMoves = (achState.tracker.squadMoves || 0) + 1;
+                saveAchState();
+                evaluateAll(false);
+            };
+            sqBoard.addEventListener("drop", countSqMove);
+            sqBoard.addEventListener("click", (e) => {
+                if (e.target.closest(".squad-3d-cell")) countSqMove();
+            });
+        }
+        const sqBgEl = document.getElementById("squadBgPicker");
+        if (sqBgEl) {
+            sqBgEl.addEventListener("click", (e) => {
+                const btn = e.target.closest("[data-squad-bg]");
+                if (btn && btn.dataset.squadBg) {
+                    pushUnique(achState.tracker.squadBgs, btn.dataset.squadBg);
+                    saveAchState();
+                    evaluateAll(false);
+                }
+            });
+        }
+        const dollModEl = document.getElementById("dollModal");
+        if (dollModEl) {
+            dollModEl.addEventListener("click", (e) => {
+                if (e.target.closest("#dollModalQuoteLangBtn")) {
+                    achState.tracker.oathLangToggles = (achState.tracker.oathLangToggles || 0) + 1;
+                    saveAchState();
+                    evaluateAll(false);
+                }
+            });
+        }
     }
 
     function triggerDorothyFlash() {

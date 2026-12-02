@@ -11,6 +11,7 @@
     const tabStoryPill = document.getElementById("tabStoryPill");
 
     const storyCastStrip = document.getElementById("storyCastStrip");
+    const storyCastTitle = document.getElementById("storyCastTitle");
     const storyCastFilterSelect = document.getElementById("storyCastFilterSelect");
     const storyFilterStatus = document.getElementById("storyFilterStatus");
     const storyFilterText = document.getElementById("storyFilterText");
@@ -28,6 +29,9 @@
     const storyReaderBody = document.getElementById("storyReaderBody");
     const storyBackLobbyBtn = document.getElementById("storyBackLobbyBtn");
     const storyBackLobbyBtnFoot = document.getElementById("storyBackLobbyBtnFoot");
+    const storyCalmToggleBtn = document.getElementById("storyCalmToggleBtn");
+    const storyLineHeightBtn = document.getElementById("storyLineHeightBtn");
+    const storyResetScrollBtn = document.getElementById("storyResetScrollBtn");
     const storyFontDecBtn = document.getElementById("storyFontDecBtn");
     const storyFontIncBtn = document.getElementById("storyFontIncBtn");
     const storyFontVal = document.getElementById("storyFontVal");
@@ -36,12 +40,535 @@
     const storyPrevEpBtnFoot = document.getElementById("storyPrevEpBtnFoot");
     const storyNextEpBtnFoot = document.getElementById("storyNextEpBtnFoot");
 
+    const storyResumeBtn = document.getElementById("storyResumeBtn");
+    const storyResumeTitle = document.getElementById("storyResumeTitle");
+    const storyResumePct = document.getElementById("storyResumePct");
+    const storyLatestLnChip = document.getElementById("storyLatestLnChip");
+    const storyLatestGunChip = document.getElementById("storyLatestGunChip");
+    const storyLatestMeleeChip = document.getElementById("storyLatestMeleeChip");
+
+    const storyAmmoToc = document.getElementById("storyAmmoToc");
+    const storyAmmoFab = document.getElementById("storyAmmoFab");
+    const storyAmmoBackdrop = document.getElementById("storyAmmoBackdrop");
+    const storyAmmoSheet = document.getElementById("storyAmmoSheet");
+    const storyAmmoSheetTitle = document.getElementById("storyAmmoSheetTitle");
+    const storyAmmoSheetList = document.getElementById("storyAmmoSheetList");
+    const storyAmmoSheetCloseBtn = document.getElementById("storyAmmoSheetCloseBtn");
+    const storyViewEl = document.getElementById("storyView");
+
+    // Đưa các overlay position:fixed ra trực tiếp dưới <body> tránh bị .shell kẹp!
+    [storyAmmoToc, storyAmmoFab, storyAmmoBackdrop, storyAmmoSheet].forEach((el) => {
+        if (el && el.parentElement !== document.body) {
+            document.body.appendChild(el);
+        }
+    });
+
     const FONT_KEY = "elmo_story_fontsize_v1";
+    const CALM_KEY = "elmo_reader_calm_v1";
+    const LH_KEY = "elmo_reader_lh_v1";
+    const PROG_KEY = "elmo_reader_progress_v1";
+    const LH_STEPS = [1.65, 1.85, 2.05];
+
     let storyFontSize = 16;
     try {
         const savedFs = parseInt(localStorage.getItem(FONT_KEY) || "16", 10);
         if (!Number.isNaN(savedFs) && savedFs >= 13 && savedFs <= 21) storyFontSize = savedFs;
     } catch (_) {}
+
+    // === BỘ LÕI DÙNG CHUNG CHO CẢ CHÍNH TRUYỆN LN & GUN/MELEE FACT (window.__elmoReaderCore) ===
+    const readerCore = (function initReaderCore() {
+        let calmMode = false;
+        let lineHeight = 1.85;
+        let progressStore = { items: {}, lastKey: "" };
+        let activeCtx = null; // { kind: "ln"|"story", id, code, title, bodyEl, theme }
+        let saveDebounceTimer = null;
+        let rafPending = false;
+        let npcProfilesMap = {};
+        let loreCompiled = null; // { regex, byLower }
+
+        const progressBarEl = document.getElementById("lnScrollProgressBar");
+        const progressFillEl = document.getElementById("lnScrollProgressFill");
+        const loreBackdropEl = document.getElementById("elmoLoreBackdrop");
+        const lorePopoverEl = document.getElementById("elmoLorePopover");
+
+        [progressBarEl, loreBackdropEl, lorePopoverEl].forEach((el) => {
+            if (el && el.parentElement !== document.body) document.body.appendChild(el);
+        });
+
+        try {
+            calmMode = localStorage.getItem(CALM_KEY) === "1";
+            const savedLh = parseFloat(localStorage.getItem(LH_KEY) || "1.85");
+            if (LH_STEPS.includes(savedLh)) lineHeight = savedLh;
+            const rawProg = JSON.parse(localStorage.getItem(PROG_KEY) || "null");
+            if (rawProg && typeof rawProg === "object") {
+                progressStore = {
+                    items: (rawProg.items && typeof rawProg.items === "object") ? rawProg.items : {},
+                    lastKey: typeof rawProg.lastKey === "string" ? rawProg.lastKey : "",
+                };
+            }
+        } catch (_) {}
+
+        function persistProgress() {
+            try { localStorage.setItem(PROG_KEY, JSON.stringify(progressStore)); } catch (_) {}
+        }
+
+        function syncCalmUi() {
+            document.body.classList.toggle("reader-calm-mode", calmMode);
+            document.querySelectorAll(".reader-calm-btn").forEach((btn) => {
+                btn.classList.toggle("active", calmMode);
+                btn.setAttribute("aria-pressed", calmMode ? "true" : "false");
+                btn.textContent = calmMode ? "☕ Đọc Tĩnh: BẬT" : "☕ Đọc Tĩnh";
+            });
+        }
+
+        function syncLineHeightUi() {
+            const lhStr = String(lineHeight);
+            if (storyShell) storyShell.style.setProperty("--reader-lh", lhStr);
+            document.documentElement.style.setProperty("--reader-lh", lhStr);
+            document.querySelectorAll(".reader-lh-btn").forEach((btn) => {
+                btn.textContent = `↕ ${lhStr}`;
+            });
+        }
+
+        function toggleCalm() {
+            calmMode = !calmMode;
+            try { localStorage.setItem(CALM_KEY, calmMode ? "1" : "0"); } catch (_) {}
+            syncCalmUi();
+            if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+            if (typeof window.__elmoShowToast === "function") {
+                window.__elmoShowToast(calmMode
+                    ? "☕ Đã bật Đọc Tĩnh Café Zucchero — tắt nền mờ & dịu ấm mắt!"
+                    : "✨ Đã tắt chế độ Đọc Tĩnh — khôi phục giao diện tiêu chuẩn.");
+            }
+        }
+
+        function cycleLineHeight() {
+            const idx = LH_STEPS.indexOf(lineHeight);
+            lineHeight = LH_STEPS[(idx + 1) % LH_STEPS.length];
+            try { localStorage.setItem(LH_KEY, String(lineHeight)); } catch (_) {}
+            syncLineHeightUi();
+            if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+        }
+
+        function computeBodyScrollPct(bodyEl) {
+            if (!bodyEl) return 0;
+            const rect = bodyEl.getBoundingClientRect();
+            const totalScrollable = Math.max(1, bodyEl.offsetHeight - window.innerHeight * 0.65);
+            const passed = Math.max(0, -rect.top + window.innerHeight * 0.15);
+            return Math.max(0, Math.min(100, Math.round((passed / totalScrollable) * 100)));
+        }
+
+        function isContextVisible(ctx) {
+            if (!ctx || !ctx.bodyEl) return false;
+            if (!storyViewEl || storyViewEl.classList.contains("hidden")) return false;
+            if (ctx.kind === "ln") {
+                const lnView = document.getElementById("lnReaderView");
+                return Boolean(storyMainLnArea && storyMainLnArea.style.display !== "none" && lnView && !lnView.classList.contains("hidden"));
+            }
+            return Boolean(storyReaderView && !storyReaderView.classList.contains("hidden"));
+        }
+
+        function updateProgressBarNow() {
+            if (!progressBarEl || !progressFillEl) return;
+            if (!isContextVisible(activeCtx)) {
+                progressBarEl.classList.remove("visible");
+                progressFillEl.style.width = "0%";
+                return;
+            }
+            const theme = activeCtx.theme === "pipboy" ? "pipboy" : "elmo";
+            progressBarEl.classList.toggle("theme-pipboy", theme === "pipboy");
+            progressBarEl.classList.toggle("theme-elmo", theme !== "pipboy");
+            progressBarEl.classList.add("visible");
+            const pct = computeBodyScrollPct(activeCtx.bodyEl);
+            progressFillEl.style.width = `${pct}%`;
+
+            // Debounce 400ms lưu tiến độ % và scrollY vào localStorage
+            if (saveDebounceTimer) clearTimeout(saveDebounceTimer);
+            const snapCtx = activeCtx;
+            const snapY = Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0));
+            saveDebounceTimer = setTimeout(() => {
+                if (!snapCtx || !snapCtx.id) return;
+                const k = `${snapCtx.kind}:${snapCtx.id}`;
+                progressStore.items[k] = {
+                    kind: snapCtx.kind,
+                    id: snapCtx.id,
+                    code: snapCtx.code || snapCtx.id,
+                    title: snapCtx.title || "",
+                    pct: computeBodyScrollPct(snapCtx.bodyEl),
+                    scrollY: snapY,
+                    updatedAt: Date.now(),
+                };
+                progressStore.lastKey = k;
+                persistProgress();
+                if (typeof window.__elmoRefreshResumeStrip === "function") {
+                    window.__elmoRefreshResumeStrip();
+                }
+            }, 400);
+        }
+
+        window.addEventListener("scroll", () => {
+            if (rafPending) return;
+            rafPending = true;
+            requestAnimationFrame(() => {
+                rafPending = false;
+                updateProgressBarNow();
+            });
+        }, { passive: true });
+
+        function setActiveReader(ctx) {
+            activeCtx = ctx || null;
+            if (activeCtx && activeCtx.id) {
+                const k = `${activeCtx.kind}:${activeCtx.id}`;
+                const prev = progressStore.items[k] || {};
+                progressStore.items[k] = {
+                    kind: activeCtx.kind,
+                    id: activeCtx.id,
+                    code: activeCtx.code || activeCtx.id,
+                    title: activeCtx.title || "",
+                    pct: typeof prev.pct === "number" ? prev.pct : 0,
+                    scrollY: typeof prev.scrollY === "number" ? prev.scrollY : 0,
+                    updatedAt: Date.now(),
+                };
+                progressStore.lastKey = k;
+                persistProgress();
+                if (typeof window.__elmoRefreshResumeStrip === "function") {
+                    window.__elmoRefreshResumeStrip();
+                }
+            }
+            updateProgressBarNow();
+        }
+
+        function clearActiveReader(kindFilter) {
+            if (kindFilter && activeCtx && activeCtx.kind !== kindFilter) return;
+            activeCtx = null;
+            if (saveDebounceTimer) { clearTimeout(saveDebounceTimer); saveDebounceTimer = null; }
+            updateProgressBarNow();
+        }
+
+        function getProgress(kind, id) {
+            if (!kind || !id) return null;
+            return progressStore.items[`${kind}:${id}`] || null;
+        }
+
+        function getLastRead() {
+            if (progressStore.lastKey && progressStore.items[progressStore.lastKey]) {
+                return progressStore.items[progressStore.lastKey];
+            }
+            const vals = Object.values(progressStore.items || {});
+            if (!vals.length) return null;
+            vals.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            return vals[0] || null;
+        }
+
+        function resetCurrentScroll(topBarEl) {
+            if (activeCtx && activeCtx.id) {
+                const k = `${activeCtx.kind}:${activeCtx.id}`;
+                if (progressStore.items[k]) {
+                    progressStore.items[k].scrollY = 0;
+                    progressStore.items[k].pct = 0;
+                    progressStore.items[k].updatedAt = Date.now();
+                    persistProgress();
+                }
+            }
+            if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+            if (topBarEl) topBarEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            else window.scrollTo({ top: 0, behavior: "smooth" });
+            setTimeout(updateProgressBarNow, 180);
+            if (typeof window.__elmoRefreshResumeStrip === "function") window.__elmoRefreshResumeStrip();
+        }
+
+        function restoreScroll(kind, id, fallbackBarEl) {
+            const saved = getProgress(kind, id);
+            requestAnimationFrame(() => {
+                if (saved && saved.scrollY > 140 && (saved.pct || 0) < 98) {
+                    setTimeout(() => {
+                        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+                        const targetY = Math.min(saved.scrollY, maxY);
+                        window.scrollTo({ top: targetY, behavior: "smooth" });
+                        updateProgressBarNow();
+                        if (typeof window.__elmoShowToast === "function") {
+                            window.__elmoShowToast(`📖 Tiếp tục từ vị trí cũ (~${saved.pct || 0}%) — bấm ↺ Về đầu để đọc lại`);
+                        }
+                    }, 90);
+                } else {
+                    if (fallbackBarEl) fallbackBarEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                    else window.scrollTo({ top: 0, behavior: "smooth" });
+                    updateProgressBarNow();
+                }
+            });
+        }
+
+        // === SMART LORE DICTIONARY & INLINE POPOVER ===
+        const GENERIC_SKIP = new Set([
+            "rifle", "pistol", "shotgun", "sniper", "smg", "lmg", "gun", "knife", "sword", "blade",
+            "cannon", "carbine", "revolver", "launcher", "combat", "assault", "hunting", "service",
+            "tactical", "heavy", "light", "custom", "classic", "standard", "compact", "laser", "plasma",
+            "pipe", "submachine", "machine", "melee", "weapon", "model", "mark", "type", "fallout",
+            "power", "super", "auto", "semi", "bolt", "pump", "lever", "double", "single", "short",
+            "long", "mini", "micro", "mega", "ultra", "guard", "steel", "iron", "knife", "club",
+        ]);
+
+        function escapeRegex(s) {
+            return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        }
+
+        function buildLoreCompiled() {
+            const byLower = new Map();
+            const addTerm = (term, entry) => {
+                const clean = String(term || "").trim();
+                if (clean.length < 4 || clean.length > 44) return;
+                const low = clean.toLowerCase();
+                if (GENERIC_SKIP.has(low)) return;
+                if (/^\d+$/.test(low)) return;
+                if (!byLower.has(low)) byLower.set(low, entry);
+            };
+
+            // 1. NPC Fallout 4 từ ln_index.json
+            Object.keys(npcProfilesMap || {}).forEach((k) => {
+                const prof = npcProfilesMap[k];
+                if (!prof || !prof.name) return;
+                const entry = {
+                    uid: `npc:${k}`,
+                    kind: "npc",
+                    id: k,
+                    title: prof.name,
+                    kicker: prof.faction || prof.role || "COMMONWEALTH NPC",
+                    img: (prof.avatar_exists && prof.avatar) ? prof.avatar : "",
+                    desc: prof.bio || prof.role || "Hồ sơ nhân vật Commonwealth.",
+                };
+                const baseName = String(prof.name).replace(/\s*\([^)]*\)/g, "").trim();
+                addTerm(baseName, entry);
+                if (baseName.includes(" ")) {
+                    const parts = baseName.split(/\s+/);
+                    const last = parts[parts.length - 1];
+                    const first = parts[0];
+                    if (last.length >= 5 && !["deathclaw", "raider", "synth", "knight", "paladin", "scribe", "doctor", "elder", "general"].includes(last.toLowerCase())) {
+                        addTerm(last, entry);
+                    }
+                    if (first.length >= 5 && !["paladin", "scribe", "knight", "doctor", "elder", "honest", "trashcan", "colonel", "captain", "overseer", "institute"].includes(first.toLowerCase())) {
+                        addTerm(first, entry);
+                    }
+                }
+            });
+
+            // 2. Vũ khí chủ chốt từ WEAPONS
+            const weapons = typeof window.__elmoGetWeaponsList === "function" ? (window.__elmoGetWeaponsList() || []) : [];
+            weapons.forEach((w) => {
+                if (!w || !w.id) return;
+                const entry = {
+                    uid: `w:${w.id}`,
+                    kind: "weapon",
+                    id: String(w.id),
+                    title: w.display_title || w.weapon_search_name || `Khí tài #${w.id}`,
+                    kicker: `#${String(w.id).padStart(3, "0")} · ${w.category_label || "KHÍ TÀI"}${w.tdoll_name ? ` · ${w.tdoll_name}` : ""}`,
+                    img: w.weapon_image_url || w.mod_cover_image_url || "",
+                    desc: w.specs_excerpt || "Mở hồ sơ đầy đủ để xem thông số kỹ thuật và bình luận tại xưởng Elmo.",
+                };
+                const rawCandidates = [
+                    w.weapon_search_name,
+                    String(w.display_title || "").split(/[—–|(]/)[0],
+                ];
+                rawCandidates.forEach((cand) => {
+                    const c = String(cand || "").replace(/^#?\d+\s*[\.\-:–—]?\s*/, "").trim();
+                    if (!c) return;
+                    addTerm(c, entry);
+                    // Hỗ trợ tên mã súng nổi bật (ví dụ HK416, UMP45, M4A1, OTs-14, AK-12, SPAS-12, MG42...)
+                    const codeM = c.match(/\b([A-Z]{1,4}[-\s]?\d{2,4}[A-Z0-9-]*)\b/);
+                    if (codeM && codeM[1].length >= 4) addTerm(codeM[1], entry);
+                });
+            });
+
+            const terms = Array.from(byLower.keys()).sort((a, b) => b.length - a.length);
+            if (!terms.length) return { regex: null, byLower };
+            const regex = new RegExp(`(${terms.map(escapeRegex).join("|")})`, "gi");
+            return { regex, byLower };
+        }
+
+        function setNpcProfiles(mapObj) {
+            if (mapObj && typeof mapObj === "object") {
+                npcProfilesMap = mapObj;
+                loreCompiled = null; // Rebuild lại từ điển khi có NPC profiles
+            }
+        }
+
+        function isWordChar(ch) {
+            return Boolean(ch && /[A-Za-z0-9À-ỹ_]/.test(ch));
+        }
+
+        function injectLoreLinks(htmlStr, maxPerPara = 3) {
+            if (!htmlStr || typeof htmlStr !== "string") return htmlStr || "";
+            if (!loreCompiled) loreCompiled = buildLoreCompiled();
+            if (!loreCompiled || !loreCompiled.regex) return htmlStr;
+
+            const parts = htmlStr.split(/(<[^>]+>)/g);
+            let skipDepth = 0;
+            const seenInPara = new Set();
+            let linkCount = 0;
+
+            for (let i = 0; i < parts.length; i++) {
+                const seg = parts[i];
+                if (!seg) continue;
+                if (seg[0] === "<" && seg[seg.length - 1] === ">") {
+                    const mTag = seg.match(/^<\s*(\/?)\s*([a-z0-9]+)/i);
+                    if (mTag) {
+                        const isClose = mTag[1] === "/";
+                        const tag = mTag[2].toLowerCase();
+                        if (tag === "a" || tag === "button" || tag === "script" || tag === "style" || tag === "code") {
+                            skipDepth = isClose ? Math.max(0, skipDepth - 1) : (skipDepth + 1);
+                        }
+                    }
+                    continue;
+                }
+                if (skipDepth > 0 || linkCount >= maxPerPara) continue;
+
+                loreCompiled.regex.lastIndex = 0;
+                parts[i] = seg.replace(loreCompiled.regex, (matched, _g1, offset, fullStr) => {
+                    if (linkCount >= maxPerPara) return matched;
+                    const beforeCh = offset > 0 ? fullStr[offset - 1] : "";
+                    const afterCh = (offset + matched.length) < fullStr.length ? fullStr[offset + matched.length] : "";
+                    if (isWordChar(beforeCh) || isWordChar(afterCh)) return matched;
+                    const entry = loreCompiled.byLower.get(matched.toLowerCase());
+                    if (!entry || seenInPara.has(entry.uid)) return matched;
+                    seenInPara.add(entry.uid);
+                    linkCount += 1;
+                    return `<button type="button" class="lore-link" data-lore-kind="${entry.kind}" data-lore-id="${esc(entry.id)}" title="Xem nhanh hồ sơ ${esc(entry.title)}">${matched}</button>`;
+                });
+            }
+            return parts.join("");
+        }
+
+        function closeLorePopover() {
+            if (lorePopoverEl) lorePopoverEl.classList.remove("open");
+            if (loreBackdropEl) loreBackdropEl.classList.remove("open");
+        }
+
+        function openLorePopover(anchorBtn) {
+            if (!lorePopoverEl || !anchorBtn) return;
+            const kind = anchorBtn.dataset.loreKind || "";
+            const id = anchorBtn.dataset.loreId || "";
+            let entry = null;
+            if (kind === "weapon") {
+                const list = typeof window.__elmoGetWeaponsList === "function" ? (window.__elmoGetWeaponsList() || []) : [];
+                const w = list.find((x) => String(x.id) === String(id));
+                if (w) {
+                    entry = {
+                        kind: "weapon",
+                        id: String(w.id),
+                        title: w.display_title || w.weapon_search_name || `Khí tài #${w.id}`,
+                        kicker: `#${String(w.id).padStart(3, "0")} · ${w.category_label || "KHÍ TÀI"}${w.tdoll_name ? ` · ${w.tdoll_name}` : ""}`,
+                        img: w.weapon_image_url || w.mod_cover_image_url || "",
+                        desc: w.specs_excerpt || "Bấm Mở Hồ Sơ Đầy Đủ để xem chi tiết thông số & đối thoại xưởng Elmo.",
+                    };
+                }
+            } else if (kind === "npc") {
+                const prof = npcProfilesMap[id];
+                if (prof) {
+                    entry = {
+                        kind: "npc",
+                        id,
+                        title: prof.name || id,
+                        kicker: prof.faction || prof.role || "COMMONWEALTH NPC",
+                        img: (prof.avatar_exists && prof.avatar) ? prof.avatar : "",
+                        desc: prof.bio || prof.role || "Hồ sơ nhân vật Fallout 4 Commonwealth.",
+                    };
+                }
+            }
+            if (!entry) return;
+
+            lorePopoverEl.classList.toggle("kind-npc", entry.kind === "npc");
+            const imgHtml = entry.img
+                ? `<img src="${esc(entry.img)}" alt="${esc(entry.title)}" decoding="async" referrerpolicy="no-referrer">`
+                : `<span style="font-family:var(--font-mono); font-size:12px; color:#fbbf24;">${esc(entry.title.slice(0, 2).toUpperCase())}</span>`;
+
+            lorePopoverEl.innerHTML = `
+                <div class="lore-pop-top">
+                    <div class="lore-pop-thumb">${imgHtml}</div>
+                    <div class="lore-pop-meta">
+                        <span class="lore-pop-kicker">${esc(entry.kicker)}</span>
+                        <span class="lore-pop-title">${esc(entry.title)}</span>
+                    </div>
+                    <button type="button" class="lore-pop-close" id="lorePopCloseBtn" title="Đóng">&times;</button>
+                </div>
+                <p class="lore-pop-desc">${esc(entry.desc)}</p>
+                <div class="lore-pop-foot">
+                    <button type="button" class="lore-pop-open-btn" data-lore-full-kind="${esc(entry.kind)}" data-lore-full-id="${esc(entry.id)}">↗ Mở Hồ Sơ Đầy Đủ</button>
+                </div>
+            `;
+
+            lorePopoverEl.classList.add("open");
+            const isMobile = window.innerWidth <= 768;
+            if (isMobile) {
+                if (loreBackdropEl) loreBackdropEl.classList.add("open");
+            } else {
+                if (loreBackdropEl) loreBackdropEl.classList.remove("open");
+                const rect = anchorBtn.getBoundingClientRect();
+                const popW = Math.min(330, window.innerWidth - 24);
+                const popH = lorePopoverEl.offsetHeight || 168;
+                let left = rect.left + rect.width / 2 - popW / 2;
+                left = Math.max(12, Math.min(window.innerWidth - popW - 12, left));
+                let top = rect.bottom + 8;
+                if (top + popH > window.innerHeight - 12) {
+                    top = Math.max(12, rect.top - popH - 8);
+                }
+                lorePopoverEl.style.left = `${Math.round(left)}px`;
+                lorePopoverEl.style.top = `${Math.round(top)}px`;
+            }
+            if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+        }
+
+        if (loreBackdropEl) loreBackdropEl.addEventListener("click", closeLorePopover);
+        if (lorePopoverEl) {
+            lorePopoverEl.addEventListener("click", (e) => {
+                if (e.target.closest("#lorePopCloseBtn")) {
+                    closeLorePopover();
+                    return;
+                }
+                const openBtn = e.target.closest("[data-lore-full-kind]");
+                if (openBtn) {
+                    const k = openBtn.dataset.loreFullKind;
+                    const tid = openBtn.dataset.loreFullId;
+                    closeLorePopover();
+                    if (k === "weapon" && typeof window.__elmoOpenWeaponById === "function") {
+                        window.__elmoOpenWeaponById(Number(tid), true, true);
+                    } else if (k === "npc" && typeof window.__elmoOpenNpcModal === "function") {
+                        window.__elmoOpenNpcModal(tid);
+                    }
+                }
+            });
+        }
+        document.addEventListener("click", (e) => {
+            if (!lorePopoverEl || !lorePopoverEl.classList.contains("open")) return;
+            if (e.target.closest("#elmoLorePopover") || e.target.closest(".lore-link")) return;
+            closeLorePopover();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && lorePopoverEl && lorePopoverEl.classList.contains("open")) {
+                closeLorePopover();
+            }
+        });
+
+        syncCalmUi();
+        syncLineHeightUi();
+
+        return {
+            toggleCalm,
+            cycleLineHeight,
+            syncCalmUi,
+            syncLineHeightUi,
+            setActiveReader,
+            clearActiveReader,
+            updateProgressBarNow,
+            getProgress,
+            getLastRead,
+            resetCurrentScroll,
+            restoreScroll,
+            setNpcProfiles,
+            injectLoreLinks,
+            openLorePopover,
+            closeLorePopover,
+        };
+    })();
+    window.__elmoReaderCore = readerCore;
 
     let storyIndexData = null;
     const episodeCache = {};
@@ -50,6 +577,8 @@
     let filterCastKey = "";
     let searchQuery = "";
     let activeEpisodeId = "";
+    let activeMicSpeaker = "";
+    let ammoObserver = null;
     let storyLoaded = false;
 
     // Hook nạp động từng tập rời (ep_01.js .. ep_37.js + EX) — chạy mượt toàn bộ tập cả offline file:// lẫn online!
@@ -123,22 +652,28 @@
         }
     }
 
+    let storyIndexPromise = null;
     async function loadStoryIndex() {
         if (storyIndexData) return storyIndexData;
-        try {
-            const resp = await fetch("assets/story/story_index.json", { cache: "no-cache" });
-            if (resp.ok) {
-                storyIndexData = await resp.json();
+        if (storyIndexPromise) return storyIndexPromise;
+        storyIndexPromise = (async () => {
+            try {
+                const resp = await fetch("assets/story/story_index.json", { cache: "no-cache" });
+                if (resp.ok) {
+                    storyIndexData = await resp.json();
+                    syncStoryCountsUI();
+                    return storyIndexData;
+                }
+            } catch (_) {}
+            if (window.__ELMO_STORY_FALLBACK && window.__ELMO_STORY_FALLBACK.index) {
+                storyIndexData = window.__ELMO_STORY_FALLBACK.index;
                 syncStoryCountsUI();
                 return storyIndexData;
             }
-        } catch (_) {}
-        if (window.__ELMO_STORY_FALLBACK && window.__ELMO_STORY_FALLBACK.index) {
-            storyIndexData = window.__ELMO_STORY_FALLBACK.index;
-            syncStoryCountsUI();
-            return storyIndexData;
-        }
-        return null;
+            storyIndexPromise = null;
+            return null;
+        })();
+        return storyIndexPromise;
     }
 
     // Tự đồng bộ pill đếm tập ngay khi trang vừa nạp (từ fallback index nhẹ)
@@ -214,12 +749,17 @@
     function renderCastStrip() {
         if (!storyIndexData || !storyCastStrip) return;
         const cast = storyIndexData.lobby_cast || [];
+        if (storyCastTitle) {
+            storyCastTitle.textContent = `Dàn Nhân Vật Tàu Elmo (${cast.length}) · Bấm bé Chibi để mở Hồ Sơ Nhân Vật`;
+        }
         storyCastStrip.innerHTML = cast.map((c, idx) => {
             const isFilt = c.key === filterCastKey;
             const delay = ((idx % 8) * 0.28).toFixed(2);
+            const aliasHint = (c.gfl1_name && c.gfl1_name.toLowerCase() !== String(c.name || "").toLowerCase()) ? ` (${c.gfl1_name})` : "";
+            const epCnt = (c.episodes || []).length;
             const tip = c.doll_id
-                ? `${c.name} — Bấm mở thẳng Hồ Sơ Nhân Vật`
-                : `${c.name} — Kỹ sư tàu MBV Elmo`;
+                ? `${c.name}${aliasHint} (${epCnt} tập) — Bấm mở thẳng Hồ Sơ Nhân Vật`
+                : `${c.name}${aliasHint} (${epCnt} tập) — Nhân sự hỗ trợ Tàu Elmo`;
             return `
                 <button type="button" class="story-chibi-pill ${isFilt ? "filtered" : ""}" data-cast-key="${esc(c.key)}" data-cast-doll-id="${esc(c.doll_id || "")}" title="${esc(tip)}">
                     <div class="story-chibi-ava">
@@ -277,16 +817,22 @@
                     }
                 } else {
                     const regS = storyIndexData.regular_seasons || 5;
+                    const meleeCnt = Number(storyIndexData.melee_episodes || 0);
                     storySeasonBanner.style.display = "flex";
                     storySeasonBanner.style.setProperty("--s-accent", "#fbbf24");
-                    if (storySeasonBannerTitle) storySeasonBannerTitle.textContent = `Toàn Bộ ${regS} Mùa Ngoại Truyện Elmo Gun Fact + ★ Tập EX`;
-                    if (storySeasonBannerMeta) storySeasonBannerMeta.textContent = `${allEps.length} tập · #1–#${storyIndexData.total_weapons || 291}`;
+                    if (storySeasonBannerTitle) {
+                        storySeasonBannerTitle.textContent = meleeCnt > 0
+                            ? `Toàn Bộ ${regS} Mùa Elmo Gun Fact + ⚔️ Melee Fact + ★ Tập EX`
+                            : `Toàn Bộ ${regS} Mùa Ngoại Truyện Elmo Gun Fact + ★ Tập EX`;
+                    }
+                    const dynW = storyIndexData.total_weapons || (window.__ELMO_PAYLOAD && window.__ELMO_PAYLOAD.weapons ? window.__ELMO_PAYLOAD.weapons.length : 0);
+                    if (storySeasonBannerMeta) storySeasonBannerMeta.textContent = `${allEps.length} tập · ${dynW} khí tài`;
                 }
             }
         }
 
         if (!shown.length) {
-            storyEpList.innerHTML = `<div class="empty-state"><h3>Không tìm thấy tập nào khớp điều kiện</h3><p>Hãy thử đổi từ khóa hoặc bấm "Xóa lọc" để xem lại toàn bộ 36 tập Elmo Gun Fact.</p></div>`;
+            storyEpList.innerHTML = `<div class="empty-state"><h3>Không tìm thấy tập nào khớp điều kiện</h3><p>Hãy thử đổi từ khóa hoặc bấm "Xóa lọc" để xem lại toàn bộ ${allEps.length} tập Elmo Gun Fact.</p></div>`;
             return;
         }
 
@@ -321,7 +867,7 @@
                         <div class="story-ep-bottom">
                             <div class="story-ep-cast-row">
                                 <div class="story-ep-chibis">${chibisHtml}</div>
-                                <span class="story-ep-stat-pill">${ep.weapon_count} khẩu súng &middot; ${ep.dialogue_count} đoạn thoại</span>
+                                <span class="story-ep-stat-pill">${ep.weapon_count} ${Number(ep.season) === 6 ? "món cận chiến" : "khẩu súng"} &middot; ${ep.dialogue_count} đoạn thoại</span>
                             </div>
                             <button type="button" class="story-read-cta" data-read-ep="${esc(ep.id)}">▶ ĐỌC TẬP</button>
                         </div>
@@ -331,27 +877,170 @@
         }).join("");
     }
 
+    // === DẢI "▶ ĐỌC TIẾP & MỚI NHẤT" ===
+    function getLatestEpisodesInfo() {
+        const eps = (storyIndexData && Array.isArray(storyIndexData.episodes)) ? storyIndexData.episodes : [];
+        const gunEps = eps.filter((e) => !e.is_ex && Number(e.season) !== 6 && Number(e.season) !== 99);
+        const meleeEps = eps.filter((e) => Number(e.season) === 6);
+        return {
+            latestGun: gunEps.length ? gunEps[gunEps.length - 1] : (eps[0] || null),
+            latestMelee: meleeEps.length ? meleeEps[meleeEps.length - 1] : null,
+        };
+    }
+
+    function renderResumeStrip() {
+        if (!storyResumeBtn || !storyResumeTitle || !storyResumePct) return;
+        const last = readerCore.getLastRead();
+        if (last && last.id) {
+            storyResumeBtn.dataset.resumeKind = last.kind || "story";
+            storyResumeBtn.dataset.resumeId = last.id;
+            const prefix = last.kind === "ln" ? "📖 Chính Truyện" : "🔧 Ngoại Truyện";
+            storyResumeTitle.textContent = `${prefix} · ${last.code || last.id}${last.title ? ` — ${last.title}` : ""}`;
+            storyResumePct.textContent = `${Math.max(0, Math.min(100, Number(last.pct || 0)))}%`;
+        } else {
+            const eps = (storyIndexData && Array.isArray(storyIndexData.episodes)) ? storyIndexData.episodes : [];
+            const firstEp = eps[0] || null;
+            storyResumeBtn.dataset.resumeKind = "story";
+            storyResumeBtn.dataset.resumeId = firstEp ? firstEp.id : "ep_01";
+            storyResumeTitle.textContent = firstEp ? `Bắt đầu: Tập ${firstEp.number} — ${firstEp.title}` : "Bắt đầu đọc Tập 1 — Elmo Gun Fact";
+            storyResumePct.textContent = "Mới";
+        }
+        const { latestGun, latestMelee } = getLatestEpisodesInfo();
+        if (storyLatestGunChip && latestGun) {
+            storyLatestGunChip.dataset.targetEp = latestGun.id;
+            storyLatestGunChip.textContent = `🔧 Gun Fact mới nhất (T.${latestGun.number})`;
+            storyLatestGunChip.title = `Mở ngay Tập ${latestGun.number}: ${latestGun.title}`;
+        }
+        if (storyLatestMeleeChip && latestMelee) {
+            storyLatestMeleeChip.dataset.targetEp = latestMelee.id;
+            storyLatestMeleeChip.textContent = `⚔️ Melee Fact mới nhất (${latestMelee.number})`;
+            storyLatestMeleeChip.title = `Mở ngay Tập ${latestMelee.number}: ${latestMelee.title}`;
+        }
+    }
+    window.__elmoRefreshResumeStrip = renderResumeStrip;
+
+    // === MỤC LỤC "BĂNG ĐẠN" (FLOATING AMMO-BELT TOC + MOBILE SHEET) ===
+    function closeAmmoSheet() {
+        if (storyAmmoSheet) storyAmmoSheet.classList.remove("open");
+        if (storyAmmoBackdrop) storyAmmoBackdrop.classList.remove("open");
+    }
+    function openAmmoSheet() {
+        if (storyAmmoSheet) storyAmmoSheet.classList.add("open");
+        if (storyAmmoBackdrop) storyAmmoBackdrop.classList.add("open");
+    }
+    function hideAmmoBeltToc() {
+        closeAmmoSheet();
+        if (ammoObserver) { ammoObserver.disconnect(); ammoObserver = null; }
+        if (storyAmmoToc) storyAmmoToc.classList.remove("visible");
+        if (storyAmmoFab) storyAmmoFab.classList.remove("visible");
+    }
+    function setActiveAmmoTocItem(anchorId) {
+        if (!anchorId) return;
+        [storyAmmoToc, storyAmmoSheetList].forEach((container) => {
+            if (!container) return;
+            container.querySelectorAll("[data-ammo-jump]").forEach((btn) => {
+                btn.classList.toggle("active", btn.dataset.ammoJump === anchorId);
+            });
+        });
+    }
+    function renderAmmoBeltToc(ammoList, isMelee) {
+        hideAmmoBeltToc();
+        if (!ammoList || !ammoList.length) return;
+        const icon = isMelee ? "⚔️" : "🔫";
+        const itemsHtml = ammoList.map((w, idx) => `
+            <button type="button" class="story-ammo-item ${idx === 0 ? "active" : ""}" data-ammo-jump="${esc(w.anchorId)}" title="${esc(w.title)}">
+                <span class="story-ammo-num">#${String(w.weapon_id).padStart(3, "0")}</span>
+                <span class="story-ammo-name">${esc(w.shortName)}</span>
+            </button>
+        `).join("");
+        if (storyAmmoToc) {
+            storyAmmoToc.innerHTML = `<div class="story-ammo-toc-hdr">${icon} BĂNG ĐẠN (${ammoList.length})</div>${itemsHtml}`;
+            storyAmmoToc.classList.add("visible");
+        }
+        if (storyAmmoFab) {
+            storyAmmoFab.textContent = `${icon} ${ammoList.length}`;
+            storyAmmoFab.classList.add("visible");
+        }
+        if (storyAmmoSheetTitle) {
+            storyAmmoSheetTitle.textContent = `${icon} BĂNG ĐẠN TẬP NÀY (${ammoList.length} KHÍ TÀI)`;
+        }
+        if (storyAmmoSheetList) {
+            storyAmmoSheetList.innerHTML = itemsHtml;
+        }
+        if (typeof IntersectionObserver !== "undefined") {
+            ammoObserver = new IntersectionObserver((entries) => {
+                const visible = entries.filter((en) => en.isIntersecting);
+                if (visible.length) {
+                    visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+                    setActiveAmmoTocItem(visible[0].target.id);
+                }
+            }, { rootMargin: "-14% 0px -68% 0px", threshold: 0.05 });
+            ammoList.forEach((w) => {
+                const el = document.getElementById(w.anchorId);
+                if (el) ammoObserver.observe(el);
+            });
+        }
+    }
+
+    function detectStoryProgressTheme(ep) {
+        if (!ep) return "elmo";
+        const weapons = typeof window.__elmoGetWeaponsList === "function" ? (window.__elmoGetWeaponsList() || []) : [];
+        const wids = Array.isArray(ep.weapon_ids) ? ep.weapon_ids.map(Number) : [];
+        if (wids.length && weapons.length) {
+            let foCnt = 0;
+            wids.forEach((wid) => {
+                const w = weapons.find((x) => Number(x.id) === wid);
+                if (w && ["fo1", "fo2", "fo3", "fnv"].includes(w.universe || "")) foCnt += 1;
+            });
+            if (foCnt * 2 >= wids.length) return "pipboy";
+        }
+        const metaTxt = `${ep.tag || ""} ${ep.title || ""} ${ep.summary || ""}`.toLowerCase();
+        if (/(fallout|commonwealth|wasteland|vault|pip-boy|nuka|super sledge|power fist|melee fact)/i.test(metaTxt)) {
+            return "pipboy";
+        }
+        return "elmo";
+    }
+
+    function applyMicHighlight(speakerKey) {
+        if (!storyReaderBody) return;
+        activeMicSpeaker = (activeMicSpeaker && activeMicSpeaker === speakerKey) ? "" : (speakerKey || "");
+        const hasFocus = Boolean(activeMicSpeaker);
+        storyReaderBody.classList.toggle("mic-focus-active", hasFocus);
+        storyReaderBody.querySelectorAll(".story-chat-card").forEach((card) => {
+            const match = hasFocus && card.dataset.speakerKey === activeMicSpeaker;
+            card.classList.toggle("mic-highlighted", match);
+        });
+        storyReaderBody.querySelectorAll("[data-mic-speaker]").forEach((btn) => {
+            const isAct = hasFocus && btn.dataset.micSpeaker === activeMicSpeaker;
+            btn.classList.toggle("active", isAct);
+            btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        const clearBtn = storyReaderBody.querySelector("[data-mic-clear]");
+        if (clearBtn) clearBtn.style.display = hasFocus ? "inline-flex" : "none";
+    }
+
     async function openEpisodeReader(epId) {
         if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
         const ep = await loadEpisodeJson(epId);
         if (!ep) {
             if (typeof window.__elmoShowToast === "function") {
-                window.__elmoShowToast("⚠️ Tập 04–36 tải rời qua fetch() để nhẹ trang — hãy mở trên GitHub Pages hoặc chạy server cục bộ (python -m http.server)!");
+                window.__elmoShowToast("⚠️ Các tập truyện tải rời qua fetch() để nhẹ trang — hãy mở trên GitHub Pages hoặc chạy server cục bộ (python -m http.server)!");
             }
             return;
         }
         activeEpisodeId = ep.id;
+        activeMicSpeaker = "";
         if (window.__elmoAch) window.__elmoAch.record("gunfact_read", ep.id);
         const allEps = (storyIndexData && storyIndexData.episodes) ? storyIndexData.episodes : [];
         const curIdx = allEps.findIndex((x) => x.id === ep.id);
         const prevEp = curIdx > 0 ? allEps[curIdx - 1] : null;
         const nextEp = curIdx >= 0 && curIdx < allEps.length - 1 ? allEps[curIdx + 1] : null;
 
+        const isEx = Boolean(ep.is_ex || ep.number === "EX");
+        const sPrefix = isEx ? "★ Tập EX" : `${ep.season_short ? `${ep.season_short} · ` : ""}Tập ${ep.number}`;
         if (storyReaderTopBar) storyReaderTopBar.style.setProperty("--ep-accent", ep.accent || "#ff6b2b");
         if (storyReaderBody) storyReaderBody.style.setProperty("--ep-accent", ep.accent || "#ff6b2b");
         if (storyReaderLabel) {
-            const isEx = Boolean(ep.is_ex || ep.number === "EX");
-            const sPrefix = isEx ? "★ Tập EX" : `${ep.season_short ? `${ep.season_short} · ` : ""}Tập ${ep.number}`;
             storyReaderLabel.textContent = `${sPrefix} — ${ep.title}`;
         }
 
@@ -369,16 +1058,18 @@
         });
 
         let turnIdx = 0;
+        const ammoList = [];
+        const speakersMap = new Map();
         const blocksHtml = (ep.blocks || []).map((b, bIdx) => {
             if (b.type === "scene") {
                 return `<h3 class="story-scene-div">${esc(b.title)}</h3>`;
             }
             if (b.type === "narration") {
-                const body = b.text_html || esc(b.text || "");
+                const body = readerCore.injectLoreLinks(b.text_html || esc(b.text || ""), 3);
                 return `<p class="story-narration">${body}</p>`;
             }
             if (b.type === "note") {
-                const body = b.text_html || esc(b.text || "");
+                const body = readerCore.injectLoreLinks(b.text_html || esc(b.text || ""), 2);
                 return `
                     <div class="story-note-card">
                         <div class="story-note-lbl">${esc(b.label || "GHI CHÚ")}</div>
@@ -388,12 +1079,15 @@
             }
             if (b.type === "weapon") {
                 const specId = `storySpec_${ep.id}_${bIdx}`;
+                const anchorId = `storyWeap_${ep.id}_${ammoList.length}`;
+                const shortName = String(b.title || `Khí tài #${b.weapon_id}`).split(/[—–(]/)[0].trim();
+                ammoList.push({ anchorId, weapon_id: b.weapon_id, title: b.title || shortName, shortName });
                 const specsHtml = (b.specs_html && b.specs_html.length)
                     ? b.specs_html.map((sp) => `<p>${sp}</p>`).join("")
                     : (b.specs || []).map((sp) => `<p>${esc(sp)}</p>`).join("");
                 const tdollChip = b.tdoll_name ? ` &middot; ${esc(b.tdoll_name)}${b.tdoll_version ? ` (${esc(b.tdoll_version)})` : ""}` : "";
                 return `
-                    <div class="story-weapon-card">
+                    <div class="story-weapon-card" id="${anchorId}">
                         <div class="story-weapon-head">
                             <div class="story-weapon-left">
                                 <div class="story-weapon-thumb">
@@ -416,6 +1110,18 @@
                 `;
             }
             if (b.type === "dialogue") {
+                const spKey = String(b.speaker_key || b.speaker_label || "").trim().toLowerCase();
+                if (spKey) {
+                    if (!speakersMap.has(spKey)) {
+                        speakersMap.set(spKey, {
+                            key: spKey,
+                            label: b.speaker_label || spKey,
+                            chibi_url: b.chibi_url || "",
+                            count: 0,
+                        });
+                    }
+                    speakersMap.get(spKey).count += 1;
+                }
                 const uni = b.universe || "gfl2";
                 const tagCls = uni === "nikke" ? "nikke" : (uni === "gfl1" ? "gfl1" : "gfl2");
                 const tagTxt = uni === "nikke" ? "NIKKE" : (b.speaker_key === "mayling shen" ? "Elmo Engineer" : (b.speaker_key === "persica" ? "16Lab" : (uni === "gfl1" ? "GFL1" : "GFL2")));
@@ -432,7 +1138,7 @@
                     ? b.lines_html.map((ln) => `<p>${ln}</p>`).join("")
                     : (b.lines || []).map((ln) => `<p>${esc(ln)}</p>`).join("");
                 return `
-                    <div class="chat-card story-chat-card" data-universe="${esc(uni)}">
+                    <div class="chat-card story-chat-card" data-universe="${esc(uni)}" data-speaker-key="${esc(spKey)}">
                         <div class="chibi-avatar-box greetable-chibi"
                              data-greet-target="${greetId}"
                              data-greet-speaker="${esc(b.speaker_key || "")}"
@@ -460,10 +1166,33 @@
             return "";
         }).join("");
 
+        const speakerList = Array.from(speakersMap.values());
+        const micStripHtml = speakerList.length ? `
+            <div class="story-mic-strip" id="storyMicStrip" role="region" aria-label="Bộ lọc Soi Mic nhân vật">
+                <span class="story-mic-lbl">🎙️ Soi Mic (${speakerList.length}):</span>
+                <div class="story-mic-avatars">
+                    ${speakerList.map((sp) => {
+                        const ava = sp.chibi_url
+                            ? `<img src="${esc(sp.chibi_url)}" alt="${esc(sp.label)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
+                            : esc((sp.label || "EL").slice(0, 2).toUpperCase());
+                        return `
+                            <button type="button" class="story-mic-chip" data-mic-speaker="${esc(sp.key)}" aria-pressed="false" title="Soi Mic: làm nổi bật mọi lời thoại của ${esc(sp.label)} (${sp.count} lượt)">
+                                <span class="story-mic-ava">${ava}</span>
+                                <span>${esc(sp.label)}</span>
+                                <span class="story-mic-cnt">×${sp.count}</span>
+                            </button>
+                        `;
+                    }).join("")}
+                </div>
+                <button type="button" class="g-mini-btn" data-mic-clear="1" style="display:none;" title="Tắt Soi Mic">&times; Tắt</button>
+            </div>
+        ` : "";
+
         const heroThemeCls = ep.title_theme ? `ep-theme-${esc(ep.title_theme)}` : "";
         const heroTitleInner = ep.title_html || esc(ep.title);
         const heroPrefix = (ep.is_ex || ep.number === "EX") ? "★ Tập EX" : `Tập ${esc(ep.number)}`;
 
+        storyReaderBody.classList.remove("mic-focus-active");
         storyReaderBody.innerHTML = `
             <div class="story-reader-hero">
                 <div class="story-reader-hero-bg" style="background-image:url('${esc(ep.cover_bg || "assets/story/covers/ep_01.jpg")}')"></div>
@@ -474,38 +1203,70 @@
                     <p style="margin:0; font-size:13.5px; color:#cbd5e1; line-height:1.58;">${esc(ep.summary)}</p>
                 </div>
             </div>
+            ${micStripHtml}
             ${blocksHtml}
         `;
 
         storyLobbyView.classList.add("hidden");
         storyReaderView.classList.remove("hidden");
-        requestAnimationFrame(() => {
-            if (storyReaderTopBar) {
-                storyReaderTopBar.scrollIntoView({ behavior: "smooth", block: "start" });
-            } else {
-                window.scrollTo({ top: 0, behavior: "smooth" });
-            }
+
+        renderAmmoBeltToc(ammoList, Number(ep.season) === 6);
+        readerCore.closeLorePopover();
+        readerCore.setActiveReader({
+            kind: "story",
+            id: ep.id,
+            code: sPrefix,
+            title: ep.title,
+            bodyEl: storyReaderBody,
+            theme: detectStoryProgressTheme(ep),
         });
+        readerCore.restoreScroll("story", ep.id, storyReaderTopBar);
         if (typeof window.__elmoPlaySfx === "function") window.__elmoPlaySfx("gfl2");
     }
 
     function backToStoryLobby() {
         if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
+        hideAmmoBeltToc();
+        readerCore.closeLorePopover();
+        readerCore.clearActiveReader("story");
         storyReaderView.classList.add("hidden");
         storyLobbyView.classList.remove("hidden");
+        renderResumeStrip();
         requestAnimationFrame(() => {
             if (storyShell) storyShell.scrollIntoView({ behavior: "smooth", block: "start" });
             else window.scrollTo({ top: 0, behavior: "smooth" });
         });
     }
 
-    // Series switcher (Ngoại Truyện Gun Fact <-> Chính Truyện Light Novel 3 Chương · 39 Hồi)
+    // Đóng gọn thanh tiến độ / Băng đạn / Popover khi chuyển rời khỏi Tab Truyện
+    document.querySelectorAll(".main-tab-btn").forEach((tbtn) => {
+        tbtn.addEventListener("click", () => {
+            if (tbtn.dataset.tab !== "story") {
+                hideAmmoBeltToc();
+                readerCore.closeLorePopover();
+                readerCore.updateProgressBarNow();
+            } else {
+                setTimeout(() => {
+                    readerCore.updateProgressBarNow();
+                    if (storyReaderView && !storyReaderView.classList.contains("hidden") && storyAmmoToc && storyAmmoToc.children.length > 1) {
+                        storyAmmoToc.classList.add("visible");
+                        if (storyAmmoFab) storyAmmoFab.classList.add("visible");
+                    }
+                }, 40);
+            }
+        });
+    });
+
+    // Series switcher (Ngoại Truyện Gun Fact <-> Chính Truyện Light Novel)
     storySeriesBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
             if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("tab");
             const s = btn.dataset.storySeries;
             storySeriesBtns.forEach((b) => b.classList.toggle("active", b === btn));
+            hideAmmoBeltToc();
+            readerCore.closeLorePopover();
             if (storyReaderView && !storyReaderView.classList.contains("hidden")) {
+                readerCore.clearActiveReader("story");
                 storyReaderView.classList.add("hidden");
                 storyLobbyView.classList.remove("hidden");
             }
@@ -515,9 +1276,61 @@
                 if (typeof window.__elmoOnLnSeriesActivated === "function") window.__elmoOnLnSeriesActivated();
             } else {
                 if (typeof window.__elmoOnLnSeriesDeactivated === "function") window.__elmoOnLnSeriesDeactivated();
+                renderResumeStrip();
             }
         });
     });
+
+    // Sự kiện Dải "▶ Đọc Tiếp & Mới Nhất"
+    if (storyResumeBtn) {
+        storyResumeBtn.addEventListener("click", () => {
+            const k = storyResumeBtn.dataset.resumeKind || "story";
+            const id = storyResumeBtn.dataset.resumeId || "ep_01";
+            if (k === "ln" && typeof window.__elmoOpenLnEpisode === "function") {
+                window.__elmoOpenLnEpisode(id, false);
+            } else {
+                openEpisodeReader(id);
+            }
+        });
+    }
+    if (storyLatestLnChip) {
+        storyLatestLnChip.addEventListener("click", () => {
+            if (typeof window.__elmoOpenLnEpisode === "function") {
+                window.__elmoOpenLnEpisode("", true);
+            }
+        });
+    }
+    if (storyLatestGunChip) {
+        storyLatestGunChip.addEventListener("click", () => {
+            const tid = storyLatestGunChip.dataset.targetEp || getLatestEpisodesInfo().latestGun?.id;
+            if (tid) openEpisodeReader(tid);
+        });
+    }
+    if (storyLatestMeleeChip) {
+        storyLatestMeleeChip.addEventListener("click", () => {
+            const tid = storyLatestMeleeChip.dataset.targetEp || getLatestEpisodesInfo().latestMelee?.id;
+            if (tid) openEpisodeReader(tid);
+        });
+    }
+
+    // Sự kiện Mục lục Băng Đạn (PC Rail + Mobile FAB & Sheet)
+    function handleAmmoJumpClick(e) {
+        const btn = e.target.closest("[data-ammo-jump]");
+        if (!btn) return;
+        const targetId = btn.dataset.ammoJump;
+        const el = document.getElementById(targetId);
+        closeAmmoSheet();
+        if (el) {
+            setActiveAmmoTocItem(targetId);
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+        }
+    }
+    if (storyAmmoToc) storyAmmoToc.addEventListener("click", handleAmmoJumpClick);
+    if (storyAmmoSheetList) storyAmmoSheetList.addEventListener("click", handleAmmoJumpClick);
+    if (storyAmmoFab) storyAmmoFab.addEventListener("click", openAmmoSheet);
+    if (storyAmmoBackdrop) storyAmmoBackdrop.addEventListener("click", closeAmmoSheet);
+    if (storyAmmoSheetCloseBtn) storyAmmoSheetCloseBtn.addEventListener("click", closeAmmoSheet);
 
     // Thanh chọn 5 Mùa
     if (storySeasonBar) {
@@ -613,6 +1426,9 @@
     // Reader controls, inline weapon spec toggles & dialogue Chibi Greeting interaction
     if (storyBackLobbyBtn) storyBackLobbyBtn.addEventListener("click", backToStoryLobby);
     if (storyBackLobbyBtnFoot) storyBackLobbyBtnFoot.addEventListener("click", backToStoryLobby);
+    if (storyCalmToggleBtn) storyCalmToggleBtn.addEventListener("click", () => readerCore.toggleCalm());
+    if (storyLineHeightBtn) storyLineHeightBtn.addEventListener("click", () => readerCore.cycleLineHeight());
+    if (storyResetScrollBtn) storyResetScrollBtn.addEventListener("click", () => readerCore.resetCurrentScroll(storyReaderTopBar));
     if (storyFontDecBtn) {
         storyFontDecBtn.addEventListener("click", () => {
             storyFontSize = Math.max(13, storyFontSize - 1);
@@ -667,6 +1483,24 @@
 
     if (storyReaderBody) {
         storyReaderBody.addEventListener("click", (e) => {
+            const loreBtn = e.target.closest(".lore-link");
+            if (loreBtn) {
+                e.stopPropagation();
+                readerCore.openLorePopover(loreBtn);
+                return;
+            }
+            const micClear = e.target.closest("[data-mic-clear]");
+            if (micClear) {
+                if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+                applyMicHighlight("");
+                return;
+            }
+            const micChip = e.target.closest("[data-mic-speaker]");
+            if (micChip) {
+                if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+                applyMicHighlight(micChip.dataset.micSpeaker);
+                return;
+            }
             const specBtn = e.target.closest("[data-toggle-spec]");
             if (specBtn) {
                 const target = document.getElementById(specBtn.dataset.toggleSpec);
@@ -722,18 +1556,37 @@
     }
 
     window.__elmoOnStoryTabActivated = async function () {
-        if (storyLoaded) return;
+        if (storyLoaded) {
+            renderResumeStrip();
+            return;
+        }
         storyLoaded = true;
         const idx = await loadStoryIndex();
         if (!idx) {
             storyEpList.innerHTML = `<div class="empty-state"><h3>Không nạp được mục lục Truyện</h3><p>Hãy kiểm tra thư mục <code>assets/story/</code> hoặc mở qua server cục bộ / GitHub Pages.</p></div>`;
             return;
         }
+        // Nạp nhẹ mục lục LN nền để cập nhật đúng nhãn "📖 LN mới nhất" + từ điển NPC cho Smart Lore Popover
+        if (typeof window.__elmoLoadLnIndex === "function") {
+            window.__elmoLoadLnIndex().then((lnIdx) => {
+                if (lnIdx && Array.isArray(lnIdx.episodes_order) && lnIdx.episodes_order.length && storyLatestLnChip) {
+                    const lastId = lnIdx.episodes_order[lnIdx.episodes_order.length - 1];
+                    let lastCode = lastId;
+                    for (const ch of (lnIdx.chapters || [])) {
+                        const hit = (ch.episodes || []).find((e) => e.id === lastId);
+                        if (hit) { lastCode = hit.code; break; }
+                    }
+                    storyLatestLnChip.textContent = `📖 LN mới nhất (${lastCode})`;
+                }
+            }).catch(() => {});
+        }
         populateFilterSelect();
         renderSeasonBar();
         renderCastStrip();
         renderEpisodeCards();
+        renderResumeStrip();
     };
+    window.__elmoOnStoryTabActivatedReal = window.__elmoOnStoryTabActivated;
 
     // Cầu nối Liên kết chéo từ Hồ sơ Vũ khí (#detailModal) -> Nhảy thẳng sang đúng Tập Ngoại Truyện Gun Fact!
     window.__elmoOpenGunFactEpisode = async function (epId) {
@@ -753,10 +1606,12 @@
                 renderSeasonBar();
                 renderCastStrip();
                 renderEpisodeCards();
+                renderResumeStrip();
             }
         }
         await openEpisodeReader(epId);
     };
+    window.__elmoOpenGunFactEpisodeReal = window.__elmoOpenGunFactEpisode;
 })();
 
 
@@ -770,6 +1625,7 @@
     const lnContinueBtn = document.getElementById("lnContinueBtn");
     const lnOpenMapBtn = document.getElementById("lnOpenMapBtn");
     const lnOpenStatusBtn = document.getElementById("lnOpenStatusBtn");
+    const lnTgmUnlockBtn = document.getElementById("lnTgmUnlockBtn");
     const lnChaptersList = document.getElementById("lnChaptersList");
 
     const lnReaderTopBar = document.getElementById("lnReaderTopBar");
@@ -779,6 +1635,9 @@
     const lnReaderMapBtn = document.getElementById("lnReaderMapBtn");
     const lnReaderStatusBtn = document.getElementById("lnReaderStatusBtn");
     const lnSceneBgmToggleBtn = document.getElementById("lnSceneBgmToggleBtn");
+    const lnCalmToggleBtn = document.getElementById("lnCalmToggleBtn");
+    const lnLineHeightBtn = document.getElementById("lnLineHeightBtn");
+    const lnResetScrollBtn = document.getElementById("lnResetScrollBtn");
     const lnBackLobbyBtn = document.getElementById("lnBackLobbyBtn");
     const lnBackLobbyBtnFoot = document.getElementById("lnBackLobbyBtnFoot");
     const lnFontDecBtn = document.getElementById("lnFontDecBtn");
@@ -824,8 +1683,15 @@
     const storyShell = document.getElementById("storyShell");
     const storyViewEl = document.getElementById("storyView");
 
-    // Đưa mọi Modal & thanh tiến độ cố định ra trực tiếp dưới <body> tránh bị .shell (backdrop-filter) kẹp position:fixed
-    [lnScrollProgressBar, lnMapModal, npcModal, lnStatusModal].forEach((el) => {
+    // Đưa mọi Modal, Popover & thanh tiến độ cố định ra trực tiếp dưới <body> tránh bị .shell (backdrop-filter) kẹp position:fixed
+    [
+        lnScrollProgressBar,
+        document.getElementById("elmoLoreBackdrop"),
+        document.getElementById("elmoLorePopover"),
+        lnMapModal,
+        npcModal,
+        lnStatusModal,
+    ].forEach((el) => {
         if (el && el.parentElement !== document.body) {
             document.body.appendChild(el);
         }
@@ -833,6 +1699,7 @@
 
     const LN_READ_KEY = "elmo_ln_read_v1";
     const LN_LAST_KEY = "elmo_ln_last_ep_v1";
+    const LN_TGM_KEY = "elmo_ln_tgm_v1";
     const LN_SCENE_BGM_KEY = "elmo_ln_scene_bgm_v1";
     const LN_MAP_MODE_KEY = "elmo_ln_map_mode_v1";
     const LN_MAP_COORDS_KEY = "elmo_ln_map_coords_v1";
@@ -848,20 +1715,22 @@
     let selectedMapNodeId = "vault111_hill";
     let mapVisualMode = "pipboy"; // "pipboy" | "original"
     let mapRegion = "commonwealth"; // "commonwealth" | "far_harbor" | "nuka_world"
-    let mapChapFilter = "all"; // "all" | "0" | "1" | "2"
+    let mapChapFilter = "all"; // "all" | "0" | "1" | "2" | "2.5" | "3"
     let mapZoom = 1.0;
     let mapCalibActive = false;
     let activeStatusCh = "0";
     let draggingPin = null;
-    const expandedChapters = { ch0: true, ch1: false, ch2: false };
+    const expandedChapters = { ch0: true, ch1: false, ch2: false, ch25: false, ch3: false };
 
     let readSet = new Set();
     let lastEpId = "";
+    let lnTgmUnlock = false;
     let sceneBgmEnabled = true;
     try {
         const rawRead = JSON.parse(localStorage.getItem(LN_READ_KEY) || "[]");
         if (Array.isArray(rawRead)) readSet = new Set(rawRead);
         lastEpId = localStorage.getItem(LN_LAST_KEY) || "";
+        lnTgmUnlock = localStorage.getItem(LN_TGM_KEY) === "1";
         const sb = localStorage.getItem(LN_SCENE_BGM_KEY);
         if (sb !== null) sceneBgmEnabled = sb === "1";
         const mm = localStorage.getItem(LN_MAP_MODE_KEY);
@@ -874,12 +1743,85 @@
             .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
+    function isLnSpoilerBypassOn() {
+        return Boolean(lnTgmUnlock || (typeof window.__elmoIsGodMode === "function" && window.__elmoIsGodMode()));
+    }
+    function isEpisodeUnlocked(epId) {
+        if (isLnSpoilerBypassOn()) return true;
+        const order = (lnIndexData && Array.isArray(lnIndexData.episodes_order)) ? lnIndexData.episodes_order : [];
+        if (!order.length) return epId === "ch0_01";
+        const idx = order.indexOf(epId);
+        if (idx <= 0) return true; // Hồi 0.1 luôn mở sẵn!
+        return readSet.has(epId) || readSet.has(order[idx - 1]);
+    }
+    function getPrevEpisodeCode(epId) {
+        const order = (lnIndexData && Array.isArray(lnIndexData.episodes_order)) ? lnIndexData.episodes_order : [];
+        const idx = order.indexOf(epId);
+        if (idx <= 0) return "Hồi 0.1";
+        const prev = findEpSummary(order[idx - 1]);
+        return prev ? prev.code : order[idx - 1];
+    }
+    function isChapterUnlocked(ch) {
+        if (!ch) return false;
+        if (isLnSpoilerBypassOn()) return true;
+        const eps = ch.episodes || [];
+        if (!eps.length) return true;
+        return isEpisodeUnlocked(eps[0].id);
+    }
+    function isChapterNumUnlocked(chNumStr) {
+        if (isLnSpoilerBypassOn()) return true;
+        if (!lnIndexData || !Array.isArray(lnIndexData.chapters)) return String(chNumStr) === "0";
+        const ch = lnIndexData.chapters.find((c) => String(c.num) === String(chNumStr));
+        return ch ? isChapterUnlocked(ch) : String(chNumStr) === "0";
+    }
+    function isMapNodeUnlocked(node) {
+        if (!node) return false;
+        if (isLnSpoilerBypassOn() || node.id === "red_zone" || node.order === 0) return true;
+        return (node.episodes || []).some((eid) => isEpisodeUnlocked(eid));
+    }
+    function syncLnTgmUi() {
+        if (!lnTgmUnlockBtn) return;
+        const on = isLnSpoilerBypassOn();
+        lnTgmUnlockBtn.classList.toggle("tgm-on", on);
+        lnTgmUnlockBtn.textContent = on ? "🔓 TGM: ĐÃ MỞ HẾT" : "🔓 Mở nhanh (TGM)";
+        lnTgmUnlockBtn.title = on
+            ? "Đang bật Mở khóa nhanh TGM (hiện toàn bộ 66 Hồi, 16 địa danh & 5 Chặng). Bấm để khôi phục khóa chống Spoiler!"
+            : "Công tắc Mở khóa nhanh (TGM / Đã đọc trước đó) — tạm gỡ khóa Spoiler Relic–Faraday";
+    }
+    syncLnTgmUi();
+
     function saveLnProgress() {
         try {
             localStorage.setItem(LN_READ_KEY, JSON.stringify(Array.from(readSet)));
             if (lastEpId) localStorage.setItem(LN_LAST_KEY, lastEpId);
+            localStorage.setItem(LN_TGM_KEY, lnTgmUnlock ? "1" : "0");
         } catch (_) {}
     }
+
+    // Bridge đồng bộ tiến độ đọc Chính Truyện & TGM vào Save Code ELMO1:...
+    window.__elmoExportLnState = function () {
+        return {
+            read: Array.from(readSet),
+            last: lastEpId || "",
+            tgm: Boolean(lnTgmUnlock),
+        };
+    };
+    window.__elmoImportLnState = function (obj) {
+        if (!obj || typeof obj !== "object") return;
+        if (Array.isArray(obj.read)) {
+            readSet = new Set(obj.read.map(String).filter(Boolean));
+        }
+        if (typeof obj.last === "string") lastEpId = obj.last;
+        if (typeof obj.tgm === "boolean") lnTgmUnlock = obj.tgm;
+        saveLnProgress();
+        syncLnTgmUi();
+        if (lnIndexData) {
+            renderLnLobby();
+            if (activeLnEp) populateQuickJumpSelect(activeLnEp.id);
+            if (lnMapModal && lnMapModal.classList.contains("open")) renderPipboyMap();
+            if (lnStatusModal && lnStatusModal.classList.contains("open")) renderElmoStatusModal(activeStatusCh);
+        }
+    };
 
     function saveCustomMapCoords() {
         if (!lnIndexData || !Array.isArray(lnIndexData.map_nodes)) return;
@@ -925,39 +1867,44 @@
     }
     syncSceneBgmToggleUi();
 
-    // Thanh tiến độ đọc dính đỉnh màn hình
+    // Thanh tiến độ đọc dùng chung qua window.__elmoReaderCore
     function updateScrollProgress() {
-        if (!lnScrollProgressBar || !lnScrollProgressFill) return;
-        const isStoryVisible = storyViewEl && !storyViewEl.classList.contains("hidden");
-        const isLnActive = lnArea && lnArea.style.display !== "none";
-        const isReaderOpen = lnReaderView && !lnReaderView.classList.contains("hidden") && Boolean(activeLnEp);
-        if (!isStoryVisible || !isLnActive || !isReaderOpen || !lnReaderBody) {
-            lnScrollProgressBar.classList.remove("visible");
-            lnScrollProgressFill.style.width = "0%";
-            return;
+        if (window.__elmoReaderCore && typeof window.__elmoReaderCore.updateProgressBarNow === "function") {
+            window.__elmoReaderCore.updateProgressBarNow();
         }
-        lnScrollProgressBar.classList.add("visible");
-        const rect = lnReaderBody.getBoundingClientRect();
-        const totalScrollable = Math.max(1, lnReaderBody.offsetHeight - window.innerHeight * 0.65);
-        const passed = Math.max(0, -rect.top + window.innerHeight * 0.15);
-        const pct = Math.max(0, Math.min(100, Math.round((passed / totalScrollable) * 100)));
-        lnScrollProgressFill.style.width = `${pct}%`;
     }
-    let scrollRafPending = false;
-    window.addEventListener("scroll", () => {
-        if (scrollRafPending) return;
-        scrollRafPending = true;
-        requestAnimationFrame(() => {
-            scrollRafPending = false;
-            updateScrollProgress();
-        });
-    }, { passive: true });
+
+    function detectLnProgressTheme(ep) {
+        if (!ep) return "elmo";
+        const locTxt = `${ep.location || ""} ${ep.title || ""} ${ep.map_node || ""}`.toLowerCase();
+        // Cảnh trên tàu MBV Elmo -> vàng hổ phách; cảnh ngoài thực địa Commonwealth -> xanh Pip-Boy
+        if (/\b(elmo|boong|khoang|đài chỉ huy|hangar|café|cafe|xưởng|phòng chỉ huy|red zone|vùng đỏ)\b/i.test(locTxt)) {
+            return "elmo";
+        }
+        return "pipboy";
+    }
+
+    function isLnSideOrPovEpisode(ep) {
+        if (!ep) return false;
+        if (String(ep.chapter_num) === "2.5") return true;
+        if (/[bB]$/.test(String(ep.id || ""))) return true;
+        return /(pov|ngoại|side\s*log)/i.test(`${ep.chapter_code || ""} ${ep.code || ""} ${ep.title || ""}`);
+    }
+
+    function isLnRadioLine(b) {
+        if (!b || (b.type !== "dialogue_p" && b.type !== "prose")) return false;
+        const raw = String(b.html || "").replace(/<[^>]+>/g, " ");
+        return /(—\s*rẹt|rẹt!|bộ đàm|kênh liên lạc|kênh nội bộ|tín hiệu radio|tĩnh điện|loa ngoài|\[kênh|\[radio)/i.test(raw);
+    }
 
     // Hook nhận dữ liệu từ script động (chạy mượt cả offline file:// lẫn online GitHub Pages!)
     window.__elmoRegisterLnIndex = function (data) {
         if (!data) return;
         applySavedMapCoords(data);
         lnIndexData = data;
+        if (window.__elmoReaderCore && data.npc_profiles) {
+            window.__elmoReaderCore.setNpcProfiles(data.npc_profiles);
+        }
         while (lnIndexResolvers.length) {
             const fn = lnIndexResolvers.shift();
             try { fn(data); } catch (_) {}
@@ -1006,6 +1953,9 @@
                     const parsed = await resp.json();
                     applySavedMapCoords(parsed);
                     lnIndexData = parsed;
+                    if (window.__elmoReaderCore && parsed.npc_profiles) {
+                        window.__elmoReaderCore.setNpcProfiles(parsed.npc_profiles);
+                    }
                     return lnIndexData;
                 }
             } catch (_) {}
@@ -1051,12 +2001,16 @@
     function populateQuickJumpSelect(selectedId) {
         if (!lnQuickJumpSelect || !lnIndexData) return;
         lnQuickJumpSelect.innerHTML = (lnIndexData.chapters || []).map((ch) => {
+            const chUnl = isChapterUnlocked(ch);
+            const grpLabel = chUnl ? `${ch.code}: ${ch.title}` : `🔒 ${ch.code}: [Tín hiệu mã hóa Relic–Faraday]`;
             const opts = (ch.episodes || []).map((ep) => {
-                const mark = readSet.has(ep.id) ? "✓ " : "";
+                const unl = isEpisodeUnlocked(ep.id);
+                const mark = !unl ? "🔒 " : (readSet.has(ep.id) ? "✓ " : "");
                 const sel = ep.id === selectedId ? "selected" : "";
-                return `<option value="${esc(ep.id)}" ${sel}>${mark}${esc(ep.code)} — ${esc(ep.title)}</option>`;
+                const labelTxt = unl ? `${mark}${ep.code} — ${ep.title}` : `🔒 ${ep.code} — [Nhiễu sóng Relic–Faraday]`;
+                return `<option value="${esc(ep.id)}" ${sel} ${unl ? "" : "disabled"}>${esc(labelTxt)}</option>`;
             }).join("");
-            return `<optgroup label="${esc(ch.code)}: ${esc(ch.title)}">${opts}</optgroup>`;
+            return `<optgroup label="${esc(grpLabel)}">${opts}</optgroup>`;
         }).join("");
     }
 
@@ -1069,17 +2023,24 @@
 
     function renderLnLobby() {
         if (!lnIndexData || !lnChaptersList) return;
-        const totalEps = lnIndexData.total_episodes || 39;
+        syncLnTgmUi();
+        const totalEps = lnIndexData.total_episodes || 66;
         const totalWords = lnIndexData.total_words || 0;
-        const readCnt = (lnIndexData.episodes_order || []).filter((id) => readSet.has(id)).length;
+        const order = lnIndexData.episodes_order || [];
+        const readCnt = order.filter((id) => readSet.has(id)).length;
+        const unlockedCnt = order.filter((id) => isEpisodeUnlocked(id)).length;
         const claimedMap = getClaimedChaptersMap();
+        const lockNote = isLnSpoilerBypassOn()
+            ? " · 🔓 TGM đang bật"
+            : ` · Đã giải mã ${unlockedCnt}/${totalEps} Hồi`;
         if (lnProgressSummary) {
-            lnProgressSummary.textContent = `${lnIndexData.total_chapters} Chương · ${totalEps} Hồi · ~${Math.round(totalWords / 1000)}k từ · Đã đọc ${readCnt}/${totalEps} Hồi`;
+            lnProgressSummary.textContent = `${lnIndexData.total_chapters} Chặng · ${totalEps} Hồi · ~${Math.round(totalWords / 1000)}k từ · Đã đọc ${readCnt}/${totalEps} Hồi${lockNote}`;
         }
-        const contEp = (lastEpId && findEpSummary(lastEpId)) ? findEpSummary(lastEpId) : findEpSummary("ch0_01");
+        const contCand = (lastEpId && isEpisodeUnlocked(lastEpId)) ? findEpSummary(lastEpId) : null;
+        const contEp = contCand || findEpSummary("ch0_01");
         if (lnContinueBtn && contEp) {
             lnContinueBtn.dataset.lnReadEp = contEp.id;
-            lnContinueBtn.textContent = lastEpId
+            lnContinueBtn.textContent = (lastEpId && contCand)
                 ? `▶ ĐỌC TIẾP: ${contEp.code}`
                 : `▶ BẮT ĐẦU: ${contEp.code}`;
             lnContinueBtn.title = `${contEp.code}: ${contEp.title}`;
@@ -1087,22 +2048,48 @@
 
         lnChaptersList.innerHTML = (lnIndexData.chapters || []).map((ch) => {
             const eps = ch.episodes || [];
+            const chUnl = isChapterUnlocked(ch);
             const chRead = eps.filter((e) => readSet.has(e.id)).length;
             const pct = eps.length ? Math.round((chRead / eps.length) * 100) : 0;
-            const isOpen = Boolean(expandedChapters[ch.id]);
+            const isOpen = chUnl && Boolean(expandedChapters[ch.id]);
             const endEpId = ch.end_episode || (eps.length ? eps[eps.length - 1].id : "");
             const isChCompleted = Boolean(claimedMap[String(ch.num)] || (endEpId && readSet.has(endEpId)));
             const ps = ch.poster_scene || {};
             const posterBgHtml = (ps.exists && ps.file)
                 ? `<div class="ln-poster-bg-img" style="background-image:url('${esc(ps.file)}')"></div>`
                 : "";
-            const medalHtml = isChCompleted
-                ? `<span class="ln-ch-complete-medal" title="Đã hoàn thành ${esc(ch.code)} và nhận thưởng Gacha!">🏆 HOÀN THÀNH · +10 VÉ &amp; +1 LUNCHBOX</span>`
-                : `<span class="ln-ch-reward-hint" title="Đọc tới Hồi kết (${esc(endEpId)}) để nhận thưởng Gacha!">🎁 Thưởng kết Chương: +10 Vé · +1 Lunchbox</span>`;
+            const medalHtml = !chUnl
+                ? `<span class="ln-faraday-tag" title="Hoàn thành Hồi kết của chặng trước để giải mã chặng này">📡 NHIỄU SÓNG RELIC–FARADAY · KHÓA SPOILER</span>`
+                : (isChCompleted
+                    ? `<span class="ln-ch-complete-medal" title="Đã hoàn thành ${esc(ch.code)} và nhận thưởng Gacha!">🏆 HOÀN THÀNH · +10 VÉ &amp; +1 LUNCHBOX</span>`
+                    : `<span class="ln-ch-reward-hint" title="Đọc tới Hồi kết (${esc(endEpId)}) để nhận thưởng Gacha!">🎁 Thưởng kết Chương: +10 Vé · +1 Lunchbox</span>`);
+            const chTitleText = chUnl ? ch.title : `[DỮ LIỆU MÃ HÓA // ${ch.code} · CHƯA GIẢI MÃ]`;
+            const chRouteText = chUnl ? ch.subtitle : "TỌA ĐỘ BỊ NHIỄU SÓNG FARADAY // HOÀN THÀNH CHẶNG TRƯỚC ĐỂ MỞ KHÓA";
+            const chSummaryText = chUnl
+                ? ch.summary
+                : `Tín hiệu biên niên sử ${ch.code} đang bị khóa tuần tự chống Spoiler (nhiễu sóng Relic–Faraday). Hãy đọc hoàn thành ${getPrevEpisodeCode(eps[0] ? eps[0].id : "")} để giải mã — hoặc bật công tắc 🔓 Mở nhanh (TGM) ở góc trên.`;
+
             const rowsHtml = eps.map((ep) => {
+                const unl = isEpisodeUnlocked(ep.id);
                 const isR = readSet.has(ep.id);
                 const isCur = lastEpId === ep.id;
                 const isFin = ep.id === endEpId;
+                if (!unl) {
+                    const prevCode = getPrevEpisodeCode(ep.id);
+                    return `
+                        <button type="button" class="ln-ep-row is-locked" data-ln-locked-ep="${esc(ep.id)}" data-ln-prev-code="${esc(prevCode)}" title="Hoàn thành ${esc(prevCode)} để giải mã ${esc(ep.code)}">
+                            <div class="ln-ep-row-left">
+                                <span class="ln-ep-status-dot">🔒</span>
+                                <span class="ln-ep-code">${esc(ep.code)}</span>
+                                <span class="ln-ep-cipher">[TÍN HIỆU MÃ HÓA · NHIỄU SÓNG RELIC–FARADAY]</span>
+                            </div>
+                            <div class="ln-ep-row-right">
+                                <span class="ln-loc-chip" style="opacity:0.55;">📍 [Tọa độ ẩn]</span>
+                                <span class="ln-lock-pill">🔒 Đọc ${esc(prevCode)}</span>
+                            </div>
+                        </button>
+                    `;
+                }
                 const badges = [
                     isFin ? `<span class="ln-media-badge finale" title="Hồi kết Chương — nhận thưởng Gacha!">🏆 Kết Chương</span>` : "",
                     ep.has_video ? `<span class="ln-media-badge vid" title="Có Video Cutscene">🎬 Video</span>` : "",
@@ -1124,29 +2111,31 @@
                 `;
             }).join("");
 
+            const toggleBtnHtml = chUnl
+                ? `<button type="button" class="ln-ch-toggle-btn" data-ln-toggle-ch="${esc(ch.id)}">${isOpen ? `▴ Thu gọn ${eps.length} Hồi` : `▾ Mở danh sách ${eps.length} Hồi`}</button>`
+                : `<button type="button" class="ln-ch-toggle-btn" data-ln-locked-ch="${esc(ch.code)}" data-ln-prev-code="${esc(getPrevEpisodeCode(eps[0] ? eps[0].id : ""))}" style="opacity:0.75; border-style:dashed;">🔒 Đọc ${esc(getPrevEpisodeCode(eps[0] ? eps[0].id : ""))} để giải mã</button>`;
+
             return `
-                <section class="ln-chapter-card ${isChCompleted ? "ch-completed" : ""}" style="--ln-accent:${esc(ch.accent || "#ff6b2b")}">
+                <section class="ln-chapter-card ${isChCompleted ? "ch-completed" : ""} ${chUnl ? "" : "is-locked"}" style="--ln-accent:${esc(ch.accent || "#ff6b2b")}">
                     <div class="ln-poster-banner" style="background:${esc(ps.gradient || "linear-gradient(135deg,#0f172a,#1e293b)")}">
                         ${posterBgHtml}
                         <div class="ln-poster-scrim"></div>
                         <div class="ln-poster-inner">
                             <div class="ln-poster-head">
                                 <div class="ln-poster-badges">
-                                    <span class="ln-ch-badge">${esc(ch.code)} // ${eps.length} HỒI</span>
+                                    <span class="ln-ch-badge">${chUnl ? "" : "🔒 "}${esc(ch.code)} // ${eps.length} HỒI</span>
                                     ${medalHtml}
                                 </div>
-                                <span class="ln-ch-route">${esc(ch.subtitle)}</span>
+                                <span class="ln-ch-route">${esc(chRouteText)}</span>
                             </div>
-                            <h3 class="ln-ch-title">${esc(ch.title)}</h3>
-                            <p class="ln-ch-summary">${esc(ch.summary)}</p>
+                            <h3 class="ln-ch-title">${esc(chTitleText)}</h3>
+                            <p class="ln-ch-summary">${esc(chSummaryText)}</p>
                             <div class="ln-ch-progress-row">
                                 <div class="ln-progress-wrap">
                                     <div class="ln-progress-bar"><div class="ln-progress-fill" style="width:${pct}%"></div></div>
                                     <span class="ln-progress-txt">${chRead}/${eps.length} Hồi (${pct}%)</span>
                                 </div>
-                                <button type="button" class="ln-ch-toggle-btn" data-ln-toggle-ch="${esc(ch.id)}">
-                                    ${isOpen ? `▴ Thu gọn ${eps.length} Hồi` : `▾ Mở danh sách ${eps.length} Hồi`}
-                                </button>
+                                ${toggleBtnHtml}
                             </div>
                         </div>
                     </div>
@@ -1157,7 +2146,13 @@
             `;
         }).join("");
     }
-    window.__elmoRefreshLnLobby = renderLnLobby;
+    window.__elmoRefreshLnLobby = function () {
+        syncLnTgmUi();
+        renderLnLobby();
+        if (activeLnEp) populateQuickJumpSelect(activeLnEp.id);
+        if (lnMapModal && lnMapModal.classList.contains("open")) renderPipboyMap();
+        if (lnStatusModal && lnStatusModal.classList.contains("open")) renderElmoStatusModal(activeStatusCh);
+    };
 
     function applyEpisodeSceneBgm(ep) {
         if (typeof window.__elmoSetSceneBgm !== "function") return;
@@ -1180,6 +2175,14 @@
     }
 
     async function openLnEpisode(epId) {
+        if (lnIndexData && !isEpisodeUnlocked(epId)) {
+            const prevCode = getPrevEpisodeCode(epId);
+            if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+            if (typeof window.__elmoShowToast === "function") {
+                window.__elmoShowToast(`🔒 Hồi này đang bị nhiễu sóng Relic–Faraday chống Spoiler! Hãy đọc xong ${prevCode} để giải mã (hoặc bấm 🔓 Mở nhanh TGM).`);
+            }
+            return;
+        }
         if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio(true);
         if (typeof window.__elmoStopCueAudio === "function") window.__elmoStopCueAudio(true);
         releaseLnVideos();
@@ -1233,50 +2236,82 @@
             ? `<div class="ln-scene-hero-img" style="background-image:url('${esc(sc.file)}')"></div>`
             : "";
         const bgmNote = bgm.exists ? `🎵 Ambient: ${esc(bgm.label)}` : "";
+        const isSidePov = isLnSideOrPovEpisode(ep);
+        const heroVariantCls = isSidePov ? "ln-hero-side" : "ln-hero-main";
+        const logBadgeHtml = isSidePov
+            ? `<span class="ln-log-badge side">SIDE LOG // POV</span>`
+            : `<span class="ln-log-badge main">MAIN LOG // MBV ELMO</span>`;
 
-        const blocksHtml = (ep.blocks || []).map((b) => {
+        const injectLore = (htmlStr) => (
+            window.__elmoReaderCore && typeof window.__elmoReaderCore.injectLoreLinks === "function"
+                ? window.__elmoReaderCore.injectLoreLinks(htmlStr)
+                : (htmlStr || "")
+        );
+
+        const renderedParts = [];
+        let proseChunkBuf = [];
+        const flushProseChunk = () => {
+            if (!proseChunkBuf.length) return;
+            renderedParts.push(`<div class="ln-prose-chunk">${proseChunkBuf.join("")}</div>`);
+            proseChunkBuf = [];
+        };
+
+        (ep.blocks || []).forEach((b) => {
             if (b.type === "video") {
-                if (!b.exists || !b.file) return "";
-                return `
+                flushProseChunk();
+                if (!b.exists || !b.file) return;
+                renderedParts.push(`
                     <div class="ln-video-box">
                         <video class="ln-cutscene-video" controls playsinline preload="metadata" src="${esc(b.file)}"></video>
                         <div class="ln-video-cap">🎬 ${esc(b.label)}</div>
                     </div>
-                `;
+                `);
+                return;
             }
-            if (b.type === "subscene") return `<h3 class="ln-subscene">${esc(b.title)}</h3>`;
-            if (b.type === "divider") return `<hr class="ln-divider">`;
-            if (b.type === "sfx") return `<div class="ln-sfx">${b.html}</div>`;
-            if (b.type === "thought") return `<p class="ln-thought">${b.html}</p>`;
+            if (b.type === "subscene") {
+                flushProseChunk();
+                renderedParts.push(`<h3 class="ln-subscene">${esc(b.title)}</h3>`);
+                return;
+            }
+            if (b.type === "divider") {
+                flushProseChunk();
+                renderedParts.push(`<hr class="ln-divider">`);
+                return;
+            }
             if (b.type === "terminal") {
-                const cls = b.variant === "alert" ? "ln-terminal alert" : "ln-terminal";
+                flushProseChunk();
+                const cls = b.variant === "alert" ? "ln-terminal alert" : "ln-terminal is-holotape";
                 const lines = (b.lines_html || []).map((ln) => `<p>${ln}</p>`).join("");
-                return `
+                renderedParts.push(`
                     <div class="${cls}">
                         <div class="ln-terminal-hdr"><span>▸ ${esc(b.header || "PIP-BOY TERMINAL")}</span><span>[2287]</span></div>
                         ${lines}
                     </div>
-                `;
+                `);
+                return;
             }
             if (b.type === "holotape") {
+                flushProseChunk();
                 const c = b.cue || {};
                 const btnHtml = (c.exists && c.file)
                     ? `<button type="button" class="ln-cue-btn" data-ln-play-cue="${esc(c.file)}">${esc(c.label || "▶ Phát Holotape")}</button>`
                     : "";
                 const lines = (b.lines_html || []).map((ln) => `<p>${ln}</p>`).join("");
-                return `
-                    <div class="ln-terminal">
+                renderedParts.push(`
+                    <div class="ln-terminal is-holotape">
                         <div class="ln-terminal-hdr">
                             <span>📼 ${esc(b.header || "ROBCO HOLOTAPE")}</span>
                             ${btnHtml}
                         </div>
                         ${lines}
                     </div>
-                `;
+                `);
+                return;
             }
             if (b.type === "cue") {
-                if (!b.exists || !b.file) return "";
-                return `
+                flushProseChunk();
+                if (!b.exists || !b.file) return;
+                renderedParts.push(`
                     <div class="ln-cue-card">
                         <div class="ln-cue-info">
                             <span class="ln-cue-spk">🎙️ ${esc(b.speaker || "Voice Chip")}</span>
@@ -1284,11 +2319,22 @@
                         </div>
                         <button type="button" class="ln-cue-btn" data-ln-play-cue="${esc(b.file)}">${esc(b.label || "🔊 Phát giọng")}</button>
                     </div>
-                `;
+                `);
+                return;
             }
-            const cls = b.type === "dialogue_p" ? "ln-prose dialogue-p" : "ln-prose";
-            return `<p class="${cls}">${b.html || ""}</p>`;
-        }).join("");
+            if (b.type === "sfx") {
+                proseChunkBuf.push(`<div class="ln-sfx">${b.html}</div>`);
+            } else if (b.type === "thought") {
+                proseChunkBuf.push(`<p class="ln-thought">${injectLore(b.html || "")}</p>`);
+            } else {
+                const isRadio = isLnRadioLine(b);
+                const cls = `${b.type === "dialogue_p" ? "ln-prose dialogue-p" : "ln-prose"}${isRadio ? " ln-radio-line" : ""}`;
+                proseChunkBuf.push(`<p class="${cls}">${injectLore(b.html || "")}</p>`);
+            }
+            if (proseChunkBuf.length >= 6) flushProseChunk();
+        });
+        flushProseChunk();
+        const blocksHtml = renderedParts.join("");
 
         const clearBannerHtml = isChapterEnd ? `
             <div class="ln-chapter-clear-banner">
@@ -1301,6 +2347,49 @@
         ` : "";
 
         const companions = ep.companions || [];
+        const chStatusMap = (lnIndexData && lnIndexData.elmo_status_by_chapter) ? lnIndexData.elmo_status_by_chapter : {};
+        const chSt = chStatusMap[String(ep.chapter_num)] || chStatusMap["0"] || null;
+        const hudSquadHtml = companions.length
+            ? companions.slice(0, 8).map((c) => {
+                const isNpc = c.kind === "fo4_npc";
+                const imgCls = (isNpc && c.key !== "doro") ? "npc-portrait-thumb" : "";
+                const ava = c.chibi_url
+                    ? `<img class="${imgCls}" src="${esc(c.chibi_url)}" alt="${esc(c.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
+                    : "";
+                return `<button type="button" class="ln-hud-ava-btn ${isNpc ? "fo4-npc" : ""}" data-ln-comp-doll="${esc(c.doll_id || "")}" data-ln-comp-key="${esc(c.key || "")}" data-ln-comp-name="${esc(c.name || "")}" data-ln-comp-cue="${esc(c.cue_exists ? (c.cue_file || "") : "")}" data-ln-comp-cue-ok="${c.cue_exists ? "1" : "0"}" title="Mở hồ sơ ${esc(c.name)}">${ava}<span>${esc(c.name)}</span></button>`;
+            }).join("")
+            : `<span style="color:#94a3b8; font-size:11.5px;">Đội hình trực chiến MBV Elmo</span>`;
+        const shortSupply = chSt && chSt.supply_status ? String(chSt.supply_status).split("—")[0].trim() : "Bảo toàn";
+        const hudRamHtml = chSt
+            ? `
+                <button type="button" class="ln-hud-ram-pill" data-ln-open-status="${esc(ep.chapter_num)}" title="Xem chi tiết Trạng thái Elmo Chương ${esc(ep.chapter_num)}">RAM-1 GIÁP: ${chSt.hull_pct}%</button>
+                <button type="button" class="ln-hud-ram-pill ram-power" data-ln-open-status="${esc(ep.chapter_num)}" title="Lò phản ứng &amp; điện năng MBV Elmo">RAM-2 ĐIỆN: ${chSt.power_pct}%</button>
+                <button type="button" class="ln-hud-ram-pill ram-supply" data-ln-open-status="${esc(ep.chapter_num)}" title="${esc(chSt.elmo_state || "")}">RAM-3 HẬU CẦN: ${esc(shortSupply)}</button>
+            `
+            : `<span class="ln-hud-ram-pill">RAM ELMO: ỔN ĐỊNH</span>`;
+        const epHudHtml = `
+            <details class="ln-ep-hud" id="lnEpisodeHud">
+                <summary>
+                    <span>📡 TRẠNG THÁI HỒI // ĐỘI HÌNH · 3 KHE RAM ELMO · TỌA ĐỘ</span>
+                    <span class="ln-ep-hud-summary-right">👥 ${companions.length} · ${chSt ? `🛡️${chSt.hull_pct}% ⚡${chSt.power_pct}%` : "ELMO"} · 📍 ${esc(ep.location)} ▾</span>
+                </summary>
+                <div class="ln-ep-hud-body">
+                    <div class="ln-ep-hud-row">
+                        <span class="ln-ep-hud-lbl">👥 Đội hình:</span>
+                        <div class="ln-hud-squad-strip">${hudSquadHtml}</div>
+                    </div>
+                    <div class="ln-ep-hud-row">
+                        <span class="ln-ep-hud-lbl">💾 3 Khe RAM:</span>
+                        <div class="ln-hud-ram-slots">${hudRamHtml}</div>
+                    </div>
+                    <div class="ln-ep-hud-row">
+                        <span class="ln-ep-hud-lbl">📍 Tọa độ:</span>
+                        <button type="button" class="ln-hud-coord-btn" data-ln-hud-map="${esc(ep.map_node || "")}" title="Mở Bản đồ Hành quân trỏ thẳng địa danh này">🗺️ ${esc(ep.location)} ↗</button>
+                    </div>
+                </div>
+            </details>
+        `;
+
         const compHtml = companions.length ? `
             <div class="ln-companions-box">
                 <div class="ln-comp-title">📋 Nhật Ký Đồng Hành Trong Hồi · Bấm T-Doll hoặc NPC Fallout 4 để mở Hồ Sơ chi tiết &amp; nghe Voice Chip</div>
@@ -1335,10 +2424,11 @@
         ` : "";
 
         lnReaderBody.innerHTML = `
-            <div class="ln-scene-hero" style="background:${esc(sc.gradient || "linear-gradient(135deg,#0f172a,#1e293b)")}">
+            <div class="ln-scene-hero ${heroVariantCls}" style="background:${esc(sc.gradient || "linear-gradient(135deg,#0f172a,#1e293b)")}">
                 ${sceneImgHtml}
                 <div class="ln-scene-hero-scrim"></div>
                 <div class="ln-scene-hero-inner">
+                    ${logBadgeHtml}
                     <span class="story-ep-kicker">${esc(ep.chapter_code)} &middot; ${esc(ep.code)} &middot; 📍 ${esc(ep.location)}</span>
                     <h2 class="ln-scene-title">${esc(ep.title)}</h2>
                     <div class="ln-scene-meta">
@@ -1347,6 +2437,7 @@
                     </div>
                 </div>
             </div>
+            ${epHudHtml}
             ${blocksHtml}
             ${clearBannerHtml}
             ${compHtml}
@@ -1369,11 +2460,25 @@
         applyEpisodeSceneBgm(ep);
         renderLnLobby();
 
-        requestAnimationFrame(() => {
-            if (lnReaderTopBar) lnReaderTopBar.scrollIntoView({ behavior: "smooth", block: "start" });
-            else window.scrollTo({ top: 0, behavior: "smooth" });
-            updateScrollProgress();
-        });
+        const progressTheme = detectLnProgressTheme(ep);
+        if (window.__elmoReaderCore) {
+            window.__elmoReaderCore.closeLorePopover();
+            window.__elmoReaderCore.setActiveReader({
+                kind: "ln",
+                id: ep.id,
+                code: ep.code,
+                title: ep.title,
+                bodyEl: lnReaderBody,
+                theme: progressTheme,
+            });
+            window.__elmoReaderCore.restoreScroll("ln", ep.id, lnReaderTopBar);
+        } else {
+            requestAnimationFrame(() => {
+                if (lnReaderTopBar) lnReaderTopBar.scrollIntoView({ behavior: "smooth", block: "start" });
+                else window.scrollTo({ top: 0, behavior: "smooth" });
+                updateScrollProgress();
+            });
+        }
         if (typeof window.__elmoPlaySfx === "function") window.__elmoPlaySfx("gfl2");
     }
 
@@ -1384,6 +2489,10 @@
         releaseLnVideos();
         if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("modal_close");
         activeLnEp = null;
+        if (window.__elmoReaderCore) {
+            window.__elmoReaderCore.closeLorePopover();
+            window.__elmoReaderCore.clearActiveReader("ln");
+        }
         lnReaderView.classList.add("hidden");
         lnLobbyView.classList.remove("hidden");
         renderLnLobby();
@@ -1417,6 +2526,15 @@
             ? eps.map((eid) => {
                 const meta = findEpSummary(eid);
                 if (!meta) return "";
+                const unl = isEpisodeUnlocked(eid);
+                if (!unl) {
+                    return `
+                        <button type="button" class="ln-map-ep-btn is-locked-ep" data-npc-locked-ep="${esc(eid)}">
+                            <span><strong>${esc(meta.code)}</strong>: [Tín hiệu mã hóa · Relic–Faraday]</span>
+                            <span>🔒</span>
+                        </button>
+                    `;
+                }
                 const mark = readSet.has(eid) ? "✓" : "▶";
                 return `
                     <button type="button" class="ln-map-ep-btn" data-npc-jump-ep="${esc(eid)}">
@@ -1425,7 +2543,7 @@
                     </button>
                 `;
             }).join("")
-            : `<div style="font-size:12.5px; color:#94a3b8;">Nhân vật xuất hiện trong biên niên sử Chương 0–2.</div>`;
+            : `<div style="font-size:12.5px; color:#94a3b8;">Nhân vật xuất hiện trong biên niên sử Chính Truyện.</div>`;
 
         npcModalBody.innerHTML = `
             <div class="ln-npc-portrait-col">
@@ -1464,8 +2582,30 @@
 
         if (lnStatusTabs) {
             lnStatusTabs.querySelectorAll("[data-status-ch]").forEach((b) => {
-                b.classList.toggle("active", b.dataset.statusCh === key);
+                const ck = b.dataset.statusCh;
+                const unl = isChapterNumUnlocked(ck);
+                b.classList.toggle("active", ck === key);
+                b.classList.toggle("is-locked", !unl);
+                const baseLbl = `Ch.${ck}`;
+                b.textContent = unl ? baseLbl : `🔒 ${baseLbl}`;
             });
+        }
+
+        if (!isChapterNumUnlocked(key)) {
+            const chObj = (lnIndexData.chapters || []).find((c) => String(c.num) === key);
+            const firstEp = chObj && chObj.episodes && chObj.episodes[0] ? chObj.episodes[0].id : "";
+            const prevCode = firstEp ? getPrevEpisodeCode(firstEp) : "chặng trước";
+            lnStatusBody.innerHTML = `
+                <div class="ln-status-locked-box">
+                    <div style="font-size:34px;">📡🔒</div>
+                    <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:#fda4af; letter-spacing:0.08em;">NHIỄU SÓNG RELIC–FARADAY // TRẠNG THÁI CHƯƠNG ${esc(key)} ĐANG KHÓA</div>
+                    <p style="margin:0; max-width:460px; font-size:13.5px; color:#cbd5e1; line-height:1.6;">
+                        Hồ sơ biên chế chiến xa MBV Elmo, quân số và trang bị mở khóa của <strong>Ch.${esc(key)}</strong> đang được niêm phong chống Spoiler.
+                        Hãy đọc hoàn thành <strong>${esc(prevCode)}</strong> để tự động giải mã (hoặc bật <strong>🔓 Mở nhanh TGM</strong>).
+                    </p>
+                </div>
+            `;
+            return;
         }
 
         const squadHtml = (st.squad || []).map((m) => `
@@ -1521,6 +2661,7 @@
         let ch = preferCh;
         if (ch === undefined || ch === null || ch === "") {
             if (activeLnEp) ch = String(activeLnEp.chapter_num);
+            else if (lastEpId && lastEpId.startsWith("ch25_")) ch = "2.5";
             else if (lastEpId && lastEpId.startsWith("ch")) ch = lastEpId[2];
             else ch = "0";
         }
@@ -1561,8 +2702,8 @@
 
     function getFilteredRouteNodes(nodes) {
         if (mapChapFilter === "all") return nodes;
-        const chNum = Number(mapChapFilter);
-        return nodes.filter((n) => Array.isArray(n.chapters) && n.chapters.includes(chNum));
+        const target = String(mapChapFilter);
+        return nodes.filter((n) => Array.isArray(n.chapters) && n.chapters.map(String).includes(target));
     }
 
     function buildProportionalRouteSvg(routeNodes) {
@@ -1603,7 +2744,7 @@
     function updateRouteAndCalibLive() {
         if (!lnIndexData || !lnMapStage) return;
         const nodes = lnIndexData.map_nodes || [];
-        const routeNodes = getFilteredRouteNodes(nodes);
+        const routeNodes = getFilteredRouteNodes(nodes).filter((n) => isMapNodeUnlocked(n));
         const oldSvg = lnMapStage.querySelector("svg.ln-route-svg");
         if (oldSvg) {
             const tmp = document.createElement("div");
@@ -1665,24 +2806,32 @@
 
         const routeNodes = getFilteredRouteNodes(nodes);
         const routeSet = new Set(routeNodes.map((n) => n.id));
-        const routeSvgHtml = buildProportionalRouteSvg(routeNodes);
+        const unlockedRouteNodes = routeNodes.filter((n) => isMapNodeUnlocked(n));
+        const routeSvgHtml = buildProportionalRouteSvg(unlockedRouteNodes);
 
         const pinsHtml = nodes.map((n) => {
             const isSel = n.id === selectedMapNodeId;
+            const isUnl = isMapNodeUnlocked(n);
             const isDim = mapChapFilter !== "all" && !routeSet.has(n.id);
             const lpos = n.label_pos || (n.yp > 72 ? "top" : "bottom");
-            const icHtml = (n.icon_exists && n.icon)
-                ? `<img src="${esc(n.icon)}" alt="${esc(n.name)}" loading="lazy" decoding="async">`
-                : `<span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#34d399;">${n.order}</span>`;
+            const icHtml = !isUnl
+                ? `<span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#94a3b8;">🔒</span>`
+                : ((n.icon_exists && n.icon)
+                    ? `<img src="${esc(n.icon)}" alt="${esc(n.name)}" loading="lazy" decoding="async">`
+                    : `<span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#34d399;">${n.order}</span>`);
+            const pinLbl = isUnl ? n.name : "[Vùng chưa tới]";
+            const pinTip = isUnl
+                ? `${n.order}. ${n.name} (${n.xp}%, ${n.yp}%)`
+                : `Mốc #${n.order} — Chưa khám phá (đọc Chính Truyện để mở sáng)`;
             return `
-                <button type="button" class="ln-map-pin ${isSel ? "selected" : ""} ${isDim ? "dimmed" : ""} lpos-${esc(lpos)}"
+                <button type="button" class="ln-map-pin ${isSel ? "selected" : ""} ${isDim ? "dimmed" : ""} ${isUnl ? "" : "is-locked-node"} lpos-${esc(lpos)}"
                         data-map-node="${esc(n.id)}"
                         style="left:${n.xp}%; top:${n.yp}%;"
-                        title="${n.order}. ${esc(n.name)} (${n.xp}%, ${n.yp}%)">
-                    ${isSel ? `<span class="ln-pin-radar"></span>` : ""}
+                        title="${esc(pinTip)}">
+                    ${isSel && isUnl ? `<span class="ln-pin-radar"></span>` : ""}
                     ${icHtml}
-                    <span class="ln-pin-num">${n.order}</span>
-                    <span class="ln-pin-label">${esc(n.name)}</span>
+                    <span class="ln-pin-num">${isUnl ? n.order : "?"}</span>
+                    <span class="ln-pin-label">${esc(pinLbl)}</span>
                 </button>
             `;
         }).join("");
@@ -1716,9 +2865,32 @@
                 : `⚙ Kéo thả trực tiếp các mốc · Đang chọn #${activeNode.order} ${activeNode.name} (${activeNode.xp}%, ${activeNode.yp}%)`;
         }
 
+        const activeUnlocked = isMapNodeUnlocked(activeNode);
+        if (!activeUnlocked) {
+            const firstEp = (activeNode.episodes || [])[0] || "";
+            const prevCode = firstEp ? getPrevEpisodeCode(firstEp) : "các Hồi trước";
+            lnMapDetail.innerHTML = `
+                <span class="ln-map-detail-tag" style="color:#fda4af;">📡 RELIC–FARADAY // TỌA ĐỘ CHƯA GIẢI MÃ</span>
+                <h3 class="ln-map-detail-name">🔒 <span>Mốc #${String(activeNode.order).padStart(2, "0")} — [Vùng Chưa Khám Phá]</span></h3>
+                <p class="ln-map-detail-desc">Tín hiệu địa danh và nhật ký hành quân tại mốc này đang được che mờ chống Spoiler. Hãy đọc Chính Truyện tới sau <strong>${esc(prevCode)}</strong> để tự động bật sáng địa danh trên bản đồ Pip-Boy (hoặc bật công tắc <strong>🔓 Mở nhanh TGM</strong>).</p>
+            `;
+            syncMapModeClasses();
+            return;
+        }
+
         const epBtns = (activeNode.episodes || []).map((eid) => {
             const meta = findEpSummary(eid);
             if (!meta) return "";
+            const unl = isEpisodeUnlocked(eid);
+            if (!unl) {
+                const prevCode = getPrevEpisodeCode(eid);
+                return `
+                    <button type="button" class="ln-map-ep-btn is-locked-ep" data-ln-map-read="${esc(eid)}" title="Hoàn thành ${esc(prevCode)} để mở">
+                        <span><strong>${esc(meta.code)}</strong>: [Tín hiệu mã hóa · Relic–Faraday]</span>
+                        <span>🔒</span>
+                    </button>
+                `;
+            }
             const mark = readSet.has(eid) ? "✓" : "▶";
             return `
                 <button type="button" class="ln-map-ep-btn" data-ln-map-read="${esc(eid)}">
@@ -1746,10 +2918,14 @@
         syncMapModeClasses();
     }
 
-    function openPipboyMap() {
+    function openPipboyMap(focusNodeId) {
         if (!lnMapModal) return;
         mapRegion = "commonwealth";
-        if (activeLnEp && activeLnEp.map_node) selectedMapNodeId = activeLnEp.map_node;
+        if (typeof focusNodeId === "string" && focusNodeId) {
+            selectedMapNodeId = focusNodeId;
+        } else if (activeLnEp && activeLnEp.map_node) {
+            selectedMapNodeId = activeLnEp.map_node;
+        }
         renderPipboyMap();
         lnMapModal.classList.add("open");
         if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("modal_open");
@@ -1767,10 +2943,31 @@
             openLnEpisode(lnContinueBtn.dataset.lnReadEp || "ch0_01");
         });
     }
-    if (lnOpenMapBtn) lnOpenMapBtn.addEventListener("click", openPipboyMap);
-    if (lnReaderMapBtn) lnReaderMapBtn.addEventListener("click", openPipboyMap);
+    if (lnOpenMapBtn) lnOpenMapBtn.addEventListener("click", () => openPipboyMap());
+    if (lnReaderMapBtn) lnReaderMapBtn.addEventListener("click", () => openPipboyMap());
     if (lnOpenStatusBtn) lnOpenStatusBtn.addEventListener("click", () => openElmoStatusModal());
     if (lnReaderStatusBtn) lnReaderStatusBtn.addEventListener("click", () => openElmoStatusModal());
+    if (lnTgmUnlockBtn) {
+        lnTgmUnlockBtn.addEventListener("click", () => {
+            lnTgmUnlock = !lnTgmUnlock;
+            saveLnProgress();
+            syncLnTgmUi();
+            if (lnIndexData) {
+                renderLnLobby();
+                if (activeLnEp) populateQuickJumpSelect(activeLnEp.id);
+                if (lnMapModal && lnMapModal.classList.contains("open")) renderPipboyMap();
+                if (lnStatusModal && lnStatusModal.classList.contains("open")) renderElmoStatusModal(activeStatusCh);
+            }
+            if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+            if (typeof window.__elmoShowToast === "function") {
+                window.__elmoShowToast(
+                    lnTgmUnlock
+                        ? "🔓 Đã bật Mở khóa nhanh (TGM) — toàn bộ 66 Hồi, 16 địa danh & 5 Chặng đã giải mã!"
+                        : "🔒 Đã bật lại lớp khóa tuần tự chống Spoiler (Relic–Faraday) cho các Hồi chưa đọc!"
+                );
+            }
+        });
+    }
     if (lnQuickJumpSelect) {
         lnQuickJumpSelect.addEventListener("change", () => {
             if (lnQuickJumpSelect.value) openLnEpisode(lnQuickJumpSelect.value);
@@ -1969,6 +3166,11 @@
             if (epBtn) {
                 closeNpcModal();
                 openLnEpisode(epBtn.dataset.npcJumpEp);
+                return;
+            }
+            const lockedNpcEp = e.target.closest("[data-npc-locked-ep]");
+            if (lockedNpcEp) {
+                openLnEpisode(lockedNpcEp.dataset.npcLockedEp);
             }
         });
     }
@@ -2004,9 +3206,13 @@
 
     document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
+        const pipMod = document.getElementById("pipRadioModal");
+        if (pipMod && pipMod.classList.contains("open")) return;
+        if (lnMapModal && lnMapModal.classList.contains("open")) { closePipboyMap(); return; }
+        const overIds = ["pullPlannerModal", "historyModal", "saveCodeModal", "achievementModal"];
+        if (overIds.some((id) => { const m = document.getElementById(id); return m && m.classList.contains("open"); })) return;
         if (npcModal && npcModal.classList.contains("open")) { closeNpcModal(); return; }
-        if (lnStatusModal && lnStatusModal.classList.contains("open")) { closeElmoStatusModal(); return; }
-        if (lnMapModal && lnMapModal.classList.contains("open")) { closePipboyMap(); }
+        if (lnStatusModal && lnStatusModal.classList.contains("open")) { closeElmoStatusModal(); }
     });
 
     if (lnChaptersList) {
@@ -2018,6 +3224,21 @@
                 renderLnLobby();
                 return;
             }
+            const lockedChBtn = e.target.closest("[data-ln-locked-ch]");
+            if (lockedChBtn) {
+                const chCode = lockedChBtn.dataset.lnLockedCh || "Chặng này";
+                const prevCode = lockedChBtn.dataset.lnPrevCode || "Hồi trước";
+                if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+                if (typeof window.__elmoShowToast === "function") {
+                    window.__elmoShowToast(`🔒 ${chCode} đang bị khóa nhiễu sóng Relic–Faraday! Hãy hoàn thành ${prevCode} để giải mã (hoặc bật 🔓 Mở nhanh TGM).`);
+                }
+                return;
+            }
+            const lockedEpBtn = e.target.closest("[data-ln-locked-ep]");
+            if (lockedEpBtn) {
+                openLnEpisode(lockedEpBtn.dataset.lnLockedEp);
+                return;
+            }
             const epBtn = e.target.closest("[data-ln-read-ep]");
             if (epBtn) openLnEpisode(epBtn.dataset.lnReadEp);
         });
@@ -2025,6 +3246,21 @@
 
     if (lnBackLobbyBtn) lnBackLobbyBtn.addEventListener("click", backToLnLobby);
     if (lnBackLobbyBtnFoot) lnBackLobbyBtnFoot.addEventListener("click", backToLnLobby);
+    if (lnCalmToggleBtn) {
+        lnCalmToggleBtn.addEventListener("click", () => {
+            if (window.__elmoReaderCore) window.__elmoReaderCore.toggleCalm();
+        });
+    }
+    if (lnLineHeightBtn) {
+        lnLineHeightBtn.addEventListener("click", () => {
+            if (window.__elmoReaderCore) window.__elmoReaderCore.cycleLineHeight();
+        });
+    }
+    if (lnResetScrollBtn) {
+        lnResetScrollBtn.addEventListener("click", () => {
+            if (window.__elmoReaderCore) window.__elmoReaderCore.resetCurrentScroll(lnReaderTopBar);
+        });
+    }
     if (lnSceneBgmToggleBtn) {
         lnSceneBgmToggleBtn.addEventListener("click", () => {
             sceneBgmEnabled = !sceneBgmEnabled;
@@ -2061,6 +3297,17 @@
 
     if (lnReaderBody) {
         lnReaderBody.addEventListener("click", (e) => {
+            const loreBtn = e.target.closest(".lore-link");
+            if (loreBtn && window.__elmoReaderCore) {
+                e.stopPropagation();
+                window.__elmoReaderCore.openLorePopover(loreBtn);
+                return;
+            }
+            const hudMapBtn = e.target.closest("[data-ln-hud-map]");
+            if (hudMapBtn) {
+                openPipboyMap(hudMapBtn.dataset.lnHudMap || "");
+                return;
+            }
             const stBtn = e.target.closest("[data-ln-open-status]");
             if (stBtn) {
                 openElmoStatusModal(stBtn.dataset.lnOpenStatus);
@@ -2095,6 +3342,41 @@
         });
     }
 
+    // Bridge mở thẳng Hồ Sơ NPC & Hồi Chính Truyện LN từ Lore Popover và Dải "Đọc Tiếp & Mới Nhất"
+    window.__elmoOpenNpcModal = async function (npcKey) {
+        if (!lnIndexData) await loadLnIndex();
+        if (npcKey) openNpcModal(npcKey);
+    };
+    window.__elmoLoadLnIndex = loadLnIndex;
+    window.__elmoOpenLnEpisode = async function (epId, allowLatestFallback) {
+        const storyTabBtn = document.querySelector('.main-tab-btn[data-tab="story"]');
+        if (storyTabBtn && !storyTabBtn.classList.contains("active")) {
+            storyTabBtn.click();
+        }
+        const lnSeriesBtn = document.getElementById("storySeriesMainLnBtn");
+        if (lnSeriesBtn && !lnSeriesBtn.classList.contains("active")) {
+            lnSeriesBtn.click();
+        }
+        if (!lnLoaded) {
+            lnLoaded = true;
+            await loadLnIndex();
+            if (lnIndexData) renderLnLobby();
+        } else if (!lnIndexData) {
+            await loadLnIndex();
+            if (lnIndexData) renderLnLobby();
+        }
+        let targetId = epId;
+        if (!targetId && lnIndexData && Array.isArray(lnIndexData.episodes_order) && lnIndexData.episodes_order.length) {
+            targetId = lnIndexData.episodes_order[lnIndexData.episodes_order.length - 1];
+        }
+        if (targetId && allowLatestFallback && !isEpisodeUnlocked(targetId)) {
+            // Nếu Hồi mới nhất đang bị khóa chống Spoiler, báo nhẹ & mở Sảnh LN cho người dùng chọn bật TGM hoặc đọc tiếp
+            openLnEpisode(targetId);
+            return;
+        }
+        if (targetId) await openLnEpisode(targetId);
+    };
+
     // Hook kích hoạt khi người dùng bấm sang "📖 Chính Truyện Light Novel"
     window.__elmoOnLnSeriesActivated = async function () {
         if (!lnLoaded) {
@@ -2109,6 +3391,16 @@
             renderLnLobby();
         } else if (activeLnEp && !lnReaderView.classList.contains("hidden")) {
             applyEpisodeSceneBgm(activeLnEp);
+            if (window.__elmoReaderCore) {
+                window.__elmoReaderCore.setActiveReader({
+                    kind: "ln",
+                    id: activeLnEp.id,
+                    code: activeLnEp.code,
+                    title: activeLnEp.title,
+                    bodyEl: lnReaderBody,
+                    theme: detectLnProgressTheme(activeLnEp),
+                });
+            }
         }
         updateScrollProgress();
     };
@@ -2116,6 +3408,11 @@
         releaseLnVideos();
         if (typeof window.__elmoSetSceneBgm === "function") window.__elmoSetSceneBgm(null);
         if (typeof window.__elmoStopCueAudio === "function") window.__elmoStopCueAudio(true);
-        if (lnScrollProgressBar) lnScrollProgressBar.classList.remove("visible");
+        if (window.__elmoReaderCore) {
+            window.__elmoReaderCore.closeLorePopover();
+            window.__elmoReaderCore.clearActiveReader("ln");
+        } else if (lnScrollProgressBar) {
+            lnScrollProgressBar.classList.remove("visible");
+        }
     };
 })();

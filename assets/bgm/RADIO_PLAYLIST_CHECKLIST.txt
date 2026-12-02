@@ -1,0 +1,56 @@
+========================================================================
+  ELMO PIP-RADIO & CUSTOM PLAYLIST — DANH SÁCH THƯ MỤC & TÊN FILE NHẠC
+========================================================================
+Chỉ huy chỉ cần thả bất kỳ file `.mp3` / `.ogg` / `.wav` (< 25 MB) nào
+vào 5 thư mục dưới đây rồi chạy `python render_web.py` + `python build_deploy.py`,
+Elmo Pip-Radio sẽ TỰ ĐỘNG phát hiện & bật sáng toàn bộ bài hát trong từng kênh!
+(Ngoài các tên gợi ý chuẩn dưới đây, mọi file `.mp3` khác Chỉ huy thả vào cũng tự nhận!)
+
+--- 1. GFL2: EXILIUM OST MỞ RỘNG (assets/bgm/ost_gfl2/ — Đã có sẵn 18 bài gốc trên web!) ---
+  [CHỜ THẢ FILE]  assets/bgm/ost_gfl2/gfl2_daybreak.mp3                          | Daybreak — GFL2 Main Theme — Vanguard Sound
+  [CHỜ THẢ FILE]  assets/bgm/ost_gfl2/gfl2_elmo_bridge.mp3                       | Elmo Command Bridge — Vanguard Sound
+  [CHỜ THẢ FILE]  assets/bgm/ost_gfl2/gfl2_yellow_zone.mp3                       | Yellow Zone Patrol — Vanguard Sound
+  [CHỜ THẢ FILE]  assets/bgm/ost_gfl2/gfl2_neural_cloud.mp3                      | Neural Integration — Vanguard Sound
+
+--- 2. GFL1: GRIFFIN OST MỞ RỘNG (assets/bgm/ost_gfl1/ — Đã có sẵn 3 bài gốc trên web!) ---
+  [CHỜ THẢ FILE]  assets/bgm/ost_gfl1/gfl1_frontline.mp3                         | Frontline (Griffin Combat) — Vanguard Sound
+  [CHỜ THẢ FILE]  assets/bgm/ost_gfl1/gfl1_what_am_i_fighting_for.mp3            | What Am I Fighting For — Vanguard Sound
+  [CHỜ THẢ FILE]  assets/bgm/ost_gfl1/gfl1_mythoclast.mp3                        | Mythoclast (Event Theme) — Vanguard Sound
+  [CHỜ THẢ FILE]  assets/bgm/ost_gfl1/gfl1_night_battle.mp3                      | Night Operation — Griffin — Vanguard Sound
+  [CHỜ THẢ FILE]  assets/bgm/ost_gfl1/gfl1_cafe_piano.mp3                        | Griffin Café (Piano) — Vanguard Sound
+
+--- 3. FALLOUT 3 — GALAXY NEWS RADIO / GNR (assets/bgm/radio_fo3/) ---
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo3/i_dont_want_to_set_the_world_on_fire.mp3   | I Don't Want to Set the World on Fire — The Ink Spots
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo3/maybe.mp3                                  | Maybe — The Ink Spots
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo3/butcher_pete.mp3                           | Butcher Pete (Part 1) — Roy Brown
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo3/civilization.mp3                           | Civilization (Bongo, Bongo, Bongo) — Danny Kaye & The Andrews Sisters
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo3/way_back_home.mp3                          | Way Back Home — Bob Crosby & The Bobcats
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo3/anything_goes.mp3                          | Anything Goes — Cole Porter
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo3/into_each_life_some_rain_must_fall.mp3     | Into Each Life Some Rain Must Fall — The Ink Spots & Ella Fitzgerald
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo3/crazy_he_calls_me.mp3                      | Crazy He Calls Me — Billie Holiday
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo3/lets_go_sunning.mp3                        | Let's Go Sunning — Jack Shaindlin
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo3/mighty_mighty_man.mp3                      | Mighty, Mighty Man — Roy Brown
+
+--- 4. FALLOUT: NEW VEGAS — RADIO NEW VEGAS & MOJAVE MUSIC RADIO (assets/bgm/radio_fnv/) ---
+  [CHỜ THẢ FILE]  assets/bgm/radio_fnv/big_iron.mp3                               | Big Iron — Marty Robbins
+  [CHỜ THẢ FILE]  assets/bgm/radio_fnv/jingle_jangle_jingle.mp3                   | Jingle, Jangle, Jingle — Kay Kyser
+  [CHỜ THẢ FILE]  assets/bgm/radio_fnv/blue_moon.mp3                              | Blue Moon — Frank Sinatra
+  [CHỜ THẢ FILE]  assets/bgm/radio_fnv/johnny_guitar.mp3                          | Johnny Guitar — Peggy Lee
+  [CHỜ THẢ FILE]  assets/bgm/radio_fnv/aint_that_a_kick_in_the_head.mp3           | Ain't That a Kick in the Head — Dean Martin
+  [CHỜ THẢ FILE]  assets/bgm/radio_fnv/heartaches_by_the_number.mp3               | Heartaches by the Number — Guy Mitchell
+  [CHỜ THẢ FILE]  assets/bgm/radio_fnv/lone_star.mp3                              | Lone Star — Tony Marcus
+  [CHỜ THẢ FILE]  assets/bgm/radio_fnv/stars_of_the_midnight_range.mp3            | Stars of the Midnight Range — Johnny Bond
+  [CHỜ THẢ FILE]  assets/bgm/radio_fnv/mad_about_the_boy.mp3                      | Mad About the Boy — Helen Forrest
+  [CHỜ THẢ FILE]  assets/bgm/radio_fnv/why_dont_you_do_right.mp3                  | Why Don't You Do Right? — Peggy Lee
+
+--- 5. FALLOUT 4 — DIAMOND CITY RADIO / DCR (assets/bgm/radio_fo4/ — Đã có sẵn 6 bài FO4 OST/Shelter!) ---
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo4/atom_bomb_baby.mp3                         | Atom Bomb Baby — The Five Stars
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo4/the_wanderer.mp3                           | The Wanderer — Dion
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo4/uranium_fever.mp3                          | Uranium Fever — Elton Britt
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo4/crawl_out_through_the_fallout.mp3          | Crawl Out Through the Fallout — Sheldon Allman
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo4/end_of_the_world.mp3                       | The End of the World — Skeeter Davis
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo4/sixty_minute_man.mp3                       | Sixty Minute Man — Billy Ward and His Dominoes
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo4/rocket_69.mp3                              | Rocket 69 — Connie Allen
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo4/grandma_plays_the_numbers.mp3              | Grandma Plays the Numbers — Wynonie Harris
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo4/personality.mp3                            | Personality — Johnny Mercer
+  [CHỜ THẢ FILE]  assets/bgm/radio_fo4/worry_worry_worry.mp3                      | Worry, Worry, Worry — The Three Suns
