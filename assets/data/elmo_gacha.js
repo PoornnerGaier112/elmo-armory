@@ -1948,6 +1948,8 @@
     if (gStdWeapBtn) gStdWeapBtn.textContent = `Vũ Khí (${standardWeapons5.length} Standard 5★)`;
     if (m260DollTabBtn) m260DollTabBtn.textContent = `${standardDolls5.length} Nhân Vật 5★`;
     if (m260WeapTabBtn) m260WeapTabBtn.textContent = `${standardWeapons5.length} Vũ Khí 5★`;
+    const statTdollRosterEl = document.getElementById("statTdollRoster");
+    if (statTdollRosterEl && DOLL_ROSTER.length) statTdollRosterEl.textContent = String(DOLL_ROSTER.length);
 
     const squadPresetTabs = document.getElementById("squadPresetTabs");
     const squadSummaryBar = document.getElementById("squadSummaryBar");
@@ -2736,7 +2738,7 @@
         if (isStd) {
             descTxt = isStdWeapon
                 ? "Banner Standard Vũ Khí dùng Vé Thường (Access Permission), chung Pity 0/80 và Mốc 260 với Standard Nhân Vật."
-                : "Banner Standard Nhân Vật gồm 8 T-Doll 5★ gốc GFL2 (Qiongjiu, Mosin-Nagant, Sabrina, Vepley, Peritya, Tololo, Harpsy, Faye).";
+                : `Banner Standard Nhân Vật gồm ${standardDolls5.length} T-Doll 5★ gốc GFL2 (Qiongjiu, Mosin-Nagant, Sabrina, Vepley, Peritya, Tololo, Harpsy, Faye).`;
             rulesHtml = `
                 <ul class="rules-list">
                     <li><strong>Tỷ lệ 5★ cơ bản:</strong> 0.6% · <strong>Soft Pity:</strong> từ lượt 58 (+4.7%/lượt) · <strong>Hard Pity:</strong> chắc chắn 5★ ở lượt 80.</li>
@@ -4540,7 +4542,12 @@
                 void chibiImgEl.offsetWidth;
                 chibiImgEl.classList.add("chibi-bounce");
                 setTimeout(() => chibiImgEl.classList.remove("chibi-bounce"), 580);
-                if (chibiBubbleEl) chibiBubbleEl.classList.add("open");
+                if (chibiBubbleEl) {
+                    chibiBubbleEl.classList.add("open");
+                    requestAnimationFrame(() => {
+                        try { chibiBubbleEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+                    });
+                }
                 if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
                 if (greetVoice && typeof window.__elmoPlayTdollVoice === "function") {
                     window.__elmoPlayTdollVoice(greetVoice, null, null);

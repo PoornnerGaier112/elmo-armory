@@ -37,7 +37,7 @@
         </div>
         <div class="hud-stats">
             <div class="stat-box"><span class="stat-label">Tổng khí tài</span><span class="stat-val amber">369</span></div>
-            <div class="stat-box"><span class="stat-label">Hồ sơ T-Doll</span><span class="stat-val cyan">158</span></div>
+            <div class="stat-box"><span class="stat-label">Hồ sơ T-Doll</span><span class="stat-val cyan" id="statTdollRoster">158</span></div>
             <div class="stat-box"><span class="stat-label">Link Mod Nexus</span><span class="stat-val nexus">368</span></div>
         </div>
     </header>
@@ -163,10 +163,10 @@
                 <div class="g-proc-layout">
                     <aside class="g-sidebar" aria-label="Danh sách 9 Banner Gacha">
                         <div class="g-week-strip">
-                            <span class="g-week-text" id="gWeekLabel">2ND ANNI · W0</span>
+                            <span class="g-week-text" id="gWeekLabel">MÙA LORELEY · TẬP 40</span>
                             <div class="g-week-btns tgm-cheat-only">
                                 <button type="button" class="g-mini-btn" id="gNextWeekBtn" title="Chuyển thử sang tuần xoay tua tiếp theo">+1W</button>
-                                <button type="button" class="g-mini-btn" id="gResetWeekBtn" style="display:none;" title="Quay về đợt Global 2nd Anni mặc định">↩</button>
+                                <button type="button" class="g-mini-btn" id="gResetWeekBtn" style="display:none;" title="Quay về Mùa Loreley (Tuần 1) mặc định">↩</button>
                             </div>
                         </div>
                         <div class="g-season-picker-wrap tgm-cheat-only">
@@ -197,8 +197,8 @@
                                 <button type="button" class="g-btn accent tgm-cheat-only" id="gTgmCustomBannerBtn" style="display:none;" title="God Mode: Chọn tự do 1–4 mục tiêu Rate-Up bất kỳ để quay test">🛠️ Tùy chỉnh Banner</button>
                                 <button type="button" class="g-mini-btn tgm-cheat-only" id="gTgmResetCustomBtn" style="display:none; border-color:rgba(244,63,94,0.55); color:#fda4af;" title="Gỡ Custom Banner TGM và quay về lịch xoay tua gốc">↺ Về Xoay Tua Gốc</button>
                                 <div class="g-std-switch" id="gStdModeSwitch" style="display:none;" role="tablist" aria-label="Chuyển chế độ Standard">
-                                    <button type="button" class="g-std-mode-btn active" data-std-mode="doll" id="gStdDollBtn">Nhân Vật (8 Standard 5★)</button>
-                                    <button type="button" class="g-std-mode-btn" data-std-mode="weapon" id="gStdWeapBtn">Vũ Khí (6 Standard 5★)</button>
+                                    <button type="button" class="g-std-mode-btn active" data-std-mode="doll" id="gStdDollBtn">Nhân Vật (Standard 5★)</button>
+                                    <button type="button" class="g-std-mode-btn" data-std-mode="weapon" id="gStdWeapBtn">Vũ Khí (Standard 5★)</button>
                                 </div>
                                 <div class="g-std-switch" id="gGfl1CurrSwitch" style="display:none;" role="tablist" aria-label="Chọn loại vé quay Griffin Legacy">
                                     <button type="button" class="g-std-mode-btn active" data-gfl1-curr="targeted"><img class="g-ico sm" src="assets/icons/icon_targeted.png" alt="" decoding="async"> Vé Giới Hạn</button>
@@ -636,8 +636,8 @@
                 </div>
                 <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                     <div class="g-std-switch" id="core5M260Tabs" style="display:none;">
-                        <button type="button" class="g-std-mode-btn active" data-m260-tab="doll" id="m260DollTabBtn">8 Nhân Vật 5★</button>
-                        <button type="button" class="g-std-mode-btn" data-m260-tab="weapon" id="m260WeapTabBtn">6 Vũ Khí 5★</button>
+                        <button type="button" class="g-std-mode-btn active" data-m260-tab="doll" id="m260DollTabBtn">Nhân Vật 5★</button>
+                        <button type="button" class="g-std-mode-btn" data-m260-tab="weapon" id="m260WeapTabBtn">Vũ Khí 5★</button>
                     </div>
                     <input type="text" id="core5Search" class="search-input" style="width:190px; padding:5px 10px;" placeholder="Tìm tên 5★...">
                     <button type="button" class="icon-btn close-btn" id="closeCore5Btn">&times;</button>
@@ -1998,7 +1998,7 @@
             : (isSpotlight ? "weapon-stage spotlight-stage" : "weapon-stage");
         const weaponImgHtml = primaryImg
             ? `${stageBadge}<img src="${esc(primaryImg)}" alt="${esc(w.weapon_search_name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
-            : `<div class="crest-title" style="color:#475569;">CHƯA CÓ ẢNH SÚNG</div>`;
+            : `<div class="crest-title" style="color:#475569;">CHƯA CÓ ẢNH VŨ KHÍ</div>`;
 
         const calInfo = typeof window.__elmoGetWeaponUpgradeInfo === "function"
             ? window.__elmoGetWeaponUpgradeInfo(w.id) : null;
@@ -2297,6 +2297,8 @@
                 if (typeof window.__elmoOpenGunFactEpisode === "function") {
                     window.__elmoOpenGunFactEpisode(targetEpId);
                 }
+                renderCompareTray();
+                setTimeout(renderCompareTray, 50);
             });
         });
         modalBody.querySelectorAll("[data-open-speaker-dossier]").forEach((btn) => {
@@ -2616,7 +2618,7 @@
         const HIGHER_THAN_COMPARE = [
             "pipRadioModal", "lnMapModal", "pullPlannerModal", "historyModal",
             "saveCodeModal", "achievementModal", "dollModal", "npcModal",
-            "lnStatusModal", "core5Modal", "squadPickerModal", "bannerInfoModal", "roastModal"
+            "lnStatusModal", "tgmCustomBannerModal", "core5Modal", "squadPickerModal", "bannerInfoModal", "roastModal"
         ];
         if (HIGHER_THAN_COMPARE.some((id) => { const m = document.getElementById(id); return m && m.classList.contains("open"); })) return;
         if (e.key === "Escape" && compareModalEl && compareModalEl.classList.contains("open")) {
@@ -2650,6 +2652,7 @@
     window.__elmoGetAudioConfig = function () { return { enabled: sfxEnabled, volume: sfxVolume }; };
     window.__elmoShowToast = showEasterToast;
     window.__elmoGetWeaponsList = () => WEAPONS;
+    window.__elmoSyncCompareTray = renderCompareTray;
     window.__elmoRefreshArmoryGrid = applyFilterAndRender;
     window.__elmoOpenWeaponById = function (weaponId, playSound = true, fromGacha = true) {
         const wid = Number(weaponId);
@@ -2704,15 +2707,21 @@
         return storyLoadPromise;
     };
     window.__elmoOnStoryTabActivated = async function () {
+        if (typeof window.__elmoSyncCompareTray === "function") window.__elmoSyncCompareTray();
         await window.__elmoEnsureStoryLoaded();
         if (window.__elmoStoryModuleReady && typeof window.__elmoOnStoryTabActivatedReal === "function") {
-            return window.__elmoOnStoryTabActivatedReal();
+            const out = await window.__elmoOnStoryTabActivatedReal();
+            if (typeof window.__elmoSyncCompareTray === "function") window.__elmoSyncCompareTray();
+            return out;
         }
     };
     window.__elmoOpenGunFactEpisode = async function (epId) {
+        if (typeof window.__elmoSyncCompareTray === "function") window.__elmoSyncCompareTray();
         await window.__elmoEnsureStoryLoaded();
         if (window.__elmoStoryModuleReady && typeof window.__elmoOpenGunFactEpisodeReal === "function") {
-            return window.__elmoOpenGunFactEpisodeReal(epId);
+            const out = await window.__elmoOpenGunFactEpisodeReal(epId);
+            if (typeof window.__elmoSyncCompareTray === "function") window.__elmoSyncCompareTray();
+            return out;
         }
     };
     window.__elmoExportLnState = function () {

@@ -4,7 +4,7 @@
  * - Network-First: index.html, assets/data/*.js, and Story/LN JSON/JS files
  *   (always fetches latest updates when online; gracefully falls back to cache offline)
  * ============================================================================ */
-const CACHE_VER = "v3.6-loreley-1";
+const CACHE_VER = "v3.7-ch40chibi-1";
 const CACHE_NAME = `elmo-armory-${CACHE_VER}`;
 
 const PRECACHE_URLS = [

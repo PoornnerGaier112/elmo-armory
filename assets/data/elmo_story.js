@@ -1632,6 +1632,9 @@
         if (storyTabBtn && !storyTabBtn.classList.contains("active")) {
             storyTabBtn.click();
         }
+        if (typeof window.__elmoSyncCompareTray === "function") {
+            window.__elmoSyncCompareTray();
+        }
         if (storySeriesGunfactBtn && !storySeriesGunfactBtn.classList.contains("active")) {
             storySeriesGunfactBtn.click();
         }
