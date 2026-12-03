@@ -860,10 +860,46 @@
     let bgmDuckLevel = 1.0;
     let bgmFadeTimer = null;
     let bgmCrossfadeSeq = 0;
-    let sceneBgmOverride = null; // { src, label } khi đang đọc Hồi Chính Truyện bật "Nhạc theo cảnh"
-    let sceneBgmUserRadioOverride = false; // true nếu người dùng chủ động mở Pip-Radio chọn phát bài khác ngay trong Hồi LN
-    let sceneBgmDisabledInLn = false;      // true nếu người dùng chủ động gạt nút 🔇 Cảnh: TẮT khi đang đọc LN
+    let sceneBgmOverride = null; // { src, label } khi đang đọc Hồi Chính Truyện bật "🎵 Cảnh: BẬT"
     let pendingAutoplayResume = false;     // true khi trình duyệt chặn autoplay (NotAllowedError) -> tự kích lại ở lần chạm/click kế tiếp
+    const LN_SCENE_BGM_STORAGE_KEY = "elmo_ln_scene_bgm_v1";
+
+    function isLnSceneBgmEnabled() {
+        if (typeof window.__elmoGetLnSceneBgmEnabled === "function") {
+            return Boolean(window.__elmoGetLnSceneBgmEnabled());
+        }
+        try {
+            const raw = localStorage.getItem(LN_SCENE_BGM_STORAGE_KEY);
+            return raw === null ? true : raw === "1";
+        } catch (_) {
+            return true;
+        }
+    }
+
+    function releaseLnSceneBgmForUserRadio(showToast = true) {
+        const wasEnabled = isLnSceneBgmEnabled();
+        const hadOverride = Boolean(sceneBgmOverride);
+        if (!wasEnabled && !hadOverride) return false;
+        sceneBgmOverride = null;
+        if (typeof window.__elmoSetLnSceneBgmEnabled === "function") {
+            window.__elmoSetLnSceneBgmEnabled(false, { skipApply: true });
+        } else {
+            try { localStorage.setItem(LN_SCENE_BGM_STORAGE_KEY, "0"); } catch (_) {}
+            const btn = document.getElementById("lnSceneBgmToggleBtn");
+            if (btn) {
+                btn.textContent = "🔇 Cảnh: TẮT";
+                btn.classList.add("off");
+            }
+        }
+        if (typeof window.__elmoSetSceneBgm === "function") {
+            window.__elmoSetSceneBgm(null, "", { skipSync: true });
+        }
+        if (wasEnabled && showToast) {
+            notify("📻 Đã chuyển sang Pip-Radio xuyên suốt (tắt Nhạc theo cảnh)");
+            return true;
+        }
+        return wasEnabled;
+    }
     const failedArmoryTracks = new Set();
     const failedStoryTracks = new Set();
     const failedSceneTracks = new Set();
@@ -1116,7 +1152,8 @@
         const nextTrack = STORY_PLAYLIST[nextIdx];
         storyBgmTrackId = nextTrack.id;
         try { localStorage.setItem(STORY_BGM_KEY, storyBgmTrackId); } catch (_) {}
-        syncBgmUiAndAudio();
+        currentBgmKey = "";
+        syncBgmUiAndAudio(false);
         if (!silent) notify(`🎵 Nhạc nền Tab Truyện (Không lời): ${nextTrack.title}`);
     }
 
@@ -1181,7 +1218,7 @@
         // Chỉ đánh dấu lỗi file thật (404 / decode / network), KHÔNG khóa oan khi bị abort do đổi bài nhanh!
         const mediaErr = bgmAudio.error;
         if (mediaErr && mediaErr.code === 1) return; // MEDIA_ERR_ABORTED
-        if (isStoryTabVisible() && sceneBgmOverride && sceneBgmOverride.src && !sceneBgmUserRadioOverride) {
+        if (isStoryTabVisible() && sceneBgmOverride && sceneBgmOverride.src) {
             if (currentBgmKey === `scene:${sceneBgmOverride.src}` && mediaErr && mediaErr.code >= 2) {
                 failedSceneTracks.add(sceneBgmOverride.src);
                 sceneBgmOverride = null;
@@ -1209,7 +1246,7 @@
 
     bgmAudio.addEventListener("ended", () => {
         if (!bgmEnabled || bgmVolume <= 0) return;
-        if (isStoryTabVisible() && sceneBgmOverride && sceneBgmOverride.src && !sceneBgmUserRadioOverride) {
+        if (isStoryTabVisible() && sceneBgmOverride && sceneBgmOverride.src) {
             bgmAudio.currentTime = 0;
             safePlayBgmAudio();
             return;
@@ -1277,9 +1314,10 @@
     function desiredBgmSpec() {
         const lockedZone = isGachaLockedAudioZone();
         const inStory = isStoryTabVisible();
-        // ƯU TIÊN SỐ 1: Khi đang đọc một Hồi Chính Truyện LN và công tắc "🎵 Cảnh: BẬT" đang bật ->
-        // BẮT BUỘC ưu tiên phát nhạc nền riêng của Hồi đó (không bị kênh Pip-Radio cũ đè mất trừ khi người dùng chủ động mở Pip-Radio bấm phát bài khác!)
-        if (inStory && sceneBgmOverride && sceneBgmOverride.src && !failedSceneTracks.has(sceneBgmOverride.src) && !sceneBgmUserRadioOverride) {
+        // ƯU TIÊN SỐ 1: Khi đang đọc Hồi Chính Truyện LN và công tắc "🎵 Cảnh: BẬT" đang bật ->
+        // Nhạc cảnh riêng của Hồi ghi đè Pip-Radio / BGM chung. Nếu Hồi không có nhạc cảnh hoặc Cảnh: TẮT (sceneBgmOverride === null),
+        // tự động rơi êm về Pip-Radio / Story BGM chung (KHÔNG bao giờ im tiếng).
+        if (inStory && sceneBgmOverride && sceneBgmOverride.src && !failedSceneTracks.has(sceneBgmOverride.src)) {
             return {
                 key: `scene:${sceneBgmOverride.src}`,
                 src: sceneBgmOverride.src,
@@ -1290,22 +1328,6 @@
                 armoryTrack: null,
                 storyTrack: null,
                 isScene: true,
-                isRadio: false,
-            };
-        }
-        // Khi người dùng chủ động gạt nút "🔇 Cảnh: TẮT" trong Chính Truyện LN (và không bấm mở bài Pip-Radio khác) -> tắt êm nhạc cảnh!
-        if (inStory && sceneBgmDisabledInLn && !sceneBgmUserRadioOverride) {
-            return {
-                key: "scene_muted",
-                src: "",
-                label: "Nhạc cảnh: TẮT",
-                fullTitle: "Nhạc nền theo cảnh Hồi LN đang tắt",
-                artist: "Chính Truyện Ambient",
-                channelLabel: "🔇 Cảnh: TẮT",
-                armoryTrack: null,
-                storyTrack: null,
-                isScene: false,
-                isSceneMuted: true,
                 isRadio: false,
             };
         }
@@ -1405,27 +1427,19 @@
     window.__elmoSetSceneBgm = function (src, label, opts = {}) {
         const o = (opts && typeof opts === "object") ? opts : {};
         if (!src) {
+            const hadScene = Boolean(sceneBgmOverride) || Boolean(currentBgmKey && currentBgmKey.startsWith("scene:"));
             sceneBgmOverride = null;
-            if (o.userDisabled) {
-                sceneBgmDisabledInLn = true;
-                sceneBgmUserRadioOverride = false;
-                bgmCrossfadeSeq += 1;
-                if (bgmFadeTimer) { clearInterval(bgmFadeTimer); bgmFadeTimer = null; }
-                try { bgmAudio.pause(); } catch (_) {}
-                currentBgmKey = "scene_muted";
+            if (o.skipSync) return;
+            if (hadScene) {
+                // Nhả ghi đè nhạc theo cảnh -> trả quyền phát 100% về cho Elmo Pip-Radio / BGM chung (KHÔNG pause BGM!)
+                syncBgmUiAndAudio(Boolean(o.crossfade));
+            } else if (isStoryTabVisible()) {
+                // Chỉ đồng bộ nhãn thanh BGM, giữ nguyên bài Pip-Radio / Story BGM đang phát liền mạch đúng giây hiện tại
                 syncBgmUiAndAudio(false);
-                return;
-            }
-            const wasActive = Boolean(sceneBgmDisabledInLn || (currentBgmKey && currentBgmKey.startsWith("scene")));
-            sceneBgmDisabledInLn = false;
-            sceneBgmUserRadioOverride = false;
-            if (wasActive || currentBgmKey === "scene_muted") {
-                currentBgmKey = "";
-                syncBgmUiAndAudio(true);
             }
             return;
         }
-        // Khi bật lại thủ công -> xóa mọi trạng thái chặn cũ và tự bật BGM tổng êm ái nếu đang tắt
+        // Khi bật lại thủ công -> xóa trạng thái lỗi tạm (nếu có) và tự bật BGM tổng êm ái nếu đang tắt
         if (o.userReEnabled) {
             failedSceneTracks.delete(src);
             if (!bgmEnabled || bgmVolume <= 0) {
@@ -1438,16 +1452,25 @@
                 notify("🎵 Đã tự mở lại BGM tổng để phát nhạc nền của Hồi này!");
             }
         }
-        if (failedSceneTracks.has(src)) return;
-        sceneBgmDisabledInLn = false;
-        sceneBgmUserRadioOverride = false;
+        if (failedSceneTracks.has(src)) {
+            const hadScene = Boolean(sceneBgmOverride) || Boolean(currentBgmKey && currentBgmKey.startsWith("scene:"));
+            sceneBgmOverride = null;
+            if (hadScene && !o.skipSync) syncBgmUiAndAudio(true);
+            return;
+        }
         const sameSrc = Boolean(sceneBgmOverride && sceneBgmOverride.src === src && currentBgmKey === `scene:${src}` && !bgmAudio.paused);
         sceneBgmOverride = { src, label: label || "Scene Ambient" };
         if (isStoryTabVisible()) {
             activeMainTab = "story";
             if (!sameSrc || o.userReEnabled) {
-                if (o.userReEnabled) currentBgmKey = "";
                 syncBgmUiAndAudio(!o.userReEnabled);
+            } else {
+                const sTrackEl = document.getElementById("storyBgmTrackName");
+                if (sTrackEl && label) {
+                    sTrackEl.textContent = `🎬 ${label}`;
+                    sTrackEl.title = `Nhạc theo cảnh: ${label} (${src})`;
+                }
+                syncPipRadioDeckUi();
             }
         }
     };
@@ -1621,12 +1644,15 @@
         const isRadioMode = Boolean(spec.isRadio);
         const modeIco = playModeMeta(radioPlayMode).icon;
 
-        // Khi bước vào Vùng Khóa Nhạc Gốc từ bài Pip-Radio đang phát -> lưu lại mốc thời gian để phát tiếp mượt mà khi quay ra!
-        if (lockedZone && currentBgmKey && currentBgmKey.startsWith("radio:")) {
+        // Khi bước vào Vùng Khóa Nhạc Gốc hoặc bị Nhạc Cảnh LN ghi đè từ bài Pip-Radio đang phát ->
+        // lưu lại mốc thời gian để phát tiếp mượt mà khi quay ra hoặc tắt Nhạc Cảnh!
+        if ((lockedZone || spec.isScene) && currentBgmKey && currentBgmKey.startsWith("radio:")) {
             const curT = Number.isFinite(bgmAudio.currentTime) ? bgmAudio.currentTime : 0;
             savedRadioResume = { key: currentBgmKey, time: curT };
-            const prMod = document.getElementById("pipRadioModal");
-            if (prMod && prMod.classList.contains("open")) prMod.classList.remove("open");
+            if (lockedZone) {
+                const prMod = document.getElementById("pipRadioModal");
+                if (prMod && prMod.classList.contains("open")) prMod.classList.remove("open");
+            }
         }
 
         // Cập nhật thuộc tính loop theo 3 chế độ phát (Loop 1 / Loop List / Shuffle / Scene LN)
@@ -1694,9 +1720,6 @@
             } else if (spec.isScene) {
                 sTrackEl.textContent = `🎬 ${spec.label}`;
                 sTrackEl.title = `Nhạc theo cảnh: ${spec.label} (${spec.src})`;
-            } else if (spec.isSceneMuted) {
-                sTrackEl.textContent = "🔇 Cảnh: TẮT";
-                sTrackEl.title = "Nhạc nền theo cảnh Hồi LN đang tắt — bấm nút Cảnh: TẮT để bật lại hoặc mở Pip-Radio";
             } else if (curStoryTrack) {
                 sTrackEl.textContent = curStoryTrack.shortTitle;
                 sTrackEl.title = `${curStoryTrack.title} — Bấm để mở Elmo Pip-Radio & Custom Playlist`;
@@ -1707,7 +1730,7 @@
 
         syncPipRadioDeckUi();
 
-        if (!bgmEnabled || bgmVolume <= 0 || spec.isSceneMuted || !spec.src) {
+        if (!bgmEnabled || bgmVolume <= 0 || !spec.src) {
             if (bgmFadeTimer) { clearInterval(bgmFadeTimer); bgmFadeTimer = null; }
             try { bgmAudio.pause(); } catch (_) {}
             return;
@@ -1735,14 +1758,13 @@
         if (bgmAudio.paused) {
             bgmAudio.volume = targetV;
             safePlayBgmAudio();
-        } else {
+        } else if (Math.abs(bgmAudio.volume - targetV) > 0.005) {
             fadeBgmVolumeTo(targetV, 240);
         }
     }
 
     function unlockBgmOnGesture() {
         if (!bgmEnabled || bgmVolume <= 0) return;
-        if (sceneBgmDisabledInLn && isStoryTabVisible() && !sceneBgmUserRadioOverride) return;
         if (pendingAutoplayResume || bgmAudio.paused) {
             syncBgmUiAndAudio(false);
         }
@@ -1751,9 +1773,9 @@
     document.addEventListener("keydown", unlockBgmOnGesture, { passive: true });
 
     window.__elmoDuckBgm = function (mode) {
-        if (mode === "video") bgmDuckLevel = 0.0;
-        else if (mode === "voice" || mode === true) bgmDuckLevel = 0.10;
-        else bgmDuckLevel = 1.0;
+        const nextLevel = mode === "video" ? 0.0 : ((mode === "voice" || mode === true) ? 0.10 : 1.0);
+        if (bgmDuckLevel === nextLevel) return;
+        bgmDuckLevel = nextLevel;
         if (!bgmEnabled || bgmAudio.paused) return;
         fadeBgmVolumeTo(bgmVolume * bgmDuckLevel, mode ? 150 : 500);
     };
@@ -6704,8 +6726,16 @@
     if (armoryBgmNextBtn) armoryBgmNextBtn.addEventListener("click", () => radioChannel !== "auto" ? stepRadioTrack(1) : stepArmoryTrack(1));
     if (armoryBgmVolume) armoryBgmVolume.addEventListener("input", () => setBgmVolumeFromPct(armoryBgmVolume.value));
     if (storyBgmToggleBtn) storyBgmToggleBtn.addEventListener("click", toggleBgm);
-    if (storyBgmPrevBtn) storyBgmPrevBtn.addEventListener("click", () => radioChannel !== "auto" ? stepRadioTrack(-1) : stepStoryTrack(-1));
-    if (storyBgmNextBtn) storyBgmNextBtn.addEventListener("click", () => radioChannel !== "auto" ? stepRadioTrack(1) : stepStoryTrack(1));
+    if (storyBgmPrevBtn) storyBgmPrevBtn.addEventListener("click", () => {
+        const released = releaseLnSceneBgmForUserRadio(true);
+        if (radioChannel !== "auto") stepRadioTrack(-1, released);
+        else stepStoryTrack(-1, released);
+    });
+    if (storyBgmNextBtn) storyBgmNextBtn.addEventListener("click", () => {
+        const released = releaseLnSceneBgmForUserRadio(true);
+        if (radioChannel !== "auto") stepRadioTrack(1, released);
+        else stepStoryTrack(1, released);
+    });
     if (storyBgmVolume) storyBgmVolume.addEventListener("input", () => setBgmVolumeFromPct(storyBgmVolume.value));
 
     // === SỰ KIỆN ELMO PIP-RADIO & CUSTOM PLAYLIST PLAYER ===
@@ -6730,8 +6760,8 @@
 
     if (closePipRadioBtnEl) closePipRadioBtnEl.addEventListener("click", closePipRadioModal);
     if (pipRadioModalEl) pipRadioModalEl.addEventListener("click", (e) => { if (e.target === pipRadioModalEl) closePipRadioModal(); });
-    if (prPrevBtnEl) prPrevBtnEl.addEventListener("click", () => stepRadioTrack(-1, true));
-    if (prNextBtnEl) prNextBtnEl.addEventListener("click", () => stepRadioTrack(1, true));
+    if (prPrevBtnEl) prPrevBtnEl.addEventListener("click", () => { releaseLnSceneBgmForUserRadio(true); stepRadioTrack(-1, true); });
+    if (prNextBtnEl) prNextBtnEl.addEventListener("click", () => { releaseLnSceneBgmForUserRadio(true); stepRadioTrack(1, true); });
     if (prPlayPauseBtnEl) prPlayPauseBtnEl.addEventListener("click", () => { toggleBgm(); syncPipRadioDeckUi(); });
     if (prModeBtnEl) {
         prModeBtnEl.addEventListener("click", () => {
@@ -6797,11 +6827,14 @@
             radioChannel = "custom";
             if (firstNewId) radioTrackId = firstNewId;
             if (!bgmEnabled) { bgmEnabled = true; try { localStorage.setItem(BGM_EN_KEY, "1"); } catch (_) {} }
+            const released = releaseLnSceneBgmForUserRadio(false);
             saveRadioState();
             currentBgmKey = "";
             syncBgmUiAndAudio(false);
             renderPipRadioModal();
-            notify(`📂 Đã nạp ${files.length} bài nhạc cục bộ vào Custom Playlist và phát ngay!`);
+            notify(released
+                ? "📻 Đã chuyển sang Pip-Radio xuyên suốt (tắt Nhạc theo cảnh)"
+                : `📂 Đã nạp ${files.length} bài nhạc cục bộ vào Custom Playlist và phát ngay!`);
             if (window.__elmoAch) window.__elmoAch.record("radio_local", files.length);
         });
     }
@@ -6832,22 +6865,18 @@
             radioViewChannel = ch;
             if (ch === "auto") {
                 radioChannel = "auto";
-                sceneBgmUserRadioOverride = false;
                 saveRadioState();
-                currentBgmKey = "";
                 syncBgmUiAndAudio(true);
                 notify("🎛️ Pip-Radio: Chế độ Tự động đổi nhạc theo khu vực!");
             } else {
                 const playable = getPlayableTracksForChannel(ch);
                 if (playable.length) {
                     radioChannel = ch;
-                    sceneBgmUserRadioOverride = true;
-                    sceneBgmDisabledInLn = false;
                     if (!playable.some((t) => t.id === radioTrackId)) radioTrackId = playable[0].id;
                     if (!bgmEnabled) { bgmEnabled = true; try { localStorage.setItem(BGM_EN_KEY, "1"); } catch (_) {} }
+                    releaseLnSceneBgmForUserRadio(true);
                     saveRadioState();
-                    currentBgmKey = "";
-                    syncBgmUiAndAudio(true);
+                    syncBgmUiAndAudio(false);
                 }
             }
             if (window.__elmoAch) window.__elmoAch.record("radio_channel", ch);
@@ -6878,11 +6907,10 @@
                 if (!tr || !tr.available) return;
                 radioChannel = radioViewChannel === "custom" ? "custom" : tr.channel;
                 radioTrackId = tid;
-                sceneBgmUserRadioOverride = true;
-                sceneBgmDisabledInLn = false;
+                savedRadioResume = { key: "", time: 0 };
                 if (!bgmEnabled) { bgmEnabled = true; try { localStorage.setItem(BGM_EN_KEY, "1"); } catch (_) {} }
+                releaseLnSceneBgmForUserRadio(true);
                 saveRadioState();
-                currentBgmKey = "";
                 syncBgmUiAndAudio(false);
                 renderPipRadioModal();
             }

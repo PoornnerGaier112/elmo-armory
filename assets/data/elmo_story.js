@@ -1595,6 +1595,9 @@
     window.__elmoOnStoryTabActivated = async function () {
         if (storyLoaded) {
             renderResumeStrip();
+            if (storyMainLnArea && storyMainLnArea.style.display !== "none" && typeof window.__elmoOnLnSeriesActivated === "function") {
+                window.__elmoOnLnSeriesActivated();
+            }
             return;
         }
         storyLoaded = true;
@@ -1904,8 +1907,27 @@
         if (!lnSceneBgmToggleBtn) return;
         lnSceneBgmToggleBtn.textContent = sceneBgmEnabled ? "🎵 Cảnh: BẬT" : "🔇 Cảnh: TẮT";
         lnSceneBgmToggleBtn.classList.toggle("off", !sceneBgmEnabled);
+        lnSceneBgmToggleBtn.title = sceneBgmEnabled
+            ? "Đang bật Nhạc theo cảnh (ghi đè Pip-Radio/BGM chung khi đổi Hồi) — bấm để nhả về Pip-Radio xuyên suốt"
+            : "Đang tắt Nhạc theo cảnh (giữ nguyên nhạc Pip-Radio/BGM chung xuyên suốt mọi Hồi) — bấm để bật lại nhạc cảnh";
     }
     syncSceneBgmToggleUi();
+
+    window.__elmoGetLnSceneBgmEnabled = function () {
+        return Boolean(sceneBgmEnabled);
+    };
+    window.__elmoSetLnSceneBgmEnabled = function (enabled, opts = {}) {
+        const o = (opts && typeof opts === "object") ? opts : {};
+        const next = Boolean(enabled);
+        const changed = sceneBgmEnabled !== next;
+        sceneBgmEnabled = next;
+        try { localStorage.setItem(LN_SCENE_BGM_KEY, sceneBgmEnabled ? "1" : "0"); } catch (_) {}
+        syncSceneBgmToggleUi();
+        if (!o.skipApply) {
+            applyEpisodeSceneBgm(activeLnEp, o);
+        }
+        return changed;
+    };
 
     // Thanh tiến độ đọc dùng chung qua window.__elmoReaderCore
     function updateScrollProgress() {
@@ -2199,10 +2221,8 @@
         const o = (opts && typeof opts === "object") ? opts : {};
         if (sceneBgmEnabled && ep && ep.bgm && ep.bgm.exists && ep.bgm.file) {
             window.__elmoSetSceneBgm(ep.bgm.file, ep.bgm.label, o);
-        } else if (!sceneBgmEnabled && ep) {
-            window.__elmoSetSceneBgm(null, "", { userDisabled: true });
         } else {
-            window.__elmoSetSceneBgm(null, "", {});
+            window.__elmoSetSceneBgm(null, "", o);
         }
     }
 
@@ -2528,7 +2548,7 @@
     function backToLnLobby() {
         if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio(true);
         if (typeof window.__elmoStopCueAudio === "function") window.__elmoStopCueAudio(true);
-        if (typeof window.__elmoSetSceneBgm === "function") window.__elmoSetSceneBgm(null);
+        if (typeof window.__elmoSetSceneBgm === "function") window.__elmoSetSceneBgm(null, "", { crossfade: true });
         releaseLnVideos();
         if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("modal_close");
         activeLnEp = null;
@@ -3310,11 +3330,15 @@
             sceneBgmEnabled = !sceneBgmEnabled;
             try { localStorage.setItem(LN_SCENE_BGM_KEY, sceneBgmEnabled ? "1" : "0"); } catch (_) {}
             syncSceneBgmToggleUi();
-            applyEpisodeSceneBgm(activeLnEp, sceneBgmEnabled ? { userReEnabled: true } : { userDisabled: true });
+            if (sceneBgmEnabled) {
+                applyEpisodeSceneBgm(activeLnEp, { userReEnabled: true });
+            } else {
+                if (typeof window.__elmoSetSceneBgm === "function") window.__elmoSetSceneBgm(null);
+            }
             if (typeof window.__elmoShowToast === "function") {
                 window.__elmoShowToast(sceneBgmEnabled
-                    ? `🎵 Đã bật nhạc nền theo cảnh${activeLnEp && activeLnEp.bgm ? `: ${activeLnEp.bgm.label}` : ""}`
-                    : "🔇 Đã tắt nhạc nền theo cảnh (sẽ giữ nguyên khi chuyển Hồi)");
+                    ? `🎵 Đã bật nhạc nền theo cảnh${activeLnEp && activeLnEp.bgm && activeLnEp.bgm.label ? `: ${activeLnEp.bgm.label}` : ""}`
+                    : "📻 Đã tắt Nhạc theo cảnh — phát xuyên suốt nhạc Pip-Radio / BGM chung");
             }
         });
     }
@@ -3455,7 +3479,7 @@
     };
     window.__elmoOnLnSeriesDeactivated = function () {
         releaseLnVideos();
-        if (typeof window.__elmoSetSceneBgm === "function") window.__elmoSetSceneBgm(null);
+        if (typeof window.__elmoSetSceneBgm === "function") window.__elmoSetSceneBgm(null, "", { crossfade: true });
         if (typeof window.__elmoStopCueAudio === "function") window.__elmoStopCueAudio(true);
         if (window.__elmoReaderCore) {
             window.__elmoReaderCore.closeLorePopover();
