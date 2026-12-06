@@ -22,6 +22,7 @@
     const storySeasonBannerMeta = document.getElementById("storySeasonBannerMeta");
     const storySearchInput = document.getElementById("storySearchInput");
     const storySearchClearBtn = document.getElementById("storySearchClearBtn");
+    const storySortToggleBtn = document.getElementById("storySortToggleBtn");
     const storyEpList = document.getElementById("storyEpList");
 
     const storyReaderTopBar = document.getElementById("storyReaderTopBar");
@@ -317,8 +318,8 @@
             const byLower = new Map();
             const addTerm = (term, entry) => {
                 const clean = String(term || "").trim();
-                if (clean.length < 4 || clean.length > 44) return;
                 const low = clean.toLowerCase();
+                if ((clean.length < 4 && low !== "ada") || clean.length > 44) return;
                 if (GENERIC_SKIP.has(low)) return;
                 if (/^\d+$/.test(low)) return;
                 if (!byLower.has(low)) byLower.set(low, entry);
@@ -574,7 +575,14 @@
     let storyIndexData = null;
     const episodeCache = {};
     const pendingEpisodeResolvers = {};
-    let activeSeason = 1; // Mặc định mở Mùa 1 cho gọn gàng & dễ duyệt
+    const pendingIndexResolvers = [];
+    const STORY_SORT_KEY = "elmo_story_sort_v1";
+    let storySortMode = "newest"; // Mặc định Mới nhất -> Tập 42 Mùa 6 lên ngay đầu!
+    try {
+        const sv = localStorage.getItem(STORY_SORT_KEY);
+        if (sv === "oldest" || sv === "newest") storySortMode = sv;
+    } catch (_) {}
+    let activeSeason = 0; // Mặc định xem Tất cả để Tập 42 Mùa 6 hiện ngay đầu danh sách
     let filterCastKey = "";
     let searchQuery = "";
     let activeEpisodeId = "";
@@ -582,7 +590,16 @@
     let ammoObserver = null;
     let storyLoaded = false;
 
-    // Hook nạp động từng tập rời (ep_01.js .. ep_37.js + EX) — chạy mượt toàn bộ tập cả offline file:// lẫn online!
+    function syncStorySortBtn() {
+        if (!storySortToggleBtn) return;
+        storySortToggleBtn.textContent = storySortMode === "newest" ? "↓ Mới nhất" : "↑ Cũ nhất";
+        storySortToggleBtn.title = storySortMode === "newest"
+            ? "Đang xếp Tập mới nhất lên đầu (Tập 42 Mùa 6 đầu bảng) — bấm để đổi sang Cũ nhất"
+            : "Đang xếp từ Tập 1 ➔ Tập mới nhất — bấm để đưa Tập mới nhất lên đầu";
+    }
+    syncStorySortBtn();
+
+    // Hook nạp động từng tập rời (ep_01.js .. ep_42.js + Melee + EX) — chạy mượt toàn bộ tập cả offline file:// lẫn online!
     window.__elmoRegisterEpisode = function (epId, data) {
         if (!epId || !data) return;
         episodeCache[epId] = data;
@@ -590,6 +607,16 @@
         if (Array.isArray(resolvers) && resolvers.length) {
             delete pendingEpisodeResolvers[epId];
             resolvers.forEach((fn) => { try { fn(data); } catch (_) {} });
+        }
+    };
+    window.__elmoRegisterStoryEpisode = window.__elmoRegisterEpisode;
+    window.__elmoRegisterStoryIndex = function (data) {
+        if (!data) return;
+        storyIndexData = data;
+        syncStoryCountsUI();
+        while (pendingIndexResolvers.length) {
+            const fn = pendingIndexResolvers.shift();
+            try { fn(data); } catch (_) {}
         }
     };
 
@@ -644,12 +671,14 @@
         if (!storyIndexData) return;
         const regEp = storyIndexData.regular_episodes || (storyIndexData.episodes || []).filter((e) => !e.is_ex).length;
         const exEp = storyIndexData.ex_episodes || (storyIndexData.episodes || []).filter((e) => e.is_ex).length;
-        const sCnt = storyIndexData.regular_seasons || (storyIndexData.seasons || []).filter((s) => Number(s.id) !== 99).length || 1;
+        const meleeEp = Number(storyIndexData.melee_episodes || 0);
+        const sCnt = storyIndexData.regular_seasons || (storyIndexData.seasons || []).filter((s) => Number(s.id) !== 99 && s.code !== "MELEE").length || 1;
+        const meleeTail = meleeEp > 0 ? " + Melee" : "";
         const exTail = exEp ? " + EX" : "";
-        if (tabStoryPill) tabStoryPill.textContent = `${sCnt} Mùa · ${regEp} Tập${exTail}`;
+        if (tabStoryPill) tabStoryPill.textContent = `${sCnt} Mùa${meleeTail} · ${regEp} Tập${exTail}`;
         if (storySeriesGunfactBtn) {
-            storySeriesGunfactBtn.textContent = `🔧 Elmo Gun Fact (${sCnt} Mùa · ${regEp}${exEp ? "+EX" : ""})`;
-            storySeriesGunfactBtn.title = `Ngoại Truyện: Elmo Gun Fact (${sCnt} Mùa · ${regEp} Tập${exTail})`;
+            storySeriesGunfactBtn.textContent = `🔧 Elmo Gun Fact (${sCnt} Mùa${meleeTail} · ${regEp}${exEp ? "+EX" : ""})`;
+            storySeriesGunfactBtn.title = `Ngoại Truyện: Elmo Gun Fact (${sCnt} Mùa${meleeTail} · ${regEp} Tập${exTail})`;
         }
     }
 
@@ -658,19 +687,35 @@
         if (storyIndexData) return storyIndexData;
         if (storyIndexPromise) return storyIndexPromise;
         storyIndexPromise = (async () => {
-            try {
-                const resp = await fetch("assets/story/story_index.json", { cache: "no-cache" });
-                if (resp.ok) {
-                    storyIndexData = await resp.json();
-                    syncStoryCountsUI();
-                    return storyIndexData;
-                }
-            } catch (_) {}
+            const isHttp = window.location && (window.location.protocol === "http:" || window.location.protocol === "https:");
+            if (isHttp) {
+                try {
+                    const resp = await fetch("assets/story/story_index.json", { cache: "no-cache" });
+                    if (resp.ok) {
+                        storyIndexData = await resp.json();
+                        syncStoryCountsUI();
+                        return storyIndexData;
+                    }
+                } catch (_) {}
+            }
             if (window.__ELMO_STORY_FALLBACK && window.__ELMO_STORY_FALLBACK.index) {
                 storyIndexData = window.__ELMO_STORY_FALLBACK.index;
                 syncStoryCountsUI();
                 return storyIndexData;
             }
+            // Fallback động qua assets/story/story_index.js khi chạy offline file://
+            const dynIdx = await new Promise((resolve) => {
+                let done = false;
+                const finish = (v) => { if (!done) { done = true; resolve(v || null); } };
+                pendingIndexResolvers.push(finish);
+                const sc = document.createElement("script");
+                sc.src = "assets/story/story_index.js";
+                sc.async = true;
+                sc.onerror = () => finish(null);
+                document.head.appendChild(sc);
+                setTimeout(() => finish(storyIndexData || null), 5000);
+            });
+            if (dynIdx) return dynIdx;
             storyIndexPromise = null;
             return null;
         })();
@@ -792,6 +837,20 @@
             return true;
         });
 
+        // Sắp xếp theo Mới nhất (Tập 42 Mùa 6 lên ngay đầu!) hoặc Cũ nhất
+        if (storySortMode === "newest") {
+            const epWeight = (ep) => {
+                const id = String(ep.id || "");
+                const mGun = id.match(/^ep_(\d+)$/);
+                if (mGun) return 10000 + parseInt(mGun[1], 10);
+                const mMelee = id.match(/^ep_m(\d+)$/);
+                if (mMelee) return 5000 + parseInt(mMelee[1], 10);
+                if (ep.is_ex || id === "ep_ex") return 4000;
+                return 1000;
+            };
+            shown = shown.slice().sort((a, b) => epWeight(b) - epWeight(a));
+        }
+
         if (storyCastFilterSelect) storyCastFilterSelect.value = filterCastKey;
         if (storySearchClearBtn) storySearchClearBtn.classList.toggle("visible", Boolean(q));
 
@@ -868,7 +927,7 @@
                         <div class="story-ep-bottom">
                             <div class="story-ep-cast-row">
                                 <div class="story-ep-chibis">${chibisHtml}</div>
-                                <span class="story-ep-stat-pill">${ep.weapon_count} ${Number(ep.season) === 6 ? "món cận chiến" : "khẩu súng"} &middot; ${ep.dialogue_count} đoạn thoại</span>
+                                <span class="story-ep-stat-pill">${ep.weapon_count} ${String(ep.id || "").startsWith("ep_m") ? "món cận chiến" : "khẩu súng"} &middot; ${ep.dialogue_count} đoạn thoại</span>
                             </div>
                             <button type="button" class="story-read-cta" data-read-ep="${esc(ep.id)}">▶ ĐỌC TẬP</button>
                         </div>
@@ -881,8 +940,8 @@
     // === DẢI "▶ ĐỌC TIẾP & MỚI NHẤT" ===
     function getLatestEpisodesInfo() {
         const eps = (storyIndexData && Array.isArray(storyIndexData.episodes)) ? storyIndexData.episodes : [];
-        const gunEps = eps.filter((e) => !e.is_ex && Number(e.season) !== 6 && Number(e.season) !== 99);
-        const meleeEps = eps.filter((e) => Number(e.season) === 6);
+        const gunEps = eps.filter((e) => !e.is_ex && !String(e.id || "").startsWith("ep_m") && Number(e.season) !== 99);
+        const meleeEps = eps.filter((e) => String(e.id || "").startsWith("ep_m"));
         return {
             latestGun: gunEps.length ? gunEps[gunEps.length - 1] : (eps[0] || null),
             latestMelee: meleeEps.length ? meleeEps[meleeEps.length - 1] : null,
@@ -907,6 +966,10 @@
             storyResumePct.textContent = "Mới";
         }
         const { latestGun, latestMelee } = getLatestEpisodesInfo();
+        if (storyLatestLnChip) {
+            storyLatestLnChip.innerHTML = `<img class="ui-icon-img sm" src="assets/icons/ui/book.webp" alt="" aria-hidden="true"> LN mới nhất (Hồi 4.4D)`;
+            storyLatestLnChip.title = "Mở ngay Hồi mới nhất của Chính Truyện Chương 4 (Hồi 4.4D)";
+        }
         if (storyLatestGunChip && latestGun) {
             storyLatestGunChip.dataset.targetEp = latestGun.id;
             storyLatestGunChip.textContent = `🔧 Gun Fact mới nhất (T.${latestGun.number})`;
@@ -1057,6 +1120,9 @@
         activeEpisodeId = ep.id;
         activeMicSpeaker = "";
         if (window.__elmoAch) window.__elmoAch.record("gunfact_read", ep.id);
+        if (ep.id === "ep_42" && window.__elmoCutscenes && typeof window.__elmoCutscenes.trigger === "function") {
+            setTimeout(() => { window.__elmoCutscenes.trigger("cs_t42_arctic_steel", false); }, 550);
+        }
         const allEps = (storyIndexData && storyIndexData.episodes) ? storyIndexData.episodes : [];
         const curIdx = allEps.findIndex((x) => x.id === ep.id);
         const prevEp = curIdx > 0 ? allEps[curIdx - 1] : null;
@@ -1087,7 +1153,7 @@
         const ammoList = [];
         const speakersMap = new Map();
         const blocksHtml = (ep.blocks || []).map((b, bIdx) => {
-            if (b.type === "scene") {
+            if (b.type === "scene" || b.type === "section") {
                 return `<h3 class="story-scene-div">${esc(b.title)}</h3>`;
             }
             if (b.type === "narration") {
@@ -1388,6 +1454,16 @@
         });
     }
 
+    if (storySortToggleBtn) {
+        storySortToggleBtn.addEventListener("click", () => {
+            storySortMode = storySortMode === "newest" ? "oldest" : "newest";
+            try { localStorage.setItem(STORY_SORT_KEY, storySortMode); } catch (_) {}
+            if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+            syncStorySortBtn();
+            renderEpisodeCards();
+        });
+    }
+
     // Ô tìm kiếm nhanh tập / súng / nhân vật (tự sáng nút "Tất cả" khi đang tìm kiếm!)
     if (storySearchInput) {
         storySearchInput.addEventListener("input", () => {
@@ -1610,12 +1686,17 @@
         if (typeof window.__elmoLoadLnIndex === "function") {
             window.__elmoLoadLnIndex().then((lnIdx) => {
                 if (lnIdx && Array.isArray(lnIdx.episodes_order) && lnIdx.episodes_order.length && storyLatestLnChip) {
-                    const lastId = lnIdx.episodes_order[lnIdx.episodes_order.length - 1];
-                    let lastCode = lastId;
+                    const allEpMap = new Map();
                     for (const ch of (lnIdx.chapters || [])) {
-                        const hit = (ch.episodes || []).find((e) => e.id === lastId);
-                        if (hit) { lastCode = hit.code; break; }
+                        for (const e of (ch.episodes || [])) allEpMap.set(e.id, e);
                     }
+                    const revIds = lnIdx.episodes_order.slice().reverse();
+                    const lastId = revIds.find((eid) => {
+                        const obj = allEpMap.get(eid);
+                        return obj && !obj.is_side_ops;
+                    }) || lnIdx.episodes_order[lnIdx.episodes_order.length - 1];
+                    const hit = allEpMap.get(lastId);
+                    const lastCode = hit ? hit.code : lastId;
                     storyLatestLnChip.textContent = `📖 LN mới nhất (${lastCode})`;
                 }
             }).catch(() => {});
@@ -1668,6 +1749,7 @@
     const lnContinueBtn = document.getElementById("lnContinueBtn");
     const lnOpenMapBtn = document.getElementById("lnOpenMapBtn");
     const lnOpenStatusBtn = document.getElementById("lnOpenStatusBtn");
+    const lnSortChaptersBtn = document.getElementById("lnSortChaptersBtn");
     const lnTgmUnlockBtn = document.getElementById("lnTgmUnlockBtn");
     const lnChaptersList = document.getElementById("lnChaptersList");
 
@@ -1696,6 +1778,7 @@
 
     const lnMapModal = document.getElementById("lnMapModal");
     const lnMapDialog = document.getElementById("lnMapDialog");
+    const lnMapTitle = document.getElementById("lnMapTitle");
     const lnCloseMapBtn = document.getElementById("lnCloseMapBtn");
     const lnMapStage = document.getElementById("lnMapStage");
     const lnMapOriginBtn = document.getElementById("lnMapOriginBtn");
@@ -1723,6 +1806,11 @@
     const lnStatusBody = document.getElementById("lnStatusBody");
     const closeLnStatusBtn = document.getElementById("closeLnStatusBtn");
 
+    const lnWattzLightbox = document.getElementById("lnWattzLightbox");
+    const lnWattzLbImg = document.getElementById("lnWattzLbImg");
+    const lnWattzLbCap = document.getElementById("lnWattzLbCap");
+    const lnWattzLbCloseBtn = document.getElementById("lnWattzLbCloseBtn");
+
     const storyShell = document.getElementById("storyShell");
     const storyViewEl = document.getElementById("storyView");
 
@@ -1734,6 +1822,7 @@
         lnMapModal,
         npcModal,
         lnStatusModal,
+        lnWattzLightbox,
     ].forEach((el) => {
         if (el && el.parentElement !== document.body) {
             document.body.appendChild(el);
@@ -1746,7 +1835,22 @@
     const LN_SCENE_BGM_KEY = "elmo_ln_scene_bgm_v1";
     const LN_MAP_MODE_KEY = "elmo_ln_map_mode_v1";
     const LN_MAP_COORDS_KEY = "elmo_ln_map_coords_v1";
+    const LN_SORT_KEY = "elmo_ln_sort_v1";
     const FONT_KEY = "elmo_story_fontsize_v1";
+    let lnSortMode = "asc"; // "asc" (Ch.0 -> Ch.4) | "desc" (Chương mới nhất lên đầu)
+    try {
+        const ls = localStorage.getItem(LN_SORT_KEY);
+        if (ls === "desc" || ls === "asc") lnSortMode = ls;
+    } catch (_) {}
+    function syncLnSortBtn() {
+        if (!lnSortChaptersBtn) return;
+        lnSortChaptersBtn.classList.toggle("tgm-on", lnSortMode === "desc");
+        lnSortChaptersBtn.textContent = lnSortMode === "desc" ? "↓ Chương mới nhất" : "↑ Ch.0 ➔ Ch.4";
+        lnSortChaptersBtn.title = lnSortMode === "desc"
+            ? "Đang đưa Chương mới nhất (Ch.4) lên đầu — bấm để quay lại thứ tự Ch.0 ➔ Ch.4"
+            : "Đang xếp theo thứ tự Ch.0 ➔ Ch.4 — bấm để đưa Chương 4 mới nhất lên đầu!";
+    }
+    syncLnSortBtn();
 
     let lnIndexData = null;
     let defaultMapCoords = {};
@@ -1758,12 +1862,12 @@
     let selectedMapNodeId = "vault111_hill";
     let mapVisualMode = "pipboy"; // "pipboy" | "original"
     let mapRegion = "commonwealth"; // "commonwealth" | "far_harbor" | "nuka_world"
-    let mapChapFilter = "all"; // "all" | "0" | "1" | "2" | "2.5" | "3"
+    let mapChapFilter = "all"; // "all" | "0" | "1" | "2" | "2.5" | "3" | "4"
     let mapZoom = 1.0;
     let mapCalibActive = false;
     let activeStatusCh = "0";
     let draggingPin = null;
-    const expandedChapters = { ch0: true, ch1: false, ch2: false, ch25: false, ch3: false };
+    const expandedChapters = { ch0: true, ch1: false, ch2: false, ch25: false, ch3: false, ch4: false };
 
     let readSet = new Set();
     let lastEpId = "";
@@ -1791,6 +1895,10 @@
     }
     function isEpisodeUnlocked(epId) {
         if (isLnSpoilerBypassOn()) return true;
+        const meta = findEpSummary(epId);
+        if (meta && meta.unlock_after) {
+            return readSet.has(epId) || readSet.has(meta.unlock_after);
+        }
         const order = (lnIndexData && Array.isArray(lnIndexData.episodes_order)) ? lnIndexData.episodes_order : [];
         if (!order.length) return epId === "ch0_01";
         const idx = order.indexOf(epId);
@@ -1798,6 +1906,11 @@
         return readSet.has(epId) || readSet.has(order[idx - 1]);
     }
     function getPrevEpisodeCode(epId) {
+        const meta = findEpSummary(epId);
+        if (meta && meta.unlock_after) {
+            const req = findEpSummary(meta.unlock_after);
+            return req ? req.code : meta.unlock_after;
+        }
         const order = (lnIndexData && Array.isArray(lnIndexData.episodes_order)) ? lnIndexData.episodes_order : [];
         const idx = order.indexOf(epId);
         if (idx <= 0) return "Hồi 0.1";
@@ -1825,10 +1938,13 @@
     function syncLnTgmUi() {
         if (!lnTgmUnlockBtn) return;
         const on = isLnSpoilerBypassOn();
+        const tEps = (lnIndexData && lnIndexData.total_episodes) ? lnIndexData.total_episodes : 80;
+        const tNodes = (lnIndexData && Array.isArray(lnIndexData.map_nodes)) ? lnIndexData.map_nodes.length : 19;
+        const tChaps = (lnIndexData && lnIndexData.total_chapters) ? lnIndexData.total_chapters : 6;
         lnTgmUnlockBtn.classList.toggle("tgm-on", on);
         lnTgmUnlockBtn.textContent = on ? "🔓 TGM: ĐÃ MỞ HẾT" : "🔓 Mở nhanh (TGM)";
         lnTgmUnlockBtn.title = on
-            ? "Đang bật Mở khóa nhanh TGM (hiện toàn bộ 66 Hồi, 16 địa danh & 5 Chặng). Bấm để khôi phục khóa chống Spoiler!"
+            ? `Đang bật Mở khóa nhanh TGM (hiện toàn bộ ${tEps} Hồi, ${tNodes} địa danh & ${tChaps} Chặng). Bấm để khôi phục khóa chống Spoiler!`
             : "Công tắc Mở khóa nhanh (TGM / Đã đọc trước đó) — tạm gỡ khóa Spoiler Relic–Faraday";
     }
     syncLnTgmUi();
@@ -1948,9 +2064,10 @@
 
     function isLnSideOrPovEpisode(ep) {
         if (!ep) return false;
+        if (ep.is_side_ops) return true;
         if (String(ep.chapter_num) === "2.5") return true;
         if (/[bB]$/.test(String(ep.id || ""))) return true;
-        return /(pov|ngoại|side\s*log)/i.test(`${ep.chapter_code || ""} ${ep.code || ""} ${ep.title || ""}`);
+        return /(pov|ngoại|side\s*log|side-ops)/i.test(`${ep.chapter_code || ""} ${ep.code || ""} ${ep.title || ""}`);
     }
 
     function isLnRadioLine(b) {
@@ -2086,7 +2203,7 @@
     function renderLnLobby() {
         if (!lnIndexData || !lnChaptersList) return;
         syncLnTgmUi();
-        const totalEps = lnIndexData.total_episodes || 66;
+        const totalEps = lnIndexData.total_episodes || 80;
         const totalWords = lnIndexData.total_words || 0;
         const order = lnIndexData.episodes_order || [];
         const readCnt = order.filter((id) => readSet.has(id)).length;
@@ -2108,7 +2225,10 @@
             lnContinueBtn.title = `${contEp.code}: ${contEp.title}`;
         }
 
-        lnChaptersList.innerHTML = (lnIndexData.chapters || []).map((ch) => {
+        const chaptersOrdered = lnSortMode === "desc"
+            ? (lnIndexData.chapters || []).slice().reverse()
+            : (lnIndexData.chapters || []);
+        lnChaptersList.innerHTML = chaptersOrdered.map((ch) => {
             const eps = ch.episodes || [];
             const chUnl = isChapterUnlocked(ch);
             const chRead = eps.filter((e) => readSet.has(e.id)).length;
@@ -2153,13 +2273,18 @@
                     `;
                 }
                 const badges = [
+                    ep.is_side_ops ? `<span class="ln-media-badge sideops" title="Side-Ops độc lập cùng mạch Chương 4">📂 Side-Ops</span>` : "",
+                    ep.has_dossier ? `<span class="ln-media-badge holo" title="Kèm Hồ sơ 10 ảnh thực địa (thu gọn ẩn ở cuối bài)">📷 10 ảnh</span>` : "",
                     isFin ? `<span class="ln-media-badge finale" title="Hồi kết Chương — nhận thưởng Gacha!">🏆 Kết Chương</span>` : "",
                     ep.has_video ? `<span class="ln-media-badge vid" title="Có Video Cutscene">🎬 Video</span>` : "",
                     ep.has_holotape ? `<span class="ln-media-badge holo" title="Có Pip-Boy Terminal / Holotape">📼 Holotape</span>` : "",
                     ep.has_voice ? `<span class="ln-media-badge voice" title="Có Voice Chip / SFX">🔊 Voice</span>` : "",
                 ].join("");
+                const sideHintRow = (ep.is_side_ops && ep.side_ops_hint)
+                    ? `<div class="ln-sideops-row-hint">💡 ${esc(ep.side_ops_hint)}</div>`
+                    : "";
                 return `
-                    <button type="button" class="ln-ep-row ${isR ? "is-read" : ""} ${isCur ? "is-current" : ""}" data-ln-read-ep="${esc(ep.id)}">
+                    <button type="button" class="ln-ep-row ${isR ? "is-read" : ""} ${isCur ? "is-current" : ""} ${ep.is_side_ops ? "is-side-ops" : ""}" data-ln-read-ep="${esc(ep.id)}">
                         <div class="ln-ep-row-left">
                             <span class="ln-ep-status-dot">${isR ? "✓" : "•"}</span>
                             <span class="ln-ep-code">${esc(ep.code)}</span>
@@ -2169,6 +2294,7 @@
                             <span class="ln-loc-chip">📍 ${esc(ep.location)}</span>
                             ${badges}
                         </div>
+                        ${sideHintRow}
                     </button>
                 `;
             }).join("");
@@ -2261,9 +2387,17 @@
         readSet.add(ep.id);
         saveLnProgress();
         syncLnFontLabel();
+        if (window.__elmoAch) window.__elmoAch.record("ln_ep_read", ep.id);
+        if (window.__elmoCutscenes && typeof window.__elmoCutscenes.trigger === "function") {
+            if (ep.id === "ch4_04c") {
+                setTimeout(() => { window.__elmoCutscenes.trigger("cs_ch4_ursula_parade", false); }, 700);
+            } else if (ep.id === "ch4_03b" || ep.id === "ch4_04d") {
+                setTimeout(() => { window.__elmoCutscenes.trigger("cs_ch4_pol03_minutemen", false); }, 700);
+            }
+        }
 
         // Kiểm tra Hồi kết Chương để tự động trao Huy hiệu + Thưởng Gacha (+10 Vé Giới Hạn & +1 Lunchbox, 1 lần/Chương)!
-        const endMap = (lnIndexData && lnIndexData.chapter_end_episodes) ? lnIndexData.chapter_end_episodes : { "0": "ch0_08", "1": "ch1_12", "2": "ch2_19" };
+        const endMap = (lnIndexData && lnIndexData.chapter_end_episodes) ? lnIndexData.chapter_end_episodes : { "0": "ch0_08", "1": "ch1_12", "2": "ch2_19", "2.5": "ch25_07", "3": "ch3_20", "4": "ch4_04d" };
         const isChapterEnd = endMap[String(ep.chapter_num)] === ep.id;
         if (isChapterEnd) {
             if (typeof window.__elmoGrantChapterReward === "function") {
@@ -2301,9 +2435,14 @@
         const bgmNote = bgm.exists ? `🎵 Ambient: ${esc(bgm.label)}` : "";
         const isSidePov = isLnSideOrPovEpisode(ep);
         const heroVariantCls = isSidePov ? "ln-hero-side" : "ln-hero-main";
-        const logBadgeHtml = isSidePov
-            ? `<span class="ln-log-badge side">SIDE LOG // POV</span>`
-            : `<span class="ln-log-badge main">MAIN LOG // MBV ELMO</span>`;
+        const logBadgeHtml = ep.is_side_ops
+            ? `<span class="ln-log-badge side">SIDE-OPS // POL-03</span>`
+            : (isSidePov
+                ? `<span class="ln-log-badge side">SIDE LOG // POV</span>`
+                : `<span class="ln-log-badge main">MAIN LOG // MBV ELMO</span>`);
+        const sideOpsHeroHintHtml = (ep.is_side_ops && ep.side_ops_hint)
+            ? `<div class="ln-sideops-hero-hint">💡 ${esc(ep.side_ops_hint)}</div>`
+            : "";
 
         const injectLore = (htmlStr) => (
             window.__elmoReaderCore && typeof window.__elmoReaderCore.injectLoreLinks === "function"
@@ -2486,6 +2625,27 @@
             </div>
         ` : "";
 
+        const dossierList = Array.isArray(ep.dossier_gallery) ? ep.dossier_gallery.filter((x) => x && x.exists && x.file) : [];
+        const dossierHtml = dossierList.length ? `
+            <details class="ln-wattz-dossier" id="lnWattzDossier">
+                <summary>
+                    <span>📷 ${esc(ep.dossier_title || "Xem Hồ Sơ Ảnh Thực Địa POL-03 — Wattz")}</span>
+                    <span class="ln-wattz-dossier-toggle">${dossierList.length} ảnh · Bấm để mở ▾</span>
+                </summary>
+                <div class="ln-wattz-dossier-body">
+                    <p class="ln-wattz-dossier-note">Phụ lục ảnh thực địa thu thập tại Tòa Nhà Điện Tử Wattz (gấp gọn mặc định để giữ nguyên nhịp đọc Light Novel sạch sẽ). Bấm vào từng tấm ảnh để phóng lớn.</p>
+                    <div class="ln-wattz-grid">
+                        ${dossierList.map((item) => `
+                            <button type="button" class="ln-wattz-card" data-wattz-img="${esc(item.file)}" data-wattz-cap="${esc(item.caption || "")}" title="Bấm phóng lớn ảnh thực địa">
+                                <img src="${esc(item.file)}" alt="${esc(item.caption || "Ảnh thực địa Wattz")}" loading="lazy" decoding="async">
+                                <span class="ln-wattz-cap">${esc(item.caption || "")}</span>
+                            </button>
+                        `).join("")}
+                    </div>
+                </div>
+            </details>
+        ` : "";
+
         lnReaderBody.innerHTML = `
             <div class="ln-scene-hero ${heroVariantCls}" style="background:${esc(sc.gradient || "linear-gradient(135deg,#0f172a,#1e293b)")}">
                 ${sceneImgHtml}
@@ -2494,6 +2654,7 @@
                     ${logBadgeHtml}
                     <span class="story-ep-kicker">${esc(ep.chapter_code)} &middot; ${esc(ep.code)} &middot; 📍 ${esc(ep.location)}</span>
                     <h2 class="ln-scene-title">${esc(ep.title)}</h2>
+                    ${sideOpsHeroHintHtml}
                     <div class="ln-scene-meta">
                         <span>⏱ ~${ep.read_minutes || 4} phút đọc (${(ep.word_count || 0).toLocaleString("vi-VN")} từ)</span>
                         ${bgmNote ? `<span>&middot;</span><span>${bgmNote}</span>` : ""}
@@ -2502,9 +2663,19 @@
             </div>
             ${epHudHtml}
             ${blocksHtml}
+            ${dossierHtml}
             ${clearBannerHtml}
             ${compHtml}
         `;
+
+        const wattzDet = document.getElementById("lnWattzDossier");
+        if (wattzDet) {
+            wattzDet.addEventListener("toggle", () => {
+                if (wattzDet.open && window.__elmoAch) {
+                    window.__elmoAch.record("ln_wattz_dossier");
+                }
+            });
+        }
 
         lnReaderBody.querySelectorAll("video.ln-cutscene-video").forEach((vid) => {
             vid.addEventListener("play", () => {
@@ -2640,6 +2811,7 @@
         const map = lnIndexData.elmo_status_by_chapter || {};
         const key = map[String(chKey)] ? String(chKey) : "0";
         activeStatusCh = key;
+        if (window.__elmoAch) window.__elmoAch.record("ln_status_tab", key);
         const st = map[key];
         if (!st) return;
 
@@ -2685,6 +2857,33 @@
         `).join("");
 
         const unlockHtml = (st.unlocked || []).map((u) => `<li>${esc(u)}</li>`).join("");
+        const fleetList = Array.isArray(st.robot_fleet) ? st.robot_fleet : [];
+        const fleetHtml = fleetList.length ? `
+            <div class="ln-status-box">
+                <div class="ln-status-box-title">🤖 Đội Hình Robot Tự Động, Bàn Chế Tạo &amp; An Ninh Pháo Đài (${fleetList.length} Hạng Mục)</div>
+                <div class="ln-status-fleet-grid">
+                    ${fleetList.map((rf) => {
+                        const imgSrc = rf.img || rf.image || "";
+                        const thumb = imgSrc
+                            ? `<div class="ln-status-fleet-thumb"><img src="${esc(imgSrc)}" alt="${esc(rf.name)}" loading="lazy" decoding="async"></div>`
+                            : "";
+                        const badge = rf.badge ? `<span class="ln-status-fleet-badge">${esc(rf.badge)}</span>` : "";
+                        const inner = `
+                            ${thumb}
+                            <div class="ln-status-fleet-meta">
+                                ${badge}
+                                <div class="ln-status-fleet-name">${esc(rf.name)}</div>
+                                <div class="ln-status-fleet-role">${esc(rf.role || "")}</div>
+                            </div>
+                        `;
+                        if (rf.npc_key) {
+                            return `<button type="button" class="ln-status-fleet-card" data-status-npc="${esc(rf.npc_key)}" title="Bấm mở Hồ Sơ ${esc(rf.name)}">${inner}</button>`;
+                        }
+                        return `<div class="ln-status-fleet-card">${inner}</div>`;
+                    }).join("")}
+                </div>
+            </div>
+        ` : "";
 
         lnStatusBody.innerHTML = `
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 14px; border-radius:9px; background:rgba(56,189,248,0.10); border:1px solid rgba(56,189,248,0.34);">
@@ -2708,6 +2907,7 @@
                 <div class="ln-status-box-title">📦 Hậu Cần &amp; Tiếp Tế</div>
                 <div style="font-size:13.5px; color:#cbd5e1;">${esc(st.supply_status)}</div>
             </div>
+            ${fleetHtml}
             <div class="ln-status-box">
                 <div class="ln-status-box-title">👥 Đội Hình Hoạt Động Hiện Tại (${(st.squad || []).length} Thành Viên · Bấm mở Hồ Sơ)</div>
                 <div class="ln-comp-grid">${squadHtml}</div>
@@ -2853,6 +3053,9 @@
         const nodes = lnIndexData.map_nodes || [];
         const originNode = lnIndexData.map_origin || null;
         if (!nodes.length) return;
+        if (lnMapTitle) {
+            lnMapTitle.textContent = `🗺️ PIP-BOY 3000 // BẢN ĐỒ BẮC COMMONWEALTH & CAMBRIDGE (${nodes.length} ĐỊA DANH THẬT)`;
+        }
         const mapCfg = lnIndexData.map_config || {};
         const mapImgUrl = (mapCfg.exists && mapCfg.image) ? mapCfg.image : "";
         const natW = mapCfg.width || 1000;
@@ -2970,14 +3173,21 @@
         const orderTag = activeNode.order === 0
             ? `KHỞI NGUỒN // ${activeNode.tag}`
             : `MỐC #${String(activeNode.order).padStart(2, "0")} // ${activeNode.tag}`;
+        const photoHtml = (activeNode.image_exists && activeNode.image)
+            ? `<div class="ln-map-detail-photo"><img src="${esc(activeNode.image)}" alt="${esc(activeNode.name)}" loading="lazy" decoding="async"></div>`
+            : "";
 
         lnMapDetail.innerHTML = `
             <span class="ln-map-detail-tag">${esc(orderTag)}</span>
             <h3 class="ln-map-detail-name">${detIcon}<span>${esc(activeNode.name)}</span></h3>
+            ${photoHtml}
             <p class="ln-map-detail-desc">${esc(activeNode.summary)}</p>
             <div style="font-family:var(--font-mono); font-size:10.5px; color:${mapVisualMode === "pipboy" ? "#6ee7b7" : "#fcd34d"}; margin-top:4px;">CÁC HỒI TẠI ĐỊA DANH NÀY (${(activeNode.episodes || []).length}):</div>
             <div class="ln-map-ep-list">${epBtns}</div>
         `;
+        if (lnMapModal && lnMapModal.classList.contains("open") && activeNode && window.__elmoAch) {
+            window.__elmoAch.record("ln_map_node", activeNode.id);
+        }
         syncMapModeClasses();
     }
 
@@ -3010,6 +3220,16 @@
     if (lnReaderMapBtn) lnReaderMapBtn.addEventListener("click", () => openPipboyMap());
     if (lnOpenStatusBtn) lnOpenStatusBtn.addEventListener("click", () => openElmoStatusModal());
     if (lnReaderStatusBtn) lnReaderStatusBtn.addEventListener("click", () => openElmoStatusModal());
+    if (lnSortChaptersBtn) {
+        lnSortChaptersBtn.addEventListener("click", () => {
+            lnSortMode = lnSortMode === "desc" ? "asc" : "desc";
+            try { localStorage.setItem(LN_SORT_KEY, lnSortMode); } catch (_) {}
+            if (lnSortMode === "desc") expandedChapters.ch4 = true;
+            syncLnSortBtn();
+            if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+            if (lnIndexData) renderLnLobby();
+        });
+    }
     if (lnTgmUnlockBtn) {
         lnTgmUnlockBtn.addEventListener("click", () => {
             lnTgmUnlock = !lnTgmUnlock;
@@ -3023,9 +3243,12 @@
             }
             if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
             if (typeof window.__elmoShowToast === "function") {
+                const tEps = (lnIndexData && lnIndexData.total_episodes) ? lnIndexData.total_episodes : 80;
+                const tNodes = (lnIndexData && Array.isArray(lnIndexData.map_nodes)) ? lnIndexData.map_nodes.length : 19;
+                const tChaps = (lnIndexData && lnIndexData.total_chapters) ? lnIndexData.total_chapters : 6;
                 window.__elmoShowToast(
                     lnTgmUnlock
-                        ? "🔓 Đã bật Mở khóa nhanh (TGM) — toàn bộ 66 Hồi, 16 địa danh & 5 Chặng đã giải mã!"
+                        ? `🔓 Đã bật Mở khóa nhanh (TGM) — toàn bộ ${tEps} Hồi, ${tNodes} địa danh & ${tChaps} Chặng đã giải mã!`
                         : "🔒 Đã bật lại lớp khóa tuần tự chống Spoiler (Relic–Faraday) cho các Hồi chưa đọc!"
                 );
             }
@@ -3268,8 +3491,19 @@
         });
     }
 
+    function closeWattzLightbox() {
+        if (lnWattzLightbox) lnWattzLightbox.classList.remove("open");
+    }
+    if (lnWattzLbCloseBtn) lnWattzLbCloseBtn.addEventListener("click", closeWattzLightbox);
+    if (lnWattzLightbox) {
+        lnWattzLightbox.addEventListener("click", (e) => {
+            if (e.target === lnWattzLightbox) closeWattzLightbox();
+        });
+    }
+
     document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
+        if (lnWattzLightbox && lnWattzLightbox.classList.contains("open")) { closeWattzLightbox(); return; }
         const pipMod = document.getElementById("pipRadioModal");
         if (pipMod && pipMod.classList.contains("open")) return;
         if (lnMapModal && lnMapModal.classList.contains("open")) { closePipboyMap(); return; }
@@ -3370,6 +3604,14 @@
 
     if (lnReaderBody) {
         lnReaderBody.addEventListener("click", (e) => {
+            const wCard = e.target.closest("[data-wattz-img]");
+            if (wCard && lnWattzLightbox && lnWattzLbImg) {
+                lnWattzLbImg.src = wCard.dataset.wattzImg || "";
+                lnWattzLbImg.alt = wCard.dataset.wattzCap || "Ảnh thực địa POL-03 Wattz";
+                if (lnWattzLbCap) lnWattzLbCap.textContent = wCard.dataset.wattzCap || "";
+                lnWattzLightbox.classList.add("open");
+                return;
+            }
             const loreBtn = e.target.closest(".lore-link");
             if (loreBtn && window.__elmoReaderCore) {
                 e.stopPropagation();
@@ -3440,7 +3682,13 @@
         }
         let targetId = epId;
         if (!targetId && lnIndexData && Array.isArray(lnIndexData.episodes_order) && lnIndexData.episodes_order.length) {
-            targetId = lnIndexData.episodes_order[lnIndexData.episodes_order.length - 1];
+            // Ưu tiên Hồi chính mới nhất (bỏ qua Side-Ops ở cuối để nhảy đúng Hồi 4.4D)
+            const revOrder = lnIndexData.episodes_order.slice().reverse();
+            const mainLatest = revOrder.find((eid) => {
+                const m = findEpSummary(eid);
+                return m && !m.is_side_ops;
+            });
+            targetId = mainLatest || lnIndexData.episodes_order[lnIndexData.episodes_order.length - 1];
         }
         if (targetId && allowLatestFallback && !isEpisodeUnlocked(targetId)) {
             // Nếu Hồi mới nhất đang bị khóa chống Spoiler, báo nhẹ & mở Sảnh LN cho người dùng chọn bật TGM hoặc đọc tiếp

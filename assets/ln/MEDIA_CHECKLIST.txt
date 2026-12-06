@@ -7,33 +7,54 @@ giao diện Chính Truyện sẽ TỰ ĐỘNG phát hiện file thật (exists: 
 Lưu ý: Mọi file Chỉ huy thả tay vào `assets/ln/` luôn được ưu tiên tuyệt đối (KHÔNG bao giờ bị ghi đè).
 
 --- 1. ẢNH CẢNH 16:9 (assets/ln/scenes/ · khuyến nghị 1280x720 JPG) ---
-  [ĐÃ CÓ]        assets/ln/scenes/red_zone.jpg                  | Khe Nứt Vùng Đỏ — Vùng Đỏ rực lửa & cơn bão không gian sập xuống tàu Elmo (Hồi 0.1)
-  [ĐÃ CÓ]        assets/ln/scenes/vault111_hill.jpg             | Đồi Vault 111 — Đỉnh đồi Vault 111 nơi tàu MBV Elmo đáp xuống nhìn toàn cảnh Sanctuary (Hồi 0.3, 1.11, 2.19...)
-  [ĐÃ CÓ]        assets/ln/scenes/sanctuary_hills.jpg           | Sanctuary Hills — Khu dân cư hoang tàn hậu chiến bên bờ suối & căn nhà tiền chiến (Hồi 0.4, 1.2–1.3)
-  [ĐÃ CÓ]        assets/ln/scenes/red_rocket.jpg                | Trạm Red Rocket — Trạm xăng Red Rocket cổ điển & hang chuột ngầm (Hồi 0.5, 2.13)
-  [ĐÃ CÓ]        assets/ln/scenes/concord_museum.jpg            | Bảo Tàng Tự Do Concord — Quảng trường thị trấn Concord, Bảo tàng Tự do & bộ giáp T-45 trên nóc nhà (Hồi 0.6–0.7)
-  [ĐÃ CÓ]        assets/ln/scenes/concord_sewer.jpg             | Cống Ngầm Concord — Đường cống ngầm tối mịt dưới lòng đất Concord — sào huyệt Deathclaw (Hồi 0.8)
-  [ĐÃ CÓ]        assets/ln/scenes/elmo_workshop_night.jpg       | Khoang Xưởng Tàu Elmo (Đêm) — Khoang kỹ thuật, khoang y tế & boong tàu MBV Elmo trong đêm tĩnh lặng (Hồi 0.2, 1.1, 1.12, 2.1, 2.9–2.12)
-  [ĐÃ CÓ]        assets/ln/scenes/robotics_disposal.jpg         | Robotics Disposal Ground — Bãi phế liệu robot tiền chiến nơi cỗ xe tăng 3 chân Prototype Sentry Bot ngủ yên (Hồi 1.4–1.6)
-  [ĐÃ CÓ]        assets/ln/scenes/usaf_olivia.jpg               | Trạm Vệ Tinh USAF Olivia — Đài chảo radar USAF Olivia & tầng hầm Phòng Intel chằng chịt bẫy mìn (Hồi 1.7–1.10)
+  [ĐÃ CÓ]        assets/ln/scenes/red_zone.webp                 | Khe Nứt Vùng Đỏ — Vùng Đỏ rực lửa & cơn bão không gian sập xuống tàu Elmo (Hồi 0.1)
+  [ĐÃ CÓ]        assets/ln/scenes/vault111_hill.webp            | Đồi Vault 111 — Đỉnh đồi Vault 111 nơi tàu MBV Elmo đáp xuống nhìn toàn cảnh Sanctuary (Hồi 0.3, 1.11, 2.19...)
+  [ĐÃ CÓ]        assets/ln/scenes/sanctuary_hills.webp          | Sanctuary Hills — Khu dân cư hoang tàn hậu chiến bên bờ suối & căn nhà tiền chiến (Hồi 0.4, 1.2–1.3)
+  [ĐÃ CÓ]        assets/ln/scenes/red_rocket.webp               | Trạm Red Rocket — Trạm xăng Red Rocket cổ điển & hang chuột ngầm (Hồi 0.5, 2.13)
+  [ĐÃ CÓ]        assets/ln/scenes/concord_museum.webp           | Bảo Tàng Tự Do Concord — Quảng trường thị trấn Concord, Bảo tàng Tự do & bộ giáp T-45 trên nóc nhà (Hồi 0.6–0.7)
+  [ĐÃ CÓ]        assets/ln/scenes/concord_sewer.webp            | Cống Ngầm Concord — Đường cống ngầm tối mịt dưới lòng đất Concord — sào huyệt Deathclaw (Hồi 0.8)
+  [ĐÃ CÓ]        assets/ln/scenes/elmo_workshop_night.webp      | Khoang Xưởng Tàu Elmo (Đêm) — Khoang kỹ thuật, khoang y tế & boong tàu MBV Elmo trong đêm tĩnh lặng (Hồi 0.2, 1.1, 1.12, 2.1, 2.9–2.12)
+  [ĐÃ CÓ]        assets/ln/scenes/robotics_disposal.webp        | Robotics Disposal Ground — Bãi phế liệu robot tiền chiến nơi cỗ xe tăng 3 chân Prototype Sentry Bot ngủ yên (Hồi 1.4–1.6)
+  [ĐÃ CÓ]        assets/ln/scenes/usaf_olivia.webp              | Trạm Vệ Tinh USAF Olivia — Đài chảo radar USAF Olivia & tầng hầm Phòng Intel chằng chịt bẫy mìn (Hồi 1.7–1.10)
   [ĐÃ CÓ]        assets/ln/scenes/abernathy_farm.jpg            | Trang Trại Abernathy — Trang trại dựng quanh chân cột điện cao thế phía Tây Nam (Hồi 2.2)
-  [ĐÃ CÓ]        assets/ln/scenes/drumlin_carla.jpg             | Quán Ăn Drumlin & Ngã Ba Carla — Ngã ba bò thồ gặp thương nhân Carla, quán ăn Drumlin & rạp chiếu Starlight (Hồi 2.3–2.5)
-  [ĐÃ CÓ]        assets/ln/scenes/lexington_corvega.jpg         | Thị Trấn Ma Lexington — Toàn cảnh thị trấn ma Lexington & Siêu thị Super-Duper Mart nhìn từ trên cao (Hồi 2.6, 2.8)
-  [ĐÃ CÓ]        assets/ln/scenes/museum_interior.jpg           | Bên Trong Bảo Tàng Tự Do — Sảnh bức họa lịch sử & hành lang bên trong Bảo tàng Tự do Concord (Hồi 0.7)
-  [ĐÃ CÓ]        assets/ln/scenes/olivia_interior.jpg           | Hầm Ngầm Trạm USAF Olivia — Tầng hầm sắt thép, Phòng Intel 2077 & sào huyệt Ack-Ack dưới lòng Trạm Olivia (Hồi 1.8–1.9)
-  [ĐÃ CÓ]        assets/ln/scenes/starlight_drivein.jpg         | Rạp Chiếu Phim Starlight Drive-In — Bãi đậu xe rạp chiếu ngoài trời Starlight với màn hình khổng lồ & hố phóng xạ (Hồi 2.5)
-  [ĐÃ CÓ]        assets/ln/scenes/corvega_exterior.jpg          | Bên Ngoài Pháo Đài Nhà Máy Corvega — Khối pháo đài thép Corvega đồ sộ với ống khói & quả cầu thép biểu tượng (Hồi 2.7, 2.14)
-  [ĐÃ CÓ]        assets/ln/scenes/corvega_interior.jpg          | Hành Lang & Sảnh Trong Nhà Máy Corvega — Sảnh tiếp tân đổ nát & mê cung hành lang bên trong Pháo đài Corvega (Hồi 2.15–2.16)
-  [ĐÃ CÓ]        assets/ln/scenes/corvega_assembly.jpg          | Khu Dây Chuyền Lắp Ráp Corvega — Dây chuyền cánh tay robot đúc & lắp ráp khung xe tiền chiến trong lõi Pháo đài Corvega (Hồi 2.17–2.18)
-  [ĐÃ CÓ]        assets/ln/scenes/covenant_village.jpg          | Thị Trấn Covenant — Thị trấn tường trắng không một vết xước bên hồ phía Đông Bắc Commonwealth (Hồi 2.5B–2.5D)
-  [ĐÃ CÓ]        assets/ln/scenes/the_compound.jpg              | Khu Phức Hợp Ngầm The Compound — Ba cửa cống bê-tông ngầm nằm dưới bờ hồ đối diện thị trấn Covenant (Hồi 2.5E–2.5F)
-  [ĐÃ CÓ]        assets/ln/scenes/bunker_hill.jpg               | Pháo Đài Chợ Bunker Hill — Đài tưởng niệm & khu chợ giao thương pháo đài trọng yếu phương Đông (Hồi 2.5G)
-  [ĐÃ CÓ]        assets/ln/scenes/vault111_cryo.jpg             | Hành Lang Đông Lạnh Vault 111 — Cánh cửa bánh răng và hành lang buồng đông lạnh sâu dưới lòng Đồi Vault 111 (Hồi 3.2A–3.2B)
-  [ĐÃ CÓ]        assets/ln/scenes/college_square.jpg            | Quảng Trường College Square — Quảng trường đổ nát & ga tàu điện ngầm Cambridge ngập đàn xác sống (Hồi 3.4–3.7)
-  [ĐÃ CÓ]        assets/ln/scenes/cambridge_pd.jpg              | Đồn Cảnh Sát Cambridge — Pháo đài phòng thủ của Đội Trinh Sát Gladius thuộc Brotherhood of Steel (Hồi 3.8–3.9)
-  [ĐÃ CÓ]        assets/ln/scenes/arcjet_systems.jpg            | Cơ Sở Động Cơ ArcJet Systems — Khu thử nghiệm động cơ tên lửa tiền chiến & khoang lõi sâu bên dưới (Hồi 3.10B–3.11B)
-  [ĐÃ CÓ]        assets/ln/scenes/graygarden.jpg                | Nhà Kính Graygarden — Trang trại thủy canh dưới vòm kính do ba vị quản gia Mister Handy vận hành (Hồi 3.10A, 3.12A–3.12B)
-  [ĐÃ CÓ]        assets/ln/scenes/weston_water.jpg              | Nhà Máy Nước Weston — Nhà máy xử lý nước ngập lụt & năm trạm bơm công suất lớn bờ Tây (Hồi 3.13A–3.14A)
+  [ĐÃ CÓ]        assets/ln/scenes/drumlin_carla.webp            | Quán Ăn Drumlin & Ngã Ba Carla — Ngã ba bò thồ gặp thương nhân Carla, quán ăn Drumlin & rạp chiếu Starlight (Hồi 2.3–2.5)
+  [ĐÃ CÓ]        assets/ln/scenes/lexington_corvega.webp        | Thị Trấn Ma Lexington — Toàn cảnh thị trấn ma Lexington & Siêu thị Super-Duper Mart nhìn từ trên cao (Hồi 2.6, 2.8)
+  [ĐÃ CÓ]        assets/ln/scenes/museum_interior.webp          | Bên Trong Bảo Tàng Tự Do — Sảnh bức họa lịch sử & hành lang bên trong Bảo tàng Tự do Concord (Hồi 0.7)
+  [ĐÃ CÓ]        assets/ln/scenes/olivia_interior.webp          | Hầm Ngầm Trạm USAF Olivia — Tầng hầm sắt thép, Phòng Intel 2077 & sào huyệt Ack-Ack dưới lòng Trạm Olivia (Hồi 1.8–1.9)
+  [ĐÃ CÓ]        assets/ln/scenes/starlight_drivein.webp        | Rạp Chiếu Phim Starlight Drive-In — Bãi đậu xe rạp chiếu ngoài trời Starlight với màn hình khổng lồ & hố phóng xạ (Hồi 2.5)
+  [ĐÃ CÓ]        assets/ln/scenes/corvega_exterior.webp         | Bên Ngoài Pháo Đài Nhà Máy Corvega — Khối pháo đài thép Corvega đồ sộ với ống khói & quả cầu thép biểu tượng (Hồi 2.7, 2.14)
+  [ĐÃ CÓ]        assets/ln/scenes/corvega_interior.webp         | Hành Lang & Sảnh Trong Nhà Máy Corvega — Sảnh tiếp tân đổ nát & mê cung hành lang bên trong Pháo đài Corvega (Hồi 2.15–2.16)
+  [ĐÃ CÓ]        assets/ln/scenes/corvega_assembly.webp         | Khu Dây Chuyền Lắp Ráp Corvega — Dây chuyền cánh tay robot đúc & lắp ráp khung xe tiền chiến trong lõi Pháo đài Corvega (Hồi 2.17–2.18)
+  [ĐÃ CÓ]        assets/ln/scenes/covenant_village.webp         | Thị Trấn Covenant — Thị trấn tường trắng không một vết xước bên hồ phía Đông Bắc Commonwealth (Hồi 2.5B–2.5D)
+  [ĐÃ CÓ]        assets/ln/scenes/the_compound.webp             | Khu Phức Hợp Ngầm The Compound — Ba cửa cống bê-tông ngầm nằm dưới bờ hồ đối diện thị trấn Covenant (Hồi 2.5E–2.5F)
+  [ĐÃ CÓ]        assets/ln/scenes/bunker_hill.webp              | Pháo Đài Chợ Bunker Hill — Đài tưởng niệm & khu chợ giao thương pháo đài trọng yếu phương Đông (Hồi 2.5G)
+  [ĐÃ CÓ]        assets/ln/scenes/vault111_cryo.webp            | Hành Lang Đông Lạnh Vault 111 — Cánh cửa bánh răng và hành lang buồng đông lạnh sâu dưới lòng Đồi Vault 111 (Hồi 3.2A–3.2B)
+  [ĐÃ CÓ]        assets/ln/scenes/college_square.webp           | Quảng Trường College Square — Quảng trường đổ nát & ga tàu điện ngầm Cambridge ngập đàn xác sống (Hồi 3.4–3.7)
+  [ĐÃ CÓ]        assets/ln/scenes/cambridge_pd.webp             | Đồn Cảnh Sát Cambridge — Pháo đài phòng thủ của Đội Trinh Sát Gladius thuộc Brotherhood of Steel (Hồi 3.8–3.9)
+  [ĐÃ CÓ]        assets/ln/scenes/arcjet_systems.webp           | Cơ Sở Động Cơ ArcJet Systems — Khu thử nghiệm động cơ tên lửa tiền chiến & khoang lõi sâu bên dưới (Hồi 3.10B–3.11B)
+  [ĐÃ CÓ]        assets/ln/scenes/graygarden.webp               | Nhà Kính Graygarden — Trang trại thủy canh dưới vòm kính do ba vị quản gia Mister Handy vận hành (Hồi 3.10A, 3.12A–3.12B)
+  [ĐÃ CÓ]        assets/ln/scenes/weston_water.webp             | Nhà Máy Nước Weston — Nhà máy xử lý nước ngập lụt & năm trạm bơm công suất lớn bờ Tây (Hồi 3.13A–3.14A)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_starlight_night.webp  | Pháo Đài Đêm Starlight Drive-In — Pháo đài tôn thép Starlight Drive-In lên đèn dây ấm và tháp màn chiếu xanh (Hồi 4.1B)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_starlight_fort.webp   | Công Trường Pháo Đài Starlight — Sân rạp chiếu Starlight dựng tường tôn thép, chợ sắt vụn và bệ pháo phòng thủ (Hồi 4.4A)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_starlight_aerial.webp | Toàn Cảnh Rạp Chiếu Starlight — Toàn cảnh sân bãi rạp chiếu Starlight nhìn từ trên cao
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_covenant_gate.webp    | Cổng Tường Trắng Covenant — Bức tường trắng thị trấn Covenant trước cuộc di tản hoàng hôn (Hồi 4.3D)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_covenant_siege.webp   | Tập Kích Cơ Giới — Covenant — Đội quân robot hung hãn của Mechanist tập kích xé toạc tường trắng Covenant (Hồi 4.3A)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_wattz_exterior.webp   | Tòa Nhà Điện Tử Wattz — Ngoại cảnh Tòa nhà Điện tử Wattz — điểm giáng lâm bất ngờ của bộ ba POL-03 (Ngoại Truyện 4.X)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_ada_caravan_battle.webp | Cầu Mìn Nam & Đoàn Buôn Ada — Hỗn chiến tứ phương tại ngã ba đầu cầu mìn phía Nam Covenant & cửa hông Wattz (Hồi 4.3B)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_automatron_ada.webp   | Automatron Ada & Mạch Hồi Sinh — Chiến binh cơ giới Ada cùng manh mối về dây chuyền robot lạ ngoài vùng đất hoang (Hồi 4.2A)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_robot_workbench.webp  | Bàn Chế Tạo Robot (Robot Workbench) — Bàn Chế Tạo Robot cải tiến từ bản vẽ Ada ẩn dưới chân đồi Sanctuary (Hồi 4.4B)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_power_armor_t51.webp  | Power Armor T-51 Xanh Ô-Liu — Bộ giáp Power Armor T-51 quân đội xanh ô-liu thu hồi từ chốt quân sự Bắc Wattz (Hồi 4.3C)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_t51_checkpoint.webp   | Chốt Quân Sự T-51 Bắc Wattz — Chốt kiểm soát quân sự tiền chiến với lồng thép chứa giáp Power Armor T-51
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_sentry_bot_proto.webp | Đầu Kéo Prototype Sentry Bot — Hồ sơ Hầm 111 & đầu kéo cơ giới Prototype Sentry Bot trên tuyến hậu cần (Hồi 4.2B)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_robobrain_mechanist.webp | Bộ Não Sau Mặt Nạ Sọ — Robobrain — Cỗ máy Robobrain bí ẩn phát xung nhiễu sóng ozon trong đêm phục kích đầu Chương 4 (Hồi 4.1A)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_sanctuary_bridge_dawn.webp | Cầu Gỗ Sanctuary Hills Lúc Sáng Sớm — Cầu gỗ Sanctuary Hills trong sương sớm — lời hẹn chia tay cùng Nora & khởi công pháo đài (Hồi 4.2C)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_ursula_44c.webp       | Ursula — Nàng Bạch Tuộc Năm Tay — Bàn Chế Tạo Robot dưới chân đồi Sanctuary và sự ra đời của Ursula năm tay tím thẫm (Hồi 4.4C)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/mr_handy_minutemen.webp   | Đội Robot Xanh Lam Minutemen & Hải Đăng Starlight — Ngọn hải đăng xanh trên tháp màn chiếu Starlight và đội quân cơ giới sơn Xanh Lam Minutemen ra khơi (Hồi 4.4D)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_recruitment_beacon.webp | Tháp Đài Phát Thanh Chiêu Mộ — Tháp phát sóng chiêu mộ Minutemen trên đỉnh tháp màn chiếu Starlight
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_protectron.webp       | Đơn Vị Protectron Elmo — Hai đơn vị Protectron thu hồi từ Wattz đóng quân canh gác trên chiến xa Elmo
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_mister_handy.webp     | Mister Handy Tuyến Tiếp Tế — Robot Mister Handy hỗ trợ hậu cần Commonwealth
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_mister_gutsy.webp     | Mister Gutsy Hỏa Lực Quân Sự — Đơn vị Mister Gutsy Xanh Lam trấn thủ pháo đài Starlight Drive-In cùng Ursula
+  [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_gunners.webp          | Lính Đánh Thuê Gunners — Đội lính đánh thuê vũ trang chuyên nghiệp Gunners lăm le tuyến Nam Commonwealth
 
 --- 2. VIDEO CUTSCENE (assets/ln/video/ · MP4 16:9 < 25 MB) ---
   [ĐÃ CÓ]        assets/ln/video/ln_ch0_elmo_crash.mp4          | Cutscene Mở Màn — Chiến Xa Elmo Lao Qua Khe Nứt Không Gian — Video cắt cảnh mở màn gắn đầu Hồi 0.1 (MP4 16:9)
@@ -89,43 +110,49 @@ Lưu ý: Mọi file Chỉ huy thả tay vào `assets/ln/` luôn được ưu ti�
 
 --- 5. CHÂN DUNG NPC FALLOUT 4 (assets/ln/npcs/ · JPG) ---
   [ĐÃ CÓ]        assets/ln/npcs/codsworth.jpg                   | Codsworth — Quản gia Mister Handy
-  [ĐÃ CÓ]        assets/ln/npcs/preston.jpg                     | Preston Garvey — Dân quân Minutemen
+  [ĐÃ CÓ]        assets/ln/npcs/preston.webp                    | Preston Garvey — Dân quân Minutemen
   [ĐÃ CÓ]        assets/ln/npcs/sturges.jpg                     | Sturges — Kỹ sư & Thợ máy dân dụng
-  [ĐÃ CÓ]        assets/ln/npcs/mama_murphy.jpg                 | Mama Murphy — Nhà tiên tri Thị Kiến
+  [ĐÃ CÓ]        assets/ln/npcs/mama_murphy.webp                | Mama Murphy — Nhà tiên tri Thị Kiến
   [ĐÃ CÓ]        assets/ln/npcs/jun_long.jpg                    | Jun Long — Cư dân Sanctuary Hills
   [ĐÃ CÓ]        assets/ln/npcs/marcy_long.jpg                  | Marcy Long — Cư dân Sanctuary Hills
-  [ĐÃ CÓ]        assets/ln/npcs/blake_abernathy.jpg             | Blake Abernathy — Chủ trang trại Abernathy
-  [ĐÃ CÓ]        assets/ln/npcs/connie_abernathy.jpg            | Connie Abernathy — Thương nhân nông sản
-  [ĐÃ CÓ]        assets/ln/npcs/lucy_abernathy.jpg              | Lucy Abernathy — Nông dân Trang trại Abernathy
-  [ĐÃ CÓ]        assets/ln/npcs/carla.jpg                       | Trashcan Carla — Thương nhân lưu động
-  [ĐÃ CÓ]        assets/ln/npcs/trudy.jpg                       | Trudy — Chủ quán ăn Drumlin Diner
+  [ĐÃ CÓ]        assets/ln/npcs/blake_abernathy.webp            | Blake Abernathy — Chủ trang trại Abernathy
+  [ĐÃ CÓ]        assets/ln/npcs/connie_abernathy.webp           | Connie Abernathy — Thương nhân nông sản
+  [ĐÃ CÓ]        assets/ln/npcs/lucy_abernathy.webp             | Lucy Abernathy — Nông dân Trang trại Abernathy
+  [ĐÃ CÓ]        assets/ln/npcs/carla.webp                      | Trashcan Carla — Thương nhân lưu động
+  [ĐÃ CÓ]        assets/ln/npcs/trudy.webp                      | Trudy — Chủ quán ăn Drumlin Diner
   [ĐÃ CÓ]        assets/ln/npcs/patrick.jpg                     | Patrick — Con trai bà Trudy
-  [ĐÃ CÓ]        assets/ln/npcs/wolfgang.jpg                    | Wolfgang — Tay buôn chợ đen
-  [ĐÃ CÓ]        assets/ln/npcs/jared.jpg                       | Jared — Thủ lĩnh Raider Corvega
-  [ĐÃ CÓ]        assets/ln/npcs/ack_ack.jpg                     | Ack-Ack — Trùm Raider cầm Minigun
+  [ĐÃ CÓ]        assets/ln/npcs/wolfgang.webp                   | Wolfgang — Tay buôn chợ đen
+  [ĐÃ CÓ]        assets/ln/npcs/jared.webp                      | Jared — Thủ lĩnh Raider Corvega
+  [ĐÃ CÓ]        assets/ln/npcs/ack_ack.webp                    | Ack-Ack — Trùm Raider cầm Minigun
   [ĐÃ CÓ]        assets/ln/npcs/deathclaw.jpg                   | Deathclaw — Quái vật đỉnh chuỗi thức ăn
   [ĐÃ CÓ]        assets/ln/npcs/sentry_bot.jpg                  | Prototype Sentry Bot — Xe tăng tự hành ba chân Mk. IV
   [ĐÃ CÓ]        assets/ln/npcs/mole_rat.jpg                    | Mole Rat — Chuột chũi đột biến đào hang
   [ĐÃ CÓ]        assets/ln/npcs/feral_ghoul.jpg                 | Feral Ghoul — Xác sống nhiễm phóng xạ
-  [ĐÃ CÓ]        assets/ln/npcs/dogmeat.jpg                     | Dogmeat — Chó chăn cừu đất hoang
-  [ĐÃ CÓ]        assets/ln/npcs/swanson.jpg                     | Swanson — Người gác cổng & giám khảo bài kiểm tra SAFE
-  [ĐÃ CÓ]        assets/ln/npcs/penny_fitzgerald.jpg            | Penny Fitzgerald — Chủ tiệm tạp hóa thị trấn Covenant
-  [ĐÃ CÓ]        assets/ln/npcs/doctor_patricia.jpg             | Doctor Patricia — Bác sĩ phòng y tế Covenant
-  [ĐÃ CÓ]        assets/ln/npcs/jacob_orden.jpg                 | Jacob Orden — Thị trưởng thị trấn Covenant
-  [ĐÃ CÓ]        assets/ln/npcs/deezer.jpg                      | Deezer — Mister Handy bán nước chanh Covenant
-  [ĐÃ CÓ]        assets/ln/npcs/honest_dan.jpg                  | Honest Dan — Lính đánh thuê điều tra đoàn buôn mất tích
-  [ĐÃ CÓ]        assets/ln/npcs/lucas_miller.jpg                | Lucas Miller — Thương nhân bán giáp lưu động tuyến Bunker Hill
-  [ĐÃ CÓ]        assets/ln/npcs/manny.jpg                       | Manny — Lính gác cánh cửa ngầm khu phức hợp bên hồ
-  [ĐÃ CÓ]        assets/ln/npcs/roslyn_chambers.jpg             | Roslyn Chambers — Nhà nghiên cứu trưởng khu phức hợp ngầm
-  [ĐÃ CÓ]        assets/ln/npcs/amelia_stockton.jpg             | Amelia Stockton — Nạn nhân mất tích của đoàn buôn phương Đông
-  [ĐÃ CÓ]        assets/ln/npcs/old_man_stockton.jpg            | Old Man Stockton — Chủ chuỗi đoàn buôn Bunker Hill
-  [ĐÃ CÓ]        assets/ln/npcs/nora.jpg                        | Nora — Chủ nhân tiền chiến căn nhà xanh & cuộn băng "Hi Honey!"
-  [ĐÃ CÓ]        assets/ln/npcs/nate.jpg                        | Nate — Cựu binh tiền chiến tại hành lang Vault 111
-  [ĐÃ CÓ]        assets/ln/npcs/paladin_danse.jpg               | Paladin Danse — Chỉ huy Đội Trinh Sát Gladius
-  [ĐÃ CÓ]        assets/ln/npcs/scribe_haylen.jpg               | Scribe Haylen — Học giả kỹ thuật Đội Gladius
-  [ĐÃ CÓ]        assets/ln/npcs/knight_rhys.jpg                 | Knight Rhys — Hiệp sĩ trinh sát Đội Gladius
-  [ĐÃ CÓ]        assets/ln/npcs/supervisor_white.jpg            | Supervisor White — Quản lý trưởng nhà kính Graygarden
-  [ĐÃ CÓ]        assets/ln/npcs/supervisor_greene.jpg           | Supervisor Greene — Quản lý thương mại Graygarden
-  [ĐÃ CÓ]        assets/ln/npcs/supervisor_brown.jpg            | Supervisor Brown — Quản lý bảo trì nông trại Graygarden
+  [ĐÃ CÓ]        assets/ln/npcs/dogmeat.webp                    | Dogmeat — Chó chăn cừu đất hoang
+  [ĐÃ CÓ]        assets/ln/npcs/swanson.webp                    | Swanson — Người gác cổng & giám khảo bài kiểm tra SAFE
+  [ĐÃ CÓ]        assets/ln/npcs/penny_fitzgerald.webp           | Penny Fitzgerald — Chủ tiệm tạp hóa thị trấn Covenant
+  [ĐÃ CÓ]        assets/ln/npcs/doctor_patricia.webp            | Doctor Patricia — Bác sĩ phòng y tế Covenant
+  [ĐÃ CÓ]        assets/ln/npcs/jacob_orden.webp                | Jacob Orden — Thị trưởng thị trấn Covenant
+  [ĐÃ CÓ]        assets/ln/npcs/deezer.webp                     | Deezer — Mister Handy bán nước chanh Covenant
+  [ĐÃ CÓ]        assets/ln/npcs/honest_dan.webp                 | Honest Dan — Lính đánh thuê điều tra đoàn buôn mất tích
+  [ĐÃ CÓ]        assets/ln/npcs/lucas_miller.webp               | Lucas Miller — Thương nhân bán giáp lưu động tuyến Bunker Hill
+  [ĐÃ CÓ]        assets/ln/npcs/manny.webp                      | Manny — Lính gác cánh cửa ngầm khu phức hợp bên hồ
+  [ĐÃ CÓ]        assets/ln/npcs/roslyn_chambers.webp            | Roslyn Chambers — Nhà nghiên cứu trưởng khu phức hợp ngầm
+  [ĐÃ CÓ]        assets/ln/npcs/amelia_stockton.webp            | Amelia Stockton — Nạn nhân mất tích của đoàn buôn phương Đông
+  [ĐÃ CÓ]        assets/ln/npcs/old_man_stockton.webp           | Old Man Stockton — Chủ chuỗi đoàn buôn Bunker Hill
+  [ĐÃ CÓ]        assets/ln/npcs/nora.webp                       | Nora — Chủ nhân tiền chiến căn nhà xanh & cuộn băng "Hi Honey!"
+  [ĐÃ CÓ]        assets/ln/npcs/nate.webp                       | Nate — Cựu binh tiền chiến tại hành lang Vault 111
+  [ĐÃ CÓ]        assets/ln/npcs/paladin_danse.webp              | Paladin Danse — Chỉ huy Đội Trinh Sát Gladius
+  [ĐÃ CÓ]        assets/ln/npcs/scribe_haylen.webp              | Scribe Haylen — Học giả kỹ thuật Đội Gladius
+  [ĐÃ CÓ]        assets/ln/npcs/knight_rhys.webp                | Knight Rhys — Hiệp sĩ trinh sát Đội Gladius
+  [ĐÃ CÓ]        assets/ln/npcs/supervisor_white.webp           | Supervisor White — Quản lý trưởng nhà kính Graygarden
+  [ĐÃ CÓ]        assets/ln/npcs/supervisor_greene.webp          | Supervisor Greene — Quản lý thương mại Graygarden
+  [ĐÃ CÓ]        assets/ln/npcs/supervisor_brown.webp           | Supervisor Brown — Quản lý bảo trì nông trại Graygarden
+  [ĐÃ CÓ]        assets/ln/npcs/ada.webp                        | Ada — Chiến binh Automatron sống sót đoàn buôn Jackson
+  [ĐÃ CÓ]        assets/ln/npcs/ursula.webp                     | Ursula — Robot 5 tay tím thẫm — Hộ vệ pháo đài Starlight
+  [ĐÃ CÓ]        assets/ln/npcs/talia_mcgovern.webp             | Talia McGovern — Thợ cơ khí & bảo trì thiết bị Covenant
+  [ĐÃ CÓ]        assets/ln/npcs/brian_fitzgerald.webp           | Brian Fitzgerald — Dân quân giữ cổng & chồng Penny Fitzgerald
+  [ĐÃ CÓ]        assets/ln/npcs/ted_huntley.webp                | Ted Huntley — Thợ săn & lính gác tháp Covenant
+  [ĐÃ CÓ]        assets/ln/npcs/minutemen_robots.webp           | Đội Robot Xanh Lam Minutemen — 3 Mr. Handy tiếp tế + 1 Mr. Gutsy trấn thủ
 
 Lưu ý: Không vượt quá 25 MB/file để luôn tương thích Cloudflare Pages & GitHub Pages.

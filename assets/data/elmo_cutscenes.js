@@ -33,6 +33,20 @@
         maylingChibi: "assets/chibis/speaker_mayling.webp",
         wrench: "assets/cutscenes/fo4_wrench.webp",
         wine: "assets/cutscenes/fo4_wine.webp",
+        // V3.6 — 3 Special Cutscenes mới (100% ảnh thật, CẤM SVG)
+        ursulaSprite: "assets/cutscenes/cs_ursula_sprite.webp",
+        mrHandyBlue: "assets/cutscenes/cs_mr_handy_blue.webp",
+        mrGutsy: "assets/cutscenes/cs_mr_gutsy.webp",
+        rk62Prop: "assets/cutscenes/cs_rk62_prop.webp",
+        rk95Prop: "assets/cutscenes/cs_rk95_prop.webp",
+        minutemenEmblem: "assets/cutscenes/cs_minutemen_emblem.webp",
+        ppsh41Prop: "assets/cutscenes/cs_ppsh41_prop.webp",
+        suomiChibi: "assets/chibis/gfl2_suomi.webp",
+        balthildeChibi: "assets/chibis/doll_balthilde.webp",
+        koledaChibi: "assets/chibis/gfl2_koleda.webp",
+        papashaChibi: "assets/chibis/gfl2_papasha.webp",
+        mosinChibi: "assets/chibis/gfl2_mosin_nagant.webp",
+        nagantChibi: "assets/chibis/gfl2_nagant.webp",
     };
 
     const CUTSCENE_CATALOG = [
@@ -146,6 +160,48 @@
                 "🍶🔧 MAYLING: 'Hức... 187 ngày tăng ca rồi mà cờ-lê cũng rủ nhau bỏ trốn nữa!!'",
                 "🍶🔧 MAYLING: 'Chỉ huy cuộn trang nhanh quá làm rơi sạch đồ nghề của em rồi kìaaa!!'",
                 "🍶🔧 MAYLING: 'Khoan đã! Bình đó em mới giấu sáng nay mà — đứng lại đi!!'",
+            ],
+        },
+        {
+            id: "cs_ch4_ursula_parade",
+            title: "🐙 Cuộc Diễu Hành Bạch Tuộc 5 Tay & Đội Robot Xanh Lam",
+            tag: "CHƯƠNG 4 · TƯƠNG TÁC +2 MẢNH",
+            thumb: ASSETS.ursulaSprite,
+            accent: "#a855f7",
+            desc: "Ursula tím thẫm lướt ngang dẫn đầu Mr. Handy Xanh Lam và Mr. Gutsy — bấm trúng Ursula để nhún chào nhận +2 Mảnh!",
+            quotes: [
+                "🐙 MR. GUTSY: 'Tao mới chỉ khởi động thôi! Hoo-ah!'",
+                "🤖 URSULA (5 TAY): 'Tuyệt vời. Thật sự tuyệt vời.'",
+                "🔵 MR. HANDY XANH LAM: 'Một vạch trắng để nhắc mọi người đừng bắn tôi!'",
+                "🐙 ĐỘI ROBOT STARLIGHT: 'Pháo đài tôn rỉ đã có 7 hộ vệ thép — bấm trúng Ursula nhận +2 Mảnh!'",
+            ],
+        },
+        {
+            id: "cs_t42_arctic_steel",
+            title: "❄️ Bão Tuyết Bắc Cực: Suomi & Balthilde Khoe Thép Phần Lan",
+            tag: "MÙA 6 TẬP 42 · THÉP BẮC CỰC",
+            thumb: ASSETS.suomiChibi,
+            accent: "#38bdf8",
+            desc: "Bão tuyết nhẹ thổi ngang cùng Suomi & Balthilde khoe cặp Valmet Rk 62 / SAKO Rk 95 TP — kèm Koleda híp mắt cà khịa!",
+            quotes: [
+                "❄️ SUOMI: 'Nhìn thép phay CNC Phần Lan của Valmet Rk 62 này — lạnh âm 40 độ vẫn bắn êm ru!'",
+                "🔧 BALTHILDE: 'SAKO Rk 95 TP đúng chuẩn tinh hoa Bắc Âu, báng gập gọn mà đầm tay cực kỳ!'",
+                "🐺 KOLEDA: 'Hừm~ khen cho lắm vào, mở nắp hộp khóa nòng ra ruột vẫn nhà Kalashnikov nhé~'",
+                "❄️ MÙA 6 TẬP 42: 'Thép Bắc Cực đổ bộ khoang tàu MBV Elmo!'",
+            ],
+        },
+        {
+            id: "cs_ch4_pol03_minutemen",
+            title: "📻 Sóng Radio Minutemen & Đột Kích POL-03",
+            tag: "CHƯƠNG 4 · POL-03 × MINUTEMEN",
+            thumb: ASSETS.minutemenEmblem,
+            accent: "#34d399",
+            desc: "Quét sóng xanh Pip-Boy 'Minutemen đã trở lại!' kết hợp bộ ba Papasha, Mosin-Nagant, Tiền bối Nagant lao ngang xả băng trống PPSh-41!",
+            quotes: [
+                "📻 RADIO MINUTEMEN: 'Minutemen đã trở lại! Ngọn hải đăng Starlight đang phát tín hiệu toàn Bắc Commonwealth!'",
+                "🔫 PAPASHA: 'Sở An ninh POL-03 xung phong!! Xả hết băng trống PPSh-41 luôn nào!'",
+                "🎯 MOSIN-NAGANT: 'Đội hình giữ cự ly, khóa mục tiêu sạch sẽ — vì danh dự POL-03!'",
+                "⭐ TIỀN BỐI NAGANT: 'Mấy nhóc đừng chạy nhanh quá, chờ tiền bối lên đạn ổ quay với nào!'",
             ],
         },
     ];
@@ -322,6 +378,27 @@
                 const f = idx % 2 === 0 ? 1850 : 1240;
                 playTone(f, f * 0.86, t, 0.13, "triangle", 0.16);
                 playTone(f * 1.48, f * 1.32, t + 0.01, 0.09, "sine", 0.11);
+            });
+        } else if (kind === "ursula_parade") {
+            // Tiếng động cơ đẩy hover Mr. Handy + tiếng chào cơ khí
+            playNoise(0.0, 0.65, 520, 0.16);
+            playTone(320, 480, 0.05, 0.20, "triangle", 0.15);
+            playTone(480, 640, 0.24, 0.18, "sine", 0.14);
+        } else if (kind === "ursula_tap") {
+            playTone(540, 960, 0.0, 0.10, "triangle", 0.24);
+            playTone(960, 1440, 0.09, 0.16, "sine", 0.22);
+        } else if (kind === "arctic_steel") {
+            // Tiếng gió tuyết Bắc Cực + chốt khóa nòng kim loại giòn
+            playNoise(0.0, 0.85, 1950, 0.14);
+            playTone(1320, 1760, 0.12, 0.12, "sine", 0.14);
+            playTone(1760, 2090, 0.26, 0.16, "triangle", 0.13);
+        } else if (kind === "pol03_minutemen") {
+            // Tín hiệu sóng radio Pip-Boy + loạt tiểu liên PPSh-41 nhanh
+            playTone(880, 1320, 0.0, 0.14, "square", 0.12);
+            playTone(1320, 1760, 0.14, 0.18, "triangle", 0.14);
+            [0.34, 0.42, 0.50, 0.58, 0.66, 0.74].forEach((t) => {
+                playNoise(t, 0.055, 1450, 0.19);
+                playTone(210, 95, t, 0.05, "sawtooth", 0.13);
             });
         }
     }
@@ -1072,6 +1149,185 @@
             0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
             100% { opacity: 0; transform: translate(-50%, -48px) scale(1.18); }
         }
+
+        /* === 9. URSULA 5 TAY & ĐỘI ROBOT XANH LAM MINUTEMEN === */
+        .ecs-ursula-parade {
+            position: absolute; right: -640px; bottom: 26px;
+            display: flex; align-items: flex-end; gap: 22px;
+            animation: ecsUrsulaFloatAcross 7.8s linear forwards;
+            will-change: transform;
+        }
+        @keyframes ecsUrsulaFloatAcross {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(calc(-100vw - 760px), 0, 0); }
+        }
+        .ecs-bot-unit {
+            position: relative; display: flex; flex-direction: column; align-items: center;
+            animation: ecsBotHover 1.1s ease-in-out infinite alternate;
+        }
+        .ecs-bot-unit.is-ursula {
+            pointer-events: auto; cursor: pointer;
+        }
+        .ecs-bot-unit.is-ursula.salute img {
+            animation: ecsUrsulaSalute 0.55s cubic-bezier(0.22, 1.45, 0.36, 1) 1 !important;
+        }
+        .ecs-bot-unit img {
+            width: 108px; height: 132px; object-fit: cover; border-radius: 14px;
+            border: 2px solid rgba(56, 189, 248, 0.78);
+            box-shadow: 0 10px 24px rgba(14, 165, 233, 0.45), 0 0 16px rgba(0, 0, 0, 0.72);
+        }
+        .ecs-bot-unit.is-ursula img {
+            width: 124px; height: 152px; border-color: #c084fc;
+            box-shadow: 0 12px 30px rgba(168, 85, 247, 0.65), 0 0 18px rgba(192, 132, 252, 0.42);
+        }
+        .ecs-bot-unit.is-gutsy img {
+            width: 118px; height: 118px; object-fit: contain; border: none; border-radius: 0;
+            box-shadow: none; filter: drop-shadow(0 10px 16px rgba(52, 211, 153, 0.55));
+        }
+        .ecs-bot-thruster {
+            width: 34px; height: 12px; margin-top: 4px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.92), rgba(249, 115, 22, 0.45), transparent 72%);
+            filter: blur(2px); animation: ecsThrusterPulse 0.25s ease-in-out infinite alternate;
+        }
+        @keyframes ecsBotHover {
+            0% { transform: translateY(0) rotate(-1.5deg); }
+            100% { transform: translateY(-14px) rotate(1.5deg); }
+        }
+        @keyframes ecsUrsulaSalute {
+            0% { transform: scale(1) rotate(0deg); }
+            45% { transform: scale(1.18) translateY(-18px) rotate(-8deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        @keyframes ecsThrusterPulse {
+            0% { transform: scaleX(0.85); opacity: 0.65; }
+            100% { transform: scaleX(1.22); opacity: 1; }
+        }
+
+        /* === 10. BÃO TUYẾT BẮC CỰC: SUOMI & BALTHILDE + KOLEDA CAMEO === */
+        .ecs-snow-layer {
+            position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+            animation: ecsSnowFade 6.4s ease-out forwards;
+        }
+        @keyframes ecsSnowFade {
+            0% { opacity: 0; }
+            10% { opacity: 1; }
+            84% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        .ecs-snowflake {
+            position: absolute; top: -20px; border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 0%, #bae6fd 68%, transparent 100%);
+            box-shadow: 0 0 8px rgba(186, 230, 253, 0.85);
+            animation: ecsSnowFall linear forwards;
+        }
+        @keyframes ecsSnowFall {
+            0% { transform: translate3d(0, 0, 0); opacity: 0.95; }
+            100% { transform: translate3d(-180px, 108vh, 0); opacity: 0.15; }
+        }
+        .ecs-arctic-duo {
+            position: absolute; left: -460px; bottom: 26px;
+            display: flex; align-items: flex-end; gap: 26px;
+            animation: ecsArcticSlide 6.0s cubic-bezier(0.22, 0.65, 0.36, 1) forwards;
+            will-change: transform;
+        }
+        @keyframes ecsArcticSlide {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(calc(100vw + 580px), 0, 0); }
+        }
+        .ecs-arctic-char {
+            position: relative; display: flex; flex-direction: column; align-items: center;
+            pointer-events: auto; cursor: pointer;
+            animation: ecsBotHover 0.85s ease-in-out infinite alternate;
+        }
+        .ecs-arctic-char img.chibi {
+            width: 98px; height: 98px; object-fit: contain;
+            filter: drop-shadow(0 8px 16px rgba(56, 189, 248, 0.65));
+        }
+        .ecs-arctic-char img.prop {
+            width: 148px; height: auto; margin-top: -16px; object-fit: contain;
+            border-radius: 6px; border: 1.5px solid rgba(125, 211, 252, 0.65);
+            background: rgba(15, 23, 42, 0.88); padding: 3px 6px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.68);
+        }
+        .ecs-koleda-cameo {
+            position: fixed; right: 24px; bottom: -160px; z-index: 10000;
+            display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+            pointer-events: auto; cursor: pointer;
+            animation: ecsKoledaPeek 5.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .ecs-koleda-cameo img {
+            width: 106px; height: 106px; object-fit: contain;
+            filter: drop-shadow(0 8px 18px rgba(148, 163, 184, 0.72));
+        }
+        @keyframes ecsKoledaPeek {
+            0%, 18% { transform: translateY(0); opacity: 0; }
+            30%, 78% { transform: translateY(-174px); opacity: 1; }
+            100% { transform: translateY(0); opacity: 0; }
+        }
+
+        /* === 11. SÓNG RADIO MINUTEMEN & ĐỘT KÍCH POL-03 === */
+        .ecs-radio-sweep {
+            position: absolute; inset: 0; pointer-events: none;
+            background:
+                repeating-linear-gradient(180deg, rgba(52, 211, 153, 0.08) 0px, rgba(52, 211, 153, 0.08) 2px, transparent 2px, transparent 5px),
+                linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.24) 48%, rgba(52, 211, 153, 0.42) 50%, rgba(16, 185, 129, 0.18) 52%, transparent 100%);
+            animation: ecsRadioScan 2.6s ease-out forwards;
+        }
+        @keyframes ecsRadioScan {
+            0% { transform: translateX(-100%); opacity: 0.95; }
+            100% { transform: translateX(100%); opacity: 0; }
+        }
+        .ecs-mm-beacon {
+            position: absolute; top: 16%; left: 50%; transform: translateX(-50%);
+            display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px; border-radius: 12px;
+            background: rgba(5, 24, 17, 0.94); border: 2px solid #34d399;
+            box-shadow: 0 0 36px rgba(16, 185, 129, 0.55), 0 12px 30px rgba(0, 0, 0, 0.78);
+            animation: ecsPillPop 4.8s ease forwards;
+        }
+        .ecs-mm-beacon img {
+            width: 48px; height: 48px; border-radius: 8px; object-fit: contain;
+            border: 1px solid rgba(52, 211, 153, 0.65);
+        }
+        .ecs-mm-beacon-txt {
+            font-family: "Chakra Petch", var(--font-mono, monospace); font-size: 15px; font-weight: 800;
+            color: #a7f3d0; letter-spacing: 0.05em; text-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
+        }
+        .ecs-pol03-charge {
+            position: absolute; left: -520px; bottom: 24px;
+            display: flex; align-items: flex-end; gap: 20px;
+            animation: ecsPolCharge 5.6s cubic-bezier(0.24, 0.72, 0.34, 1) forwards;
+            will-change: transform;
+        }
+        @keyframes ecsPolCharge {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(calc(100vw + 640px), 0, 0); }
+        }
+        .ecs-pol-unit {
+            position: relative; display: flex; flex-direction: column; align-items: center;
+            animation: ecsMaylingSprint 0.24s ease-in-out infinite alternate;
+        }
+        .ecs-pol-unit img.chibi {
+            width: 96px; height: 96px; object-fit: contain;
+            filter: drop-shadow(0 8px 16px rgba(52, 211, 153, 0.58));
+        }
+        .ecs-pol-ppsh-wrap {
+            position: relative; display: inline-flex; align-items: center; margin-top: -18px;
+        }
+        .ecs-pol-ppsh-wrap img {
+            width: 126px; height: auto; object-fit: contain;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.8));
+        }
+        .ecs-muzzle-flash {
+            position: absolute; right: -22px; top: 50%; transform: translateY(-50%);
+            width: 28px; height: 28px; border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 0%, #fde047 38%, #f97316 68%, transparent 80%);
+            box-shadow: 0 0 18px #fbbf24;
+            animation: ecsMuzzleBlink 0.11s linear infinite;
+        }
+        @keyframes ecsMuzzleBlink {
+            0%, 49% { opacity: 1; transform: translateY(-50%) scale(1.15); }
+            50%, 100% { opacity: 0.15; transform: translateY(-50%) scale(0.55); }
+        }
     `;
 
     let layerEl = null;
@@ -1101,11 +1357,11 @@
                 toggleBtnEl.type = "button";
                 toggleBtnEl.id = "elmoCutsceneToggleBtn";
                 toggleBtnEl.className = "ecs-toggle-btn";
-                toggleBtnEl.title = "Bật / Tắt 8 hiệu ứng Special Cutscene (Cooldown thông minh 120s)";
+                toggleBtnEl.title = `Bật / Tắt ${CUTSCENE_CATALOG.length} hiệu ứng Special Cutscene (Cooldown thông minh 120s)`;
                 toggleBtnEl.addEventListener("click", () => {
                     setEnabled(!enabled);
                     notify(enabled
-                        ? "🎬 Special Cutscenes: ĐÃ BẬT! (8 hiệu ứng sống động & tương tác đang hoạt động)"
+                        ? `🎬 Special Cutscenes: ĐÃ BẬT! (${CUTSCENE_CATALOG.length} hiệu ứng sống động & tương tác đang hoạt động)`
                         : "🎬 Special Cutscenes: ĐÃ TẮT (ưu tiên chế độ tĩnh gọn nhẹ)");
                 });
                 document.body.appendChild(toggleBtnEl);
@@ -1137,9 +1393,10 @@
         setTimeout(() => sh.classList.remove("ecs-shaking"), 520);
     }
 
-    // Cooldown thông minh 120s cho các cảnh tự động (auto); bấm xem lại thủ công (force=true) chạy ngay!
+    // Cooldown thông minh 120s cho các cảnh tự động (auto); tự tắt khi bật ☕ Đọc Tĩnh; bấm xem lại thủ công (force=true) chạy ngay!
     function canFire(name, force, isManualUserAction) {
         if (!enabled && !force) return false;
+        if (!force && document.body && document.body.classList.contains("reader-calm-mode")) return false;
         const now = Date.now();
         if (force) return true;
         const cd = isManualUserAction ? 5000 : AUTO_COOLDOWN_MS;
@@ -1573,6 +1830,190 @@
         return true;
     }
 
+    // === 9. URSULA 5 TAY & ĐỘI ROBOT XANH LAM MINUTEMEN (Bấm trúng Ursula nhún chào +2 Mảnh!) ===
+    function runUrsulaParade(force, isManual) {
+        if (!canFire("cs_ch4_ursula_parade", force, isManual)) return false;
+        ensureUi();
+        playSynthSfx("ursula_parade");
+
+        const parade = document.createElement("div");
+        parade.className = "ecs-ursula-parade";
+        parade.innerHTML = `
+            <div class="ecs-bot-unit is-ursula" data-ursula-tap="1" title="Bấm trúng Ursula 5 tay để nhún chào +2 Mảnh!">
+                <span class="ecs-bubble" style="border-color:#c084fc; color:#f3e8ff;">🐙 Ursula · Tuyệt vời!</span>
+                <img src="${ASSETS.ursulaSprite}" alt="Ursula 5 tay" decoding="async">
+                <div class="ecs-bot-thruster"></div>
+            </div>
+            <div class="ecs-bot-unit" style="animation-delay:0.22s;">
+                <span class="ecs-bubble" style="border-color:#38bdf8; color:#bae6fd;">🔵 Một vạch trắng!</span>
+                <img src="${ASSETS.mrHandyBlue}" alt="Mr. Handy Xanh Lam" decoding="async">
+                <div class="ecs-bot-thruster"></div>
+            </div>
+            <div class="ecs-bot-unit is-gutsy" style="animation-delay:0.42s;">
+                <span class="ecs-bubble" style="border-color:#34d399; color:#a7f3d0;">💥 Hoo-ah!!</span>
+                <img src="${ASSETS.mrGutsy}" alt="Mr. Gutsy" decoding="async">
+                <div class="ecs-bot-thruster"></div>
+            </div>
+        `;
+
+        const cap = document.createElement("div");
+        cap.className = "ecs-bottom-caption";
+        cap.style.borderColor = "#a855f7";
+        cap.style.color = "#f3e8ff";
+        cap.textContent = pickQuote("cs_ch4_ursula_parade");
+
+        parade.addEventListener("click", (ev) => {
+            const uEl = ev.target.closest("[data-ursula-tap]");
+            if (!uEl) return;
+            ev.stopPropagation();
+            uEl.classList.remove("salute");
+            void uEl.offsetWidth;
+            uEl.classList.add("salute");
+            playSynthSfx("ursula_tap");
+            const rect = uEl.getBoundingClientRect();
+            const rewarded = uEl.dataset.rewarded === "1";
+            uEl.dataset.rewarded = "1";
+            const burst = document.createElement("div");
+            burst.className = "ecs-spark-burst";
+            burst.style.left = `${rect.left + rect.width / 2}px`;
+            burst.style.top = `${rect.top}px`;
+            burst.style.color = "#e9d5ff";
+            if (!rewarded) {
+                if (typeof window.__elmoGrantAchReward === "function") {
+                    window.__elmoGrantAchReward({ cores: 2 });
+                }
+                burst.textContent = "🐙 Ursula nhún chào! (+2 Mảnh)";
+                notify("🐙 Ursula (5 tay tím thẫm) nhún chào Chỉ huy: 'Tuyệt vời. Thật sự tuyệt vời.' (+2 Mảnh Tái Cấu Trúc!)");
+            } else {
+                burst.textContent = "🐙 Hoo-ah~!";
+            }
+            layerEl.appendChild(burst);
+            setTimeout(() => burst.remove(), 1150);
+        });
+
+        layerEl.appendChild(parade);
+        layerEl.appendChild(cap);
+        setTimeout(() => { parade.remove(); cap.remove(); }, 8000);
+        markSeen("cs_ch4_ursula_parade");
+        return true;
+    }
+
+    // === 10. BÃO TUYẾT BẮC CỰC: SUOMI & BALTHILDE KHOE THÉP PHẦN LAN + KOLEDA CAMEO ===
+    function runArcticSteel(force, isManual) {
+        if (!canFire("cs_t42_arctic_steel", force, isManual)) return false;
+        ensureUi();
+        playSynthSfx("arctic_steel");
+
+        const snowLayer = document.createElement("div");
+        snowLayer.className = "ecs-snow-layer";
+        for (let i = 0; i < 26; i++) {
+            const fl = document.createElement("span");
+            fl.className = "ecs-snowflake";
+            const sz = 4 + Math.random() * 6;
+            fl.style.width = `${sz.toFixed(1)}px`;
+            fl.style.height = `${sz.toFixed(1)}px`;
+            fl.style.left = `${Math.random() * 110}%`;
+            fl.style.animationDuration = `${(2.6 + Math.random() * 2.8).toFixed(2)}s`;
+            fl.style.animationDelay = `${(Math.random() * 1.4).toFixed(2)}s`;
+            snowLayer.appendChild(fl);
+        }
+
+        const duo = document.createElement("div");
+        duo.className = "ecs-arctic-duo";
+        duo.innerHTML = `
+            <div class="ecs-arctic-char" title="Suomi khoe Valmet Rk 62">
+                <span class="ecs-bubble" style="border-color:#38bdf8; color:#e0f2fe;">❄️ Valmet Rk 62!</span>
+                <img class="chibi" src="${ASSETS.suomiChibi}" alt="Suomi" decoding="async">
+                <img class="prop" src="${ASSETS.rk62Prop}" alt="Valmet Rk 62" decoding="async">
+            </div>
+            <div class="ecs-arctic-char" style="animation-delay:0.28s;" title="Balthilde khoe SAKO Rk 95 TP">
+                <span class="ecs-bubble" style="border-color:#7dd3fc; color:#f0f9ff;">🔧 SAKO Rk 95 TP!</span>
+                <img class="chibi" src="${ASSETS.balthildeChibi}" alt="Balthilde" decoding="async">
+                <img class="prop" src="${ASSETS.rk95Prop}" alt="SAKO Rk 95 TP" decoding="async">
+            </div>
+        `;
+
+        const koleda = document.createElement("div");
+        koleda.className = "ecs-koleda-cameo";
+        koleda.innerHTML = `
+            <span class="ecs-bubble" style="border-color:#f59e0b; color:#fef08a;">🐺 Koleda: "Ruột vẫn nhà Kalashnikov nhé~"</span>
+            <img src="${ASSETS.koledaChibi}" alt="Koleda (AK-12)" decoding="async">
+        `;
+
+        const cap = document.createElement("div");
+        cap.className = "ecs-bottom-caption";
+        cap.style.borderColor = "#38bdf8";
+        cap.style.color = "#e0f2fe";
+        cap.textContent = pickQuote("cs_t42_arctic_steel");
+
+        koleda.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            playSynthSfx("arctic_steel");
+            notify("🐺 KOLEDA: 'Hì hì, thép Bắc Cực xịn thật nhưng tim máy vẫn mang họ AK đấy nhé Suomi~'");
+        });
+
+        layerEl.appendChild(snowLayer);
+        layerEl.appendChild(duo);
+        layerEl.appendChild(koleda);
+        layerEl.appendChild(cap);
+        setTimeout(() => { snowLayer.remove(); duo.remove(); koleda.remove(); cap.remove(); }, 6500);
+        markSeen("cs_t42_arctic_steel");
+        return true;
+    }
+
+    // === 11. SÓNG RADIO MINUTEMEN & ĐỘT KÍCH POL-03 ===
+    function runPol03Minutemen(force, isManual) {
+        if (!canFire("cs_ch4_pol03_minutemen", force, isManual)) return false;
+        ensureUi();
+        shakeShell();
+        playSynthSfx("pol03_minutemen");
+
+        const sweep = document.createElement("div");
+        sweep.className = "ecs-radio-sweep";
+
+        const beacon = document.createElement("div");
+        beacon.className = "ecs-mm-beacon";
+        beacon.innerHTML = `
+            <img src="${ASSETS.minutemenEmblem}" alt="Minutemen Emblem" decoding="async">
+            <span class="ecs-mm-beacon-txt">📻 MINUTEMEN ĐÃ TRỞ LẠI! // POL-03 XUẤT KÍCH</span>
+        `;
+
+        const squad = document.createElement("div");
+        squad.className = "ecs-pol03-charge";
+        squad.innerHTML = `
+            <div class="ecs-pol-unit" style="animation-delay:0.0s;">
+                <span class="ecs-bubble" style="border-color:#34d399; color:#d1fae5;">⭐ Nagant!</span>
+                <img class="chibi" src="${ASSETS.nagantChibi}" alt="Nagant" decoding="async">
+            </div>
+            <div class="ecs-pol-unit" style="animation-delay:0.12s;">
+                <span class="ecs-bubble" style="border-color:#6ee7b7; color:#ecfdf5;">🎯 Mosin-Nagant!</span>
+                <img class="chibi" src="${ASSETS.mosinChibi}" alt="Mosin-Nagant" decoding="async">
+            </div>
+            <div class="ecs-pol-unit" style="animation-delay:0.06s;">
+                <span class="ecs-bubble" style="border-color:#fbbf24; color:#fef08a;">🔥 Xả băng PPSh-41!!</span>
+                <img class="chibi" src="${ASSETS.papashaChibi}" alt="Papasha" decoding="async">
+                <div class="ecs-pol-ppsh-wrap">
+                    <img src="${ASSETS.ppsh41Prop}" alt="PPSh-41" decoding="async">
+                    <span class="ecs-muzzle-flash"></span>
+                </div>
+            </div>
+        `;
+
+        const cap = document.createElement("div");
+        cap.className = "ecs-bottom-caption";
+        cap.style.borderColor = "#34d399";
+        cap.style.color = "#a7f3d0";
+        cap.textContent = pickQuote("cs_ch4_pol03_minutemen");
+
+        layerEl.appendChild(sweep);
+        layerEl.appendChild(beacon);
+        layerEl.appendChild(squad);
+        layerEl.appendChild(cap);
+        setTimeout(() => { sweep.remove(); beacon.remove(); squad.remove(); cap.remove(); }, 5900);
+        markSeen("cs_ch4_pol03_minutemen");
+        return true;
+    }
+
     function trigger(name, force = false, isManual = false) {
         switch (name) {
             case "klukai_drift": return runKlukaiDrift(force, isManual);
@@ -1583,6 +2024,9 @@
             case "zener_glitch": return runZenerGlitch(force, isManual);
             case "basti_cutie_mine": return runBastiCutieMine(force, isManual);
             case "mayling_ricewine": return runMaylingRicewine(force, isManual);
+            case "cs_ch4_ursula_parade": return runUrsulaParade(force, isManual);
+            case "cs_t42_arctic_steel": return runArcticSteel(force, isManual);
+            case "cs_ch4_pol03_minutemen": return runPol03Minutemen(force, isManual);
             default: return false;
         }
     }
@@ -1607,6 +2051,11 @@
                 } else if (v !== "404" && v !== "hide404" && v !== "leva" && v !== "lenna") {
                     last404 = "";
                 }
+                if (v === "ursula") {
+                    trigger("cs_ch4_ursula_parade", false, true);
+                } else if (v === "pol-03" || v === "pol03" || v === "minutemen") {
+                    trigger("cs_ch4_pol03_minutemen", false, true);
+                }
             });
         }
 
@@ -1614,7 +2063,9 @@
             const w = ev && ev.detail;
             if (!w) return;
             const text = `${w.display_title || ""} ${w.raw_heading || ""} ${w.weapon_search_name || ""}`.toLowerCase();
-            if (w.id === 265 || w.id === 132 || w.id === 142 || /4-?bore|fat\s*man|ntw-?20|6p62|mini.?nuke|sinbreaker/.test(text)) {
+            if (w.id === 370 || w.id === 371) {
+                trigger("cs_t42_arctic_steel", false, false);
+            } else if (w.id === 265 || w.id === 132 || w.id === 142 || /4-?bore|fat\s*man|ntw-?20|6p62|mini.?nuke|sinbreaker/.test(text)) {
                 trigger("sinbreaker_drill", false, false);
             } else if (w.id === 282 || w.id === 59 || /\bm4a1\b|\bar-?15\b|\bm16|\bsopmod|\bcar-?15|\bmk18|\bst ar-?15/.test(text)) {
                 trigger("soppo_dinergates", false, false);

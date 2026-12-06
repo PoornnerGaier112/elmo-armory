@@ -1,13 +1,13 @@
 {
-  "version": 6,
-  "season_title": "Ngoại Truyện: Elmo Gun Fact (5 Mùa + ⚔️ Melee · 48 Tập + EX)",
-  "regular_seasons": 5,
-  "gunfact_episodes": 41,
+  "version": 7,
+  "season_title": "Ngoại Truyện: Elmo Gun Fact (6 Mùa + ⚔️ Melee · 49 Tập + EX)",
+  "regular_seasons": 6,
+  "gunfact_episodes": 42,
   "melee_episodes": 7,
-  "regular_episodes": 48,
+  "regular_episodes": 49,
   "ex_episodes": 1,
-  "total_episodes": 49,
-  "total_weapons": 369,
+  "total_episodes": 50,
+  "total_weapons": 375,
   "seasons": [
     {
       "id": 1,
@@ -56,6 +56,15 @@
     },
     {
       "id": 6,
+      "code": "S6",
+      "short": "Mùa 6",
+      "title": "Mùa 6 — Thép Bắc Cực, Cú Kiện Bản Quyền 4.6mm & Dàn Hỏa Lực Thế Hệ Mới (Tập 42)",
+      "weapon_range": "#370–#375",
+      "accent": "#06b6d4",
+      "episode_count": 1
+    },
+    {
+      "id": 7,
       "code": "MELEE",
       "short": "⚔️ Melee Fact",
       "title": "⚔️ Elmo Melee Fact — Biên Niên Binh Khí Cận Chiến & Quyền Giáp (M1–M7)",
@@ -133,7 +142,8 @@
         "ep_m5",
         "ep_m6",
         "ep_m7",
-        "ep_ex"
+        "ep_ex",
+        "ep_42"
       ]
     },
     {
@@ -175,7 +185,8 @@
         "ep_m4",
         "ep_m5",
         "ep_m6",
-        "ep_m7"
+        "ep_m7",
+        "ep_42"
       ]
     },
     {
@@ -216,7 +227,8 @@
         "ep_m4",
         "ep_m5",
         "ep_m6",
-        "ep_m7"
+        "ep_m7",
+        "ep_42"
       ]
     },
     {
@@ -256,7 +268,8 @@
         "ep_m2",
         "ep_m4",
         "ep_m7",
-        "ep_ex"
+        "ep_ex",
+        "ep_42"
       ]
     },
     {
@@ -331,7 +344,8 @@
         "ep_m1",
         "ep_m3",
         "ep_m4",
-        "ep_m6"
+        "ep_m6",
+        "ep_42"
       ]
     },
     {
@@ -366,7 +380,8 @@
         "ep_m2",
         "ep_m4",
         "ep_m7",
-        "ep_ex"
+        "ep_ex",
+        "ep_42"
       ]
     },
     {
@@ -401,7 +416,8 @@
         "ep_m1",
         "ep_m2",
         "ep_m3",
-        "ep_m5"
+        "ep_m5",
+        "ep_42"
       ]
     },
     {
@@ -435,7 +451,8 @@
         "ep_39",
         "ep_40",
         "ep_m1",
-        "ep_m7"
+        "ep_m7",
+        "ep_42"
       ]
     },
     {
@@ -499,7 +516,8 @@
         "ep_m4",
         "ep_m5",
         "ep_m7",
-        "ep_ex"
+        "ep_ex",
+        "ep_42"
       ]
     },
     {
@@ -531,7 +549,8 @@
         "ep_38",
         "ep_39",
         "ep_40",
-        "ep_41"
+        "ep_41",
+        "ep_42"
       ]
     },
     {
@@ -562,7 +581,8 @@
         "ep_m3",
         "ep_m4",
         "ep_m6",
-        "ep_ex"
+        "ep_ex",
+        "ep_42"
       ]
     },
     {
@@ -876,7 +896,8 @@
         "ep_38",
         "ep_41",
         "ep_m2",
-        "ep_ex"
+        "ep_ex",
+        "ep_42"
       ]
     },
     {
@@ -899,7 +920,8 @@
         "ep_17",
         "ep_34",
         "ep_37",
-        "ep_38"
+        "ep_38",
+        "ep_42"
       ]
     },
     {
@@ -945,7 +967,8 @@
         "ep_26",
         "ep_27",
         "ep_38",
-        "ep_41"
+        "ep_41",
+        "ep_42"
       ]
     },
     {
@@ -990,7 +1013,8 @@
         "ep_18",
         "ep_29",
         "ep_35",
-        "ep_m7"
+        "ep_m7",
+        "ep_42"
       ]
     },
     {
@@ -1126,7 +1150,8 @@
         "ep_05",
         "ep_11",
         "ep_19",
-        "ep_ex"
+        "ep_ex",
+        "ep_42"
       ]
     },
     {
@@ -1243,7 +1268,8 @@
       "greeting_quote_en": "Welcome back, we've compiled all of the mission reward reports. Please check them.",
       "episodes": [
         "ep_21",
-        "ep_41"
+        "ep_41",
+        "ep_42"
       ]
     },
     {
@@ -5961,9 +5987,59 @@
       "search_blob": "hội ngộ bên hầm đạn: xm7 spear, walther q5 match sf, bộ đôi mossberg 590/590m, m134d & đón cheyanne (m200) lên tàu! mùa 5 · tập 41 // hội ngộ bên hầm đạn · đón cheyanne (m200) (#316–#323) 8 đại pháo hiện đại (#316–#323): bas-b (sig xm7 spear), katt-amr (steyr hs .50 m1), pulemyot 762 (pkp của peritya), walther q5 match sf cò xanh, tách đôi bryson 800 (m590) & bryson 890 (m590m), mw minigun m134d, m32 mgl 6 viên và màn chào đón cheyanne (m200) lên tàu elmo! #316 bas-b — sig xm7 spear #317 katt-amr — steyr hs .50 m1 #318 pulemyot 762 — pkp pecheneg peritya pkp #319 walther q5 match sf — súng lục thi đấu khung thép #320 bryson 800 — mossberg 590 tiêu chuẩn m590 #321 bryson 890 — mossberg 590m nạp băng rời #322 mw minigun — m134d hiện đại #323 m32 mgl — milkor m32a1 phóng lựu ổ xoay 6 viên cheyanne basti helen springfield mayling shen asteria klukai sharkry ntw-20 makiatto peritya voymastina florence m590 vepley lind negev balthilde soppo"
     },
     {
+      "id": "ep_42",
+      "number": "42",
+      "season": 6,
+      "season_short": "Mùa 6",
+      "is_ex": false,
+      "tag": "MÙA 6 · TẬP 42 // THÉP BẮC CỰC & DÀN HỎA LỰC THẾ HỆ MỚI (#370–#375)",
+      "title": "Thép Bắc Cực, Cú Kiện Bản Quyền 4.6mm & Dàn Hỏa Lực Thế Hệ Mới",
+      "title_theme": "frost-wolf",
+      "title_html": "Thép Bắc Cực: <span class=\"t-cyan\">Valmet Rk 62 · SAKO Rk 95</span>, <span class=\"t-accent\">Cú Kiện 4.6mm</span> &amp; <span class=\"t-mint\">RPL-20 · ARX200</span>",
+      "summary": "6 tuyệt phẩm hiện đại & tinh hoa cơ khí mở màn Mùa 6 (#370–#375): cặp quốc bảo thép phay Phần Lan Valmet Rk 62 & SAKO Rk 95 TP của Suomi–Balthilde, tiểu liên Thụy Sĩ ăn băng Glock B&T APC9K PRO G (ISO 9mm), vụ kiện bản quyền đạn 4.6mm của Cheeta với CMMG FourSix / Banshee Mk4 (Superi-46), súng máy dây vải mềm Kalashnikov RPL-20 cho Peritya và súng trường polymer Ý Beretta ARX200 (SOA Subverter)!",
+      "cover_bg": "assets/story/covers/ep_42.webp",
+      "accent": "#06b6d4",
+      "weapon_ids": [
+        370,
+        371,
+        372,
+        373,
+        374,
+        375
+      ],
+      "weapon_count": 6,
+      "dialogue_count": 33,
+      "lead_dolls": [
+        "gfl2_suomi",
+        "doll_balthilde",
+        "gfl2_cheeta",
+        "doll_peritya"
+      ],
+      "cast_keys": [
+        "mayling shen",
+        "suomi",
+        "balthilde",
+        "koleda",
+        "negev",
+        "voymastina",
+        "leva",
+        "lenna",
+        "welrod",
+        "cheeta",
+        "asteria",
+        "klukai",
+        "peritya",
+        "alva",
+        "makiatto",
+        "cheyanne",
+        "springfield"
+      ],
+      "file": "assets/story/ep_42.json"
+    },
+    {
       "id": "ep_m1",
       "number": "M1",
-      "season": 6,
+      "season": 7,
       "season_short": "⚔️ Melee Fact",
       "is_ex": false,
       "tag": "⚔️ MELEE FACT · TẬP M1 // KHAI MỞ NHÁNH CẬN CHIẾN (#324–#329)",
@@ -6063,7 +6139,7 @@
     {
       "id": "ep_m2",
       "number": "M2",
-      "season": 6,
+      "season": 7,
       "season_short": "⚔️ Melee Fact",
       "is_ex": false,
       "tag": "⚔️ MELEE FACT · TẬP M2 // DAO SĂN, RÌU CỨU HỎA & KHÍ TÀI PHẾ LIỆU (#330–#336)",
@@ -6173,7 +6249,7 @@
     {
       "id": "ep_m3",
       "number": "M3",
-      "season": 6,
+      "season": 7,
       "season_short": "⚔️ Melee Fact",
       "is_ex": false,
       "tag": "⚔️ MELEE FACT · TẬP M3 // CÁNH QUẠT VERTIBIRD & ĐỒ CỔ MOJAVE (#337–#344)",
@@ -6283,7 +6359,7 @@
     {
       "id": "ep_m4",
       "number": "M4",
-      "season": 6,
+      "season": 7,
       "season_short": "⚔️ Melee Fact",
       "is_ex": false,
       "tag": "⚔️ MELEE FACT · TẬP M4 // KIẾM LỬA SHISHKEBAB & BỘ TỨ CROSS_BLADES (#345–#352)",
@@ -6388,7 +6464,7 @@
     {
       "id": "ep_m5",
       "number": "M5",
-      "season": 6,
+      "season": 7,
       "season_short": "⚔️ Melee Fact",
       "is_ex": false,
       "tag": "⚔️ MELEE FACT · TẬP M5 // ĐẠI HỘI QUYỀN GIÁP KHÍ NÉN & SHOTGUN (#353–#357)",
@@ -6493,7 +6569,7 @@
     {
       "id": "ep_m6",
       "number": "M6",
-      "season": 6,
+      "season": 7,
       "season_short": "⚔️ Melee Fact",
       "is_ex": false,
       "tag": "⚔️ MELEE FACT · TẬP M6 // CƯA ĐĨA, HỢP KIM BIG MT & ĐƯỜNG LANG QUYỀN (#358–#362)",
@@ -6599,7 +6675,7 @@
     {
       "id": "ep_m7",
       "number": "M7",
-      "season": 6,
+      "season": 7,
       "season_short": "⚔️ Melee Fact",
       "is_ex": false,
       "tag": "⚔️ MELEE FACT · TẬP M7 // BÚA TẠ, NỎ CHIẾN THUẬT & TAM ĐẠI KATANA (#363–#369)",

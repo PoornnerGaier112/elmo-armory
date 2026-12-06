@@ -40,34 +40,162 @@
         { id: "weapon_combo", label: "Combo Súng", icon: ACH_UI_ICONS.gfl1, accent: "#fb923c" },
     ];
 
-    // 18 Ảnh nền nghệ thuật đặc trưng cho các thành tựu tiêu biểu (assets/ach_bg/*.webp, < 60KB/ảnh)
+    // 35 Ảnh nền nghệ thuật sắc nét (assets/ach_bg/*.webp, < 85KB/ảnh): ảnh riêng cho thành tựu nhân vật/cột mốc + xoay vòng danh mục 100% thẻ
     const ACH_BG_MAP = {
-        combo_01: "assets/ach_bg/ach_browning.webp",
+        arm_open_1: "assets/ach_bg/ach_armory_workbench.webp",
+        arm_open_291: "assets/ach_bg/ach_armory_workbench.webp",
+        arm_4bore: "assets/ach_bg/ach_antimateriel.webp",
+        arm_chinalake: "assets/ach_bg/ach_chinalake.webp",
+        arm_holorifle: "assets/ach_bg/ach_fnv.webp",
+        gfl_ar_team: "assets/ach_bg/ach_ar_team.webp",
+        gfl_404: "assets/ach_bg/ach_404.webp",
+        gfl_defy: "assets/ach_bg/ach_defy.webp",
+        gfl_zucchero: "assets/ach_bg/ach_zucchero.webp",
+        gfl_monsoon: "assets/ach_bg/ach_gfl_breakout.webp",
+        gfl_prod_1: "assets/ach_bg/ach_griffin_prod.webp",
+        gfl_prod_10: "assets/ach_bg/ach_griffin_base.webp",
+        gfl_prod_50: "assets/ach_bg/ach_griffin_prod.webp",
+        gfl_v1: "assets/ach_bg/ach_elmo_cabin.webp",
+        gfl_v6: "assets/ach_bg/ach_gfl_breakout.webp",
+        gfl_x5: "assets/ach_bg/ach_gfl1_dummy.webp",
+        gfl_oath_1: "assets/ach_bg/ach_elmo.webp",
+        gfl_oath_5: "assets/ach_bg/ach_oath_ceremony.webp",
+        gfl_dolls_15: "assets/ach_bg/ach_elmo_squad.webp",
+        gfl_mayling_prof: "assets/ach_bg/ach_mayling.webp",
+        fo_lb_1: "assets/ach_bg/ach_fo4_lunchbox.webp",
+        fo_lb_10: "assets/ach_bg/ach_fo4_pipboy.webp",
+        fo_lb_30: "assets/ach_bg/ach_fo4_lunchbox.webp",
         fo_w_fo1: "assets/ach_bg/ach_fo1.webp",
         fo_w_fo2: "assets/ach_bg/ach_fo2.webp",
         fo_w_fo3: "assets/ach_bg/ach_fo3.webp",
         fo_w_fnv: "assets/ach_bg/ach_fnv.webp",
-        combo_13: "assets/ach_bg/ach_fnv.webp",
-        mv_mgsv_uragan: "assets/ach_bg/ach_diamond_dogs.webp",
-        mv_mgsv_snake: "assets/ach_bg/ach_diamond_dogs.webp",
-        arm_chinalake: "assets/ach_bg/ach_chinalake.webp",
+        fo_map_open: "assets/ach_bg/ach_fo4_pipboy.webp",
+        fo_map_mode: "assets/ach_bg/ach_fo4_minutemen.webp",
+        fo_npc_preston: "assets/ach_bg/ach_fo4_minutemen.webp",
+        fo_holotape: "assets/ach_bg/ach_fo4_pipboy.webp",
         mv_psychopass: "assets/ach_bg/ach_dominator.webp",
         mv_gits_mateba: "assets/ach_bg/ach_gits.webp",
-        mv_gits_seburo: "assets/ach_bg/ach_gits.webp",
+        mv_gits_seburo: "assets/ach_bg/ach_elmo_concepts.webp",
         mv_metro_all: "assets/ach_bg/ach_metro.webp",
-        combo_06: "assets/ach_bg/ach_ar_team.webp",
-        gfl_ar_team: "assets/ach_bg/ach_ar_team.webp",
-        gfl_404: "assets/ach_bg/ach_404.webp",
-        ee_21: "assets/ach_bg/ach_404.webp",
-        combo_05: "assets/ach_bg/ach_defy.webp",
-        gfl_defy: "assets/ach_bg/ach_defy.webp",
-        gfl_zucchero: "assets/ach_bg/ach_zucchero.webp",
+        mv_mgsv_snake: "assets/ach_bg/ach_diamond_dogs.webp",
+        mv_mgsv_uragan: "assets/ach_bg/ach_armory_workbench.webp",
+        ga_pull_1: "assets/ach_bg/ach_gacha_procurement.webp",
+        ga_pull_100: "assets/ach_bg/ach_gacha_procurement.webp",
+        ga_pull_300: "assets/ach_bg/ach_elmo.webp",
+        ga_double5: "assets/ach_bg/ach_gacha_contest.webp",
+        ga_win3_streak: "assets/ach_bg/ach_oath_ceremony.webp",
+        ga_m260: "assets/ach_bg/ach_gacha_procurement.webp",
+        ga_weap_r6: "assets/ach_bg/ach_armory_workbench.webp",
+        st_read_ex: "assets/ach_bg/ach_elmo_squad.webp",
+        st_ln_ch0: "assets/ach_bg/ach_fo4_minutemen.webp",
+        st_ln_ch1: "assets/ach_bg/ach_elmo_cabin.webp",
+        st_ln_ch2: "assets/ach_bg/ach_fo4_minutemen.webp",
+        sq_full_4: "assets/ach_bg/ach_elmo_squad.webp",
+        sq_sync_1: "assets/ach_bg/ach_gfl_breakout.webp",
+        sq_sync_4: "assets/ach_bg/ach_oath_ceremony.webp",
+        sq_power_10k: "assets/ach_bg/ach_griffin_base.webp",
+        sq_power_20k: "assets/ach_bg/ach_antimateriel.webp",
+        sec_logo_elmo: "assets/ach_bg/ach_elmo.webp",
+        sec_logo_fo4: "assets/ach_bg/ach_fo4_minutemen.webp",
+        sec_mayling_5: "assets/ach_bg/ach_mayling.webp",
+        sec_dorothy_1pct: "assets/ach_bg/ach_dorothy.webp",
+        ee_02: "assets/ach_bg/ach_elmo.webp",
+        ee_09: "assets/ach_bg/ach_elmo_cabin.webp",
         ee_14: "assets/ach_bg/ach_zucchero.webp",
+        ee_18: "assets/ach_bg/ach_antimateriel.webp",
+        ee_20: "assets/ach_bg/ach_fnv.webp",
+        ee_21: "assets/ach_bg/ach_404.webp",
+        ee_31: "assets/ach_bg/ach_griffin_prod.webp",
+        ee_32: "assets/ach_bg/ach_griffin_base.webp",
+        ee_33: "assets/ach_bg/ach_gfl1_dummy.webp",
+        ee_36: "assets/ach_bg/ach_gacha_contest.webp",
+        ee_37: "assets/ach_bg/ach_mayling.webp",
+        ee_40: "assets/ach_bg/ach_oath_ceremony.webp",
+        ee_42: "assets/ach_bg/ach_elmo_squad.webp",
+        ee_46: "assets/ach_bg/ach_fo4_pipboy.webp",
+        ee_51: "assets/ach_bg/ach_fo4_minutemen.webp",
+        combo_01: "assets/ach_bg/ach_browning.webp",
         combo_04: "assets/ach_bg/ach_winter_war.webp",
+        combo_05: "assets/ach_bg/ach_defy.webp",
+        combo_06: "assets/ach_bg/ach_ar_team.webp",
         combo_08: "assets/ach_bg/ach_german_pistols.webp",
         combo_12: "assets/ach_bg/ach_antimateriel.webp",
-        ee_18: "assets/ach_bg/ach_antimateriel.webp",
-        sec_dorothy_1pct: "assets/ach_bg/ach_dorothy.webp",
+        combo_13: "assets/ach_bg/ach_fnv.webp",
+        // V3.6 — 15 Ảnh nền riêng sắc nét cho #176 -> #190 (0 trùng lặp!)
+        v36_arctic_steel: "assets/ach_bg/ach_v36_176_arctic_steel.webp",
+        v36_pdw_46mm: "assets/ach_bg/ach_v36_177_pdw_46mm.webp",
+        v36_swiss_vip: "assets/ach_bg/ach_v36_178_swiss_vip.webp",
+        v36_rpl20_defy: "assets/ach_bg/ach_v36_179_rpl20_defy.webp",
+        v36_beretta_italy: "assets/ach_bg/ach_v36_180_beretta_italy.webp",
+        v36_s6_open: "assets/ach_bg/ach_v36_181_s6_elmo_winter.webp",
+        v36_starlight_fort: "assets/ach_bg/ach_v36_182_starlight_fort.webp",
+        v36_contract_3days: "assets/ach_bg/ach_v36_183_sanctuary_dawn.webp",
+        v36_tilted_cat: "assets/ach_bg/ach_v36_184_cat_painting.webp",
+        v36_pol03_unite: "assets/ach_bg/ach_v36_185_pol03_squad.webp",
+        v36_wattz_shift: "assets/ach_bg/ach_v36_186_wattz_night.webp",
+        v36_ursula_witch: "assets/ach_bg/ach_v36_187_ursula_workbench.webp",
+        v36_ada_soul: "assets/ach_bg/ach_v36_188_ada_soul.webp",
+        v36_minutemen_beacon: "assets/ach_bg/ach_v36_189_minutemen_beacon.webp",
+        v36_elmo_cinema_director: "assets/ach_bg/ach_v36_190_elmo_cinema.webp",
+    };
+
+    const ACH_GROUP_BG_POOLS = {
+        armory: [
+            "assets/ach_bg/ach_armory_workbench.webp",
+            "assets/ach_bg/ach_browning.webp",
+            "assets/ach_bg/ach_elmo_concepts.webp",
+            "assets/ach_bg/ach_antimateriel.webp",
+        ],
+        gfl: [
+            "assets/ach_bg/ach_elmo_squad.webp",
+            "assets/ach_bg/ach_griffin_base.webp",
+            "assets/ach_bg/ach_elmo_cabin.webp",
+            "assets/ach_bg/ach_gfl_breakout.webp",
+        ],
+        fallout: [
+            "assets/ach_bg/ach_fo4_minutemen.webp",
+            "assets/ach_bg/ach_fo4_pipboy.webp",
+            "assets/ach_bg/ach_fo4_lunchbox.webp",
+            "assets/ach_bg/ach_fo3.webp",
+        ],
+        multiverse: [
+            "assets/ach_bg/ach_metro.webp",
+            "assets/ach_bg/ach_dominator.webp",
+            "assets/ach_bg/ach_gits.webp",
+            "assets/ach_bg/ach_diamond_dogs.webp",
+        ],
+        gacha: [
+            "assets/ach_bg/ach_gacha_procurement.webp",
+            "assets/ach_bg/ach_gacha_contest.webp",
+            "assets/ach_bg/ach_elmo_corridor.webp",
+            "assets/ach_bg/ach_elmo.webp",
+        ],
+        story: [
+            "assets/ach_bg/ach_elmo_cabin.webp",
+            "assets/ach_bg/ach_elmo_corridor.webp",
+            "assets/ach_bg/ach_elmo_concepts.webp",
+            "assets/ach_bg/ach_fo4_minutemen.webp",
+        ],
+        squad: [
+            "assets/ach_bg/ach_elmo_squad.webp",
+            "assets/ach_bg/ach_gfl_breakout.webp",
+            "assets/ach_bg/ach_griffin_base.webp",
+            "assets/ach_bg/ach_elmo.webp",
+        ],
+        easter_egg: [
+            "assets/ach_bg/ach_elmo_corridor.webp",
+            "assets/ach_bg/ach_elmo_cabin.webp",
+            "assets/ach_bg/ach_elmo_concepts.webp",
+            "assets/ach_bg/ach_griffin_base.webp",
+            "assets/ach_bg/ach_fo4_pipboy.webp",
+        ],
+        weapon_combo: [
+            "assets/ach_bg/ach_armory_workbench.webp",
+            "assets/ach_bg/ach_browning.webp",
+            "assets/ach_bg/ach_winter_war.webp",
+            "assets/ach_bg/ach_german_pistols.webp",
+            "assets/ach_bg/ach_antimateriel.webp",
+        ],
     };
 
     const DOROTHY_PROFILE = {
@@ -296,10 +424,68 @@
         { num: 173, id: "combo_13", group: "weapon_combo", title: "Huyền Thoại Sa Mạc Mojave", desc: "Hội tụ 5 bảo vật biểu tượng Fallout: New Vegas: Riot Shotgun (#55) + That Gun (#20) + Bozar (#177) + China Lake (#290) + Holorifle (#291).", reward: { targeted: 5, lunchbox: 2 }, check: (t, g) => hasComboSet(t, g, [55, 20, 177, 290, 291]), prog: (t, g) => progComboSet(t, g, [55, 20, 177, 290, 291]) },
         { num: 174, id: "combo_14", group: "weapon_combo", title: "Đại Gia Đình Nhà Mossberg", desc: "Sưu tập trọn 4 đời shotgun bơm trứ danh nhà Mossberg: Mossberg 500 (#44) + Maverick 88 (#51) + Bryson 800 (#320) + Bryson 890 (#321).", reward: { targeted: 3, cores: 15 }, check: (t, g) => hasComboSet(t, g, [44, 51, 320, 321]), prog: (t, g) => progComboSet(t, g, [44, 51, 320, 321]) },
         { num: 175, id: "combo_15", group: "weapon_combo", title: "Bảo Tàng Kỳ Quan Ngược", desc: "Hoàn thành bộ ba kỳ dị nhất Kho Elmo: MBA Gyrojet Mark I (#288) + Hi-Point JXP 10 (#119) + The Scrap Revolver (#25).", reward: { targeted: 3, lunchbox: 1 }, check: (t, g) => hasComboSet(t, g, [288, 119, 25]), prog: (t, g) => progComboSet(t, g, [288, 119, 25]) },
+
+        // =====================================================================
+        // --- V3.6 MỞ RỘNG: MÙA 6 TẬP 42 THÉP BẮC CỰC & CHƯƠNG 4 MINUTEMEN (#176 -> #190) ---
+        // =====================================================================
+        { num: 176, id: "v36_arctic_steel", group: "weapon_combo", title: "Thép Bắc Cực Phần Lan", desc: "Mở hồ sơ hoặc sở hữu cặp quốc bảo thép phay Phần Lan: Valmet Rk 62 (#370) & SAKO Rk 95 TP (#371).", reward: { targeted: 4, cores: 20 }, check: (t, g) => hasComboSet(t, g, [370, 371]), prog: (t, g) => progComboSet(t, g, [370, 371]) },
+        { num: 177, id: "v36_pdw_46mm", group: "easter_egg", subgroup: "Nhóm V3.6 · Mùa 6 & Chương 4", hidden: true, title: "Hóa Đơn Bản Quyền 4.6mm", hint: "Khẩu PDW dùng cỡ đạn 4.6×30mm từng gây ra cú kiện bản quyền chấn động phòng lab của Cheeta.", desc: "Mở hồ sơ #373 Superi-46 (CMMG FourSix) hoặc ghim so sánh cùng #123 HK MP7 trên Bàn So Sánh.", reward: { targeted: 3, cores: 15 }, check: (t) => hasAny(t.viewedWeapons, [373]) || Boolean(t.compared46mm) },
+        { num: 178, id: "v36_swiss_vip", group: "armory", title: "Cận Vệ VIP Thụy Sĩ", desc: "Mở hồ sơ tiểu liên cận vệ Thụy Sĩ #372 ISO 9mm (B&T APC9K PRO G).", reward: { standard: 3, cores: 15 }, check: (t) => hasAny(t.viewedWeapons, [372]) },
+        { num: 179, id: "v36_rpl20_defy", group: "armory", title: "Dây Đạn Mềm Không Lệch Zero", desc: "Mở hồ sơ trung liên nạp dây thế hệ mới #374 Kastov LSW (Kalashnikov RPL-20).", reward: { targeted: 3, cores: 15 }, check: (t) => hasAny(t.viewedWeapons, [374]) },
+        { num: 180, id: "v36_beretta_italy", group: "armory", title: "Chiến Binh Polymer Nước Ý", desc: "Mở hồ sơ súng trường chiến đấu #375 SOA Subverter (Beretta ARX200).", reward: { standard: 3, cores: 15 }, check: (t) => hasAny(t.viewedWeapons, [375]) },
+        { num: 181, id: "v36_s6_open", group: "story", title: "Mở Màn Mùa 6: Thép Bắc Cực", desc: "Mở đọc Tập 42 — Elmo Gun Fact (Mùa 6: Thép Bắc Cực & Dàn Hỏa Lực Thế Hệ Mới).", reward: { targeted: 4, cores: 20 }, check: (t) => t.readGunFactEps.includes("ep_42") },
+        { num: 182, id: "v36_starlight_fort", group: "fallout", title: "Pháo Đài Tôn Rỉ Starlight", desc: "Đọc tới Hồi 4.2C Chính Truyện Light Novel — Đại công trường pháo đài Starlight Drive-In.", reward: { lunchbox: 2, cores: 15 }, check: (t) => (t.readLnEps || []).includes("ch4_02c") },
+        { num: 183, id: "v36_contract_3days", group: "story", title: "Bản Hợp Đồng Ba Ngày", desc: "Đọc hoàn tất cảnh chia tay bên cầu gỗ Sanctuary của Nora (mở Hồi 4.1B + Hồi 4.2C hoặc Hồi 4.2C).", reward: { targeted: 3, lunchbox: 1 }, check: (t) => hasAll(t.readLnEps || [], ["ch4_01b", "ch4_02c"]) || (t.readLnEps || []).includes("ch4_02c") },
+        { num: 184, id: "v36_tilted_cat", group: "easter_egg", subgroup: "Nhóm V3.6 · Mùa 6 & Chương 4", hidden: true, title: "Di Tích Nghiêng Ba Độ", hint: "Một bức tranh con mèo treo hơi nghiêng do cô nàng mê ngủ dựng giữa đại công trường Starlight...", desc: "Đọc Hồi 4.2B (màn Mechty ngủ mớ xây nhà) hoặc gõ mật ngữ \"ba do\" / \"meo beo\" vào ô tìm kiếm Kho Khí Tài.", reward: { targeted: 3, cores: 15 }, check: (t) => (t.readLnEps || []).includes("ch4_02b") || t.secretKeywords.includes("ba do") || t.secretKeywords.includes("meo beo") },
+        { num: 185, id: "v36_pol03_unite", group: "gfl", title: "Sở An Ninh POL-03 Tập Kết", desc: "Đọc Hồi 4.3B Chính Truyện hoặc sở hữu đủ bộ ba POL-03: Papasha, Mosin-Nagant & Tiền bối Nagant.", reward: { targeted: 5, dummyCores: 20 }, check: (t, g) => (t.readLnEps || []).includes("ch4_03b") || hasAllDolls(g, ["gfl2_papasha", "gfl2_mosin_nagant", "gfl2_nagant"]), prog: (t, g) => [(t.readLnEps || []).includes("ch4_03b") ? 3 : countDolls(g, ["gfl2_papasha", "gfl2_mosin_nagant", "gfl2_nagant"]), 3] },
+        { num: 186, id: "v36_wattz_shift", group: "story", title: "Ca Trực Đêm Tại Tòa Nhà Wattz", desc: "Đọc Ngoại Truyện 4.X (POL-03) và bấm mở ngăn Hồ Sơ 10 Ảnh Thực Địa Wattz ở cuối bài.", reward: { targeted: 4, lunchbox: 1 }, check: (t) => (t.readLnEps || []).includes("ch4_4x") && Boolean(t.wattzDossierOpened), prog: (t) => [((t.readLnEps || []).includes("ch4_4x") ? 1 : 0) + (t.wattzDossierOpened ? 1 : 0), 2] },
+        { num: 187, id: "v36_ursula_witch", group: "fallout", title: "Phù Thủy Bạch Tuộc Năm Tay", desc: "Mở Hồ Sơ NPC của Ursula (robot 5 tay tím thẫm) hoặc chiêm ngưỡng Cutscene #9 Cuộc Diễu Hành Ursula.", reward: { targeted: 3, lunchbox: 1 }, check: (t) => t.viewedNpcs.includes("ursula") || (t.cutscenesSeen || []).includes("cs_ch4_ursula_parade") },
+        { num: 188, id: "v36_ada_soul", group: "fallout", title: "Cỗ Máy Mang Linh Hồn (Ada)", desc: "Mở Hồ Sơ NPC Automatron Ada hoặc bấm kiểm tra ghim Tòa Nhà Điện Tử Wattz trên Bản Đồ Hành Quân.", reward: { targeted: 3, lunchbox: 1 }, check: (t) => t.viewedNpcs.includes("ada") || (t.viewedMapNodes || []).includes("wattz_electronics") },
+        { num: 189, id: "v36_minutemen_beacon", group: "fallout", title: "Ngọn Hải Đăng Minutemen", desc: "Đọc Hồi 4.4D Chính Truyện và mở Tab Ch.4 trong Bảng Trạng Thái Elmo (#lnStatusModal).", reward: { targeted: 5, lunchbox: 2 }, check: (t) => (t.readLnEps || []).includes("ch4_04d") && (t.statusTabsViewed || []).includes("4"), prog: (t) => [((t.readLnEps || []).includes("ch4_04d") ? 1 : 0) + ((t.statusTabsViewed || []).includes("4") ? 1 : 0), 2] },
+        { num: 190, id: "v36_elmo_cinema_director", group: "easter_egg", subgroup: "Nhóm V3.6 · Mùa 6 & Chương 4", hidden: true, title: "Đạo Diễn Rạp Chiếu Elmo", hint: "Chiêm ngưỡng hầu hết mọi phân cảnh Special Cutscenes sống động đang lưu trữ trong Rạp Chiếu Elmo.", desc: "Mở khóa ít nhất 9 / 11 Special Cutscenes trong Rạp Cutscene trên chiến xa Elmo!", reward: { targeted: 8, rings: 1 }, check: (t) => (t.cutscenesSeen || []).length >= 9, prog: (t) => [Math.min(9, (t.cutscenesSeen || []).length), 9] },
     ];
-    ACH_DEFS.forEach((a) => {
-        if (ACH_BG_MAP[a.id]) a.bg_image = ACH_BG_MAP[a.id];
-    });
+    // Phủ nền đồng đều 100% cho toàn bộ 175 thẻ Thành Tựu (ảnh riêng + xoay vòng danh mục chống trùng nền liền kề)
+    (function assignAchievementBackgrounds() {
+        const groupCursor = {};
+        const prevGroupBg = {};
+        let prevGlobalBg = "";
+        let prev2GlobalBg = "";
+        for (let i = 0; i < ACH_DEFS.length; i += 1) {
+            const a = ACH_DEFS[i];
+            const nextA = ACH_DEFS[i + 1];
+            const nextFixed = nextA ? (ACH_BG_MAP[nextA.id] || "") : "";
+            const fixed = ACH_BG_MAP[a.id];
+            if (fixed) {
+                a.bg_image = fixed;
+            } else {
+                const pool = ACH_GROUP_BG_POOLS[a.group] || ACH_GROUP_BG_POOLS.armory;
+                const start = groupCursor[a.group] || 0;
+                let chosen = pool[start % pool.length];
+                for (let step = 0; step < pool.length; step += 1) {
+                    const cand = pool[(start + step) % pool.length];
+                    if (cand !== prevGlobalBg && cand !== prev2GlobalBg && cand !== prevGroupBg[a.group] && cand !== nextFixed) {
+                        chosen = cand;
+                        groupCursor[a.group] = start + step + 1;
+                        break;
+                    }
+                }
+                if (chosen === prevGlobalBg || chosen === prevGroupBg[a.group]) {
+                    for (let step = 0; step < pool.length; step += 1) {
+                        const cand = pool[(start + step) % pool.length];
+                        if (cand !== prevGlobalBg && cand !== prevGroupBg[a.group]) {
+                            chosen = cand;
+                            groupCursor[a.group] = start + step + 1;
+                            break;
+                        }
+                    }
+                }
+                a.bg_image = chosen;
+            }
+            prev2GlobalBg = prevGlobalBg;
+            prevGlobalBg = a.bg_image;
+            prevGroupBg[a.group] = a.bg_image;
+        }
+    })();
 
     function getLoadoutFavSet() {
         try {
@@ -424,6 +610,12 @@
             radioLocalLoads: 0,
             radioModeSwitches: 0,
             cutscenesSeen: [],
+            // V3.6 Tracker Fields
+            readLnEps: [],
+            wattzDossierOpened: false,
+            viewedMapNodes: [],
+            statusTabsViewed: [],
+            compared46mm: false,
         };
     }
 
@@ -445,6 +637,7 @@
                 "filteredUniverses", "heardSfx", "readGunFactEps", "lnChaptersDone",
                 "mapModes", "secretKeywords", "viewedMeleeIds", "viewedEnergyIds",
                 "squadBgs", "radioChannels", "cutscenesSeen",
+                "readLnEps", "viewedMapNodes", "statusTabsViewed",
             ].forEach((k) => {
                 tr[k] = Array.isArray(tr[k]) ? Array.from(new Set(tr[k])) : [];
             });
@@ -945,7 +1138,7 @@
                             <h3 style="margin:0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:20px; color:#fff; display:inline-flex; align-items:center; gap:8px;">${achIconImg(ACH_UI_ICONS.trophy, "lg")} THÀNH TỰU</h3>
                         </div>
                         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                            <button type="button" class="ach-theater-btn" id="btnToggleCutsceneTheater" title="Mở Rạp Cutscene để xem lại mọi cảnh đặc biệt đã mở khóa">🎬 Rạp Cutscene (0/8)</button>
+                            <button type="button" class="ach-theater-btn" id="btnToggleCutsceneTheater" title="Mở Rạp Cutscene để xem lại mọi cảnh đặc biệt đã mở khóa">🎬 Rạp Cutscene (0/11)</button>
                             <button type="button" class="g-btn claim-260" id="btnClaimAllAch" style="display:none; align-items:center; gap:6px;">${achIconImg(ACH_UI_ICONS.reward, "sm")} Nhận Tất Cả Phần Thưởng</button>
                             <button type="button" class="icon-btn close-btn" id="closeAchModalBtn">&times;</button>
                         </div>
@@ -1090,9 +1283,13 @@
             const lnRead = JSON.parse(localStorage.getItem("elmo_ln_read_v1") || "[]");
             if (Array.isArray(lnRead) && lnRead.length) {
                 const s = new Set(lnRead);
+                lnRead.forEach((eid) => { if (eid) pushUnique(tr.readLnEps, String(eid)); });
                 if (s.has("ch0_08") || s.has("ch0_09") || s.has("ch0_10")) { if (!tr.lnChaptersDone.includes("0")) tr.lnChaptersDone.push("0"); }
                 if (s.has("ch1_12")) { if (!tr.lnChaptersDone.includes("1")) tr.lnChaptersDone.push("1"); }
                 if (s.has("ch2_19")) { if (!tr.lnChaptersDone.includes("2")) tr.lnChaptersDone.push("2"); }
+                if (s.has("ch25_07")) { if (!tr.lnChaptersDone.includes("2.5")) tr.lnChaptersDone.push("2.5"); }
+                if (s.has("ch3_20")) { if (!tr.lnChaptersDone.includes("3")) tr.lnChaptersDone.push("3"); }
+                if (s.has("ch4_04d")) { if (!tr.lnChaptersDone.includes("4")) tr.lnChaptersDone.push("4"); }
             }
         } catch (_) {}
     }
@@ -1203,7 +1400,7 @@
             ...((achState.tracker && achState.tracker.cutscenesSeen) || []),
             ...((csApi && typeof csApi.getSeen === "function") ? csApi.getSeen() : []),
         ]);
-        const csTotal = csCatalog.length || 8;
+        const csTotal = csCatalog.length || 11;
         const csUnlockedCnt = csCatalog.filter((c) => seenMerged.has(c.id)).length;
         if (theaterBtn) {
             theaterBtn.classList.toggle("active", achTheaterMode);
@@ -1290,6 +1487,7 @@
             grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>Không có thành tựu nào trong bộ lọc này</h3><p>Hãy tiếp tục khám phá Kho Khí Tài, quay Gacha và đọc Truyện Elmo nhé!</p></div>`;
             return;
         }
+        let prevRenderedBg = "";
         grid.innerHTML = filtered.map((a) => {
             const gMeta = GROUPS.find((g) => g.id === a.group) || GROUPS[0];
             const isUnl = Boolean(achState.unlocked[a.id]);
@@ -1310,9 +1508,16 @@
                 actionHtml = `<span class="ach-done-badge">✓ Đã nhận (${esc(achState.unlocked[a.id])})</span>`;
             }
 
-            const hasBg = Boolean(a.bg_image);
+            let cardBg = a.bg_image || "";
+            if (cardBg && cardBg === prevRenderedBg) {
+                const pool = ACH_GROUP_BG_POOLS[a.group] || ACH_GROUP_BG_POOLS.armory;
+                const alt = pool.find((p) => p !== prevRenderedBg);
+                if (alt) cardBg = alt;
+            }
+            prevRenderedBg = cardBg;
+            const hasBg = Boolean(cardBg);
             const bgClass = hasBg ? (isSecretLocked ? " has-bg secret-blur" : " has-bg") : "";
-            const bgStyle = hasBg ? `; --ach-bg:url('${esc(a.bg_image)}')` : "";
+            const bgStyle = hasBg ? `; --ach-bg:url('${esc(cardBg)}')` : "";
 
             return `
                 <div class="ach-card ${isUnl ? (isClm ? "unlocked" : "unlocked claimable") : "locked"}${bgClass}" style="--g-accent:${gMeta.accent}${bgStyle}">
@@ -1501,6 +1706,32 @@
             }
             case "ln_status_open": {
                 tr.statusOpened = (tr.statusOpened || 0) + 1;
+                break;
+            }
+            case "ln_ep_read": {
+                const lid = String(data || "");
+                if (lid) pushUnique(tr.readLnEps, lid);
+                break;
+            }
+            case "ln_wattz_dossier": {
+                tr.wattzDossierOpened = true;
+                break;
+            }
+            case "ln_map_node": {
+                const nid = String(data || "");
+                if (nid) pushUnique(tr.viewedMapNodes, nid);
+                break;
+            }
+            case "ln_status_tab": {
+                const ck = String(data || "");
+                if (ck) pushUnique(tr.statusTabsViewed, ck);
+                break;
+            }
+            case "compare_weapons": {
+                const arr = Array.isArray(data) ? data.map(Number) : [];
+                if (arr.includes(373) && arr.includes(123)) {
+                    tr.compared46mm = true;
+                }
                 break;
             }
             case "font_adjust": {
@@ -1810,6 +2041,16 @@
                     sfx: "medal",
                     cutscene: "klukai_drift",
                     msg: "🏍️ Klukai (HK416): '416 — All You Need!'",
+                },
+                "ba do": {
+                    audioUrl: "",
+                    sfx: "sleepy",
+                    msg: "🖼️🐱 Mechty (G11): 'Zzz... bức tranh con mèo chỉ nghiêng đúng 3 độ thôi mà... đừng bắt em treo lại...'",
+                },
+                "meo beo": {
+                    audioUrl: "",
+                    sfx: "sleepy",
+                    msg: "🐱🖼️ Di Tích Nghiêng Ba Độ: Bức tranh Mèo Béo cầm tên lửa đồ chơi ở mái hiên Starlight Drive-In đã được xác thực!",
                 },
             };
 

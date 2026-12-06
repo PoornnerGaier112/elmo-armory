@@ -36,16 +36,16 @@
             </div>
         </div>
         <div class="hud-stats">
-            <div class="stat-box"><span class="stat-label">Tổng khí tài</span><span class="stat-val amber">369</span></div>
+            <div class="stat-box"><span class="stat-label">Tổng khí tài</span><span class="stat-val amber">375</span></div>
             <div class="stat-box"><span class="stat-label">Hồ sơ T-Doll</span><span class="stat-val cyan" id="statTdollRoster">158</span></div>
-            <div class="stat-box"><span class="stat-label">Link Mod Nexus</span><span class="stat-val nexus">368</span></div>
+            <div class="stat-box"><span class="stat-label">Link Mod Nexus</span><span class="stat-val nexus">374</span></div>
         </div>
     </header>
 
     <nav class="main-nav-tabs" role="tablist" aria-label="Chuyển đổi giữa Kho Khí Tài, Túi Mù Gacha và Truyện Elmo">
-        <button type="button" class="main-tab-btn active" data-tab="armory"><img class="ui-icon-img" src="assets/icons/ui/armory_target.webp" alt="" decoding="async"> Kho Khí Tài <span class="tab-pill">369 khẩu</span></button>
+        <button type="button" class="main-tab-btn active" data-tab="armory"><img class="ui-icon-img" src="assets/icons/ui/armory_target.webp" alt="" decoding="async"> Kho Khí Tài <span class="tab-pill">375 khẩu</span></button>
         <button type="button" class="main-tab-btn" data-tab="gacha"><img class="g-ico sm" src="assets/icons/icon_targeted.png" alt="" decoding="async"> Túi Mù Gacha <span class="tab-pill" id="tabGachaPill">CHIÊU MỘ</span></button>
-        <button type="button" class="main-tab-btn" data-tab="story"><img class="ui-icon-img" src="assets/icons/ui/book.webp" alt="" decoding="async"> Truyện Elmo <span class="tab-pill" id="tabStoryPill">5 Mùa + Melee · 48 Tập + EX</span></button>
+        <button type="button" class="main-tab-btn" data-tab="story"><img class="ui-icon-img" src="assets/icons/ui/book.webp" alt="" decoding="async"> Truyện Elmo <span class="tab-pill" id="tabStoryPill">6 Mùa + Melee · 49 Tập + EX</span></button>
     </nav>
 
     <div id="armoryView" class="tab-view">
@@ -66,11 +66,20 @@
             </div>
 
             <div class="filter-group" role="tablist">
-                <button type="button" class="filter-btn active" data-filter="all">Tất cả <span class="filter-count">369</span></button>
+                <button type="button" class="filter-btn active" data-filter="all">Tất cả <span class="filter-count">375</span></button>
                 <button type="button" class="filter-btn" data-filter="has_tdoll">Có T-Doll <span class="filter-count">148</span></button>
-                <button type="button" class="filter-btn" data-filter="unassigned">Vô chủ <span class="filter-count">221</span></button>
+                <button type="button" class="filter-btn" data-filter="unassigned">Vô chủ <span class="filter-count">227</span></button>
                 <button type="button" class="filter-btn fav-filter-btn" data-filter="favorites">★ Yêu thích <span class="filter-count" id="favCount">0</span></button>
                 <button type="button" class="filter-btn owned-filter-btn" data-filter="owned" title="Chỉ hiện các khẩu đã quay ra từ Túi Mù Gacha"><img class="ui-icon-img sm" src="assets/icons/icon_targeted.png" alt="" decoding="async"> Đã quay ra <span class="filter-count" id="ownedCount">0</span></button>
+            </div>
+
+            <div class="armory-sort-wrap" title="Sắp xếp danh sách vũ khí (tự lưu lựa chọn)">
+                <label for="armorySortSelect" class="armory-sort-lbl">Sắp xếp:</label>
+                <select id="armorySortSelect" class="armory-sort-select" aria-label="Sắp xếp danh sách vũ khí">
+                    <option value="newest">↓ Mới nhất (#375 ➔ #001)</option>
+                    <option value="oldest">↑ Cũ nhất (#001 ➔ #375)</option>
+                    <option value="az">A ➔ Z (Tên vũ khí)</option>
+                </select>
             </div>
 
             <div style="display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px;">
@@ -92,12 +101,12 @@
         </div>
 
         <div class="category-row" role="tablist" aria-label="Lọc theo 8 loại súng">
-            <button type="button" class="cat-btn active" data-category="all">Tất cả loại <span class="filter-count">369</span></button><button type="button" class="cat-btn" data-category="pistol" style="--cat-accent:#f59e0b"><span class="cat-dot"></span>Súng lục <span class="filter-count">72</span></button><button type="button" class="cat-btn" data-category="smg" style="--cat-accent:#38bdf8"><span class="cat-dot"></span>Tiểu liên / PDW <span class="filter-count">42</span></button><button type="button" class="cat-btn" data-category="shotgun" style="--cat-accent:#fb7185"><span class="cat-dot"></span>Shotgun <span class="filter-count">33</span></button><button type="button" class="cat-btn" data-category="rifle" style="--cat-accent:#34d399"><span class="cat-dot"></span>Súng trường <span class="filter-count">75</span></button><button type="button" class="cat-btn" data-category="sniper" style="--cat-accent:#a78bfa"><span class="cat-dot"></span>Bắn tỉa &amp; Bán tự động <span class="filter-count">52</span></button><button type="button" class="cat-btn" data-category="heavy" style="--cat-accent:#f97316"><span class="cat-dot"></span>Súng máy &amp; Hạng nặng <span class="filter-count">35</span></button><button type="button" class="cat-btn" data-category="energy" style="--cat-accent:#22d3ee"><span class="cat-dot"></span>Năng lượng &amp; Sci-Fi <span class="filter-count">14</span></button><button type="button" class="cat-btn" data-category="melee" style="--cat-accent:#ec4899"><span class="cat-dot"></span>⚔️ Cận Chiến <span class="filter-count">46</span></button>
-            <span class="result-meta" id="resultMeta" style="margin-left:auto;">Hiển thị 369 / 369</span>
+            <button type="button" class="cat-btn active" data-category="all">Tất cả loại <span class="filter-count">375</span></button><button type="button" class="cat-btn" data-category="pistol" style="--cat-accent:#f59e0b"><span class="cat-dot"></span>Súng lục <span class="filter-count">72</span></button><button type="button" class="cat-btn" data-category="smg" style="--cat-accent:#38bdf8"><span class="cat-dot"></span>Tiểu liên / PDW <span class="filter-count">44</span></button><button type="button" class="cat-btn" data-category="shotgun" style="--cat-accent:#fb7185"><span class="cat-dot"></span>Shotgun <span class="filter-count">33</span></button><button type="button" class="cat-btn" data-category="rifle" style="--cat-accent:#34d399"><span class="cat-dot"></span>Súng trường <span class="filter-count">77</span></button><button type="button" class="cat-btn" data-category="sniper" style="--cat-accent:#a78bfa"><span class="cat-dot"></span>Bắn tỉa &amp; Bán tự động <span class="filter-count">53</span></button><button type="button" class="cat-btn" data-category="heavy" style="--cat-accent:#f97316"><span class="cat-dot"></span>Súng máy &amp; Hạng nặng <span class="filter-count">36</span></button><button type="button" class="cat-btn" data-category="energy" style="--cat-accent:#22d3ee"><span class="cat-dot"></span>Năng lượng &amp; Sci-Fi <span class="filter-count">14</span></button><button type="button" class="cat-btn" data-category="melee" style="--cat-accent:#ec4899"><span class="cat-dot"></span>⚔️ Cận Chiến <span class="filter-count">46</span></button>
+            <span class="result-meta" id="resultMeta" style="margin-left:auto;">Hiển thị 375 / 375</span>
         </div>
 
         <div class="universe-row" id="universeRow" role="tablist" aria-label="Lọc theo Vũ trụ">
-            <button type="button" class="universe-btn active" data-universe-filter="all">Tất cả <span class="filter-count">369</span></button><button type="button" class="universe-btn" data-universe-filter="gfl2" style="--uni-accent:#ff6b2b"><img class="ui-icon-img sm" src="assets/icons/factions/gfl2.webp" alt="" decoding="async">GFL2 <span class="filter-count">40</span></button><button type="button" class="universe-btn" data-universe-filter="gfl1" style="--uni-accent:#eab308"><img class="ui-icon-img sm" src="assets/icons/factions/gfl1.webp" alt="" decoding="async">GFL1 <span class="filter-count">108</span></button><button type="button" class="universe-btn" data-universe-filter="fo1" style="--uni-accent:#39ff14"><img class="ui-icon-img sm" src="assets/icons/factions/fo1.webp" alt="" decoding="async">FO1 <span class="filter-count">4</span></button><button type="button" class="universe-btn" data-universe-filter="fo2" style="--uni-accent:#a3e635"><img class="ui-icon-img sm" src="assets/icons/factions/fo2.webp" alt="" decoding="async">FO2 <span class="filter-count">4</span></button><button type="button" class="universe-btn" data-universe-filter="fo3" style="--uni-accent:#1aff80"><img class="ui-icon-img sm" src="assets/icons/factions/fo3.webp" alt="" decoding="async">FO3 <span class="filter-count">14</span></button><button type="button" class="universe-btn" data-universe-filter="fnv" style="--uni-accent:#ffb642"><img class="ui-icon-img sm" src="assets/icons/factions/fnv.webp" alt="" decoding="async">FNV <span class="filter-count">44</span></button><button type="button" class="universe-btn" data-universe-filter="mgsv" style="--uni-accent:#d4a72c"><span class="uni-dot"></span>MGS V <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="metro" style="--uni-accent:#c2410c"><span class="uni-dot"></span>Metro <span class="filter-count">2</span></button><button type="button" class="universe-btn" data-universe-filter="tlou" style="--uni-accent:#ca8a04"><span class="uni-dot"></span>TLOU <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="rust" style="--uni-accent:#ce422b"><span class="uni-dot"></span>Rust <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="gits" style="--uni-accent:#00f0b5"><span class="uni-dot"></span>GitS <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="psychopass" style="--uni-accent:#22d3ee"><span class="uni-dot"></span>Psycho-Pass <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="default" style="--uni-accent:#94a3b8"><span class="uni-dot"></span>Đời thực / Khác <span class="filter-count">148</span></button>
+            <button type="button" class="universe-btn active" data-universe-filter="all">Tất cả <span class="filter-count">375</span></button><button type="button" class="universe-btn" data-universe-filter="gfl2" style="--uni-accent:#ff6b2b"><img class="ui-icon-img sm" src="assets/icons/factions/gfl2.webp" alt="" decoding="async">GFL2 <span class="filter-count">40</span></button><button type="button" class="universe-btn" data-universe-filter="gfl1" style="--uni-accent:#eab308"><img class="ui-icon-img sm" src="assets/icons/factions/gfl1.webp" alt="" decoding="async">GFL1 <span class="filter-count">108</span></button><button type="button" class="universe-btn" data-universe-filter="fo1" style="--uni-accent:#39ff14"><img class="ui-icon-img sm" src="assets/icons/factions/fo1.webp" alt="" decoding="async">FO1 <span class="filter-count">4</span></button><button type="button" class="universe-btn" data-universe-filter="fo2" style="--uni-accent:#a3e635"><img class="ui-icon-img sm" src="assets/icons/factions/fo2.webp" alt="" decoding="async">FO2 <span class="filter-count">4</span></button><button type="button" class="universe-btn" data-universe-filter="fo3" style="--uni-accent:#1aff80"><img class="ui-icon-img sm" src="assets/icons/factions/fo3.webp" alt="" decoding="async">FO3 <span class="filter-count">14</span></button><button type="button" class="universe-btn" data-universe-filter="fnv" style="--uni-accent:#ffb642"><img class="ui-icon-img sm" src="assets/icons/factions/fnv.webp" alt="" decoding="async">FNV <span class="filter-count">44</span></button><button type="button" class="universe-btn" data-universe-filter="mgsv" style="--uni-accent:#d4a72c"><span class="uni-dot"></span>MGS V <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="metro" style="--uni-accent:#c2410c"><span class="uni-dot"></span>Metro <span class="filter-count">2</span></button><button type="button" class="universe-btn" data-universe-filter="tlou" style="--uni-accent:#ca8a04"><span class="uni-dot"></span>TLOU <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="rust" style="--uni-accent:#ce422b"><span class="uni-dot"></span>Rust <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="gits" style="--uni-accent:#00f0b5"><span class="uni-dot"></span>GitS <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="psychopass" style="--uni-accent:#22d3ee"><span class="uni-dot"></span>Psycho-Pass <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="default" style="--uni-accent:#94a3b8"><span class="uni-dot"></span>Đời thực / Khác <span class="filter-count">154</span></button>
         </div>
     </section>
 
@@ -114,7 +123,7 @@
                     <button type="button" class="g-subtab-btn active" data-gsub="summon">CHIÊU MỘ</button>
                     <button type="button" class="g-subtab-btn" data-gsub="shop">TRADING POST</button>
                     <button type="button" class="g-subtab-btn" data-gsub="prod">XƯỞNG CHẾ TẠO DOLL</button>
-                    <button type="button" class="g-subtab-btn" data-gsub="dex">SỔ SƯU TẦM <span class="g-nav-pill" id="gDexBadge">0/551</span></button>
+                    <button type="button" class="g-subtab-btn" data-gsub="dex">SỔ SƯU TẦM <span class="g-nav-pill" id="gDexBadge">0/557</span></button>
                     <button type="button" class="g-subtab-btn" data-gsub="squad">ĐỘI HÌNH <span class="g-nav-pill" id="gSquadBadge">0/4</span></button>
                 </div>
 
@@ -359,7 +368,7 @@
                             <div class="dex-bar"><div class="dex-bar-fill" id="dexDollBar" style="width:0%; background:linear-gradient(90deg,#ff6b2b,#fbbf24);"></div></div>
                         </div>
                         <div class="dex-stat">
-                            <div class="dex-stat-head"><span>Kho Vũ Khí Mod (4★ &amp; 5★)</span><span class="dex-stat-val" id="dexModVal">0 / 369</span></div>
+                            <div class="dex-stat-head"><span>Kho Vũ Khí Mod (4★ &amp; 5★)</span><span class="dex-stat-val" id="dexModVal">0 / 375</span></div>
                             <div class="dex-bar"><div class="dex-bar-fill" id="dexModBar" style="width:0%"></div></div>
                         </div>
                         <div class="dex-stat">
@@ -370,7 +379,7 @@
 
                     <div class="dex-filters">
                         <button type="button" class="dex-fbtn active" data-dexf="dolls" id="dexTabDolls">Nhân Vật (158)</button>
-                        <button type="button" class="dex-fbtn" data-dexf="weapons" id="dexTabWeapons">Vũ Khí Mod (369)</button>
+                        <button type="button" class="dex-fbtn" data-dexf="weapons" id="dexTabWeapons">Vũ Khí Mod (375)</button>
                         <button type="button" class="dex-fbtn" data-dexf="trash" id="dexTabTrash">Phế Liệu FO4 (24)</button>
                         <span class="filter-divider"></span>
                         <button type="button" class="dex-fbtn" data-dexf="owned">Đã sở hữu</button>
@@ -440,8 +449,8 @@
             <!-- THANH TRÊN CÙNG CHUNG CỦA TAB TRUYỆN: DÒNG TRUYỆN + NHẠC NỀN KHÔNG LỜI (INSTRUMENTAL BGM) -->
             <div class="story-series-bar">
                 <div class="story-series-tabs" role="tablist" aria-label="Chọn dòng truyện">
-                    <button type="button" class="story-series-btn active" id="storySeriesGunfactBtn" data-story-series="gunfact" title="Ngoại Truyện: Elmo Gun Fact (5 Mùa + Melee · 48 Tập + EX)"><img class="ui-icon-img sm" src="assets/icons/ui/armory_target.webp" alt="" aria-hidden="true"> Elmo Gun Fact (5 Mùa + Melee · 48+EX)</button>
-                    <button type="button" class="story-series-btn" id="storySeriesMainLnBtn" data-story-series="mainln" title="Chính Truyện Light Novel (5 Chặng · 66 Hồi)"><img class="ui-icon-img sm" src="assets/icons/ui/book.webp" alt="" aria-hidden="true"> Chính Truyện LN (5 Chặng · 66 Hồi)</button>
+                    <button type="button" class="story-series-btn active" id="storySeriesGunfactBtn" data-story-series="gunfact" title="Ngoại Truyện: Elmo Gun Fact (6 Mùa + Melee · 49 Tập + EX)"><img class="ui-icon-img sm" src="assets/icons/ui/armory_target.webp" alt="" aria-hidden="true"> Elmo Gun Fact (6 Mùa + Melee · 49+EX)</button>
+                    <button type="button" class="story-series-btn" id="storySeriesMainLnBtn" data-story-series="mainln" title="Chính Truyện Light Novel (6 Chặng · 80 Hồi)"><img class="ui-icon-img sm" src="assets/icons/ui/book.webp" alt="" aria-hidden="true"> Chính Truyện LN (6 Chặng · 80 Hồi)</button>
                 </div>
                 <div class="story-bgm-ctrl" title="Elmo Pip-Radio &amp; Nhạc nền Không Lời Tab Truyện — bấm nút Radio hoặc tên bài để mở bảng chọn kênh">
                     <button type="button" id="storyBgmToggleBtn" class="story-bgm-toggle" aria-pressed="true">🎵 BGM</button>
@@ -454,7 +463,7 @@
                 </div>
             </div>
 
-            <!-- SẢNH CHỌN TẬP (GU A: GFL2 EVENT ARCHIVE — 5 Mùa + Melee · 48 Tập + EX) -->
+            <!-- SẢNH CHỌN TẬP (GU A: GFL2 EVENT ARCHIVE — 6 Mùa + Melee · 49 Tập + EX) -->
             <div id="storyLobbyView">
                 <div id="storyGunfactArchive" style="display:flex; flex-direction:column; gap:13px;">
                     <!-- DẢI "▶ ĐỌC TIẾP & MỚI NHẤT" (2 CỘT GỌN NGAY ĐẦU TAB TRUYỆN) -->
@@ -480,7 +489,7 @@
                             <div class="story-cast-filter-wrap">
                                 <label for="storyCastFilterSelect" style="font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted);">🔍 Lọc nhân vật:</label>
                                 <select id="storyCastFilterSelect" class="story-cast-select" aria-label="Lọc tập theo nhân vật">
-                                    <option value="">Tất cả nhân vật (48 tập + EX)</option>
+                                    <option value="">Tất cả nhân vật (49 tập + EX)</option>
                                 </select>
                                 <div class="story-filter-status" id="storyFilterStatus" style="display:none;">
                                     <span id="storyFilterText"></span>
@@ -491,12 +500,15 @@
                         <div class="story-cast-strip" id="storyCastStrip"></div>
                     </div>
 
-                    <!-- THANH CHỌN 5 MÙA + TÌM NHANH TẬP / SÚNG / NHÂN VẬT -->
+                    <!-- THANH CHỌN MÙA + SẮP XẾP + TÌM NHANH TẬP / SÚNG / NHÂN VẬT -->
                     <div class="story-season-toolbar">
                         <div class="story-season-tabs" id="storySeasonBar" role="tablist" aria-label="Chọn Mùa Ngoại Truyện"></div>
-                        <div class="story-search-wrap">
-                            <input type="text" id="storySearchInput" class="story-search-input" placeholder="Tìm tập, súng (#229, MG42, Grahm, Dinergate)..." autocomplete="off">
-                            <button type="button" id="storySearchClearBtn" class="story-search-clear" title="Xóa tìm kiếm">&times;</button>
+                        <div style="display:inline-flex; align-items:center; gap:7px; flex-wrap:wrap; flex:1 1 260px; justify-content:flex-end;">
+                            <button type="button" id="storySortToggleBtn" class="story-sort-btn" title="Đổi thứ tự hiển thị tập (Mới nhất / Cũ nhất)">↓ Mới nhất</button>
+                            <div class="story-search-wrap">
+                                <input type="text" id="storySearchInput" class="story-search-input" placeholder="Tìm tập, súng (#370, Valmet, Dinergate)..." autocomplete="off">
+                                <button type="button" id="storySearchClearBtn" class="story-search-clear" title="Xóa tìm kiếm">&times;</button>
+                            </div>
                         </div>
                     </div>
 
@@ -508,19 +520,20 @@
                     <div class="story-ep-list" id="storyEpList"></div>
                 </div>
 
-                <!-- KHU VỰC CHÍNH TRUYỆN LIGHT NOVEL (5 CHẶNG · 66 HỒI) -->
+                <!-- KHU VỰC CHÍNH TRUYỆN LIGHT NOVEL (6 Chặng · 80 Hồi) -->
                 <div id="storyMainLnArea" style="display:none;">
                     <div id="lnLobbyView" class="ln-lobby">
                         <div class="ln-top-bar">
                             <div class="ln-top-title-wrap">
                                 <span class="ln-top-kicker">MAIN STORY // MBV ELMO &times; FALLOUT 4 COMMONWEALTH</span>
                                 <h2 class="ln-top-heading">Chính Truyện Light Novel — Biên Niên Sử Bắc Commonwealth</h2>
-                                <span class="ln-top-sub" id="lnProgressSummary">Đang nạp mục lục 5 Chặng · 66 Hồi...</span>
+                                <span class="ln-top-sub" id="lnProgressSummary">Đang nạp mục lục 6 Chặng · 80 Hồi...</span>
                             </div>
                             <div class="ln-top-actions">
                                 <button type="button" class="ln-continue-btn" id="lnContinueBtn">▶ Bắt đầu đọc Hồi 0.1</button>
                                 <button type="button" class="ln-map-btn" id="lnOpenMapBtn">🗺️ Bản đồ Hành quân</button>
                                 <button type="button" class="ln-status-btn" id="lnOpenStatusBtn">📊 Trạng thái Elmo</button>
+                                <button type="button" class="ln-tgm-btn" id="lnSortChaptersBtn" title="Đổi thứ tự Chương (Chương mới nhất lên đầu / Ch.0 ➔ Ch.4)">↑ Ch.0 ➔ Ch.4</button>
                                 <button type="button" class="ln-tgm-btn" id="lnTgmUnlockBtn" title="Công tắc Mở khóa nhanh (TGM / Đã đọc trước đó) — tạm gỡ lớp khóa Spoiler Relic–Faraday để kiểm tra mọi Hồi, Bản đồ & Trạng thái">🔓 Mở nhanh (TGM)</button>
                             </div>
                         </div>
@@ -531,7 +544,7 @@
                         <div class="story-reader-bar" id="lnReaderTopBar">
                             <div class="ln-reader-left">
                                 <button type="button" class="g-btn accent" id="lnBackLobbyBtn">&larr; Sảnh Chương</button>
-                                <select id="lnQuickJumpSelect" class="ln-quick-jump" aria-label="Nhảy nhanh tới Hồi" title="Chọn nhanh bất kỳ Hồi nào trong 5 Chặng"></select>
+                                <select id="lnQuickJumpSelect" class="ln-quick-jump" aria-label="Nhảy nhanh tới Hồi" title="Chọn nhanh bất kỳ Hồi nào trong Chính Truyện"></select>
                                 <span id="lnReaderLabel" class="ln-reader-loc-lbl"></span>
                             </div>
                             <div class="ln-reader-right">
@@ -923,7 +936,7 @@
     <div id="lnMapModal" class="ln-map-modal" role="dialog" aria-modal="true" aria-label="Bản đồ Hành quân Bắc Commonwealth Fallout 4">
         <div class="ln-map-dialog" id="lnMapDialog">
             <div class="ln-map-head">
-                <span class="ln-map-title">🗺️ PIP-BOY 3000 // BẢN ĐỒ BẮC COMMONWEALTH &amp; CAMBRIDGE (16 ĐỊA DANH THẬT)</span>
+                <span class="ln-map-title" id="lnMapTitle">🗺️ PIP-BOY 3000 // BẢN ĐỒ BẮC COMMONWEALTH &amp; CAMBRIDGE (19 ĐỊA DANH THẬT)</span>
                 <div class="ln-map-tools">
                     <button type="button" class="ln-map-mode-btn active-pip" id="lnMapModePipBtn">🟢 Pip-Boy Xanh</button>
                     <button type="button" class="ln-map-mode-btn" id="lnMapModeOrigBtn">🗺️ Màu Bản Đồ Gốc</button>
@@ -944,6 +957,7 @@
                     <button type="button" class="ln-map-mode-btn" data-map-ch="2">Ch.2</button>
                     <button type="button" class="ln-map-mode-btn" data-map-ch="2.5">Ch.2.5</button>
                     <button type="button" class="ln-map-mode-btn" data-map-ch="3">Ch.3</button>
+                    <button type="button" class="ln-map-mode-btn" data-map-ch="4">Ch.4</button>
                 </div>
                 <div class="ln-map-btn-group" aria-label="Thu phóng bản đồ">
                     <button type="button" class="ln-map-mode-btn" id="lnMapZoomOutBtn" title="Thu nhỏ bản đồ">&minus;</button>
@@ -988,7 +1002,7 @@
         </div>
     </div>
 
-    <!-- MODAL TRẠNG THÁI CANON TÀU ELMO (#lnStatusModal — CH.0–CH.3, 0 SPOILER) -->
+    <!-- MODAL TRẠNG THÁI CANON TÀU ELMO (#lnStatusModal — CH.0–CH.4, 0 SPOILER) -->
     <div id="lnStatusModal" class="ln-status-modal" role="dialog" aria-modal="true" aria-labelledby="lnStatusTitle">
         <div class="ln-status-dialog">
             <div class="ln-status-head">
@@ -1003,11 +1017,23 @@
                         <button type="button" class="ln-status-tab" data-status-ch="2">Ch.2</button>
                         <button type="button" class="ln-status-tab" data-status-ch="2.5">Ch.2.5</button>
                         <button type="button" class="ln-status-tab" data-status-ch="3">Ch.3</button>
+                        <button type="button" class="ln-status-tab" data-status-ch="4">Ch.4</button>
                     </div>
                     <button type="button" class="icon-btn close-btn" id="closeLnStatusBtn" title="Đóng (Esc)">&times;</button>
                 </div>
             </div>
             <div class="ln-status-scroll" id="lnStatusBody"></div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX XEM ẢNH THỰC ĐỊA POL-03 WATTZ -->
+    <div id="lnWattzLightbox" class="ln-wattz-lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh thực địa POL-03 Wattz">
+        <div class="ln-wattz-lb-inner">
+            <img id="lnWattzLbImg" src="" alt="">
+            <div class="ln-wattz-lb-foot">
+                <span id="lnWattzLbCap"></span>
+                <button type="button" class="g-mini-btn" id="lnWattzLbCloseBtn" title="Đóng (Esc)">&times; Đóng</button>
+            </div>
         </div>
     </div>
 
@@ -1107,6 +1133,7 @@
     const uniButtons = Array.from(document.querySelectorAll(".universe-btn"));
     const favCountEl = document.getElementById("favCount");
     const ownedCountEl = document.getElementById("ownedCount");
+    const armorySortSelect = document.getElementById("armorySortSelect");
     const resultMeta = document.getElementById("resultMeta");
     const backToTopBtn = document.getElementById("backToTopBtn");
 
@@ -1133,8 +1160,16 @@
 
     // === FAVORITES / LOADOUT STORAGE ===
     const FAV_STORAGE_KEY = "elmo_armory_loadout_v1";
+    const ARMORY_SORT_KEY = "elmo_armory_sort_v1";
     const SFX_ENABLED_KEY = "elmo_sfx_enabled_v1";
     const SFX_VOL_KEY = "elmo_sfx_volume_v1";
+
+    let currentSort = "newest";
+    try {
+        const savedSort = localStorage.getItem(ARMORY_SORT_KEY);
+        if (savedSort === "newest" || savedSort === "oldest" || savedSort === "az") currentSort = savedSort;
+    } catch (_) {}
+    if (armorySortSelect) armorySortSelect.value = currentSort;
 
     let favSet = new Set();
     try {
@@ -1970,6 +2005,7 @@
             return;
         }
         renderCompareModal();
+        if (window.__elmoAch) window.__elmoAch.record("compare_weapons", compareIds.slice());
         compareModalEl.classList.add("open");
         document.body.style.overflow = "hidden";
         playUiSfx("modal_open");
@@ -2011,9 +2047,8 @@
         const numStr = String(w.id).padStart(3, "0");
         const universe = w.universe || "default";
         const isFav = favSet.has(w.id);
-        const isCustomW = (w.weapon_image_url || "").startsWith("custom_images/");
         const isModPrimary = Boolean(w.weapon_image_url && w.mod_cover_image_url && w.weapon_image_url === w.mod_cover_image_url);
-        const stageBadge = isCustomW ? `<span class="custom-badge">CUSTOM</span>` : (isModPrimary ? `<span class="mod-primary-badge">MOD FO4</span>` : "");
+        const stageBadge = isModPrimary ? `<span class="mod-primary-badge">MOD FO4</span>` : "";
         const primaryImg = w.weapon_image_url || w.mod_cover_image_url || "";
         const isStudioDark = Boolean(primaryImg && (primaryImg.includes("vindicator_minigun") || primaryImg.includes("makeshift_pistol_32") || primaryImg.includes("p2_m4_crucible_blade") || primaryImg.includes("p2_m4_plasma_katana") || primaryImg.includes("p2_m4_ber2_laser") || primaryImg.includes("p2_m4_plasma_knives")));
         const isSpotlight = !isModPrimary && !isStudioDark && isTransparentSpotlightImg(w, primaryImg);
@@ -2122,6 +2157,14 @@
             if (!q) return true;
             return (w._searchBlob || "").includes(q);
         });
+
+        if (currentSort === "newest") {
+            filteredWeapons.sort((a, b) => Number(b.id) - Number(a.id));
+        } else if (currentSort === "az") {
+            filteredWeapons.sort((a, b) => String(a.display_title || a.weapon_search_name || "").localeCompare(String(b.display_title || b.weapon_search_name || ""), "vi", { sensitivity: "base" }));
+        } else {
+            filteredWeapons.sort((a, b) => Number(a.id) - Number(b.id));
+        }
 
         toggleUniversesBtn.classList.toggle("has-active", currentUniverse !== "all");
         renderedWeaponCount = 0;
@@ -2490,6 +2533,15 @@
         clearTimeout(searchDebounceTimer);
         searchInput.value = ""; currentQuery = ""; clearSearchBtn.style.display = "none"; searchInput.focus(); applyFilterAndRender();
     });
+    if (armorySortSelect) {
+        armorySortSelect.addEventListener("change", () => {
+            const v = armorySortSelect.value;
+            currentSort = (v === "oldest" || v === "az") ? v : "newest";
+            try { localStorage.setItem(ARMORY_SORT_KEY, currentSort); } catch (_) {}
+            playUiSfx("filter");
+            applyFilterAndRender();
+        });
+    }
     toggleUniversesBtn.addEventListener("click", () => {
         playUiSfx("filter");
         const open = universeRow.classList.toggle("open");
