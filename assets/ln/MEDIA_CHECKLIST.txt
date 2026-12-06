@@ -85,7 +85,7 @@ Lưu ý: Mọi file Chỉ huy thả tay vào `assets/ln/` luôn được ưu ti�
   [ĐÃ CÓ]          assets/ln/cues/jun_long_voice.mp3              | 🔊 Giọng Jun Long — Cư dân Sanctuary (Jun Long)
   [ĐÃ CÓ]          assets/ln/cues/blake_abernathy_voice.mp3       | 🔊 Giọng Blake Abernathy — Chủ trang trại (Blake Abernathy)
   [ĐÃ CÓ]          assets/ln/cues/wolfgang_voice.mp3              | 🔊 Giọng Wolfgang — Tay buôn chợ đen Drumlin (Wolfgang)
-  [CHỜ TRÍCH .BA2] assets/ln/cues/trudy_voice.mp3                 | 🔊 Giọng Trudy — Chủ quán Drumlin Diner [Chờ trích Voices.ba2] (Trudy) — Trích từ Fallout4 - Voices.ba2 (Cấm tạo giọng AI)
+  [ĐÃ CÓ]          assets/ln/cues/trudy_voice.mp3                 | 🔊 Giọng Trudy — Chủ quán Drumlin Diner (Trudy)
   [CHỜ TRÍCH .BA2] assets/ln/cues/ack_ack_voice.mp3               | 🔊 Giọng Ack-Ack — Trùm Raider USAF Olivia [Chờ trích Voices.ba2] (Ack-Ack) — Trích từ Fallout4 - Voices.ba2 (Cấm tạo giọng AI)
   [CHỜ TRÍCH .BA2] assets/ln/cues/jared_voice.mp3                 | 🔊 Giọng Jared — Thủ lĩnh Raider Corvega [Chờ trích Voices.ba2] (Jared) — Trích từ Fallout4 - Voices.ba2 (Cấm tạo giọng AI)
   [CHỜ TRÍCH .BA2] assets/ln/cues/dogmeat_bark.mp3                | 🔊 Tiếng Sủa Dogmeat [Chờ trích Voices.ba2] (Dogmeat) — Trích từ Fallout4 - Voices.ba2 (Cấm tạo giọng AI)
@@ -107,6 +107,14 @@ Lưu ý: Mọi file Chỉ huy thả tay vào `assets/ln/` luôn được ưu ti�
   [ĐÃ CÓ]          assets/ln/cues/supervisor_white_voice.mp3      | 🔊 Giọng Supervisor White — Quản lý trưởng Graygarden (Supervisor White)
   [ĐÃ CÓ]          assets/ln/cues/supervisor_greene_voice.mp3     | 🔊 Giọng Supervisor Greene — Quản lý thương mại Graygarden (Supervisor Greene)
   [ĐÃ CÓ]          assets/ln/cues/supervisor_brown_voice.mp3      | 🔊 Giọng Supervisor Brown — Quản lý bảo trì Graygarden (Supervisor Brown)
+  [ĐÃ CÓ]          assets/ln/cues/connie_abernathy_voice.mp3      | 🔊 Giọng Connie Abernathy — Trang trại Abernathy (Connie Abernathy)
+  [ĐÃ CÓ]          assets/sfx/robots/sentry_bot_1.mp3             | 🔊 Giọng Prototype Sentry Bot — RobCo Mk. IV (Prototype Sentry Bot)
+  [ĐÃ CÓ]          assets/sfx/robots/ada_1.mp3                    | 🔊 Giọng Ada — Chiến binh Automatron (Ada)
+  [ĐÃ CÓ]          assets/sfx/robots/ursula_1.mp3                 | 🔊 Giọng Ursula — Automatron Female Processed (Ursula)
+  [ĐÃ CÓ]          assets/ln/cues/talia_mcgovern_voice.mp3        | 🔊 Giọng Talia McGovern — Kỹ sư Covenant (Talia McGovern)
+  [ĐÃ CÓ]          assets/ln/cues/brian_fitzgerald_voice.mp3      | 🔊 Giọng Brian Fitzgerald — Cư dân Covenant (Brian Fitzgerald)
+  [ĐÃ CÓ]          assets/ln/cues/ted_huntley_voice.mp3           | 🔊 Giọng Ted Huntley — Thợ săn & bảo trì Covenant (Ted Huntley)
+  [ĐÃ CÓ]          assets/sfx/robots/mr_handy_1.mp3               | 🔊 Giọng Đội Robot Xanh Lam Minutemen (Mr. Handy & Mr. Gutsy) (Đội Robot Xanh Lam Minutemen)
 
 --- 5. CHÂN DUNG NPC FALLOUT 4 (assets/ln/npcs/ · JPG) ---
   [ĐÃ CÓ]        assets/ln/npcs/codsworth.jpg                   | Codsworth — Quản gia Mister Handy
@@ -151,7 +159,7 @@ Lưu ý: Mọi file Chỉ huy thả tay vào `assets/ln/` luôn được ưu ti�
   [ĐÃ CÓ]        assets/ln/npcs/ada.webp                        | Ada — Chiến binh Automatron sống sót đoàn buôn Jackson
   [ĐÃ CÓ]        assets/ln/npcs/ursula.webp                     | Ursula — Robot 5 tay tím thẫm — Hộ vệ pháo đài Starlight
   [ĐÃ CÓ]        assets/ln/npcs/talia_mcgovern.webp             | Talia McGovern — Thợ cơ khí & bảo trì thiết bị Covenant
-  [ĐÃ CÓ]        assets/ln/npcs/brian_fitzgerald.webp           | Brian Fitzgerald — Dân quân giữ cổng & chồng Penny Fitzgerald
+  [ĐÃ CÓ]        assets/ln/npcs/brian_fitzgerald.webp           | Brian Fitzgerald — Cư dân thị trấn Covenant & chồng Penny Fitzgerald
   [ĐÃ CÓ]        assets/ln/npcs/ted_huntley.webp                | Ted Huntley — Thợ săn & lính gác tháp Covenant
   [ĐÃ CÓ]        assets/ln/npcs/minutemen_robots.webp           | Đội Robot Xanh Lam Minutemen — 3 Mr. Handy tiếp tế + 1 Mr. Gutsy trấn thủ
 

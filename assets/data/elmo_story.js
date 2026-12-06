@@ -2632,10 +2632,11 @@
         try { wattzDoroCaughtNow = localStorage.getItem(WATTZ_DORO_STORAGE_KEY) === "1"; } catch (_) {}
 
         const dossierList = Array.isArray(ep.dossier_gallery) ? ep.dossier_gallery.filter((x) => x && x.exists && x.file) : [];
+        const cleanDossierTitle = String(ep.dossier_title || "Xem Hồ Sơ Ảnh Thực Địa POL-03 — Wattz").replace(/^(?:📷\s*)+/u, "").trim();
         const dossierHtml = dossierList.length ? `
             <details class="ln-wattz-dossier" id="lnWattzDossier">
                 <summary>
-                    <span>📷 ${esc(ep.dossier_title || "Xem Hồ Sơ Ảnh Thực Địa POL-03 — Wattz")}</span>
+                    <span>📷 ${esc(cleanDossierTitle)}</span>
                     <span class="ln-wattz-dossier-toggle">${dossierList.length} ảnh · Bấm để mở ▾</span>
                 </summary>
                 <div class="ln-wattz-dossier-body">
@@ -2776,9 +2777,12 @@
             ? `<img src="${esc(prof.avatar)}" alt="${esc(prof.name)}" decoding="async">`
             : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:38px;font-weight:700;color:#34d399;">${esc((prof.name || "NP").slice(0, 2).toUpperCase())}</div>`;
 
-        const hasVoiceChip = Boolean(prof.cue_exists && prof.cue_file && String(prof.cue_file).trim());
+        const cuePool = Array.isArray(prof.cue_files) && prof.cue_files.length
+            ? prof.cue_files.filter((f) => f && String(f).trim())
+            : ((prof.cue_exists && prof.cue_file && String(prof.cue_file).trim()) ? [prof.cue_file] : []);
+        const hasVoiceChip = Boolean(prof.cue_exists && cuePool.length > 0);
         const voiceHtml = hasVoiceChip
-            ? `<button type="button" class="ln-cue-btn ln-npc-voice-btn" data-npc-play-cue="${esc(prof.cue_file)}">🔊 Nghe Voice Chip</button>`
+            ? `<button type="button" class="ln-cue-btn ln-npc-voice-btn" data-npc-play-cue="${esc(cuePool[0])}" data-npc-play-pool="${esc(JSON.stringify(cuePool))}">🔊 Nghe Voice Chip</button>`
             : "";
 
         const eps = prof.episodes || [];
@@ -3469,8 +3473,21 @@
         npcModalBody.addEventListener("click", (e) => {
             const cueBtn = e.target.closest("[data-npc-play-cue]");
             if (cueBtn) {
-                if (typeof window.__elmoPlayCueAudio === "function") {
-                    window.__elmoPlayCueAudio(cueBtn.dataset.npcPlayCue, cueBtn);
+                let targetCue = cueBtn.dataset.npcPlayCue || "";
+                if (cueBtn.dataset.npcPlayPool) {
+                    try {
+                        const pool = JSON.parse(cueBtn.dataset.npcPlayPool);
+                        if (Array.isArray(pool) && pool.length > 1) {
+                            const last = cueBtn.dataset.npcLastCue || "";
+                            const choices = pool.filter((u) => u !== last);
+                            const arr = choices.length ? choices : pool;
+                            targetCue = arr[Math.floor(Math.random() * arr.length)];
+                            cueBtn.dataset.npcLastCue = targetCue;
+                        }
+                    } catch (_) {}
+                }
+                if (typeof window.__elmoPlayCueAudio === "function" && targetCue) {
+                    window.__elmoPlayCueAudio(targetCue, cueBtn);
                 }
                 if (window.__elmoAch) window.__elmoAch.record("ln_holotape");
                 return;
@@ -3764,13 +3781,6 @@
                 if (card) {
                     const nextMode = card.dataset.wattzDoroMode === "orig" ? "clean" : "orig";
                     applyWattz01CardMode(card, nextMode);
-                    if (typeof window.__elmoShowToast === "function") {
-                        window.__elmoShowToast(
-                            nextMode === "orig"
-                                ? "🎀 Đã gọi lại ảnh gốc 01 có Doro (chế độ xem lại, không cộng thưởng lần 2)."
-                                : "✨ Đã chuyển về ảnh 01 sạch không còn Doro (AI LaMa)."
-                        );
-                    }
                 }
                 return;
             }

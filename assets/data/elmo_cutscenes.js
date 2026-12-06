@@ -56,21 +56,23 @@
 
     const WATTZ_ROBOT_VOICES = {
         protectron: [
-            { file: "assets/sfx/robots/protectron_hostile.mp3", text: "Multiple hostile targets detected. Requesting backup." },
-            { file: "assets/sfx/robots/protectron_engage.mp3", text: "Engaging hostile target." },
-            { file: "assets/sfx/robots/protectron_secure.mp3", text: "Area secure." },
+            { file: "assets/sfx/robots/protectron_1.mp3", text: "Multiple hostile targets detected. Requesting backup." },
+            { file: "assets/sfx/robots/protectron_2.mp3", text: "Engaging hostile target." },
+            { file: "assets/sfx/robots/protectron_3.mp3", text: "Protect and serve." },
         ],
         handy: [
-            { file: "assets/sfx/robots/handy_tedium.mp3", text: "Oh, back to the usual daily tedium." },
-            { file: "assets/sfx/robots/handy_here_we_go.mp3", text: "Here we go again." },
-            { file: "assets/sfx/robots/handy_violence.mp3", text: "*Sigh.* Why must you humans always resort to violence?" },
-            { file: "assets/sfx/robots/ada_ready.mp3", text: "[Automatron] Ready and waiting." },
-            { file: "assets/sfx/robots/ada_tech.mp3", text: "[Automatron] Impressive technology." },
+            { file: "assets/sfx/robots/mr_handy_1.mp3", text: "Oh, back to the usual daily tedium." },
+            { file: "assets/sfx/robots/mr_handy_2.mp3", text: "Didn't you hear me coming? Now I have to fight you. Bloody fantastic." },
+            { file: "assets/sfx/robots/mr_handy_3.mp3", text: "Sigh. Why must you humans always resort to violence?" },
         ],
         gutsy: [
-            { file: "assets/sfx/robots/gutsy_warmed_up.mp3", text: "I'm just getting warmed up! Hoo-ah!" },
-            { file: "assets/sfx/robots/gutsy_pain.mp3", text: "Pain is just weakness leaving the body!" },
-            { file: "assets/sfx/robots/gutsy_fire.mp3", text: "You just made my day! Opening fire!" },
+            { file: "assets/sfx/robots/mr_gutsy_1.mp3", text: "I'm just getting warmed up! Hoo-ah!" },
+            { file: "assets/sfx/robots/mr_gutsy_2.mp3", text: "Pain is just weakness leaving the body!" },
+            { file: "assets/sfx/robots/mr_gutsy_3.mp3", text: "You just made my day! Opening fire!" },
+        ],
+        ursula: [
+            { file: "assets/sfx/robots/ursula_1.mp3", text: "Impressive technology." },
+            { file: "assets/sfx/robots/ursula_2.mp3", text: "Are you all right? Your silence is troubling." },
         ],
     };
 
@@ -2051,7 +2053,11 @@
             uEl.classList.remove("salute");
             void uEl.offsetWidth;
             uEl.classList.add("salute");
-            playSynthSfx("ursula_tap");
+            const uVoices = WATTZ_ROBOT_VOICES.ursula || [];
+            if (uVoices.length) {
+                const uv = uVoices[Math.floor(Math.random() * uVoices.length)];
+                playRobotVoiceClip(uv.file);
+            }
             const rect = uEl.getBoundingClientRect();
             const rewarded = uEl.dataset.rewarded === "1";
             uEl.dataset.rewarded = "1";
@@ -2272,30 +2278,27 @@
         cap.style.color = "#fecaca";
         cap.textContent = pickQuote("cs_ch4_wattz_robots");
 
-        // Phát chuỗi hiệu ứng laser + thoại gốc Fallout 4 theo nhịp đội hình (hủy nếu người dùng chủ động bấm)
+        // Phát chuỗi thoại gốc Fallout 4 theo nhịp đội hình (chỉ giọng nói thật 100%, không chèn tiếng bíp giả đè lên giọng)
         let userInteracted = false;
         const autoTimers = [];
         autoTimers.push(setTimeout(() => {
             if (!parade.isConnected || userInteracted) return;
-            playSynthSfx("wattz_laser");
             const v = pickVoice("gutsy");
             playRobotVoiceClip(v.file);
             cap.textContent = `🎖️ MR. GUTSY: "${v.text}"`;
-        }, 280));
+        }, 260));
         autoTimers.push(setTimeout(() => {
             if (!parade.isConnected || userInteracted) return;
-            playSynthSfx("wattz_laser");
             const v = pickVoice("protectron");
             playRobotVoiceClip(v.file);
             cap.textContent = `🛡️ PROTECTRON: "${v.text}"`;
-        }, 3200));
+        }, 3600));
         autoTimers.push(setTimeout(() => {
             if (!parade.isConnected || userInteracted) return;
-            playSynthSfx("wattz_saw");
             const v = pickVoice("handy");
             playRobotVoiceClip(v.file);
             cap.textContent = `⚙️ MR. HANDY: "${v.text}"`;
-        }, 6200));
+        }, 6800));
 
         parade.addEventListener("click", (ev) => {
             const unitEl = ev.target.closest(".ecs-wattz-unit");
@@ -2307,7 +2310,6 @@
             const role = unitEl.dataset.wattzRobotRole || "handy";
             const rName = unitEl.dataset.wattzRobotName || "Robot Wattz";
             const v = pickVoice(role);
-            playSynthSfx(role === "handy" ? "wattz_saw" : "wattz_laser");
             playRobotVoiceClip(v.file);
 
             unitEl.classList.remove("clicked");
