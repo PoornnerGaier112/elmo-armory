@@ -2625,6 +2625,12 @@
             </div>
         ` : "";
 
+        const WATTZ_DORO_STORAGE_KEY = "elmo_wattz_doro_caught_v1";
+        const WATTZ_01_ORIG_IMG = "assets/ln/wattz_dossier/wattz_01_pit.webp";
+        const WATTZ_01_CLEAN_IMG = "assets/ln/wattz_dossier/wattz_01_no_doro.webp";
+        let wattzDoroCaughtNow = false;
+        try { wattzDoroCaughtNow = localStorage.getItem(WATTZ_DORO_STORAGE_KEY) === "1"; } catch (_) {}
+
         const dossierList = Array.isArray(ep.dossier_gallery) ? ep.dossier_gallery.filter((x) => x && x.exists && x.file) : [];
         const dossierHtml = dossierList.length ? `
             <details class="ln-wattz-dossier" id="lnWattzDossier">
@@ -2635,12 +2641,31 @@
                 <div class="ln-wattz-dossier-body">
                     <p class="ln-wattz-dossier-note">Phụ lục ảnh thực địa thu thập tại Tòa Nhà Điện Tử Wattz (gấp gọn mặc định để giữ nguyên nhịp đọc Light Novel sạch sẽ). Bấm vào từng tấm ảnh để phóng lớn.</p>
                     <div class="ln-wattz-grid">
-                        ${dossierList.map((item) => `
-                            <button type="button" class="ln-wattz-card" data-wattz-img="${esc(item.file)}" data-wattz-cap="${esc(item.caption || "")}" title="Bấm phóng lớn ảnh thực địa">
-                                <img src="${esc(item.file)}" alt="${esc(item.caption || "Ảnh thực địa Wattz")}" loading="lazy" decoding="async">
-                                <span class="ln-wattz-cap">${esc(item.caption || "")}</span>
-                            </button>
-                        `).join("")}
+                        ${dossierList.map((item) => {
+                            const isDoro01 = String(item.file || "").indexOf("wattz_01_pit.webp") !== -1;
+                            if (!isDoro01) {
+                                return `
+                                    <button type="button" class="ln-wattz-card" data-wattz-img="${esc(item.file)}" data-wattz-cap="${esc(item.caption || "")}" title="Bấm phóng lớn ảnh thực địa">
+                                        <img src="${esc(item.file)}" alt="${esc(item.caption || "Ảnh thực địa Wattz")}" loading="lazy" decoding="async">
+                                        <span class="ln-wattz-cap">${esc(item.caption || "")}</span>
+                                    </button>
+                                `;
+                            }
+                            const origCap = item.caption || "01 · Đáy hố sập tầng hầm — Nơi POL-03 đáp xuống sau cơn say đêm (cùng vị khách hồng bí ẩn)";
+                            const cleanCap = origCap.replace("cùng vị khách hồng bí ẩn", "vị khách hồng vừa giật mình chạy mất dạng!");
+                            const curImg = wattzDoroCaughtNow ? WATTZ_01_CLEAN_IMG : WATTZ_01_ORIG_IMG;
+                            const curCap = wattzDoroCaughtNow ? cleanCap : origCap;
+                            const curMode = wattzDoroCaughtNow ? "clean" : "orig";
+                            return `
+                                <div class="ln-wattz-card-wrap" data-wattz-doro-wrap="1">
+                                    <button type="button" class="ln-wattz-card" data-wattz-doro-card="1" data-wattz-doro-mode="${curMode}" data-wattz-orig-img="${WATTZ_01_ORIG_IMG}" data-wattz-clean-img="${WATTZ_01_CLEAN_IMG}" data-wattz-orig-cap="${esc(origCap)}" data-wattz-clean-cap="${esc(cleanCap)}" data-wattz-img="${esc(curImg)}" data-wattz-cap="${esc(curCap)}" title="Bấm phóng lớn ảnh thực địa">
+                                        <img src="${esc(curImg)}" alt="${esc(curCap)}" loading="lazy" decoding="async">
+                                        <span class="ln-wattz-cap">${esc(curCap)}</span>
+                                    </button>
+                                    <button type="button" class="ln-wattz-doro-recall" data-wattz-doro-recall="1" title="Chuyển xem lại ảnh gốc có Doro (không nhận thưởng lần 2)" style="${wattzDoroCaughtNow ? "" : "display:none;"}">↺ Gọi lại Doro</button>
+                                </div>
+                            `;
+                        }).join("")}
                     </div>
                 </div>
             </details>
@@ -2751,8 +2776,9 @@
             ? `<img src="${esc(prof.avatar)}" alt="${esc(prof.name)}" decoding="async">`
             : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:38px;font-weight:700;color:#34d399;">${esc((prof.name || "NP").slice(0, 2).toUpperCase())}</div>`;
 
-        const voiceHtml = (prof.cue_exists && prof.cue_file)
-            ? `<button type="button" class="ln-cue-btn" style="width:100%;padding:9px 12px;" data-npc-play-cue="${esc(prof.cue_file)}">🔊 Nghe Voice Chip — ${esc(prof.name)}</button>`
+        const hasVoiceChip = Boolean(prof.cue_exists && prof.cue_file && String(prof.cue_file).trim());
+        const voiceHtml = hasVoiceChip
+            ? `<button type="button" class="ln-cue-btn ln-npc-voice-btn" data-npc-play-cue="${esc(prof.cue_file)}">🔊 Nghe Voice Chip</button>`
             : "";
 
         const eps = prof.episodes || [];
@@ -3602,10 +3628,158 @@
         });
     });
 
+    const WATTZ_DORO_KEY = "elmo_wattz_doro_caught_v1";
+    let wattzDoroChaseActive = false;
+
+    function isWattzDoroCaught() {
+        try { return localStorage.getItem(WATTZ_DORO_KEY) === "1"; } catch (_) { return false; }
+    }
+
+    function applyWattz01CardMode(cardEl, mode) {
+        if (!cardEl) return;
+        const isClean = mode === "clean";
+        const nextImg = isClean ? (cardEl.dataset.wattzCleanImg || "assets/ln/wattz_dossier/wattz_01_no_doro.webp") : (cardEl.dataset.wattzOrigImg || "assets/ln/wattz_dossier/wattz_01_pit.webp");
+        const nextCap = isClean ? (cardEl.dataset.wattzCleanCap || "") : (cardEl.dataset.wattzOrigCap || "");
+        cardEl.dataset.wattzDoroMode = isClean ? "clean" : "orig";
+        cardEl.dataset.wattzImg = nextImg;
+        cardEl.dataset.wattzCap = nextCap;
+        const thumbImg = cardEl.querySelector("img");
+        if (thumbImg) {
+            thumbImg.src = nextImg;
+            thumbImg.alt = nextCap;
+        }
+        const capSpan = cardEl.querySelector(".ln-wattz-cap");
+        if (capSpan) capSpan.textContent = nextCap;
+        const wrap = cardEl.closest("[data-wattz-doro-wrap]");
+        const recallBtn = wrap ? wrap.querySelector("[data-wattz-doro-recall]") : null;
+        if (recallBtn && isWattzDoroCaught()) {
+            recallBtn.style.display = "";
+            recallBtn.textContent = isClean ? "↺ Gọi lại Doro" : "✨ Ẩn Doro";
+        }
+    }
+
+    function spawnWattzFloatReward(cx, cy, label) {
+        const el = document.createElement("div");
+        el.className = "ln-wattz-float-reward";
+        el.style.left = `${Math.round(cx)}px`;
+        el.style.top = `${Math.round(cy)}px`;
+        el.textContent = label;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1350);
+    }
+
+    function playWattzDoroChirp() {
+        try {
+            const cfg = (typeof window.__elmoGetAudioConfig === "function") ? window.__elmoGetAudioConfig() : { enabled: true, volume: 0.45 };
+            if (!cfg || !cfg.enabled || cfg.volume <= 0) return;
+            const a = new Audio("assets/sfx/doro_chirp.mp3");
+            a.volume = Math.max(0.1, Math.min(1, Number(cfg.volume || 0.45) * 1.15));
+            a.play().catch(() => {});
+        } catch (_) {}
+    }
+
+    function launchWattzDoroEscape(cardEl) {
+        if (wattzDoroChaseActive || isWattzDoroCaught()) return;
+        wattzDoroChaseActive = true;
+        playWattzDoroChirp();
+
+        const claimReward = (cx, cy, viaDrop) => {
+            if (isWattzDoroCaught()) return;
+            try { localStorage.setItem(WATTZ_DORO_KEY, "1"); } catch (_) {}
+            wattzDoroChaseActive = false;
+            if (typeof window.__elmoAddRedundantPieces === "function") {
+                window.__elmoAddRedundantPieces(10);
+            } else if (typeof window.__elmoGrantAchReward === "function") {
+                window.__elmoGrantAchReward({ cores: 10 });
+            }
+            applyWattz01CardMode(cardEl, "clean");
+            spawnWattzFloatReward(cx, cy, "🎀 +10 Mảnh Tái Cấu Trúc!");
+            if (typeof window.__elmoPlayLunchboxSfx === "function") {
+                window.__elmoPlayLunchboxSfx("lb_collect");
+            } else if (typeof window.__elmoPlaySfx === "function") {
+                window.__elmoPlaySfx("gfl2");
+            }
+            if (typeof window.__elmoShowToast === "function") {
+                window.__elmoShowToast(
+                    viaDrop
+                        ? "✨ Đã nhặt viên Mảnh Doro làm rớt! +10 Mảnh Tái Cấu Trúc đã cộng vào ví Gacha!"
+                        : "🎀 Bắt dính vị khách hồng Wattz! +10 Mảnh Tái Cấu Trúc đã cộng vào ví Gacha!"
+                );
+            }
+        };
+
+        const runner = document.createElement("div");
+        runner.className = "ln-wattz-doro-runner";
+        runner.id = "lnWattzDoroRunner";
+        runner.title = "Bấm bắt lấy Doro để nhận +10 Mảnh Tái Cấu Trúc!";
+        runner.innerHTML = `
+            <span class="ln-wattz-doro-bubble">Doro?!</span>
+            <img class="ln-wattz-doro-sprite" src="assets/chibis/doll_doro.webp" alt="Doro" decoding="async">
+        `;
+
+        let handled = false;
+        const escapeTimer = setTimeout(() => {
+            if (handled) return;
+            if (runner.isConnected) runner.remove();
+            if (isWattzDoroCaught()) { wattzDoroChaseActive = false; return; }
+            const drop = document.createElement("button");
+            drop.type = "button";
+            drop.className = "ln-wattz-piece-drop";
+            drop.id = "lnWattzPieceDrop";
+            drop.innerHTML = `
+                <img src="assets/icons/icon_piece.png" alt="Mảnh Tái Cấu Trúc" decoding="async">
+                <span>✨ Doro chạy mất nhưng làm rớt +10 Mảnh! Bấm để nhặt</span>
+            `;
+            drop.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                if (handled) return;
+                handled = true;
+                const r = drop.getBoundingClientRect();
+                drop.remove();
+                claimReward(r.left + r.width / 2, r.top, true);
+            });
+            document.body.appendChild(drop);
+        }, 4850);
+
+        runner.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            if (handled) return;
+            handled = true;
+            clearTimeout(escapeTimer);
+            const r = runner.getBoundingClientRect();
+            runner.remove();
+            claimReward(r.left + r.width / 2, r.top, false);
+        });
+
+        document.body.appendChild(runner);
+    }
+
     if (lnReaderBody) {
         lnReaderBody.addEventListener("click", (e) => {
+            const recallBtn = e.target.closest("[data-wattz-doro-recall]");
+            if (recallBtn) {
+                e.stopPropagation();
+                const wrap = recallBtn.closest("[data-wattz-doro-wrap]");
+                const card = wrap ? wrap.querySelector("[data-wattz-doro-card]") : null;
+                if (card) {
+                    const nextMode = card.dataset.wattzDoroMode === "orig" ? "clean" : "orig";
+                    applyWattz01CardMode(card, nextMode);
+                    if (typeof window.__elmoShowToast === "function") {
+                        window.__elmoShowToast(
+                            nextMode === "orig"
+                                ? "🎀 Đã gọi lại ảnh gốc 01 có Doro (chế độ xem lại, không cộng thưởng lần 2)."
+                                : "✨ Đã chuyển về ảnh 01 sạch không còn Doro (AI LaMa)."
+                        );
+                    }
+                }
+                return;
+            }
             const wCard = e.target.closest("[data-wattz-img]");
             if (wCard && lnWattzLightbox && lnWattzLbImg) {
+                if (wCard.dataset.wattzDoroCard === "1" && !isWattzDoroCaught()) {
+                    applyWattz01CardMode(wCard, "clean");
+                    launchWattzDoroEscape(wCard);
+                }
                 lnWattzLbImg.src = wCard.dataset.wattzImg || "";
                 lnWattzLbImg.alt = wCard.dataset.wattzCap || "Ảnh thực địa POL-03 Wattz";
                 if (lnWattzLbCap) lnWattzLbCap.textContent = wCard.dataset.wattzCap || "";

@@ -1,5 +1,5 @@
 /* ============================================================================
- * ELMO GUN FACT — HỆ THỐNG 175 THÀNH TỰU ĐA VŨ TRỤ (100 GỐC + 60 EASTER EGG + 15 COMBO SÚNG)
+ * ELMO GUN FACT — HỆ THỐNG 190 THÀNH TỰU ĐA VŨ TRỤ (100 GỐC + 60 EASTER EGG + 15 COMBO + 15 V3.6)
  * File mô-đun rời: assets/data/elmo_achievements.js (gộp chung duy nhất 1 Modal Thành Tựu)
  * ============================================================================ */
 (function () {
@@ -40,7 +40,7 @@
         { id: "weapon_combo", label: "Combo Súng", icon: ACH_UI_ICONS.gfl1, accent: "#fb923c" },
     ];
 
-    // 35 Ảnh nền nghệ thuật sắc nét (assets/ach_bg/*.webp, < 85KB/ảnh): ảnh riêng cho thành tựu nhân vật/cột mốc + xoay vòng danh mục 100% thẻ
+    // 55 Ảnh nền nghệ thuật sắc nét (assets/ach_bg/*.webp, < 90KB/ảnh): ảnh riêng cho thành tựu nhân vật/cột mốc + xoay vòng danh mục 100% thẻ
     const ACH_BG_MAP = {
         arm_open_1: "assets/ach_bg/ach_armory_workbench.webp",
         arm_open_291: "assets/ach_bg/ach_armory_workbench.webp",
@@ -75,10 +75,13 @@
         fo_holotape: "assets/ach_bg/ach_fo4_pipboy.webp",
         mv_psychopass: "assets/ach_bg/ach_dominator.webp",
         mv_gits_mateba: "assets/ach_bg/ach_gits.webp",
-        mv_gits_seburo: "assets/ach_bg/ach_elmo_concepts.webp",
+        mv_gits_seburo: "assets/ach_bg/ach_gits_section9.webp",
         mv_metro_all: "assets/ach_bg/ach_metro.webp",
         mv_mgsv_snake: "assets/ach_bg/ach_diamond_dogs.webp",
-        mv_mgsv_uragan: "assets/ach_bg/ach_armory_workbench.webp",
+        mv_mgsv_uragan: "assets/ach_bg/ach_mgsv_uragan.webp",
+        mv_tlou: "assets/ach_bg/ach_tlou.webp",
+        mv_rust: "assets/ach_bg/ach_rust_scrap.webp",
+        mv_all_6: "assets/ach_bg/ach_multiverse_lord.webp",
         ga_pull_1: "assets/ach_bg/ach_gacha_procurement.webp",
         ga_pull_100: "assets/ach_bg/ach_gacha_procurement.webp",
         ga_pull_300: "assets/ach_bg/ach_elmo.webp",
@@ -99,8 +102,12 @@
         sec_logo_fo4: "assets/ach_bg/ach_fo4_minutemen.webp",
         sec_mayling_5: "assets/ach_bg/ach_mayling.webp",
         sec_dorothy_1pct: "assets/ach_bg/ach_dorothy.webp",
+        ee_01: "assets/ach_bg/ach_404.webp",
         ee_02: "assets/ach_bg/ach_elmo.webp",
+        ee_03: "assets/ach_bg/ach_404.webp",
+        ee_06: "assets/ach_bg/ach_dorothy.webp",
         ee_09: "assets/ach_bg/ach_elmo_cabin.webp",
+        ee_13: "assets/ach_bg/ach_defy.webp",
         ee_14: "assets/ach_bg/ach_zucchero.webp",
         ee_18: "assets/ach_bg/ach_antimateriel.webp",
         ee_20: "assets/ach_bg/ach_fnv.webp",
@@ -161,8 +168,10 @@
         multiverse: [
             "assets/ach_bg/ach_metro.webp",
             "assets/ach_bg/ach_dominator.webp",
-            "assets/ach_bg/ach_gits.webp",
-            "assets/ach_bg/ach_diamond_dogs.webp",
+            "assets/ach_bg/ach_gits_section9.webp",
+            "assets/ach_bg/ach_mgsv_uragan.webp",
+            "assets/ach_bg/ach_tlou.webp",
+            "assets/ach_bg/ach_rust_scrap.webp",
         ],
         gacha: [
             "assets/ach_bg/ach_gacha_procurement.webp",

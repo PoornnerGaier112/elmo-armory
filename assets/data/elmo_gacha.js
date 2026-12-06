@@ -8084,6 +8084,15 @@
         if (activeGachaSub === "dex") renderDex();
         if (activeGachaSub === "squad") renderSquad();
     };
+    window.__elmoAddRedundantPieces = function (amount) {
+        const delta = Math.max(0, Math.floor(Number(amount) || 0));
+        if (!delta) return state.cores;
+        state.cores = (Number(state.cores) || 0) + delta;
+        saveState();
+        renderHud();
+        if (activeGachaSub === "shop") renderTradingPost();
+        return state.cores;
+    };
 
     // Bridge thưởng hoàn thành Chương Chính Truyện Light Novel (lưu luôn vào localStorage & Save Code)
     window.__elmoGetClaimedChapters = function () {

@@ -1,1 +1,695 @@
-{"id":"ep_38","number":"38","season":5,"season_short":"Mùa 5","season_title":"Mùa 5 — Combined Arms, Pháo Quỹ Đạo, Cơ Khí Dị Biệt & Hội Ngộ Cheyanne (Tập 37–41)","is_ex":false,"tag":"MÙA 5 · TẬP 38 // PHÁO ĐIỆN TỪ FALLOUT 2 & VỆ TINH QUỸ ĐẠO (#294–#300)","title":"Siêu Pháo Điện Từ M72 Gauss, Origin 12, M60 'The Pig' & Bộ Chỉ Thị Pháo Vệ Tinh Archimedes-II","title_theme":"cyber-neon","title_html":"Siêu Pháo <span class=\"t-cyan\">M72 Gauss</span>, Origin 12 &amp; <span class=\"t-mint\">Pháo Vệ Tinh Archimedes-II</span>","summary":"7 hỏa khí cực gắt (#294–#300, kèm cameo MP-443 dạ quang): M1A, bullpup SVU, Fostech Origin 12 (FO-12), M60E3 'The Pig', CROSS_RugerMkV nguyên tố, siêu pháo 2mm EC M72 Gauss Rifle (FO2) và Archimedes-II gọi cột lửa quỹ đạo làm Soppo lẫn Vector sáng mắt!","cover_bg":"assets/story/covers/ep_38.jpg","accent":"#a855f7","weapon_ids":[294,295,296,297,298,299,300],"lead_dolls":["gfl1_fo12","gfl1_ntw20","doll_soppo"],"cast_keys":["mayling shen","springfield","m1 garand","koleda","mosin-nagant","voymastina","soppo","alva","faelynn","negev","peritya","balthilde","cheeta","colphne","makiatto","ntw-20","persica","vector","leva","klukai","fo-12","m60"],"blocks":[{"type":"narration","text_html":"<strong>Mùa 5 — Tập 38: Khoang Khí Tài Tàu Elmo — Tiệc Ăn Mừng Hoàn Thành Chiến Dịch Phụ</strong>"},{"type":"narration","text_html":"Nói chuyện lãn lơ · Bách Khoa Khí Tài (Bản Final V2 — Đánh số thứ tự trong tập, chờ cấp mã #ID)"},{"type":"narration","text_html":"<strong>BỤP! XÌIIII—</strong>"},{"type":"narration","text_html":"Tiếng khui nắp chai Nuka-Cola Quantum mát lạnh vang lên giòn tan giữa khoang khí tài treo đầy dây đèn vàng rực rỡ ăn mừng hoàn thành chiến dịch phụ. Bánh ngọt còn ấm mùi bơ vừa được bày ra bàn, đám T-Doll đang cụng ly rôm rả thì tiếng sàn nâng hạ xuống đánh <strong>RẦM!</strong> đẩy lên nguyên một núi thùng gỗ mới tinh. Đứng trước đống kiện hàng phủ bụi đất hoang ấy, <strong>🔧 Mayling Shen</strong> vác cây xà beng lên vai, cười tươi rói đúng kiểu người chưa hề hay biết mình sắp phải bò đi quét sàn tới tận nửa đêm:"},{"type":"dialogue","speaker_key":"mayling shen","speaker_label":"Mayling Shen","doll_id":"doll_mayling","universe":"gfl2","chibi_url":"assets/chibis/speaker_mayling.webp","greeting_voice_url":"assets/sfx/mayling_bonus.mp3","greeting_quote_vi":"Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...","greeting_quote_en":"Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...","lines_html":["<span class=\"story-act\">(hớn hở gõ gõ đầu xà beng lên nắp hòm đầu tiên)</span> &quot;Báo cáo Chỉ huy! Tiệc ăn mừng hôm nay có món khai vị cực cháy với <strong>7 mục vũ khí mới</strong> <span class=\"story-act\">(cộng thêm một gương mặt cũ nằm lọt dưới đáy hòm)</span>! Em vừa rà sổ I.O.P rồi: đợt này <strong>0 trên 7 chính chủ đích danh</strong> đang đứng tại tàu — có FO-12 và M60 vắng mặt, hai chị em trực hệ M14 và SVD, cộng thêm ba món đồ chơi viễn tưởng của đất hoang đủ làm cả phòng dựng tóc gáy! Mọi người cầm ly nước đi rồi để em cạy hòm đầu tiên luôn nha!&quot;"]},{"type":"scene","title":"CỤM 1: HẬU DUỆ CỔ ĐIỂN & SÁT THỦ HIỆN ĐẠI HÓA"},{"type":"weapon","weapon_id":294,"title":"Springfield Armory M1A","category":"Súng trường","universe":"default","image":"custom_images/p2_t38_m1a.jpg","tdoll_name":"","tdoll_version":"","excerpt":"Phiên bản dân sự bán tự động của dòng súng trường chiến đấu M14, do hãng tư nhân Springfield Armory Inc. (Mỹ, thành lập năm 1974 — hoàn toàn khác với Xưởng Quốc doanh Springfield…","specs_html":["<strong>Lịch sử &amp; Thông số: </strong>Phiên bản <strong>dân sự bán tự động</strong> của dòng súng trường chiến đấu M14, do hãng tư nhân <strong>Springfield Armory Inc.</strong> <span class=\"story-act\">(Mỹ, thành lập năm 1974 — hoàn toàn khác với Xưởng Quốc doanh Springfield Armory lịch sử đã đóng cửa năm 1968 từng chế tạo M1903 và M1 Garand)</span> sản xuất. Súng bắn đạn <strong>7.62×51mm NATO (.308)</strong>, giữ nguyên hệ pít-tông trích khí ngắn tự ngắt và khóa nòng xoay bền bỉ của M14 nhưng <strong>lược bỏ hoàn toàn chốt chọn liên thanh rườm rà</strong> để tối ưu độ chính xác bắn tỉa và thể thao. Trong kiện hàng của FX0x01, M1A gắn liền với một tuyến nhiệm vụ truy tìm riêng (Lv 25), đi kèm dàn ống ngắm hiện đại <span class=\"story-act\">(ACOG, EOTech, Vortex)</span> và một bản độc bản tích hợp nòng giảm thanh.","<strong>T-Doll mang tên súng: </strong>Chưa có bản thể riêng tên M1A trong GFL1/GFL2; gắn liền trực hệ với đàn chị quân sự <strong>M14</strong> (GFL1 — 3★ RF có nâng cấp MOD3, được mệnh danh là <strong>&quot;Chiến Thần 6 Sao&quot;</strong>, đã nhắc qua ở bản CWM14/EBR trước đó — <strong>chưa có mặt trên tàu Elmo</strong>)."]},{"type":"dialogue","speaker_key":"springfield","speaker_label":"Springfield","doll_id":"gfl2_springfield","universe":"gfl2","chibi_url":"assets/chibis/gfl2_springfield.webp","greeting_voice_url":"https://iopwiki.com/images/3/3e/Springfield_Daily01_JP.ogg","greeting_quote_vi":"Doanh thu quán cà phê tháng này lại tăng nữa rồi. Mọi người đều chăm chỉ làm việc nên tôi cũng không thể lơ là được.","greeting_quote_en":"The profits of our café are up again this month. Everyone has been hard at work, so I can't slack off either.","lines_html":["<span class=\"story-act\">(bật cười dịu dàng, đặt tách trà xuống rồi nghiêng đầu soi dòng chữ khắc trên sườn thép)</span> &quot;Để tôi đính chính cho rõ nhé Chỉ huy: hãng tư nhân Springfield Armory Inc. với cái Xưởng Quốc doanh cha đẻ của tôi và M1 Garand chỉ trùng đúng cái tên thôi, không phải bà con xa gì đâu. Họ hàng thì còn phải xét lại hồ sơ đã~&quot;"]},{"type":"dialogue","speaker_key":"m1 garand","speaker_label":"M1 Garand","doll_id":"gfl1_m1_garand","universe":"gfl1","chibi_url":"assets/chibis/gfl1_m1_garand.webp","greeting_voice_url":"https://iopwiki.com/images/a/ad/M1_HELLO_JP.ogg","greeting_quote_vi":"Cảm ơn ngài đã vất vả rồi.","greeting_quote_en":"Thank you for your hard work.","lines_html":["<span class=\"story-act\">(đập đùi cười sảng khoái, vỗ vai đáp lời Springfield)</span> &quot;Chị cứ kỹ tính quá đấy chị Springfield! Dù chỉ mượn cái tên thương hiệu, nhưng vụ họ cắt phăng cái chốt liên thanh đi thì em khen là quá sáng suốt! Chị nhớ hồi ở Griffin không, bé <strong>M14</strong> cứ hễ gạt sang liên thanh bắn đạn .308 là nòng hất thẳng lên trời ngắm chim ngay, có giữ nổi đâu. Lên bản dân sự bán tự động thế này mới tử tế chứ!&quot;"]},{"type":"dialogue","speaker_key":"springfield","speaker_label":"Springfield","doll_id":"gfl2_springfield","universe":"gfl2","chibi_url":"assets/chibis/gfl2_springfield.webp","greeting_voice_url":"https://iopwiki.com/images/3/3e/Springfield_Daily01_JP.ogg","greeting_quote_vi":"Doanh thu quán cà phê tháng này lại tăng nữa rồi. Mọi người đều chăm chỉ làm việc nên tôi cũng không thể lơ là được.","greeting_quote_en":"The profits of our café are up again this month. Everyone has been hard at work, so I can't slack off either.","lines_html":["<span class=\"story-act\">(khẽ mỉm cười ấm áp, tay vuốt nhẹ thân bản độc bản gắn nòng giảm thanh)</span> &quot;Ara ara… nói vậy thôi chứ nhắc tới &#x27;Chiến Thần 6 Sao&#x27; ấy lại thấy nhớ thật. Bé M14 lúc nào cũng hăng hái xông xáo hết mình—nếu thấy bản M1A lắp kính Vortex chuẩn xác thế này chắc bé ấy sẽ mắt sáng rực lên cho xem. Mình cứ lau dầu giữ bóng thật kỹ chờ ngày bé ấy tới tàu Elmo nhé.&quot;"]},{"type":"dialogue","speaker_key":"m1 garand","speaker_label":"M1 Garand","doll_id":"gfl1_m1_garand","universe":"gfl1","chibi_url":"assets/chibis/gfl1_m1_garand.webp","greeting_voice_url":"https://iopwiki.com/images/a/ad/M1_HELLO_JP.ogg","greeting_quote_vi":"Cảm ơn ngài đã vất vả rồi.","greeting_quote_en":"Thank you for your hard work.","lines_html":["<span class=\"story-act\">(gật đầu đầy khí thế, nâng ly Nuka-Cola cụng nhẹ với tách trà của đàn chị)</span> &quot;Nhất trí luôn chị! Để em bảo Mayling để dành riêng một hộc đạn .308 loại tuyển cho em nó!&quot;"]},{"type":"weapon","weapon_id":295,"title":"OTs-03 SVU — Bullpup Dragunov","category":"Bắn tỉa & Bán tự động","universe":"default","image":"custom_images/p2_t38_ots03_svu.jpg","tdoll_name":"","tdoll_version":"","excerpt":"Biến thể Bullpup rút gọn (Snayperskaya Vintovka Ukorochennaya) của dòng bắn tỉa SVD Dragunov, do viện thiết kế TsKIB SOO (Tula, Nga) phát triển vào thập niên 1990 cho lính dù VDV…","specs_html":["<strong>Lịch sử &amp; Thông số: </strong>Biến thể <strong>Bullpup rút gọn</strong> <span class=\"story-act\">(Snayperskaya Vintovka Ukorochennaya)</span> của dòng bắn tỉa SVD Dragunov, do viện thiết kế <strong>TsKIB SOO</strong> <span class=\"story-act\">(Tula, Nga)</span> phát triển vào thập niên 1990 cho lính dù VDV và lực lượng phản ứng nhanh MVD/OMON. Cụm cò được dời lên phía trước băng đạn <strong>7.62×54mmR</strong> 10 viên, giữ hệ trích khí pít-tông ngắn của SVD nhưng trang bị <strong>ống giảm giật kiêm triệt thanh đa vách cực dài gắn liền đầu nòng</strong> <span class=\"story-act\">(triệt tới ~40% độ giật và hạ đáng kể tiếng nổ cùng chớp lửa đầu nòng)</span>. Dòng này còn có phiên bản <strong>SVU-A</strong> bổ sung chân chống và chế độ bắn liên thanh. Trong gói Russian Recon Pack, súng đi kèm kính ngắm PSO-1 cùng kính nhìn đêm và kính ảnh nhiệt.","<strong>Cameo gọn gàng: </strong>Dưới đáy thùng Russian Recon Pack còn lòi ra thêm một khẩu <strong>MP-443 Grach</strong> phiên bản gắn <strong>thước ngắm dạ quang</strong>. Vì MP-443 đã được kiểm kê đầy đủ ở đợt trước nên không lặp lại thông số; cả khoang chỉ kịp thấy <strong>🐺 Voymastina (AK-15)</strong> lạnh lùng liếc qua một cái, nhặt phắt khẩu súng nhét gọn vào bao dự bị bên hông mặt không đổi sắc — giữa khoảng lặng chỉ vang lên đúng một tiếng nút bấm bao súng &quot;tách&quot; gọn lỏn.","<strong>T-Doll mang tên súng: </strong>Chưa có T-Doll riêng cho SVU trong GFL1/GFL2; họ hàng trực hệ là <strong>SVD</strong> (GFL1 — 4★ RF — <strong>chưa có mặt trên tàu Elmo</strong>)."]},{"type":"dialogue","speaker_key":"koleda","speaker_label":"Koleda (AK-12)","doll_id":"gfl2_koleda","universe":"gfl2","chibi_url":"assets/chibis/gfl2_koleda.webp","greeting_voice_url":"https://iopwiki.com/images/8/85/AK12_HELLO_JP.ogg","greeting_quote_vi":"Là ngài đấy à, Chỉ huy? Tôi thậm chí còn chẳng cần mở mắt nhìn đâu~","greeting_quote_en":"Is that you, Commander? I didn't even have to look.","lines_html":["<span class=\"story-act\">(chống cằm cười tủm tỉm, nhắm híp mắt khều nhẹ tay Mosin-Nagant)</span> &quot;Này tiền bối Mosin, chị thử tưởng tượng xem—cô nàng <strong>SVD</strong> kiêu hãnh suốt ngày tự hào vóc dáng thon dài mà thấy bản thể mình bị xưởng Tula cắt ngắn nhồi thành Bullpup thế này chắc tức phát điên lên mất! Tôi đã đặt sẵn ghế hàng đầu chờ ngày xem kịch rồi đấy~&quot;"]},{"type":"dialogue","speaker_key":"mosin-nagant","speaker_label":"Mosin-Nagant","doll_id":"gfl2_mosin_nagant","universe":"gfl2","chibi_url":"assets/chibis/gfl2_mosin_nagant.webp","greeting_voice_url":"https://iopwiki.com/images/5/5b/Mosinnagant_Daily01_JP.ogg","greeting_quote_vi":"Đàm phán với khách hàng rồi viết báo cáo — những việc đó chắc vất vả lắm nhỉ? Nhưng nếu là ngài, Chỉ huy, tôi tin ngài nhất định làm tốt!","greeting_quote_en":"Negotiating with clients and writing reports—those tasks must be difficult, right? But if it's you, Commander, I'm sure you can handle it!","lines_html":["<span class=\"story-act\">(bật cười hào sảng vỗ vai Koleda, ôm gọn khẩu SVU lắp thử kính PSO-1)</span> &quot;Cô cứ thích châm ngòi cho đàn em nổi nóng thôi, AK-12! Đứng ở góc độ thực chiến mà nói thì thu gọn thành Bullpup gắn sẵn ống giảm giật đa vách triệt tới 40% lực giật thế này cực kỳ lợi hại cho đổ bộ đường không đấy—mà sướng nhất là vẫn xài chung nguồn đạn <strong>7.62×54mmR</strong> bất tử của chúng ta! Nhà mình ngày càng đông vui rồi đồng chí Chỉ huy!&quot;"]},{"type":"dialogue","speaker_key":"koleda","speaker_label":"Koleda (AK-12)","doll_id":"gfl2_koleda","universe":"gfl2","chibi_url":"assets/chibis/gfl2_koleda.webp","greeting_voice_url":"https://iopwiki.com/images/8/85/AK12_HELLO_JP.ogg","greeting_quote_vi":"Là ngài đấy à, Chỉ huy? Tôi thậm chí còn chẳng cần mở mắt nhìn đâu~","greeting_quote_en":"Is that you, Commander? I didn't even have to look.","lines_html":["<span class=\"story-act\">(nghe tiếng nút bao súng &#x27;tách&#x27; cực gọn ngay bên cạnh liền liếc xéo sang Voymastina cười khúc khích)</span> &quot;Chà chà, còn người nào đó thì chẳng buồn phát biểu câu nào đã nhanh tay tịch thu luôn bản MP-443 thước ngắm dạ quang làm đồ sơ-cua rồi kìa~&quot;"]},{"type":"dialogue","speaker_key":"voymastina","speaker_label":"Voymastina (AK-15)","doll_id":"doll_voymastina","universe":"gfl2","chibi_url":"assets/chibis/doll_voymastina.webp","greeting_voice_url":"https://iopwiki.com/images/e/eb/Voymastina_Daily01_JP.ogg","greeting_quote_vi":"Chỉ huy, ngài có hiểu ý nghĩa cái tên \"Biệt đội DEFY\" không? Không... tôi chỉ không hiểu tại sao Tiến sĩ Shaw lại thiết kế một logic nền tảng như vậy cho T-Doll. Chẳng phải phục tùng mệnh lệnh vô điều kiện mới là ưu thế lớn nhất của một T-Doll sao?","greeting_quote_en":"Commander, do you understand the meaning of the name \"Team Defy\"? No... I just don't understand why Dr. Shaw would design such a fundamental logic for a doll. Isn't unconditionaI obedience to orders a Doll's greatest advantage?","lines_html":["<span class=\"story-act\">(chỉnh lại đai đeo hông, gương mặt lạnh băng không chút dao động)</span> &quot;Thước ngắm dạ quang. Tiện cho tác chiến hầm tối. Không cần nói nhiều.&quot;"]},{"type":"weapon","weapon_id":296,"title":"Fostech Origin 12","category":"Shotgun","universe":"gfl1","image":"custom_images/p2_t38_origin12.jpg","tdoll_name":"FO-12","tdoll_version":"GFL1","excerpt":"Khẩu shotgun chiến thuật nạp băng hiện đại của hãng Fostech Outdoors (Mỹ), phát triển dựa trên hệ máy trích khí AK cải tiến sâu từ Saiga-12. Súng nổi danh nhờ tốc độ xả đạn bán t…","specs_html":["<strong>Lịch sử &amp; Thông số: </strong>Khẩu shotgun chiến thuật nạp băng hiện đại của hãng <strong>Fostech Outdoors (Mỹ)</strong>, phát triển dựa trên <strong>hệ máy trích khí AK cải tiến sâu từ Saiga-12</strong>. Súng nổi danh nhờ tốc độ xả đạn bán tự động cực nhanh, <strong>thân trên polymer siêu nhẹ cho phép tháo rời đổi nòng ngắn/dài chớp nhoáng</strong>, và tương thích mượt mà với chiếc ống giảm thanh hình hộp vuông <strong>SilencerCo Salvo-12</strong>. Trong kiện hàng của Utherien, súng đi kèm hệ tùy biến đồ sộ lên tới <strong>17 kiểu Receiver</strong> <span class=\"story-act\">(bao gồm cả bản xả tự động)</span>, dùng <strong>băng hộp 8 viên</strong> hoặc <strong>băng trống 20 viên</strong> càn quét tầm gần kinh hoàng.","<strong>T-Doll mang tên súng: </strong>Chính chủ GFL1 là <strong>FO-12</strong> (5★ SG, #350 — <strong>chưa có mặt trên tàu Elmo</strong>; cô nàng luôn sát cánh cùng chú chó chiến đấu <strong>Jack</strong> và có thói quen cực kỳ khó đỡ là hay dắt Jack tới sát mấy chị Shotgun giáp nặng để cho Jack <strong>cắn thử độ cứng của khiên</strong>, khiến khiên ai cũng in chi chít dấu răng!)."]},{"type":"dialogue","speaker_key":"soppo","speaker_label":"Soppo (M4 SOPMOD II)","doll_id":"doll_soppo","universe":"gfl2","chibi_url":"assets/chibis/doll_soppo.webp","greeting_voice_url":"https://iopwiki.com/images/a/af/M4_SOPMOD_II_HELLO_JP.ogg","greeting_quote_vi":"Uwaa—— Chỉ huy đến rồi kìa! Nhanh nhanh lên, mở trận đánh mới thôi nào!","greeting_quote_en":"Uwaa—— Commander you're here! Hurry hurry, let's start a new battle!","lines_html":["<span class=\"story-act\">(chui nửa người vào hòm hàng lôi ra chiếc băng trống 20 viên cùng ống giảm thanh vuông Salvo-12, đuôi tóc vẫy vẫy phấn khích)</span> &quot;Á à!! Ruột AK chính hiệu mà lại nằm gọn trong cái vỏ chiến thuật Mỹ kèm hẳn 17 kiểu thân máy luôn này chị Koleda ơi!! Đúng kiểu mặc áo mới nhưng bụng vẫn là cơm nhà!&quot;"]},{"type":"dialogue","speaker_key":"koleda","speaker_label":"Koleda (AK-12)","doll_id":"gfl2_koleda","universe":"gfl2","chibi_url":"assets/chibis/gfl2_koleda.webp","greeting_voice_url":"https://iopwiki.com/images/8/85/AK12_HELLO_JP.ogg","greeting_quote_vi":"Là ngài đấy à, Chỉ huy? Tôi thậm chí còn chẳng cần mở mắt nhìn đâu~","greeting_quote_en":"Is that you, Commander? I didn't even have to look.","lines_html":["<span class=\"story-act\">(ngó vào cụm khóa nòng xoay bên trong thân polymer đen nhám, nhếch môi tự đắc đáp lời Soppo)</span> &quot;Câu đó em nói chuẩn không cần chỉnh đấy, SOPMOD II. Dòng máu nhà Kalashnikov có vượt đại dương sang tận nước Mỹ thì mở máy ra cuối cùng vẫn lòi cái đuôi AK thôi~&quot;"]},{"type":"dialogue","speaker_key":"alva","speaker_label":"Alva (AN-94)","doll_id":"gfl2_alva","universe":"gfl2","chibi_url":"assets/chibis/gfl2_alva.webp","greeting_voice_url":"https://iopwiki.com/images/c/c0/Alva_Daily01_JP.ogg","greeting_quote_vi":"Hãy ra lệnh đi, Chỉ huy. Biệt đội DEFY sẽ không làm ngài thất vọng đâu.","greeting_quote_en":"Give your orders, Commander. DEFY will not let you down.","lines_html":["<span class=\"story-act\">(đứng kế bên kiểm tra khớp tháo thay nòng nhanh trên thân súng, điềm tĩnh bổ sung)</span> &quot;Nhưng không thể phủ nhận họ tối ưu công thái học rất tốt, AK-12. Tốc độ chuyển đổi nòng ngắn/dài linh hoạt, tương thích giảm thanh hộp vuông Salvo-12—rất đáng tin cậy khi đột kích hành lang kín.&quot;"]},{"type":"dialogue","speaker_key":"faelynn","speaker_label":"Faelynn (G41)","doll_id":"doll_faelynn","universe":"gfl2","chibi_url":"assets/chibis/doll_faelynn.webp","greeting_voice_url":"https://iopwiki.com/images/9/9a/G41_HELLO_JP.ogg","greeting_quote_vi":"Á, Chủ nhân đến rồi! Hôm nay chúng ta làm gì đây? Khen em trước đi đã!","greeting_quote_en":"Ah, it's master. What we're going to do today? Praise me first!","lines_html":["<span class=\"story-act\">(đang nhai bánh ngọt bỗng nghe tới chú chó Jack chuyên đi gặm khiên liền dựng đứng hai tai, gầm gừ nhảy phốc tới ôm chặt tay Chỉ huy)</span> &quot;Gừ… một con chó hỗn láo chuyên đi cắn hỏng khiên đồng đội á?! Không được đâu Chỉ huy!! Sau này <strong>FO-12</strong> với con chó Jack kia có tới tàu thì cún con ngoan nhất vẫn phải là Faelynn đấy! <strong>Homete! Homete!</strong> Chỉ huy mau xoa đầu em trước đi—em ngoan hơn nhiều, em chỉ cắn có chọn lọc thôi!&quot;"]},{"type":"dialogue","speaker_key":"soppo","speaker_label":"Soppo (M4 SOPMOD II)","doll_id":"doll_soppo","universe":"gfl2","chibi_url":"assets/chibis/doll_soppo.webp","greeting_voice_url":"https://iopwiki.com/images/a/af/M4_SOPMOD_II_HELLO_JP.ogg","greeting_quote_vi":"Uwaa—— Chỉ huy đến rồi kìa! Nhanh nhanh lên, mở trận đánh mới thôi nào!","greeting_quote_en":"Uwaa—— Commander you're here! Hurry hurry, let's start a new battle!","lines_html":["<span class=\"story-act\">(cười khanh khách giơ tay định xoa đầu ké Faelynn)</span> &quot;Á há há, yên tâm đi Faelynn! Tới lúc đó tụi mình vứt mấy tấm khiên sắt của lũ Raider ngoài kia cho Jack gặm là hòa bình cả tàu ngay!&quot;"]},{"type":"scene","title":"CỤM 2: \"CON HEO\" HUYỀN THOẠI ĐẠI LIÊN MỸ"},{"type":"weapon","weapon_id":297,"title":"M60 & M60E3 \"The Pig\"","category":"Súng máy & Hạng nặng","universe":"gfl1","image":"custom_images/p2_t38_m60.jpg","tdoll_name":"M60","tdoll_version":"GFL1","excerpt":"Khẩu súng máy đa năng (GPMG) cỡ 7.62×51mm NATO biểu tượng của Quân đội Mỹ từ năm 1957, mang biệt danh \"The Pig\" (Con Heo) vì thân hình nặng nề cồng kềnh (~10,5 kg chưa đạn) và ng…","specs_html":["<strong>Lịch sử &amp; Thông số: </strong>Khẩu súng máy đa năng (GPMG) cỡ <strong>7.62×51mm NATO</strong> biểu tượng của Quân đội Mỹ từ năm 1957, mang biệt danh <strong>&quot;The Pig&quot; (Con Heo)</strong> vì thân hình nặng nề cồng kềnh <span class=\"story-act\">(~10,5 kg chưa đạn)</span> và ngốn đạn như hạm. Về cơ khí, M60 là &quot;đứa con lai&quot; tinh hoa từ hai huyền thoại Đức Thế chiến II: mượn <strong>khóa nòng xoay và hệ thống trích khí của FG 42</strong> kết hợp với <strong>cơ cấu nắp hộp kéo dây đạn của MG 42</strong>. Bản <strong>M60 đời đầu <span class=\"story-act\">(thời Việt Nam)</span></strong> mắc lỗi thiết kế dở khóc dở cười khi <strong>chân chống hai càng gắn chết lên nòng súng</strong>, khiến mỗi lần thay nòng nóng đỏ xạ thủ phải đeo găng amiăng vác nguyên khúc nòng dính cả cụm chân chống lẫn ống khí! Tới đời <strong>M60E3</strong> thập niên 1980, hãng mới cắt giảm mạnh trọng lượng, <strong>dời chân chống về thân súng</strong> và bổ sung tay cầm dọc phía trước. Điểm ăn tiền trong kiện hàng này là chuẩn đạn riêng <strong>7.62×51 - LINKED</strong> — mỗi khi xả đạn sẽ <strong>bắn văng lách cách cả vỏ đồng lẫn hàng trăm mắt xích dây băng kim loại tự tách <span class=\"story-act\">(disintegrating links)</span></strong> đầy sàn!","<strong>T-Doll mang tên súng: </strong>Chính chủ GFL1 là <strong>M60</strong> (4★ MG — cựu binh trung liên Mỹ dày dạn trận mạc, điềm tĩnh và đáng tin cậy — <strong>chưa có mặt trên tàu Elmo</strong>)."]},{"type":"dialogue","speaker_key":"negev","speaker_label":"Negev","doll_id":"doll_negev","universe":"gfl1","chibi_url":"assets/chibis/doll_negev.webp","greeting_voice_url":"https://iopwiki.com/images/3/31/NEGEV_HELLO_JP.ogg","greeting_quote_vi":"Chào buổi sáng Chỉ huy. Tay nghề chuyên môn của tôi sẽ giúp ngài an tâm ở bất cứ đâu.","greeting_quote_en":"Good morning Commander. My expertise will keep you at ease anywhere.","lines_html":["<span class=\"story-act\">(bật nắp hộp tiếp đạn soi rãnh kéo dây, khoanh tay nhếch mép cười đầy hứng khởi)</span> &quot;Mượn khóa nòng với trích khí của FG 42, mượn nắp nạp dây của MG 42, ghép lại xong đường hoàng gọi đó là thiết kế riêng. Tôi thực sự nể độ tự tin của mấy ông kỹ sư Mỹ đấy — cơ mà bắn 7.62 NATO đầm tay thế này thì bà chị <strong>M60</strong> vẫn cứ là chất!&quot;"]},{"type":"dialogue","speaker_key":"peritya","speaker_label":"Peritya","doll_id":"doll_peritya","universe":"gfl2","chibi_url":"assets/chibis/doll_peritya.webp","greeting_voice_url":"https://iopwiki.com/images/9/97/PKP_HELLO_JP.ogg","greeting_quote_vi":"Ngài đến trễ rồi đấy!","greeting_quote_en":"You're late!","lines_html":["<span class=\"story-act\">(gác cằm lên nắp hòm đạn, đuôi khẽ vẫy lười biếng đáp lời Negev)</span> &quot;Mượn cho đúng chỗ rồi làm nó phục vụ suốt mấy thập kỷ thì cũng là cả một nghề đấy chứ, Negev. Ít ra lên đời M60E3 họ đã chịu cắt cân với dời cái chân chống về thân súng—chứ nghĩ cảnh giữa trận phải đeo găng amiăng vác nguyên khúc nòng nóng rực dính cả cái chân chống như bản cũ thì tôi xin kiếu, thà nằm ôm khẩu PKM của tôi còn sướng hơn.&quot;"]},{"type":"dialogue","speaker_key":"balthilde","speaker_label":"Balthilde (LS/26)","doll_id":"doll_balthilde","universe":"gfl2","chibi_url":"assets/chibis/doll_balthilde.webp","greeting_voice_url":"https://iopwiki.com/images/4/4d/Balthilde_Daily01_JP.ogg","greeting_quote_vi":"...Cười lên nào, đừng lườm nữa, phải cười lên... Quái lạ, trông tôi vẫn cứ như đang hăm dọa người ta à? ...Hừm, sau hôm nay sẽ chẳng ai dám nói thế nữa đâu! ...Á không, phải giữ nụ cười...","greeting_quote_en":"...Keep smiling, don't glare, keep smiling... What the heck, do I still look like I'm mean-mugging everyone? ...Hmph,you won't be able to say that again after today! ...Ah, no, got to keep smiling...","lines_html":["<span class=\"story-act\">(cười ha hả vỗ vai Peritya, cầm cờ-lê gõ lách cách lên đoạn dây đạn 7.62×51 - LINKED rồi tiện tay giật thử một khúc cho mắt xích sắt văng rào rào xuống nền thép)</span> &quot;Haha, bà cô lười như cô thì nói làm gì! Về mặt cơ khí, ghép ruột FG 42 với băng MG 42 đúng là kèo lai tạp hợp lý nhất lịch sử súng máy luôn! Mà nhìn mấy cái mắt xích tự tách này bung ra mới sướng mắt làm sao — không lo vướng dây vải dài lòng thòng!&quot;"]},{"type":"dialogue","speaker_key":"mayling shen","speaker_label":"Mayling Shen","doll_id":"doll_mayling","universe":"gfl2","chibi_url":"assets/chibis/speaker_mayling.webp","greeting_voice_url":"assets/sfx/mayling_bonus.mp3","greeting_quote_vi":"Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...","greeting_quote_en":"Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...","lines_html":["<span class=\"story-act\">(đứng chết trân giữa cơn mưa mắt xích thép vừa lăn tứ tung lọt sạch xuống kẽ lưới sàn, hai tay vớ lấy cán chổi với ánh mắt rưng rưng)</span> &quot;CHỊ BALTHILDE DỪNG TAY LẠI NGAY!! Cái tay thợ súng nào ác ôn thiết kế chuẩn đạn tự bung cả trăm cái mắt xích nhỏ xíu thế này hả trời?! Chị kéo thử cho vui tai một giây là rải đầy sàn khoang xưởng, rồi cuối cùng người bò đi quét lại là em chứ ai!!&quot;"]},{"type":"dialogue","speaker_key":"balthilde","speaker_label":"Balthilde (LS/26)","doll_id":"doll_balthilde","universe":"gfl2","chibi_url":"assets/chibis/doll_balthilde.webp","greeting_voice_url":"https://iopwiki.com/images/4/4d/Balthilde_Daily01_JP.ogg","greeting_quote_vi":"...Cười lên nào, đừng lườm nữa, phải cười lên... Quái lạ, trông tôi vẫn cứ như đang hăm dọa người ta à? ...Hừm, sau hôm nay sẽ chẳng ai dám nói thế nữa đâu! ...Á không, phải giữ nụ cười...","greeting_quote_en":"...Keep smiling, don't glare, keep smiling... What the heck, do I still look like I'm mean-mugging everyone? ...Hmph,you won't be able to say that again after today! ...Ah, no, got to keep smiling...","lines_html":["<span class=\"story-act\">(gãi đầu cười gượng giấu vội đoạn dây đạn ra sau lưng)</span> &quot;Ấy… chà, lỡ tay kéo mạnh quá chút xíu thôi mà Mayling, bình tĩnh hạ cây chổi xuống đã nào!&quot;"]},{"type":"scene","title":"CỤM 3: TAM ĐẠI CÔNG NGHỆ HẬU TẬN THẾ & PHÁO VỆ TINH QUỸ ĐẠO"},{"type":"weapon","weapon_id":298,"title":"CROSS_RugerMkV — Ruger Mk V Nguyên Tố","category":"Súng lục","universe":"default","image":"custom_images/p2_t38_cross_ruger.jpg","tdoll_name":"","tdoll_version":"","excerpt":"Khẩu súng lục \"lên đời\" đậm chất khoa học viễn tưởng Fallout phát triển từ dòng plinker cổ điển Ruger Mark IV (.22 LR, tiếp nối đàn anh #022 Ruger Mk III từng lên sổ ở đợt trước)…","specs_html":["<strong>Lịch sử &amp; Thông số: </strong>Khẩu súng lục &quot;lên đời&quot; đậm chất khoa học viễn tưởng Fallout phát triển từ dòng plinker cổ điển <strong>Ruger Mark IV</strong> (.22 LR, tiếp nối đàn anh #022 Ruger Mk III từng lên sổ ở đợt trước) lên phiên bản <strong>Mk V</strong> của hãng độ Niero. Súng sở hữu tính linh hoạt cực cao với khả năng <strong>chuyển đổi cỡ đạn .38 ⇄ .22 LR</strong>, lắp báng dài hóa Carbine nhỏ gọn, kính ngắm Holographic tùy chọn hình <strong>trái tim hoặc cỏ bốn lá</strong>. Điên rồ nhất là hệ phụ kiện <strong>Elemental Infusers</strong> ứng dụng công nghệ Science! / Nuclear Physicist để <strong>bơm thẳng năng lượng Cryo <span class=\"story-act\">(đóng băng)</span>, Fire <span class=\"story-act\">(thiêu đốt)</span> hoặc Plasma</strong> vào từng viên đạn bé xíu ngay trước khi rời nòng!","<strong>T-Doll mang tên súng: </strong>Chưa có bản thể chính thức trong GFL1/GFL2 (<strong>chưa có T-Doll</strong>)."]},{"type":"dialogue","speaker_key":"cheeta","speaker_label":"Cheeta (MP7)","doll_id":"gfl2_cheeta","universe":"gfl2","chibi_url":"assets/chibis/gfl2_cheeta.webp","greeting_voice_url":"https://iopwiki.com/images/2/21/MP7_HELLO_JP.ogg","greeting_quote_vi":"Hửm? Có chuyện gì cần thiên tài này giúp không?","greeting_quote_en":"Hmm? Is there anything you need help with?","lines_html":["<span class=\"story-act\">(hai mắt sáng long lanh dán chặt vào ba ống lõi phát sáng xanh – đỏ – lục, nhảy phắt lên ghế reo ầm lên)</span> &quot;Ôi trời đất ơi!! Lắp nguyên cụm lõi nạp Cryo, Lửa với Plasma lên từng viên đạn .22 bé bằng hạt gạo thế này thì đỉnh quá trời luôn!! Người Chăm Sóc cho thiên tài Cheeta mượn về bàn thí nghiệm độ thử một băng Plasma siêu dẫn đi, lần này em thề chỉ bắn bia giấy thôi, không làm nhảy cầu dao nữa đâu!&quot;"]},{"type":"dialogue","speaker_key":"colphne","speaker_label":"Colphne","doll_id":"doll_colphne","universe":"gfl2","chibi_url":"assets/chibis/doll_colphne.webp","greeting_voice_url":"https://iopwiki.com/images/9/94/Colphne_Daily01_JP.ogg","greeting_quote_vi":"Hi~ Chỉ huy? Có việc gì cần em giúp không nào? Giờ em đang rảnh rang như chim trời đây~","greeting_quote_en":"Hi~ Commander? Anything you need help with? I'm free as a bird now~","lines_html":["<span class=\"story-act\">(che miệng cười khúc khích đầy ranh mãnh, lén gạt công tắc kính ngắm sang biểu tượng trái tim màu tím rồi chọc thẳng vào sườn Chỉ huy)</span> &quot;Teehee~ Thôi đừng đưa cho bà chị tóc xanh kia kẻo lại bốc khói phòng kho nữa ông chú Chỉ huy ơi~♡ Chú nhìn cái tâm ngắm <strong>hình trái tim màu tím</strong> lung linh này đi, hợp phong cách sến súa của chú lắm luôn~ Đảm bảo bắn một phát đạn đóng băng là cả tàu biết chú đang tương tư ai nhé~ Zako~💢&quot;"]},{"type":"dialogue","speaker_key":"cheeta","speaker_label":"Cheeta (MP7)","doll_id":"gfl2_cheeta","universe":"gfl2","chibi_url":"assets/chibis/gfl2_cheeta.webp","greeting_voice_url":"https://iopwiki.com/images/2/21/MP7_HELLO_JP.ogg","greeting_quote_vi":"Hửm? Có chuyện gì cần thiên tài này giúp không?","greeting_quote_en":"Hmm? Is there anything you need help with?","lines_html":["<span class=\"story-act\">(phồng má quay phắt sang lườm Colphne cháy mắt)</span> &quot;Này con nhóc bác sĩ kia! Ai làm bốc khói phòng kho lúc nào hả?! Đấy chỉ là sự cố kiểm thử quá tải ngoài ý muốn thôi nhé!!&quot;"]},{"type":"weapon","weapon_id":299,"title":"M72 Gauss Rifle — Siêu Pháo Điện Từ Fallout 2","category":"Năng lượng & Sci-Fi","universe":"fo2","image":"custom_images/p2_t38_m72_gauss.png","tdoll_name":"","tdoll_version":"","excerpt":"Huyền thoại súng trường điện từ M72 bước ra từ Fallout 2 — theo hồ sơ mật vũ trụ Fallout, khẩu súng này do chính các kỹ sư vũ khí Đức thiết kế và chế tạo tinh xảo ngay trước Đại…","specs_html":["<strong>Lịch sử &amp; Thông số: </strong>Huyền thoại súng trường điện từ <strong>M72</strong> bước ra từ <strong>Fallout 2</strong> — theo hồ sơ mật vũ trụ Fallout, khẩu súng này do chính các kỹ sư vũ khí <strong>Đức</strong> thiết kế và chế tạo tinh xảo ngay trước Đại Chiến năm 2077. Súng vận hành bằng một chuỗi cuộn dây cảm ứng điện từ xếp dọc thân nòng để gia tốc viên đạn siêu nhỏ <strong>2mm EC <span class=\"story-act\">(Electromagnetic Cartridge)</span></strong> lên vận tốc siêu thanh kinh hoàng, tạo động năng xuyên phá <strong>xé toạc lớp giáp Power Armor hạng nặng của phe Enclave</strong>. Phiên bản của Utherien khôi phục trọn vẹn <strong>dáng khối chữ nhật gọn gàng, sắc nét chuẩn cơ khí Đức của Fallout 2</strong> — vượt xa cục sắt hàn ống nước thô kệch của khẩu Gauss tự chế đại trà ngoài Commonwealth!","<strong>T-Doll mang tên súng: </strong>Không có T-Doll <span class=\"story-act\">(vũ khí biểu tượng thuần chủng của vũ trụ Fallout 2)</span>."]},{"type":"dialogue","speaker_key":"makiatto","speaker_label":"Makiatto (WA2000)","doll_id":"gfl2_makiatto","universe":"gfl2","chibi_url":"assets/chibis/gfl2_makiatto.webp","greeting_voice_url":"https://iopwiki.com/images/c/c8/WA2000_HELLO_JP.ogg","greeting_quote_vi":"Này, này! Tôi gọi ngài mấy lần rồi mà chẳng thấy trả lời gì cả! Trời ơi, quầng thâm mắt kia là sao thế? Nếu thấy không khỏe thì mau đi nghỉ ngay lập tức đi!!!","greeting_quote_en":"Hey, hey! I've called you several times but got no response! Yikes, what's with those dark circles? If you're not feeling well, go rest immediately!!!","lines_html":["<span class=\"story-act\">(vuốt dọc thân khung chữ nhật đen nhám, đôi mắt xanh ánh lên vẻ hài lòng kiểu Đức khó giấu)</span> &quot;Đường nét sạch sẽ, bố cục gọn gàng, tỷ lệ cân đối tuyệt đối — đúng chuẩn tay nghề kỹ sư Đức trước năm 2077. Đặt cạnh cái cục sắt hàn ống nước quấn dây đồng cồng kềnh mà dân Commonwealth gọi là súng Gauss thì khẩu M72 này mới thực sự gọi là vũ khí.&quot;"]},{"type":"dialogue","speaker_key":"ntw-20","speaker_label":"NTW-20","doll_id":"gfl1_ntw_20","universe":"gfl1","chibi_url":"assets/chibis/gfl1_ntw_20.webp","greeting_voice_url":"https://iopwiki.com/images/5/56/NTW20_HELLO_JP.ogg","greeting_quote_vi":"Cuối cùng ngài cũng trở lại rồi à? Tôi đã đợi ngài lâu lắm rồi đấy, Chỉ huy.","greeting_quote_en":"Are you back at last? I've been waiting a long time for you, Commander.","lines_html":["<span class=\"story-act\">(bước sát lại bên Makiatto, kiểm tra trục căn chỉnh các cuộn cảm từ trường rồi gật đầu dứt khoát)</span> &quot;Tôi hoàn toàn đồng ý với cô, Makiatto. Gia tốc viên đạn 2mm EC siêu nhỏ lên vận tốc siêu thanh giúp đường đạn gần như phẳng tuyệt đối ở tầm xa mà lại không gây giật gãy vai — xé toạc giáp Power Armor của Enclave là quá hợp lý. Hàng này mới xứng với hai chữ &#x27;chính xác&#x27;.&quot;"]},{"type":"dialogue","speaker_key":"persica","speaker_label":"Tiến sĩ Persica","doll_id":"","universe":"gfl1","chibi_url":"assets/chibis/speaker_persica.webp","greeting_voice_url":"","greeting_quote_vi":"Ừm… chờ tôi pha thêm ly cà phê đậm đặc mười viên đường nữa rồi mình mổ xẻ tiếp khẩu này nhé, Chỉ huy.","greeting_quote_en":"Mm... wait while I brew another extra-sweet coffee, then we'll dissect this firearm, Commander.","lines_html":["<span class=\"story-act\">(đã kịp ôm nguyên bộ đo xung từ trường chạy tới chen vào giữa hai xạ thủ, đôi mắt thâm quầng sáng quắc quên cả cốc cà phê)</span> &quot;Hai cô nhích sang nửa bước cho tôi nhờ một chút nào! Độ đồng bộ đóng ngắt giữa các tầng cuộn cảm tính bằng micro-giây… Tuyệt đối không ai được tháo linh tinh, để tôi đo đạc xong thông số lõi tụ rồi muốn làm gì thì làm!&quot;"]},{"type":"weapon","weapon_id":300,"title":"Archimedes-II — Bộ Chỉ Thị Pháo Vệ Tinh Quỹ Đạo","category":"Năng lượng & Sci-Fi","universe":"fnv","image":"custom_images/p2_t38_archimedes.png","tdoll_name":"","tdoll_version":"","excerpt":"Món chốt sổ đợt kiểm kê hôm nay khiến cả chiến xa Elmo dựng tóc gáy — thiết bị chỉ thị mục tiêu vệ tinh Archimedes-II Finder Module, hậu duệ công nghệ của khẩu \"súng đồ chơi chết…","specs_html":["<strong>Lịch sử &amp; Thông số: </strong>Món chốt sổ đợt kiểm kê hôm nay khiến cả chiến xa Elmo dựng tóc gáy — thiết bị chỉ thị mục tiêu vệ tinh <strong>Archimedes-II Finder Module</strong>, hậu duệ công nghệ của khẩu &quot;súng đồ chơi chết người&quot; <strong>Euclid&#x27;s C-Finder</strong> kết nối thẳng lên vệ tinh pháo năng lượng mặt trời <strong>ARCHIMEDES II</strong> tại nhà máy điện <strong>HELIOS One</strong> <span class=\"story-act\">(Fallout: New Vegas)</span>. Trong kiện hàng cải biến của Niero, cỗ máy nhỏ gọn này sở hữu tới <strong>4 chế độ khai hỏa kinh thiên động địa</strong>: (1) <strong>Orbital Designation</strong> <span class=\"story-act\">(chiếu tia laser dẫn đường suốt 7 giây để gọi cột lửa hủy diệt từ ngoài vũ trụ giáng thẳng xuống mục tiêu)</span>, (2) <strong>Flare Charger</strong> <span class=\"story-act\">(bắn tia nhiệt tích điện kiểu súng Gauss)</span>, (3) <strong>Dissipator Beam</strong> <span class=\"story-act\">(xả tia năng lượng liên tục đốt cháy phân rã mọi thứ kiểu Gluon Gun của Half-Life)</span>, và đỉnh điểm cấm kỵ (4) <strong>Orbital Safety Override</strong> (phá bỏ hoàn toàn khóa an toàn cùng thời gian hồi chiêu — <strong>đốt thẳng 1 cục Fusion Core cho MỖI PHÁT BÓP CÒ</strong> để dội mưa pháo quỹ đạo liên hoàn!).","<strong>T-Doll mang tên súng: </strong>Không có T-Doll <span class=\"story-act\">(vũ khí tối thượng thuần chủng của vũ trụ Fallout: New Vegas)</span>."]},{"type":"dialogue","speaker_key":"soppo","speaker_label":"Soppo (M4 SOPMOD II)","doll_id":"doll_soppo","universe":"gfl2","chibi_url":"assets/chibis/doll_soppo.webp","greeting_voice_url":"https://iopwiki.com/images/a/af/M4_SOPMOD_II_HELLO_JP.ogg","greeting_quote_vi":"Uwaa—— Chỉ huy đến rồi kìa! Nhanh nhanh lên, mở trận đánh mới thôi nào!","greeting_quote_en":"Uwaa—— Commander you're here! Hurry hurry, let's start a new battle!","lines_html":["<span class=\"story-act\">(mắt sáng rực như pháo hoa đêm giao thừa, hào hứng giơ thiết bị chỉ thị nhắm thử thẳng lên khe trần khoang tàu)</span> &quot;Uây uây!! Gọi hẳn một cột lửa hủy diệt từ ngoài vũ trụ không cần chờ hồi chiêu luôn hả Chỉ huy?! Cho em ngắm thử qua khe nóc một phát xem chấm laser nó sáng cỡ nào thôi mà, em hứa không bóp cò đâu — thật đó!!&quot;"]},{"type":"dialogue","speaker_key":"vector","speaker_label":"Vector","doll_id":"gfl2_vector","universe":"gfl2","chibi_url":"assets/chibis/gfl2_vector.webp","greeting_voice_url":"https://iopwiki.com/images/a/a5/Vector_HELLO_JP.ogg","greeting_quote_vi":"Hôm nay tôi làm thư ký... Hừm, thất vọng rồi à?","greeting_quote_en":"I'm the secretary today... Heh, disappointed?","lines_html":["<span class=\"story-act\">(khoanh tay đứng sát bên cạnh Soppo, đôi mắt lạnh lẽo phản chiếu ánh đèn đỏ từ công tắc phá khóa)</span> &quot;Cột lửa mặt trời từ quỹ đạo, kết hợp tia nhiệt liên tục. Đủ sức thanh tẩy sạch sẽ cả một ổ quái vật không chừa lại mảnh tro nào. Xét về hiệu suất đốt cháy… thiết bị này rất hợp lý.&quot;"]},{"type":"dialogue","speaker_key":"leva","speaker_label":"Leva (UMP45)","doll_id":"gfl2_leva","universe":"gfl2","chibi_url":"assets/chibis/gfl2_leva.webp","greeting_voice_url":"https://iopwiki.com/images/5/5a/UMP45_HELLO_JP.ogg","greeting_quote_vi":"Chuẩn bị làm việc chăm chỉ rồi à? Hy vọng ngài vẫn kịp giờ nhé, hehe...♪","greeting_quote_en":"Preparing to work hard? Hope you can still make it in time hehe...♪","lines_html":["<span class=\"story-act\">(vừa nghe hai cô nàng mê lửa đồng lòng khen hay liền lao vọt tới nhanh như cắt, giật phắt công tắc Orbital Safety Override khỏi tay Chỉ huy với nụ cười nửa miệng tỏa sát khí)</span> &quot;Fufu~ Ông chủ nghĩ gì mà để đúng hai quả bom nổ chậm thích chơi lửa đứng cạnh nút gọi pháo vệ tinh thế hả?! Chỉ cần cô nhóc kia run tay chiếu lệch xuống nóc chiến xa một giây thôi là cả cái tàu Elmo này bốc hơi thành cát bụi chung với đám Raider đấy!&quot;"]},{"type":"dialogue","speaker_key":"klukai","speaker_label":"Klukai (HK416)","doll_id":"gfl2_klukai","universe":"gfl2","chibi_url":"assets/chibis/gfl2_klukai.webp","greeting_voice_url":"https://iopwiki.com/images/6/63/HK416_HELLO_JP.ogg","greeting_quote_vi":"Ngài hỏi tôi đang làm gì à? Chẳng phải quá rõ ràng sao... Đề xuất ngân sách, lưu trữ hồ sơ định kỳ, điều tra chuẩn bị trước ủy thác... Làm đội trưởng có biết bao việc phải lo. Mà đâu như Groza hay Mayling, bên cạnh tôi làm gì có trợ lý đắc lực đến thế.","greeting_quote_en":"What am I doing, you ask? Isn't it obvious... Budget requests, regular record-keeping, pre-commissions investigations and preparations... There's so much to do as a team leader. And unlike Groza or Mayling, I don't have such capable assistants by my side.","lines_html":["<span class=\"story-act\">(túm gọn cổ áo sau Soppo kéo lùi lại hai bước, tiện tay gạt hạ cổ tay Vector xuống, giọng đanh thép không chút nhân nhượng)</span> &quot;Tịch thu công tắc phá khóa ngay lập tức! Tôi ra lệnh khóa chết thứ này tại kho, cấm tuyệt đối kích hoạt trong bán kính 500 mét quanh tàu Elmo — và đừng hòng có chuyện &#x27;ngắm thử cho vui&#x27; ở đây, SOPMOD II!&quot;"]},{"type":"dialogue","speaker_key":"persica","speaker_label":"Tiến sĩ Persica","doll_id":"","universe":"gfl1","chibi_url":"assets/chibis/speaker_persica.webp","greeting_voice_url":"","greeting_quote_vi":"Ừm… chờ tôi pha thêm ly cà phê đậm đặc mười viên đường nữa rồi mình mổ xẻ tiếp khẩu này nhé, Chỉ huy.","greeting_quote_en":"Mm... wait while I brew another extra-sweet coffee, then we'll dissect this firearm, Commander.","lines_html":["<span class=\"story-act\">(nhanh tay chặn chặt lên đầu phát xạ laser, thở phào một hơi dài rồi nhấp vội ngụm cà phê cho hoàn hồn)</span> &quot;Cũng may hai cô phản ứng kịp… Các cô định làm bốc hơi luôn cả khoang lab dã chiến trên tàu của tôi cùng đống mẫu thí nghiệm vừa thu thập đấy à?&quot;"]},{"type":"dialogue","speaker_key":"mayling shen","speaker_label":"Mayling Shen","doll_id":"doll_mayling","universe":"gfl2","chibi_url":"assets/chibis/speaker_mayling.webp","greeting_voice_url":"assets/sfx/mayling_bonus.mp3","greeting_quote_vi":"Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...","greeting_quote_en":"Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...","lines_html":["<span class=\"story-act\">(khuỵu hẳn hai gối xuống sàn thép, mặt cắt không còn lấy một giọt máu, giọng run bần bật)</span> &quot;Chưa hết đâu mấy chị ơi!! Ở chế độ phá khóa nó đốt thẳng nguyên <strong>1 cục Fusion Core cho MỖI PHÁT BÓP CÒ</strong> kìa!! Thứ đó quý hơn vàng để nuôi lò phản ứng chính của tàu Elmo đấy!! Làm ơn khóa ba lớp ổ khóa giùm em ngay đi — Chỉ huy mà bóp liên hoàn ba phát là tháng sau cả tàu tụi mình phải tự đi bộ đẩy chiến xa bằng tay thật luôn đó ạ!!&quot;"]},{"type":"scene","title":"BẢNG TỔNG HỢP KIỂM KÊ KHÍ TÀI (MÙA 5 — TẬP 38)"},{"type":"narration","text_html":"*Ghi chú: Khẩu <strong>MP-443 Grach</strong> (bản thước ngắm dạ quang) xuất hiện cameo trong thùng Russian Recon Pack, đã được kiểm kê ở đợt trước nên không tính mục mới. Mã #ID chính thức của 7 mục trong tập sẽ được hệ thống cấp tự động sau đợt rà soát cuối tuần."},{"type":"narration","text_html":"<strong>CẠCH—KENG!</strong>"},{"type":"narration","text_html":"Chiếc két sắt bọc chì vừa sập cửa khóa chặt ba lớp ổ khóa giam cầm bộ công tắc <strong>Orbital Safety Override</strong>. Trong lúc <strong>☕ Springfield</strong> và <strong>🦅 M1 Garand</strong> thong thả cụng ly Nuka-Cola bên bàn tiệc, <strong>🐺 Voymastina</strong> ung dung gài gọn khẩu MP-443 dạ quang mới vào bao dự phòng, còn <strong>🐶 Faelynn</strong> thì mãn nguyện nằm gối đầu lên tay Chỉ huy hưởng phần thưởng xoa đầu &quot;Homete&quot; — <strong>🦊 Leva (UMP45)</strong> liền tung hứng chiếc chìa khóa thứ hai trên đầu ngón tay, nhếch môi nhìn Chỉ huy đầy ẩn ý:"},{"type":"dialogue","speaker_key":"leva","speaker_label":"Leva (UMP45)","doll_id":"gfl2_leva","universe":"gfl2","chibi_url":"assets/chibis/gfl2_leva.webp","greeting_voice_url":"https://iopwiki.com/images/5/5a/UMP45_HELLO_JP.ogg","greeting_quote_vi":"Chuẩn bị làm việc chăm chỉ rồi à? Hy vọng ngài vẫn kịp giờ nhé, hehe...♪","greeting_quote_en":"Preparing to work hard? Hope you can still make it in time hehe...♪","lines_html":["<span class=\"story-act\">(cười khẩy, cất phắt chìa khóa vào túi áo trong)</span> &quot;Chốt kèo nhé ông chủ: chìa khóa chia đều cho tôi, Klukai và Mayling giữ riêng. Bao giờ ngài thấy đám Raider đông quá mà muốn gọi pháo quỹ đạo thì nhớ nộp đơn xin phê duyệt trước — chứ đừng hòng lén lút đốt Fusion Core làm pháo hoa nữa~&quot;"]},{"type":"dialogue","speaker_key":"mayling shen","speaker_label":"Mayling Shen","doll_id":"doll_mayling","universe":"gfl2","chibi_url":"assets/chibis/speaker_mayling.webp","greeting_voice_url":"assets/sfx/mayling_bonus.mp3","greeting_quote_vi":"Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...","greeting_quote_en":"Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...","lines_html":["<span class=\"story-act\">(chống nạnh, ánh mắt sắc như dao nhìn thẳng xuống giữa sàn thép)</span> &quot;Khoan hẵng cụng ly chúc mừng nha hai chị ơi! Ai vừa lỡ tay giật dây đạn <strong>7.62×51 - LINKED</strong> của khẩu M60 làm văng cả trăm cái mắt xích lọt xuống kẽ sàn thì ngồi xổm xuống nhặt sạch ngay cho em!!&quot;"]},{"type":"dialogue","speaker_key":"soppo","speaker_label":"Soppo (M4 SOPMOD II)","doll_id":"doll_soppo","universe":"gfl2","chibi_url":"assets/chibis/doll_soppo.webp","greeting_voice_url":"https://iopwiki.com/images/a/af/M4_SOPMOD_II_HELLO_JP.ogg","greeting_quote_vi":"Uwaa—— Chỉ huy đến rồi kìa! Nhanh nhanh lên, mở trận đánh mới thôi nào!","greeting_quote_en":"Uwaa—— Commander you're here! Hurry hurry, let's start a new battle!","lines_html":["<span class=\"story-act\">(đang ngồi bệt lụi cụi nhặt từng mảnh sắt nhỏ bên cạnh Balthilde, cười hề hề gãi đầu)</span> &quot;Á há há… tại chị Balthilde bảo kéo thử nghe tiếng leng keng cho vui tai chứ bộ! Chỉ huy ơi, xoa đầu Faelynn xong thì qua nhặt phụ tụi em với — nhiều quá nhặt không xuể rồi!!&quot;"]},{"type":"dialogue","speaker_key":"balthilde","speaker_label":"Balthilde (LS/26)","doll_id":"doll_balthilde","universe":"gfl2","chibi_url":"assets/chibis/doll_balthilde.webp","greeting_voice_url":"https://iopwiki.com/images/4/4d/Balthilde_Daily01_JP.ogg","greeting_quote_vi":"...Cười lên nào, đừng lườm nữa, phải cười lên... Quái lạ, trông tôi vẫn cứ như đang hăm dọa người ta à? ...Hừm, sau hôm nay sẽ chẳng ai dám nói thế nữa đâu! ...Á không, phải giữ nụ cười...","greeting_quote_en":"...Keep smiling, don't glare, keep smiling... What the heck, do I still look like I'm mean-mugging everyone? ...Hmph,you won't be able to say that again after today! ...Ah, no, got to keep smiling...","lines_html":["<span class=\"story-act\">(rút cục nam châm công nghiệp rà một đường gom sạch nửa đống mắt xích kêu rào rào, nhún vai tỉnh bơ)</span> &quot;Khóc lóc gì cô nhóc, cầm cục nam châm này quét một đường là xong. Thôi dọn nhanh còn quay lại uống nốt Nuka-Cola lạnh kìa!&quot;"]}]}
+{
+  "id": "ep_38",
+  "number": "38",
+  "season": 5,
+  "season_short": "Mùa 5",
+  "season_title": "Mùa 5 — Combined Arms, Pháo Quỹ Đạo, Cơ Khí Dị Biệt & Hội Ngộ Cheyanne (Tập 37–41)",
+  "is_ex": false,
+  "tag": "MÙA 5 · TẬP 38 // PHÁO ĐIỆN TỪ FALLOUT 2 & VỆ TINH QUỸ ĐẠO (#294–#300)",
+  "title": "Siêu Pháo Điện Từ M72 Gauss, Origin 12, M60 'The Pig' & Bộ Chỉ Thị Pháo Vệ Tinh Archimedes-II",
+  "title_theme": "cyber-neon",
+  "title_html": "Siêu Pháo <span class=\"t-cyan\">M72 Gauss</span>, Origin 12 &amp; <span class=\"t-mint\">Pháo Vệ Tinh Archimedes-II</span>",
+  "summary": "7 hỏa khí cực gắt (#294–#300, kèm cameo MP-443 dạ quang): M1A, bullpup SVU, Fostech Origin 12 (FO-12), M60E3 'The Pig', CROSS_RugerMkV nguyên tố, siêu pháo 2mm EC M72 Gauss Rifle (FO2) và Archimedes-II gọi cột lửa quỹ đạo làm Soppo lẫn Vector sáng mắt!",
+  "cover_bg": "assets/story/covers/ep_38.jpg",
+  "accent": "#a855f7",
+  "weapon_ids": [
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300
+  ],
+  "lead_dolls": [
+    "gfl1_fo12",
+    "gfl1_ntw20",
+    "doll_soppo"
+  ],
+  "cast_keys": [
+    "mayling shen",
+    "springfield",
+    "m1 garand",
+    "koleda",
+    "mosin-nagant",
+    "voymastina",
+    "soppo",
+    "alva",
+    "faelynn",
+    "negev",
+    "peritya",
+    "balthilde",
+    "cheeta",
+    "colphne",
+    "makiatto",
+    "ntw-20",
+    "persica",
+    "vector",
+    "leva",
+    "klukai",
+    "fo-12",
+    "m60"
+  ],
+  "blocks": [
+    {
+      "type": "narration",
+      "text_html": "<strong>Mùa 5 — Tập 38: Khoang Khí Tài Tàu Elmo — Tiệc Ăn Mừng Hoàn Thành Chiến Dịch Phụ</strong>"
+    },
+    {
+      "type": "narration",
+      "text_html": "Nói chuyện lãn lơ · Bách Khoa Khí Tài (Bản Final V2 — Đánh số thứ tự trong tập, chờ cấp mã #ID)"
+    },
+    {
+      "type": "narration",
+      "text_html": "<strong>BỤP! XÌIIII—</strong>"
+    },
+    {
+      "type": "narration",
+      "text_html": "Tiếng khui nắp chai Nuka-Cola Quantum mát lạnh vang lên giòn tan giữa khoang khí tài treo đầy dây đèn vàng rực rỡ ăn mừng hoàn thành chiến dịch phụ. Bánh ngọt còn ấm mùi bơ vừa được bày ra bàn, đám T-Doll đang cụng ly rôm rả thì tiếng sàn nâng hạ xuống đánh <strong>RẦM!</strong> đẩy lên nguyên một núi thùng gỗ mới tinh. Đứng trước đống kiện hàng phủ bụi đất hoang ấy, <strong>🔧 Mayling Shen</strong> vác cây xà beng lên vai, cười tươi rói đúng kiểu người chưa hề hay biết mình sắp phải bò đi quét sàn tới tận nửa đêm:"
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "mayling shen",
+      "speaker_label": "Mayling Shen",
+      "doll_id": "doll_mayling",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "greeting_voice_url": "assets/sfx/mayling_bonus.mp3",
+      "greeting_quote_vi": "Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...",
+      "greeting_quote_en": "Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...",
+      "lines_html": [
+        "<span class=\"story-act\">(hớn hở gõ gõ đầu xà beng lên nắp hòm đầu tiên)</span> &quot;Báo cáo Chỉ huy! Tiệc ăn mừng hôm nay có món khai vị cực cháy với <strong>7 mục vũ khí mới</strong> <span class=\"story-act\">(cộng thêm một gương mặt cũ nằm lọt dưới đáy hòm)</span>! Em vừa rà sổ I.O.P rồi: đợt này <strong>0 trên 7 chính chủ đích danh</strong> đang đứng tại tàu — có FO-12 và M60 vắng mặt, hai chị em trực hệ M14 và SVD, cộng thêm ba món đồ chơi viễn tưởng của đất hoang đủ làm cả phòng dựng tóc gáy! Mọi người cầm ly nước đi rồi để em cạy hòm đầu tiên luôn nha!&quot;"
+      ]
+    },
+    {
+      "type": "scene",
+      "title": "CỤM 1: HẬU DUỆ CỔ ĐIỂN & SÁT THỦ HIỆN ĐẠI HÓA"
+    },
+    {
+      "type": "weapon",
+      "weapon_id": 294,
+      "title": "Springfield Armory M1A",
+      "category": "Bắn tỉa & Bán tự động",
+      "universe": "default",
+      "image": "custom_images/p2_t38_m1a.jpg",
+      "tdoll_name": "",
+      "tdoll_version": "",
+      "excerpt": "Phiên bản dân sự bán tự động của dòng súng trường chiến đấu M14, do hãng tư nhân Springfield Armory Inc. (Mỹ, thành lập năm 1974 — hoàn toàn khác với Xưởng Quốc doanh Springfield…",
+      "specs_html": [
+        "<strong>Lịch sử &amp; Thông số: </strong>Phiên bản <strong>dân sự bán tự động</strong> của dòng súng trường chiến đấu M14, do hãng tư nhân <strong>Springfield Armory Inc.</strong> <span class=\"story-act\">(Mỹ, thành lập năm 1974 — hoàn toàn khác với Xưởng Quốc doanh Springfield Armory lịch sử đã đóng cửa năm 1968 từng chế tạo M1903 và M1 Garand)</span> sản xuất. Súng bắn đạn <strong>7.62×51mm NATO (.308)</strong>, giữ nguyên hệ pít-tông trích khí ngắn tự ngắt và khóa nòng xoay bền bỉ của M14 nhưng <strong>lược bỏ hoàn toàn chốt chọn liên thanh rườm rà</strong> để tối ưu độ chính xác bắn tỉa và thể thao. Trong kiện hàng của FX0x01, M1A gắn liền với một tuyến nhiệm vụ truy tìm riêng (Lv 25), đi kèm dàn ống ngắm hiện đại <span class=\"story-act\">(ACOG, EOTech, Vortex)</span> và một bản độc bản tích hợp nòng giảm thanh.",
+        "<strong>T-Doll mang tên súng: </strong>Chưa có bản thể riêng tên M1A trong GFL1/GFL2; gắn liền trực hệ với đàn chị quân sự <strong>M14</strong> (GFL1 — 3★ RF có nâng cấp MOD3, được mệnh danh là <strong>&quot;Chiến Thần 6 Sao&quot;</strong>, đã nhắc qua ở bản CWM14/EBR trước đó — <strong>chưa có mặt trên tàu Elmo</strong>)."
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "springfield",
+      "speaker_label": "Springfield",
+      "doll_id": "gfl2_springfield",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_springfield.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/3/3e/Springfield_Daily01_JP.ogg",
+      "greeting_quote_vi": "Doanh thu quán cà phê tháng này lại tăng nữa rồi. Mọi người đều chăm chỉ làm việc nên tôi cũng không thể lơ là được.",
+      "greeting_quote_en": "The profits of our café are up again this month. Everyone has been hard at work, so I can't slack off either.",
+      "lines_html": [
+        "<span class=\"story-act\">(bật cười dịu dàng, đặt tách trà xuống rồi nghiêng đầu soi dòng chữ khắc trên sườn thép)</span> &quot;Để tôi đính chính cho rõ nhé Chỉ huy: hãng tư nhân Springfield Armory Inc. với cái Xưởng Quốc doanh cha đẻ của tôi và M1 Garand chỉ trùng đúng cái tên thôi, không phải bà con xa gì đâu. Họ hàng thì còn phải xét lại hồ sơ đã~&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "m1 garand",
+      "speaker_label": "M1 Garand",
+      "doll_id": "gfl1_m1_garand",
+      "universe": "gfl1",
+      "chibi_url": "assets/chibis/gfl1_m1_garand.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/a/ad/M1_HELLO_JP.ogg",
+      "greeting_quote_vi": "Cảm ơn ngài đã vất vả rồi.",
+      "greeting_quote_en": "Thank you for your hard work.",
+      "lines_html": [
+        "<span class=\"story-act\">(đập đùi cười sảng khoái, vỗ vai đáp lời Springfield)</span> &quot;Chị cứ kỹ tính quá đấy chị Springfield! Dù chỉ mượn cái tên thương hiệu, nhưng vụ họ cắt phăng cái chốt liên thanh đi thì em khen là quá sáng suốt! Chị nhớ hồi ở Griffin không, bé <strong>M14</strong> cứ hễ gạt sang liên thanh bắn đạn .308 là nòng hất thẳng lên trời ngắm chim ngay, có giữ nổi đâu. Lên bản dân sự bán tự động thế này mới tử tế chứ!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "springfield",
+      "speaker_label": "Springfield",
+      "doll_id": "gfl2_springfield",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_springfield.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/3/3e/Springfield_Daily01_JP.ogg",
+      "greeting_quote_vi": "Doanh thu quán cà phê tháng này lại tăng nữa rồi. Mọi người đều chăm chỉ làm việc nên tôi cũng không thể lơ là được.",
+      "greeting_quote_en": "The profits of our café are up again this month. Everyone has been hard at work, so I can't slack off either.",
+      "lines_html": [
+        "<span class=\"story-act\">(khẽ mỉm cười ấm áp, tay vuốt nhẹ thân bản độc bản gắn nòng giảm thanh)</span> &quot;Ara ara… nói vậy thôi chứ nhắc tới &#x27;Chiến Thần 6 Sao&#x27; ấy lại thấy nhớ thật. Bé M14 lúc nào cũng hăng hái xông xáo hết mình—nếu thấy bản M1A lắp kính Vortex chuẩn xác thế này chắc bé ấy sẽ mắt sáng rực lên cho xem. Mình cứ lau dầu giữ bóng thật kỹ chờ ngày bé ấy tới tàu Elmo nhé.&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "m1 garand",
+      "speaker_label": "M1 Garand",
+      "doll_id": "gfl1_m1_garand",
+      "universe": "gfl1",
+      "chibi_url": "assets/chibis/gfl1_m1_garand.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/a/ad/M1_HELLO_JP.ogg",
+      "greeting_quote_vi": "Cảm ơn ngài đã vất vả rồi.",
+      "greeting_quote_en": "Thank you for your hard work.",
+      "lines_html": [
+        "<span class=\"story-act\">(gật đầu đầy khí thế, nâng ly Nuka-Cola cụng nhẹ với tách trà của đàn chị)</span> &quot;Nhất trí luôn chị! Để em bảo Mayling để dành riêng một hộc đạn .308 loại tuyển cho em nó!&quot;"
+      ]
+    },
+    {
+      "type": "weapon",
+      "weapon_id": 295,
+      "title": "OTs-03 SVU — Bullpup Dragunov",
+      "category": "Bắn tỉa & Bán tự động",
+      "universe": "default",
+      "image": "custom_images/p2_t38_ots03_svu.jpg",
+      "tdoll_name": "",
+      "tdoll_version": "",
+      "excerpt": "Biến thể Bullpup rút gọn (Snayperskaya Vintovka Ukorochennaya) của dòng bắn tỉa SVD Dragunov, do viện thiết kế TsKIB SOO (Tula, Nga) phát triển vào thập niên 1990 cho lính dù VDV…",
+      "specs_html": [
+        "<strong>Lịch sử &amp; Thông số: </strong>Biến thể <strong>Bullpup rút gọn</strong> <span class=\"story-act\">(Snayperskaya Vintovka Ukorochennaya)</span> của dòng bắn tỉa SVD Dragunov, do viện thiết kế <strong>TsKIB SOO</strong> <span class=\"story-act\">(Tula, Nga)</span> phát triển vào thập niên 1990 cho lính dù VDV và lực lượng phản ứng nhanh MVD/OMON. Cụm cò được dời lên phía trước băng đạn <strong>7.62×54mmR</strong> 10 viên, giữ hệ trích khí pít-tông ngắn của SVD nhưng trang bị <strong>ống giảm giật kiêm triệt thanh đa vách cực dài gắn liền đầu nòng</strong> <span class=\"story-act\">(triệt tới ~40% độ giật và hạ đáng kể tiếng nổ cùng chớp lửa đầu nòng)</span>. Dòng này còn có phiên bản <strong>SVU-A</strong> bổ sung chân chống và chế độ bắn liên thanh. Trong gói Russian Recon Pack, súng đi kèm kính ngắm PSO-1 cùng kính nhìn đêm và kính ảnh nhiệt.",
+        "<strong>Cameo gọn gàng: </strong>Dưới đáy thùng Russian Recon Pack còn lòi ra thêm một khẩu <strong>MP-443 Grach</strong> phiên bản gắn <strong>thước ngắm dạ quang</strong>. Vì MP-443 đã được kiểm kê đầy đủ ở đợt trước nên không lặp lại thông số; cả khoang chỉ kịp thấy <strong>🐺 Voymastina (AK-15)</strong> lạnh lùng liếc qua một cái, nhặt phắt khẩu súng nhét gọn vào bao dự bị bên hông mặt không đổi sắc — giữa khoảng lặng chỉ vang lên đúng một tiếng nút bấm bao súng &quot;tách&quot; gọn lỏn.",
+        "<strong>T-Doll mang tên súng: </strong>Chưa có T-Doll riêng cho SVU trong GFL1/GFL2; họ hàng trực hệ là <strong>SVD</strong> (GFL1 — 4★ RF — <strong>chưa có mặt trên tàu Elmo</strong>)."
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "koleda",
+      "speaker_label": "Koleda (AK-12)",
+      "doll_id": "gfl2_koleda",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_koleda.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/8/85/AK12_HELLO_JP.ogg",
+      "greeting_quote_vi": "Là ngài đấy à, Chỉ huy? Tôi thậm chí còn chẳng cần mở mắt nhìn đâu~",
+      "greeting_quote_en": "Is that you, Commander? I didn't even have to look.",
+      "lines_html": [
+        "<span class=\"story-act\">(chống cằm cười tủm tỉm, nhắm híp mắt khều nhẹ tay Mosin-Nagant)</span> &quot;Này tiền bối Mosin, chị thử tưởng tượng xem—cô nàng <strong>SVD</strong> kiêu hãnh suốt ngày tự hào vóc dáng thon dài mà thấy bản thể mình bị xưởng Tula cắt ngắn nhồi thành Bullpup thế này chắc tức phát điên lên mất! Tôi đã đặt sẵn ghế hàng đầu chờ ngày xem kịch rồi đấy~&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "mosin-nagant",
+      "speaker_label": "Mosin-Nagant",
+      "doll_id": "gfl2_mosin_nagant",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_mosin_nagant.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/5/5b/Mosinnagant_Daily01_JP.ogg",
+      "greeting_quote_vi": "Đàm phán với khách hàng rồi viết báo cáo — những việc đó chắc vất vả lắm nhỉ? Nhưng nếu là ngài, Chỉ huy, tôi tin ngài nhất định làm tốt!",
+      "greeting_quote_en": "Negotiating with clients and writing reports—those tasks must be difficult, right? But if it's you, Commander, I'm sure you can handle it!",
+      "lines_html": [
+        "<span class=\"story-act\">(bật cười hào sảng vỗ vai Koleda, ôm gọn khẩu SVU lắp thử kính PSO-1)</span> &quot;Cô cứ thích châm ngòi cho đàn em nổi nóng thôi, AK-12! Đứng ở góc độ thực chiến mà nói thì thu gọn thành Bullpup gắn sẵn ống giảm giật đa vách triệt tới 40% lực giật thế này cực kỳ lợi hại cho đổ bộ đường không đấy—mà sướng nhất là vẫn xài chung nguồn đạn <strong>7.62×54mmR</strong> bất tử của chúng ta! Nhà mình ngày càng đông vui rồi đồng chí Chỉ huy!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "koleda",
+      "speaker_label": "Koleda (AK-12)",
+      "doll_id": "gfl2_koleda",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_koleda.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/8/85/AK12_HELLO_JP.ogg",
+      "greeting_quote_vi": "Là ngài đấy à, Chỉ huy? Tôi thậm chí còn chẳng cần mở mắt nhìn đâu~",
+      "greeting_quote_en": "Is that you, Commander? I didn't even have to look.",
+      "lines_html": [
+        "<span class=\"story-act\">(nghe tiếng nút bao súng &#x27;tách&#x27; cực gọn ngay bên cạnh liền liếc xéo sang Voymastina cười khúc khích)</span> &quot;Chà chà, còn người nào đó thì chẳng buồn phát biểu câu nào đã nhanh tay tịch thu luôn bản MP-443 thước ngắm dạ quang làm đồ sơ-cua rồi kìa~&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "voymastina",
+      "speaker_label": "Voymastina (AK-15)",
+      "doll_id": "doll_voymastina",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_voymastina.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/e/eb/Voymastina_Daily01_JP.ogg",
+      "greeting_quote_vi": "Chỉ huy, ngài có hiểu ý nghĩa cái tên \"Biệt đội DEFY\" không? Không... tôi chỉ không hiểu tại sao Tiến sĩ Shaw lại thiết kế một logic nền tảng như vậy cho T-Doll. Chẳng phải phục tùng mệnh lệnh vô điều kiện mới là ưu thế lớn nhất của một T-Doll sao?",
+      "greeting_quote_en": "Commander, do you understand the meaning of the name \"Team Defy\"? No... I just don't understand why Dr. Shaw would design such a fundamental logic for a doll. Isn't unconditionaI obedience to orders a Doll's greatest advantage?",
+      "lines_html": [
+        "<span class=\"story-act\">(chỉnh lại đai đeo hông, gương mặt lạnh băng không chút dao động)</span> &quot;Thước ngắm dạ quang. Tiện cho tác chiến hầm tối. Không cần nói nhiều.&quot;"
+      ]
+    },
+    {
+      "type": "weapon",
+      "weapon_id": 296,
+      "title": "Fostech Origin 12",
+      "category": "Shotgun",
+      "universe": "gfl1",
+      "image": "custom_images/p2_t38_origin12.jpg",
+      "tdoll_name": "FO-12",
+      "tdoll_version": "GFL1",
+      "excerpt": "Khẩu shotgun chiến thuật nạp băng hiện đại của hãng Fostech Outdoors (Mỹ), phát triển dựa trên hệ máy trích khí AK cải tiến sâu từ Saiga-12. Súng nổi danh nhờ tốc độ xả đạn bán t…",
+      "specs_html": [
+        "<strong>Lịch sử &amp; Thông số: </strong>Khẩu shotgun chiến thuật nạp băng hiện đại của hãng <strong>Fostech Outdoors (Mỹ)</strong>, phát triển dựa trên <strong>hệ máy trích khí AK cải tiến sâu từ Saiga-12</strong>. Súng nổi danh nhờ tốc độ xả đạn bán tự động cực nhanh, <strong>thân trên polymer siêu nhẹ cho phép tháo rời đổi nòng ngắn/dài chớp nhoáng</strong>, và tương thích mượt mà với chiếc ống giảm thanh hình hộp vuông <strong>SilencerCo Salvo-12</strong>. Trong kiện hàng của Utherien, súng đi kèm hệ tùy biến đồ sộ lên tới <strong>17 kiểu Receiver</strong> <span class=\"story-act\">(bao gồm cả bản xả tự động)</span>, dùng <strong>băng hộp 8 viên</strong> hoặc <strong>băng trống 20 viên</strong> càn quét tầm gần kinh hoàng.",
+        "<strong>T-Doll mang tên súng: </strong>Chính chủ GFL1 là <strong>FO-12</strong> (5★ SG, #350 — <strong>chưa có mặt trên tàu Elmo</strong>; cô nàng luôn sát cánh cùng chú chó chiến đấu <strong>Jack</strong> và có thói quen cực kỳ khó đỡ là hay dắt Jack tới sát mấy chị Shotgun giáp nặng để cho Jack <strong>cắn thử độ cứng của khiên</strong>, khiến khiên ai cũng in chi chít dấu răng!)."
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "soppo",
+      "speaker_label": "Soppo (M4 SOPMOD II)",
+      "doll_id": "doll_soppo",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_soppo.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/a/af/M4_SOPMOD_II_HELLO_JP.ogg",
+      "greeting_quote_vi": "Uwaa—— Chỉ huy đến rồi kìa! Nhanh nhanh lên, mở trận đánh mới thôi nào!",
+      "greeting_quote_en": "Uwaa—— Commander you're here! Hurry hurry, let's start a new battle!",
+      "lines_html": [
+        "<span class=\"story-act\">(chui nửa người vào hòm hàng lôi ra chiếc băng trống 20 viên cùng ống giảm thanh vuông Salvo-12, đuôi tóc vẫy vẫy phấn khích)</span> &quot;Á à!! Ruột AK chính hiệu mà lại nằm gọn trong cái vỏ chiến thuật Mỹ kèm hẳn 17 kiểu thân máy luôn này chị Koleda ơi!! Đúng kiểu mặc áo mới nhưng bụng vẫn là cơm nhà!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "koleda",
+      "speaker_label": "Koleda (AK-12)",
+      "doll_id": "gfl2_koleda",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_koleda.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/8/85/AK12_HELLO_JP.ogg",
+      "greeting_quote_vi": "Là ngài đấy à, Chỉ huy? Tôi thậm chí còn chẳng cần mở mắt nhìn đâu~",
+      "greeting_quote_en": "Is that you, Commander? I didn't even have to look.",
+      "lines_html": [
+        "<span class=\"story-act\">(ngó vào cụm khóa nòng xoay bên trong thân polymer đen nhám, nhếch môi tự đắc đáp lời Soppo)</span> &quot;Câu đó em nói chuẩn không cần chỉnh đấy, SOPMOD II. Dòng máu nhà Kalashnikov có vượt đại dương sang tận nước Mỹ thì mở máy ra cuối cùng vẫn lòi cái đuôi AK thôi~&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "alva",
+      "speaker_label": "Alva (AN-94)",
+      "doll_id": "gfl2_alva",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_alva.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/c/c0/Alva_Daily01_JP.ogg",
+      "greeting_quote_vi": "Hãy ra lệnh đi, Chỉ huy. Biệt đội DEFY sẽ không làm ngài thất vọng đâu.",
+      "greeting_quote_en": "Give your orders, Commander. DEFY will not let you down.",
+      "lines_html": [
+        "<span class=\"story-act\">(đứng kế bên kiểm tra khớp tháo thay nòng nhanh trên thân súng, điềm tĩnh bổ sung)</span> &quot;Nhưng không thể phủ nhận họ tối ưu công thái học rất tốt, AK-12. Tốc độ chuyển đổi nòng ngắn/dài linh hoạt, tương thích giảm thanh hộp vuông Salvo-12—rất đáng tin cậy khi đột kích hành lang kín.&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "faelynn",
+      "speaker_label": "Faelynn (G41)",
+      "doll_id": "doll_faelynn",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_faelynn.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/9/9a/G41_HELLO_JP.ogg",
+      "greeting_quote_vi": "Á, Chủ nhân đến rồi! Hôm nay chúng ta làm gì đây? Khen em trước đi đã!",
+      "greeting_quote_en": "Ah, it's master. What we're going to do today? Praise me first!",
+      "lines_html": [
+        "<span class=\"story-act\">(đang nhai bánh ngọt bỗng nghe tới chú chó Jack chuyên đi gặm khiên liền dựng đứng hai tai, gầm gừ nhảy phốc tới ôm chặt tay Chỉ huy)</span> &quot;Gừ… một con chó hỗn láo chuyên đi cắn hỏng khiên đồng đội á?! Không được đâu Chỉ huy!! Sau này <strong>FO-12</strong> với con chó Jack kia có tới tàu thì cún con ngoan nhất vẫn phải là Faelynn đấy! <strong>Homete! Homete!</strong> Chỉ huy mau xoa đầu em trước đi—em ngoan hơn nhiều, em chỉ cắn có chọn lọc thôi!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "soppo",
+      "speaker_label": "Soppo (M4 SOPMOD II)",
+      "doll_id": "doll_soppo",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_soppo.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/a/af/M4_SOPMOD_II_HELLO_JP.ogg",
+      "greeting_quote_vi": "Uwaa—— Chỉ huy đến rồi kìa! Nhanh nhanh lên, mở trận đánh mới thôi nào!",
+      "greeting_quote_en": "Uwaa—— Commander you're here! Hurry hurry, let's start a new battle!",
+      "lines_html": [
+        "<span class=\"story-act\">(cười khanh khách giơ tay định xoa đầu ké Faelynn)</span> &quot;Á há há, yên tâm đi Faelynn! Tới lúc đó tụi mình vứt mấy tấm khiên sắt của lũ Raider ngoài kia cho Jack gặm là hòa bình cả tàu ngay!&quot;"
+      ]
+    },
+    {
+      "type": "scene",
+      "title": "CỤM 2: \"CON HEO\" HUYỀN THOẠI ĐẠI LIÊN MỸ"
+    },
+    {
+      "type": "weapon",
+      "weapon_id": 297,
+      "title": "M60 & M60E3 \"The Pig\"",
+      "category": "Súng máy & Hạng nặng",
+      "universe": "gfl1",
+      "image": "custom_images/p2_t38_m60.jpg",
+      "tdoll_name": "M60",
+      "tdoll_version": "GFL1",
+      "excerpt": "Khẩu súng máy đa năng (GPMG) cỡ 7.62×51mm NATO biểu tượng của Quân đội Mỹ từ năm 1957, mang biệt danh \"The Pig\" (Con Heo) vì thân hình nặng nề cồng kềnh (~10,5 kg chưa đạn) và ng…",
+      "specs_html": [
+        "<strong>Lịch sử &amp; Thông số: </strong>Khẩu súng máy đa năng (GPMG) cỡ <strong>7.62×51mm NATO</strong> biểu tượng của Quân đội Mỹ từ năm 1957, mang biệt danh <strong>&quot;The Pig&quot; (Con Heo)</strong> vì thân hình nặng nề cồng kềnh <span class=\"story-act\">(~10,5 kg chưa đạn)</span> và ngốn đạn như hạm. Về cơ khí, M60 là &quot;đứa con lai&quot; tinh hoa từ hai huyền thoại Đức Thế chiến II: mượn <strong>khóa nòng xoay và hệ thống trích khí của FG 42</strong> kết hợp với <strong>cơ cấu nắp hộp kéo dây đạn của MG 42</strong>. Bản <strong>M60 đời đầu <span class=\"story-act\">(thời Việt Nam)</span></strong> mắc lỗi thiết kế dở khóc dở cười khi <strong>chân chống hai càng gắn chết lên nòng súng</strong>, khiến mỗi lần thay nòng nóng đỏ xạ thủ phải đeo găng amiăng vác nguyên khúc nòng dính cả cụm chân chống lẫn ống khí! Tới đời <strong>M60E3</strong> thập niên 1980, hãng mới cắt giảm mạnh trọng lượng, <strong>dời chân chống về thân súng</strong> và bổ sung tay cầm dọc phía trước. Điểm ăn tiền trong kiện hàng này là chuẩn đạn riêng <strong>7.62×51 - LINKED</strong> — mỗi khi xả đạn sẽ <strong>bắn văng lách cách cả vỏ đồng lẫn hàng trăm mắt xích dây băng kim loại tự tách <span class=\"story-act\">(disintegrating links)</span></strong> đầy sàn!",
+        "<strong>T-Doll mang tên súng: </strong>Chính chủ GFL1 là <strong>M60</strong> (4★ MG — cựu binh trung liên Mỹ dày dạn trận mạc, điềm tĩnh và đáng tin cậy — <strong>chưa có mặt trên tàu Elmo</strong>)."
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "negev",
+      "speaker_label": "Negev",
+      "doll_id": "doll_negev",
+      "universe": "gfl1",
+      "chibi_url": "assets/chibis/doll_negev.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/3/31/NEGEV_HELLO_JP.ogg",
+      "greeting_quote_vi": "Chào buổi sáng Chỉ huy. Tay nghề chuyên môn của tôi sẽ giúp ngài an tâm ở bất cứ đâu.",
+      "greeting_quote_en": "Good morning Commander. My expertise will keep you at ease anywhere.",
+      "lines_html": [
+        "<span class=\"story-act\">(bật nắp hộp tiếp đạn soi rãnh kéo dây, khoanh tay nhếch mép cười đầy hứng khởi)</span> &quot;Mượn khóa nòng với trích khí của FG 42, mượn nắp nạp dây của MG 42, ghép lại xong đường hoàng gọi đó là thiết kế riêng. Tôi thực sự nể độ tự tin của mấy ông kỹ sư Mỹ đấy — cơ mà bắn 7.62 NATO đầm tay thế này thì bà chị <strong>M60</strong> vẫn cứ là chất!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "peritya",
+      "speaker_label": "Peritya",
+      "doll_id": "doll_peritya",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_peritya.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/9/97/PKP_HELLO_JP.ogg",
+      "greeting_quote_vi": "Ngài đến trễ rồi đấy!",
+      "greeting_quote_en": "You're late!",
+      "lines_html": [
+        "<span class=\"story-act\">(gác cằm lên nắp hòm đạn, đuôi khẽ vẫy lười biếng đáp lời Negev)</span> &quot;Mượn cho đúng chỗ rồi làm nó phục vụ suốt mấy thập kỷ thì cũng là cả một nghề đấy chứ, Negev. Ít ra lên đời M60E3 họ đã chịu cắt cân với dời cái chân chống về thân súng—chứ nghĩ cảnh giữa trận phải đeo găng amiăng vác nguyên khúc nòng nóng rực dính cả cái chân chống như bản cũ thì tôi xin kiếu, thà nằm ôm khẩu PKM của tôi còn sướng hơn.&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "balthilde",
+      "speaker_label": "Balthilde (LS/26)",
+      "doll_id": "doll_balthilde",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/4/4d/Balthilde_Daily01_JP.ogg",
+      "greeting_quote_vi": "...Cười lên nào, đừng lườm nữa, phải cười lên... Quái lạ, trông tôi vẫn cứ như đang hăm dọa người ta à? ...Hừm, sau hôm nay sẽ chẳng ai dám nói thế nữa đâu! ...Á không, phải giữ nụ cười...",
+      "greeting_quote_en": "...Keep smiling, don't glare, keep smiling... What the heck, do I still look like I'm mean-mugging everyone? ...Hmph,you won't be able to say that again after today! ...Ah, no, got to keep smiling...",
+      "lines_html": [
+        "<span class=\"story-act\">(cười ha hả vỗ vai Peritya, cầm cờ-lê gõ lách cách lên đoạn dây đạn 7.62×51 - LINKED rồi tiện tay giật thử một khúc cho mắt xích sắt văng rào rào xuống nền thép)</span> &quot;Haha, bà cô lười như cô thì nói làm gì! Về mặt cơ khí, ghép ruột FG 42 với băng MG 42 đúng là kèo lai tạp hợp lý nhất lịch sử súng máy luôn! Mà nhìn mấy cái mắt xích tự tách này bung ra mới sướng mắt làm sao — không lo vướng dây vải dài lòng thòng!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "mayling shen",
+      "speaker_label": "Mayling Shen",
+      "doll_id": "doll_mayling",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "greeting_voice_url": "assets/sfx/mayling_bonus.mp3",
+      "greeting_quote_vi": "Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...",
+      "greeting_quote_en": "Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...",
+      "lines_html": [
+        "<span class=\"story-act\">(đứng chết trân giữa cơn mưa mắt xích thép vừa lăn tứ tung lọt sạch xuống kẽ lưới sàn, hai tay vớ lấy cán chổi với ánh mắt rưng rưng)</span> &quot;CHỊ BALTHILDE DỪNG TAY LẠI NGAY!! Cái tay thợ súng nào ác ôn thiết kế chuẩn đạn tự bung cả trăm cái mắt xích nhỏ xíu thế này hả trời?! Chị kéo thử cho vui tai một giây là rải đầy sàn khoang xưởng, rồi cuối cùng người bò đi quét lại là em chứ ai!!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "balthilde",
+      "speaker_label": "Balthilde (LS/26)",
+      "doll_id": "doll_balthilde",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/4/4d/Balthilde_Daily01_JP.ogg",
+      "greeting_quote_vi": "...Cười lên nào, đừng lườm nữa, phải cười lên... Quái lạ, trông tôi vẫn cứ như đang hăm dọa người ta à? ...Hừm, sau hôm nay sẽ chẳng ai dám nói thế nữa đâu! ...Á không, phải giữ nụ cười...",
+      "greeting_quote_en": "...Keep smiling, don't glare, keep smiling... What the heck, do I still look like I'm mean-mugging everyone? ...Hmph,you won't be able to say that again after today! ...Ah, no, got to keep smiling...",
+      "lines_html": [
+        "<span class=\"story-act\">(gãi đầu cười gượng giấu vội đoạn dây đạn ra sau lưng)</span> &quot;Ấy… chà, lỡ tay kéo mạnh quá chút xíu thôi mà Mayling, bình tĩnh hạ cây chổi xuống đã nào!&quot;"
+      ]
+    },
+    {
+      "type": "scene",
+      "title": "CỤM 3: TAM ĐẠI CÔNG NGHỆ HẬU TẬN THẾ & PHÁO VỆ TINH QUỸ ĐẠO"
+    },
+    {
+      "type": "weapon",
+      "weapon_id": 298,
+      "title": "CROSS_RugerMkV — Ruger Mk V Nguyên Tố",
+      "category": "Súng lục",
+      "universe": "default",
+      "image": "custom_images/p2_t38_cross_ruger.jpg",
+      "tdoll_name": "",
+      "tdoll_version": "",
+      "excerpt": "Khẩu súng lục \"lên đời\" đậm chất khoa học viễn tưởng Fallout phát triển từ dòng plinker cổ điển Ruger Mark IV (.22 LR, tiếp nối đàn anh #022 Ruger Mk III từng lên sổ ở đợt trước)…",
+      "specs_html": [
+        "<strong>Lịch sử &amp; Thông số: </strong>Khẩu súng lục &quot;lên đời&quot; đậm chất khoa học viễn tưởng Fallout phát triển từ dòng plinker cổ điển <strong>Ruger Mark IV</strong> (.22 LR, tiếp nối đàn anh #022 Ruger Mk III từng lên sổ ở đợt trước) lên phiên bản <strong>Mk V</strong> của hãng độ Niero. Súng sở hữu tính linh hoạt cực cao với khả năng <strong>chuyển đổi cỡ đạn .38 ⇄ .22 LR</strong>, lắp báng dài hóa Carbine nhỏ gọn, kính ngắm Holographic tùy chọn hình <strong>trái tim hoặc cỏ bốn lá</strong>. Điên rồ nhất là hệ phụ kiện <strong>Elemental Infusers</strong> ứng dụng công nghệ Science! / Nuclear Physicist để <strong>bơm thẳng năng lượng Cryo <span class=\"story-act\">(đóng băng)</span>, Fire <span class=\"story-act\">(thiêu đốt)</span> hoặc Plasma</strong> vào từng viên đạn bé xíu ngay trước khi rời nòng!",
+        "<strong>T-Doll mang tên súng: </strong>Chưa có bản thể chính thức trong GFL1/GFL2 (<strong>chưa có T-Doll</strong>)."
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "cheeta",
+      "speaker_label": "Cheeta (MP7)",
+      "doll_id": "gfl2_cheeta",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_cheeta.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/2/21/MP7_HELLO_JP.ogg",
+      "greeting_quote_vi": "Hửm? Có chuyện gì cần thiên tài này giúp không?",
+      "greeting_quote_en": "Hmm? Is there anything you need help with?",
+      "lines_html": [
+        "<span class=\"story-act\">(hai mắt sáng long lanh dán chặt vào ba ống lõi phát sáng xanh – đỏ – lục, nhảy phắt lên ghế reo ầm lên)</span> &quot;Ôi trời đất ơi!! Lắp nguyên cụm lõi nạp Cryo, Lửa với Plasma lên từng viên đạn .22 bé bằng hạt gạo thế này thì đỉnh quá trời luôn!! Người Chăm Sóc cho thiên tài Cheeta mượn về bàn thí nghiệm độ thử một băng Plasma siêu dẫn đi, lần này em thề chỉ bắn bia giấy thôi, không làm nhảy cầu dao nữa đâu!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "colphne",
+      "speaker_label": "Colphne",
+      "doll_id": "doll_colphne",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_colphne.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/9/94/Colphne_Daily01_JP.ogg",
+      "greeting_quote_vi": "Hi~ Chỉ huy? Có việc gì cần em giúp không nào? Giờ em đang rảnh rang như chim trời đây~",
+      "greeting_quote_en": "Hi~ Commander? Anything you need help with? I'm free as a bird now~",
+      "lines_html": [
+        "<span class=\"story-act\">(che miệng cười khúc khích đầy ranh mãnh, lén gạt công tắc kính ngắm sang biểu tượng trái tim màu tím rồi chọc thẳng vào sườn Chỉ huy)</span> &quot;Teehee~ Thôi đừng đưa cho bà chị tóc xanh kia kẻo lại bốc khói phòng kho nữa ông chú Chỉ huy ơi~♡ Chú nhìn cái tâm ngắm <strong>hình trái tim màu tím</strong> lung linh này đi, hợp phong cách sến súa của chú lắm luôn~ Đảm bảo bắn một phát đạn đóng băng là cả tàu biết chú đang tương tư ai nhé~ Zako~💢&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "cheeta",
+      "speaker_label": "Cheeta (MP7)",
+      "doll_id": "gfl2_cheeta",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_cheeta.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/2/21/MP7_HELLO_JP.ogg",
+      "greeting_quote_vi": "Hửm? Có chuyện gì cần thiên tài này giúp không?",
+      "greeting_quote_en": "Hmm? Is there anything you need help with?",
+      "lines_html": [
+        "<span class=\"story-act\">(phồng má quay phắt sang lườm Colphne cháy mắt)</span> &quot;Này con nhóc bác sĩ kia! Ai làm bốc khói phòng kho lúc nào hả?! Đấy chỉ là sự cố kiểm thử quá tải ngoài ý muốn thôi nhé!!&quot;"
+      ]
+    },
+    {
+      "type": "weapon",
+      "weapon_id": 299,
+      "title": "M72 Gauss Rifle — Siêu Pháo Điện Từ Fallout 2",
+      "category": "Năng lượng & Sci-Fi",
+      "universe": "fo2",
+      "image": "custom_images/p2_t38_m72_gauss.png",
+      "tdoll_name": "",
+      "tdoll_version": "",
+      "excerpt": "Huyền thoại súng trường điện từ M72 bước ra từ Fallout 2 — theo hồ sơ mật vũ trụ Fallout, khẩu súng này do chính các kỹ sư vũ khí Đức thiết kế và chế tạo tinh xảo ngay trước Đại…",
+      "specs_html": [
+        "<strong>Lịch sử &amp; Thông số: </strong>Huyền thoại súng trường điện từ <strong>M72</strong> bước ra từ <strong>Fallout 2</strong> — theo hồ sơ mật vũ trụ Fallout, khẩu súng này do chính các kỹ sư vũ khí <strong>Đức</strong> thiết kế và chế tạo tinh xảo ngay trước Đại Chiến năm 2077. Súng vận hành bằng một chuỗi cuộn dây cảm ứng điện từ xếp dọc thân nòng để gia tốc viên đạn siêu nhỏ <strong>2mm EC <span class=\"story-act\">(Electromagnetic Cartridge)</span></strong> lên vận tốc siêu thanh kinh hoàng, tạo động năng xuyên phá <strong>xé toạc lớp giáp Power Armor hạng nặng của phe Enclave</strong>. Phiên bản của Utherien khôi phục trọn vẹn <strong>dáng khối chữ nhật gọn gàng, sắc nét chuẩn cơ khí Đức của Fallout 2</strong> — vượt xa cục sắt hàn ống nước thô kệch của khẩu Gauss tự chế đại trà ngoài Commonwealth!",
+        "<strong>T-Doll mang tên súng: </strong>Không có T-Doll <span class=\"story-act\">(vũ khí biểu tượng thuần chủng của vũ trụ Fallout 2)</span>."
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "makiatto",
+      "speaker_label": "Makiatto (WA2000)",
+      "doll_id": "gfl2_makiatto",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_makiatto.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/c/c8/WA2000_HELLO_JP.ogg",
+      "greeting_quote_vi": "Này, này! Tôi gọi ngài mấy lần rồi mà chẳng thấy trả lời gì cả! Trời ơi, quầng thâm mắt kia là sao thế? Nếu thấy không khỏe thì mau đi nghỉ ngay lập tức đi!!!",
+      "greeting_quote_en": "Hey, hey! I've called you several times but got no response! Yikes, what's with those dark circles? If you're not feeling well, go rest immediately!!!",
+      "lines_html": [
+        "<span class=\"story-act\">(vuốt dọc thân khung chữ nhật đen nhám, đôi mắt xanh ánh lên vẻ hài lòng kiểu Đức khó giấu)</span> &quot;Đường nét sạch sẽ, bố cục gọn gàng, tỷ lệ cân đối tuyệt đối — đúng chuẩn tay nghề kỹ sư Đức trước năm 2077. Đặt cạnh cái cục sắt hàn ống nước quấn dây đồng cồng kềnh mà dân Commonwealth gọi là súng Gauss thì khẩu M72 này mới thực sự gọi là vũ khí.&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "ntw-20",
+      "speaker_label": "NTW-20",
+      "doll_id": "gfl1_ntw_20",
+      "universe": "gfl1",
+      "chibi_url": "assets/chibis/gfl1_ntw_20.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/5/56/NTW20_HELLO_JP.ogg",
+      "greeting_quote_vi": "Cuối cùng ngài cũng trở lại rồi à? Tôi đã đợi ngài lâu lắm rồi đấy, Chỉ huy.",
+      "greeting_quote_en": "Are you back at last? I've been waiting a long time for you, Commander.",
+      "lines_html": [
+        "<span class=\"story-act\">(bước sát lại bên Makiatto, kiểm tra trục căn chỉnh các cuộn cảm từ trường rồi gật đầu dứt khoát)</span> &quot;Tôi hoàn toàn đồng ý với cô, Makiatto. Gia tốc viên đạn 2mm EC siêu nhỏ lên vận tốc siêu thanh giúp đường đạn gần như phẳng tuyệt đối ở tầm xa mà lại không gây giật gãy vai — xé toạc giáp Power Armor của Enclave là quá hợp lý. Hàng này mới xứng với hai chữ &#x27;chính xác&#x27;.&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "persica",
+      "speaker_label": "Tiến sĩ Persica",
+      "doll_id": "",
+      "universe": "gfl1",
+      "chibi_url": "assets/chibis/speaker_persica.webp",
+      "greeting_voice_url": "",
+      "greeting_quote_vi": "Ừm… chờ tôi pha thêm ly cà phê đậm đặc mười viên đường nữa rồi mình mổ xẻ tiếp khẩu này nhé, Chỉ huy.",
+      "greeting_quote_en": "Mm... wait while I brew another extra-sweet coffee, then we'll dissect this firearm, Commander.",
+      "lines_html": [
+        "<span class=\"story-act\">(đã kịp ôm nguyên bộ đo xung từ trường chạy tới chen vào giữa hai xạ thủ, đôi mắt thâm quầng sáng quắc quên cả cốc cà phê)</span> &quot;Hai cô nhích sang nửa bước cho tôi nhờ một chút nào! Độ đồng bộ đóng ngắt giữa các tầng cuộn cảm tính bằng micro-giây… Tuyệt đối không ai được tháo linh tinh, để tôi đo đạc xong thông số lõi tụ rồi muốn làm gì thì làm!&quot;"
+      ]
+    },
+    {
+      "type": "weapon",
+      "weapon_id": 300,
+      "title": "Archimedes-II — Bộ Chỉ Thị Pháo Vệ Tinh Quỹ Đạo",
+      "category": "Năng lượng & Sci-Fi",
+      "universe": "fnv",
+      "image": "custom_images/p2_t38_archimedes.png",
+      "tdoll_name": "",
+      "tdoll_version": "",
+      "excerpt": "Món chốt sổ đợt kiểm kê hôm nay khiến cả chiến xa Elmo dựng tóc gáy — thiết bị chỉ thị mục tiêu vệ tinh Archimedes-II Finder Module, hậu duệ công nghệ của khẩu \"súng đồ chơi chết…",
+      "specs_html": [
+        "<strong>Lịch sử &amp; Thông số: </strong>Món chốt sổ đợt kiểm kê hôm nay khiến cả chiến xa Elmo dựng tóc gáy — thiết bị chỉ thị mục tiêu vệ tinh <strong>Archimedes-II Finder Module</strong>, hậu duệ công nghệ của khẩu &quot;súng đồ chơi chết người&quot; <strong>Euclid&#x27;s C-Finder</strong> kết nối thẳng lên vệ tinh pháo năng lượng mặt trời <strong>ARCHIMEDES II</strong> tại nhà máy điện <strong>HELIOS One</strong> <span class=\"story-act\">(Fallout: New Vegas)</span>. Trong kiện hàng cải biến của Niero, cỗ máy nhỏ gọn này sở hữu tới <strong>4 chế độ khai hỏa kinh thiên động địa</strong>: (1) <strong>Orbital Designation</strong> <span class=\"story-act\">(chiếu tia laser dẫn đường suốt 7 giây để gọi cột lửa hủy diệt từ ngoài vũ trụ giáng thẳng xuống mục tiêu)</span>, (2) <strong>Flare Charger</strong> <span class=\"story-act\">(bắn tia nhiệt tích điện kiểu súng Gauss)</span>, (3) <strong>Dissipator Beam</strong> <span class=\"story-act\">(xả tia năng lượng liên tục đốt cháy phân rã mọi thứ kiểu Gluon Gun của Half-Life)</span>, và đỉnh điểm cấm kỵ (4) <strong>Orbital Safety Override</strong> (phá bỏ hoàn toàn khóa an toàn cùng thời gian hồi chiêu — <strong>đốt thẳng 1 cục Fusion Core cho MỖI PHÁT BÓP CÒ</strong> để dội mưa pháo quỹ đạo liên hoàn!).",
+        "<strong>T-Doll mang tên súng: </strong>Không có T-Doll <span class=\"story-act\">(vũ khí tối thượng thuần chủng của vũ trụ Fallout: New Vegas)</span>."
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "soppo",
+      "speaker_label": "Soppo (M4 SOPMOD II)",
+      "doll_id": "doll_soppo",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_soppo.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/a/af/M4_SOPMOD_II_HELLO_JP.ogg",
+      "greeting_quote_vi": "Uwaa—— Chỉ huy đến rồi kìa! Nhanh nhanh lên, mở trận đánh mới thôi nào!",
+      "greeting_quote_en": "Uwaa—— Commander you're here! Hurry hurry, let's start a new battle!",
+      "lines_html": [
+        "<span class=\"story-act\">(mắt sáng rực như pháo hoa đêm giao thừa, hào hứng giơ thiết bị chỉ thị nhắm thử thẳng lên khe trần khoang tàu)</span> &quot;Uây uây!! Gọi hẳn một cột lửa hủy diệt từ ngoài vũ trụ không cần chờ hồi chiêu luôn hả Chỉ huy?! Cho em ngắm thử qua khe nóc một phát xem chấm laser nó sáng cỡ nào thôi mà, em hứa không bóp cò đâu — thật đó!!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "vector",
+      "speaker_label": "Vector",
+      "doll_id": "gfl2_vector",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_vector.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/a/a5/Vector_HELLO_JP.ogg",
+      "greeting_quote_vi": "Hôm nay tôi làm thư ký... Hừm, thất vọng rồi à?",
+      "greeting_quote_en": "I'm the secretary today... Heh, disappointed?",
+      "lines_html": [
+        "<span class=\"story-act\">(khoanh tay đứng sát bên cạnh Soppo, đôi mắt lạnh lẽo phản chiếu ánh đèn đỏ từ công tắc phá khóa)</span> &quot;Cột lửa mặt trời từ quỹ đạo, kết hợp tia nhiệt liên tục. Đủ sức thanh tẩy sạch sẽ cả một ổ quái vật không chừa lại mảnh tro nào. Xét về hiệu suất đốt cháy… thiết bị này rất hợp lý.&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "leva",
+      "speaker_label": "Leva (UMP45)",
+      "doll_id": "gfl2_leva",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_leva.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/5/5a/UMP45_HELLO_JP.ogg",
+      "greeting_quote_vi": "Chuẩn bị làm việc chăm chỉ rồi à? Hy vọng ngài vẫn kịp giờ nhé, hehe...♪",
+      "greeting_quote_en": "Preparing to work hard? Hope you can still make it in time hehe...♪",
+      "lines_html": [
+        "<span class=\"story-act\">(vừa nghe hai cô nàng mê lửa đồng lòng khen hay liền lao vọt tới nhanh như cắt, giật phắt công tắc Orbital Safety Override khỏi tay Chỉ huy với nụ cười nửa miệng tỏa sát khí)</span> &quot;Fufu~ Ông chủ nghĩ gì mà để đúng hai quả bom nổ chậm thích chơi lửa đứng cạnh nút gọi pháo vệ tinh thế hả?! Chỉ cần cô nhóc kia run tay chiếu lệch xuống nóc chiến xa một giây thôi là cả cái tàu Elmo này bốc hơi thành cát bụi chung với đám Raider đấy!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "klukai",
+      "speaker_label": "Klukai (HK416)",
+      "doll_id": "gfl2_klukai",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_klukai.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/6/63/HK416_HELLO_JP.ogg",
+      "greeting_quote_vi": "Ngài hỏi tôi đang làm gì à? Chẳng phải quá rõ ràng sao... Đề xuất ngân sách, lưu trữ hồ sơ định kỳ, điều tra chuẩn bị trước ủy thác... Làm đội trưởng có biết bao việc phải lo. Mà đâu như Groza hay Mayling, bên cạnh tôi làm gì có trợ lý đắc lực đến thế.",
+      "greeting_quote_en": "What am I doing, you ask? Isn't it obvious... Budget requests, regular record-keeping, pre-commissions investigations and preparations... There's so much to do as a team leader. And unlike Groza or Mayling, I don't have such capable assistants by my side.",
+      "lines_html": [
+        "<span class=\"story-act\">(túm gọn cổ áo sau Soppo kéo lùi lại hai bước, tiện tay gạt hạ cổ tay Vector xuống, giọng đanh thép không chút nhân nhượng)</span> &quot;Tịch thu công tắc phá khóa ngay lập tức! Tôi ra lệnh khóa chết thứ này tại kho, cấm tuyệt đối kích hoạt trong bán kính 500 mét quanh tàu Elmo — và đừng hòng có chuyện &#x27;ngắm thử cho vui&#x27; ở đây, SOPMOD II!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "persica",
+      "speaker_label": "Tiến sĩ Persica",
+      "doll_id": "",
+      "universe": "gfl1",
+      "chibi_url": "assets/chibis/speaker_persica.webp",
+      "greeting_voice_url": "",
+      "greeting_quote_vi": "Ừm… chờ tôi pha thêm ly cà phê đậm đặc mười viên đường nữa rồi mình mổ xẻ tiếp khẩu này nhé, Chỉ huy.",
+      "greeting_quote_en": "Mm... wait while I brew another extra-sweet coffee, then we'll dissect this firearm, Commander.",
+      "lines_html": [
+        "<span class=\"story-act\">(nhanh tay chặn chặt lên đầu phát xạ laser, thở phào một hơi dài rồi nhấp vội ngụm cà phê cho hoàn hồn)</span> &quot;Cũng may hai cô phản ứng kịp… Các cô định làm bốc hơi luôn cả khoang lab dã chiến trên tàu của tôi cùng đống mẫu thí nghiệm vừa thu thập đấy à?&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "mayling shen",
+      "speaker_label": "Mayling Shen",
+      "doll_id": "doll_mayling",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "greeting_voice_url": "assets/sfx/mayling_bonus.mp3",
+      "greeting_quote_vi": "Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...",
+      "greeting_quote_en": "Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...",
+      "lines_html": [
+        "<span class=\"story-act\">(khuỵu hẳn hai gối xuống sàn thép, mặt cắt không còn lấy một giọt máu, giọng run bần bật)</span> &quot;Chưa hết đâu mấy chị ơi!! Ở chế độ phá khóa nó đốt thẳng nguyên <strong>1 cục Fusion Core cho MỖI PHÁT BÓP CÒ</strong> kìa!! Thứ đó quý hơn vàng để nuôi lò phản ứng chính của tàu Elmo đấy!! Làm ơn khóa ba lớp ổ khóa giùm em ngay đi — Chỉ huy mà bóp liên hoàn ba phát là tháng sau cả tàu tụi mình phải tự đi bộ đẩy chiến xa bằng tay thật luôn đó ạ!!&quot;"
+      ]
+    },
+    {
+      "type": "scene",
+      "title": "BẢNG TỔNG HỢP KIỂM KÊ KHÍ TÀI (MÙA 5 — TẬP 38)"
+    },
+    {
+      "type": "narration",
+      "text_html": "*Ghi chú: Khẩu <strong>MP-443 Grach</strong> (bản thước ngắm dạ quang) xuất hiện cameo trong thùng Russian Recon Pack, đã được kiểm kê ở đợt trước nên không tính mục mới. Mã #ID chính thức của 7 mục trong tập sẽ được hệ thống cấp tự động sau đợt rà soát cuối tuần."
+    },
+    {
+      "type": "narration",
+      "text_html": "<strong>CẠCH—KENG!</strong>"
+    },
+    {
+      "type": "narration",
+      "text_html": "Chiếc két sắt bọc chì vừa sập cửa khóa chặt ba lớp ổ khóa giam cầm bộ công tắc <strong>Orbital Safety Override</strong>. Trong lúc <strong>☕ Springfield</strong> và <strong>🦅 M1 Garand</strong> thong thả cụng ly Nuka-Cola bên bàn tiệc, <strong>🐺 Voymastina</strong> ung dung gài gọn khẩu MP-443 dạ quang mới vào bao dự phòng, còn <strong>🐶 Faelynn</strong> thì mãn nguyện nằm gối đầu lên tay Chỉ huy hưởng phần thưởng xoa đầu &quot;Homete&quot; — <strong>🦊 Leva (UMP45)</strong> liền tung hứng chiếc chìa khóa thứ hai trên đầu ngón tay, nhếch môi nhìn Chỉ huy đầy ẩn ý:"
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "leva",
+      "speaker_label": "Leva (UMP45)",
+      "doll_id": "gfl2_leva",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/gfl2_leva.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/5/5a/UMP45_HELLO_JP.ogg",
+      "greeting_quote_vi": "Chuẩn bị làm việc chăm chỉ rồi à? Hy vọng ngài vẫn kịp giờ nhé, hehe...♪",
+      "greeting_quote_en": "Preparing to work hard? Hope you can still make it in time hehe...♪",
+      "lines_html": [
+        "<span class=\"story-act\">(cười khẩy, cất phắt chìa khóa vào túi áo trong)</span> &quot;Chốt kèo nhé ông chủ: chìa khóa chia đều cho tôi, Klukai và Mayling giữ riêng. Bao giờ ngài thấy đám Raider đông quá mà muốn gọi pháo quỹ đạo thì nhớ nộp đơn xin phê duyệt trước — chứ đừng hòng lén lút đốt Fusion Core làm pháo hoa nữa~&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "mayling shen",
+      "speaker_label": "Mayling Shen",
+      "doll_id": "doll_mayling",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "greeting_voice_url": "assets/sfx/mayling_bonus.mp3",
+      "greeting_quote_vi": "Nghỉ phép hay tiền thưởng đây, em nên chọn cái nào hả Chỉ huy? Ơ? Cả hai đều không có sao...? Ác quá đi...",
+      "greeting_quote_en": "Time off or bonus pay, which one should I go for, commander? Eh? Neither...? Damn...",
+      "lines_html": [
+        "<span class=\"story-act\">(chống nạnh, ánh mắt sắc như dao nhìn thẳng xuống giữa sàn thép)</span> &quot;Khoan hẵng cụng ly chúc mừng nha hai chị ơi! Ai vừa lỡ tay giật dây đạn <strong>7.62×51 - LINKED</strong> của khẩu M60 làm văng cả trăm cái mắt xích lọt xuống kẽ sàn thì ngồi xổm xuống nhặt sạch ngay cho em!!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "soppo",
+      "speaker_label": "Soppo (M4 SOPMOD II)",
+      "doll_id": "doll_soppo",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_soppo.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/a/af/M4_SOPMOD_II_HELLO_JP.ogg",
+      "greeting_quote_vi": "Uwaa—— Chỉ huy đến rồi kìa! Nhanh nhanh lên, mở trận đánh mới thôi nào!",
+      "greeting_quote_en": "Uwaa—— Commander you're here! Hurry hurry, let's start a new battle!",
+      "lines_html": [
+        "<span class=\"story-act\">(đang ngồi bệt lụi cụi nhặt từng mảnh sắt nhỏ bên cạnh Balthilde, cười hề hề gãi đầu)</span> &quot;Á há há… tại chị Balthilde bảo kéo thử nghe tiếng leng keng cho vui tai chứ bộ! Chỉ huy ơi, xoa đầu Faelynn xong thì qua nhặt phụ tụi em với — nhiều quá nhặt không xuể rồi!!&quot;"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "speaker_key": "balthilde",
+      "speaker_label": "Balthilde (LS/26)",
+      "doll_id": "doll_balthilde",
+      "universe": "gfl2",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "greeting_voice_url": "https://iopwiki.com/images/4/4d/Balthilde_Daily01_JP.ogg",
+      "greeting_quote_vi": "...Cười lên nào, đừng lườm nữa, phải cười lên... Quái lạ, trông tôi vẫn cứ như đang hăm dọa người ta à? ...Hừm, sau hôm nay sẽ chẳng ai dám nói thế nữa đâu! ...Á không, phải giữ nụ cười...",
+      "greeting_quote_en": "...Keep smiling, don't glare, keep smiling... What the heck, do I still look like I'm mean-mugging everyone? ...Hmph,you won't be able to say that again after today! ...Ah, no, got to keep smiling...",
+      "lines_html": [
+        "<span class=\"story-act\">(rút cục nam châm công nghiệp rà một đường gom sạch nửa đống mắt xích kêu rào rào, nhún vai tỉnh bơ)</span> &quot;Khóc lóc gì cô nhóc, cầm cục nam châm này quét một đường là xong. Thôi dọn nhanh còn quay lại uống nốt Nuka-Cola lạnh kìa!&quot;"
+      ]
+    }
+  ]
+}

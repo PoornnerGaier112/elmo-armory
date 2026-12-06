@@ -1,10 +1,10 @@
 /* ============================================================================
- * ELMO ARMORY V3.4 — 8 SPECIAL CUTSCENES SỐNG ĐỘNG, TƯƠNG TÁC & CHỐNG NHÀM
+ * ELMO ARMORY V3.6.2 — 12 SPECIAL CUTSCENES SỐNG ĐỘNG, TƯƠNG TÁC & CHỐNG NHÀM
  * File mô-đun rời: assets/data/elmo_cutscenes.js
- * - 100% ảnh PNG/WebP chính chủ (iopwiki.com & fallout.fandom.com) — CẤM tự vẽ SVG!
+ * - 100% ảnh PNG/WebP chính chủ (iopwiki.com, fallout.fandom.com & FO4) — CẤM tự vẽ SVG!
  * - Cooldown thông minh 120s cho các cảnh tự động để không gây phiền
  * - 3–4 câu thoại ngẫu nhiên mỗi cảnh + tương tác bấm trực tiếp (Dinergate +1 Mảnh,
- *   Doro pháo giấy, Mechty đổi thoại, Basti mìn chớp bíp nhanh khi hover!)
+ *   6 Robot Wattz +2 Mảnh & voice gốc FO4, Doro pháo giấy, Mechty đổi thoại, Basti mìn!)
  * - Xuất danh mục cho 🎬 Rạp Cutscene bên trong Modal Thành Tựu
  * ============================================================================ */
 (function () {
@@ -47,6 +47,31 @@
         papashaChibi: "assets/chibis/gfl2_papasha.webp",
         mosinChibi: "assets/chibis/gfl2_mosin_nagant.webp",
         nagantChibi: "assets/chibis/gfl2_nagant.webp",
+        // V3.6.2 — 4 Robot cửa hàng Wattz tách nền trong suốt
+        wattzProtectronGreen: "assets/cutscenes/robots/protectron_green.webp",
+        wattzProtectronBlue: "assets/cutscenes/robots/protectron_blue.webp",
+        wattzMrHandySilver: "assets/cutscenes/robots/mr_handy_silver.webp",
+        wattzMrGutsyGreen: "assets/cutscenes/robots/mr_gutsy_green.webp",
+    };
+
+    const WATTZ_ROBOT_VOICES = {
+        protectron: [
+            { file: "assets/sfx/robots/protectron_hostile.mp3", text: "Multiple hostile targets detected. Requesting backup." },
+            { file: "assets/sfx/robots/protectron_engage.mp3", text: "Engaging hostile target." },
+            { file: "assets/sfx/robots/protectron_secure.mp3", text: "Area secure." },
+        ],
+        handy: [
+            { file: "assets/sfx/robots/handy_tedium.mp3", text: "Oh, back to the usual daily tedium." },
+            { file: "assets/sfx/robots/handy_here_we_go.mp3", text: "Here we go again." },
+            { file: "assets/sfx/robots/handy_violence.mp3", text: "*Sigh.* Why must you humans always resort to violence?" },
+            { file: "assets/sfx/robots/ada_ready.mp3", text: "[Automatron] Ready and waiting." },
+            { file: "assets/sfx/robots/ada_tech.mp3", text: "[Automatron] Impressive technology." },
+        ],
+        gutsy: [
+            { file: "assets/sfx/robots/gutsy_warmed_up.mp3", text: "I'm just getting warmed up! Hoo-ah!" },
+            { file: "assets/sfx/robots/gutsy_pain.mp3", text: "Pain is just weakness leaving the body!" },
+            { file: "assets/sfx/robots/gutsy_fire.mp3", text: "You just made my day! Opening fire!" },
+        ],
     };
 
     const CUTSCENE_CATALOG = [
@@ -204,6 +229,20 @@
                 "⭐ TIỀN BỐI NAGANT: 'Mấy nhóc đừng chạy nhanh quá, chờ tiền bối lên đạn ổ quay với nào!'",
             ],
         },
+        {
+            id: "cs_ch4_wattz_robots",
+            title: "🤖 Đội Hình 6 Robot Cửa Hàng Wattz (Voice Gốc FO4)",
+            tag: "NGOẠI TRUYỆN 4.X · WATTZ ELECTRONICS",
+            thumb: ASSETS.wattzMrGutsyGreen,
+            accent: "#ef4444",
+            desc: "Chế Độ Trưng Bày bật sáng! 1 Mr. Gutsy dẫn đầu bắn tia laser đỏ, 3 Mr. Handy bay kèm tia lửa cưa đĩa và 2 Protectron xanh lá/xanh dương khóa mục tiêu — bấm từng robot nghe thoại gốc Fallout 4 + thưởng +2 Mảnh!",
+            quotes: [
+                "🤖 MR. GUTSY: 'I'm just getting warmed up! Hoo-ah! Bắn hết đạn laser đỏ đi nào!!'",
+                "🛡️ PROTECTRON: 'Multiple hostile targets detected! Chế độ bảo vệ cửa hàng Wattz kích hoạt!'",
+                "⚙️ MR. HANDY: 'Oh, back to the usual daily tedium... Sao loài người lúc nào cũng đánh nhau vậy?'",
+                "⚡ WATTZ ELECTRONICS: 'Bấm trực tiếp vào bất kỳ robot nào đang diễu hành để nghe thoại gốc FO4 & nhận +2 Mảnh!'",
+            ],
+        },
     ];
 
     const CUTSCENE_NAMES = CUTSCENE_CATALOG.map((c) => c.id);
@@ -275,6 +314,22 @@
             return Math.max(0.05, Math.min(1, Number(cfg.volume || 0.45)));
         }
         return 0.4;
+    }
+
+    let activeRobotAudio = null;
+    function playRobotVoiceClip(src) {
+        const vol = getMasterVol();
+        if (vol <= 0 || !src) return;
+        try {
+            if (activeRobotAudio) {
+                activeRobotAudio.pause();
+                activeRobotAudio.currentTime = 0;
+            }
+            const a = new Audio(src);
+            a.volume = Math.max(0.08, Math.min(1, vol * 1.15));
+            activeRobotAudio = a;
+            a.play().catch(() => {});
+        } catch (_) {}
     }
 
     function playSynthSfx(kind) {
@@ -400,6 +455,16 @@
                 playNoise(t, 0.055, 1450, 0.19);
                 playTone(210, 95, t, 0.05, "sawtooth", 0.13);
             });
+        } else if (kind === "wattz_laser") {
+            // Tiếng tia laser đỏ Protectron / Mr. Gutsy đặc trưng Fallout 4
+            playTone(1760, 260, 0.0, 0.16, "sawtooth", 0.18);
+            playTone(1240, 190, 0.02, 0.14, "square", 0.11);
+            playNoise(0.0, 0.08, 2800, 0.12);
+        } else if (kind === "wattz_saw") {
+            // Tiếng cưa đĩa & tia lửa điện Mr. Handy
+            playNoise(0.0, 0.22, 2200, 0.14);
+            playTone(290, 520, 0.0, 0.14, "sawtooth", 0.12);
+            playTone(520, 340, 0.14, 0.12, "triangle", 0.10);
         }
     }
 
@@ -1310,15 +1375,21 @@
             width: 96px; height: 96px; object-fit: contain;
             filter: drop-shadow(0 8px 16px rgba(52, 211, 153, 0.58));
         }
+        .ecs-pol-chibi-stage {
+            position: relative; width: 96px; height: 96px; overflow: visible;
+            display: flex; align-items: center; justify-content: center;
+        }
         .ecs-pol-ppsh-wrap {
-            position: relative; display: inline-flex; align-items: center; margin-top: -18px;
+            position: absolute; left: 26px; bottom: 15px; z-index: 3;
+            display: inline-flex; align-items: center; pointer-events: none;
+            transform: rotate(-2deg); transform-origin: left center;
         }
         .ecs-pol-ppsh-wrap img {
-            width: 126px; height: auto; object-fit: contain;
+            width: 108px; height: auto; object-fit: contain;
             filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.8));
         }
         .ecs-muzzle-flash {
-            position: absolute; right: -22px; top: 50%; transform: translateY(-50%);
+            position: absolute; right: -20px; top: 24%; transform: translateY(-50%);
             width: 28px; height: 28px; border-radius: 50%;
             background: radial-gradient(circle, #ffffff 0%, #fde047 38%, #f97316 68%, transparent 80%);
             box-shadow: 0 0 18px #fbbf24;
@@ -1327,6 +1398,117 @@
         @keyframes ecsMuzzleBlink {
             0%, 49% { opacity: 1; transform: translateY(-50%) scale(1.15); }
             50%, 100% { opacity: 0.15; transform: translateY(-50%) scale(0.55); }
+        }
+
+        /* === 12. ĐỘI HÌNH 6 ROBOT WATTZ ELECTRONICS (VOICE GỐC FO4 + LASER ĐỎ) === */
+        .ecs-wattz-banner {
+            position: absolute; top: 14%; left: 50%; transform: translateX(-50%);
+            display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 12px;
+            background: rgba(24, 8, 12, 0.94); border: 2px solid #ef4444;
+            box-shadow: 0 0 34px rgba(239, 68, 68, 0.52), 0 12px 28px rgba(0, 0, 0, 0.82);
+            font-family: "Chakra Petch", var(--font-mono, monospace); font-size: 13.5px; font-weight: 800;
+            color: #fecaca; letter-spacing: 0.05em; white-space: nowrap;
+            animation: ecsPillPop 8.6s ease forwards;
+        }
+        .ecs-wattz-parade {
+            position: absolute; left: -900px; bottom: 26px;
+            display: flex; align-items: flex-end; gap: 16px;
+            animation: ecsWattzMarch 10.2s linear forwards;
+            will-change: transform;
+        }
+        @keyframes ecsWattzMarch {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(calc(100vw + 1050px), 0, 0); }
+        }
+        .ecs-wattz-unit {
+            position: relative; display: flex; flex-direction: column; align-items: center;
+            pointer-events: auto; cursor: pointer; user-select: none;
+            transition: filter 0.15s ease;
+        }
+        .ecs-wattz-unit:hover { filter: brightness(1.16) drop-shadow(0 0 16px rgba(251, 191, 36, 0.72)); }
+        .ecs-wattz-unit.clicked .ecs-wattz-sprite { transform: scale(1.12); }
+        .ecs-wattz-sprite {
+            position: relative; display: flex; align-items: center; justify-content: center;
+            transition: transform 0.14s ease;
+        }
+        .ecs-wattz-sprite img {
+            display: block; object-fit: contain; pointer-events: none;
+            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.78));
+        }
+        .ecs-wattz-unit.is-protectron .ecs-wattz-sprite {
+            animation: ecsProtWaddle 0.58s ease-in-out infinite alternate;
+        }
+        .ecs-wattz-unit.is-protectron .ecs-wattz-sprite img { height: 122px; width: auto; }
+        @keyframes ecsProtWaddle {
+            0% { transform: translateY(0) rotate(-4.5deg); }
+            100% { transform: translateY(-4px) rotate(4.5deg); }
+        }
+        .ecs-wattz-unit.is-handy { margin-bottom: 24px; }
+        .ecs-wattz-unit.is-handy .ecs-wattz-sprite {
+            animation: ecsHandyHover 1.05s ease-in-out infinite alternate;
+        }
+        .ecs-wattz-unit.is-handy .ecs-wattz-sprite img { height: 112px; width: auto; }
+        .ecs-wattz-unit.is-gutsy { margin-bottom: 34px; margin-left: 8px; }
+        .ecs-wattz-unit.is-gutsy .ecs-wattz-sprite {
+            animation: ecsHandyHover 0.78s ease-in-out infinite alternate;
+        }
+        .ecs-wattz-unit.is-gutsy .ecs-wattz-sprite img {
+            height: 126px; width: auto;
+            filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.55)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.8));
+        }
+        @keyframes ecsHandyHover {
+            0% { transform: translateY(0px) rotate(-1.5deg); }
+            100% { transform: translateY(-12px) rotate(2deg); }
+        }
+        .ecs-wattz-thruster {
+            position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+            width: 24px; height: 22px; border-radius: 50% 50% 60% 60%;
+            background: radial-gradient(circle at 50% 25%, #fffbeb 0%, #fbbf24 38%, #f97316 70%, transparent 90%);
+            filter: blur(1px); opacity: 0.9; pointer-events: none;
+            animation: ecsThrusterPulse 0.16s ease-in-out infinite alternate;
+        }
+        @keyframes ecsThrusterPulse {
+            0% { transform: translateX(-50%) scaleY(0.85) scaleX(0.9); opacity: 0.72; }
+            100% { transform: translateX(-50%) scaleY(1.22) scaleX(1.08); opacity: 1; }
+        }
+        .ecs-wattz-spark {
+            position: absolute; left: 8px; bottom: 8px;
+            width: 18px; height: 18px; border-radius: 50%; pointer-events: none;
+            background: radial-gradient(circle, #ffffff 0%, #fef08a 42%, #f59e0b 72%, transparent 90%);
+            box-shadow: 0 0 12px #fbbf24, 8px -6px 0 -6px #fde047, -7px 5px 0 -6px #fb923c;
+            animation: ecsSparkFlicker 0.22s linear infinite;
+        }
+        @keyframes ecsSparkFlicker {
+            0%, 40% { opacity: 1; transform: scale(1.15) rotate(0deg); }
+            50%, 80% { opacity: 0.2; transform: scale(0.55) rotate(35deg); }
+            100% { opacity: 0.95; transform: scale(1.05) rotate(60deg); }
+        }
+        .ecs-wattz-laser {
+            position: absolute; left: 82%; top: 48%;
+            height: 4px; width: 138px; border-radius: 99px; pointer-events: none;
+            transform-origin: left center;
+            background: linear-gradient(90deg, #ffffff 0%, #ff4d4d 24%, #ef4444 76%, rgba(239, 68, 68, 0) 100%);
+            box-shadow: 0 0 10px #ef4444, 0 0 22px rgba(239, 68, 68, 0.85);
+            animation: ecsLaserBolt 1.35s ease-out infinite;
+        }
+        .ecs-wattz-unit.is-gutsy .ecs-wattz-laser {
+            left: 78%; top: 64%; height: 5px; width: 180px;
+            animation-duration: 0.95s;
+        }
+        .ecs-wattz-laser::before {
+            content: ""; position: absolute; left: -6px; top: 50%; transform: translateY(-50%);
+            width: 14px; height: 14px; border-radius: 50%;
+            background: radial-gradient(circle, #fff 0%, #fca5a5 45%, #ef4444 75%, transparent 90%);
+        }
+        @keyframes ecsLaserBolt {
+            0%, 10% { opacity: 0; transform: scaleX(0.05) translateX(0); }
+            18% { opacity: 1; transform: scaleX(1) translateX(6px); }
+            34% { opacity: 0.95; transform: scaleX(1.15) translateX(48px); }
+            46%, 100% { opacity: 0; transform: scaleX(0.3) translateX(96px); }
+        }
+        .ecs-wattz-unit .ecs-bubble {
+            max-width: 175px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            font-size: 10px; padding: 3px 8px;
         }
     `;
 
@@ -1989,12 +2171,14 @@
                 <span class="ecs-bubble" style="border-color:#6ee7b7; color:#ecfdf5;">🎯 Mosin-Nagant!</span>
                 <img class="chibi" src="${ASSETS.mosinChibi}" alt="Mosin-Nagant" decoding="async">
             </div>
-            <div class="ecs-pol-unit" style="animation-delay:0.06s;">
+            <div class="ecs-pol-unit ecs-pol-papasha" style="animation-delay:0.06s;">
                 <span class="ecs-bubble" style="border-color:#fbbf24; color:#fef08a;">🔥 Xả băng PPSh-41!!</span>
-                <img class="chibi" src="${ASSETS.papashaChibi}" alt="Papasha" decoding="async">
-                <div class="ecs-pol-ppsh-wrap">
-                    <img src="${ASSETS.ppsh41Prop}" alt="PPSh-41" decoding="async">
-                    <span class="ecs-muzzle-flash"></span>
+                <div class="ecs-pol-chibi-stage">
+                    <img class="chibi" src="${ASSETS.papashaChibi}" alt="Papasha" decoding="async">
+                    <div class="ecs-pol-ppsh-wrap">
+                        <img src="${ASSETS.ppsh41Prop}" alt="PPSh-41" decoding="async">
+                        <span class="ecs-muzzle-flash"></span>
+                    </div>
                 </div>
             </div>
         `;
@@ -2014,6 +2198,162 @@
         return true;
     }
 
+    // === 12. ĐỘI HÌNH 6 ROBOT WATTZ ELECTRONICS (2 PROTECTRON · 3 MR. HANDY · 1 MR. GUTSY + VOICE GỐC FO4) ===
+    function runWattzRobots(force, isManual) {
+        if (!canFire("cs_ch4_wattz_robots", force, isManual)) return false;
+        ensureUi();
+        shakeShell();
+
+        const pickVoice = (role) => {
+            const list = WATTZ_ROBOT_VOICES[role] || WATTZ_ROBOT_VOICES.handy;
+            return list[Math.floor(Math.random() * list.length)];
+        };
+
+        const banner = document.createElement("div");
+        banner.className = "ecs-wattz-banner";
+        banner.innerHTML = `<span>⚡ WATTZ ELECTRONICS // CHẾ ĐỘ TRƯNG BÀY (6 ROBOT · BẤM NGHE VOICE FO4 +2 MẢNH)</span>`;
+
+        const unitsSpec = [
+            {
+                id: "prot_green", role: "protectron", cls: "is-protectron",
+                img: ASSETS.wattzProtectronGreen, name: "Protectron (Xanh Lá)",
+                badge: "🛡️ Protectron", color: "#4ade80", textCol: "#dcfce7",
+                laser: true, laserDelay: "0.25s", hoverOffset: "0px",
+            },
+            {
+                id: "prot_blue", role: "protectron", cls: "is-protectron",
+                img: ASSETS.wattzProtectronBlue, name: "Protectron (Xanh Lam)",
+                badge: "🛡️ Protectron", color: "#38bdf8", textCol: "#e0f2fe",
+                laser: true, laserDelay: "0.85s", hoverOffset: "0px",
+            },
+            {
+                id: "handy_1", role: "handy", cls: "is-handy",
+                img: ASSETS.wattzMrHandySilver, name: "Mr. Handy #1",
+                badge: "⚙️ Mr. Handy", color: "#cbd5e1", textCol: "#f1f5f9",
+                spark: true, thruster: true, hoverOffset: "20px",
+            },
+            {
+                id: "handy_2", role: "handy", cls: "is-handy",
+                img: ASSETS.wattzMrHandySilver, name: "Mr. Handy #2",
+                badge: "⚙️ Mr. Handy", color: "#94a3b8", textCol: "#f8fafc",
+                spark: true, thruster: true, hoverOffset: "44px",
+            },
+            {
+                id: "handy_3", role: "handy", cls: "is-handy",
+                img: ASSETS.wattzMrHandySilver, name: "Mr. Handy #3",
+                badge: "⚙️ Mr. Handy", color: "#fbbf24", textCol: "#fef3c7",
+                spark: true, thruster: true, hoverOffset: "28px",
+            },
+            {
+                id: "gutsy_lead", role: "gutsy", cls: "is-gutsy",
+                img: ASSETS.wattzMrGutsyGreen, name: "Mr. Gutsy Quân Đội",
+                badge: "🎖️ Mr. Gutsy", color: "#ef4444", textCol: "#fecaca",
+                laser: true, laserDelay: "0.05s", thruster: true, hoverOffset: "36px",
+            },
+        ];
+
+        const parade = document.createElement("div");
+        parade.className = "ecs-wattz-parade";
+        parade.innerHTML = unitsSpec.map((u, idx) => `
+            <div class="ecs-wattz-unit ${u.cls}" data-wattz-robot-role="${u.role}" data-wattz-robot-name="${u.name}" style="margin-bottom:${u.hoverOffset};" title="Bấm vào ${u.name} để phát thoại gốc Fallout 4 & nhận +2 Mảnh!">
+                <span class="ecs-bubble" style="border-color:${u.color}; color:${u.textCol};">${u.badge}</span>
+                <div class="ecs-wattz-sprite" style="animation-delay:${(idx * 0.14).toFixed(2)}s;">
+                    <img src="${u.img}" alt="${u.name}" decoding="async">
+                    ${u.thruster ? `<span class="ecs-wattz-thruster"></span>` : ""}
+                    ${u.spark ? `<span class="ecs-wattz-spark"></span>` : ""}
+                    ${u.laser ? `<span class="ecs-wattz-laser" style="animation-delay:${u.laserDelay};"></span>` : ""}
+                </div>
+            </div>
+        `).join("");
+
+        const cap = document.createElement("div");
+        cap.className = "ecs-bottom-caption";
+        cap.style.borderColor = "#ef4444";
+        cap.style.color = "#fecaca";
+        cap.textContent = pickQuote("cs_ch4_wattz_robots");
+
+        // Phát chuỗi hiệu ứng laser + thoại gốc Fallout 4 theo nhịp đội hình (hủy nếu người dùng chủ động bấm)
+        let userInteracted = false;
+        const autoTimers = [];
+        autoTimers.push(setTimeout(() => {
+            if (!parade.isConnected || userInteracted) return;
+            playSynthSfx("wattz_laser");
+            const v = pickVoice("gutsy");
+            playRobotVoiceClip(v.file);
+            cap.textContent = `🎖️ MR. GUTSY: "${v.text}"`;
+        }, 280));
+        autoTimers.push(setTimeout(() => {
+            if (!parade.isConnected || userInteracted) return;
+            playSynthSfx("wattz_laser");
+            const v = pickVoice("protectron");
+            playRobotVoiceClip(v.file);
+            cap.textContent = `🛡️ PROTECTRON: "${v.text}"`;
+        }, 3200));
+        autoTimers.push(setTimeout(() => {
+            if (!parade.isConnected || userInteracted) return;
+            playSynthSfx("wattz_saw");
+            const v = pickVoice("handy");
+            playRobotVoiceClip(v.file);
+            cap.textContent = `⚙️ MR. HANDY: "${v.text}"`;
+        }, 6200));
+
+        parade.addEventListener("click", (ev) => {
+            const unitEl = ev.target.closest(".ecs-wattz-unit");
+            if (!unitEl) return;
+            ev.stopPropagation();
+            userInteracted = true;
+            autoTimers.forEach((t) => clearTimeout(t));
+
+            const role = unitEl.dataset.wattzRobotRole || "handy";
+            const rName = unitEl.dataset.wattzRobotName || "Robot Wattz";
+            const v = pickVoice(role);
+            playSynthSfx(role === "handy" ? "wattz_saw" : "wattz_laser");
+            playRobotVoiceClip(v.file);
+
+            unitEl.classList.remove("clicked");
+            void unitEl.offsetWidth;
+            unitEl.classList.add("clicked");
+            setTimeout(() => unitEl.classList.remove("clicked"), 240);
+
+            const bub = unitEl.querySelector(".ecs-bubble");
+            if (bub) bub.textContent = `"${v.text}"`;
+            cap.textContent = `🔊 ${rName.toUpperCase()}: "${v.text}"`;
+
+            const rect = unitEl.getBoundingClientRect();
+            const rewarded = unitEl.dataset.rewarded === "1";
+            unitEl.dataset.rewarded = "1";
+            const burst = document.createElement("div");
+            burst.className = "ecs-spark-burst";
+            burst.style.left = `${rect.left + rect.width / 2}px`;
+            burst.style.top = `${rect.top}px`;
+            if (!rewarded) {
+                if (typeof window.__elmoAddRedundantPieces === "function") {
+                    window.__elmoAddRedundantPieces(2);
+                } else if (typeof window.__elmoGrantAchReward === "function") {
+                    window.__elmoGrantAchReward({ cores: 2 });
+                }
+                burst.textContent = "⚡ +2 Mảnh!";
+                notify(`🤖 ${rName}: "${v.text}" — Thu thập +2 Mảnh Tái Cấu Trúc!`);
+            } else {
+                burst.textContent = "🔊 Voice FO4!";
+            }
+            layerEl.appendChild(burst);
+            setTimeout(() => burst.remove(), 1200);
+        });
+
+        layerEl.appendChild(banner);
+        layerEl.appendChild(parade);
+        layerEl.appendChild(cap);
+        setTimeout(() => {
+            autoTimers.forEach((t) => clearTimeout(t));
+            banner.remove();
+            parade.remove();
+            cap.remove();
+        }, 10500);
+        markSeen("cs_ch4_wattz_robots");
+        return true;
+    }
+
     function trigger(name, force = false, isManual = false) {
         switch (name) {
             case "klukai_drift": return runKlukaiDrift(force, isManual);
@@ -2027,6 +2367,7 @@
             case "cs_ch4_ursula_parade": return runUrsulaParade(force, isManual);
             case "cs_t42_arctic_steel": return runArcticSteel(force, isManual);
             case "cs_ch4_pol03_minutemen": return runPol03Minutemen(force, isManual);
+            case "cs_ch4_wattz_robots": return runWattzRobots(force, isManual);
             default: return false;
         }
     }
@@ -2055,6 +2396,8 @@
                     trigger("cs_ch4_ursula_parade", false, true);
                 } else if (v === "pol-03" || v === "pol03" || v === "minutemen") {
                     trigger("cs_ch4_pol03_minutemen", false, true);
+                } else if (v === "wattz" || v === "protectron" || v === "gutsy" || v === "automatron") {
+                    trigger("cs_ch4_wattz_robots", false, true);
                 }
             });
         }
@@ -2073,7 +2416,9 @@
         });
 
         document.addEventListener("elmo:tab-change", () => {
-            if (Math.random() < 0.05) trigger("doro_dash", false, false);
+            const roll = Math.random();
+            if (roll < 0.05) trigger("doro_dash", false, false);
+            else if (roll < 0.09) trigger("cs_ch4_wattz_robots", false, false);
         });
 
         let cornerClicks = [];
@@ -2150,7 +2495,10 @@
             if (enabled && !document.hidden) trigger("basti_cutie_mine", false, false);
         }, 65000);
         setInterval(() => {
-            if (enabled && !document.hidden && Math.random() < 0.40) trigger("basti_cutie_mine", false, false);
+            if (!enabled || document.hidden) return;
+            const r = Math.random();
+            if (r < 0.35) trigger("basti_cutie_mine", false, false);
+            else if (r < 0.55) trigger("cs_ch4_wattz_robots", false, false);
         }, 180000);
     }
 

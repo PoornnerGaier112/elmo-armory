@@ -101,7 +101,7 @@
         </div>
 
         <div class="category-row" role="tablist" aria-label="Lọc theo 8 loại súng">
-            <button type="button" class="cat-btn active" data-category="all">Tất cả loại <span class="filter-count">375</span></button><button type="button" class="cat-btn" data-category="pistol" style="--cat-accent:#f59e0b"><span class="cat-dot"></span>Súng lục <span class="filter-count">72</span></button><button type="button" class="cat-btn" data-category="smg" style="--cat-accent:#38bdf8"><span class="cat-dot"></span>Tiểu liên / PDW <span class="filter-count">44</span></button><button type="button" class="cat-btn" data-category="shotgun" style="--cat-accent:#fb7185"><span class="cat-dot"></span>Shotgun <span class="filter-count">33</span></button><button type="button" class="cat-btn" data-category="rifle" style="--cat-accent:#34d399"><span class="cat-dot"></span>Súng trường <span class="filter-count">77</span></button><button type="button" class="cat-btn" data-category="sniper" style="--cat-accent:#a78bfa"><span class="cat-dot"></span>Bắn tỉa &amp; Bán tự động <span class="filter-count">53</span></button><button type="button" class="cat-btn" data-category="heavy" style="--cat-accent:#f97316"><span class="cat-dot"></span>Súng máy &amp; Hạng nặng <span class="filter-count">36</span></button><button type="button" class="cat-btn" data-category="energy" style="--cat-accent:#22d3ee"><span class="cat-dot"></span>Năng lượng &amp; Sci-Fi <span class="filter-count">14</span></button><button type="button" class="cat-btn" data-category="melee" style="--cat-accent:#ec4899"><span class="cat-dot"></span>⚔️ Cận Chiến <span class="filter-count">46</span></button>
+            <button type="button" class="cat-btn active" data-category="all">Tất cả loại <span class="filter-count">375</span></button><button type="button" class="cat-btn" data-category="pistol" style="--cat-accent:#f59e0b"><span class="cat-dot"></span>Súng lục <span class="filter-count">72</span></button><button type="button" class="cat-btn" data-category="smg" style="--cat-accent:#38bdf8"><span class="cat-dot"></span>Tiểu liên / PDW <span class="filter-count">44</span></button><button type="button" class="cat-btn" data-category="shotgun" style="--cat-accent:#fb7185"><span class="cat-dot"></span>Shotgun <span class="filter-count">33</span></button><button type="button" class="cat-btn" data-category="rifle" style="--cat-accent:#34d399"><span class="cat-dot"></span>Súng trường <span class="filter-count">78</span></button><button type="button" class="cat-btn" data-category="sniper" style="--cat-accent:#a78bfa"><span class="cat-dot"></span>Bắn tỉa &amp; Bán tự động <span class="filter-count">52</span></button><button type="button" class="cat-btn" data-category="heavy" style="--cat-accent:#f97316"><span class="cat-dot"></span>Súng máy &amp; Hạng nặng <span class="filter-count">36</span></button><button type="button" class="cat-btn" data-category="energy" style="--cat-accent:#22d3ee"><span class="cat-dot"></span>Năng lượng &amp; Sci-Fi <span class="filter-count">14</span></button><button type="button" class="cat-btn" data-category="melee" style="--cat-accent:#ec4899"><span class="cat-dot"></span>⚔️ Cận Chiến <span class="filter-count">46</span></button>
             <span class="result-meta" id="resultMeta" style="margin-left:auto;">Hiển thị 375 / 375</span>
         </div>
 
@@ -1128,7 +1128,6 @@
     const toggleUniversesBtn = document.getElementById("toggleUniversesBtn");
     const universeRow = document.getElementById("universeRow");
     const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
-    const sourceButtons = Array.from(document.querySelectorAll(".source-btn"));
     const catButtons = Array.from(document.querySelectorAll(".cat-btn"));
     const uniButtons = Array.from(document.querySelectorAll(".universe-btn"));
     const favCountEl = document.getElementById("favCount");
@@ -1608,7 +1607,6 @@
     }
 
     let currentFilter = "all";
-    let currentSource = "all";
     let currentCategory = "all";
     let currentUniverse = "all";
     let currentQuery = "";
@@ -2549,10 +2547,9 @@
     });
     randomBtn.addEventListener("click", () => {
         if (!filteredWeapons.length) {
-            currentFilter = "all"; currentSource = "all"; currentCategory = "all"; currentUniverse = "all"; currentQuery = "";
+            currentFilter = "all"; currentCategory = "all"; currentUniverse = "all"; currentQuery = "";
             searchInput.value = ""; clearSearchBtn.style.display = "none";
             filterButtons.forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
-            sourceButtons.forEach((b) => b.classList.toggle("active", b.dataset.source === "all"));
             catButtons.forEach((b) => b.classList.toggle("active", b.dataset.category === "all"));
             uniButtons.forEach((b) => b.classList.toggle("active", b.dataset.universeFilter === "all"));
             applyFilterAndRender();
@@ -2583,11 +2580,6 @@
         playUiSfx("filter");
         filterButtons.forEach((b) => b.classList.remove("active")); btn.classList.add("active");
         currentFilter = btn.dataset.filter || "all"; applyFilterAndRender();
-    }));
-    sourceButtons.forEach((btn) => btn.addEventListener("click", () => {
-        playUiSfx("filter");
-        sourceButtons.forEach((b) => b.classList.remove("active")); btn.classList.add("active");
-        currentSource = btn.dataset.source || "all"; applyFilterAndRender();
     }));
     catButtons.forEach((btn) => btn.addEventListener("click", () => {
         playUiSfx("filter");
@@ -2689,6 +2681,7 @@
     document.addEventListener("keydown", (e) => {
         // Xử lý Escape hợp nhất theo thứ tự ưu tiên z-index (tránh đóng cùng lúc #compareModal và #detailModal!)
         const HIGHER_THAN_COMPARE = [
+            "lnWattzLightbox",
             "pipRadioModal", "lnMapModal", "pullPlannerModal", "historyModal",
             "saveCodeModal", "achievementModal", "dollModal", "npcModal",
             "lnStatusModal", "tgmCustomBannerModal", "core5Modal", "squadPickerModal", "bannerInfoModal", "roastModal"
