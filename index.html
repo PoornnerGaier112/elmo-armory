@@ -43,9 +43,9 @@
     </header>
 
     <nav class="main-nav-tabs" role="tablist" aria-label="Chuyển đổi giữa Kho Khí Tài, Túi Mù Gacha và Truyện Elmo">
-        <button type="button" class="main-tab-btn active" data-tab="armory">Kho Khí Tài <span class="tab-pill">369 khẩu</span></button>
+        <button type="button" class="main-tab-btn active" data-tab="armory"><img class="ui-icon-img" src="assets/icons/ui/armory_target.webp" alt="" decoding="async"> Kho Khí Tài <span class="tab-pill">369 khẩu</span></button>
         <button type="button" class="main-tab-btn" data-tab="gacha"><img class="g-ico sm" src="assets/icons/icon_targeted.png" alt="" decoding="async"> Túi Mù Gacha <span class="tab-pill" id="tabGachaPill">CHIÊU MỘ</span></button>
-        <button type="button" class="main-tab-btn" data-tab="story">📖 Truyện Elmo <span class="tab-pill" id="tabStoryPill">5 Mùa + Melee · 48 Tập + EX</span></button>
+        <button type="button" class="main-tab-btn" data-tab="story"><img class="ui-icon-img" src="assets/icons/ui/book.webp" alt="" decoding="async"> Truyện Elmo <span class="tab-pill" id="tabStoryPill">5 Mùa + Melee · 48 Tập + EX</span></button>
     </nav>
 
     <div id="armoryView" class="tab-view">
@@ -62,7 +62,7 @@
                     <button type="button" id="clearSearch" class="search-clear" title="Xóa từ khóa">&times;</button>
                 </div>
                 <button type="button" id="randomBtn" class="action-btn random-btn" title="Mở ngẫu nhiên 1 hồ sơ vũ khí">🎲 Ngẫu nhiên</button>
-                <button type="button" id="toggleUniversesBtn" class="action-btn universe-toggle-btn" aria-expanded="false" aria-controls="universeRow">🌌 Vũ trụ <span class="toggle-caret">&#9662;</span></button>
+                <button type="button" id="toggleUniversesBtn" class="action-btn universe-toggle-btn" aria-expanded="false" aria-controls="universeRow"><img class="ui-icon-img sm" src="assets/icons/ui/multiverse.webp" alt="" decoding="async"> Vũ trụ <span class="toggle-caret">&#9662;</span></button>
             </div>
 
             <div class="filter-group" role="tablist">
@@ -70,11 +70,7 @@
                 <button type="button" class="filter-btn" data-filter="has_tdoll">Có T-Doll <span class="filter-count">148</span></button>
                 <button type="button" class="filter-btn" data-filter="unassigned">Vô chủ <span class="filter-count">221</span></button>
                 <button type="button" class="filter-btn fav-filter-btn" data-filter="favorites">★ Yêu thích <span class="filter-count" id="favCount">0</span></button>
-                <button type="button" class="filter-btn owned-filter-btn" data-filter="owned" title="Chỉ hiện các khẩu đã quay ra từ Túi Mù Gacha">🎁 Đã quay ra <span class="filter-count" id="ownedCount">0</span></button>
-                <span class="filter-divider"></span>
-                <button type="button" class="source-btn active" data-source="all">Mọi nguồn</button>
-                <button type="button" class="source-btn" data-source="installed_mo2">MO2 <span class="filter-count">116</span></button>
-                <button type="button" class="source-btn" data-source="not_installed">Chưa cài <span class="filter-count">253</span></button>
+                <button type="button" class="filter-btn owned-filter-btn" data-filter="owned" title="Chỉ hiện các khẩu đã quay ra từ Túi Mù Gacha"><img class="ui-icon-img sm" src="assets/icons/icon_targeted.png" alt="" decoding="async"> Đã quay ra <span class="filter-count" id="ownedCount">0</span></button>
             </div>
 
             <div style="display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px;">
@@ -83,12 +79,12 @@
                     <input type="range" id="sfxVolume" class="sfx-slider" min="0" max="100" value="45" aria-label="Âm lượng hiệu ứng">
                     <span id="sfxVolPct" class="sfx-vol-pct">45%</span>
                 </div>
-                <div class="audio-ctrl bgm-playlist-ctrl" title="Elmo Pip-Radio &amp; Custom Playlist (GFL1/2 + Fallout 3/NV/4) — bấm 📻 hoặc tên bài để mở bảng chọn kênh">
+                <div class="audio-ctrl bgm-playlist-ctrl" title="Elmo Pip-Radio &amp; Custom Playlist (GFL1/2 + Fallout 3/NV/4) — bấm icon Radio hoặc tên bài để mở bảng chọn kênh">
                     <button type="button" id="armoryBgmToggleBtn" class="sfx-toggle-btn" style="color:#7dd3fc;" aria-pressed="true">🎵 BGM</button>
                     <button type="button" id="armoryBgmPrevBtn" class="bgm-nav-btn" title="Bài trước">&#9664;</button>
                     <span id="armoryBgmTrackName" class="bgm-track-name" style="cursor:pointer;" title="Bấm mở Elmo Pip-Radio &amp; Custom Playlist">Refitting Room</span>
                     <button type="button" id="armoryBgmNextBtn" class="bgm-nav-btn" title="Bài kế tiếp">&#9654;</button>
-                    <button type="button" id="armoryRadioOpenBtn" class="bgm-nav-btn" style="color:#34d399; border-color:rgba(52,211,153,0.45); padding:2px 6px;" title="Mở Elmo Pip-Radio &amp; Custom Playlist Player">📻</button>
+                    <button type="button" id="armoryRadioOpenBtn" class="bgm-nav-btn" style="color:#34d399; border-color:rgba(52,211,153,0.45); padding:2px 6px;" title="Mở Elmo Pip-Radio &amp; Custom Playlist Player"><img class="ui-icon-img sm" src="assets/icons/ui/radio.webp" alt="Pip-Radio" decoding="async"></button>
                     <input type="range" id="armoryBgmVolume" class="sfx-slider" min="0" max="100" value="35" aria-label="Âm lượng nhạc nền">
                     <span id="armoryBgmVolPct" class="sfx-vol-pct">35%</span>
                 </div>
@@ -101,7 +97,7 @@
         </div>
 
         <div class="universe-row" id="universeRow" role="tablist" aria-label="Lọc theo Vũ trụ">
-            <button type="button" class="universe-btn active" data-universe-filter="all">Tất cả <span class="filter-count">369</span></button><button type="button" class="universe-btn" data-universe-filter="gfl2" style="--uni-accent:#ff6b2b"><span class="uni-dot"></span>GFL2 <span class="filter-count">40</span></button><button type="button" class="universe-btn" data-universe-filter="gfl1" style="--uni-accent:#eab308"><span class="uni-dot"></span>GFL1 <span class="filter-count">108</span></button><button type="button" class="universe-btn" data-universe-filter="fo1" style="--uni-accent:#39ff14"><span class="uni-dot"></span>FO1 <span class="filter-count">4</span></button><button type="button" class="universe-btn" data-universe-filter="fo2" style="--uni-accent:#a3e635"><span class="uni-dot"></span>FO2 <span class="filter-count">4</span></button><button type="button" class="universe-btn" data-universe-filter="fo3" style="--uni-accent:#1aff80"><span class="uni-dot"></span>FO3 <span class="filter-count">14</span></button><button type="button" class="universe-btn" data-universe-filter="fnv" style="--uni-accent:#ffb642"><span class="uni-dot"></span>FNV <span class="filter-count">44</span></button><button type="button" class="universe-btn" data-universe-filter="mgsv" style="--uni-accent:#d4a72c"><span class="uni-dot"></span>MGS V <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="metro" style="--uni-accent:#c2410c"><span class="uni-dot"></span>Metro <span class="filter-count">2</span></button><button type="button" class="universe-btn" data-universe-filter="tlou" style="--uni-accent:#ca8a04"><span class="uni-dot"></span>TLOU <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="rust" style="--uni-accent:#ce422b"><span class="uni-dot"></span>Rust <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="gits" style="--uni-accent:#00f0b5"><span class="uni-dot"></span>GitS <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="psychopass" style="--uni-accent:#22d3ee"><span class="uni-dot"></span>Psycho-Pass <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="default" style="--uni-accent:#94a3b8"><span class="uni-dot"></span>Đời thực / Khác <span class="filter-count">148</span></button>
+            <button type="button" class="universe-btn active" data-universe-filter="all">Tất cả <span class="filter-count">369</span></button><button type="button" class="universe-btn" data-universe-filter="gfl2" style="--uni-accent:#ff6b2b"><img class="ui-icon-img sm" src="assets/icons/factions/gfl2.webp" alt="" decoding="async">GFL2 <span class="filter-count">40</span></button><button type="button" class="universe-btn" data-universe-filter="gfl1" style="--uni-accent:#eab308"><img class="ui-icon-img sm" src="assets/icons/factions/gfl1.webp" alt="" decoding="async">GFL1 <span class="filter-count">108</span></button><button type="button" class="universe-btn" data-universe-filter="fo1" style="--uni-accent:#39ff14"><img class="ui-icon-img sm" src="assets/icons/factions/fo1.webp" alt="" decoding="async">FO1 <span class="filter-count">4</span></button><button type="button" class="universe-btn" data-universe-filter="fo2" style="--uni-accent:#a3e635"><img class="ui-icon-img sm" src="assets/icons/factions/fo2.webp" alt="" decoding="async">FO2 <span class="filter-count">4</span></button><button type="button" class="universe-btn" data-universe-filter="fo3" style="--uni-accent:#1aff80"><img class="ui-icon-img sm" src="assets/icons/factions/fo3.webp" alt="" decoding="async">FO3 <span class="filter-count">14</span></button><button type="button" class="universe-btn" data-universe-filter="fnv" style="--uni-accent:#ffb642"><img class="ui-icon-img sm" src="assets/icons/factions/fnv.webp" alt="" decoding="async">FNV <span class="filter-count">44</span></button><button type="button" class="universe-btn" data-universe-filter="mgsv" style="--uni-accent:#d4a72c"><span class="uni-dot"></span>MGS V <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="metro" style="--uni-accent:#c2410c"><span class="uni-dot"></span>Metro <span class="filter-count">2</span></button><button type="button" class="universe-btn" data-universe-filter="tlou" style="--uni-accent:#ca8a04"><span class="uni-dot"></span>TLOU <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="rust" style="--uni-accent:#ce422b"><span class="uni-dot"></span>Rust <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="gits" style="--uni-accent:#00f0b5"><span class="uni-dot"></span>GitS <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="psychopass" style="--uni-accent:#22d3ee"><span class="uni-dot"></span>Psycho-Pass <span class="filter-count">1</span></button><button type="button" class="universe-btn" data-universe-filter="default" style="--uni-accent:#94a3b8"><span class="uni-dot"></span>Đời thực / Khác <span class="filter-count">148</span></button>
         </div>
     </section>
 
@@ -151,7 +147,7 @@
 
                     <div class="g-bgm-bar" title="Elmo Pip-Radio &amp; Custom Playlist Player (GFL1/2 + Fallout 3/NV/4)">
                         <button type="button" id="gBgmToggleBtn" class="g-bgm-btn" aria-pressed="true">BGM ON</button>
-                        <button type="button" id="gRadioOpenBtn" class="g-bgm-btn" style="border-color:rgba(52,211,153,0.55); color:#a7f3d0;" title="Mở Elmo Pip-Radio &amp; Custom Playlist Player">📻 Radio</button>
+                        <button type="button" id="gRadioOpenBtn" class="g-bgm-btn" style="border-color:rgba(52,211,153,0.55); color:#a7f3d0; display:inline-flex; align-items:center; gap:5px;" title="Mở Elmo Pip-Radio &amp; Custom Playlist Player"><img class="ui-icon-img sm" src="assets/icons/ui/radio.webp" alt="" aria-hidden="true"> Radio</button>
                         <input type="range" id="gBgmVolume" class="sfx-slider" min="0" max="100" value="35" aria-label="Âm lượng nhạc nền">
                         <span id="gBgmVolPct" class="sfx-vol-pct">35%</span>
                     </div>
@@ -305,7 +301,7 @@
 
                     <div class="prod-mode-row">
                         <div class="prod-mode-switch" id="prodModeSwitch" role="tablist" aria-label="Chế độ chế tạo Doll">
-                            <button type="button" class="prod-mode-btn active" data-prod-mode="normal">⚙️ Chế Tạo Thường</button>
+                            <button type="button" class="prod-mode-btn active" data-prod-mode="normal"><img class="ui-icon-img sm" src="assets/icons/factions/gfl1.webp" alt="" aria-hidden="true"> Chế Tạo Thường</button>
                             <button type="button" class="prod-mode-btn" data-prod-mode="heavy">🔥 Chế Tạo Hạng Nặng (2000×4)</button>
                         </div>
                         <span class="prod-regen-pill" id="prodRegenNote">⏱️ Tự hồi +15/phút (Trần 9999) · Đọc Truyện &amp; Thành Tựu thưởng thêm</span>
@@ -394,7 +390,7 @@
                     <div class="squad-head">
                         <div>
                             <div style="font-family:var(--font-mono); font-size:10.5px; color:#34d399; font-weight:700; letter-spacing:0.08em;">ELMO TACTICAL SQUAD // 4-UNIT FORMATION</div>
-                            <h3 style="margin:3px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:20px; color:#fff;">🛡️ ĐỘI HÌNH TÁC CHIẾN 4 NGƯỜI</h3>
+                            <h3 style="margin:3px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:20px; color:#fff; display:inline-flex; align-items:center; gap:7px;"><img class="ui-icon-img" src="assets/icons/ui/squad_shield.webp" alt="" aria-hidden="true"> ĐỘI HÌNH TÁC CHIẾN 4 NGƯỜI</h3>
                         </div>
                         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
                             <div class="squad-preset-tabs" id="squadPresetTabs" role="tablist" aria-label="Chọn 3 đội hình lưu sẵn">
@@ -402,7 +398,7 @@
                                 <button type="button" class="squad-preset-btn" data-squad-idx="1">Đội 2</button>
                                 <button type="button" class="squad-preset-btn" data-squad-idx="2">Đội 3</button>
                             </div>
-                            <button type="button" class="g-btn accent" id="btnSquadAutoFill" title="Tự động xếp 4 nhân vật &amp; vũ khí mạnh nhất đang sở hữu (ưu tiên khớp Trấn Phái)">⚡ Tự xếp mạnh nhất</button>
+                            <button type="button" class="g-btn accent" id="btnSquadAutoFill" title="Tự động xếp 4 nhân vật &amp; vũ khí mạnh nhất đang sở hữu (ưu tiên khớp Trấn Phái)">★ Tự xếp mạnh nhất</button>
                             <button type="button" class="g-btn" id="btnSquadClear" title="Gỡ toàn bộ 4 ô của đội hình hiện tại">🧹 Xóa đội</button>
                         </div>
                     </div>
@@ -427,7 +423,7 @@
                             </div>
                         </div>
                         <div class="squad-3d-tactical-legend">
-                            <span class="squad-3d-tactical-pill">🛡️ HG/SG/SMG: Cột 1–2 (+15% PWR · +20% DEF)</span>
+                            <span class="squad-3d-tactical-pill"><img class="ui-icon-img sm" src="assets/icons/ui/squad_shield.webp" alt="" aria-hidden="true"> HG/SG/SMG: Cột 1–2 (+15% PWR · +20% DEF)</span>
                             <span class="squad-3d-tactical-pill">⚔️ AR: Cột 2–3 (+15% PWR · +15% ATK)</span>
                             <span class="squad-3d-tactical-pill">🎯 RF: Cột 3–4 (+20% PWR · +25% ATK)</span>
                             <span class="squad-3d-tactical-pill">🔥 MG: Cột 1–3 &amp; Độc lập hàng (+25% PWR · +25% ATK)</span>
@@ -444,15 +440,15 @@
             <!-- THANH TRÊN CÙNG CHUNG CỦA TAB TRUYỆN: DÒNG TRUYỆN + NHẠC NỀN KHÔNG LỜI (INSTRUMENTAL BGM) -->
             <div class="story-series-bar">
                 <div class="story-series-tabs" role="tablist" aria-label="Chọn dòng truyện">
-                    <button type="button" class="story-series-btn active" id="storySeriesGunfactBtn" data-story-series="gunfact" title="Ngoại Truyện: Elmo Gun Fact (5 Mùa + Melee · 48 Tập + EX)">🔧 Elmo Gun Fact (5 Mùa + Melee · 48+EX)</button>
-                    <button type="button" class="story-series-btn" id="storySeriesMainLnBtn" data-story-series="mainln" title="Chính Truyện Light Novel (5 Chặng · 66 Hồi)">📖 Chính Truyện LN (5 Chặng · 66 Hồi)</button>
+                    <button type="button" class="story-series-btn active" id="storySeriesGunfactBtn" data-story-series="gunfact" title="Ngoại Truyện: Elmo Gun Fact (5 Mùa + Melee · 48 Tập + EX)"><img class="ui-icon-img sm" src="assets/icons/ui/armory_target.webp" alt="" aria-hidden="true"> Elmo Gun Fact (5 Mùa + Melee · 48+EX)</button>
+                    <button type="button" class="story-series-btn" id="storySeriesMainLnBtn" data-story-series="mainln" title="Chính Truyện Light Novel (5 Chặng · 66 Hồi)"><img class="ui-icon-img sm" src="assets/icons/ui/book.webp" alt="" aria-hidden="true"> Chính Truyện LN (5 Chặng · 66 Hồi)</button>
                 </div>
-                <div class="story-bgm-ctrl" title="Elmo Pip-Radio &amp; Nhạc nền Không Lời Tab Truyện — bấm 📻 hoặc tên bài để mở bảng chọn kênh">
+                <div class="story-bgm-ctrl" title="Elmo Pip-Radio &amp; Nhạc nền Không Lời Tab Truyện — bấm nút Radio hoặc tên bài để mở bảng chọn kênh">
                     <button type="button" id="storyBgmToggleBtn" class="story-bgm-toggle" aria-pressed="true">🎵 BGM</button>
                     <button type="button" id="storyBgmPrevBtn" class="story-bgm-step" title="Bài trước">&#9664;</button>
                     <span id="storyBgmTrackName" class="story-bgm-track" style="cursor:pointer;" title="Bấm mở Elmo Pip-Radio &amp; Custom Playlist">Your Story</span>
                     <button type="button" id="storyBgmNextBtn" class="story-bgm-step" title="Bài tiếp theo">&#9654;</button>
-                    <button type="button" id="storyRadioOpenBtn" class="story-bgm-step" style="color:#34d399; border-color:rgba(52,211,153,0.45);" title="Mở Elmo Pip-Radio &amp; Custom Playlist Player">📻</button>
+                    <button type="button" id="storyRadioOpenBtn" class="story-bgm-step" style="color:#34d399; border-color:rgba(52,211,153,0.45); display:inline-flex; align-items:center; justify-content:center;" title="Mở Elmo Pip-Radio &amp; Custom Playlist Player"><img class="ui-icon-img sm" src="assets/icons/ui/radio.webp" alt="Pip-Radio"></button>
                     <input type="range" id="storyBgmVolume" class="sfx-slider" min="0" max="100" value="35" aria-label="Âm lượng nhạc nền Tab Truyện">
                     <span id="storyBgmVolPct" class="sfx-vol-pct">35%</span>
                 </div>
@@ -469,10 +465,10 @@
                             <span class="story-resume-pct" id="storyResumePct">0%</span>
                         </button>
                         <div class="story-latest-group">
-                            <span class="story-latest-lbl">⚡ MỚI NHẤT</span>
+                            <span class="story-latest-lbl">★ MỚI NHẤT</span>
                             <div class="story-latest-chips">
-                                <button type="button" class="story-latest-chip chip-ln" id="storyLatestLnChip" data-latest-kind="ln" title="Nhảy tới Hồi Chính Truyện Light Novel mới nhất">📖 LN mới nhất</button>
-                                <button type="button" class="story-latest-chip chip-gun" id="storyLatestGunChip" data-latest-kind="gunfact" title="Mở Tập Gun Fact mới nhất">🔧 Gun Fact mới nhất</button>
+                                <button type="button" class="story-latest-chip chip-ln" id="storyLatestLnChip" data-latest-kind="ln" title="Nhảy tới Hồi Chính Truyện Light Novel mới nhất"><img class="ui-icon-img sm" src="assets/icons/ui/book.webp" alt="" aria-hidden="true"> LN mới nhất</button>
+                                <button type="button" class="story-latest-chip chip-gun" id="storyLatestGunChip" data-latest-kind="gunfact" title="Mở Tập Gun Fact mới nhất"><img class="ui-icon-img sm" src="assets/icons/ui/armory_target.webp" alt="" aria-hidden="true"> Gun Fact mới nhất</button>
                                 <button type="button" class="story-latest-chip chip-melee" id="storyLatestMeleeChip" data-latest-kind="melee" title="Mở Tập Melee Fact mới nhất">⚔️ Melee Fact mới nhất</button>
                             </div>
                         </div>
@@ -787,12 +783,12 @@
     </div>
 
     <!-- Modal Trình Phát Đa Game: ELMO PIP-RADIO & CUSTOM PLAYLIST PLAYER (Mục 2.10) -->
-    <div id="pipRadioModal" class="gacha-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pipRadioTitle">
+    <div id="pipRadioModal" class="gacha-modal-backdrop" data-station-theme="auto" role="dialog" aria-modal="true" aria-labelledby="pipRadioTitle">
         <div class="pr-dialog">
             <div class="pr-head">
                 <div>
                     <div class="pr-kicker">ELMO PIP-RADIO // MULTI-GAME OST &amp; CUSTOM PLAYLIST</div>
-                    <h3 class="pr-title" id="pipRadioTitle">📻 Elmo Pip-Radio &amp; Trình Phát Nhạc Đa Vũ Trụ</h3>
+                    <h3 class="pr-title" id="pipRadioTitle"><img class="ui-icon-img" src="assets/icons/ui/radio.webp" alt="" aria-hidden="true"> Elmo Pip-Radio &amp; Trình Phát Nhạc Đa Vũ Trụ</h3>
                 </div>
                 <button type="button" class="icon-btn close-btn" id="closePipRadioBtn" title="Đóng Pip-Radio (Esc)">&times;</button>
             </div>
@@ -801,8 +797,8 @@
                     <div class="pr-now-info">
                         <div class="pr-now-title" id="prNowTitle">Refitting Room</div>
                         <div class="pr-now-sub">
-                            <span class="pr-live-pill" id="prNowChannelBadge">🎛️ Tự động theo khu vực</span>
-                            <span id="prNowArtist">GFL2: Exilium OST</span>
+                            <span class="pr-live-pill" id="prNowChannelBadge"><img class="ui-icon-img sm" src="assets/icons/ui/elmo_crest.webp" alt="" aria-hidden="true"> Tự động theo khu vực</span>
+                            <span id="prNowArtist">Vanguard Sound · GFL2 OST</span>
                         </div>
                     </div>
                     <span style="font-family:var(--font-mono); font-size:10.5px; color:#6ee7b7;" id="prDuckStatus">🎧 Audio Ducking: BẬT</span>
@@ -856,27 +852,27 @@
             <div class="pp-body">
                 <div class="pp-form-grid">
                     <div class="pp-field">
-                        <label for="ppCollapsePieces">💎 Collapse Piece hiện có</label>
+                        <label for="ppCollapsePieces"><img class="ui-icon-img sm" src="assets/icons/icon_piece.png" alt="" aria-hidden="true"> Collapse Piece hiện có</label>
                         <input type="number" id="ppCollapsePieces" min="0" max="9999999" step="150" value="15000">
                         <span style="font-size:11px; color:#94a3b8;">Quy đổi: 150 CP = 1 Vé (<strong id="ppCpTicketsVal" style="color:#7dd3fc;">100</strong> vé)</span>
                     </div>
                     <div class="pp-field">
-                        <label for="ppTickets">🎟️ Vé Giới Hạn đang có</label>
+                        <label for="ppTickets"><img class="ui-icon-img sm" src="assets/icons/icon_targeted.png" alt="" aria-hidden="true"> Vé Giới Hạn đang có</label>
                         <input type="number" id="ppTickets" min="0" max="9999" step="1" value="50">
                         <span style="font-size:11px; color:#fde68a;">Tổng quỹ: <strong id="ppTotalBudgetVal">150</strong> vé</span>
                     </div>
                     <div class="pp-field">
-                        <label for="ppCharPity">👤 Pity Nhân Vật (0–79)</label>
+                        <label for="ppCharPity"><img class="ui-icon-img sm" src="assets/icons/icon_doll_selector.png" alt="" aria-hidden="true"> Pity Nhân Vật (0–79)</label>
                         <input type="number" id="ppCharPity" min="0" max="79" step="1" value="0">
                         <label class="pp-check-row"><input type="checkbox" id="ppCharGuar"> Đang có Bảo hiểm 100% (50/50)</label>
                     </div>
                     <div class="pp-field">
-                        <label for="ppWeapPity">🔫 Pity Vũ Khí (0–69)</label>
+                        <label for="ppWeapPity"><img class="ui-icon-img sm" src="assets/icons/ui/armory_target.webp" alt="" aria-hidden="true"> Pity Vũ Khí (0–69)</label>
                         <input type="number" id="ppWeapPity" min="0" max="69" step="1" value="0">
                         <label class="pp-check-row"><input type="checkbox" id="ppWeapGuar"> Đang có Bảo hiểm 100% (75/25)</label>
                     </div>
                     <div class="pp-field">
-                        <label for="ppCharGoal">🎯 Mục tiêu Nhân Vật (V0 ➔ V6)</label>
+                        <label for="ppCharGoal"><img class="ui-icon-img sm" src="assets/icons/icon_doll_selector.png" alt="" aria-hidden="true"> Mục tiêu Nhân Vật (V0 ➔ V6)</label>
                         <select id="ppCharGoal">
                             <option value="0">Không quay Nhân vật (0 bản)</option>
                             <option value="1" selected>V0 — Mở khóa (1 bản)</option>
@@ -889,7 +885,7 @@
                         </select>
                     </div>
                     <div class="pp-field">
-                        <label for="ppWeapGoal">🔫 Mục tiêu Vũ Khí Trấn (R1 ➔ R6)</label>
+                        <label for="ppWeapGoal"><img class="ui-icon-img sm" src="assets/icons/ui/armory_target.webp" alt="" aria-hidden="true"> Mục tiêu Vũ Khí Trấn (R1 ➔ R6)</label>
                         <select id="ppWeapGoal">
                             <option value="0">Không quay Vũ khí (0 bản)</option>
                             <option value="1" selected>R1 — Mở khóa Trấn (1 bản)</option>
@@ -905,7 +901,7 @@
                     <span style="font-family:var(--font-mono); font-size:10.5px; color:#94a3b8;">Curve GFL2: Doll 0.6% · Soft 58 · Hard 80 · 50/50 | Vũ khí 0.7% · Soft 50 · Hard 70 · 75/25</span>
                     <div style="display:inline-flex; gap:8px; flex-wrap:wrap;">
                         <button type="button" class="g-btn" id="ppSyncFromWebBtn" title="Nạp Pity &amp; Bảo hiểm hiện tại của bản Web">↺ Nạp Pity từ Web</button>
-                        <button type="button" class="g-btn accent" id="ppRunSimBtn">⚡ Chạy 10.000 Kịch Bản</button>
+                        <button type="button" class="g-btn accent" id="ppRunSimBtn">▶ Chạy 10.000 Kịch Bản</button>
                     </div>
                 </div>
                 <div id="ppResultHost"></div>
@@ -1632,18 +1628,42 @@
         return `<span class="cat-badge" style="--cat-color:${esc(c.color)}">${esc(c.short)}</span>`;
     }
 
+    const FACTION_ICON_MAP = {
+        gfl2: "assets/icons/factions/gfl2.webp",
+        gfl1: "assets/icons/factions/gfl1.webp",
+        fo1: "assets/icons/factions/fo1.webp",
+        fo2: "assets/icons/factions/fo2.webp",
+        fo3: "assets/icons/factions/fo3.webp",
+        fnv: "assets/icons/factions/fnv.webp",
+        fo4: "assets/icons/factions/fo4.webp",
+    };
+
     function renderUniversePill(u) {
-        const lbl = UNIVERSE_LABELS[u || "default"] || "";
-        return lbl ? `<span class="universe-pill" title="${esc(lbl)}">${esc(lbl)}</span>` : "";
+        const key = u || "default";
+        const lbl = UNIVERSE_LABELS[key] || "";
+        if (!lbl) return "";
+        const ico = FACTION_ICON_MAP[key]
+            ? `<img class="ui-icon-img sm" src="${FACTION_ICON_MAP[key]}" alt="" decoding="async">`
+            : "";
+        return `<span class="universe-pill" title="${esc(lbl)}">${ico}${esc(lbl)}</span>`;
+    }
+
+    function cleanSourceLabel(lbl, hasNexus) {
+        let s = String(lbl || "").trim();
+        if (/^(?:Đã cài MO2|MO2 Downloads.*)$/i.test(s)) {
+            return hasNexus ? "Nexus Mods" : "[Ngoài Nexus / Mod Port]";
+        }
+        s = s
+            .replace(/\s*·\s*(?:Chưa cài|Đã cài)\s*MO2/gi, "")
+            .replace(/\s*\((?:Chưa cài|Đã cài)\s*MO2\)/gi, "")
+            .replace(/(?:Chưa cài|Đã cài)\s*MO2/gi, "")
+            .replace(/\(\s*\)/g, "")
+            .replace(/\s{2,}/g, " ")
+            .trim();
+        return s || (hasNexus ? "Nexus Mods" : "[Ngoài Nexus / Mod Port]");
     }
 
     function renderSourceBadge(w) {
-        if (w.install_status === "installed_mo2") {
-            return `<span class="src-badge mo2">MO2 #${esc(w.nexus_mod_id)}</span>`;
-        }
-        if (w.install_status === "downloaded_mo2") {
-            return `<span class="src-badge dl">DL MO2 #${esc(w.nexus_mod_id)}</span>`;
-        }
         if (w.install_status === "companion_mod") {
             return `<span class="src-badge offnexus">Mod Companion</span>`;
         }
@@ -1679,9 +1699,13 @@
             return `<span class="status-pill ${cls}" title="${esc(prefix + w.tdoll_name)}">${esc(prefix + w.tdoll_name)}</span>`;
         }
         if (getSecondaryModImage(w)) {
-            const uLbl = UNIVERSE_LABELS[w.universe || "default"];
+            const uKey = w.universe || "default";
+            const uLbl = UNIVERSE_LABELS[uKey];
             if (uLbl) {
-                return `<span class="universe-pill" title="${esc(uLbl)}">${esc(uLbl)}</span>`;
+                const ico = FACTION_ICON_MAP[uKey]
+                    ? `<img class="ui-icon-img sm" src="${esc(FACTION_ICON_MAP[uKey])}" alt="" aria-hidden="true">`
+                    : "";
+                return `<span class="universe-pill" title="${esc(uLbl)}">${ico}${esc(uLbl)}</span>`;
             }
             return `<span class="status-pill fallout" title="[Bản Fallout / Mod]">[Bản Mod]</span>`;
         }
@@ -1871,9 +1895,9 @@
             const primaryImg = w.weapon_image_url || w.mod_cover_image_url || "";
             const isDark = Boolean((w.weapon_image_url && w.mod_cover_image_url && w.weapon_image_url === w.mod_cover_image_url) || isTransparentSpotlightImg(w, primaryImg));
             const uLbl = UNIVERSE_LABELS[uni] || "Đời thực / Khác";
-            const statusExtra = w.mo2_folder_name
-                ? `<div style="font-family:var(--font-mono); font-size:10.5px; color:#94a3b8; margin-top:3px; word-break:break-word;">MO2: ${esc(w.mo2_folder_name)}</div>`
-                : (w.nexus_url ? `<div style="margin-top:3px;"><a href="${esc(w.nexus_url)}" target="_blank" rel="noopener" style="color:#7dd3fc; font-size:11.5px;">Mở trang Nexus Mods &#8599;</a></div>` : "");
+            const statusExtra = w.nexus_url
+                ? `<div style="margin-top:3px;"><a href="${esc(w.nexus_url)}" target="_blank" rel="noopener" style="color:#7dd3fc; font-size:11.5px;">Mở trang Nexus Mods &#8599;</a></div>`
+                : "";
             const tdollHtml = w.tdoll_name
                 ? `<div class="cmp-tdoll-row">${w.tdoll_image_url ? `<img class="cmp-tdoll-thumb" src="${esc(w.tdoll_image_url)}" alt="${esc(w.tdoll_name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}<div><strong>${esc(w.tdoll_name)}</strong>${w.tdoll_game_version ? ` <span style="font-family:var(--font-mono); font-size:10.5px; color:#fbbf24;">(${esc(w.tdoll_game_version)})</span>` : ""}</div></div>`
                 : `<span style="color:#94a3b8;">Vô chủ / Mod Fallout</span>`;
@@ -1920,7 +1944,7 @@
                             <div class="cmp-field-val">${esc(w.category_label || w.category)} &middot; <strong>${esc(uLbl)}</strong></div>
                         </div>
                         <div class="cmp-field">
-                            <span class="cmp-field-lbl">Trạng thái MO2 / Nexus</span>
+                            <span class="cmp-field-lbl">Nguồn Mod / Nexus</span>
                             <div class="cmp-field-val">${renderSourceBadge(w)}${statusExtra}</div>
                         </div>
                         <div class="cmp-field">
@@ -1991,7 +2015,7 @@
         const isModPrimary = Boolean(w.weapon_image_url && w.mod_cover_image_url && w.weapon_image_url === w.mod_cover_image_url);
         const stageBadge = isCustomW ? `<span class="custom-badge">CUSTOM</span>` : (isModPrimary ? `<span class="mod-primary-badge">MOD FO4</span>` : "");
         const primaryImg = w.weapon_image_url || w.mod_cover_image_url || "";
-        const isStudioDark = Boolean(primaryImg && (primaryImg.includes("vindicator_minigun") || primaryImg.includes("makeshift_pistol_32")));
+        const isStudioDark = Boolean(primaryImg && (primaryImg.includes("vindicator_minigun") || primaryImg.includes("makeshift_pistol_32") || primaryImg.includes("p2_m4_crucible_blade") || primaryImg.includes("p2_m4_plasma_katana") || primaryImg.includes("p2_m4_ber2_laser") || primaryImg.includes("p2_m4_plasma_knives")));
         const isSpotlight = !isModPrimary && !isStudioDark && isTransparentSpotlightImg(w, primaryImg);
         const stageCls = (isModPrimary || isStudioDark || (!w.weapon_image_url && w.mod_cover_image_url))
             ? "weapon-stage dark-stage"
@@ -2093,8 +2117,6 @@
             if (currentFilter === "unassigned" && hasTdoll) return false;
             if (currentFilter === "favorites" && !favSet.has(w.id)) return false;
             if (currentFilter === "owned" && !(ownedMap[w.id] > 0)) return false;
-            if (currentSource === "installed_mo2" && w.install_status !== "installed_mo2") return false;
-            if (currentSource === "not_installed" && w.install_status === "installed_mo2") return false;
             if (currentCategory !== "all" && w.category !== currentCategory) return false;
             if (currentUniverse !== "all" && (w.universe || "default") !== currentUniverse) return false;
             if (!q) return true;
@@ -2109,7 +2131,7 @@
             const emptySub = currentFilter === "favorites"
                 ? "Bạn chưa đánh dấu ★ khẩu nào vào Loadout yêu thích."
                 : (currentFilter === "owned"
-                    ? "Bạn chưa quay trúng khẩu nào thuộc bộ lọc này — hãy mở tab 🎁 Túi Mù Gacha nhé!"
+                    ? "Bạn chưa quay trúng khẩu nào thuộc bộ lọc này — hãy mở tab Túi Mù Gacha nhé!"
                     : "Thử đổi từ khóa hoặc chọn lại bộ lọc.");
             gridEl.innerHTML = `<div class="empty-state"><h3>Không tìm thấy khí tài phù hợp</h3><p>${emptySub}</p></div>`;
             resultMeta.textContent = `Hiển thị 0 / ${WEAPONS.length}`;
@@ -2165,7 +2187,7 @@
             : "";
 
         const displayMainUrl = realImgUrl || modCoverUrl;
-        const modalStudioDark = Boolean(displayMainUrl && (displayMainUrl.includes("vindicator_minigun") || displayMainUrl.includes("makeshift_pistol_32")));
+        const modalStudioDark = Boolean(displayMainUrl && (displayMainUrl.includes("vindicator_minigun") || displayMainUrl.includes("makeshift_pistol_32") || displayMainUrl.includes("p2_m4_crucible_blade") || displayMainUrl.includes("p2_m4_plasma_katana") || displayMainUrl.includes("p2_m4_ber2_laser") || displayMainUrl.includes("p2_m4_plasma_knives")));
         const modalStageDark = isModPrimary || modalStudioDark || (!realImgUrl && Boolean(modCoverUrl));
         const modalSpotlight = !modalStageDark && isTransparentSpotlightImg(w, displayMainUrl);
         const modalStageCls = modalStageDark ? "modal-weapon-box dark-stage" : (modalSpotlight ? "modal-weapon-box spotlight-stage" : "modal-weapon-box");
@@ -2235,11 +2257,8 @@
                 }
             });
         }
-        linkChips.push(`<span class="meta-chip"><strong>Nguồn:</strong> ${esc(w.source_label)}</span>`);
+        linkChips.push(`<span class="meta-chip"><strong>Nguồn:</strong> ${esc(cleanSourceLabel(w.source_label, Boolean(w.nexus_url)))}</span>`);
         linkChips.push(`<span class="meta-chip"><strong>Loại:</strong> ${esc(w.category_label)}</span>`);
-        if (w.mo2_folder_name) {
-            linkChips.push(`<span class="meta-chip"><strong>MO2:</strong> ${esc(w.mo2_folder_name)}</span>`);
-        }
         linkChips.push(`<span class="meta-chip"><strong>Word:</strong> p#${w.paragraph_index}</span>`);
         if (realImgUrl) {
             linkChips.push(`<span class="meta-chip"><a href="${esc(realImgUrl)}" target="_blank" rel="noopener">Ảnh vũ khí &#8599;</a></span>`);
@@ -2258,7 +2277,9 @@
                 ? `<span class="gf-mention-lbl">💬 Nhắc tới ở:</span>` + mentions.map((m) => `<button type="button" class="gf-mention-chip" data-jump-gf-ep="${esc(m.ep_id)}" title="${esc(m.title || m.label)}">${esc(m.label)} &#8599;</button>`).join("")
                 : "";
             const isMeleeRef = (w.category === "melee") || String(pr.ep_id || "").startsWith("ep_m");
-            const gfHeadText = isMeleeRef ? "⚔️ Xuất hiện trong Elmo Melee Fact" : "📖 Xuất hiện trong Elmo Gun Fact";
+            const gfHeadText = isMeleeRef
+                ? `⚔️ Xuất hiện trong Elmo Melee Fact`
+                : `<img class="ui-icon-img sm" src="assets/icons/ui/book.webp" alt="" decoding="async"> Xuất hiện trong Elmo Gun Fact`;
             gunfactLinksHtml = `
                 <div class="modal-gunfact-bar">
                     <div class="modal-gunfact-head">${gfHeadText}</div>

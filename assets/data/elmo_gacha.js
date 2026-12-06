@@ -1324,7 +1324,8 @@
                 label: sceneBgmOverride.label || "Scene Ambient",
                 fullTitle: sceneBgmOverride.label || "Scene Ambient",
                 artist: "Chính Truyện Ambient",
-                channelLabel: "🎬 Nhạc Theo Cảnh LN",
+                channelLabel: "Nhạc Theo Cảnh LN",
+                channelIcon: "assets/icons/ui/book.webp",
                 armoryTrack: null,
                 storyTrack: null,
                 isScene: true,
@@ -1340,7 +1341,8 @@
                     src: rt.src,
                     label: rt.title,
                     artist: rt.artist || (chObj ? chObj.fullName : "Elmo Pip-Radio"),
-                    channelLabel: chObj ? chObj.label : "📻 Pip-Radio",
+                    channelLabel: chObj ? chObj.label : "Pip-Radio",
+                    channelIcon: (chObj && chObj.icon) ? chObj.icon : "assets/icons/ui/radio.webp",
                     armoryTrack: null,
                     storyTrack: null,
                     isScene: false,
@@ -1351,23 +1353,23 @@
         }
         if (activeMainTab === "armory") {
             const tr = getArmoryTrackObj();
-            return { key: `armory:${tr.id}`, src: `assets/bgm/${tr.filename}`, label: tr.shortTitle, fullTitle: tr.title, artist: "GFL2: Exilium OST", channelLabel: "🎛️ Tự động · Kho Khí Tài", armoryTrack: tr, storyTrack: null, isScene: false, isRadio: false };
+            return { key: `armory:${tr.id}`, src: `assets/bgm/${tr.filename}`, label: tr.shortTitle, fullTitle: tr.title, artist: "Vanguard Sound · GFL2 OST", channelLabel: "Tự động · Kho Khí Tài", channelIcon: "assets/icons/ui/elmo_crest.webp", armoryTrack: tr, storyTrack: null, isScene: false, isRadio: false };
         }
         if (inStory) {
             const str = getStoryTrackObj();
-            return { key: `story:${str.id}`, src: `assets/bgm/${str.filename}`, label: str.shortTitle, fullTitle: str.title, artist: "Nhạc Không Lời Tab Truyện", channelLabel: "🎛️ Tự động · Tab Truyện", armoryTrack: null, storyTrack: str, isScene: false, isRadio: false };
+            return { key: `story:${str.id}`, src: `assets/bgm/${str.filename}`, label: str.shortTitle, fullTitle: str.title, artist: "Nhạc Không Lời Tab Truyện", channelLabel: "Tự động · Tab Truyện", channelIcon: "assets/icons/ui/book.webp", armoryTrack: null, storyTrack: str, isScene: false, isRadio: false };
         }
         // Khóa cứng nhạc nền gốc cho Chiêu Mộ, Trading Post & Xưởng Chế Tạo Doll (và fallback Gacha):
         if (activeGachaSub === "prod" || (activeGachaSub === "summon" && state.selectedBanner === "griffin_legacy")) {
-            return { key: "gfl1", src: BGMS.gfl1, label: BGM_LABELS.gfl1, fullTitle: "Griffin & Kryuger X5 Procurement", artist: "GFL1 · Vanguard Sound", channelLabel: lockedZone ? "🔒 Nhạc gốc · GFL1" : "🎛️ Tự động · GFL1", armoryTrack: null, storyTrack: null, isScene: false, isRadio: false };
+            return { key: "gfl1", src: BGMS.gfl1, label: BGM_LABELS.gfl1, fullTitle: "Griffin & Kryuger X5 Procurement", artist: "Vanguard Sound · GFL1 OST", channelLabel: lockedZone ? "🔒 Nhạc gốc · GFL1" : "Tự động · GFL1", channelIcon: "assets/icons/factions/gfl1.webp", armoryTrack: null, storyTrack: null, isScene: false, isRadio: false };
         }
         if (activeGachaSub === "summon" && state.selectedBanner === "lunchbox") {
-            return { key: "fallout", src: BGMS.fallout, label: BGM_LABELS.fallout, fullTitle: "Vault-Tec Lunchbox Jazz", artist: "Fallout Shelter OST", channelLabel: lockedZone ? "🔒 Nhạc gốc · Fallout" : "🎛️ Tự động · Fallout", armoryTrack: null, storyTrack: null, isScene: false, isRadio: false };
+            return { key: "fallout", src: BGMS.fallout, label: BGM_LABELS.fallout, fullTitle: "Vault-Tec Lunchbox Jazz", artist: "Fallout Shelter OST", channelLabel: lockedZone ? "🔒 Nhạc gốc · Fallout" : "Tự động · Fallout", channelIcon: "assets/icons/factions/fo4.webp", armoryTrack: null, storyTrack: null, isScene: false, isRadio: false };
         }
         if (activeGachaSub === "summon" && gachaPullThemeBanner && gachaPullThemeBanner === state.selectedBanner) {
-            return { key: "gfl2", src: BGMS.gfl2, label: BGM_LABELS.gfl2, fullTitle: "Neural Integration (GFL2 Gacha)", artist: "GFL2: Exilium OST", channelLabel: lockedZone ? "🔒 Nhạc gốc · Chiêu Mộ" : "🎛️ Tự động · Chiêu Mộ", armoryTrack: null, storyTrack: null, isScene: false, isRadio: false };
+            return { key: "gfl2", src: BGMS.gfl2, label: BGM_LABELS.gfl2, fullTitle: "Neural Integration (GFL2 Gacha)", artist: "Vanguard Sound · GFL2 OST", channelLabel: lockedZone ? "🔒 Nhạc gốc · Chiêu Mộ" : "Tự động · Chiêu Mộ", channelIcon: "assets/icons/factions/gfl2.webp", armoryTrack: null, storyTrack: null, isScene: false, isRadio: false };
         }
-        return { key: "shop_gacha", src: BGMS.shop_gacha, label: BGM_LABELS.shop_gacha, fullTitle: "Procurement & Trading Post", artist: "GFL2: Exilium OST", channelLabel: lockedZone ? "🔒 Nhạc gốc · Trading Post / Chiêu Mộ" : "🎛️ Tự động · Chiêu Mộ", armoryTrack: null, storyTrack: null, isScene: false, isRadio: false };
+        return { key: "shop_gacha", src: BGMS.shop_gacha, label: BGM_LABELS.shop_gacha, fullTitle: "Procurement & Trading Post", artist: "Vanguard Sound · GFL2 OST", channelLabel: lockedZone ? "🔒 Nhạc gốc · Trading Post / Chiêu Mộ" : "Tự động · Chiêu Mộ", channelIcon: "assets/icons/factions/gfl2.webp", armoryTrack: null, storyTrack: null, isScene: false, isRadio: false };
     }
 
     function applyBgmResumeTime(spec) {
@@ -1486,7 +1488,10 @@
         const prVol = document.getElementById("prVolumeSlider");
         const prPct = document.getElementById("prVolumePct");
         if (nowT) nowT.textContent = spec.fullTitle || spec.label || "Elmo Pip-Radio";
-        if (nowCh) nowCh.textContent = spec.channelLabel || "🎛️ Tự động";
+        if (nowCh) {
+            const ico = spec.channelIcon ? `<img class="ui-icon-img sm" src="${esc(spec.channelIcon)}" alt="" aria-hidden="true">` : "";
+            nowCh.innerHTML = `${ico}${esc(spec.channelLabel || "Tự động")}`;
+        }
         if (nowArt) nowArt.textContent = spec.artist || "MBV Elmo Audio Deck";
         if (playBtn) playBtn.textContent = (bgmEnabled && !bgmAudio.paused) ? "⏸ Tạm dừng" : "▶ Phát";
         if (modeBtn) modeBtn.textContent = playModeMeta(radioPlayMode).label;
@@ -1505,6 +1510,12 @@
         const srchEl = document.getElementById("prSearchInput");
         if (!modal || !tabsEl || !listEl) return;
 
+        // Cập nhật đồng bộ theme màu & ảnh nền đài đang chọn lên khung Modal Pip-Radio
+        const activeThemeKey = radioViewChannel || radioChannel || "auto";
+        modal.dataset.stationTheme = activeThemeKey;
+        const dlgEl = modal.querySelector(".pr-dialog");
+        if (dlgEl) dlgEl.dataset.stationTheme = activeThemeKey;
+
         syncPipRadioDeckUi();
         const spec = desiredBgmSpec();
         const customSet = new Set(radioCustomIds);
@@ -1519,8 +1530,9 @@
                 const av = RADIO_TRACKS.filter((t) => t.channel === ch.id && t.available).length;
                 cntTxt = `<span class="pr-ch-cnt">${av}</span>`;
             }
-            const dot = isPlayingCh ? "● " : "";
-            return `<button type="button" class="pr-ch-btn ${isSel ? "active" : ""}" data-pr-ch="${esc(ch.id)}" style="--pr-acc:${esc(ch.accent || "#34d399")}">${dot}${esc(ch.label)} ${cntTxt}</button>`;
+            const dot = isPlayingCh ? `<span style="color:${esc(ch.accent || "#34d399")}; font-size:9px; line-height:1;">●</span>` : "";
+            const icoHtml = ch.icon ? `<img class="ui-icon-img sm" src="${esc(ch.icon)}" alt="" aria-hidden="true">` : "";
+            return `<button type="button" class="pr-ch-btn ${isSel ? "active" : ""}" data-pr-ch="${esc(ch.id)}" style="--pr-acc:${esc(ch.accent || "#34d399")}">${dot}${icoHtml}<span>${esc(ch.label)}</span>${cntTxt}</button>`;
         }).join("");
 
         if (clrBtn) clrBtn.style.display = (radioViewChannel === "custom" && radioCustomIds.length > 0) ? "inline-flex" : "none";
@@ -1571,7 +1583,7 @@
 
         if (!viewTracks.length) {
             listEl.innerHTML = radioViewChannel === "custom"
-                ? `<div class="empty-state" style="padding:26px 14px;"><h3>Custom Playlist đang trống</h3><p>Hãy bấm nút <strong>📂 Nạp nhạc cục bộ (.mp3/.ogg)</strong> ở thanh trên để chọn nhạc từ máy PC, hoặc bấm biểu tượng <strong>☆</strong> ở các bài trong kênh <strong>🛰️ GFL2</strong> / <strong>⚙️ GFL1</strong> / <strong>💎 FO4</strong>!</p></div>`
+                ? `<div class="empty-state" style="padding:26px 14px;"><h3>Custom Playlist đang trống</h3><p>Hãy bấm nút <strong>📂 Nạp nhạc cục bộ (.mp3/.ogg)</strong> ở thanh trên để chọn nhạc từ máy PC, hoặc bấm biểu tượng <strong>☆</strong> ở các bài trong các đài <strong>GFL2 OST</strong> / <strong>GFL1 OST</strong> / <strong>FO3 GNR</strong> / <strong>FNV Radio</strong> / <strong>FO4 DCR</strong>!</p></div>`
                 : `<div class="empty-state" style="padding:26px 14px;"><h3>Không tìm thấy bài hát khớp từ khóa</h3></div>`;
             return;
         }
@@ -1676,7 +1688,8 @@
             } else {
                 gRadioBtn.disabled = false;
                 gRadioBtn.classList.remove("locked-zone");
-                gRadioBtn.textContent = isRadioMode ? `📻 ${spec.label.slice(0, 14)}${spec.label.length > 14 ? "…" : ""}` : "📻 Radio";
+                const rLabel = isRadioMode ? `${spec.label.slice(0, 14)}${spec.label.length > 14 ? "…" : ""}` : "Radio";
+                gRadioBtn.innerHTML = `<img class="ui-icon-img sm" src="assets/icons/ui/radio.webp" alt="" aria-hidden="true"> ${esc(rLabel)}`;
                 gRadioBtn.title = `Elmo Pip-Radio (${spec.channelLabel || "Tự động"}) · ${spec.fullTitle || spec.label} · ${modeIco}`;
             }
         }
@@ -2722,7 +2735,7 @@
         if (!gSeasonJumpSelect) return;
         const epOpts = EPISODE_ROTATIONS.map((ep, idx) => {
             const leadD = dollById[(ep.dolls5 || [])[0]]?.name || "";
-            const badge = ep.isLoreleySeason ? "🍷" : (ep.isOverflowSlot ? "♻️" : "📖");
+            const badge = ep.isLoreleySeason ? "★" : (ep.isOverflowSlot ? "♻" : "•");
             return `<option value="ep:${idx}">${badge} W${idx + 1} · ${esc(ep.tag)}${leadD ? ` (${esc(leadD)})` : ""}</option>`;
         }).join("");
         const rotOpts = ROTATIONS.map((r, idx) =>
@@ -3750,7 +3763,7 @@
             if (!state.claimedAchievements.firstRing) {
                 tpAchieveRingBar.style.display = "flex";
                 tpAchieveRingBar.innerHTML = `
-                    <span>🏆 Thành Tựu Thệ Ước (Nâng 1 nhân vật MAX cấp hoặc quay ≥ 50 lượt · hiện ${state.totalPulls}/50): <strong>${achReady ? "ĐỦ ĐIỀU KIỆN!" : "Chưa mở khóa"}</strong></span>
+                    <span><img class="ui-icon-img sm" src="assets/icons/ui/trophy.webp" alt="" aria-hidden="true"> Thành Tựu Thệ Ước (Nâng 1 nhân vật MAX cấp hoặc quay ≥ 50 lượt · hiện ${state.totalPulls}/50): <strong>${achReady ? "ĐỦ ĐIỀU KIỆN!" : "Chưa mở khóa"}</strong></span>
                     <button type="button" class="g-btn ${achReady ? "claim-260" : ""}" id="btnClaimAchieveRing" ${achReady ? "" : "disabled"}>
                         ${achReady ? `${oathRingSvg(14)} Nhận +1 Nhẫn Miễn Phí` : "Chưa đạt"}
                     </button>
@@ -3946,7 +3959,7 @@
                 prodRecipesRow.innerHTML = `
                     <span style="font-family:var(--font-mono); font-size:11px; color:#fdba74; font-weight:700;">CÔNG THỨC HẠNG NẶNG:</span>
                     <button type="button" class="prod-recipe-btn" data-recipe="2000,2000,2000,2000">🔥 Chuẩn Hạng Nặng · Doll Độc Quyền (2000×4)</button>
-                    <button type="button" class="prod-recipe-btn" data-recipe="4000,2000,4000,2000">🛡️ SG / MG 5★ Hiếm (4000/2000/4000/2000)</button>
+                    <button type="button" class="prod-recipe-btn" data-recipe="4000,2000,4000,2000"><img class="ui-icon-img sm" src="assets/icons/ui/squad_shield.webp" alt="" aria-hidden="true"> SG / MG 5★ Hiếm (4000/2000/4000/2000)</button>
                     <button type="button" class="prod-recipe-btn" data-recipe="6000,2000,6000,4000">💥 Max Heavy SG (6000/2000/6000/4000)</button>
                 `;
             } else {
@@ -5255,7 +5268,7 @@
 
                 <div id="clashJsonPane" style="display:${activeClashInputMode === "json" ? "flex" : "none"}; flex-direction:column; gap:9px;">
                     <div class="clash-guide-steps" style="font-size:11.5px; color:#cbd5e1; background:rgba(7,12,22,0.72); border:1px solid rgba(56,189,248,0.28); border-radius:8px; padding:8px 11px; line-height:1.6;">
-                        <div style="font-family:var(--font-mono); font-size:10.5px; color:#7dd3fc; font-weight:700; margin-bottom:3px;">📖 HƯỚNG DẪN XUẤT &amp; NHẬP LỊCH SỬ GFL2 (BẢN VN / HAOPLAY / DARKWINTER):</div>
+                        <div style="font-family:var(--font-mono); font-size:10.5px; color:#7dd3fc; font-weight:700; margin-bottom:3px;"><img class="ui-icon-img sm" src="assets/icons/ui/book.webp" alt="" aria-hidden="true"> HƯỚNG DẪN XUẤT &amp; NHẬP LỊCH SỬ GFL2 (BẢN VN / HAOPLAY / DARKWINTER):</div>
                         <div><strong>Cách 1 (1-Click PC):</strong> Chạy <code>tools/Xuat_Gacha_GFL2_VN.bat</code> (Read-Only, tự nhận diện máy chủ Bản VN / Haoplay / Darkwinter, không đọc mật khẩu) để tạo <code>my_gfl2_pulls.json</code> rồi kéo-thả vào đây.</div>
                         <div><strong>Cách 2 (Tracker):</strong> Hỗ trợ trực tiếp file <code>.json</code> từ <strong>Exilium Tracker</strong>, <strong>UIGF (v2–v4)</strong> hoặc dán JSON vào ô bên dưới.</div>
                         <div><strong>Cách 3 (Mobile / Không chạy script):</strong> Chuyển sang tab <strong>✍️ Nhập Nhanh Thủ Công</strong> ở ngay phía trên!</div>
@@ -6233,11 +6246,11 @@
         });
 
         squadSummaryBar.innerHTML = `
-            <div class="squad-stat-card power"><span class="squad-stat-lbl">⚡ TỔNG POWER</span><span class="squad-stat-val">${totPow.toLocaleString("vi-VN")}</span></div>
-            <div class="squad-stat-card"><span class="squad-stat-lbl">⚔️ TỔNG ATK</span><span class="squad-stat-val" style="color:#fb923c;">${totAtk.toLocaleString("vi-VN")}</span></div>
-            <div class="squad-stat-card"><span class="squad-stat-lbl">🛡️ TỔNG DEF</span><span class="squad-stat-val" style="color:#38bdf8;">${totDef.toLocaleString("vi-VN")}</span></div>
-            <div class="squad-stat-card"><span class="squad-stat-lbl">🔧 TỔNG TECH</span><span class="squad-stat-val" style="color:#34d399;">${totTech.toLocaleString("vi-VN")}</span></div>
-            <div class="squad-stat-card"><span class="squad-stat-lbl">👑 ĐỒNG BỘ · TỐI ƯU 4×4</span><span class="squad-stat-val" style="color:${(syncCnt || optCnt) ? "#fde047" : "#64748b"};">${syncCnt}/4 · <span style="color:${optCnt ? "#34d399" : "#64748b"};">★${optCnt}</span></span></div>
+            <div class="squad-stat-card power"><span class="squad-stat-lbl"><img class="ui-icon-img sm" src="assets/icons/ui/elmo_crest.webp" alt="" aria-hidden="true"> TỔNG POWER</span><span class="squad-stat-val">${totPow.toLocaleString("vi-VN")}</span></div>
+            <div class="squad-stat-card"><span class="squad-stat-lbl"><img class="ui-icon-img sm" src="assets/icons/ui/armory_target.webp" alt="" aria-hidden="true"> TỔNG ATK</span><span class="squad-stat-val" style="color:#fb923c;">${totAtk.toLocaleString("vi-VN")}</span></div>
+            <div class="squad-stat-card"><span class="squad-stat-lbl"><img class="ui-icon-img sm" src="assets/icons/ui/squad_shield.webp" alt="" aria-hidden="true"> TỔNG DEF</span><span class="squad-stat-val" style="color:#38bdf8;">${totDef.toLocaleString("vi-VN")}</span></div>
+            <div class="squad-stat-card"><span class="squad-stat-lbl">TECH</span><span class="squad-stat-val" style="color:#34d399;">${totTech.toLocaleString("vi-VN")}</span></div>
+            <div class="squad-stat-card"><span class="squad-stat-lbl">★ ĐỒNG BỘ · TỐI ƯU 4×4</span><span class="squad-stat-val" style="color:${(syncCnt || optCnt) ? "#fde047" : "#64748b"};">${syncCnt}/4 · <span style="color:${optCnt ? "#34d399" : "#64748b"};">★${optCnt}</span></span></div>
         `;
 
         squadSlotsGrid.innerHTML = squad.map((sl, i) => {
@@ -6284,7 +6297,7 @@
                 </div>
             ` : `
                 <div class="squad-weap-box" data-pick-weap="${i}" title="${d ? "Gắn vũ khí đã sở hữu cho ô này" : "Hãy chọn Nhân vật trước"}">
-                    <div class="squad-weap-thumb dark" style="color:#64748b; font-size:16px;">🔫</div>
+                    <div class="squad-weap-thumb dark" style="color:#64748b;"><img class="ui-icon-img lg" src="assets/icons/ui/armory_target.webp" alt="" aria-hidden="true" style="opacity:0.65;"></div>
                     <div class="squad-weap-info">
                         <div class="squad-weap-name" style="color:#94a3b8;">+ Gắn Vũ Khí</div>
                         <div class="squad-weap-meta">${d ? "Chọn từ Kho Vũ Khí đã quay" : "Chưa có nhân vật"}</div>
@@ -6308,7 +6321,7 @@
                 <div class="squad-slot ${st.sigSync ? "sig-sync" : (st.classSync ? "class-sync" : "")} ${oathRec ? "oathed" : ""}">
                     <div class="squad-slot-head">
                         <span>VỊ TRÍ #0${i + 1}</span>
-                        <span style="color:${st.power ? "#fde047" : "#64748b"}; font-weight:700;">⚡ ${st.power.toLocaleString("vi-VN")}</span>
+                        <span style="color:${st.power ? "#fde047" : "#64748b"}; font-weight:700;">PWR ${st.power.toLocaleString("vi-VN")}</span>
                     </div>
                     ${dollStageHtml}
                     ${syncStripHtml}
@@ -6321,8 +6334,8 @@
                         <div class="squad-mini-st">PWR<strong style="color:#fde047;">${st.power}</strong></div>
                     </div>
                     <div class="squad-slot-acts">
-                        <button type="button" class="g-mini-btn" data-pick-doll="${i}">👤 Doll</button>
-                        <button type="button" class="g-mini-btn" data-pick-weap="${i}" ${d ? "" : "disabled"}>🔫 Súng</button>
+                        <button type="button" class="g-mini-btn" data-pick-doll="${i}"><img class="ui-icon-img sm" src="assets/icons/icon_doll_selector.png" alt="" aria-hidden="true"> Doll</button>
+                        <button type="button" class="g-mini-btn" data-pick-weap="${i}" ${d ? "" : "disabled"}><img class="ui-icon-img sm" src="assets/icons/ui/armory_target.webp" alt="" aria-hidden="true"> Súng</button>
                         <button type="button" class="g-mini-btn" data-clear-slot="${i}" ${d || w ? "" : "disabled"}>✕ Gỡ</button>
                     </div>
                 </div>

@@ -7,18 +7,68 @@
 
     const ACH_STORAGE_KEY = "elmo_achievements_v1";
 
+    const ACH_UI_ICONS = {
+        trophy: "assets/icons/ui/trophy.webp",
+        armory: "assets/icons/ui/armory_target.webp",
+        gfl2: "assets/icons/factions/gfl2.webp",
+        gfl1: "assets/icons/factions/gfl1.webp",
+        fo4: "assets/icons/factions/fo4.webp",
+        fnv: "assets/icons/factions/fnv.webp",
+        multiverse: "assets/icons/ui/multiverse.webp",
+        gacha: "assets/icons/icon_targeted.png",
+        story: "assets/icons/ui/book.webp",
+        squad: "assets/icons/ui/squad_shield.webp",
+        secret: "assets/icons/ui/secret_doro.webp",
+        reward: "assets/icons/icon_piece.png",
+        radio: "assets/icons/ui/radio.webp",
+    };
+
+    function achIconImg(src, cls = "sm") {
+        return `<img class="ui-icon-img ${cls}" src="${src}" alt="" aria-hidden="true">`;
+    }
+
     const GROUPS = [
-        { id: "all", label: "Tất cả", icon: "🏆", accent: "#fbbf24" },
-        { id: "armory", label: "Kho Khí Tài", icon: "🔫", accent: "#ff6b2b" },
-        { id: "gfl", label: "GFL1 & GFL2", icon: "⚡", accent: "#38bdf8" },
-        { id: "fallout", label: "Fallout", icon: "☢️", accent: "#34d399" },
-        { id: "multiverse", label: "Đa Vũ Trụ", icon: "🌌", accent: "#22d3ee" },
-        { id: "gacha", label: "Thần Tài Gacha", icon: "🎁", accent: "#f59e0b" },
-        { id: "story", label: "Mọt Sách Elmo", icon: "📖", accent: "#c084fc" },
-        { id: "squad", label: "Đội Hình Squad", icon: "🛡️", accent: "#10b981" },
-        { id: "easter_egg", label: "Bí Mật & Easter Egg", icon: "🥚", accent: "#f59e0b" },
-        { id: "weapon_combo", label: "Combo Súng", icon: "🔫", accent: "#fb923c" },
+        { id: "all", label: "Tất cả", icon: ACH_UI_ICONS.trophy, accent: "#fbbf24" },
+        { id: "armory", label: "Kho Khí Tài", icon: ACH_UI_ICONS.armory, accent: "#ff6b2b" },
+        { id: "gfl", label: "GFL1 & GFL2", icon: ACH_UI_ICONS.gfl2, accent: "#38bdf8" },
+        { id: "fallout", label: "Fallout", icon: ACH_UI_ICONS.fo4, accent: "#34d399" },
+        { id: "multiverse", label: "Đa Vũ Trụ", icon: ACH_UI_ICONS.multiverse, accent: "#22d3ee" },
+        { id: "gacha", label: "Thần Tài Gacha", icon: ACH_UI_ICONS.gacha, accent: "#f59e0b" },
+        { id: "story", label: "Mọt Sách Elmo", icon: ACH_UI_ICONS.story, accent: "#c084fc" },
+        { id: "squad", label: "Đội Hình Squad", icon: ACH_UI_ICONS.squad, accent: "#10b981" },
+        { id: "easter_egg", label: "Bí Mật & Easter Egg", icon: ACH_UI_ICONS.secret, accent: "#f59e0b" },
+        { id: "weapon_combo", label: "Combo Súng", icon: ACH_UI_ICONS.gfl1, accent: "#fb923c" },
     ];
+
+    // 18 Ảnh nền nghệ thuật đặc trưng cho các thành tựu tiêu biểu (assets/ach_bg/*.webp, < 60KB/ảnh)
+    const ACH_BG_MAP = {
+        combo_01: "assets/ach_bg/ach_browning.webp",
+        fo_w_fo1: "assets/ach_bg/ach_fo1.webp",
+        fo_w_fo2: "assets/ach_bg/ach_fo2.webp",
+        fo_w_fo3: "assets/ach_bg/ach_fo3.webp",
+        fo_w_fnv: "assets/ach_bg/ach_fnv.webp",
+        combo_13: "assets/ach_bg/ach_fnv.webp",
+        mv_mgsv_uragan: "assets/ach_bg/ach_diamond_dogs.webp",
+        mv_mgsv_snake: "assets/ach_bg/ach_diamond_dogs.webp",
+        arm_chinalake: "assets/ach_bg/ach_chinalake.webp",
+        mv_psychopass: "assets/ach_bg/ach_dominator.webp",
+        mv_gits_mateba: "assets/ach_bg/ach_gits.webp",
+        mv_gits_seburo: "assets/ach_bg/ach_gits.webp",
+        mv_metro_all: "assets/ach_bg/ach_metro.webp",
+        combo_06: "assets/ach_bg/ach_ar_team.webp",
+        gfl_ar_team: "assets/ach_bg/ach_ar_team.webp",
+        gfl_404: "assets/ach_bg/ach_404.webp",
+        ee_21: "assets/ach_bg/ach_404.webp",
+        combo_05: "assets/ach_bg/ach_defy.webp",
+        gfl_defy: "assets/ach_bg/ach_defy.webp",
+        gfl_zucchero: "assets/ach_bg/ach_zucchero.webp",
+        ee_14: "assets/ach_bg/ach_zucchero.webp",
+        combo_04: "assets/ach_bg/ach_winter_war.webp",
+        combo_08: "assets/ach_bg/ach_german_pistols.webp",
+        combo_12: "assets/ach_bg/ach_antimateriel.webp",
+        ee_18: "assets/ach_bg/ach_antimateriel.webp",
+        sec_dorothy_1pct: "assets/ach_bg/ach_dorothy.webp",
+    };
 
     const DOROTHY_PROFILE = {
         name: "Dorothy",
@@ -102,7 +152,7 @@
         { num: 51, id: "mv_mgsv_uragan", group: "multiverse", title: "Chó Săn Kim Cương (Diamond Dogs)", desc: "Mở hồ sơ khẩu #057 Uragan-5 Shotgun Revolver (Metal Gear Solid V).", reward: { standard: 3, cores: 15 }, check: (t) => hasAny(t.viewedWeapons, [57]) },
         { num: 52, id: "mv_tlou", group: "multiverse", title: "Kẻ Sống Sót Giữa Nấm Cordyceps", desc: "Mở hồ sơ vũ khí #176 The Flamer Rifle (The Last of Us).", reward: { standard: 3, lunchbox: 1 }, check: (t) => hasAny(t.viewedWeapons, [176]) },
         { num: 53, id: "mv_rust", group: "multiverse", title: "Thợ Rèn Đồng Nát Đảo Hoang", desc: "Mở hồ sơ khẩu súng tự chế #025 The Scrap Revolver (Rust).", reward: { standard: 3, cores: 10 }, check: (t) => hasAny(t.viewedWeapons, [25]) },
-        { num: 54, id: "mv_filter_all", group: "multiverse", title: "Du Hành Gia 12 Vũ Trụ", desc: "Bấm lọc khám phá ít nhất 6 vũ trụ khác nhau trên thanh 🌌 Vũ trụ.", reward: { targeted: 3, standard: 3 }, check: (t) => t.filteredUniverses.length >= 6, prog: (t) => [Math.min(6, t.filteredUniverses.length), 6] },
+        { num: 54, id: "mv_filter_all", group: "multiverse", title: "Du Hành Gia 12 Vũ Trụ", desc: "Bấm lọc khám phá ít nhất 6 vũ trụ khác nhau trên thanh Vũ trụ.", reward: { targeted: 3, standard: 3 }, check: (t) => t.filteredUniverses.length >= 6, prog: (t) => [Math.min(6, t.filteredUniverses.length), 6] },
         { num: 55, id: "mv_sfx_5", group: "multiverse", title: "Thính Giác Liên Không Gian", desc: "Lắng nghe ít nhất 5 hiệu ứng âm thanh (SFX) vũ trụ khác nhau.", reward: { standard: 3, cores: 15 }, check: (t) => t.heardSfx.length >= 5, prog: (t) => [Math.min(5, t.heardSfx.length), 5] },
         { num: 56, id: "mv_all_6", group: "multiverse", title: "Chúa Tể Khe Nứt Đa Vũ Trụ", desc: "Mở hồ sơ súng thuộc đủ 6 vũ trụ Crossover (Psycho-Pass, GitS, Metro, MGS V, TLOU, Rust).", reward: { targeted: 10, lunchbox: 2 }, check: (t) => hasAll(t.viewedUniverses, ["psychopass", "gits", "metro", "mgsv", "tlou", "rust"]), prog: (t) => [countIn(t.viewedUniverses, ["psychopass", "gits", "metro", "mgsv", "tlou", "rust"]), 6] },
         { num: 57, id: "mv_gacha_xover", group: "multiverse", title: "Chiến Lợi Phẩm Dị Giới", desc: "Quay trúng ít nhất 1 khẩu vũ khí Crossover (Metro/MGS V/TLOU/Rust/GitS/Psycho-Pass) trong Gacha.", reward: { targeted: 5, cores: 25 }, check: (t, g) => g.ownedCrossoverWeapons >= 1 },
@@ -127,7 +177,7 @@
         // --- NHÓM 6: MỌT SÁCH TÀU ELMO — GUN FACT & CHÍNH TRUYỆN (13: #73 - #85) ---
         { num: 73, id: "st_read_1", group: "story", title: "Độc Giả Xưởng Súng Đầu Tiên", desc: "Mở đọc 1 tập Ngoại Truyện Elmo Gun Fact bất kỳ.", reward: { standard: 2 }, check: (t) => t.readGunFactEps.length >= 1, prog: (t) => [Math.min(1, t.readGunFactEps.length), 1] },
         { num: 74, id: "st_read_10", group: "story", title: "Mọt Sách Gun Fact (10 Tập)", desc: "Đọc ít nhất 10 tập Ngoại Truyện Elmo Gun Fact khác nhau.", reward: { targeted: 4, cores: 20 }, check: (t) => t.readGunFactEps.length >= 10, prog: (t) => [Math.min(10, t.readGunFactEps.length), 10] },
-        { num: 75, id: "st_season_1", group: "story", title: "Chốt Sổ Mùa 1 (12 Tập MO2)", desc: "Đọc trọn bộ 12 tập Mùa 1 (ep_01 – ep_12).", reward: { targeted: 5, standard: 5 }, check: (t) => hasRangeEps(t.readGunFactEps, 1, 12), prog: (t) => [countRangeEps(t.readGunFactEps, 1, 12), 12] },
+        { num: 75, id: "st_season_1", group: "story", title: "Chốt Sổ Mùa 1 (12 Tập)", desc: "Đọc trọn bộ 12 tập Mùa 1 (ep_01 – ep_12).", reward: { targeted: 5, standard: 5 }, check: (t) => hasRangeEps(t.readGunFactEps, 1, 12), prog: (t) => [countRangeEps(t.readGunFactEps, 1, 12), 12] },
         { num: 76, id: "st_season_2", group: "story", title: "Chốt Sổ Mùa 2 (10 Tập)", desc: "Đọc trọn bộ 10 tập Mùa 2 (ep_13 – ep_22).", reward: { targeted: 5, standard: 5 }, check: (t) => hasRangeEps(t.readGunFactEps, 13, 22), prog: (t) => [countRangeEps(t.readGunFactEps, 13, 22), 10] },
         { num: 77, id: "st_season_3", group: "story", title: "Chốt Sổ Mùa 3 (8 Tập)", desc: "Đọc trọn bộ 8 tập Mùa 3 (ep_23 – ep_30).", reward: { targeted: 5, lunchbox: 2 }, check: (t) => hasRangeEps(t.readGunFactEps, 23, 30), prog: (t) => [countRangeEps(t.readGunFactEps, 23, 30), 8] },
         { num: 78, id: "st_season_4", group: "story", title: "Chốt Sổ Mùa 4 (6 Tập)", desc: "Đọc trọn bộ 6 tập Mùa 4 (ep_31 – ep_36).", reward: { targeted: 5, cores: 25 }, check: (t) => hasRangeEps(t.readGunFactEps, 31, 36), prog: (t) => [countRangeEps(t.readGunFactEps, 31, 36), 6] },
@@ -224,8 +274,8 @@
         { num: 156, id: "ee_56", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Nhà Phê Bình Điện Ảnh Elmo (3/8)", hint: "Tình cờ bắt gặp nhiều phân cảnh đặc biệt sống động diễn ra ngay trên màn hình.", desc: "Kích hoạt và chiêm ngưỡng ít nhất 3 trong 8 Special Cutscenes độc quyền trên trang!", reward: { targeted: 2, cores: 15 }, check: (t) => (t.cutscenesSeen || []).length >= 3, prog: (t) => [Math.min(3, (t.cutscenesSeen || []).length), 3] },
         { num: 157, id: "ee_57", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Đạo Diễn Special Cutscenes (5/8)", hint: "Chứng kiến gần trọn bộ các phân cảnh tương tác bất ngờ ẩn giấu khắp trang web.", desc: "Kích hoạt ít nhất 5 trong 8 Special Cutscenes trên Elmo Armory!", reward: { targeted: 4, cores: 20 }, check: (t) => (t.cutscenesSeen || []).length >= 5, prog: (t) => [Math.min(5, (t.cutscenesSeen || []).length), 5] },
         { num: 158, id: "ee_58", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Chuyên Gia Giải Mã Mật Ngữ", hint: "Giải mã liên tiếp nhiều mật ngữ bí mật khác nhau giấu trong ô tìm kiếm.", desc: "Kích hoạt ít nhất 4 từ khóa bí mật khác nhau trong ô tìm kiếm Kho Khí Tài.", reward: { targeted: 3, cores: 15 }, check: (t) => t.secretKeywords.length >= 4, prog: (t) => [Math.min(4, t.secretKeywords.length), 4] },
-        { num: 159, id: "ee_59", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Thợ Săn Trứng Phục Sinh (20/70)", hint: "Kiên trì săn lùng và mở khóa thật nhiều bí mật ẩn giấu trên khắp chiến xa Elmo.", desc: "Mở khóa thành công 20 thành tựu thuộc nhóm 🥚 Bí Mật & Easter Egg!", reward: { targeted: 5, lunchbox: 2 }, check: () => countUnlockedEasterEggs(["ee_59", "ee_60"]) >= 20, prog: () => [Math.min(20, countUnlockedEasterEggs(["ee_59", "ee_60"])), 20] },
-        { num: 160, id: "ee_60", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "👑 Bậc Thầy Bí Mật & Easter Egg (40/70)", hint: "Chinh phục phần lớn mọi bí mật và trứng phục sinh để chứng minh đẳng cấp Chỉ huy huyền thoại.", desc: "Mở khóa ít nhất 40 / 70 thành tựu trong nhóm 🥚 Bí Mật & Easter Egg — Thưởng cực khủng!", reward: { targeted: 10, rings: 1 }, check: () => countUnlockedEasterEggs(["ee_60"]) >= 40, prog: () => [Math.min(40, countUnlockedEasterEggs(["ee_60"])), 40] },
+        { num: 159, id: "ee_59", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "Thợ Săn Trứng Phục Sinh (20/70)", hint: "Kiên trì săn lùng và mở khóa thật nhiều bí mật ẩn giấu trên khắp chiến xa Elmo.", desc: "Mở khóa thành công 20 thành tựu thuộc nhóm Bí Mật & Easter Egg!", reward: { targeted: 5, lunchbox: 2 }, check: () => countUnlockedEasterEggs(["ee_59", "ee_60"]) >= 20, prog: () => [Math.min(20, countUnlockedEasterEggs(["ee_59", "ee_60"])), 20] },
+        { num: 160, id: "ee_60", group: "easter_egg", subgroup: "Nhóm D · Truyện, Pip-Radio & Lore", hidden: true, title: "👑 Bậc Thầy Bí Mật & Easter Egg (40/70)", hint: "Chinh phục phần lớn mọi bí mật và trứng phục sinh để chứng minh đẳng cấp Chỉ huy huyền thoại.", desc: "Mở khóa ít nhất 40 / 70 thành tựu trong nhóm Bí Mật & Easter Egg — Thưởng cực khủng!", reward: { targeted: 10, rings: 1 }, check: () => countUnlockedEasterEggs(["ee_60"]) >= 40, prog: () => [Math.min(40, countUnlockedEasterEggs(["ee_60"])), 40] },
 
         // =====================================================================
         // --- NHÓM 10: 🔫 COMBO SÚNG (15 THÀNH TỰU BỘ SƯU TẬP: combo_01 -> combo_15) ---
@@ -247,6 +297,9 @@
         { num: 174, id: "combo_14", group: "weapon_combo", title: "Đại Gia Đình Nhà Mossberg", desc: "Sưu tập trọn 4 đời shotgun bơm trứ danh nhà Mossberg: Mossberg 500 (#44) + Maverick 88 (#51) + Bryson 800 (#320) + Bryson 890 (#321).", reward: { targeted: 3, cores: 15 }, check: (t, g) => hasComboSet(t, g, [44, 51, 320, 321]), prog: (t, g) => progComboSet(t, g, [44, 51, 320, 321]) },
         { num: 175, id: "combo_15", group: "weapon_combo", title: "Bảo Tàng Kỳ Quan Ngược", desc: "Hoàn thành bộ ba kỳ dị nhất Kho Elmo: MBA Gyrojet Mark I (#288) + Hi-Point JXP 10 (#119) + The Scrap Revolver (#25).", reward: { targeted: 3, lunchbox: 1 }, check: (t, g) => hasComboSet(t, g, [288, 119, 25]), prog: (t, g) => progComboSet(t, g, [288, 119, 25]) },
     ];
+    ACH_DEFS.forEach((a) => {
+        if (ACH_BG_MAP[a.id]) a.bg_image = ACH_BG_MAP[a.id];
+    });
 
     function getLoadoutFavSet() {
         try {
@@ -633,34 +686,59 @@
         .ach-fbtn {
             border: 1px solid rgba(64, 88, 118, 0.60); background: #0b121e; color: #cbd5e1;
             padding: 5px 10px; border-radius: 7px; font-family: "Chakra Petch", var(--font-ui), sans-serif;
-            font-size: 12px; font-weight: 700; cursor: pointer; transition: transform 0.14s ease, border-color 0.14s ease, opacity 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+            font-size: 12px; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 5px;
+            transition: transform 0.14s ease, border-color 0.14s ease, opacity 0.14s ease, background-color 0.14s ease, color 0.14s ease;
         }
         .ach-fbtn:hover { border-color: #fbbf24; color: #fff; }
         .ach-fbtn.active { border-color: #fbbf24; background: rgba(251, 191, 36, 0.18); color: #fef08a; }
         .ach-scroll {
-            flex: 1; overflow-y: auto; padding: 14px 18px 20px;
-            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: start;
+            flex: 1; min-height: 0; overflow-y: auto; padding: 14px 18px 20px;
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: max-content; gap: 10px; align-content: start;
         }
         @media (max-width: 760px) { .ach-scroll { grid-template-columns: 1fr; } }
         .ach-card {
+            position: relative; min-height: 104px;
             background: rgba(13, 20, 32, 0.92); border: 1px solid rgba(56, 78, 106, 0.52);
             border-left: 4px solid var(--g-accent, #64748b); border-radius: 10px;
             padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;
         }
         .ach-card.unlocked { border-color: rgba(251, 191, 36, 0.55); background: linear-gradient(135deg, rgba(36, 26, 12, 0.82), rgba(13, 20, 32, 0.94)); }
+        .ach-card.has-bg {
+            background-image:
+                linear-gradient(90deg, rgba(11, 16, 24, 0.96) 0%, rgba(11, 16, 24, 0.72) 55%, rgba(11, 16, 24, 0.45) 100%),
+                var(--ach-bg);
+            background-size: cover;
+            background-position: right center;
+        }
+        .ach-card.has-bg.unlocked {
+            background-image:
+                linear-gradient(90deg, rgba(24, 18, 10, 0.94) 0%, rgba(14, 19, 28, 0.68) 55%, rgba(11, 16, 24, 0.36) 100%),
+                var(--ach-bg);
+        }
+        .ach-card.has-bg.secret-blur {
+            background-image:
+                linear-gradient(90deg, rgba(11, 16, 24, 0.97) 0%, rgba(11, 16, 24, 0.88) 58%, rgba(11, 16, 24, 0.78) 100%),
+                var(--ach-bg);
+        }
+        .ach-card.has-bg .ach-title,
+        .ach-card.has-bg .ach-desc {
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.88);
+        }
         .ach-card.claimable { border-color: #fbbf24; box-shadow: 0 0 18px rgba(251, 191, 36, 0.24); }
-        .ach-card.locked { opacity: 0.78; }
+        .ach-card.locked { opacity: 0.84; }
         .ach-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-        .ach-num { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--g-accent, #94a3b8); }
+        .ach-num { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--g-accent, #94a3b8); display: inline-flex; align-items: center; gap: 5px; }
         .ach-title { font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 14.5px; font-weight: 700; color: #f8fafc; line-height: 1.25; }
         .ach-desc { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin: 0; }
-        .ach-card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; margin-top: auto; padding-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
-        .ach-rew-pill { font-family: var(--font-mono); font-size: 10.5px; color: #fde68a; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); padding: 2px 7px; border-radius: 5px; }
-        .ach-prog-txt { font-family: var(--font-mono); font-size: 10.5px; color: #94a3b8; }
+        .ach-card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; margin-top: auto; padding-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .ach-rew-pill { font-family: var(--font-mono); font-size: 10.5px; color: #fde68a; background: rgba(18, 14, 8, 0.72); border: 1px solid rgba(245, 158, 11, 0.42); padding: 2px 7px; border-radius: 5px; display: inline-flex; align-items: center; gap: 5px; }
+        .ach-prog-txt { font-family: var(--font-mono); font-size: 10.5px; color: #cbd5e1; }
         .ach-claim-btn {
             border: 1px solid #fde047; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #090d14;
             padding: 4px 11px; border-radius: 6px; font-family: "Chakra Petch", var(--font-ui), sans-serif;
             font-size: 12px; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 5px;
         }
         .ach-claim-btn:hover { filter: brightness(1.1); }
         .ach-done-badge { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: #34d399; }
@@ -833,7 +911,7 @@
             btn.id = "btnOpenAchievements";
             btn.className = "ach-nav-btn";
             btn.title = `Mở Bảng ${ACH_DEFS.length} Thành Tựu Đa Vũ Trụ & Easter Egg`;
-            btn.innerHTML = `🏆 Thành Tựu <span class="tab-pill" id="achNavCount">0/${ACH_DEFS.length}</span><span class="ach-red-dot" id="achRedDot" aria-label="Có thưởng chưa nhận"></span>`;
+            btn.innerHTML = `${achIconImg(ACH_UI_ICONS.trophy, "md")} Thành Tựu <span class="tab-pill" id="achNavCount">0/${ACH_DEFS.length}</span><span class="ach-red-dot" id="achRedDot" aria-label="Có thưởng chưa nhận"></span>`;
             btn.addEventListener("click", openAchievementModal);
             statsHost.appendChild(btn);
             statsHost.classList.add("has-ach-btn");
@@ -864,11 +942,11 @@
                 <div class="ach-dialog">
                     <div class="ach-head">
                         <div>
-                            <h3 style="margin:0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:20px; color:#fff;">🏆 THÀNH TỰU</h3>
+                            <h3 style="margin:0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:20px; color:#fff; display:inline-flex; align-items:center; gap:8px;">${achIconImg(ACH_UI_ICONS.trophy, "lg")} THÀNH TỰU</h3>
                         </div>
                         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                             <button type="button" class="ach-theater-btn" id="btnToggleCutsceneTheater" title="Mở Rạp Cutscene để xem lại mọi cảnh đặc biệt đã mở khóa">🎬 Rạp Cutscene (0/8)</button>
-                            <button type="button" class="g-btn claim-260" id="btnClaimAllAch" style="display:none;">🎁 Nhận Tất Cả Phần Thưởng</button>
+                            <button type="button" class="g-btn claim-260" id="btnClaimAllAch" style="display:none; align-items:center; gap:6px;">${achIconImg(ACH_UI_ICONS.reward, "sm")} Nhận Tất Cả Phần Thưởng</button>
                             <button type="button" class="icon-btn close-btn" id="closeAchModalBtn">&times;</button>
                         </div>
                     </div>
@@ -881,7 +959,7 @@
                         <div class="ach-group-row" id="achGroupFilters"></div>
                         <div class="ach-status-row" id="achStatusFilters">
                             <button type="button" class="ach-fbtn active" data-ach-status="all">Tất cả</button>
-                            <button type="button" class="ach-fbtn" data-ach-status="claimable">🎁 Chưa nhận thưởng</button>
+                            <button type="button" class="ach-fbtn" data-ach-status="claimable">${achIconImg(ACH_UI_ICONS.reward, "sm")} Chưa nhận thưởng</button>
                             <button type="button" class="ach-fbtn" data-ach-status="unlocked">✓ Đã đạt</button>
                             <button type="button" class="ach-fbtn" data-ach-status="locked">🔒 Chưa đạt</button>
                             <input type="text" id="achSearchInput" class="search-input" style="max-width:220px; padding:4px 9px; margin-left:auto; font-size:12px;" placeholder="Tìm tên thành tựu...">
@@ -973,11 +1051,11 @@
         const card = document.createElement("div");
         card.className = `ach-toast-card ${ach.num === 100 ? "miracle" : ""}`;
         card.innerHTML = `
-            <div class="ach-toast-ico">${ach.num === 100 ? "✨" : gMeta.icon}</div>
+            <div class="ach-toast-ico">${ach.num === 100 ? achIconImg(ACH_UI_ICONS.secret, "lg") : achIconImg(gMeta.icon, "lg")}</div>
             <div style="min-width:0; flex:1;">
-                <div class="ach-toast-kicker">🏆 MỞ KHÓA THÀNH TỰU #${String(ach.num).padStart(3, "0")} · ${esc(gMeta.label)}</div>
+                <div class="ach-toast-kicker">MỞ KHÓA THÀNH TỰU #${String(ach.num).padStart(3, "0")} · ${esc(gMeta.label)}</div>
                 <div class="ach-toast-title">${esc(ach.title)}</div>
-                <div class="ach-toast-rew">🎁 ${esc(formatRewardText(ach.reward))} — Bấm để nhận!</div>
+                <div class="ach-toast-rew">${esc(formatRewardText(ach.reward))} — Bấm để nhận!</div>
             </div>
         `;
         card.addEventListener("click", () => {
@@ -1111,7 +1189,7 @@
         if (uncEl) uncEl.textContent = `Chưa nhận thưởng: ${unclaimedCnt}`;
         if (claimAllBtn) {
             claimAllBtn.style.display = (!achTheaterMode && unclaimedCnt > 0) ? "inline-flex" : "none";
-            claimAllBtn.textContent = `🎁 Nhận Tất Cả Phần Thưởng (${unclaimedCnt})`;
+            claimAllBtn.innerHTML = `${achIconImg(ACH_UI_ICONS.reward, "sm")} Nhận Tất Cả Phần Thưởng (${unclaimedCnt})`;
         }
 
         // Đồng bộ nút 🎬 Rạp Cutscene (X/8) & chế độ hiển thị Rạp
@@ -1171,7 +1249,7 @@
             grpHost.innerHTML = GROUPS.map((g) => {
                 const sub = g.id === "all" ? ACH_DEFS : ACH_DEFS.filter((a) => a.group === g.id);
                 const done = sub.filter((a) => Boolean(achState.unlocked[a.id])).length;
-                return `<button type="button" class="ach-fbtn ${activeAchGroup === g.id ? "active" : ""}" data-ach-grp="${g.id}">${g.icon} ${esc(g.label)} (${done}/${sub.length})</button>`;
+                return `<button type="button" class="ach-fbtn ${activeAchGroup === g.id ? "active" : ""}" data-ach-grp="${g.id}">${achIconImg(g.icon, "sm")} <span>${esc(g.label)} (${done}/${sub.length})</span></button>`;
             }).join("");
             grpHost.querySelectorAll("[data-ach-grp]").forEach((btn) => {
                 btn.addEventListener("click", () => {
@@ -1227,23 +1305,27 @@
 
             let actionHtml = `<span class="ach-prog-txt">🔒 Chưa đạt</span>`;
             if (isUnl && !isClm) {
-                actionHtml = `<button type="button" class="ach-claim-btn" data-claim-ach="${esc(a.id)}">🎁 Nhận Thưởng</button>`;
+                actionHtml = `<button type="button" class="ach-claim-btn" data-claim-ach="${esc(a.id)}">${achIconImg(ACH_UI_ICONS.reward, "sm")} Nhận Thưởng</button>`;
             } else if (isUnl && isClm) {
                 actionHtml = `<span class="ach-done-badge">✓ Đã nhận (${esc(achState.unlocked[a.id])})</span>`;
             }
 
+            const hasBg = Boolean(a.bg_image);
+            const bgClass = hasBg ? (isSecretLocked ? " has-bg secret-blur" : " has-bg") : "";
+            const bgStyle = hasBg ? `; --ach-bg:url('${esc(a.bg_image)}')` : "";
+
             return `
-                <div class="ach-card ${isUnl ? (isClm ? "unlocked" : "unlocked claimable") : "locked"}" style="--g-accent:${gMeta.accent}">
+                <div class="ach-card ${isUnl ? (isClm ? "unlocked" : "unlocked claimable") : "locked"}${bgClass}" style="--g-accent:${gMeta.accent}${bgStyle}">
                     <div class="ach-card-top">
                         <div>
-                            <div class="ach-num">#${String(a.num).padStart(3, "0")} · ${gMeta.icon} ${esc(badgeLabel)}</div>
+                            <div class="ach-num">#${String(a.num).padStart(3, "0")} · ${achIconImg(gMeta.icon, "sm")} ${esc(badgeLabel)}</div>
                             <div class="ach-title">${esc(titleTxt)}</div>
                         </div>
                         ${progHtml}
                     </div>
                     <p class="ach-desc">${esc(descTxt)}</p>
                     <div class="ach-card-foot">
-                        <span class="ach-rew-pill">🎁 ${esc(formatRewardText(a.reward))}</span>
+                        <span class="ach-rew-pill">${achIconImg(ACH_UI_ICONS.reward, "sm")} ${esc(formatRewardText(a.reward))}</span>
                         ${actionHtml}
                     </div>
                 </div>
@@ -1575,12 +1657,12 @@
                     innerHtml = `
                         <div class="easter-card bigiron">
                             <button type="button" class="easter-close-x" title="Đóng">&times;</button>
-                            <div class="easter-kicker">📻 RADIO NEW VEGAS // MOJAVE EXPRESS</div>
-                            <h4 class="easter-title">🤠 BIG IRON ON HIS HIP</h4>
+                            <div class="easter-kicker">${achIconImg(ACH_UI_ICONS.fnv, "sm")} RADIO NEW VEGAS // MOJAVE EXPRESS</div>
+                            <h4 class="easter-title">${achIconImg(ACH_UI_ICONS.fnv, "md")} BIG IRON ON HIS HIP</h4>
                             <p class="easter-quote"><em>"To the town of Agua Fria rode a stranger one fine day..."</em> — Nhạc cao bồi vang lên khắp kho súng Elmo! Mở nhanh 2 khẩu lục ổ quay huyền thoại của Mojave:</p>
                             <div class="easter-actions">
-                                <button type="button" class="easter-act-btn" data-easter-wid="194">🔫 #194 Colt SAA "Peacemaker"</button>
-                                <button type="button" class="easter-act-btn" data-easter-wid="199">🔫 #199 Ranger Sequoia</button>
+                                <button type="button" class="easter-act-btn" data-easter-wid="194">${achIconImg(ACH_UI_ICONS.armory, "sm")} #194 Colt SAA "Peacemaker"</button>
+                                <button type="button" class="easter-act-btn" data-easter-wid="199">${achIconImg(ACH_UI_ICONS.armory, "sm")} #199 Ranger Sequoia</button>
                             </div>
                         </div>
                     `;
