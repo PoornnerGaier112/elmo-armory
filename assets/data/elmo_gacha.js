@@ -5272,21 +5272,122 @@
     const REAL_STD_WEAP_NAMES = new Set([
         "golden melody", "planeta", "optical illusion", "mezzaluna", "samosek", "heart seeker", "svarog", "heschel",
     ]);
-    const SAMPLE_REAL_GACHA_JSON = {
-        schema: "elmo_real_gacha_v1",
-        source: "GFL2: Exilium (Dữ liệu mẫu Exilium Tracker)",
-        uid: "ELMO-SAMPLE-001",
-        exported_at: "2026-12-02 12:00:00",
-        total_pulls: 318,
-        pulls: [
-            { time: "2026-09-12 20:14:05", banner_type: "character", banner_name: "Targeted Procurement — Suomi", name: "Suomi", rarity: 5, pity: 62, won_rateup: true, guaranteed: false },
-            { time: "2026-10-03 21:08:44", banner_type: "weapon", banner_name: "Military Upgrade — Unspoken Calling", name: "Unspoken Calling", rarity: 5, pity: 54, won_rateup: true, guaranteed: false },
-            { time: "2026-10-28 19:45:19", banner_type: "character", banner_name: "Targeted Procurement — Makiatto", name: "Peritya", rarity: 5, pity: 68, won_rateup: false, guaranteed: false },
-            { time: "2026-10-29 08:12:33", banner_type: "character", banner_name: "Targeted Procurement — Makiatto", name: "Makiatto", rarity: 5, pity: 17, won_rateup: true, guaranteed: true },
-            { time: "2026-11-19 22:30:11", banner_type: "character", banner_name: "Targeted Procurement — Klukai", name: "Klukai", rarity: 5, pity: 64, won_rateup: true, guaranteed: false },
-            { time: "2026-11-20 09:05:52", banner_type: "weapon", banner_name: "Military Upgrade — Skylla", name: "Skylla", rarity: 5, pity: 53, won_rateup: true, guaranteed: false },
-        ],
+    // V3.9c: 5 Kịch Bản Roll Mẫu cho Tab ⚔️ Đọ Nhân Phẩm
+    const CLASH_SAMPLE_SCENARIOS = {
+        f2p_std: {
+            label: "⚖️ F2P Tiêu Chuẩn (318 lượt · 6★ · TB 53.0)",
+            data: {
+                schema: "elmo_real_gacha_v1",
+                source: "Mẫu #1 — F2P Tiêu Chuẩn (318 lượt)",
+                uid: "ELMO-F2P-001",
+                exported_at: "2026-12-09 12:00:00",
+                total_pulls: 318,
+                pulls: [
+                    { time: "2026-09-12 20:14:05", banner_type: "character", banner_name: "Targeted — Suomi", name: "Suomi", rarity: 5, pity: 62, won_rateup: true, guaranteed: false },
+                    { time: "2026-10-03 21:08:44", banner_type: "weapon", banner_name: "Arsenal — Unspoken Calling", name: "Unspoken Calling", rarity: 5, pity: 54, won_rateup: true, guaranteed: false },
+                    { time: "2026-10-28 19:45:19", banner_type: "character", banner_name: "Targeted — Makiatto", name: "Peritya", rarity: 5, pity: 68, won_rateup: false, guaranteed: false },
+                    { time: "2026-10-29 08:12:33", banner_type: "character", banner_name: "Targeted — Makiatto", name: "Makiatto", rarity: 5, pity: 17, won_rateup: true, guaranteed: true },
+                    { time: "2026-11-19 22:30:11", banner_type: "character", banner_name: "Targeted — Klukai", name: "Klukai", rarity: 5, pity: 64, won_rateup: true, guaranteed: false },
+                    { time: "2026-11-20 09:05:52", banner_type: "weapon", banner_name: "Arsenal — Skylla", name: "Skylla", rarity: 5, pity: 53, won_rateup: true, guaranteed: false },
+                ],
+            },
+        },
+        sunborn_child: {
+            label: "😇 Con Cưng Sunborn (Top 1% · 160 lượt · Pity 1!)",
+            data: {
+                schema: "elmo_real_gacha_v1",
+                source: "Mẫu #2 — 😇 Con Cưng Sunborn (Top 1%)",
+                uid: "ELMO-SUNBORN-777",
+                exported_at: "2026-12-09 12:00:00",
+                total_pulls: 160,
+                pulls: [
+                    { time: "2026-10-01 09:00:01", banner_type: "character", banner_name: "Targeted — Klukai", name: "Klukai", rarity: 5, pity: 1, won_rateup: true, guaranteed: false },
+                    { time: "2026-10-01 09:02:14", banner_type: "weapon", banner_name: "Arsenal — Skylla", name: "Skylla", rarity: 5, pity: 14, won_rateup: true, guaranteed: false },
+                    { time: "2026-10-18 20:11:30", banner_type: "character", banner_name: "Targeted — Makiatto", name: "Makiatto", rarity: 5, pity: 29, won_rateup: true, guaranteed: false },
+                    { time: "2026-11-02 18:45:09", banner_type: "character", banner_name: "Targeted — Springfield", name: "Springfield", rarity: 5, pity: 18, won_rateup: true, guaranteed: false },
+                    { time: "2026-11-12 21:20:44", banner_type: "character", banner_name: "Targeted — Yoohee", name: "Yoohee", rarity: 5, pity: 36, won_rateup: true, guaranteed: false },
+                    { time: "2026-11-24 11:05:19", banner_type: "weapon", banner_name: "Arsenal — Sparkling", name: "Sparkling", rarity: 5, pity: 24, won_rateup: true, guaranteed: false },
+                    { time: "2026-12-04 23:10:02", banner_type: "character", banner_name: "Targeted — OTs-14s", name: "OTs-14s", rarity: 5, pity: 38, won_rateup: true, guaranteed: false },
+                ],
+            },
+        },
+        whale_v6r6: {
+            label: "🐋 Cá Voi V6R6 (1.250 lượt · 24★ · TB ~52.1)",
+            data: {
+                schema: "elmo_real_gacha_v1",
+                source: "Mẫu #3 — 🐋 Cá Voi V6R6 (1.250 lượt)",
+                uid: "ELMO-WHALE-V6R6",
+                exported_at: "2026-12-09 12:00:00",
+                total_pulls: 1250,
+                pulls: [
+                    { time: "2026-08-01 10:00:00", banner_type: "character", banner_name: "Targeted — Klukai", name: "Klukai", rarity: 5, pity: 64, won_rateup: true, guaranteed: false },
+                    { time: "2026-08-01 10:04:00", banner_type: "character", banner_name: "Targeted — Klukai", name: "Qiongjiu", rarity: 5, pity: 68, won_rateup: false, guaranteed: false },
+                    { time: "2026-08-01 10:08:00", banner_type: "character", banner_name: "Targeted — Klukai", name: "Klukai", rarity: 5, pity: 59, won_rateup: true, guaranteed: true },
+                    { time: "2026-08-01 10:12:00", banner_type: "character", banner_name: "Targeted — Klukai", name: "Klukai", rarity: 5, pity: 24, won_rateup: true, guaranteed: false },
+                    { time: "2026-08-01 10:15:00", banner_type: "character", banner_name: "Targeted — Klukai", name: "Tololo", rarity: 5, pity: 66, won_rateup: false, guaranteed: false },
+                    { time: "2026-08-01 10:19:00", banner_type: "character", banner_name: "Targeted — Klukai", name: "Klukai", rarity: 5, pity: 61, won_rateup: true, guaranteed: true },
+                    { time: "2026-08-01 10:22:00", banner_type: "character", banner_name: "Targeted — Klukai", name: "Klukai", rarity: 5, pity: 42, won_rateup: true, guaranteed: false },
+                    { time: "2026-08-01 10:26:00", banner_type: "character", banner_name: "Targeted — Klukai", name: "Klukai", rarity: 5, pity: 63, won_rateup: true, guaranteed: false },
+                    { time: "2026-08-01 10:30:00", banner_type: "character", banner_name: "Targeted — Klukai", name: "Peritya", rarity: 5, pity: 70, won_rateup: false, guaranteed: false },
+                    { time: "2026-08-01 10:35:00", banner_type: "character", banner_name: "Targeted — Klukai", name: "Klukai", rarity: 5, pity: 18, won_rateup: true, guaranteed: true },
+                    { time: "2026-08-01 10:40:00", banner_type: "weapon", banner_name: "Arsenal — Skylla", name: "Skylla", rarity: 5, pity: 56, won_rateup: true, guaranteed: false },
+                    { time: "2026-08-01 10:44:00", banner_type: "weapon", banner_name: "Arsenal — Skylla", name: "Skylla", rarity: 5, pity: 48, won_rateup: true, guaranteed: false },
+                    { time: "2026-08-01 10:48:00", banner_type: "weapon", banner_name: "Arsenal — Skylla", name: "Planeta", rarity: 5, pity: 61, won_rateup: false, guaranteed: false },
+                    { time: "2026-08-01 10:52:00", banner_type: "weapon", banner_name: "Arsenal — Skylla", name: "Skylla", rarity: 5, pity: 31, won_rateup: true, guaranteed: true },
+                    { time: "2026-08-01 10:56:00", banner_type: "weapon", banner_name: "Arsenal — Skylla", name: "Skylla", rarity: 5, pity: 58, won_rateup: true, guaranteed: false },
+                    { time: "2026-08-01 11:00:00", banner_type: "weapon", banner_name: "Arsenal — Skylla", name: "Skylla", rarity: 5, pity: 45, won_rateup: true, guaranteed: false },
+                    { time: "2026-08-01 11:04:00", banner_type: "weapon", banner_name: "Arsenal — Skylla", name: "Skylla", rarity: 5, pity: 59, won_rateup: true, guaranteed: false },
+                    { time: "2026-10-15 19:00:00", banner_type: "character", banner_name: "Targeted — Springfield", name: "Springfield", rarity: 5, pity: 62, won_rateup: true, guaranteed: false },
+                    { time: "2026-10-15 19:05:00", banner_type: "character", banner_name: "Targeted — Springfield", name: "Vepley", rarity: 5, pity: 67, won_rateup: false, guaranteed: false },
+                    { time: "2026-10-15 19:10:00", banner_type: "character", banner_name: "Targeted — Springfield", name: "Springfield", rarity: 5, pity: 55, won_rateup: true, guaranteed: true },
+                    { time: "2026-11-10 21:00:00", banner_type: "character", banner_name: "Targeted — Leva", name: "Leva", rarity: 5, pity: 33, won_rateup: true, guaranteed: false },
+                    { time: "2026-11-10 21:05:00", banner_type: "character", banner_name: "Targeted — Leva", name: "Sabrina", rarity: 5, pity: 65, won_rateup: false, guaranteed: false },
+                    { time: "2026-11-10 21:10:00", banner_type: "character", banner_name: "Targeted — Leva", name: "Leva", rarity: 5, pity: 21, won_rateup: true, guaranteed: true },
+                    { time: "2026-11-10 21:15:00", banner_type: "weapon", banner_name: "Arsenal — Radiant", name: "Golden Melody", rarity: 5, pity: 54, won_rateup: false, guaranteed: false },
+                ],
+            },
+        },
+        offrate_king: {
+            label: "💀 Chúa Lệch Rate (Top 98% · 365 lượt · 0/4 50/50)",
+            data: {
+                schema: "elmo_real_gacha_v1",
+                source: "Mẫu #4 — 💀 Chúa Lệch Rate (Top 98%)",
+                uid: "ELMO-CURSED-000",
+                exported_at: "2026-12-09 12:00:00",
+                total_pulls: 365,
+                pulls: [
+                    { time: "2026-09-05 22:10:00", banner_type: "character", banner_name: "Targeted — Makiatto", name: "Vepley", rarity: 5, pity: 76, won_rateup: false, guaranteed: false },
+                    { time: "2026-10-02 23:01:00", banner_type: "character", banner_name: "Targeted — Klukai", name: "Peritya", rarity: 5, pity: 71, won_rateup: false, guaranteed: false },
+                    { time: "2026-11-01 21:40:00", banner_type: "character", banner_name: "Targeted — Springfield", name: "Sabrina", rarity: 5, pity: 74, won_rateup: false, guaranteed: false },
+                    { time: "2026-11-28 20:15:00", banner_type: "character", banner_name: "Targeted — OTs-14s", name: "Vepley", rarity: 5, pity: 72, won_rateup: false, guaranteed: false },
+                    { time: "2026-12-05 19:50:00", banner_type: "weapon", banner_name: "Arsenal — Skylla", name: "Optical Illusion", rarity: 5, pity: 72, won_rateup: false, guaranteed: false },
+                ],
+            },
+        },
+        weapon_lord: {
+            label: "⚡ Dân Chơi Hệ Vũ Khí (420 lượt · 75/25 100%!)",
+            data: {
+                schema: "elmo_real_gacha_v1",
+                source: "Mẫu #5 — ⚡ Dân Chơi Hệ Vũ Khí (420 lượt)",
+                uid: "ELMO-ARSENAL-75",
+                exported_at: "2026-12-09 12:00:00",
+                total_pulls: 420,
+                pulls: [
+                    { time: "2026-09-14 19:00:00", banner_type: "character", banner_name: "Targeted — Klukai", name: "Peritya", rarity: 5, pity: 72, won_rateup: false, guaranteed: false },
+                    { time: "2026-09-15 08:15:00", banner_type: "character", banner_name: "Targeted — Klukai", name: "Klukai", rarity: 5, pity: 68, won_rateup: true, guaranteed: true },
+                    { time: "2026-10-20 20:00:00", banner_type: "character", banner_name: "Targeted — Makiatto", name: "Vepley", rarity: 5, pity: 70, won_rateup: false, guaranteed: false },
+                    { time: "2026-11-18 21:30:00", banner_type: "character", banner_name: "Targeted — Leva", name: "Mosin-Nagant", rarity: 5, pity: 64, won_rateup: false, guaranteed: false },
+                    { time: "2026-09-15 09:00:00", banner_type: "weapon", banner_name: "Arsenal — Skylla", name: "Skylla", rarity: 5, pity: 42, won_rateup: true, guaranteed: false },
+                    { time: "2026-10-21 10:15:00", banner_type: "weapon", banner_name: "Arsenal — Bittersweet Caramel", name: "Bittersweet Caramel", rarity: 5, pity: 36, won_rateup: true, guaranteed: false },
+                    { time: "2026-11-19 14:22:00", banner_type: "weapon", banner_name: "Arsenal — Unspoken Calling", name: "Unspoken Calling", rarity: 5, pity: 38, won_rateup: true, guaranteed: false },
+                    { time: "2026-12-02 22:45:00", banner_type: "weapon", banner_name: "Arsenal — Guerno", name: "Guerno", rarity: 5, pity: 30, won_rateup: true, guaranteed: false },
+                ],
+            },
+        },
     };
+    const SAMPLE_REAL_GACHA_JSON = CLASH_SAMPLE_SCENARIOS.f2p_std.data;
+    let activeClashSampleId = "f2p_std";
+    let activeClashJudgeOverrideIdx = -1;
 
     let activeHistModeTab = "web"; // "web" | "clash"
     let activeClashInputMode = "json"; // "json" | "manual"
@@ -5499,58 +5600,153 @@
         }));
     }
 
-    function pickClashRoast(realSt, webSt, realTop, webTop) {
-        const chibiColphne = (dollById["doll_colphne"] && dollById["doll_colphne"].chibi_url) || "assets/chibis/doll_colphne.webp";
-        const chibiLeva = (dollById["gfl2_leva"] && dollById["gfl2_leva"].chibi_url) || "assets/chibis/gfl2_leva.webp";
-        const chibiMayling = (dollById["doll_mayling"] && dollById["doll_mayling"].chibi_url) || "assets/chibis/speaker_mayling.webp";
+    // V3.9c: Hội Đồng 14 Nhân Vật Nhận Định Nhân Phẩm (bám sát Pity TB, Top %, Thắng 50/50)
+    const CLASH_JUDGE_COUNCIL = [
+        // --- Nhóm Top 10% / Nổ Vàng Rực (5 nhân vật) ---
+        {
+            id: "doll_florence", name: "Florence (PA-15)", tier: "gold", tierLabel: "✨ Nổ Vàng Rực",
+            fallbackChibi: "assets/chibis/doll_florence.webp",
+            say: (c) => `Hứ~ ông chú ăn gian tỷ lệ hả~💢 Pity TB có ${c.avgTxt} mà leo tận Top ${c.topTxt}%${c.p50Txt !== "—" ? `, thắng 50/50 tới ${c.p50Txt}` : ""}! Đưa tay đây em khám xem có giấu bùa Sunborn dưới gầm bàn không nào~`,
+        },
+        {
+            id: "doll_sharkry", name: "Sharkry", tier: "gold", tierLabel: "✨ Nổ Vàng Rực",
+            fallbackChibi: "assets/chibis/doll_sharkry.webp",
+            say: (c) => `Woa!! Ánh sáng vàng chói hơn cả đèn sân khấu của em luôn nè Chỉ huy! Top ${c.topTxt}% với Pity TB ${c.avgTxt}${c.minPity ? ` (cú nổ sớm Pity ${c.minPity} đỉnh quá!)` : ""} — hôm nay cho em làm khách mời ăn mừng nha ★`,
+        },
+        {
+            id: "doll_soppo", name: "Soppo (M4 SOPMOD II)", tier: "gold", tierLabel: "✨ Nổ Vàng Rực",
+            fallbackChibi: "assets/chibis/doll_soppo.webp",
+            say: (c) => `Hí hí!! Chỉ huy gom vàng như em gom linh kiện Sangvis vậy đó! Tổng ${c.star5} mốc 5★ ở Top ${c.topTxt}% (Pity TB ${c.avgTxt}) — cho em gắn thêm mấy huy hiệu vàng này lên RO Dinergate với nha!!`,
+        },
+        {
+            id: "doll_faelynn", name: "Faelynn (G41)", tier: "gold", tierLabel: "✨ Nổ Vàng Rực",
+            fallbackChibi: "assets/chibis/doll_faelynn.webp",
+            say: (c) => `Homete! Homete đi Chỉ huy~! Top ${c.topTxt}% (Pity TB ${c.avgTxt}, thắng 50/50 ${c.p50Txt}) rực rỡ quá đi mất! Em ngoan ngoãn ngồi cạnh tiếp vận may vàng cho Chỉ huy nữa nhé!`,
+        },
+        {
+            id: "gfl2_makiatto", name: "Makiatto (WA2000)", tier: "gold", tierLabel: "✨ Nổ Vàng Rực",
+            fallbackChibi: "assets/chibis/gfl2_makiatto.webp",
+            say: (c) => `H-hừm! Cũng chỉ là ăn may thôi, đồ ngốc! Đừng tưởng đạt Top ${c.topTxt}% với Pity TB ${c.avgTxt} thì tôi sẽ khen anh... Mà thôi, pha cho anh ly trà nóng ăn mừng vậy, cầm lấy nhanh lên!`,
+        },
+        // --- Nhóm Bình Thường / Cân Bằng (5 nhân vật) ---
+        {
+            id: "gfl2_leva", name: "Leva (UMP45)", tier: "balanced", tierLabel: "⚖️ Cân Bằng Chiến Thuật",
+            fallbackChibi: "assets/chibis/gfl2_leva.webp",
+            say: (c) => `Tính toán sơ bộ hiệu suất nắp chai & Collapse Piece: Pity TB ${c.avgTxt}, Top ${c.topTxt}%, 50/50 đạt ${c.p50Txt}. Không quá lỗ cũng chẳng dư giả — nhớ chừa ngân sách trả phí hoa hồng cho Đội 404 đấy nhé, Chỉ huy~`,
+        },
+        {
+            id: "speaker_persica", name: "Persica (16Lab)", tier: "balanced", tierLabel: "⚖️ Cân Bằng Chiến Thuật",
+            fallbackChibi: "assets/chibis/speaker_persica.webp", animIdle: "assets/chibi_anim/gfl1/speaker_persica_idle.webp",
+            say: (c) => `*Ngụm cà phê đen 7 viên đường*... Theo phân phối xác suất chuẩn Soft Pity 58–80 thì Pity TB ${c.avgTxt} và Top ${c.topTxt}% nằm gọn trong sai số kỳ vọng. ${c.p75Txt !== "—" ? `Tỷ lệ vũ khí 75/25 đạt ${c.p75Txt} khá ổn định đấy.` : "Nghỉ chút rồi quay tiếp nhé."}`,
+        },
+        {
+            id: "gfl2_klukai", name: "Klukai (HK416)", tier: "balanced", tierLabel: "⚖️ Cân Bằng Chiến Thuật",
+            fallbackChibi: "assets/chibis/gfl2_klukai.webp",
+            say: (c) => `Top ${c.topTxt}% với Pity TB ${c.avgTxt} à? Tạm chấp nhận được. Nhưng nhớ kỹ: tôi là tất cả những gì ngài cần — đừng có đốt Collapse Piece lung tung vào mấy banner thừa thãi khi đã có tôi dẫn đội.`,
+        },
+        {
+            id: "gfl2_groza", name: "Groza (OTs-14)", tier: "balanced", tierLabel: "⚖️ Cân Bằng Chiến Thuật",
+            fallbackChibi: "assets/chibis/gfl2_groza.webp",
+            say: (c) => `Báo cáo hậu cần chiến xa Elmo: ${c.star5} mốc 5★ (Pity TB ${c.avgTxt} · Top ${c.topTxt}% · 50/50 ${c.p50Txt}). Tốc độ tích lũy rất vững vàng — cứ giữ kỷ luật phân bổ vé như thế này nhé, Chỉ huy.`,
+        },
+        {
+            id: "gfl2_ots14s", name: "OTs-14s (Destined Love)", tier: "balanced", tierLabel: "⚖️ Cân Bằng Chiến Thuật",
+            fallbackChibi: "assets/chibi_gfl1/ots14s_destined_love.webp", animIdle: "assets/chibi_anim/gfl1/ots14s_destined_love_idle.webp",
+            say: (c) => `Ánh đèn dạ hội phản chiếu lên bảng số liệu của ngài thật điềm tĩnh: Top ${c.topTxt}%, Pity TB ${c.avgTxt}. Dù vận may nghiêng về phía nào, lời hẹn ước này vẫn luôn sát cánh cùng ngài trên boong tàu Elmo.`,
+        },
+        // --- Nhóm Đen / Lệch Rate Liên Hoàn (4 nhân vật) ---
+        {
+            id: "gfl2_springfield", name: "Springfield", tier: "cursed", tierLabel: "☕ An Ủi & Hồi Phục",
+            fallbackChibi: "assets/chibis/gfl2_springfield.webp",
+            say: (c) => `Ngoan nào cục cưng của chị~ Pity TB ${c.avgTxt} (Top ${c.topTxt}%, 50/50 ${c.p50Txt}) có hơi vất vả thật đấy... Ngồi xuống góc quán Café Zucchero uống tách trà đen ấm rồi chị cầu may cho đợt banner sau nhé.`,
+        },
+        {
+            id: "doll_helen", name: "Helen (DP-12)", tier: "cursed", tierLabel: "☕ An Ủi & Hồi Phục",
+            fallbackChibi: "assets/chibis/doll_helen.webp",
+            say: (c) => `Đừng tự trách bản thân khi thấy Top ${c.topTxt}% hay Pity TB ${c.avgTxt} nữa nhé Chỉ huy. Lệch rate rồi cũng sẽ tích thành bảo hiểm chắc chắn — cứ tựa vào vai em nghỉ một lát trước khi tiếp tục.`,
+        },
+        {
+            id: "doll_colphne", name: "Colphne", tier: "cursed", tierLabel: "☕ An Ủi & Hồi Phục",
+            fallbackChibi: "assets/chibis/doll_colphne.webp",
+            say: (c) => `Báo động y tế khẩn cấp!! Chỉ huy dính Pity TB ${c.avgTxt} (Top ${c.topTxt}% · 50/50 ${c.p50Txt}) khiến ví tiền tụt huyết áp rồi kìa! Nằm im để em tiêm ngay một mũi cấp cứu nhân phẩm 50cc nha~!`,
+        },
+        {
+            id: "doll_voymastina", name: "Voymastina (AK-15)", tier: "cursed", tierLabel: "☕ An Ủi & Hồi Phục",
+            fallbackChibi: "assets/chibis/doll_voymastina.webp",
+            say: (c) => `Pity TB ${c.avgTxt}, Top ${c.topTxt}% — xác suất khắc nghiệt chỉ là bài rèn luyện tinh thần. Đứng dậy, vào Phòng Huấn Luyện tập thêm ba hiệp nữa rồi quay lại đòi đủ nợ bảo hiểm.`,
+        },
+    ];
 
-        if (!realSt || !realSt.star5Count) {
+    function resolveClashJudgeVisual(judge) {
+        const d = dollById[judge.id] || null;
+        const animOn = !window.__elmoChibiAnim || typeof window.__elmoChibiAnim.isActive !== "function" || window.__elmoChibiAnim.isActive();
+        if (judge.animIdle && animOn) return judge.animIdle;
+        if (d) {
+            if (animOn && d.chibi_anim_idle) return d.chibi_anim_idle;
+            if (d.chibi_url) return d.chibi_url;
+        }
+        return judge.fallbackChibi || "assets/chibis/gfl2_leva.webp";
+    }
+
+    function pickClashRoast(realSt, webSt, realTop, webTop) {
+        const hasReal = Boolean(realSt && realSt.star5Count);
+        const hasWeb = Boolean(webSt && webSt.star5Count);
+        const primary = hasReal ? realSt : webSt;
+        const primaryTop = hasReal ? realTop : webTop;
+
+        if (!hasReal && !hasWeb) {
+            const j0 = CLASH_JUDGE_COUNCIL[5]; // Leva
             return {
-                speaker: "Leva (UMP45)",
-                chibi: chibiLeva,
-                quote: "Chưa nạp dữ liệu Game Thật kìa, Chỉ huy~ Sợ bị bóc phốt lệch 50/50 hay sao? Bấm 'Nạp Dữ Liệu Mẫu' hoặc kéo thả file JSON Exilium Tracker vào đây đi!",
+                judgeIdx: 5,
+                totalJudges: CLASH_JUDGE_COUNCIL.length,
+                speaker: j0.name,
+                tierLabel: "⚔️ Sẵn Sàng So Găng",
+                chibi: resolveClashJudgeVisual(j0),
+                quote: "Chưa có dữ liệu 5★ nào kìa, Chỉ huy~ Chọn 1 trong 5 Kịch Bản Roll Mẫu ở bên dưới rồi bấm 'Nạp mẫu', hoặc quay thử vài nháy bản Web để Hội đồng 14 nhân vật vào phán nhân phẩm ngay!",
             };
         }
-        if (!webSt.star5Count) {
-            return {
-                speaker: "Mayling Shen",
-                chibi: chibiMayling,
-                quote: `Em đã nạp xong ${realSt.star5Count} mốc 5★ Game Thật (Top ${realTop !== null ? realTop : "—"}% Luck)! Giờ Chỉ huy quay vài nháy ở bản Web để hai bên chính thức lên sàn so găng nhé!`,
-            };
+
+        let autoTier = "balanced";
+        const pTop = primaryTop !== null ? primaryTop : 50;
+        const pAvg = primary && primary.avgPity ? primary.avgPity : 53;
+        const p50 = (primary && primary.tot50 >= 2 && primary.pct50 !== null) ? primary.pct50 : null;
+        if (pTop <= 18 || pAvg <= 38 || (primary && primary.minPity && primary.minPity <= 5 && pTop <= 25)) {
+            autoTier = "gold";
+        } else if (pTop >= 65 || pAvg >= 62 || (p50 !== null && p50 <= 30)) {
+            autoTier = "cursed";
         }
-        const diff = (realTop || 50) - (webTop || 50); // âm => Game Thật đỏ hơn Web; dương => Web đỏ hơn Game Thật
-        if (realTop <= 25 && webTop <= 25) {
-            return {
-                speaker: "Mayling Shen",
-                chibi: chibiMayling,
-                quote: `Trời ơi đất hỡi!! Game Thật đạt Top ${realTop}% mà Web cũng tận Top ${webTop}% Luck! Chỉ huy đúng chuẩn Con Cưng MICA xuyên đa vũ trụ — cho em sờ tay xin vía để lò phản ứng Elmo chạy êm cả năm với!`,
-            };
+
+        let judgeIdx = activeClashJudgeOverrideIdx;
+        if (judgeIdx < 0 || judgeIdx >= CLASH_JUDGE_COUNCIL.length) {
+            const poolIdxs = CLASH_JUDGE_COUNCIL
+                .map((j, i) => (j.tier === autoTier ? i : -1))
+                .filter((i) => i >= 0);
+            const seed = Math.abs(Math.round((primary.totalPulls || 0) + (primary.star5Count || 0) * 7 + pTop));
+            judgeIdx = poolIdxs.length ? poolIdxs[seed % poolIdxs.length] : 5;
         }
-        if (realTop >= 70 && webTop >= 70) {
-            return {
-                speaker: "Mayling Shen",
-                chibi: chibiMayling,
-                quote: `Cả Game Thật (Top ${realTop}%) lẫn Web (Top ${webTop}%) đều bám sát Hard Pity thế này... Thôi để em pha ấm trà đặc, Chỉ huy nghỉ tay rồi mở 🧮 Pull Planner tính lại ngân sách tích vé nhé!`,
-            };
-        }
-        if (diff >= 18) {
-            return {
-                speaker: "Colphne",
-                chibi: chibiColphne,
-                quote: `Ái chà~ Trên Web thì nổ vàng rợp trời (Top ${webTop}%, Pity TB ${webSt.avgPity.toFixed(1)}), còn vào Game Thật lại ăn Pity TB ${realSt.avgPity.toFixed(1)} (Top ${realTop}%) à Chỉ huy? Hết sạch nhân phẩm trên web rồi — để em tiêm một mũi an thần cấp cứu ví tiền nhé~!`,
-            };
-        }
-        if (diff <= -18) {
-            return {
-                speaker: "Leva (UMP45)",
-                chibi: chibiLeva,
-                quote: `Hóa ra toàn bộ vận may xịn của Chỉ huy đều để dành cho Game Thật rồi à (Top ${realTop}% so với Web Top ${webTop}%)? Khôn lắm đấy~ Đã thế bên chiến xa Elmo tôi phải thu thêm phí hoa hồng mới được.`,
-            };
+        const judge = CLASH_JUDGE_COUNCIL[judgeIdx];
+        const ctx = {
+            avgTxt: primary && primary.avgPity ? primary.avgPity.toFixed(1) : "—",
+            topTxt: primaryTop !== null ? String(primaryTop) : "50",
+            p50Txt: (primary && primary.tot50) ? `${primary.pct50}% (${primary.w50}/${primary.tot50})` : "—",
+            p75Txt: (primary && primary.tot75) ? `${primary.pct75}% (${primary.w75}/${primary.tot75})` : "—",
+            minPity: primary && primary.minPity ? primary.minPity : 0,
+            star5: primary ? primary.star5Count : 0,
+            totalPulls: primary ? primary.totalPulls : 0,
+        };
+        let extraCompare = "";
+        if (hasReal && hasWeb && realTop !== null && webTop !== null) {
+            const diff = realTop - webTop;
+            if (diff >= 18) extraCompare = ` (Cẩn thận: bản Web Top ${webTop}% đang hút hết vía của Game Thật Top ${realTop}% đấy!)`;
+            else if (diff <= -18) extraCompare = ` (Khôn đấy — để dành toàn bộ vía đỏ cho Game Thật Top ${realTop}% so với Web Top ${webTop}%!)`;
         }
         return {
-            speaker: "Leva (UMP45)",
-            chibi: chibiLeva,
-            quote: `Nhân phẩm Game Thật (Top ${realTop}% · Pity TB ${realSt.avgPity.toFixed(1)}) và bản Web (Top ${webTop}% · Pity TB ${webSt.avgPity.toFixed(1)}) cân tài cân sức từng ly từng tý — quả nhiên Chỉ huy vẫn là Chỉ huy ở mọi vũ trụ.`,
+            judgeIdx,
+            totalJudges: CLASH_JUDGE_COUNCIL.length,
+            speaker: judge.name,
+            tierLabel: judge.tierLabel,
+            chibi: resolveClashJudgeVisual(judge),
+            quote: judge.say(ctx) + extraCompare,
         };
     }
 
@@ -5602,8 +5798,11 @@
         host.innerHTML = `
             <div class="clash-roast-card">
                 <div class="clash-roast-ava"><img src="${esc(roast.chibi)}" alt="${esc(roast.speaker)}" decoding="async"></div>
-                <div style="display:flex; flex-direction:column; gap:3px; min-width:0;">
-                    <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:#fbbf24;">💬 ${esc(roast.speaker)} — NHẬN ĐỊNH NHÂN PHẨM</span>
+                <div style="display:flex; flex-direction:column; gap:5px; min-width:0; flex:1;">
+                    <div class="clash-roast-head">
+                        <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:#fbbf24;">💬 ${esc(roast.speaker)} · ${esc(roast.tierLabel || "NHẬN ĐỊNH NHÂN PHẨM")}</span>
+                        <button type="button" class="clash-judge-reroll-btn" id="clashRerollJudgeBtn" title="Đổi sang nhân vật khác trong Hội đồng 14 nhân vật phán nhân phẩm">🎲 Đổi người phán (${roast.judgeIdx + 1}/${roast.totalJudges})</button>
+                    </div>
                     <div style="font-size:13px; color:#f1f5f9; line-height:1.5;">"${esc(roast.quote)}"</div>
                 </div>
             </div>
@@ -5672,8 +5871,11 @@
                         <button type="button" class="clash-submode-btn ${activeClashInputMode === "json" ? "active" : ""}" data-clash-inmode="json">📥 Import JSON (PC / VN)</button>
                         <button type="button" class="clash-submode-btn ${activeClashInputMode === "manual" ? "active" : ""}" data-clash-inmode="manual">✍️ Nhập Nhanh Thủ Công</button>
                     </div>
-                    <div style="display:inline-flex; gap:6px; flex-wrap:wrap;">
-                        <button type="button" class="g-mini-btn" id="clashLoadSampleBtn" style="border-color:#fbbf24; background:rgba(251,191,36,0.16); color:#fef08a; font-weight:700;">🧪 Nạp dữ liệu mẫu</button>
+                    <div style="display:inline-flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                        <select id="clashSampleSelect" class="clash-sample-select" aria-label="Chọn 1 trong 5 kịch bản Roll mẫu">
+                            ${Object.keys(CLASH_SAMPLE_SCENARIOS).map((k) => `<option value="${k}" ${k === activeClashSampleId ? "selected" : ""}>${esc(CLASH_SAMPLE_SCENARIOS[k].label)}</option>`).join("")}
+                        </select>
+                        <button type="button" class="g-mini-btn" id="clashLoadSampleBtn" style="border-color:#fbbf24; background:rgba(251,191,36,0.16); color:#fef08a; font-weight:700;">🧪 Nạp mẫu</button>
                         ${realSt ? `<button type="button" class="g-mini-btn" id="clashClearRealBtn" style="border-color:rgba(244,63,94,0.5); color:#fda4af;">🗑 Xóa Game Thật</button>` : ""}
                     </div>
                 </div>
@@ -5754,8 +5956,23 @@
         const fileIn = document.getElementById("clashFileInput");
         const txtArea = document.getElementById("clashJsonTextarea");
         const parseBtn = document.getElementById("clashParseBtn");
+        const sampleSel = document.getElementById("clashSampleSelect");
         const sampleBtn = document.getElementById("clashLoadSampleBtn");
+        const rerollJudgeBtn = document.getElementById("clashRerollJudgeBtn");
         const clearBtn = document.getElementById("clashClearRealBtn");
+        if (rerollJudgeBtn) {
+            rerollJudgeBtn.addEventListener("click", () => {
+                const cur = roast.judgeIdx;
+                activeClashJudgeOverrideIdx = (cur + 1) % CLASH_JUDGE_COUNCIL.length;
+                playUiSfx("chibi_select");
+                renderClashTab();
+            });
+        }
+        if (sampleSel) {
+            sampleSel.addEventListener("change", () => {
+                activeClashSampleId = sampleSel.value || "f2p_std";
+            });
+        }
         const plannerShort = document.getElementById("clashOpenPlannerShortcut");
         const plannerShort2 = document.getElementById("clashOpenPlannerShortcut2");
         const manualApplyBtn = document.getElementById("clashManualApplyBtn");
@@ -5831,7 +6048,12 @@
             parseBtn.addEventListener("click", () => doImportText(txtArea.value));
         }
         if (sampleBtn) {
-            sampleBtn.addEventListener("click", () => doImportText(JSON.stringify(SAMPLE_REAL_GACHA_JSON)));
+            sampleBtn.addEventListener("click", () => {
+                const selKey = (sampleSel && sampleSel.value) ? sampleSel.value : activeClashSampleId;
+                activeClashSampleId = selKey in CLASH_SAMPLE_SCENARIOS ? selKey : "f2p_std";
+                activeClashJudgeOverrideIdx = -1;
+                doImportText(JSON.stringify(CLASH_SAMPLE_SCENARIOS[activeClashSampleId].data));
+            });
         }
         if (clearBtn) {
             clearBtn.addEventListener("click", () => {
