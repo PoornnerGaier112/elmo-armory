@@ -1551,11 +1551,35 @@
     }
 
     // Reader controls, inline weapon spec toggles & dialogue Chibi Greeting interaction
-    if (storyBackLobbyBtn) storyBackLobbyBtn.addEventListener("click", backToStoryLobby);
-    if (storyBackLobbyBtnFoot) storyBackLobbyBtnFoot.addEventListener("click", backToStoryLobby);
+    const storyReaderGearBtn = document.getElementById("storyReaderGearBtn");
+    const storyReaderSettingsDrawer = document.getElementById("storyReaderSettingsDrawer");
+    function closeStorySettingsDrawer() {
+        if (storyReaderSettingsDrawer) storyReaderSettingsDrawer.classList.remove("open");
+        if (storyReaderGearBtn) {
+            storyReaderGearBtn.classList.remove("active");
+            storyReaderGearBtn.setAttribute("aria-expanded", "false");
+        }
+    }
+    if (storyReaderGearBtn && storyReaderSettingsDrawer) {
+        storyReaderGearBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const willOpen = !storyReaderSettingsDrawer.classList.contains("open");
+            storyReaderSettingsDrawer.classList.toggle("open", willOpen);
+            storyReaderGearBtn.classList.toggle("active", willOpen);
+            storyReaderGearBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+            if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+        });
+        document.addEventListener("click", (e) => {
+            if (!storyReaderSettingsDrawer.classList.contains("open")) return;
+            if (storyReaderTopBar && storyReaderTopBar.contains(e.target)) return;
+            closeStorySettingsDrawer();
+        });
+    }
+    if (storyBackLobbyBtn) storyBackLobbyBtn.addEventListener("click", () => { closeStorySettingsDrawer(); backToStoryLobby(); });
+    if (storyBackLobbyBtnFoot) storyBackLobbyBtnFoot.addEventListener("click", () => { closeStorySettingsDrawer(); backToStoryLobby(); });
     if (storyCalmToggleBtn) storyCalmToggleBtn.addEventListener("click", () => readerCore.toggleCalm());
     if (storyLineHeightBtn) storyLineHeightBtn.addEventListener("click", () => readerCore.cycleLineHeight());
-    if (storyResetScrollBtn) storyResetScrollBtn.addEventListener("click", () => readerCore.resetCurrentScroll(storyReaderTopBar));
+    if (storyResetScrollBtn) storyResetScrollBtn.addEventListener("click", () => { closeStorySettingsDrawer(); readerCore.resetCurrentScroll(storyReaderTopBar); });
     if (storyFontDecBtn) {
         storyFontDecBtn.addEventListener("click", () => {
             storyFontSize = Math.max(13, storyFontSize - 1);
@@ -1575,6 +1599,7 @@
     [storyPrevEpBtn, storyPrevEpBtnFoot, storyNextEpBtn, storyNextEpBtnFoot].forEach((b) => {
         if (!b) return;
         b.addEventListener("click", () => {
+            closeStorySettingsDrawer();
             const tid = b.dataset.targetEp;
             if (tid) openEpisodeReader(tid);
         });
@@ -3529,10 +3554,34 @@
             openLnEpisode(lnContinueBtn.dataset.lnReadEp || "ch0_01");
         });
     }
-    if (lnOpenMapBtn) lnOpenMapBtn.addEventListener("click", () => openPipboyMap());
-    if (lnReaderMapBtn) lnReaderMapBtn.addEventListener("click", () => openPipboyMap());
-    if (lnOpenStatusBtn) lnOpenStatusBtn.addEventListener("click", () => openElmoStatusModal());
-    if (lnReaderStatusBtn) lnReaderStatusBtn.addEventListener("click", () => openElmoStatusModal());
+    const lnReaderGearBtn = document.getElementById("lnReaderGearBtn");
+    const lnReaderSettingsDrawer = document.getElementById("lnReaderSettingsDrawer");
+    function closeLnSettingsDrawer() {
+        if (lnReaderSettingsDrawer) lnReaderSettingsDrawer.classList.remove("open");
+        if (lnReaderGearBtn) {
+            lnReaderGearBtn.classList.remove("active");
+            lnReaderGearBtn.setAttribute("aria-expanded", "false");
+        }
+    }
+    if (lnReaderGearBtn && lnReaderSettingsDrawer) {
+        lnReaderGearBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const willOpen = !lnReaderSettingsDrawer.classList.contains("open");
+            lnReaderSettingsDrawer.classList.toggle("open", willOpen);
+            lnReaderGearBtn.classList.toggle("active", willOpen);
+            lnReaderGearBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+            if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+        });
+        document.addEventListener("click", (e) => {
+            if (!lnReaderSettingsDrawer.classList.contains("open")) return;
+            if (lnReaderTopBar && lnReaderTopBar.contains(e.target)) return;
+            closeLnSettingsDrawer();
+        });
+    }
+    if (lnOpenMapBtn) lnOpenMapBtn.addEventListener("click", () => { closeLnSettingsDrawer(); openPipboyMap(); });
+    if (lnReaderMapBtn) lnReaderMapBtn.addEventListener("click", () => { closeLnSettingsDrawer(); openPipboyMap(); });
+    if (lnOpenStatusBtn) lnOpenStatusBtn.addEventListener("click", () => { closeLnSettingsDrawer(); openElmoStatusModal(); });
+    if (lnReaderStatusBtn) lnReaderStatusBtn.addEventListener("click", () => { closeLnSettingsDrawer(); openElmoStatusModal(); });
     if (lnSortChaptersBtn) {
         lnSortChaptersBtn.addEventListener("click", () => {
             lnSortMode = lnSortMode === "desc" ? "asc" : "desc";
@@ -3569,6 +3618,7 @@
     }
     if (lnQuickJumpSelect) {
         lnQuickJumpSelect.addEventListener("change", () => {
+            closeLnSettingsDrawer();
             if (lnQuickJumpSelect.value) openLnEpisode(lnQuickJumpSelect.value);
         });
     }
@@ -3714,6 +3764,7 @@
             if (pin && !e.ctrlKey) {
                 selectedMapNodeId = pin.dataset.mapNode;
                 renderPipboyMap();
+                if (lnMapDetail) lnMapDetail.scrollTop = 0;
                 return;
             }
             // Vẫn hỗ trợ Ctrl+Click nhanh lên ảnh map để đặt lại vị trí mốc đang chọn
@@ -3878,8 +3929,8 @@
         });
     }
 
-    if (lnBackLobbyBtn) lnBackLobbyBtn.addEventListener("click", backToLnLobby);
-    if (lnBackLobbyBtnFoot) lnBackLobbyBtnFoot.addEventListener("click", backToLnLobby);
+    if (lnBackLobbyBtn) lnBackLobbyBtn.addEventListener("click", () => { closeLnSettingsDrawer(); backToLnLobby(); });
+    if (lnBackLobbyBtnFoot) lnBackLobbyBtnFoot.addEventListener("click", () => { closeLnSettingsDrawer(); backToLnLobby(); });
     if (lnCalmToggleBtn) {
         lnCalmToggleBtn.addEventListener("click", () => {
             if (window.__elmoReaderCore) window.__elmoReaderCore.toggleCalm();
@@ -3892,6 +3943,7 @@
     }
     if (lnResetScrollBtn) {
         lnResetScrollBtn.addEventListener("click", () => {
+            closeLnSettingsDrawer();
             if (window.__elmoReaderCore) window.__elmoReaderCore.resetCurrentScroll(lnReaderTopBar);
         });
     }

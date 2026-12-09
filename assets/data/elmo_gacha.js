@@ -6842,14 +6842,47 @@
         ctx.textAlign = "left";
 
         if (cmdCardStatusEl) cmdCardStatusEl.textContent = "✓ Sẵn sàng tải xuống (1200×630px PNG · 100% ảnh cục bộ CORS-Safe)!";
+
+        // Chuẩn bị sẵn Blob + ảnh xem trước ẩn cho Safari iOS (giữ user gesture khi bấm nút Chia sẻ / Lưu Ảnh)
+        try {
+            const previewImgEl = document.getElementById("cmdCardPreviewImg");
+            if (typeof cmdCardCanvasEl.toBlob === "function") {
+                cmdCardCanvasEl.toBlob((blob) => {
+                    if (!blob) return;
+                    window.__elmoLastCmdCardBlob = blob;
+                    if (previewImgEl) {
+                        try {
+                            const dataUrl = cmdCardCanvasEl.toDataURL("image/png");
+                            if (dataUrl && dataUrl.startsWith("data:image/")) previewImgEl.src = dataUrl;
+                        } catch (_) {}
+                    }
+                }, "image/png");
+            }
+        } catch (_) {}
     }
 
     async function downloadCommanderCardPng() {
         if (!cmdCardCanvasEl) return;
-        await renderCommanderCardCanvas();
         const cmdName = getSavedCommanderName();
         const slug = cmdName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 24) || "Commander";
         const filename = `Elmo_Commander_Card_${slug}.png`;
+        const isMobileTouch = /iP(ad|hone|od)|Android/i.test(navigator.userAgent || "")
+            || (typeof navigator !== "undefined" && navigator.maxTouchPoints > 1 && window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+        const isIosSafari = /iP(ad|hone|od)/i.test(navigator.userAgent || "")
+            || (typeof navigator !== "undefined" && navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+        const showIosPreviewFallback = (dataUrlOrBlobUrl) => {
+            const wrap = document.getElementById("cmdCardIosFallback");
+            const img = document.getElementById("cmdCardPreviewImg");
+            if (img && dataUrlOrBlobUrl) img.src = dataUrlOrBlobUrl;
+            if (wrap) {
+                wrap.style.display = "flex";
+                wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+            if (cmdCardStatusEl) {
+                cmdCardStatusEl.textContent = "📱 Đã tạo ảnh PNG bên dưới — Nhấn giữ vào ảnh ➔ Lưu vào Ảnh (Save to Photos)!";
+            }
+        };
 
         const triggerLink = (href, revokeLater = false) => {
             const a = document.createElement("a");
@@ -6861,24 +6894,71 @@
             if (revokeLater) setTimeout(() => URL.revokeObjectURL(href), 2500);
         };
 
-        try {
+        const getBlobAsync = () => new Promise((resolve) => {
             if (typeof cmdCardCanvasEl.toBlob === "function") {
-                cmdCardCanvasEl.toBlob((blob) => {
-                    if (blob) {
-                        triggerLink(URL.createObjectURL(blob), true);
-                    } else {
-                        triggerLink(cmdCardCanvasEl.toDataURL("image/png"), false);
-                    }
-                    if (window.__elmoAch) window.__elmoAch.record("commander_card_export", true);
-                    notify(`📸 Đã xuất Thẻ Căn Cước Chỉ Huy (${filename}) thành công!`);
-                }, "image/png");
+                cmdCardCanvasEl.toBlob((b) => resolve(b || null), "image/png");
             } else {
-                triggerLink(cmdCardCanvasEl.toDataURL("image/png"), false);
-                if (window.__elmoAch) window.__elmoAch.record("commander_card_export", true);
-                notify(`📸 Đã xuất Thẻ Căn Cước Chỉ Huy (${filename}) thành công!`);
+                resolve(null);
             }
+        });
+
+        try {
+            let blob = window.__elmoLastCmdCardBlob || null;
+            if (!blob) {
+                await renderCommanderCardCanvas();
+                blob = window.__elmoLastCmdCardBlob || await getBlobAsync();
+            }
+
+            let safeDataUrl = "";
+            try { safeDataUrl = cmdCardCanvasEl.toDataURL("image/png"); } catch (_) {}
+
+            // 1. Ưu tiên hộp thoại Chia sẻ / Lưu Ảnh chuẩn hệ thống (iOS / Mobile Web Share Level 2)
+            if (isMobileTouch && blob && typeof navigator !== "undefined" && typeof navigator.share === "function" && typeof File !== "undefined") {
+                try {
+                    const pngFile = new File([blob], filename, { type: "image/png" });
+                    if (typeof navigator.canShare === "function" && navigator.canShare({ files: [pngFile] })) {
+                        await navigator.share({
+                            files: [pngFile],
+                            title: "Thẻ Căn Cước Chỉ Huy MBV Elmo",
+                            text: `Thẻ Chỉ Huy ${cmdName} — Elmo Armory`,
+                        });
+                        if (window.__elmoAch) window.__elmoAch.record("commander_card_export", true);
+                        notify(`📸 Đã mở hộp thoại Lưu / Chia sẻ Thẻ Chỉ Huy (${filename})!`);
+                        return;
+                    }
+                } catch (shareErr) {
+                    if (shareErr && shareErr.name === "AbortError") {
+                        showIosPreviewFallback(safeDataUrl || URL.createObjectURL(blob));
+                        return;
+                    }
+                }
+            }
+
+            // 2. Fallback an toàn cho Safari iOS (hiển thị ảnh <img> sẵn để nhấn giữ Lưu vào Ảnh)
+            if (isIosSafari) {
+                showIosPreviewFallback(safeDataUrl || (blob ? URL.createObjectURL(blob) : ""));
+                if (window.__elmoAch) window.__elmoAch.record("commander_card_export", true);
+                notify("📱 Đã tạo ảnh PNG — Nhấn giữ vào ảnh bên dưới ➔ Lưu vào Ảnh!");
+                return;
+            }
+
+            // 3. PC / Android trình duyệt hỗ trợ tải file trực tiếp qua Blob
+            if (blob) {
+                triggerLink(URL.createObjectURL(blob), true);
+            } else if (safeDataUrl) {
+                triggerLink(safeDataUrl, false);
+            }
+            if (isMobileTouch && safeDataUrl) showIosPreviewFallback(safeDataUrl);
+            if (window.__elmoAch) window.__elmoAch.record("commander_card_export", true);
+            notify(`📸 Đã xuất Thẻ Căn Cước Chỉ Huy (${filename}) thành công!`);
         } catch (err) {
-            notify("⚠️ Trình duyệt không cho phép tải trực tiếp Canvas: " + String(err && err.message ? err.message : err));
+            try {
+                const fbUrl = cmdCardCanvasEl.toDataURL("image/png");
+                showIosPreviewFallback(fbUrl);
+                notify("📱 Nhấn giữ trực tiếp vào ảnh bên dưới ➔ Lưu vào Ảnh!");
+            } catch (_) {
+                notify("⚠️ Trình duyệt không cho phép tải trực tiếp Canvas: " + String(err && err.message ? err.message : err));
+            }
         }
     }
 
@@ -6928,6 +7008,7 @@
     let cmdNameTimer = null;
     if (cmdCardNameInputEl) {
         cmdCardNameInputEl.addEventListener("input", () => {
+            window.__elmoLastCmdCardBlob = null;
             saveCommanderName(cmdCardNameInputEl.value);
             clearTimeout(cmdNameTimer);
             cmdNameTimer = setTimeout(() => { renderCommanderCardCanvas(); }, 180);
@@ -6935,6 +7016,7 @@
     }
     if (btnRefreshCmdCardEl) {
         btnRefreshCmdCardEl.addEventListener("click", () => {
+            window.__elmoLastCmdCardBlob = null;
             if (cmdCardNameInputEl) saveCommanderName(cmdCardNameInputEl.value);
             renderCommanderCardCanvas();
             playUiSfx("filter");
@@ -7494,8 +7576,8 @@
 
             const posChipHtml = (d && st.posEval)
                 ? (st.posEval.optimal
-                    ? `<div class="squad-pos-chip optimal">★ Ô ${esc(st.posEval.coord)} · ${esc(st.posEval.rule.roleName)} (${esc(st.posEval.rule.bonusText)})</div>`
-                    : `<div class="squad-pos-chip warn">Ô ${esc(st.posEval.coord)} · ${esc(st.posEval.reason)}</div>`)
+                    ? `<button type="button" class="squad-pos-chip optimal" data-select-3d-slot="${i}" title="Chạm để chọn nhân vật này và xếp vị trí trên bàn 4×4">★ Ô ${esc(st.posEval.coord)} · ${esc(st.posEval.rule.roleName)} (${esc(st.posEval.rule.bonusText)})</button>`
+                    : `<button type="button" class="squad-pos-chip warn" data-select-3d-slot="${i}" title="Chạm để chọn nhân vật này và xếp vị trí trên bàn 4×4">Ô ${esc(st.posEval.coord)} · ${esc(st.posEval.reason)}</button>`)
                 : "";
 
             return `
@@ -7615,6 +7697,30 @@
         }
     }
 
+    function isTouchSquadMode() {
+        return Boolean(
+            typeof window !== "undefined" &&
+            window.matchMedia &&
+            (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(max-width: 768px)").matches)
+        );
+    }
+
+    function updateSquad3dHintStrip(squad) {
+        const hintEl = document.getElementById("squad3dHintStrip");
+        if (!hintEl) return;
+        if (selected3dSlotIdx >= 0 && squad && squad[selected3dSlotIdx] && squad[selected3dSlotIdx].dollId) {
+            const d = dollById[squad[selected3dSlotIdx].dollId];
+            const nm = d ? d.name : `Vị trí #0${selected3dSlotIdx + 1}`;
+            hintEl.textContent = `🎯 Đang chọn ${nm} — Chạm ô bất kỳ để đặt / hoán đổi (ô xanh lá = tối ưu) · Chạm lại để hủy`;
+            hintEl.style.borderColor = "#fde047";
+            hintEl.style.color = "#fef08a";
+        } else {
+            hintEl.textContent = "👆 Chạm 1 bé Chibi (hoặc ô vị trí) ➔ chạm ô đích để chuyển vị trí · Ô xanh lá = tối ưu!";
+            hintEl.style.borderColor = "";
+            hintEl.style.color = "";
+        }
+    }
+
     function renderSquad3dStage() {
         if (!squad3dBoard) return;
         renderSquadBgPicker();
@@ -7629,6 +7735,9 @@
         if (selected3dSlotIdx >= 0 && (!squad[selected3dSlotIdx] || !squad[selected3dSlotIdx].dollId)) {
             selected3dSlotIdx = -1;
         }
+        squad3dBoard.classList.toggle("has-selection", selected3dSlotIdx >= 0);
+        updateSquad3dHintStrip(squad);
+        const allowDrag = !isTouchSquadMode();
         const unitByCoord = {};
         squad.forEach((sl, slotIdx) => {
             if (!sl || !sl.dollId || !dollById[sl.dollId]) return;
@@ -7673,9 +7782,9 @@
                         ? `<div class="squad-3d-pos-tag optimal" title="${esc(posEval.rule.roleName)} (${esc(posEval.rule.bonusText)})">★ VỊ TRÍ TỐI ƯU</div>`
                         : `<div class="squad-3d-pos-tag warn" title="${esc(posEval.reason)}">${esc(posEval.rule.shortHint)}</div>`;
                     unitHtml = `
-                        <div class="squad-3d-unit ${isSel ? "selected" : ""}" draggable="true"
+                        <div class="squad-3d-unit ${isSel ? "selected" : ""}" draggable="${allowDrag ? "true" : "false"}"
                              data-unit-slot="${slotIdx}" data-r="${r}" data-c="${c}"
-                             title="${esc(dispName)} (${coord}) · ${esc(posEval.optimal ? `★ ${posEval.rule.roleName} (${posEval.rule.bonusText})` : posEval.reason)} — Kéo thả để chuyển ô · Bấm đúp nghe Greeting!">
+                             title="${esc(dispName)} (${coord}) · ${esc(posEval.optimal ? `★ ${posEval.rule.roleName} (${posEval.rule.bonusText})` : posEval.reason)} — Chạm để chọn &amp; chạm ô đích để di chuyển!">
                             <div class="squad-3d-shadow"></div>
                             <div class="squad-3d-standee">
                                 <div class="squad-3d-speech"></div>
@@ -9051,11 +9160,11 @@
             const c = Number(cell.dataset.cellC);
             if (selected3dSlotIdx >= 0) {
                 if (unit && Number(unit.dataset.unitSlot) === selected3dSlotIdx) {
-                    playSquad3dChibiGreeting(selected3dSlotIdx, unit);
+                    const prevSlot = selected3dSlotIdx;
                     selected3dSlotIdx = -1;
-                    cell.classList.remove("selected-cell");
-                    unit.classList.remove("selected");
-                    highlightOptimal3dCells(-1);
+                    renderSquad3dStage();
+                    const freshSameUnit = squad3dBoard.querySelector(`.squad-3d-unit[data-unit-slot="${prevSlot}"]`);
+                    playSquad3dChibiGreeting(prevSlot, freshSameUnit);
                     return;
                 }
                 moveSquad3dUnit(selected3dSlotIdx, r, c);
@@ -9081,6 +9190,21 @@
     }
     if (squadSlotsGrid) {
         squadSlotsGrid.addEventListener("click", (e) => {
+            const sel3d = e.target.closest("[data-select-3d-slot]");
+            if (sel3d) {
+                const idx = Number(sel3d.dataset.select3dSlot);
+                const sq = state.squads[state.activeSquadIdx] || makeEmptySquad();
+                if (sq[idx] && sq[idx].dollId) {
+                    selected3dSlotIdx = (selected3dSlotIdx === idx) ? -1 : idx;
+                    playUiSfx("chibi_select");
+                    renderSquad3dStage();
+                    const shell = document.getElementById("squad3dShell");
+                    if (shell && selected3dSlotIdx >= 0) {
+                        shell.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }
+                }
+                return;
+            }
             const clr = e.target.closest("[data-clear-slot]");
             if (clr && !clr.disabled) {
                 const idx = Number(clr.dataset.clearSlot);

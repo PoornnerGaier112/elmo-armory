@@ -424,6 +424,78 @@
             color: #fef3c7; line-height: 1.1; margin-top: 2px;
             max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
         }
+
+        /* V3.9b: TỐI ƯU MOBILE & CẢM ỨNG SAFARI IOS CHO PHÒNG HUẤN LUYỆN (4 MINI-GAMES) */
+        @media (max-width: 768px), (pointer: coarse) {
+            .arc-backdrop {
+                padding: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom));
+                backdrop-filter: none; -webkit-backdrop-filter: none;
+                background: rgba(4, 8, 15, 0.95);
+            }
+            .arc-dialog {
+                width: 100%; max-height: 94dvh;
+                padding-bottom: max(12px, env(safe-area-inset-bottom));
+            }
+            .arc-head { padding: 9px 12px; gap: 8px; }
+            .arc-title { font-size: 16px; }
+            .arc-subbar { padding: 7px 10px; gap: 6px; }
+            .arc-tabs {
+                width: 100%; flex-wrap: nowrap; overflow-x: auto;
+                -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 5px;
+            }
+            .arc-tabs::-webkit-scrollbar { display: none; }
+            .arc-tab-btn {
+                flex-shrink: 0; white-space: nowrap; min-height: 38px; padding: 6px 10px; font-size: 12px;
+                touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+            }
+            .arc-daily-pill { width: 100%; font-size: 10.5px; padding: 5px 8px; }
+            .arc-body { padding: 10px 10px 16px; gap: 9px; }
+            .arc-stage-box { padding: 12px 10px; gap: 10px; }
+            .arc-voice-btn {
+                min-height: 46px; width: 100%; max-width: 320px; padding: 11px 16px; font-size: 14.5px;
+                touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+            }
+            .arc-sil-stage { height: 174px; padding: 10px; }
+            .arc-options-grid { gap: 8px; }
+            .arc-opt-btn {
+                min-height: 44px; padding: 10px 12px; font-size: 13.5px;
+                touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+            }
+            .arc-crt { padding: 10px 9px; overflow-x: hidden; gap: 8px; }
+            .arc-crt-top { font-size: 11.5px; gap: 4px; }
+            .arc-crt-grid { grid-template-columns: 1fr; gap: 10px; }
+            .arc-crt-dump {
+                grid-template-columns: 1fr; gap: 5px;
+                font-size: 14px; line-height: 1.55; letter-spacing: 0.04em; overflow-x: hidden;
+            }
+            .arc-crt-line { gap: 7px; min-height: 34px; overflow: hidden; }
+            .arc-crt-addr { font-size: 11.5px; flex-shrink: 0; }
+            .arc-crt-tok {
+                padding: 5px 8px; margin: 0 2px; min-height: 34px;
+                display: inline-flex; align-items: center; border-radius: 5px;
+                touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+            }
+            .arc-crt-tok.word {
+                background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.38);
+            }
+            .arc-crt-tok.bracket {
+                background: rgba(167, 243, 208, 0.12); border: 1px solid rgba(167, 243, 208, 0.34);
+            }
+            .arc-crt-tok.used { background: transparent; border-color: transparent; }
+            .arc-crt-log { min-height: 110px; max-height: 160px; overflow-y: auto; font-size: 11.5px; padding: 8px; }
+            .arc-mem-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+                width: min(100%, 420px, calc(100dvh - 255px)); margin: 0 auto;
+            }
+            .arc-mem-card {
+                aspect-ratio: 1 / 1; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+            }
+            .arc-mem-face { padding: 4px; border-radius: 8px; }
+            .arc-mem-back { font-size: 13px; }
+            .arc-mem-back span { font-size: 8px; }
+            .arc-mem-front img { width: 78%; height: 72%; }
+            .arc-mem-lbl { font-size: 9.5px; }
+        }
     `;
 
     // === TRẠNG THÁI 4 MINI-GAME ===
@@ -1080,6 +1152,7 @@
         body.querySelectorAll("[data-mem-uid]").forEach((btn) => {
             btn.addEventListener("click", () => {
                 if (ms.locked || ms.done) return;
+                if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
                 const uid = Number(btn.dataset.memUid);
                 const card = ms.deck.find((c) => c.uid === uid);
                 if (!card || card.flipped || card.matched) return;

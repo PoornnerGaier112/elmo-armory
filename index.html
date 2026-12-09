@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#090e16">
 <link rel="icon" type="image/png" href="assets/logo_elmo.png">
 <link rel="manifest" href="manifest.json">
@@ -129,38 +129,42 @@
                 </div>
 
                 <div class="g-topbar-right">
-                    <span class="g-res-chip" title="Targeted Access Permission — Vé Giới Hạn (Banner Nhân Vật & Vũ Khí Giới Hạn)">
-                        <img class="g-ico" src="assets/icons/icon_targeted.png" alt="Vé Giới Hạn" decoding="async">
-                        <span class="res-lbl">Giới Hạn</span>
-                        <strong id="gTargetedCount">0</strong>
-                    </span>
-                    <span class="g-res-chip" title="Access Permission — Vé Thường (Banner Standard 5★ Gốc · Mốc 260)">
-                        <img class="g-ico" src="assets/icons/icon_standard.png" alt="Vé Thường" decoding="async">
-                        <span class="res-lbl">Thường</span>
-                        <strong id="gStandardCount">0</strong>
-                    </span>
-                    <span class="g-res-chip" title="Vault-Tec Lunchbox — Hộp Cơm Đất Hoang Fallout 4 / FNV">
-                        <img class="g-ico" src="assets/icons/icon_lunchbox.png" alt="Lunchbox" decoding="async">
-                        <strong id="gLunchboxCount">0</strong>
-                    </span>
-                    <span class="g-res-chip" title="Redundant Piece — Mảnh Tái Cấu Trúc (Trùng 5★ +30 · Trùng 4★ +8 · MAX ×2 · Rã rác +1/+3/+6)">
-                        <img class="g-ico" src="assets/icons/icon_piece.png" alt="Mảnh" decoding="async">
-                        <strong id="gCoreCount">0</strong>
-                    </span>
-                    <span class="g-res-chip" title="Dummy Core — Nguyên liệu nâng Dummy Link x1–x5 (kiếm từ Xưởng Chế Tạo Doll, trùng Doll GFL1 hoặc đổi giới hạn ở Trading Post)">
-                        <img class="g-ico" src="assets/icons/gfl1_dummy_core.png" alt="Dummy Core" decoding="async">
-                        <strong id="gDummyCoreCount">0</strong>
-                    </span>
+                    <div class="g-res-row">
+                        <span class="g-res-chip" title="Targeted Access Permission — Vé Giới Hạn (Banner Nhân Vật & Vũ Khí Giới Hạn)">
+                            <img class="g-ico" src="assets/icons/icon_targeted.png" alt="Vé Giới Hạn" decoding="async">
+                            <span class="res-lbl">Giới Hạn</span>
+                            <strong id="gTargetedCount">0</strong>
+                        </span>
+                        <span class="g-res-chip" title="Access Permission — Vé Thường (Banner Standard 5★ Gốc · Mốc 260)">
+                            <img class="g-ico" src="assets/icons/icon_standard.png" alt="Vé Thường" decoding="async">
+                            <span class="res-lbl">Thường</span>
+                            <strong id="gStandardCount">0</strong>
+                        </span>
+                        <span class="g-res-chip" title="Vault-Tec Lunchbox — Hộp Cơm Đất Hoang Fallout 4 / FNV">
+                            <img class="g-ico" src="assets/icons/icon_lunchbox.png" alt="Lunchbox" decoding="async">
+                            <strong id="gLunchboxCount">0</strong>
+                        </span>
+                        <span class="g-res-chip" title="Redundant Piece — Mảnh Tái Cấu Trúc (Trùng 5★ +30 · Trùng 4★ +8 · MAX ×2 · Rã rác +1/+3/+6)">
+                            <img class="g-ico" src="assets/icons/icon_piece.png" alt="Mảnh" decoding="async">
+                            <strong id="gCoreCount">0</strong>
+                        </span>
+                        <span class="g-res-chip" title="Dummy Core — Nguyên liệu nâng Dummy Link x1–x5 (kiếm từ Xưởng Chế Tạo Doll, trùng Doll GFL1 hoặc đổi giới hạn ở Trading Post)">
+                            <img class="g-ico" src="assets/icons/gfl1_dummy_core.png" alt="Dummy Core" decoding="async">
+                            <strong id="gDummyCoreCount">0</strong>
+                        </span>
+                    </div>
 
-                    <button type="button" id="gOathHallBtn" class="g-btn g-oath-hall-btn" title="Mở Sảnh Thệ Ước &amp; Xuất Thẻ Căn Cước Chỉ Huy (.png)">💍 Sảnh Thệ Ước &amp; Thẻ Chỉ Huy <span class="g-nav-pill" id="gOathHallBadge">0</span></button>
-                    <button type="button" id="gSaveCodeBtn" class="g-btn" title="Xuất / Nhập Save Code để đồng bộ tiến độ giữa PC và Điện thoại">💾 Save Code</button>
-                    <button type="button" id="gTgmLockBtn" class="g-btn g-tgm-lock-btn tgm-cheat-only" title="Tắt God Mode (TGM) và ẩn lại toàn bộ nút Cheat">🛠️ TGM · 🔒 Khóa</button>
+                    <div class="g-util-row">
+                        <button type="button" id="gOathHallBtn" class="g-btn g-oath-hall-btn" title="Mở Sảnh Thệ Ước &amp; Xuất Thẻ Căn Cước Chỉ Huy (.png)">💍 <span class="g-oath-long">Sảnh Thệ Ước &amp; Thẻ Chỉ Huy</span><span class="g-oath-short">Thệ Ước</span> <span class="g-nav-pill" id="gOathHallBadge">0</span></button>
+                        <button type="button" id="gSaveCodeBtn" class="g-btn" title="Xuất / Nhập Save Code để đồng bộ tiến độ giữa PC và Điện thoại">💾 Save<span class="g-save-long"> Code</span></button>
+                        <button type="button" id="gTgmLockBtn" class="g-btn g-tgm-lock-btn tgm-cheat-only" title="Tắt God Mode (TGM) và ẩn lại toàn bộ nút Cheat">🛠️ TGM · 🔒 Khóa</button>
 
-                    <div class="g-bgm-bar" title="Elmo Pip-Radio &amp; Custom Playlist Player (GFL1/2 + Fallout 3/NV/4)">
-                        <button type="button" id="gBgmToggleBtn" class="g-bgm-btn" aria-pressed="true">BGM ON</button>
-                        <button type="button" id="gRadioOpenBtn" class="g-bgm-btn" style="border-color:rgba(52,211,153,0.55); color:#a7f3d0; display:inline-flex; align-items:center; gap:5px;" title="Mở Elmo Pip-Radio &amp; Custom Playlist Player"><img class="ui-icon-img sm" src="assets/icons/ui/radio.webp" alt="" aria-hidden="true"> Radio</button>
-                        <input type="range" id="gBgmVolume" class="sfx-slider" min="0" max="100" value="35" aria-label="Âm lượng nhạc nền">
-                        <span id="gBgmVolPct" class="sfx-vol-pct">35%</span>
+                        <div class="g-bgm-bar" title="Elmo Pip-Radio &amp; Custom Playlist Player (GFL1/2 + Fallout 3/NV/4)">
+                            <button type="button" id="gBgmToggleBtn" class="g-bgm-btn" aria-pressed="true">BGM ON</button>
+                            <button type="button" id="gRadioOpenBtn" class="g-bgm-btn" style="border-color:rgba(52,211,153,0.55); color:#a7f3d0; display:inline-flex; align-items:center; gap:5px;" title="Mở Elmo Pip-Radio &amp; Custom Playlist Player"><img class="ui-icon-img sm" src="assets/icons/ui/radio.webp" alt="" aria-hidden="true"> Radio</button>
+                            <input type="range" id="gBgmVolume" class="sfx-slider" min="0" max="100" value="35" aria-label="Âm lượng nhạc nền">
+                            <span id="gBgmVolPct" class="sfx-vol-pct">35%</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -432,6 +436,7 @@
                         <div class="squad-3d-viewport" id="squad3dViewport">
                             <img class="squad-3d-bg-img" id="squad3dBgImg" src="assets/bg/bg_gfl2.webp" alt="Hình nền chiến trường Elmo" decoding="async">
                             <div class="squad-3d-scrim"></div>
+                            <div class="squad-3d-hint-strip" id="squad3dHintStrip">👆 Chạm 1 bé Chibi (hoặc ô vị trí) ➔ chạm ô đích để chuyển vị trí · Ô xanh lá = tối ưu!</div>
                             <div class="squad-3d-perspective">
                                 <div class="squad-3d-board" id="squad3dBoard"></div>
                             </div>
@@ -548,22 +553,25 @@
                     <div id="lnReaderView" class="ln-reader hidden">
                         <div class="story-reader-bar" id="lnReaderTopBar">
                             <div class="ln-reader-left">
-                                <button type="button" class="g-btn accent" id="lnBackLobbyBtn">&larr; Sảnh Chương</button>
+                                <button type="button" class="g-btn accent" id="lnBackLobbyBtn">&larr; Sảnh<span class="rd-long"> Chương</span></button>
                                 <select id="lnQuickJumpSelect" class="ln-quick-jump" aria-label="Nhảy nhanh tới Hồi" title="Chọn nhanh bất kỳ Hồi nào trong Chính Truyện"></select>
                                 <span id="lnReaderLabel" class="ln-reader-loc-lbl"></span>
                             </div>
                             <div class="ln-reader-right">
-                                <button type="button" class="g-mini-btn reader-calm-btn" id="lnCalmToggleBtn" title="Chế độ Đọc Tĩnh Café Zucchero (tắt nền mờ &amp; chuyển giấy tối dịu ấm mắt)">☕ Đọc Tĩnh</button>
-                                <button type="button" class="g-mini-btn reader-lh-btn" id="lnLineHeightBtn" title="Đổi nhanh giãn dòng (1.65 / 1.85 / 2.05)">↕ 1.85</button>
-                                <button type="button" class="g-mini-btn reader-top-btn" id="lnResetScrollBtn" title="Cuộn mượt về đầu Hồi để đọc lại">↺ Về đầu</button>
-                                <button type="button" class="g-mini-btn" id="lnReaderMapBtn" title="Mở Bản đồ Hành quân Fallout 4">🗺️ Map</button>
-                                <button type="button" class="g-mini-btn" id="lnReaderStatusBtn" title="Xem trạng thái tàu Elmo & đội hình tại Chương này">📊 Elmo</button>
-                                <button type="button" class="ln-scene-bgm-btn" id="lnSceneBgmToggleBtn" title="Tự động chuyển êm nhạc nền Ambient riêng của từng Hồi">🎵 Cảnh: BẬT</button>
-                                <button type="button" class="g-mini-btn" id="lnFontDecBtn" title="Giảm cỡ chữ">A-</button>
-                                <span id="lnFontVal" style="font-family:var(--font-mono); font-size:11px; color:#fde68a; min-width:30px; text-align:center;">16px</span>
-                                <button type="button" class="g-mini-btn" id="lnFontIncBtn" title="Tăng cỡ chữ">A+</button>
-                                <button type="button" class="g-btn" id="lnPrevEpBtn">&lsaquo; Trước</button>
-                                <button type="button" class="g-btn" id="lnNextEpBtn">Sau &rsaquo;</button>
+                                <div class="reader-settings-drawer" id="lnReaderSettingsDrawer">
+                                    <button type="button" class="g-mini-btn reader-calm-btn" id="lnCalmToggleBtn" title="Chế độ Đọc Tĩnh Café Zucchero (tắt nền mờ &amp; chuyển giấy tối dịu ấm mắt)">☕ Đọc Tĩnh</button>
+                                    <button type="button" class="g-mini-btn reader-lh-btn" id="lnLineHeightBtn" title="Đổi nhanh giãn dòng (1.65 / 1.85 / 2.05)">↕ 1.85</button>
+                                    <button type="button" class="g-mini-btn reader-top-btn" id="lnResetScrollBtn" title="Cuộn mượt về đầu Hồi để đọc lại">↺ Về đầu</button>
+                                    <button type="button" class="g-mini-btn" id="lnReaderMapBtn" title="Mở Bản đồ Hành quân Fallout 4">🗺️ Map</button>
+                                    <button type="button" class="g-mini-btn" id="lnReaderStatusBtn" title="Xem trạng thái tàu Elmo & đội hình tại Chương này">📊 Elmo</button>
+                                    <button type="button" class="ln-scene-bgm-btn" id="lnSceneBgmToggleBtn" title="Tự động chuyển êm nhạc nền Ambient riêng của từng Hồi">🎵 Cảnh: BẬT</button>
+                                    <button type="button" class="g-mini-btn" id="lnFontDecBtn" title="Giảm cỡ chữ">A-</button>
+                                    <span id="lnFontVal" style="font-family:var(--font-mono); font-size:11px; color:#fde68a; min-width:30px; text-align:center;">16px</span>
+                                    <button type="button" class="g-mini-btn" id="lnFontIncBtn" title="Tăng cỡ chữ">A+</button>
+                                </div>
+                                <button type="button" class="g-mini-btn reader-gear-btn" id="lnReaderGearBtn" aria-expanded="false" aria-controls="lnReaderSettingsDrawer" title="Cài đặt đọc Chính Truyện">⚙️</button>
+                                <button type="button" class="g-btn" id="lnPrevEpBtn">&lsaquo;<span class="rd-long"> Trước</span></button>
+                                <button type="button" class="g-btn" id="lnNextEpBtn"><span class="rd-long">Sau </span>&rsaquo;</button>
                             </div>
                         </div>
                         <article id="lnReaderBody" class="story-reader-paper"></article>
@@ -582,19 +590,22 @@
             <!-- GIAO DIỆN ĐỌC TẬP (LIGHT NOVEL 780px — NỀN TỐI DỊU #0c111a) -->
             <div id="storyReaderView" class="story-reader hidden">
                 <div class="story-reader-bar" id="storyReaderTopBar">
-                    <div class="story-reader-controls">
-                        <button type="button" class="g-btn accent" id="storyBackLobbyBtn">&larr; Sảnh Tập</button>
+                    <div class="story-reader-controls story-reader-left">
+                        <button type="button" class="g-btn accent" id="storyBackLobbyBtn">&larr; Sảnh<span class="rd-long"> Tập</span></button>
                         <span id="storyReaderLabel" style="font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:14.5px; font-weight:700; color:#f8fafc;"></span>
                     </div>
-                    <div class="story-reader-controls">
-                        <button type="button" class="g-mini-btn reader-calm-btn" id="storyCalmToggleBtn" title="Chế độ Đọc Tĩnh Café Zucchero (tắt nền mờ &amp; chuyển giấy tối dịu ấm mắt)">☕ Đọc Tĩnh</button>
-                        <button type="button" class="g-mini-btn reader-lh-btn" id="storyLineHeightBtn" title="Đổi nhanh giãn dòng (1.65 / 1.85 / 2.05)">↕ 1.85</button>
-                        <button type="button" class="g-mini-btn reader-top-btn" id="storyResetScrollBtn" title="Cuộn mượt về đầu Tập để đọc lại">↺ Về đầu</button>
-                        <button type="button" class="g-mini-btn" id="storyFontDecBtn" title="Giảm cỡ chữ">A-</button>
-                        <span id="storyFontVal" style="font-family:var(--font-mono); font-size:11px; color:#fde68a; min-width:34px; text-align:center;">16px</span>
-                        <button type="button" class="g-mini-btn" id="storyFontIncBtn" title="Tăng cỡ chữ">A+</button>
-                        <button type="button" class="g-btn" id="storyPrevEpBtn">&lsaquo; Tập trước</button>
-                        <button type="button" class="g-btn" id="storyNextEpBtn">Tập sau &rsaquo;</button>
+                    <div class="story-reader-controls story-reader-right">
+                        <div class="reader-settings-drawer" id="storyReaderSettingsDrawer">
+                            <button type="button" class="g-mini-btn reader-calm-btn" id="storyCalmToggleBtn" title="Chế độ Đọc Tĩnh Café Zucchero (tắt nền mờ &amp; chuyển giấy tối dịu ấm mắt)">☕ Đọc Tĩnh</button>
+                            <button type="button" class="g-mini-btn reader-lh-btn" id="storyLineHeightBtn" title="Đổi nhanh giãn dòng (1.65 / 1.85 / 2.05)">↕ 1.85</button>
+                            <button type="button" class="g-mini-btn reader-top-btn" id="storyResetScrollBtn" title="Cuộn mượt về đầu Tập để đọc lại">↺ Về đầu</button>
+                            <button type="button" class="g-mini-btn" id="storyFontDecBtn" title="Giảm cỡ chữ">A-</button>
+                            <span id="storyFontVal" style="font-family:var(--font-mono); font-size:11px; color:#fde68a; min-width:34px; text-align:center;">16px</span>
+                            <button type="button" class="g-mini-btn" id="storyFontIncBtn" title="Tăng cỡ chữ">A+</button>
+                        </div>
+                        <button type="button" class="g-mini-btn reader-gear-btn" id="storyReaderGearBtn" aria-expanded="false" aria-controls="storyReaderSettingsDrawer" title="Cài đặt đọc truyện">⚙️</button>
+                        <button type="button" class="g-btn" id="storyPrevEpBtn">&lsaquo;<span class="rd-long"> Tập trước</span></button>
+                        <button type="button" class="g-btn" id="storyNextEpBtn"><span class="rd-long">Tập sau </span>&rsaquo;</button>
                     </div>
                 </div>
                 <article id="storyReaderBody" class="story-reader-paper"></article>
@@ -810,7 +821,11 @@
                 </div>
                 <div class="cmd-card-stage">
                     <canvas id="cmdCardCanvas" width="1200" height="630"></canvas>
-                    <div id="cmdCardStatus" style="font-family:var(--font-mono); font-size:11px; color:#94a3b8;">1200×630px · 100% Ảnh Cục Bộ Chống Lỗi CORS (PC &amp; Safari iOS)</div>
+                    <div id="cmdCardStatus" style="font-family:var(--font-mono); font-size:11px; color:#94a3b8; text-align:center;">1200×630px · 100% Ảnh Cục Bộ Chống Lỗi CORS (PC &amp; Safari iOS)</div>
+                    <div id="cmdCardIosFallback" class="cmd-card-ios-fallback" style="display:none;">
+                        <div class="cmd-card-ios-tip">📱 Nhấn giữ trực tiếp vào ảnh bên dưới ➔ <strong>Lưu vào Ảnh (Save to Photos)</strong></div>
+                        <img id="cmdCardPreviewImg" alt="Thẻ Căn Cước Chỉ Huy MBV Elmo (.png)" decoding="async">
+                    </div>
                 </div>
             </div>
         </div>
@@ -1981,6 +1996,7 @@
                         <div class="chat-speaker-row">
                             <span class="chat-speaker-name">${esc(b.speaker_label)}</span>
                             ${badgeHtml}
+                            ${b.speaker_key ? `<button type="button" class="banter-dossier-btn" data-open-speaker-dossier="${esc(b.speaker_key)}" title="Mở thẳng Hồ Sơ Nhân Vật">👤 Hồ sơ</button>` : ""}
                         </div>
                         <div class="chat-lines">${linesHtml}</div>
                     </div>
@@ -2035,6 +2051,8 @@
         if (!compareTrayEl) return;
         if (!compareIds.length || !isArmoryTabActive()) {
             compareTrayEl.classList.remove("open");
+            document.body.classList.remove("has-compare-tray");
+            document.documentElement.style.removeProperty("--cmp-tray-h");
             if (!compareIds.length) compareTrayEl.innerHTML = "";
             return;
         }
@@ -2059,6 +2077,13 @@
             </div>
         `;
         compareTrayEl.classList.add("open");
+        document.body.classList.add("has-compare-tray");
+        requestAnimationFrame(() => {
+            if (compareTrayEl && compareTrayEl.classList.contains("open")) {
+                const h = Math.ceil(compareTrayEl.getBoundingClientRect().height || 104);
+                document.documentElement.style.setProperty("--cmp-tray-h", `${h}px`);
+            }
+        });
     }
     document.querySelectorAll(".main-tab-btn").forEach((tbtn) => {
         tbtn.addEventListener("click", () => {
@@ -2868,6 +2893,7 @@
         const HIGHER_THAN_COMPARE = [
             "lnWattzLightbox",
             "pipRadioModal", "lnMapModal", "pullPlannerModal", "historyModal",
+            "oathHallModal", "arcadeModal",
             "saveCodeModal", "achievementModal", "dollModal", "npcModal",
             "lnStatusModal", "tgmCustomBannerModal", "core5Modal", "squadPickerModal", "bannerInfoModal", "roastModal"
         ];
