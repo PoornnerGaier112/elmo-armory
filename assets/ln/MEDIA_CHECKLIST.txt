@@ -55,6 +55,19 @@ Lưu ý: Mọi file Chỉ huy thả tay vào `assets/ln/` luôn được ưu ti�
   [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_mister_handy.webp     | Mister Handy Tuyến Tiếp Tế — Robot Mister Handy hỗ trợ hậu cần Commonwealth
   [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_mister_gutsy.webp     | Mister Gutsy Hỏa Lực Quân Sự — Đơn vị Mister Gutsy Xanh Lam trấn thủ pháo đài Starlight Drive-In cùng Ursula
   [ĐÃ CÓ]        assets/ln/scenes/ch4/ch4_gunners.webp          | Lính Đánh Thuê Gunners — Đội lính đánh thuê vũ trang chuyên nghiệp Gunners lăm le tuyến Nam Commonwealth
+  [ĐÃ CÓ]        assets/ln/scenes/ch4_ex/ex1_thicket_excavations.webp | Mỏ Đá Ngập Nước Thicket Excavations — Lòng hồ đá bốn triệu lít phía Đông Starlight cùng trạm bơm của Sully Mathis (Hồi EX-1A)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4_ex/ex1_tenpines_bluff.webp | Vách Đồi Tenpines Bluff — Khu định cư nhỏ bên đường ray Đông Bắc — điểm dừng chân của thương nhân áo giáp Lucas Miller (Hồi EX-1B)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4_ex/ex1_skylanes_1981.webp | Xác Chuyến Bay Skylanes Flight 1981 — Thung lũng cánh nhôm vương vãi xác máy bay phản lực dân dụng giữa rừng thông Đông Bắc (Hồi EX-1C)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4_ex/ex1_back_alley_bowling.webp | Sân Bowling & Võ Đài General Atomics — Bảy cửa tiệm robot chập mạch quanh khu giải trí General Atomics Galleria (Hồi EX-1D)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4_ex/ex1_ga_galleria.webp   | Khu Thương Mại General Atomics Galleria — Cổng vòm hai trăm năm và bức tượng Mr. Handy khổng lồ của The Director (Hồi EX-1E–1F)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4_ex/ex2_jalbert_disposal.webp | Bãi Rác Phóng Xạ Jalbert Brothers — Huyệt mộ thép bên đường ray trên trục nam tiến về nhà kính Graygarden (Hồi EX-2A)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4_ex/ex2_oberland_station.webp | Trạm Đường Sắt Oberland Station — Tháp tín hiệu gạch bờ Nam sông Charles nhìn ra tuyến đường ray chiến lược (Hồi EX-2C)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4_ex/ex2_beantown_brewery.webp | Nhà Máy Bia Beantown Brewery — Sàn thép hầm hơi cồn và sào huyệt của băng Raider Tower Tom bên bờ sông Charles (Hồi EX-2E)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4_ex/ex2_ufo_crash.webp     | Vệt Lửa Xanh & Hố Đáp Bờ Nam — Vệt sáng xanh kỳ lạ xé ngang bầu trời phía Nam Oberland và khu rừng cháy sém (Hồi EX-2D & 2F)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4_ex/ex3_wicked_shipping.webp | Bãi Xe Đầu Kéo Wicked Shipping — Kho bãi xe đầu kéo rỉ sét dọc tuyến Tây Nam dẫn từ trang trại Abernathy (Hồi EX-3B)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4_ex/ex3_sunshine_tidings.webp | Hợp Tác Xã Sunshine Tidings Co-op — Khu nhà gỗ hoang vắng bên bờ đập nơi Giáo sư Hòa Bình Professor Goodfeels tuần tra (Hồi EX-3C)
+  [ĐÃ CÓ]        assets/ln/scenes/ch4_ex/ex3_lonely_chapel.webp | Nhà Thờ Cô Độc Lonely Chapel — Ngôi nhà thờ đổ nát ẩn chứa đường hầm bí mật thông thẳng sang kho lương thực liên bang
+  [ĐÃ CÓ]        assets/ln/scenes/ch4_ex/ex3_federal_ration.webp | Kho Lương Thực Federal Ration Stockpile — Pháo đài boong-ke quân sự Tây Nam do băng Raider của Red Tourette chiếm đóng (Hồi EX-3D)
 
 --- 2. VIDEO CUTSCENE (assets/ln/video/ · MP4 16:9 < 25 MB) ---
   [ĐÃ CÓ]        assets/ln/video/ln_ch0_elmo_crash.mp4          | Cutscene Mở Màn — Chiến Xa Elmo Lao Qua Khe Nứt Không Gian — Video cắt cảnh mở màn gắn đầu Hồi 0.1 (MP4 16:9)
@@ -162,5 +175,11 @@ Lưu ý: Mọi file Chỉ huy thả tay vào `assets/ln/` luôn được ưu ti�
   [ĐÃ CÓ]        assets/ln/npcs/brian_fitzgerald.webp           | Brian Fitzgerald — Cư dân thị trấn Covenant & chồng Penny Fitzgerald
   [ĐÃ CÓ]        assets/ln/npcs/ted_huntley.webp                | Ted Huntley — Thợ săn & lính gác tháp Covenant
   [ĐÃ CÓ]        assets/ln/npcs/minutemen_robots.webp           | Đội Robot Xanh Lam Minutemen — 3 Mr. Handy tiếp tế + 1 Mr. Gutsy trấn thủ
+  [ĐÃ CÓ]        assets/ln/npcs/sully_mathis.webp               | Sully Mathis — Thợ tháo nước mỏ đá & đầu nậu phế liệu
+  [ĐÃ CÓ]        assets/ln/npcs/the_director.webp               | The Director — Mr. Handy Giám đốc điều hành Galleria
+  [ĐÃ CÓ]        assets/ln/npcs/doc_anderson.webp               | Doc Anderson — Nữ bác sĩ lang thang Commonwealth
+  [ĐÃ CÓ]        assets/ln/npcs/tower_tom.webp                  | Tower Tom — Thủ lĩnh băng Raider Beantown Brewery
+  [ĐÃ CÓ]        assets/ln/npcs/red_tourette.webp               | Red Tourette — Nữ thủ lĩnh băng Raider kho liên bang
+  [ĐÃ CÓ]        assets/ln/npcs/professor_goodfeels.webp        | Professor Goodfeels — Mr. Handy phong cách Hippie
 
 Lưu ý: Không vượt quá 25 MB/file để luôn tương thích Cloudflare Pages & GitHub Pages.

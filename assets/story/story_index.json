@@ -1,13 +1,13 @@
 {
-  "version": 7,
-  "season_title": "Ngoại Truyện: Elmo Gun Fact (6 Mùa + ⚔️ Melee · 49 Tập + EX)",
+  "version": 8,
+  "season_title": "Ngoại Truyện: Elmo Gun Fact (6 Mùa + ⚔️ Melee · 51 Tập + EX)",
   "regular_seasons": 6,
-  "gunfact_episodes": 42,
+  "gunfact_episodes": 44,
   "melee_episodes": 7,
-  "regular_episodes": 49,
+  "regular_episodes": 51,
   "ex_episodes": 1,
-  "total_episodes": 50,
-  "total_weapons": 375,
+  "total_episodes": 52,
+  "total_weapons": 387,
   "seasons": [
     {
       "id": 1,
@@ -58,10 +58,10 @@
       "id": 6,
       "code": "S6",
       "short": "Mùa 6",
-      "title": "Mùa 6 — Thép Bắc Cực, Cú Kiện Bản Quyền 4.6mm & Dàn Hỏa Lực Thế Hệ Mới (Tập 42)",
-      "weapon_range": "#370–#375",
+      "title": "Mùa 6 — Thép Bắc Cực, Café Zucchero & Bãi Bắn 6 Giờ Sáng (Tập 42–44)",
+      "weapon_range": "#370–#387",
       "accent": "#06b6d4",
-      "episode_count": 1
+      "episode_count": 3
     },
     {
       "id": 7,
@@ -143,7 +143,9 @@
         "ep_m6",
         "ep_m7",
         "ep_ex",
-        "ep_42"
+        "ep_42",
+        "ep_43",
+        "ep_44"
       ]
     },
     {
@@ -186,7 +188,9 @@
         "ep_m5",
         "ep_m6",
         "ep_m7",
-        "ep_42"
+        "ep_42",
+        "ep_43",
+        "ep_44"
       ]
     },
     {
@@ -228,7 +232,8 @@
         "ep_m5",
         "ep_m6",
         "ep_m7",
-        "ep_42"
+        "ep_42",
+        "ep_44"
       ]
     },
     {
@@ -269,7 +274,9 @@
         "ep_m4",
         "ep_m7",
         "ep_ex",
-        "ep_42"
+        "ep_42",
+        "ep_43",
+        "ep_44"
       ]
     },
     {
@@ -308,7 +315,8 @@
         "ep_m5",
         "ep_m6",
         "ep_m7",
-        "ep_ex"
+        "ep_ex",
+        "ep_44"
       ]
     },
     {
@@ -345,7 +353,9 @@
         "ep_m3",
         "ep_m4",
         "ep_m6",
-        "ep_42"
+        "ep_42",
+        "ep_43",
+        "ep_44"
       ]
     },
     {
@@ -381,7 +391,8 @@
         "ep_m4",
         "ep_m7",
         "ep_ex",
-        "ep_42"
+        "ep_42",
+        "ep_44"
       ]
     },
     {
@@ -417,7 +428,9 @@
         "ep_m2",
         "ep_m3",
         "ep_m5",
-        "ep_42"
+        "ep_42",
+        "ep_43",
+        "ep_44"
       ]
     },
     {
@@ -452,7 +465,8 @@
         "ep_40",
         "ep_m1",
         "ep_m7",
-        "ep_42"
+        "ep_42",
+        "ep_43"
       ]
     },
     {
@@ -484,7 +498,8 @@
         "ep_m1",
         "ep_m3",
         "ep_m5",
-        "ep_m7"
+        "ep_m7",
+        "ep_43"
       ]
     },
     {
@@ -517,7 +532,9 @@
         "ep_m5",
         "ep_m7",
         "ep_ex",
-        "ep_42"
+        "ep_42",
+        "ep_43",
+        "ep_44"
       ]
     },
     {
@@ -550,7 +567,9 @@
         "ep_39",
         "ep_40",
         "ep_41",
-        "ep_42"
+        "ep_42",
+        "ep_43",
+        "ep_44"
       ]
     },
     {
@@ -582,7 +601,8 @@
         "ep_m4",
         "ep_m6",
         "ep_ex",
-        "ep_42"
+        "ep_42",
+        "ep_43"
       ]
     },
     {
@@ -642,7 +662,8 @@
         "ep_m1",
         "ep_m3",
         "ep_m6",
-        "ep_ex"
+        "ep_ex",
+        "ep_43"
       ]
     },
     {
@@ -698,7 +719,8 @@
         "ep_35",
         "ep_38",
         "ep_40",
-        "ep_41"
+        "ep_41",
+        "ep_44"
       ]
     },
     {
@@ -824,7 +846,8 @@
         "ep_40",
         "ep_m4",
         "ep_m5",
-        "ep_m6"
+        "ep_m6",
+        "ep_44"
       ]
     },
     {
@@ -897,7 +920,8 @@
         "ep_41",
         "ep_m2",
         "ep_ex",
-        "ep_42"
+        "ep_42",
+        "ep_43"
       ]
     },
     {
@@ -968,7 +992,9 @@
         "ep_27",
         "ep_38",
         "ep_41",
-        "ep_42"
+        "ep_42",
+        "ep_43",
+        "ep_44"
       ]
     },
     {
@@ -991,7 +1017,8 @@
         "ep_29",
         "ep_31",
         "ep_41",
-        "ep_m3"
+        "ep_m3",
+        "ep_43"
       ]
     },
     {
@@ -1054,7 +1081,8 @@
         "ep_23",
         "ep_29",
         "ep_30",
-        "ep_41"
+        "ep_41",
+        "ep_44"
       ]
     },
     {
@@ -1074,7 +1102,9 @@
         "ep_12",
         "ep_24",
         "ep_31",
-        "ep_41"
+        "ep_41",
+        "ep_43",
+        "ep_44"
       ]
     },
     {
@@ -1151,7 +1181,8 @@
         "ep_11",
         "ep_19",
         "ep_ex",
-        "ep_42"
+        "ep_42",
+        "ep_43"
       ]
     },
     {
@@ -1169,7 +1200,9 @@
         "ep_18",
         "ep_22",
         "ep_31",
-        "ep_41"
+        "ep_41",
+        "ep_43",
+        "ep_44"
       ]
     },
     {
@@ -1221,7 +1254,8 @@
         "ep_03",
         "ep_05",
         "ep_22",
-        "ep_41"
+        "ep_41",
+        "ep_43"
       ]
     },
     {
@@ -1269,7 +1303,8 @@
       "episodes": [
         "ep_21",
         "ep_41",
-        "ep_42"
+        "ep_42",
+        "ep_44"
       ]
     },
     {
@@ -1454,7 +1489,9 @@
       "greeting_quote_vi": "Xuất phát thôi, Chỉ huy! Hôm nay em sẽ cố gắng hết sức!",
       "greeting_quote_en": "Let's go, Commander! I'll do my best today!",
       "episodes": [
-        "ep_06"
+        "ep_06",
+        "ep_43",
+        "ep_44"
       ]
     },
     {
@@ -6035,6 +6072,109 @@
         "springfield"
       ],
       "file": "assets/story/ep_42.json"
+    },
+    {
+      "id": "ep_43",
+      "number": "43",
+      "season": 6,
+      "season_short": "Mùa 6",
+      "is_ex": false,
+      "tag": "MÙA 6 · TẬP 43 // CAFÉ ZUCCHERO · TAM CHỊ EM G36 & SÁU QUỐC GIA (#376–#381)",
+      "title": "Tam Chị Em Nhà G36, Huyền Thoại A.R.G.O. & Dàn Chiến Binh Sáu Quốc Gia",
+      "title_theme": "amber-cafe",
+      "title_html": "Tam Chị Em Nhà <span class=\"t-amber\">G36</span>, Huyền Thoại <span class=\"t-cyan\">A.R.G.O.</span> &amp; <span class=\"t-mint\">Sáu Quốc Gia</span>",
+      "summary": "Đêm sau giờ đóng cửa tại Café Zucchero với 6 mẫu vũ khí ký gửi (#376–#381): quốc bảo Hàn Quốc Daewoo K2 (kỷ vật ăn kiêng của Yoohee), súng lục xuyên giáp FN Five-seveN Mk2, Benelli M4 / M1014 hệ A.R.G.O., đại liên Rheinmetall MG3 kèm mẫu thử lỗi T24, em út HK G36C với móc khóa capybara của Cecilia và tiểu liên polymer CZ Scorpion EVO 3 A1!",
+      "cover_bg": "assets/story/covers/ep_43.webp",
+      "accent": "#f59e0b",
+      "weapon_ids": [
+        376,
+        377,
+        378,
+        379,
+        380,
+        381
+      ],
+      "weapon_count": 6,
+      "dialogue_count": 58,
+      "lead_dolls": [
+        "gfl2_yoohee",
+        "gfl2_cecilia",
+        "gfl1_fiveseven",
+        "gfl1_m1014"
+      ],
+      "cast_keys": [
+        "springfield",
+        "centaureissi",
+        "mayling shen",
+        "vepley",
+        "sharkry",
+        "sabrina",
+        "m590",
+        "helen",
+        "asteria",
+        "koleda",
+        "cheeta",
+        "leva",
+        "colphne",
+        "negev",
+        "balthilde",
+        "peritya",
+        "makiatto",
+        "lenna",
+        "welrod"
+      ],
+      "file": "assets/story/ep_43.json"
+    },
+    {
+      "id": "ep_44",
+      "number": "44",
+      "season": 6,
+      "season_short": "Mùa 6",
+      "is_ex": false,
+      "tag": "MÙA 6 · TẬP 44 // BÃI BẮN 6 GIỜ SÁNG · TỨ HÙNG SHOTGUN & 6.8MM (#382–#387)",
+      "title": "Bãi Bắn 6 Giờ Sáng — Tứ Hùng Shotgun, Đại Chiến 6.8mm & Hỏa Tiễn Diệt Bia",
+      "title_theme": "tactical-dawn",
+      "title_html": "Bãi Bắn 6 Giờ Sáng: <span class=\"t-amber\">Tứ Hùng Shotgun</span>, <span class=\"t-cyan\">Đại Chiến 6.8mm</span> &amp; <span class=\"t-mint\">Hỏa Tiễn Diệt Bia</span>",
+      "summary": "6 giờ sáng ngoài bãi bắn mạn tàu Elmo với 6 khí tài đỉnh cao (#382–#387): màn so kè shotgun của Sabrina–M590–Helen–Lind cùng M26 MASS (VLK Rogue) và Browning Citori 725 (Lockwood 300), súng trường Nhật Howa Type 20, bullpup vỏ polymer 6.8mm General Dynamics RM277 (Cronen Squall), bắn tỉa đa cỡ nòng Barrett MRAD / Mk 22 (MCPR-300) và đại liên tên lửa mini Mk 41 Gyrojet!",
+      "cover_bg": "assets/story/covers/ep_44.webp",
+      "accent": "#38bdf8",
+      "weapon_ids": [
+        382,
+        383,
+        384,
+        385,
+        386,
+        387
+      ],
+      "weapon_count": 6,
+      "dialogue_count": 51,
+      "lead_dolls": [
+        "gfl1_m26_mass",
+        "gfl2_sabrina",
+        "gfl2_helen",
+        "gfl2_lind"
+      ],
+      "cast_keys": [
+        "sabrina",
+        "m590",
+        "helen",
+        "lind",
+        "negev",
+        "mayling shen",
+        "leva",
+        "balthilde",
+        "klukai",
+        "asteria",
+        "koleda",
+        "makiatto",
+        "jiangyu",
+        "springfield",
+        "cheyanne",
+        "ntw-20",
+        "voymastina",
+        "soppo"
+      ],
+      "file": "assets/story/ep_44.json"
     },
     {
       "id": "ep_m1",

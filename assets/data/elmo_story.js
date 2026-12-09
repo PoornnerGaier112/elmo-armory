@@ -948,6 +948,8 @@
         };
     }
 
+    let latestLnCode = "Hồi EX-3D";
+
     function renderResumeStrip() {
         if (!storyResumeBtn || !storyResumeTitle || !storyResumePct) return;
         const last = readerCore.getLastRead();
@@ -967,8 +969,8 @@
         }
         const { latestGun, latestMelee } = getLatestEpisodesInfo();
         if (storyLatestLnChip) {
-            storyLatestLnChip.innerHTML = `<img class="ui-icon-img sm" src="assets/icons/ui/book.webp" alt="" aria-hidden="true"> LN mới nhất (Hồi 4.4D)`;
-            storyLatestLnChip.title = "Mở ngay Hồi mới nhất của Chính Truyện Chương 4 (Hồi 4.4D)";
+            storyLatestLnChip.innerHTML = `<img class="ui-icon-img sm" src="assets/icons/ui/book.webp" alt="" aria-hidden="true"> LN mới nhất (${esc(latestLnCode)})`;
+            storyLatestLnChip.title = `Mở ngay Hồi mới nhất của Chính Truyện Chương 4 (${latestLnCode})`;
         }
         if (storyLatestGunChip && latestGun) {
             storyLatestGunChip.dataset.targetEp = latestGun.id;
@@ -1697,7 +1699,9 @@
                     }) || lnIdx.episodes_order[lnIdx.episodes_order.length - 1];
                     const hit = allEpMap.get(lastId);
                     const lastCode = hit ? hit.code : lastId;
-                    storyLatestLnChip.textContent = `📖 LN mới nhất (${lastCode})`;
+                    latestLnCode = lastCode;
+                    storyLatestLnChip.innerHTML = `<img class="ui-icon-img sm" src="assets/icons/ui/book.webp" alt="" aria-hidden="true"> LN mới nhất (${esc(lastCode)})`;
+                    storyLatestLnChip.title = `Mở ngay Hồi mới nhất của Chính Truyện Chương 4 (${lastCode})`;
                 }
             }).catch(() => {});
         }
@@ -1834,11 +1838,11 @@
     const LN_TGM_KEY = "elmo_ln_tgm_v1";
     const LN_SCENE_BGM_KEY = "elmo_ln_scene_bgm_v1";
     const LN_MAP_MODE_KEY = "elmo_ln_map_mode_v1";
-    const LN_MAP_COORDS_KEY = "elmo_ln_map_coords_v37";
+    const LN_MAP_COORDS_KEY = "elmo_ln_map_coords_v37b";
     const LN_SORT_KEY = "elmo_ln_sort_v1";
 
-    // Bảng manifest 19 địa danh chuẩn hóa V3.7a (nạp trực tiếp từ tools/v37a_map_manifest.json)
-    const V37A_MAP_MANIFEST = {"vault111_hill":{"id":"vault111_hill","order":1,"name":"Đồi Vault 111","x":20.5,"y":16.0,"icon_type":"vault","thumb":"assets/ln/map_thumbs/01_vault111_hill.webp","labelPos":"left"},"sanctuary_hills":{"id":"sanctuary_hills","order":2,"name":"Sanctuary Hills","x":30.5,"y":20.0,"icon_type":"settlement","thumb":"assets/ln/map_thumbs/02_sanctuary_hills.webp","labelPos":"right"},"red_rocket":{"id":"red_rocket","order":3,"name":"Red Rocket","x":36.8,"y":29.5,"icon_type":"filling_station","thumb":"assets/ln/map_thumbs/03_red_rocket.webp","labelPos":"left"},"concord":{"id":"concord","order":4,"name":"Concord","x":45.5,"y":40.0,"icon_type":"city","thumb":"assets/ln/map_thumbs/04_concord.webp","labelPos":"right"},"robotics_disposal":{"id":"robotics_disposal","order":5,"name":"Robotics Disposal Ground","x":52.0,"y":10.0,"icon_type":"junkyard","thumb":"assets/ln/map_thumbs/05_robotics_disposal.webp","labelPos":"top"},"usaf_olivia":{"id":"usaf_olivia","order":6,"name":"USAF Olivia","x":60.5,"y":16.5,"icon_type":"satellite","thumb":"assets/ln/map_thumbs/06_usaf_olivia.webp","labelPos":"right"},"abernathy_farm":{"id":"abernathy_farm","order":7,"name":"Abernathy Farm","x":33.0,"y":44.5,"icon_type":"farm","thumb":"assets/ln/map_thumbs/07_abernathy_farm.webp","labelPos":"left"},"drumlin_diner":{"id":"drumlin_diner","order":8,"name":"Drumlin Diner","x":52.5,"y":57.5,"icon_type":"diner","thumb":"assets/ln/map_thumbs/08_drumlin_diner.webp","labelPos":"left"},"starlight_drivein":{"id":"starlight_drivein","order":9,"name":"Starlight Drive-In","x":61.0,"y":56.5,"icon_type":"drive_in","thumb":"assets/ln/map_thumbs/09_starlight_drivein.webp","labelPos":"top"},"lexington_corvega":{"id":"lexington_corvega","order":10,"name":"Lexington & Corvega","x":65.5,"y":74.0,"icon_type":"factory","thumb":"assets/ln/map_thumbs/10_lexington_corvega.webp","labelPos":"left"},"covenant":{"id":"covenant","order":11,"name":"Covenant & The Compound","x":82.5,"y":64.0,"icon_type":"settlement","thumb":"assets/ln/map_thumbs/11_covenant.webp","labelPos":"top"},"bunker_hill":{"id":"bunker_hill","order":12,"name":"Bunker Hill","x":91.5,"y":94.5,"icon_type":"monument","thumb":"assets/ln/map_thumbs/12_bunker_hill.webp","labelPos":"left"},"cambridge_pd":{"id":"cambridge_pd","order":13,"name":"Cambridge & College Square","x":75.5,"y":93.5,"icon_type":"police","thumb":"assets/ln/map_thumbs/13_cambridge_pd.webp","labelPos":"left"},"graygarden":{"id":"graygarden","order":14,"name":"Nhà Kính Graygarden","x":55.5,"y":88.5,"icon_type":"farm","thumb":"assets/ln/map_thumbs/14_graygarden.webp","labelPos":"top"},"arcjet_systems":{"id":"arcjet_systems","order":15,"name":"ArcJet Systems","x":41.5,"y":83.0,"icon_type":"office","thumb":"assets/ln/map_thumbs/15_arcjet_systems.webp","labelPos":"left"},"weston_water":{"id":"weston_water","order":16,"name":"Nhà Máy Nước Weston","x":44.5,"y":93.5,"icon_type":"factory","thumb":"assets/ln/map_thumbs/16_weston_water.webp","labelPos":"left"},"covenant_mine_bridge":{"id":"covenant_mine_bridge","order":17,"name":"Tucker Memorial Bridge (Cầu Mìn Nam Covenant)","x":89.5,"y":82.0,"icon_type":"bridge","thumb":"assets/ln/map_thumbs/17_tucker_bridge.webp","labelPos":"top"},"wattz_electronics":{"id":"wattz_electronics","order":18,"name":"Tòa Nhà Điện Tử Wattz","x":86.0,"y":88.0,"icon_type":"office","thumb":"assets/ln/wattz_dossier/wattz_06_showroom_hero.webp","labelPos":"left"},"t51_checkpoint":{"id":"t51_checkpoint","order":19,"name":"Chốt Quân Sự T-51","x":81.5,"y":79.5,"icon_type":"military","thumb":"assets/ln/map_thumbs/19_t51_checkpoint.webp","labelPos":"left"}};
+    // Bảng manifest 29 địa danh chuẩn hóa V3.7b (19 mốc V3.7a + 10 mốc EX-1/2/3 V3.7b)
+    const V37A_MAP_MANIFEST = {"vault111_hill":{"id":"vault111_hill","order":1,"name":"Đồi Vault 111","x":20.5,"y":16.0,"icon_type":"vault","thumb":"assets/ln/map_thumbs/01_vault111_hill.webp","labelPos":"left","is_ex_node":false,"branch":""},"sanctuary_hills":{"id":"sanctuary_hills","order":2,"name":"Sanctuary Hills","x":30.5,"y":20.0,"icon_type":"settlement","thumb":"assets/ln/map_thumbs/02_sanctuary_hills.webp","labelPos":"right","is_ex_node":false,"branch":""},"red_rocket":{"id":"red_rocket","order":3,"name":"Red Rocket","x":36.8,"y":29.5,"icon_type":"filling_station","thumb":"assets/ln/map_thumbs/03_red_rocket.webp","labelPos":"left","is_ex_node":false,"branch":""},"concord":{"id":"concord","order":4,"name":"Concord","x":45.5,"y":40.0,"icon_type":"city","thumb":"assets/ln/map_thumbs/04_concord.webp","labelPos":"right","is_ex_node":false,"branch":""},"robotics_disposal":{"id":"robotics_disposal","order":5,"name":"Robotics Disposal Ground","x":52.0,"y":10.0,"icon_type":"junkyard","thumb":"assets/ln/map_thumbs/05_robotics_disposal.webp","labelPos":"top","is_ex_node":false,"branch":""},"usaf_olivia":{"id":"usaf_olivia","order":6,"name":"USAF Olivia","x":60.5,"y":16.5,"icon_type":"satellite","thumb":"assets/ln/map_thumbs/06_usaf_olivia.webp","labelPos":"right","is_ex_node":false,"branch":""},"abernathy_farm":{"id":"abernathy_farm","order":7,"name":"Abernathy Farm","x":33.0,"y":44.5,"icon_type":"farm","thumb":"assets/ln/map_thumbs/07_abernathy_farm.webp","labelPos":"left","is_ex_node":false,"branch":""},"drumlin_diner":{"id":"drumlin_diner","order":8,"name":"Drumlin Diner","x":52.5,"y":57.5,"icon_type":"diner","thumb":"assets/ln/map_thumbs/08_drumlin_diner.webp","labelPos":"left","is_ex_node":false,"branch":""},"starlight_drivein":{"id":"starlight_drivein","order":9,"name":"Starlight Drive-In","x":61.0,"y":56.5,"icon_type":"drive_in","thumb":"assets/ln/map_thumbs/09_starlight_drivein.webp","labelPos":"top","is_ex_node":false,"branch":""},"lexington_corvega":{"id":"lexington_corvega","order":10,"name":"Lexington & Corvega","x":65.5,"y":74.0,"icon_type":"factory","thumb":"assets/ln/map_thumbs/10_lexington_corvega.webp","labelPos":"left","is_ex_node":false,"branch":""},"covenant":{"id":"covenant","order":11,"name":"Covenant & The Compound","x":82.5,"y":64.0,"icon_type":"settlement","thumb":"assets/ln/map_thumbs/11_covenant.webp","labelPos":"top","is_ex_node":false,"branch":""},"bunker_hill":{"id":"bunker_hill","order":12,"name":"Bunker Hill","x":91.5,"y":94.5,"icon_type":"monument","thumb":"assets/ln/map_thumbs/12_bunker_hill.webp","labelPos":"left","is_ex_node":false,"branch":""},"cambridge_pd":{"id":"cambridge_pd","order":13,"name":"Cambridge & College Square","x":75.5,"y":93.5,"icon_type":"police","thumb":"assets/ln/map_thumbs/13_cambridge_pd.webp","labelPos":"left","is_ex_node":false,"branch":""},"graygarden":{"id":"graygarden","order":14,"name":"Nhà Kính Graygarden","x":55.5,"y":88.5,"icon_type":"farm","thumb":"assets/ln/map_thumbs/14_graygarden.webp","labelPos":"top","is_ex_node":false,"branch":""},"arcjet_systems":{"id":"arcjet_systems","order":15,"name":"ArcJet Systems","x":41.5,"y":83.0,"icon_type":"office","thumb":"assets/ln/map_thumbs/15_arcjet_systems.webp","labelPos":"left","is_ex_node":false,"branch":""},"weston_water":{"id":"weston_water","order":16,"name":"Nhà Máy Nước Weston","x":44.5,"y":93.5,"icon_type":"factory","thumb":"assets/ln/map_thumbs/16_weston_water.webp","labelPos":"left","is_ex_node":false,"branch":""},"covenant_mine_bridge":{"id":"covenant_mine_bridge","order":17,"name":"Tucker Memorial Bridge (Cầu Mìn Nam Covenant)","x":89.5,"y":82.0,"icon_type":"bridge","thumb":"assets/ln/map_thumbs/17_tucker_bridge.webp","labelPos":"top","is_ex_node":false,"branch":""},"wattz_electronics":{"id":"wattz_electronics","order":18,"name":"Tòa Nhà Điện Tử Wattz","x":86.0,"y":88.0,"icon_type":"office","thumb":"assets/ln/wattz_dossier/wattz_06_showroom_hero.webp","labelPos":"left","is_ex_node":false,"branch":""},"t51_checkpoint":{"id":"t51_checkpoint","order":19,"name":"Chốt Quân Sự T-51","x":81.5,"y":79.5,"icon_type":"military","thumb":"assets/ln/map_thumbs/19_t51_checkpoint.webp","labelPos":"left","is_ex_node":false,"branch":""},"thicket_excavations":{"id":"thicket_excavations","order":20,"name":"Thicket Excavations","x":58.5,"y":28.5,"icon_type":"quarry","thumb":"assets/ln/map_thumbs/20_thicket_excavations.webp","labelPos":"right","is_ex_node":true,"branch":"EX-1"},"tenpines_bluff":{"id":"tenpines_bluff","order":21,"name":"Tenpines Bluff","x":73.0,"y":20.5,"icon_type":"farm","thumb":"assets/ln/map_thumbs/21_tenpines_bluff.webp","labelPos":"bottom","is_ex_node":true,"branch":"EX-1"},"skylanes_1981":{"id":"skylanes_1981","order":22,"name":"Skylanes Flight 1981","x":85.5,"y":30.5,"icon_type":"airfield","thumb":"assets/ln/map_thumbs/22_skylanes_1981.webp","labelPos":"bottom","is_ex_node":true,"branch":"EX-1"},"general_atomics_galleria":{"id":"general_atomics_galleria","order":23,"name":"General Atomics Galleria","x":93.5,"y":21.5,"icon_type":"office","thumb":"assets/ln/map_thumbs/23_ga_galleria.webp","labelPos":"left","is_ex_node":true,"branch":"EX-1"},"oberland_station":{"id":"oberland_station","order":24,"name":"Oberland Station","x":56.5,"y":95.5,"icon_type":"farm","thumb":"assets/ln/map_thumbs/24_oberland_station.webp","labelPos":"right","is_ex_node":true,"branch":"EX-2"},"beantown_brewery":{"id":"beantown_brewery","order":25,"name":"Beantown Brewery","x":66.5,"y":86.5,"icon_type":"factory","thumb":"assets/ln/map_thumbs/25_beantown_brewery.webp","labelPos":"top","is_ex_node":true,"branch":"EX-2"},"wicked_shipping":{"id":"wicked_shipping","order":26,"name":"Wicked Shipping Fleet Lockup","x":27.5,"y":50.5,"icon_type":"factory","thumb":"assets/ln/map_thumbs/26_wicked_shipping.webp","labelPos":"left","is_ex_node":true,"branch":"EX-3"},"sunshine_tidings":{"id":"sunshine_tidings","order":27,"name":"Sunshine Tidings Co-op","x":25.5,"y":76.5,"icon_type":"settlement","thumb":"assets/ln/map_thumbs/27_sunshine_tidings.webp","labelPos":"left","is_ex_node":true,"branch":"EX-3"},"lonely_chapel":{"id":"lonely_chapel","order":28,"name":"Lonely Chapel","x":21.5,"y":86.5,"icon_type":"church","thumb":"assets/ln/map_thumbs/28_lonely_chapel.webp","labelPos":"left","is_ex_node":true,"branch":"EX-3"},"federal_ration_stockpile":{"id":"federal_ration_stockpile","order":29,"name":"Federal Ration Stockpile","x":28.5,"y":94.0,"icon_type":"military","thumb":"assets/ln/map_thumbs/29_federal_ration.webp","labelPos":"left","is_ex_node":true,"branch":"EX-3"}};
 
     // Bộ biểu tượng Pip-Boy Fallout 4 chuẩn theo từng icon_type (đơn sắc currentColor, sắc nét ở cả chế độ Pip-Boy & Màu Gốc)
     const PIPBOY_SVG_ICONS = {
@@ -1857,6 +1861,9 @@
         office: `<path fill="currentColor" d="M4.6 3h14.8v16.4H21V21H3v-1.6h1.6V3zm2.6 2.4v2.1h2.4V5.4H7.2zm3.6 0v2.1h2.4V5.4h-2.4zm3.6 0v2.1h2.4V5.4h-2.4zm-7.2 3.7v2.1h2.4V9.1H7.2zm3.6 0v2.1h2.4V9.1h-2.4zm3.6 0v2.1h2.4V9.1h-2.4zm-7.2 3.7v2.1h2.4v-2.1H7.2zm3.6 0v2.1h2.4v-2.1h-2.4zm3.6 0v2.1h2.4v-2.1h-2.4zm-4.2 3.7v2.9h3.6v-2.9h-3.6z"/>`,
         bridge: `<path fill="currentColor" d="M2.4 7.8h19.2v2.4H20v6.2h-2.4v-2.1c-.9-2.2-3.1-3.6-5.6-3.6s-4.7 1.4-5.6 3.6v2.1H4v-6.2H2.4V7.8zm3.2-2.4h2.2v2H5.6v-2zm10.6 0h2.2v2h-2.2v-2zM2.5 18.2c1.4 0 2.1.8 3.2.8s1.8-.8 3.2-.8 2.1.8 3.1.8 1.8-.8 3.1-.8 2.1.8 3.2.8 1.8-.8 3.2-.8V20c-1.4 0-2.1.8-3.2.8s-1.8-.8-3.2-.8-2.1.8-3.1.8-1.8-.8-3.1-.8-2.1.8-3.2.8-1.8-.8-3.2-.8v-1.8z"/>`,
         military: `<path fill="currentColor" d="M12 2.4 4.4 5.4v5.7c0 4.9 3.2 9.1 7.6 10.6 4.4-1.5 7.6-5.7 7.6-10.6V5.4L12 2.4zm0 2.2 5.4 2.1v4.4c0 3.7-2.3 7-5.4 8.3-3.1-1.3-5.4-4.6-5.4-8.3V6.7L12 4.6zm0 2.2-1.2 2.5-2.8.4 2 2-.5 2.8 2.5-1.3 2.5 1.3-.5-2.8 2-2-2.8-.4L12 6.8z"/>`,
+        quarry: `<path fill="currentColor" d="M3 10.2h4.2l1.8 2.8h6l1.8-2.8H21v2.2h-2.9l-2 3.2H7.9l-2-3.2H3v-2.2zm2.2 5.8h13.6v2.2H5.2V16zm2.6 3.2h8.4V21H7.8v-1.8zM11 3.4l5.8 5.2-1.5 1.5-2.3-2.1-3.2 3.2-1.4-1.4 3.2-3.2-2.1-1.9L11 3.4z"/>`,
+        airfield: `<path fill="currentColor" d="M20.8 15.2v-2l-7.2-4.4V4.2c0-.9-.7-1.7-1.6-1.7s-1.6.8-1.6 1.7v4.6l-7.2 4.4v2l7.2-2.2v4.6l-2 1.5v1.6l3.6-1 3.6 1v-1.6l-2-1.5V13l7.2 2.2z"/>`,
+        church: `<path fill="currentColor" d="M11.1 2.2h1.8v2.2h2.1v1.7h-2.1v1.7l5.9 4.2V21H5.2v-9l5.9-4.2V6.1H9V4.4h2.1V2.2zm.9 7.8-4.5 3.2v5.8h2.9v-3.8c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6V19h2.9v-5.8L12 10z"/>`,
         alert: `<path fill="currentColor" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm0 1.8a7.7 7.7 0 1 1 0 15.4 7.7 7.7 0 0 1 0-15.4zm-3.2 2.1a6.4 6.4 0 0 0-3.2 5.5h3.7a2.7 2.7 0 0 1 1.4-2.3L8.8 6.4zm6.4 0-1.9 3.2a2.7 2.7 0 0 1 1.4 2.3h3.7a6.4 6.4 0 0 0-3.2-5.5zM12 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-1.4 4-1.9 3.2a6.4 6.4 0 0 0 6.6 0l-1.9-3.2a2.7 2.7 0 0 1-2.8 0z"/>`,
     };
 
@@ -1895,6 +1902,7 @@
     let mapZoom = 1.0;
     let mapCalibActive = false;
     let activeStatusCh = "0";
+    let activeExBranch = "ex1"; // "ex1" | "ex2" | "ex3"
     let draggingPin = null;
     const expandedChapters = { ch0: true, ch1: false, ch2: false, ch25: false, ch3: false, ch4: false };
 
@@ -1967,8 +1975,8 @@
     function syncLnTgmUi() {
         if (!lnTgmUnlockBtn) return;
         const on = isLnSpoilerBypassOn();
-        const tEps = (lnIndexData && lnIndexData.total_episodes) ? lnIndexData.total_episodes : 80;
-        const tNodes = (lnIndexData && Array.isArray(lnIndexData.map_nodes)) ? lnIndexData.map_nodes.length : 19;
+        const tEps = (lnIndexData && lnIndexData.total_episodes) ? lnIndexData.total_episodes : 96;
+        const tNodes = (lnIndexData && Array.isArray(lnIndexData.map_nodes)) ? lnIndexData.map_nodes.length : 29;
         const tChaps = (lnIndexData && lnIndexData.total_chapters) ? lnIndexData.total_chapters : 6;
         lnTgmUnlockBtn.classList.toggle("tgm-on", on);
         lnTgmUnlockBtn.textContent = on ? "🔓 TGM: ĐÃ MỞ HẾT" : "🔓 Mở nhanh (TGM)";
@@ -2020,7 +2028,7 @@
 
     function applySavedMapCoords(idx) {
         if (!idx || !Array.isArray(idx.map_nodes)) return;
-        // 1. Nạp chuẩn hóa 19 địa danh từ manifest V3.7a (tên, tọa độ, icon_type, thumb, labelPos)
+        // 1. Nạp chuẩn hóa 29 địa danh từ manifest V3.7a + V3.7b (tên, tọa độ, icon_type, thumb, labelPos)
         idx.map_nodes.forEach((n) => {
             const m = V37A_MAP_MANIFEST && V37A_MAP_MANIFEST[n.id];
             if (m) {
@@ -2039,6 +2047,10 @@
                 if (m.labelPos) {
                     n.labelPos = m.labelPos;
                     n.label_pos = m.labelPos;
+                }
+                if (m.is_ex_node) {
+                    n.is_ex_node = true;
+                    if (m.branch) n.branch = m.branch;
                 }
             }
         });
@@ -2231,18 +2243,33 @@
 
     function populateQuickJumpSelect(selectedId) {
         if (!lnQuickJumpSelect || !lnIndexData) return;
-        lnQuickJumpSelect.innerHTML = (lnIndexData.chapters || []).map((ch) => {
+        const optHtml = (ep) => {
+            const unl = isEpisodeUnlocked(ep.id);
+            const mark = !unl ? "🔒 " : (readSet.has(ep.id) ? "✓ " : "");
+            const sel = ep.id === selectedId ? "selected" : "";
+            const labelTxt = unl ? `${mark}${ep.code} — ${ep.title}` : `🔒 ${ep.code} — [Nhiễu sóng Relic–Faraday]`;
+            return `<option value="${esc(ep.id)}" ${sel} ${unl ? "" : "disabled"}>${esc(labelTxt)}</option>`;
+        };
+        const groups = [];
+        (lnIndexData.chapters || []).forEach((ch) => {
             const chUnl = isChapterUnlocked(ch);
+            const exBranches = Array.isArray(ch.ex_branches) ? ch.ex_branches : [];
+            if (!exBranches.length) {
+                const grpLabel = chUnl ? `${ch.code}: ${ch.title}` : `🔒 ${ch.code}: [Tín hiệu mã hóa Relic–Faraday]`;
+                groups.push(`<optgroup label="${esc(grpLabel)}">${(ch.episodes || []).map(optHtml).join("")}</optgroup>`);
+                return;
+            }
+            const mainEps = (ch.episodes || []).filter((e) => !e.is_ex_branch);
             const grpLabel = chUnl ? `${ch.code}: ${ch.title}` : `🔒 ${ch.code}: [Tín hiệu mã hóa Relic–Faraday]`;
-            const opts = (ch.episodes || []).map((ep) => {
-                const unl = isEpisodeUnlocked(ep.id);
-                const mark = !unl ? "🔒 " : (readSet.has(ep.id) ? "✓ " : "");
-                const sel = ep.id === selectedId ? "selected" : "";
-                const labelTxt = unl ? `${mark}${ep.code} — ${ep.title}` : `🔒 ${ep.code} — [Nhiễu sóng Relic–Faraday]`;
-                return `<option value="${esc(ep.id)}" ${sel} ${unl ? "" : "disabled"}>${esc(labelTxt)}</option>`;
-            }).join("");
-            return `<optgroup label="${esc(grpLabel)}">${opts}</optgroup>`;
-        }).join("");
+            groups.push(`<optgroup label="${esc(grpLabel)}">${mainEps.map(optHtml).join("")}</optgroup>`);
+            exBranches.forEach((br) => {
+                const brEps = (ch.episodes || []).filter((e) => e.ex_branch === br.id);
+                if (!brEps.length) return;
+                const brLbl = `${ch.code} · ${br.icon} ${br.label} (${br.squad_tag})`;
+                groups.push(`<optgroup label="${esc(brLbl)}">${brEps.map(optHtml).join("")}</optgroup>`);
+            });
+        });
+        lnQuickJumpSelect.innerHTML = groups.join("");
     }
 
     function getClaimedChaptersMap() {
@@ -2255,7 +2282,7 @@
     function renderLnLobby() {
         if (!lnIndexData || !lnChaptersList) return;
         syncLnTgmUi();
-        const totalEps = lnIndexData.total_episodes || 80;
+        const totalEps = lnIndexData.total_episodes || 96;
         const totalWords = lnIndexData.total_words || 0;
         const order = lnIndexData.episodes_order || [];
         const readCnt = order.filter((id) => readSet.has(id)).length;
@@ -2303,15 +2330,16 @@
                 ? ch.summary
                 : `Tín hiệu biên niên sử ${ch.code} đang bị khóa tuần tự chống Spoiler (nhiễu sóng Relic–Faraday). Hãy đọc hoàn thành ${getPrevEpisodeCode(eps[0] ? eps[0].id : "")} để giải mã — hoặc bật công tắc 🔓 Mở nhanh (TGM) ở góc trên.`;
 
-            const rowsHtml = eps.map((ep) => {
+            const renderEpRow = (ep, exAccent) => {
                 const unl = isEpisodeUnlocked(ep.id);
                 const isR = readSet.has(ep.id);
                 const isCur = lastEpId === ep.id;
                 const isFin = ep.id === endEpId;
+                const styleAttr = exAccent ? ` style="--ex-accent:${esc(exAccent)}"` : "";
                 if (!unl) {
                     const prevCode = getPrevEpisodeCode(ep.id);
                     return `
-                        <button type="button" class="ln-ep-row is-locked" data-ln-locked-ep="${esc(ep.id)}" data-ln-prev-code="${esc(prevCode)}" title="Hoàn thành ${esc(prevCode)} để giải mã ${esc(ep.code)}">
+                        <button type="button" class="ln-ep-row is-locked ${ep.is_ex_branch ? "is-ex-ep" : ""}"${styleAttr} data-ln-locked-ep="${esc(ep.id)}" data-ln-prev-code="${esc(prevCode)}" title="Hoàn thành ${esc(prevCode)} để giải mã ${esc(ep.code)}">
                             <div class="ln-ep-row-left">
                                 <span class="ln-ep-status-dot">🔒</span>
                                 <span class="ln-ep-code">${esc(ep.code)}</span>
@@ -2336,7 +2364,7 @@
                     ? `<div class="ln-sideops-row-hint">💡 ${esc(ep.side_ops_hint)}</div>`
                     : "";
                 return `
-                    <button type="button" class="ln-ep-row ${isR ? "is-read" : ""} ${isCur ? "is-current" : ""} ${ep.is_side_ops ? "is-side-ops" : ""}" data-ln-read-ep="${esc(ep.id)}">
+                    <button type="button" class="ln-ep-row ${isR ? "is-read" : ""} ${isCur ? "is-current" : ""} ${ep.is_side_ops ? "is-side-ops" : ""} ${ep.is_ex_branch ? "is-ex-ep" : ""}"${styleAttr} data-ln-read-ep="${esc(ep.id)}">
                         <div class="ln-ep-row-left">
                             <span class="ln-ep-status-dot">${isR ? "✓" : "•"}</span>
                             <span class="ln-ep-code">${esc(ep.code)}</span>
@@ -2349,7 +2377,55 @@
                         ${sideHintRow}
                     </button>
                 `;
-            }).join("");
+            };
+
+            const exBranches = Array.isArray(ch.ex_branches) ? ch.ex_branches : [];
+            const mainEps = exBranches.length ? eps.filter((e) => !e.is_ex_branch) : eps;
+            let rowsHtml = mainEps.map((ep) => renderEpRow(ep, "")).join("");
+
+            if (exBranches.length) {
+                const allExEps = eps.filter((e) => e.is_ex_branch);
+                const exReadTotal = allExEps.filter((e) => readSet.has(e.id)).length;
+                const activeBr = exBranches.find((b) => b.id === activeExBranch) || exBranches[0];
+                const tabsHtml = exBranches.map((br) => {
+                    const brEps = allExEps.filter((e) => e.ex_branch === br.id);
+                    const brRead = brEps.filter((e) => readSet.has(e.id)).length;
+                    const isAct = br.id === activeBr.id;
+                    return `
+                        <button type="button" class="ln-ex-tab ${isAct ? "active" : ""}" data-ln-ex-branch="${esc(br.id)}" style="--ex-accent:${esc(br.accent || "#38bdf8")}" role="tab" aria-selected="${isAct ? "true" : "false"}">
+                            <div class="ln-ex-tab-top">
+                                <span class="ln-ex-tab-name">${esc(br.icon)} ${esc(br.label)}</span>
+                                <span class="ln-ex-tab-cnt">${brRead}/${brEps.length} Hồi</span>
+                            </div>
+                            <span class="ln-ex-tab-squad">${esc(br.squad_tag)}</span>
+                            <span class="ln-ex-tab-route">${esc(br.route)}</span>
+                        </button>
+                    `;
+                }).join("");
+                const activeBrEps = allExEps.filter((e) => e.ex_branch === activeBr.id);
+                const activeBrRowsHtml = activeBrEps.map((ep) => renderEpRow(ep, activeBr.accent || "#38bdf8")).join("");
+                rowsHtml += `
+                    <div class="ln-ex-hub" style="--ex-accent:${esc(activeBr.accent || "#38bdf8")}">
+                        <div class="ln-ex-hub-head">
+                            <div>
+                                <div class="ln-ex-hub-kicker">PARALLEL CAMPAIGN // SAU HỒI 4.4D · ĐỘC LẬP 3 CÁNH QUÂN</div>
+                                <h4 class="ln-ex-hub-title">⚔️ Chiến Dịch Phân Nhánh — 3 Mũi Viễn Chinh</h4>
+                            </div>
+                            <span class="ln-ex-hub-pill">Đã đọc ${exReadTotal}/${allExEps.length} Hồi EX</span>
+                        </div>
+                        <div class="ln-ex-tabs" role="tablist" aria-label="Chọn mũi viễn chinh Chương 4">
+                            ${tabsHtml}
+                        </div>
+                        <div class="ln-ex-active-bar" style="--ex-accent:${esc(activeBr.accent || "#38bdf8")}">
+                            <span class="ln-ex-active-title">${esc(activeBr.icon)} ${esc(activeBr.label)} (${esc(activeBr.squad_tag)})</span>
+                            <span class="ln-ex-active-route">🗺️ ${esc(activeBr.route)}</span>
+                        </div>
+                        <div class="ln-ex-ep-list">
+                            ${activeBrRowsHtml}
+                        </div>
+                    </div>
+                `;
+            }
 
             const toggleBtnHtml = chUnl
                 ? `<button type="button" class="ln-ch-toggle-btn" data-ln-toggle-ch="${esc(ch.id)}">${isOpen ? `▴ Thu gọn ${eps.length} Hồi` : `▾ Mở danh sách ${eps.length} Hồi`}</button>`
@@ -2436,6 +2512,10 @@
         }
         activeLnEp = ep;
         lastEpId = ep.id;
+        if (ep.ex_branch) {
+            activeExBranch = ep.ex_branch;
+            expandedChapters.ch4 = true;
+        }
         readSet.add(ep.id);
         saveLnProgress();
         syncLnFontLabel();
@@ -2459,9 +2539,24 @@
         }
 
         const order = (lnIndexData && lnIndexData.episodes_order) ? lnIndexData.episodes_order : [];
-        const curIdx = order.indexOf(ep.id);
-        const prevId = curIdx > 0 ? order[curIdx - 1] : "";
-        const nextId = curIdx >= 0 && curIdx < order.length - 1 ? order[curIdx + 1] : "";
+        let navOrder = order;
+        if (ep.ex_branch) {
+            // Điều hướng Trước / Sau đi trọn trong đúng mũi viễn chinh (EX-1 / EX-2 / EX-3), không nhảy loạn sang nhánh khác!
+            navOrder = order.filter((eid) => {
+                const m = findEpSummary(eid);
+                return m && m.ex_branch === ep.ex_branch;
+            });
+        } else if (ep.is_side_ops) {
+            navOrder = [ep.id];
+        } else {
+            navOrder = order.filter((eid) => {
+                const m = findEpSummary(eid);
+                return m && !m.is_ex_branch && !m.is_side_ops;
+            });
+        }
+        const curIdx = navOrder.indexOf(ep.id);
+        const prevId = curIdx > 0 ? navOrder[curIdx - 1] : "";
+        const nextId = curIdx >= 0 && curIdx < navOrder.length - 1 ? navOrder[curIdx + 1] : "";
 
         if (lnReaderTopBar) lnReaderTopBar.style.setProperty("--ep-accent", ep.accent || "#ff6b2b");
         if (lnReaderBody) lnReaderBody.style.setProperty("--ep-accent", ep.accent || "#ff6b2b");
@@ -2489,9 +2584,11 @@
         const heroVariantCls = isSidePov ? "ln-hero-side" : "ln-hero-main";
         const logBadgeHtml = ep.is_side_ops
             ? `<span class="ln-log-badge side">SIDE-OPS // POL-03</span>`
-            : (isSidePov
-                ? `<span class="ln-log-badge side">SIDE LOG // POV</span>`
-                : `<span class="ln-log-badge main">MAIN LOG // MBV ELMO</span>`);
+            : (ep.is_ex_branch
+                ? `<span class="ln-log-badge ex">EXPEDITION // ${esc(ep.ex_branch_code || "EX")}</span>`
+                : (isSidePov
+                    ? `<span class="ln-log-badge side">SIDE LOG // POV</span>`
+                    : `<span class="ln-log-badge main">MAIN LOG // MBV ELMO</span>`));
         const sideOpsHeroHintHtml = (ep.is_side_ops && ep.side_ops_hint)
             ? `<div class="ln-sideops-hero-hint">💡 ${esc(ep.side_ops_hint)}</div>`
             : "";
@@ -2967,6 +3064,29 @@
             </div>
         ` : "";
 
+        const exStatusList = Array.isArray(st.ex_branches_status) ? st.ex_branches_status : [];
+        const exStatusHtml = exStatusList.length ? `
+            <div class="ln-status-box">
+                <div class="ln-status-box-title">⚔️ Tiến Độ 3 Mũi Viễn Chinh Song Song (Sau Hồi 4.4D)</div>
+                <div class="ln-status-ex-grid">
+                    ${exStatusList.map((br) => {
+                        const epIds = Array.isArray(br.episode_ids) ? br.episode_ids : [];
+                        const doneCnt = epIds.filter((eid) => readSet.has(eid)).length;
+                        return `
+                            <div class="ln-status-ex-card" style="--ex-accent:${esc(br.accent || "#38bdf8")}">
+                                <div class="ln-status-ex-head">
+                                    <span>${esc(br.icon || "🧭")} ${esc(br.title)}</span>
+                                    <span class="ln-ex-tab-cnt">${doneCnt}/${epIds.length} Hồi</span>
+                                </div>
+                                <div class="ln-status-ex-route">🗺️ ${esc(br.route || "")}</div>
+                                <div class="ln-status-ex-desc">${esc(br.summary || "")}</div>
+                            </div>
+                        `;
+                    }).join("")}
+                </div>
+            </div>
+        ` : "";
+
         lnStatusBody.innerHTML = `
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 14px; border-radius:9px; background:rgba(56,189,248,0.10); border:1px solid rgba(56,189,248,0.34);">
                 <div>
@@ -2989,6 +3109,7 @@
                 <div class="ln-status-box-title">📦 Hậu Cần &amp; Tiếp Tế</div>
                 <div style="font-size:13.5px; color:#cbd5e1;">${esc(st.supply_status)}</div>
             </div>
+            ${exStatusHtml}
             ${fleetHtml}
             <div class="ln-status-box">
                 <div class="ln-status-box-title">👥 Đội Hình Hoạt Động Hiện Tại (${(st.squad || []).length} Thành Viên · Bấm mở Hồ Sơ)</div>
@@ -3051,12 +3172,14 @@
         return nodes.filter((n) => Array.isArray(n.chapters) && n.chapters.map(String).includes(target));
     }
 
-    function buildProportionalRouteSvg(routeNodes) {
-        if (!routeNodes || routeNodes.length < 2) {
+    function buildProportionalRouteSvg(routeNodes, allNodes) {
+        if (!routeNodes || !routeNodes.length) {
             return `<svg class="ln-route-svg" viewBox="0 0 1000 800" aria-hidden="true"></svg>`;
         }
-        const pts = routeNodes.map((n) => ({ x: Math.round(n.xp * 10 * 10) / 10, y: Math.round(n.yp * 8 * 10) / 10 }));
-        const polyPts = pts.map((p) => `${p.x},${p.y}`).join(" ");
+        const toPt = (n) => ({ x: Math.round(n.xp * 10 * 10) / 10, y: Math.round(n.yp * 8 * 10) / 10 });
+        const mainNodes = routeNodes.filter((n) => !n.is_ex_node);
+        const pts = mainNodes.map(toPt);
+        const polyPts = pts.length >= 2 ? pts.map((p) => `${p.x},${p.y}`).join(" ") : "";
         // Vẽ từng đoạn thẳng rút ngắn nhẹ ở điểm giữa để gắn mũi tên chỉ hướng sắc nét!
         const arrows = [];
         for (let i = 0; i < pts.length - 1; i++) {
@@ -3072,6 +3195,26 @@
             const x2 = mx + ux * 6, y2 = my + uy * 6;
             arrows.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#ef4444" stroke-width="2.6" marker-end="url(#lnRouteArrow)"/>`);
         }
+        // Vẽ 3 tia nhánh viễn chinh tách biệt từ Starlight (EX-1), Graygarden (EX-2), Abernathy (EX-3) để không rối dây
+        const byId = {};
+        (allNodes || routeNodes).forEach((n) => { byId[n.id] = n; });
+        const exBranchDefs = [
+            { code: "EX-1", anchor: "starlight_drivein", color: "#06b6d4" },
+            { code: "EX-2", anchor: "graygarden", color: "#f59e0b" },
+            { code: "EX-3", anchor: "abernathy_farm", color: "#a78bfa" },
+        ];
+        const exPolys = [];
+        exBranchDefs.forEach((bd) => {
+            const brNodes = routeNodes.filter((n) => n.is_ex_node && n.branch === bd.code);
+            if (!brNodes.length) return;
+            const seq = [];
+            if (byId[bd.anchor]) seq.push(byId[bd.anchor]);
+            brNodes.forEach((n) => seq.push(n));
+            if (seq.length >= 2) {
+                const pStr = seq.map(toPt).map((p) => `${p.x},${p.y}`).join(" ");
+                exPolys.push(`<polyline class="ln-ex-route-line" points="${pStr}" stroke="${bd.color}"/>`);
+            }
+        });
         return `
             <svg class="ln-route-svg" viewBox="0 0 1000 800" aria-hidden="true">
                 <defs>
@@ -3079,9 +3222,9 @@
                         <path d="M 0 1 L 9 5 L 0 9 z" fill="#f87171"/>
                     </marker>
                 </defs>
-                <polyline class="ln-route-glow" points="${polyPts}"/>
-                <polyline class="ln-route-dash" points="${polyPts}"/>
+                ${polyPts ? `<polyline class="ln-route-glow" points="${polyPts}"/><polyline class="ln-route-dash" points="${polyPts}"/>` : ""}
                 ${arrows.join("")}
+                ${exPolys.join("")}
             </svg>
         `;
     }
@@ -3093,7 +3236,7 @@
         const oldSvg = lnMapStage.querySelector("svg.ln-route-svg");
         if (oldSvg) {
             const tmp = document.createElement("div");
-            tmp.innerHTML = buildProportionalRouteSvg(routeNodes).trim();
+            tmp.innerHTML = buildProportionalRouteSvg(routeNodes, nodes).trim();
             if (tmp.firstElementChild) oldSvg.replaceWith(tmp.firstElementChild);
         }
         const activeNode = nodes.find((n) => n.id === selectedMapNodeId);
@@ -3155,7 +3298,7 @@
         const routeNodes = getFilteredRouteNodes(nodes);
         const routeSet = new Set(routeNodes.map((n) => n.id));
         const unlockedRouteNodes = routeNodes.filter((n) => isMapNodeUnlocked(n));
-        const routeSvgHtml = buildProportionalRouteSvg(unlockedRouteNodes);
+        const routeSvgHtml = buildProportionalRouteSvg(unlockedRouteNodes, nodes);
 
         const pinsHtml = nodes.map((n) => {
             const isSel = n.id === selectedMapNodeId;
@@ -3180,9 +3323,10 @@
                 ? `${n.order}. ${n.name} (${n.xp}%, ${n.yp}%)`
                 : `Mốc #${n.order} — Chưa khám phá (đọc Chính Truyện để mở sáng)`;
             return `
-                <button type="button" class="ln-map-pin ${isSel ? "selected" : ""} ${isDim ? "dimmed" : ""} ${isUnl ? "" : "is-locked-node"} lpos-${esc(lpos)} ${edgeCls}"
+                <button type="button" class="ln-map-pin ${isSel ? "selected" : ""} ${isDim ? "dimmed" : ""} ${isUnl ? "" : "is-locked-node"} ${n.is_ex_node ? "is-ex-node" : ""} lpos-${esc(lpos)} ${edgeCls}"
                         data-map-node="${esc(n.id)}"
                         data-label-pos="${esc(lpos)}"
+                        ${n.branch ? `data-ex-branch="${esc(n.branch)}"` : ""}
                         style="left:${n.xp}%; top:${n.yp}%;"
                         title="${esc(pinTip)}">
                     ${isSel && isUnl ? `<span class="ln-pin-radar"></span>` : ""}
@@ -3338,8 +3482,8 @@
             }
             if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
             if (typeof window.__elmoShowToast === "function") {
-                const tEps = (lnIndexData && lnIndexData.total_episodes) ? lnIndexData.total_episodes : 80;
-                const tNodes = (lnIndexData && Array.isArray(lnIndexData.map_nodes)) ? lnIndexData.map_nodes.length : 19;
+                const tEps = (lnIndexData && lnIndexData.total_episodes) ? lnIndexData.total_episodes : 96;
+                const tNodes = (lnIndexData && Array.isArray(lnIndexData.map_nodes)) ? lnIndexData.map_nodes.length : 29;
                 const tChaps = (lnIndexData && lnIndexData.total_chapters) ? lnIndexData.total_chapters : 6;
                 window.__elmoShowToast(
                     lnTgmUnlock
@@ -3623,6 +3767,16 @@
 
     if (lnChaptersList) {
         lnChaptersList.addEventListener("click", (e) => {
+            const exTab = e.target.closest("[data-ln-ex-branch]");
+            if (exTab) {
+                const nextBr = exTab.dataset.lnExBranch || "ex1";
+                if (nextBr !== activeExBranch) {
+                    activeExBranch = nextBr;
+                    if (typeof window.__elmoPlayUiSfx === "function") window.__elmoPlayUiSfx("filter");
+                    renderLnLobby();
+                }
+                return;
+            }
             const tBtn = e.target.closest("[data-ln-toggle-ch]");
             if (tBtn) {
                 const cid = tBtn.dataset.lnToggleCh;
@@ -3931,7 +4085,7 @@
         }
         let targetId = epId;
         if (!targetId && lnIndexData && Array.isArray(lnIndexData.episodes_order) && lnIndexData.episodes_order.length) {
-            // Ưu tiên Hồi chính mới nhất (bỏ qua Side-Ops ở cuối để nhảy đúng Hồi 4.4D)
+            // Ưu tiên Hồi mới nhất (bỏ qua Side-Ops 4.X để nhảy đúng Hồi EX mới nhất của Chương 4)
             const revOrder = lnIndexData.episodes_order.slice().reverse();
             const mainLatest = revOrder.find((eid) => {
                 const m = findEpSummary(eid);
@@ -3940,6 +4094,12 @@
             targetId = mainLatest || lnIndexData.episodes_order[lnIndexData.episodes_order.length - 1];
         }
         if (targetId && allowLatestFallback && !isEpisodeUnlocked(targetId)) {
+            const tMeta = findEpSummary(targetId);
+            if (tMeta && tMeta.ex_branch) {
+                activeExBranch = tMeta.ex_branch;
+                expandedChapters.ch4 = true;
+                renderLnLobby();
+            }
             // Nếu Hồi mới nhất đang bị khóa chống Spoiler, báo nhẹ & mở Sảnh LN cho người dùng chọn bật TGM hoặc đọc tiếp
             openLnEpisode(targetId);
             return;
