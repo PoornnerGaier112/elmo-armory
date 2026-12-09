@@ -1,1 +1,566 @@
-{"id":"ch2_04","chapter_num":2,"chapter_code":"CHƯƠNG 2","chapter_title":"Đường Vòng Phương Tây & Pháo Đài Thép","code":"Hồi 2.4","title":"Quán Ăn Drumlin, Cú Bóp Sắt & Vệt Lốp Xe Giữa Nắng Chiều","location":"Quán Ăn Drumlin Diner","map_node":"drumlin_diner","accent":"#fb923c","scene":{"file":"assets/ln/scenes/drumlin_carla.webp","label":"Quán Ăn Drumlin & Ngã Ba Carla","desc":"Ngã ba bò thồ gặp thương nhân Carla, quán ăn Drumlin & rạp chiếu Starlight (Hồi 2.3–2.5)","gradient":"linear-gradient(135deg, #2c1d18 0%, #633d2c 50%, #140e0c 100%)","accent":"#fb923c","id":"drumlin_carla","exists":true},"bgm":{"file":"assets/ln/bgm/fo4_wasteland_explore.mp3","label":"The Commonwealth — Tuần Tra Đất Hoang (FO4 OST)","desc":"Nhạc tuần tra khám phá Commonwealth: Red Rocket, Robotics Disposal, Drumlin, Starlight","id":"fo4_wasteland_explore","exists":true},"video":null,"cues":[],"excerpt":"&quot;Tao nói lần cuối đấy, mụ già Trudy!! Thằng con trai quý tử nhà bà đã hít sạch số Jet mua chịu của tao từ tuần trước rồi! Hoặc là ném đủ tiền Nắp chai qua khe cửa ngay lập tức, hoặ…","word_count":4970,"read_minutes":21,"has_video":false,"has_holotape":false,"has_voice":false,"cast_keys":["groza","krolik","colphne","vepley","mechty","balthilde","suomi","klukai","blake_abernathy","carla","trudy","patrick","wolfgang"],"companions":[{"key":"groza","name":"Groza","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_groza","chibi_url":"assets/chibis/gfl2_groza.webp","cue_id":""},{"key":"krolik","name":"Krolik","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_krolik","chibi_url":"assets/chibis/doll_krolik.webp","cue_id":""},{"key":"colphne","name":"Colphne","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_colphne","chibi_url":"assets/chibis/doll_colphne.webp","cue_id":""},{"key":"vepley","name":"Vepley","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_vepley","chibi_url":"assets/chibis/gfl2_vepley.webp","cue_id":""},{"key":"mechty","name":"Mechty","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_mechty","chibi_url":"assets/chibis/gfl2_mechty.webp","cue_id":""},{"key":"balthilde","name":"Balthilde","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_balthilde","chibi_url":"assets/chibis/doll_balthilde.webp","cue_id":""},{"key":"suomi","name":"Suomi","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_suomi","chibi_url":"assets/chibis/gfl2_suomi.webp","cue_id":""},{"key":"klukai","name":"Klukai","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_klukai","chibi_url":"assets/chibis/gfl2_klukai.webp","cue_id":""},{"key":"blake_abernathy","name":"Blake Abernathy","role":"Chủ trang trại Abernathy","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/blake_abernathy.webp","cue_id":"blake_abernathy_voice","cue_file":"assets/ln/cues/blake_abernathy_voice.mp3","cue_exists":true},{"key":"carla","name":"Trashcan Carla","role":"Thương nhân lưu động","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/carla.webp","cue_id":"carla_greet","cue_file":"assets/ln/cues/carla_greet.mp3","cue_exists":true},{"key":"trudy","name":"Trudy","role":"Chủ quán ăn Drumlin Diner","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/trudy.webp","cue_id":"trudy_voice","cue_file":"assets/ln/cues/trudy_voice.mp3","cue_exists":true},{"key":"patrick","name":"Patrick","role":"Con trai bà Trudy","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/patrick.jpg","cue_id":"","cue_file":"","cue_exists":false},{"key":"wolfgang","name":"Wolfgang","role":"Tay buôn chợ đen","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/wolfgang.webp","cue_id":"wolfgang_voice","cue_file":"assets/ln/cues/wolfgang_voice.mp3","cue_exists":true}],"blocks":[{"type":"dialogue_p","html":"&quot;Tao nói lần cuối đấy, mụ già <strong>Trudy</strong>!! Thằng con trai quý tử nhà bà đã hít sạch số <strong>Jet</strong> mua chịu của tao từ tuần trước rồi! Hoặc là ném đủ tiền <strong>Nắp chai</strong> qua khe cửa ngay lập tức, hoặc là tụi tao bắn nát cái quầy gỗ rách nát này lôi cổ cả hai mẹ con bà ra tính sổ!&quot;"},{"type":"prose","html":"Tiếng gào khản cổ xé toạc khoảng sân trước <strong>Drumlin Diner</strong> ngay khoảnh khắc đội hình sáu người vừa vòng qua xác xe ô tô gỉ sét sát lối vào bãi đậu xe. Án ngữ trước khung cửa kính nứt rạn của quán ăn khung thép bo tròn cổ điển là hai bóng người mặc đồ da vá víu bặm trợn: một gã đàn ông đầu húi cua mặt mày gầy gò láu cá (<strong>Wolfgang</strong>) gân xanh nổi chằng chịt trên cổ, cùng một ả nữ vệ sĩ dáng người vạm vỡ đầy sẹo ngang gò má (<strong>Simone</strong>). Cả hai đều đang giương cao những khẩu súng tự chế ghép từ gỗ tạp và ống nước rỉ sét, chĩa thẳng họng súng vào khe cửa mở hé."},{"type":"dialogue_p","html":"&quot;Cút xéo đi lũ rác rưởi đầu độc trẻ con!!&quot; Giọng một người phụ nữ trung niên đầy phẫn uất và run rẩy vọng ngược ra từ sau quầy, kèm theo tiếng LÁCH CÁCH! đanh gọn của một khẩu Shotgun hai nòng cũ kỹ vừa gõ mạnh lên mép cửa sổ. &quot;Tao không trả một xu nào cho thứ thuốc độc của tụi bay hết! Thò mặt vào đây là tao thổi bay sọ từng đứa một đấy!!&quot;"},{"type":"dialogue_p","html":"&quot;Con mụ điên này—để tao cho nó ăn kẹo đồng luôn cho gọn, sếp!&quot; Simone gầm gừ, ngón tay đặt sát vào cò súng—"},{"type":"prose","html":"Nhưng đúng khoảnh khắc ấy, tiếng bước chân đều tăm tắp, sắc gọn và nặng trịch nhịp quân hành bất ngờ vang lên ngay sau lưng hai kẻ đòi nợ."},{"type":"prose","html":"Simone giật mình xoay phắt người lại—và cả gã Wolfgang cũng lập tức cứng họng, tròng mắt giãn to đùng khi bóng nắng giữa trưa bị chắn ngang bởi sáu thân ảnh đang thong thả bước thẳng vào bãi đậu xe."},{"type":"prose","html":"Đứng trước mặt hai tên côn đồ đất hoang không phải đám nông dân run rẩy ôm cuốc xẻng, càng chẳng phải lũ cướp ăn mặc rách rưới cầm tuýp sắt. Đó là một tiểu đội sáu người mang phong thái kỷ luật sắc lạnh đến nghẹt thở: trang phục chiến thuật tinh tươm kỳ lạ, dây đeo khí tài gọn gàng, họng súng trường <strong>OTs-14</strong> đen bóng của <strong>Groza</strong> nâng lên chuẩn xác từng milimet, ổ đạn trống 71 viên nặng trịch dưới thân khẩu tiểu liên <strong>KP/-31</strong> của <strong>Suomi</strong>, nòng Shotgun chắc nịch của <strong>Vepley</strong>, ánh thép sắc lẹm từ chuôi thanh kiếm nhiệt năng sau lưng <strong>Krolik</strong>, và ngay rìa đội hình là một cô gái nhỏ nhắn với cánh tay phải bằng hợp kim giáp xám lạnh toát đang cầm lờ đờ một khẩu súng hình khối vuông vức (<strong>G11</strong>) kỳ dị chưa từng xuất hiện trên vùng đất này."},{"type":"prose","html":"Mồ hôi lạnh túa ra ngay lập tức dọc sống lưng cả hai kẻ đòi nợ. Theo phản xạ sinh tồn của kẻ quen bắt nạt người yếu, Simone giật phắt nòng súng ống nước quay ngược lại chĩa về phía đội <strong>Chỉ huy</strong>, đôi tay run lên bần bật còn giọng thì vỡ ra lạc hẳn đi:"},{"type":"dialogue_p","html":"&quot;C-Cái quái gì thế này?! Raider à?! Hay thằng lính đánh thuê chết tiệt nào kéo nguyên cả một tiểu đội vũ trang tận răng tới đây dọn bọn tao thế?!&quot;"},{"type":"sfx","html":"Cạch. Cạch. Cạch."},{"type":"prose","html":"Không cần một lời cảnh báo nào, họng súng của Groza, Suomi và Vepley đồng loạt khóa chặt đường ngắm vào ngực và trán của Simone chỉ trong một phần ba giây. Độ chuẩn xác lạnh băng ấy khiến chính Wolfgang cũng phải nuốt khan đánh <em>ực</em> một tiếng rõ to."},{"type":"prose","html":"<strong>Chỉ huy</strong> bình thản bước lên trước đội hình đúng một bước chân, bàn tay phải đặt hờ gần bao súng 10mm bên hông nhưng giữ giọng trầm ổn, dứt khoát và đầy uy áp:"},{"type":"dialogue_p","html":"&quot;Hạ súng xuống hết đi. Chúng tôi không phải cướp, cũng không nhận hợp đồng giết người từ ai cả—nhưng nếu cô kia còn giữ ngón tay trên cò thêm hai giây nữa, tôi không đảm bảo đồng đội tôi còn kiên nhẫn đứng nghe giải thích đâu.&quot;"},{"type":"prose","html":"Liếc qua năm cặp mắt lạnh như băng cùng dàn vũ khí quân sự nhìn qua đã biết đắt giá và chết chóc hơn khẩu súng gỗ tạp trên tay mình gấp trăm lần, bản tính láu cá biết thời thế của <strong>Wolfgang</strong> lập tức chiến thắng sĩ diện. Hắn tái mặt, vội vàng giơ tay chụp lấy nòng súng của Simone ấn mạnh xuống đất, cười gượng méo xệch mà thanh minh liến thoắng:"},{"type":"dialogue_p","html":"&quot;K-Khoan đã! Bình tĩnh nào ông anh—hiểu lầm to rồi!! Hạ súng xuống ngay đi Simone, mày muốn chết chùm cả lũ à?!&quot; Wolfgang giơ hai tay lên ngang ngực lùi lại nửa bước, mồ hôi lấm tấm trên trán. &quot;Tụi tôi không phải cướp đâu, thề luôn! Tôi là dân buôn đàng hoàng! Thằng nhóc <strong>Patrick</strong> trong cái quán kia mua chịu thuốc của tôi rồi lặn mất tăm, giờ tôi tới đòi đúng tiền hàng thì bà mẹ nó lại vác súng ra đòi bắn vỡ đầu tôi đấy chứ!&quot;"},{"type":"dialogue_p","html":"&quot;Đứng nguyên tại chỗ đó chờ. Không được bước đi đâu, càng không được chạm vào súng.&quot;"},{"type":"prose","html":"Chỉ huy ra hiệu gọn bằng ánh mắt. Ngay lập tức, <strong>Groza</strong>, <strong>Krolik</strong> và <strong>Mechty</strong> tách nhẹ đội hình tạo thành thế gọng kìm đứng ngoài bãi đậu xe giám sát chặt hai kẻ buôn thuốc—trong khi ngài dẫn <strong>Suomi</strong> và <strong>Vepley</strong> bước vòng sang cánh cửa phụ bên hông quán ăn, gõ nhẹ hai tiếng báo hiệu không thù địch rồi đẩy cửa bước vào trong."},{"type":"prose","html":"Bên trong <strong>Drumlin Diner</strong> mát hơn ngoài nắng nhưng nồng mùi dầu mỡ cũ kỹ và không khí ngột ngạt của nỗi tuyệt vọng. Nép chặt sau quầy thu ngân bọc nhôm móp méo là bà chủ <strong>Trudy</strong>—một người phụ nữ trung niên gầy guộc, gương mặt hằn sâu những vết nhăn mệt mỏi, hai tay vẫn siết chặt khẩu Shotgun rỉ sét tới trắng bệch các đốt ngón tay. Ngồi thu lu co ro trên băng ghế da rách ngay sát chân mẹ là một cậu thiếu niên mặt mũi hốc hác, hốc mắt thâm quầng, đôi vai gầy cứ run lên từng chặp vì cơn vật thuốc lẫn nỗi xấu hổ tột độ—<strong>Patrick</strong>."},{"type":"prose","html":"Thấy người lạ bước vào mà không nổ súng, Trudy thở hắt ra một hơi run rẩy nhưng vẫn chưa dám buông súng: <em>&quot;Các người… không phải phe thằng Wolfgang đúng không? Làm ơn… thằng bé nhà tôi nó trót dại nghe lời dụ dỗ của gã đó mà dính vào thuốc, giờ gã tới ép tôi bán sạch cả cái quán này để trả nợ—nếu tôi nhượng bộ lần này, hắn sẽ lại tuồn thuốc cho con tôi tới chết mất!&quot;</em>"},{"type":"dialogue_p","html":"&quot;Mẹ ơi… con xin lỗi… con thề con không đụng vào thứ đó nữa đâu…&quot; Patrick ôm chặt lấy đầu gối, giọng nghẹn đặc đầy mặc cảm."},{"type":"prose","html":"<strong>Vepley</strong> khẽ cắn môi dưới, hai tay vô thức áp chặt chú gấu bông <em>Mr. Pizza</em> vào ngực. Đôi mắt vốn luôn lấp lánh năng lượng của cô nàng trầm hẳn xuống đầy thương cảm khi nhìn dáng vẻ tiều tụy đến thảm thương của hai mẹ con giữa căn quán cũ kỹ."},{"type":"dialogue_p","html":"&quot;Họ chỉ muốn buôn bán lương thiện sống qua ngày thôi mà…&quot; Vepley khẽ thì thầm."},{"type":"prose","html":"Ngay bên cạnh, hàng mày thanh tú của <strong>Suomi</strong> nhíu chặt lại đầy nghiêm khắc. Đôi mắt xanh trong veo ánh lên cơn phẫn nộ thẳng thắn của một chiến binh luôn ghét cay ghét đắng những kẻ trục lợi trên nỗi đau dân thường:"},{"type":"dialogue_p","html":"&quot;Thưa Chỉ huy, hành vi cố ý bán chất kích thích gây nghiện để bòn rút và hủy hoại gia đình dân thường chẳng khác nào tội ác chiến tranh hèn hạ cả,&quot; Suomi nói nhỏ nhưng rành mạch từng chữ. &quot;Dù cậu thanh niên này cũng có phần sai khi không giữ vững kỷ luật bản thân, kẻ chủ mưu đầu độc ngoài kia tuyệt đối không thể được dung túng.&quot;"},{"type":"prose","html":"Đúng lúc đó, một tín hiệu liên lạc nội bộ ngắn vang lên khẽ khàng trong tai nghe của Chỉ huy—giọng <strong>Groza</strong> từ ngoài bãi đậu xe truyền vào bình tĩnh và sắc bén đúng chất chiến lược gia:"},{"type":"dialogue_p","html":"&quot;Chỉ huy, xét theo vị trí địa lý, quán ăn này nằm án ngữ ngay trục đường vòng Tây nối thẳng xuống Lexington. Giữ được lòng tin của bà chủ quán để lập điểm hậu cần lâu dài có lợi hơn nhiều so với một gã buôn thuốc lang thang. Tuy nhiên… hắn và cô vệ sĩ kia đã hạ vũ khí. Nếu chúng ta nổ súng hành quyết cả hai ngay giữa mặt đường thương đoàn thế này, tin đồn lan ra sẽ khiến các khu định cư quanh đây e ngại đánh đồng đội mình với lũ cướp.&quot;"},{"type":"dialogue_p","html":"&quot;Hiểu rồi. Anh có cách xử lý sạch sẽ hơn mà không cần tốn một viên đạn nào.&quot;"},{"type":"prose","html":"Chỉ huy khẽ gật đầu trấn an bà Trudy rồi dẫn Suomi và Vepley đẩy cửa bước ngược trở lại bãi đậu xe rực nắng."},{"type":"prose","html":"Vừa thấy Chỉ huy bước ra, Wolfgang lập tức nhoẻn miệng cười lấy lòng: <em>&quot;Sao rồi ông anh? Bà già cứng đầu đó chịu xì tiền ra trả cho tôi chưa?&quot;</em>"},{"type":"prose","html":"Chỉ huy dừng bước cách hắn đúng năm thước, đôi mắt bình thản nhưng lạnh lẽo như thép nguội nhìn thẳng vào mặt gã buôn thuốc:"},{"type":"dialogue_p","html":"&quot;Thỏa thuận của tôi rất đơn giản, Wolfgang. Món nợ bẩn của cậu nhóc trong quán kể từ giây phút này coi như xóa sạch. Hai người thu dọn đồ đạc, cuốn gói khỏi <strong>Drumlin Diner</strong> ngay lập tức—và đừng bao giờ bén mảng lên trục đường phía Bắc này bán thứ rác rưởi đó nữa.&quot;"},{"type":"prose","html":"Nụ cười gượng trên môi Wolfgang lập tức tắt ngấm. Bản tính cò kè tham tiền cùng chút sĩ diện hão của dân giang hồ khiến hắn bất giác gân cổ lên gằn giọng:"},{"type":"dialogue_p","html":"&quot;Khoan đã, nói thế mà nghe được à?! Hàng tao bán có giấy trắng mực đen đàng hoàng, đâu phải tao tự nhét vào mồm thằng nhóc đó! Tụi bay cậy đông người kéo tới cướp trắng tiền vốn của tao thế này thì còn ra luật lệ đất hoang quái gì nữa?!&quot;"},{"type":"prose","html":"Đứng kế bên hắn, gương mặt đầy sẹo của <strong>Simone</strong> cũng lập tức vặn vẹo giận dữ. Ả nhăn mặt lẩm bẩm một câu chửi thề tục tĩu qua kẽ răng, bàn tay chai sần vô thức rụt nhẹ lại, lén nhích dần về phía báng khẩu súng tự chế đang đeo ngang sườn—"},{"type":"thought","html":"<em>Cộp.</em>"},{"type":"prose","html":"Một bước chân nhẹ tênh nhưng dứt khoát vang lên trên mặt nhựa đường nóng rẫy."},{"type":"prose","html":"Từ phía rìa đội hình, <strong>Mechty</strong> chậm rãi lướt lên nửa bước đứng ngang vai Chỉ huy. Cả Wolfgang lẫn Simone đều vô thức ngoái mắt sang nhìn cô gái có vóc dáng nhỏ nhắn nhất nhì nhóm kia—đôi mắt lờ đờ nửa khép nửa mở như vừa tỉnh giấc trưa, mái tóc bạc rối nhẹ trong nắng gắt."},{"type":"prose","html":"Thế nhưng, nụ cười khinh khỉnh vừa chớm hiện trên khóe miệng Simone lập tức đông cứng lại khi ả nhìn rõ thứ nằm trên hai tay cô gái trước mặt."},{"type":"prose","html":"Trên tay trái mảnh khảnh, Mechty đang cầm nhẹ tênh <strong>khẩu súng trường G11 hình khối vuông vức nguyên khối</strong>—không báng gỗ rỉ, không ống sắt hàn chắp vá, đường nét đen nhám sắc sảo gọn gàng trông tiên tiến chẳng khác nào thứ vũ khí ngoài hành tinh bước ra từ cơn ác mộng công nghệ cao. Còn <strong>bàn tay phải bọc giáp hợp kim màu xám thép trần trụi</strong> của cô thì thong thả vươn sang, nắm gọn lấy một <strong>trụ lan can bằng ống sắt rỉ dày cộp</strong> cắm ngay sát mép lối đi bên cạnh bãi đậu xe—"},{"type":"prose","html":"Và rồi, ngay trước ánh mắt mở trừng kinh hoàng của cả Wolfgang lẫn Simone, năm ngón tay cơ khí của Mechty chỉ khẽ khép lại siết mạnh một cái."},{"type":"sfx","html":"KÉTTTTTTT—RẮC!!"},{"type":"prose","html":"Một tiếng kim loại rên xiết chói tai xé toạc buổi trưa yên ắng!"},{"type":"prose","html":"Khối ống sắt đặc dày gần nửa phân lập tức lõm sâu hoắm, bẹp dúm rồi vặn xoắn ngoằn ngoèo gập hẳn sang một bên mềm oặt chẳng khác nào một vỏ lon nước ngọt rỗng bị trẻ con bóp nát! Bụi rỉ sắt màu nâu đỏ rơi lả tả xuống mũi ủng của Simone."},{"type":"prose","html":"Suốt từ đầu đến cuối cú bóp sắt kinh hồn ấy, gương mặt nhỏ nhắn của <strong>Mechty</strong> thậm chí chẳng buồn đổi lấy một nét cơ. Cô buông bàn tay thép ra, giơ mu bàn tay trái che miệng ngáp một hơi nhỏ rồi càu nhàu bằng thứ giọng uể oải đều đều lạnh sống lưng:"},{"type":"dialogue_p","html":"&quot;...Trưa nắng chang chang mà đứng cãi nhau ồn ào đau cả đầu… Này, muốn cuốn gói biến ngay bây giờ, hay muốn tôi bóp thử xem cái khẩu súng gỗ kia của cô có cứng hơn thanh sắt này không?&quot;"},{"type":"prose","html":"Sắc máu trên mặt <strong>Wolfgang</strong> và <strong>Simone</strong> lập tức rút sạch không còn lấy một giọt! Tay Simone giật nảy lên rời hẳn khỏi báng súng như vừa chạm phải sắt nung đỏ, còn đầu gối Wolfgang thì khẽ khuỵu xuống đúng một nhịp vì chân bủn rủn."},{"type":"dialogue_p","html":"&quot;T-Tụi tôi đi!! Đi ngay lập tức!! Xóa nợ! Xóa sạch không đòi một xu nào nữa hết!!&quot; Wolfgang lắp bắp hét lên thất thanh, kéo giật tay Simone lùi vội ra mép đường nhựa phía Đông."},{"type":"dialogue_p","html":"&quot;Đứng lại một giây,&quot; giọng <strong>Chỉ huy</strong> lạnh lùng chặn bước chân đang cuống cuồng tháo chạy của hắn. &quot;Trước khi biến khỏi tầm mắt tôi, ném lại đây <strong>một ống thuốc kích thích</strong> mà anh bán cho cậu nhóc kia. Coi như tang vật.&quot;"},{"type":"prose","html":"Chẳng dám ho he mặc cả nửa lời, Wolfgang run rẩy móc túi áo da rút vội ra một ống hít bằng nhựa màu đỏ cam ném đánh <em>cạch!</em> xuống nền nhựa đường cách mũi giày Chỉ huy vài bước, rồi kéo xềnh xệch cô vệ sĩ mặt cắt không còn hột máu cắm đầu chạy mất dép dọc theo triền đồi phía Đông, chẳng dám ngoái đầu nhìn lại lấy một lần."},{"type":"prose","html":"Cánh cửa kính của <strong>Drumlin Diner</strong> lập tức bật mở rộng khi bóng dáng tên buôn thuốc khuất hẳn sau rặng cây. <strong>Trudy</strong> hạ hẳn khẩu Shotgun xuống, lao ra nắm chặt tay Chỉ huy cảm tạ rối rít với đôi mắt đỏ hoe nhẹ nhõm:"},{"type":"dialogue_p","html":"&quot;Cảm ơn… thật sự cảm ơn mấy anh chị nhiều lắm! Nếu hôm nay không gặp đội của anh đi ngang qua, mẹ con tôi chắc chắn không sống nổi qua tuần này rồi! Từ hôm nay trở đi, quán Drumlin Diner lúc nào cũng rộng cửa đón các anh chị—cần nghỉ chân, đổi đạn dược hay nhu yếu phẩm gì tôi đều tính giá gốc hết!&quot;"},{"type":"prose","html":"Phía sau quầy, <strong>Patrick</strong> cũng bước ra cúi gập đầu thật sâu trước Chỉ huy và mẹ mình, giọng nghẹn lại nhưng đã có chút kiên quyết: <em>&quot;Cảm ơn các anh chị đã không bắn chết tôi hay bỏ mặc mẹ tôi… Mẹ ơi, con hứa từ giờ con sẽ cai bằng được, không bao giờ đụng vào thứ rác rưởi đó nữa.&quot;</em>"},{"type":"prose","html":"Chờ hai mẹ con lắng dịu cảm xúc rồi quay vào quầy bày lại hàng hóa, <strong>Chỉ huy</strong> cúi xuống nhặt chiếc <strong>ống hít bằng nhựa màu đỏ cam</strong> mà Wolfgang vừa vứt lại lên soi kỹ dưới nắng. Hình dáng của nó trông chẳng khác nào một chiếc bình xịt chữa hen suyễn thông thường ở thế giới cũ, bên trên gắn kèm một lọ thủy tinh nhỏ xíu đọng lớp khí sương mờ nhạt."},{"type":"dialogue_p","html":"&quot;Bà Trudy, thứ <strong>Jet</strong> này thực chất làm từ cái gì mà độc hại tới mức đó?&quot; Chỉ huy hỏi khi bước trở lại trước quầy gỗ."},{"type":"prose","html":"Bà Trudy nhăn mặt thở dài đầy chua xót, giọng khinh tởm rõ rệt: <em>&quot;Thứ bẩn thỉu nhất vùng đất hoang đấy cậu ạ. Lũ dân pha chế chui chúng nó gom </em><strong>khí lên men từ phân bò đột biến</strong><em> rồi trộn thêm hóa chất công nghiệp rẻ tiền nén vào bình xịt. Hít một hơi vào thì đầu óc quay cuồng hưng phấn, cảm giác như thời gian chậm lại với sinh ảo giác—nhưng chỉ vài lần là nghiện nặng tới mức người vật vờ như xác sống, sẵn sàng bán cả nhà cửa lẫn mạng sống để mua liều tiếp theo.&quot;</em>"},{"type":"dialogue_p","html":"&quot;Ọe—!! Cái gì cơ?! Hít khí từ… phân bò á?!&quot; <strong>Vepley</strong> rùng mình một cái rõ mạnh, hai tay ôm cổ nhăn nhó ghê tởm. &quot;Eo ôi kinh khủng quá đi mất!! Sao trên đời lại có người chế ra thứ kinh dị thế cơ chứ?!&quot;"},{"type":"prose","html":"<strong>Suomi</strong> cũng khẽ nhíu chặt đôi mày thanh tú, gật đầu đầy dứt khoát: <em>&quot;Đúng là một loại chất độc hủy hoại tinh thần khủng khiếp. Đuổi thẳng gã thương nhân kia đi là quyết định hoàn toàn chính xác.&quot;</em>"},{"type":"prose","html":"Chỉ huy không nói gì thêm, cẩn thận niêm phong ống hít <strong>Jet</strong> vào chung ngăn túi chống sốc đựng chiếc ống tiêm chữ thập và bịch dịch màu vàng cam nhặt ở Tháp Nước lúc sáng—tất cả sẽ là một bộ hồ sơ hóa học đầy thú vị để <strong>Colphne</strong> mổ xẻ khi về lại tàu Elmo."},{"type":"prose","html":"Nhân bầu không khí bên trong quán ăn đã trở nên cởi mở và thân tình, <strong>Chỉ huy</strong> liếc nhẹ sang <strong>Groza</strong> rồi khéo léo chuyển hướng câu chuyện sang người phụ nữ họ vừa chạm mặt ở ngã ba phía trên:"},{"type":"dialogue_p","html":"&quot;À, lúc đi xuống đây tụi tôi có gặp bà <strong>Trashcan Carla</strong> dừng bò ở ngã ba phía Bắc. Nghe bà ấy nhắc tới quán của bà nên mới ghé qua—bà ấy có hay chạy tuyến này không, Trudy?&quot;"},{"type":"dialogue_p","html":"&quot;Ôi dào, Carla thì quen mặt với cái quán này quá đi chứ!&quot; Trudy vừa lau quầy vừa cười xòa tự nhiên. &quot;Bà ấy nằm trong cùng mạng lưới thương nhân xuất phát từ <strong>Bunker Hill</strong> mà. Tuần nào chạy hàng lên phía Bắc bà ấy cũng ghé qua đây nghỉ chân, uống ly nước, đổi vài món đồ lặt vặt rồi ngồi buôn đủ thứ chuyện trên đời. Tính bà ấy mồm mép hơi chua ngoa với hay ép giá cắt cổ khách lạ lắm—nhưng làm ăn thì sòng phẳng, chưa từng quỵt hàng ai bao giờ.&quot;"},{"type":"prose","html":"Ngừng tay lau quầy đúng một nhịp, bà Trudy bỗng khẽ nhún vai, vô tư buột miệng thêm một câu nhận xét tưởng chừng hết sức bâng quơ:"},{"type":"dialogue_p","html":"&quot;...Chỉ có điều đôi lúc tôi cũng thấy hơi lạ. Đường sá vùng Bắc này đầy rẫy cướp với quái vật, biết bao nhiêu thương đoàn thuê cả tiểu đội bảo kê mà vẫn mất tích sạch—thế mà Carla cứ lủi thủi dắt có mỗi một con bò chạy đơn độc khắp vùng bao nhiêu năm nay mà <strong>chưa bao giờ bị cướp sạch hay sứt mẻ lấy một cọng tóc</strong>. Mà bà ấy thính tin lắm nhé: cứ ở đâu có tin đồn <strong>người lạ mặt</strong> xuất hiện là kiểu gì vài hôm sau cũng thấy bà ấy ghé tận nơi ngồi hỏi thăm cặn kẽ từng chi tiết một.&quot;"},{"type":"prose","html":"Ngay khoảnh khắc câu nói vô tư ấy rơi xuống mặt quầy gỗ, ánh mắt của <strong>Chỉ huy</strong> và <strong>Groza</strong> lập tức chạm nhau sắc lẹm trong tích tắc."},{"type":"prose","html":"Ký ức về ánh mắt dừng lại lâu bất thường dưới vành chiếc mũ mềm bạc màu trên cánh tay thép của <strong>Mechty</strong>, cùng hình ảnh bà thương nhân đứng nán lại rít thuốc nhìn theo bóng lưng họ giữa ngã ba nắng gắt cách đây chưa đầy hai mươi phút, chợt ùa về lạnh gáy. Không ai lên tiếng nói toạc ra trước mặt Trudy, nhưng cả Chỉ huy lẫn vị đội trưởng đều ngầm đánh một dấu hỏi đỏ chót to đùng cạnh cái tên <strong>Trashcan Carla</strong>."},{"type":"prose","html":"Đúng lúc đó, từ góc bên trái quầy trưng bày—nơi chất lỉnh kỉnh đủ thứ đồ phế liệu sưu tầm, máy nướng bánh rỉ sét và phụ tùng cũ—bước chân đi dạo kiểm tra chu vi của <strong>Krolik</strong> bỗng khựng hẳn lại."},{"type":"prose","html":"Đôi mắt đỏ sắc bén của nàng kiếm sĩ dừng chặt trên chiếc giá treo gỗ đóng sau vách quầy. Treo nổi bật giữa mớ dao rựa cùn là <strong>một thanh kiếm sĩ quan kiểu Á Đông</strong>: lưỡi thép hơi cong thanh thoát dài gần một thước, dọc theo phần sống lưỡi được xẻ những <strong>khía răng cưa sắc lạnh đầy tàn khốc</strong>. Nhưng thứ thực sự kéo đứng bước chân Krolik lại nằm ngay sát phần chuôi kiếm—ai đó đã độ chế hàn chết vào phần chắn tay <strong>một cụm tụ điện công nghiệp cũ kỹ kèm cuộn dây đồng trần quấn thô sơ chạy dọc theo rãnh thân lưỡi</strong> để dẫn dòng điện cao áp."},{"type":"prose","html":"Nhận thấy ánh mắt chú ý của cô gái có đôi tai thỏ cá tính, Trudy liền cười tươi bước tới hạ thanh kiếm xuống đặt lên mặt quầy:"},{"type":"dialogue_p","html":"&quot;Ôi, cô em tinh mắt đấy! Thanh kiếm đó là chiến lợi phẩm cổ thời trước bom rơi, trước kia có một gã thợ nhặt rác bán lại cho tôi—gã chế thêm cái bộ tụ kích điện gắn pin vào lưỡi chuyên dùng để <strong>chặt mấy con robot nổi điên</strong> ngoài bãi phế liệu, chém trúng một nhát là giật chập sạch mạch điện của chúng luôn! Nếu cô em thích tôi để giá hữu nghị cho ân nhân—cơ mà thứ này hàng độc nên vốn tôi nhập vào cũng cao lắm, tầm <strong>hơn năm trăm Nắp chai</strong> đấy nhé.&quot;"},{"type":"prose","html":"Krolik nhướng nhẹ một bên mày. Cô đưa bàn tay bọc găng nhấc thanh kiếm lên, khẽ xoay cổ tay lắc thử hai nhịp để cảm nhận trọng tâm rồi lập tức hừ mũi một tiếng ngắn gọn, đặt thanh kiếm ngay ngắn trở lại mặt quầy."},{"type":"dialogue_p","html":"&quot;Trọng tâm dồn quá nhiều về phần chuôi do cục tụ điện thô kệch kia, lưỡi thép lại nặng đầu—độ cân bằng thua xa thanh kiếm nhiệt năng của tôi,&quot; Krolik khoanh tay nhận xét thẳng thừng không chút nể nang, đôi tai thỏ khẽ giật nhẹ khi nghe tới cái giá. &quot;Đã thế còn hơn năm trăm Nắp chai cho một món đồ độ chắp vá... đúng là đắt cắt cổ. Tôi không mua đâu.&quot;"},{"type":"prose","html":"Miệng chê thẳng thừng là thế, nhưng trước khi xoay người quay về phía Chỉ huy, ánh mắt nàng kiếm sĩ vẫn kín đáo liếc thêm một giây nữa vào cách đấu nối cuộn dây đồng dẫn xung điện dọc sống kiếm ấy—rõ ràng đang ghi nhớ kỹ nguyên lý chống máy móc thô sơ nhưng thực dụng đó để có dịp về bàn bạc thêm với <strong>Balthilde</strong>."},{"type":"prose","html":"Nắng chiều đã bắt đầu nghiêng bóng dài trên bãi đậu xe bên ngoài. Sau khi mua bổ sung ít băng gạc sạch và nước đóng chai bằng một phần nhỏ tiền lẻ trong túi Nắp chai của ông Blake, <strong>Chỉ huy</strong> đặt tay lên mặt quầy, nghiêm túc hỏi câu hỏi quan trọng nhất của chuyến hành trình:"},{"type":"dialogue_p","html":"&quot;Bà Trudy, bọn tôi sắp đi thẳng xuống hướng <strong>Lexington</strong> phía Nam. Gần đây đoạn đường dưới đó có động tĩnh gì bất thường không?&quot;"},{"type":"prose","html":"Vừa nghe nhắc tới cái tên <strong>Lexington</strong>, nụ cười biết ơn trên gương mặt bà chủ quán lập tức đông cứng lại. Sắc mặt bà trầm hẳn xuống, thoáng hiện lên một nỗi kinh hãi vẫn còn chưa tan hết. Bà vô thức liếc nhìn qua ô cửa kính nứt về phía rặng đồi xám xịt phía Nam rồi hạ thấp giọng:"},{"type":"dialogue_p","html":"&quot;Mấy anh chị định đi xuống cái ổ quỷ đó thật á?! Trời ơi, bình thường khu đó đã đặc nghẹt đám xác sống điên loạn với bọn cướp ở nhà máy <strong>Corvega</strong> không ai dám bén mảng rồi… nhưng mà <strong>mới đêm hôm qua thôi</strong>, chuyện quái quỷ gì đó kinh khủng lắm vừa nổ ra ngay rìa phía Bắc thành phố đó!&quot;"},{"type":"dialogue_p","html":"&quot;Đêm hôm qua?!&quot; <strong>Groza</strong> lập tức siết nhẹ quai súng, ánh mắt sắc lạnh hẳn đi. &quot;Bà đã nghe thấy những gì?&quot;"},{"type":"dialogue_p","html":"&quot;Khoảng quá nửa đêm, tôi với thằng Patrick còn chưa ngủ được thì bỗng thấy mặt đất rung nhẹ lên,&quot; Trudy nuốt khan, giọng vẫn còn hơi run khi nhớ lại. &quot;Từ phía rìa thành phố đổ nát đằng Nam vọng lên hàng loạt <strong>tiếng nổ chấn động long trời lở đất</strong>, kèm theo tiếng súng trường xả từng tràng cực kỳ dồn dập mà âm thanh nghe đanh gọn lạ tai lắm, hoàn toàn không giống súng tự chế của đám cướp! Nhưng thứ làm mẹ con tôi sợ đến chết khiếp nhất là…&quot;"},{"type":"prose","html":"Bà chủ quán rùng mình một cái, cố tìm từ ngữ diễn tả lại thứ âm thanh đã ám ảnh mình suốt đêm trắng:"},{"type":"dialogue_p","html":"&quot;...Là <strong>một tiếng gầm rú trầm đục, điên cuồng và kéo dài như tiếng một con quái thú bằng sắt đang phóng bạt mạng xuyên qua đống đổ nát</strong>! Kèm theo cả tiếng <strong>rít ma sát chói tai</strong> cào trên mặt nhựa đường nữa! Mấy chục năm sống chết trên cái đất Commonwealth này, tôi chưa từng nghe thấy thứ âm thanh nào quái đản và đáng sợ như thế cả!&quot;"},{"type":"prose","html":"Cả căn quán ăn chợt chìm vào một sự tĩnh lặng sắc như dao cạo."},{"type":"prose","html":"Đứng ngay cạnh mép quầy gỗ, bàn tay trái đang tựa hờ lên thân khẩu <strong>G11</strong> của <strong>Mechty</strong> đột ngột khựng cứng lại."},{"type":"prose","html":"Toàn bộ vẻ lờ đờ buồn ngủ vốn dĩ luôn phủ kín trên gương mặt cô gái đội <strong>404</strong> lập tức bốc hơi sạch sẽ không còn dấu vết. Đôi đồng tử của Mechty thu hẹp lại sắc lẹm như mũi kim—trong đầu cô vang vọng lại tiếng rồ ga quen thuộc đến từng nhịp piston. Giữa một vùng đất hoang tàn nơi phương tiện vận chuyển duy nhất còn hoạt động chỉ là những con bò hai đầu lững thững đi bộ và hàng loạt xác ô tô mục nát chết cứng suốt hai trăm năm, thứ duy nhất có thể phát ra tiếng gầm động cơ điên cuồng cùng tiếng rít lốp cào trên mặt nhựa đường giữa vòng vây kẻ địch…"},{"type":"prose","html":"Chỉ có thể là <strong>chiếc xe mô-tô phân khối lớn của Klukai</strong>!!"},{"type":"dialogue_p","html":"&quot;...Chị ấy ở ngay phía trước.&quot; Giọng Mechty hạ thấp xuống gần như thành tiếng thì thầm, nhưng năm ngón tay bọc giáp xám thép bên hông cô đã siết chặt đến mức khớp kim loại khẽ kêu cách một tiếng rắn đanh. &quot;Chỉ mới đêm hôm qua thôi… Chị Klukai vẫn còn đang ở ngay quanh khu đó!&quot;"},{"type":"prose","html":"<strong>Chỉ huy</strong> không chần chừ lấy nửa giây, lập tức trao ánh mắt dứt khoát với <strong>Groza</strong>: <em>&quot;Cảm ơn thông tin quý giá này, Trudy. Tụi tôi phải xuất phát ngay bây giờ!&quot;</em>"},{"type":"prose","html":"Cả nhóm nhanh chóng vẫy chào hai mẹ con bà chủ quán rồi đẩy cửa bước ùa ra ngoài khoảng nắng chiều chói chang. Thế nhưng, họ còn chưa kịp chỉnh lại đội hình để tiến ra mặt đường nhựa thì một tiếng gọi lớn, đầy căng thẳng và nghiêm túc bất ngờ vang dội lên từ sát lề đường phía Nam bãi đậu xe."},{"type":"dialogue_p","html":"&quot;Chỉ huy!! Mọi người mau ra đây xem thứ này!!&quot;"},{"type":"prose","html":"Là <strong>Suomi</strong>—nãy giờ cô nàng Phần Lan đã chủ động bước ra ngoài trước để đi vòng quanh mép đường nhựa kiểm tra chu vi an toàn theo đúng kỷ luật trinh sát. Lúc này, cô đang quỳ một gối xuống sát rìa dải nhựa đường nứt nẻ, tay giơ cao vẫy gọi cả đội với gương mặt căng thẳng tột độ."},{"type":"prose","html":"Cả năm người lập tức tăng tốc chạy ùa ra vây quanh vị trí của Suomi."},{"type":"prose","html":"Và ngay khi cúi đầu nhìn xuống mặt đất dưới nắng chiều, trái tim trong lồng ngực của <strong>Chỉ huy</strong> cũng như mạch xử lý của cả năm nữ T-Doll đều đồng loạt giật thót lên một nhịp."},{"type":"prose","html":"Cắt ngang qua lớp bụi đất đỏ khô mịn ven mép con đường nhựa nứt toác là <strong>một vệt lốp cao su bản lớn hằn sâu rõ mồn một</strong>—những đường rãnh gai lốp sắc nét in đậm xuống mặt đất bụi, thậm chí phần đất vụn bị bánh xe văng dạt sang hai bên mép vệt vẫn còn tơi xốp, sắc cạnh, chưa hề bị những cơn gió đất hoang thổi mờ đi chút nào."},{"type":"prose","html":"Một dấu vết cực kỳ mới. Chiếc xe ấy chỉ vừa mới phóng bạt mạng ngang qua ngay bên ngoài quán ăn này <strong>chưa đầy một ngày trước</strong>!"},{"type":"prose","html":"<strong>Mechty</strong> từ từ đứng thẳng người dậy, bàn tay trái siết chặt lấy khẩu <strong>G11</strong>, đôi mắt bùng lên thứ ánh lửa nóng rực quyết liệt chưa từng thấy ở cô nàng sâu ngủ."},{"type":"prose","html":"Ánh mắt của cả sáu người đồng loạt ngước lên, dõi dọc theo vệt lốp cao su kéo dài thẳng tắp xuôi xuống con đường nhựa hoang vắng phía Nam—nơi nó đâm thẳng tắp về phía <strong>một tấm biển quảng cáo khổng lồ bằng sắt hoen gỉ đang sừng sững cắt ngang nền trời chiều ngay trước cửa ngõ thành phố đổ nát Lexington</strong>."}]}
+{
+  "id": "ch2_04",
+  "chapter_num": 2,
+  "chapter_code": "CHƯƠNG 2",
+  "chapter_title": "Đường Vòng Phương Tây & Pháo Đài Thép",
+  "code": "Hồi 2.4",
+  "title": "Quán Ăn Drumlin, Cú Bóp Sắt & Vệt Lốp Xe Giữa Nắng Chiều",
+  "location": "Quán Ăn Drumlin Diner",
+  "map_node": "drumlin_diner",
+  "accent": "#fb923c",
+  "scene": {
+    "file": "assets/ln/scenes/drumlin_carla.webp",
+    "label": "Quán Ăn Drumlin & Ngã Ba Carla",
+    "desc": "Ngã ba bò thồ gặp thương nhân Carla, quán ăn Drumlin & rạp chiếu Starlight (Hồi 2.3–2.5)",
+    "gradient": "linear-gradient(135deg, #2c1d18 0%, #633d2c 50%, #140e0c 100%)",
+    "accent": "#fb923c",
+    "id": "drumlin_carla",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/fo4_wasteland_explore.mp3",
+    "label": "The Commonwealth — Tuần Tra Đất Hoang (FO4 OST)",
+    "desc": "Nhạc tuần tra khám phá Commonwealth: Red Rocket, Robotics Disposal, Drumlin, Starlight",
+    "id": "fo4_wasteland_explore",
+    "exists": true
+  },
+  "video": null,
+  "cues": [],
+  "excerpt": "&quot;Tao nói lần cuối đấy, mụ già Trudy!! Thằng con trai quý tử nhà bà đã hít sạch số Jet mua chịu của tao từ tuần trước rồi! Hoặc là ném đủ tiền Nắp chai qua khe cửa ngay lập tức, hoặ…",
+  "word_count": 4970,
+  "read_minutes": 21,
+  "has_video": false,
+  "has_holotape": false,
+  "has_voice": false,
+  "cast_keys": [
+    "groza",
+    "krolik",
+    "colphne",
+    "vepley",
+    "mechty",
+    "balthilde",
+    "suomi",
+    "klukai",
+    "blake_abernathy",
+    "carla",
+    "trudy",
+    "patrick",
+    "wolfgang"
+  ],
+  "companions": [
+    {
+      "key": "groza",
+      "name": "Groza",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_groza",
+      "chibi_url": "assets/chibis/gfl2_groza.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "krolik",
+      "name": "Krolik",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_krolik",
+      "chibi_url": "assets/chibis/doll_krolik.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "colphne",
+      "name": "Colphne",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_colphne",
+      "chibi_url": "assets/chibis/doll_colphne.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "vepley",
+      "name": "Vepley",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_vepley",
+      "chibi_url": "assets/chibis/gfl2_vepley.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mechty",
+      "name": "Mechty",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_mechty",
+      "chibi_url": "assets/chibis/gfl2_mechty.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "balthilde",
+      "name": "Balthilde",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_balthilde",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "suomi",
+      "name": "Suomi",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_suomi",
+      "chibi_url": "assets/chibis/gfl2_suomi.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "klukai",
+      "name": "Klukai",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_klukai",
+      "chibi_url": "assets/chibis/gfl2_klukai.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "blake_abernathy",
+      "name": "Blake Abernathy",
+      "role": "Chủ trang trại Abernathy",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/blake_abernathy.webp",
+      "cue_id": "blake_abernathy_voice",
+      "cue_file": "assets/ln/cues/blake_abernathy_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "carla",
+      "name": "Trashcan Carla",
+      "role": "Thương nhân lưu động",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/carla.webp",
+      "cue_id": "carla_greet",
+      "cue_file": "assets/ln/cues/carla_greet.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "trudy",
+      "name": "Trudy",
+      "role": "Chủ quán ăn Drumlin Diner",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/trudy.webp",
+      "cue_id": "trudy_voice",
+      "cue_file": "assets/ln/cues/trudy_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "patrick",
+      "name": "Patrick",
+      "role": "Con trai bà Trudy",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/patrick.jpg",
+      "cue_id": "",
+      "cue_file": "",
+      "cue_exists": false,
+      "voice_mode": "terminal_only"
+    },
+    {
+      "key": "wolfgang",
+      "name": "Wolfgang",
+      "role": "Tay buôn chợ đen",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/wolfgang.webp",
+      "cue_id": "wolfgang_voice",
+      "cue_file": "assets/ln/cues/wolfgang_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tao nói lần cuối đấy, mụ già <strong>Trudy</strong>!! Thằng con trai quý tử nhà bà đã hít sạch số <strong>Jet</strong> mua chịu của tao từ tuần trước rồi! Hoặc là ném đủ tiền <strong>Nắp chai</strong> qua khe cửa ngay lập tức, hoặc là tụi tao bắn nát cái quầy gỗ rách nát này lôi cổ cả hai mẹ con bà ra tính sổ!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Tiếng gào khản cổ xé toạc khoảng sân trước <strong>Drumlin Diner</strong> ngay khoảnh khắc đội hình sáu người vừa vòng qua xác xe ô tô gỉ sét sát lối vào bãi đậu xe. Án ngữ trước khung cửa kính nứt rạn của quán ăn khung thép bo tròn cổ điển là hai bóng người mặc đồ da vá víu bặm trợn: một gã đàn ông đầu húi cua mặt mày gầy gò láu cá (<strong>Wolfgang</strong>) gân xanh nổi chằng chịt trên cổ, cùng một ả nữ vệ sĩ dáng người vạm vỡ đầy sẹo ngang gò má (<strong>Simone</strong>). Cả hai đều đang giương cao những khẩu súng tự chế ghép từ gỗ tạp và ống nước rỉ sét, chĩa thẳng họng súng vào khe cửa mở hé."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cút xéo đi lũ rác rưởi đầu độc trẻ con!!&quot; Giọng một người phụ nữ trung niên đầy phẫn uất và run rẩy vọng ngược ra từ sau quầy, kèm theo tiếng LÁCH CÁCH! đanh gọn của một khẩu Shotgun hai nòng cũ kỹ vừa gõ mạnh lên mép cửa sổ. &quot;Tao không trả một xu nào cho thứ thuốc độc của tụi bay hết! Thò mặt vào đây là tao thổi bay sọ từng đứa một đấy!!&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Con mụ điên này—để tao cho nó ăn kẹo đồng luôn cho gọn, sếp!&quot; Simone gầm gừ, ngón tay đặt sát vào cò súng—"
+    },
+    {
+      "type": "prose",
+      "html": "Nhưng đúng khoảnh khắc ấy, tiếng bước chân đều tăm tắp, sắc gọn và nặng trịch nhịp quân hành bất ngờ vang lên ngay sau lưng hai kẻ đòi nợ."
+    },
+    {
+      "type": "prose",
+      "html": "Simone giật mình xoay phắt người lại—và cả gã Wolfgang cũng lập tức cứng họng, tròng mắt giãn to đùng khi bóng nắng giữa trưa bị chắn ngang bởi sáu thân ảnh đang thong thả bước thẳng vào bãi đậu xe."
+    },
+    {
+      "type": "prose",
+      "html": "Đứng trước mặt hai tên côn đồ đất hoang không phải đám nông dân run rẩy ôm cuốc xẻng, càng chẳng phải lũ cướp ăn mặc rách rưới cầm tuýp sắt. Đó là một tiểu đội sáu người mang phong thái kỷ luật sắc lạnh đến nghẹt thở: trang phục chiến thuật tinh tươm kỳ lạ, dây đeo khí tài gọn gàng, họng súng trường <strong>OTs-14</strong> đen bóng của <strong>Groza</strong> nâng lên chuẩn xác từng milimet, ổ đạn trống 71 viên nặng trịch dưới thân khẩu tiểu liên <strong>KP/-31</strong> của <strong>Suomi</strong>, nòng Shotgun chắc nịch của <strong>Vepley</strong>, ánh thép sắc lẹm từ chuôi thanh kiếm nhiệt năng sau lưng <strong>Krolik</strong>, và ngay rìa đội hình là một cô gái nhỏ nhắn với cánh tay phải bằng hợp kim giáp xám lạnh toát đang cầm lờ đờ một khẩu súng hình khối vuông vức (<strong>G11</strong>) kỳ dị chưa từng xuất hiện trên vùng đất này."
+    },
+    {
+      "type": "prose",
+      "html": "Mồ hôi lạnh túa ra ngay lập tức dọc sống lưng cả hai kẻ đòi nợ. Theo phản xạ sinh tồn của kẻ quen bắt nạt người yếu, Simone giật phắt nòng súng ống nước quay ngược lại chĩa về phía đội <strong>Chỉ huy</strong>, đôi tay run lên bần bật còn giọng thì vỡ ra lạc hẳn đi:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;C-Cái quái gì thế này?! Raider à?! Hay thằng lính đánh thuê chết tiệt nào kéo nguyên cả một tiểu đội vũ trang tận răng tới đây dọn bọn tao thế?!&quot;"
+    },
+    {
+      "type": "sfx",
+      "html": "Cạch. Cạch. Cạch."
+    },
+    {
+      "type": "prose",
+      "html": "Không cần một lời cảnh báo nào, họng súng của Groza, Suomi và Vepley đồng loạt khóa chặt đường ngắm vào ngực và trán của Simone chỉ trong một phần ba giây. Độ chuẩn xác lạnh băng ấy khiến chính Wolfgang cũng phải nuốt khan đánh <em>ực</em> một tiếng rõ to."
+    },
+    {
+      "type": "prose",
+      "html": "<strong>Chỉ huy</strong> bình thản bước lên trước đội hình đúng một bước chân, bàn tay phải đặt hờ gần bao súng 10mm bên hông nhưng giữ giọng trầm ổn, dứt khoát và đầy uy áp:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hạ súng xuống hết đi. Chúng tôi không phải cướp, cũng không nhận hợp đồng giết người từ ai cả—nhưng nếu cô kia còn giữ ngón tay trên cò thêm hai giây nữa, tôi không đảm bảo đồng đội tôi còn kiên nhẫn đứng nghe giải thích đâu.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Liếc qua năm cặp mắt lạnh như băng cùng dàn vũ khí quân sự nhìn qua đã biết đắt giá và chết chóc hơn khẩu súng gỗ tạp trên tay mình gấp trăm lần, bản tính láu cá biết thời thế của <strong>Wolfgang</strong> lập tức chiến thắng sĩ diện. Hắn tái mặt, vội vàng giơ tay chụp lấy nòng súng của Simone ấn mạnh xuống đất, cười gượng méo xệch mà thanh minh liến thoắng:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;K-Khoan đã! Bình tĩnh nào ông anh—hiểu lầm to rồi!! Hạ súng xuống ngay đi Simone, mày muốn chết chùm cả lũ à?!&quot; Wolfgang giơ hai tay lên ngang ngực lùi lại nửa bước, mồ hôi lấm tấm trên trán. &quot;Tụi tôi không phải cướp đâu, thề luôn! Tôi là dân buôn đàng hoàng! Thằng nhóc <strong>Patrick</strong> trong cái quán kia mua chịu thuốc của tôi rồi lặn mất tăm, giờ tôi tới đòi đúng tiền hàng thì bà mẹ nó lại vác súng ra đòi bắn vỡ đầu tôi đấy chứ!&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đứng nguyên tại chỗ đó chờ. Không được bước đi đâu, càng không được chạm vào súng.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy ra hiệu gọn bằng ánh mắt. Ngay lập tức, <strong>Groza</strong>, <strong>Krolik</strong> và <strong>Mechty</strong> tách nhẹ đội hình tạo thành thế gọng kìm đứng ngoài bãi đậu xe giám sát chặt hai kẻ buôn thuốc—trong khi ngài dẫn <strong>Suomi</strong> và <strong>Vepley</strong> bước vòng sang cánh cửa phụ bên hông quán ăn, gõ nhẹ hai tiếng báo hiệu không thù địch rồi đẩy cửa bước vào trong."
+    },
+    {
+      "type": "prose",
+      "html": "Bên trong <strong>Drumlin Diner</strong> mát hơn ngoài nắng nhưng nồng mùi dầu mỡ cũ kỹ và không khí ngột ngạt của nỗi tuyệt vọng. Nép chặt sau quầy thu ngân bọc nhôm móp méo là bà chủ <strong>Trudy</strong>—một người phụ nữ trung niên gầy guộc, gương mặt hằn sâu những vết nhăn mệt mỏi, hai tay vẫn siết chặt khẩu Shotgun rỉ sét tới trắng bệch các đốt ngón tay. Ngồi thu lu co ro trên băng ghế da rách ngay sát chân mẹ là một cậu thiếu niên mặt mũi hốc hác, hốc mắt thâm quầng, đôi vai gầy cứ run lên từng chặp vì cơn vật thuốc lẫn nỗi xấu hổ tột độ—<strong>Patrick</strong>."
+    },
+    {
+      "type": "prose",
+      "html": "Thấy người lạ bước vào mà không nổ súng, Trudy thở hắt ra một hơi run rẩy nhưng vẫn chưa dám buông súng: <em>&quot;Các người… không phải phe thằng Wolfgang đúng không? Làm ơn… thằng bé nhà tôi nó trót dại nghe lời dụ dỗ của gã đó mà dính vào thuốc, giờ gã tới ép tôi bán sạch cả cái quán này để trả nợ—nếu tôi nhượng bộ lần này, hắn sẽ lại tuồn thuốc cho con tôi tới chết mất!&quot;</em>"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Mẹ ơi… con xin lỗi… con thề con không đụng vào thứ đó nữa đâu…&quot; Patrick ôm chặt lấy đầu gối, giọng nghẹn đặc đầy mặc cảm."
+    },
+    {
+      "type": "prose",
+      "html": "<strong>Vepley</strong> khẽ cắn môi dưới, hai tay vô thức áp chặt chú gấu bông <em>Mr. Pizza</em> vào ngực. Đôi mắt vốn luôn lấp lánh năng lượng của cô nàng trầm hẳn xuống đầy thương cảm khi nhìn dáng vẻ tiều tụy đến thảm thương của hai mẹ con giữa căn quán cũ kỹ."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Họ chỉ muốn buôn bán lương thiện sống qua ngày thôi mà…&quot; Vepley khẽ thì thầm."
+    },
+    {
+      "type": "prose",
+      "html": "Ngay bên cạnh, hàng mày thanh tú của <strong>Suomi</strong> nhíu chặt lại đầy nghiêm khắc. Đôi mắt xanh trong veo ánh lên cơn phẫn nộ thẳng thắn của một chiến binh luôn ghét cay ghét đắng những kẻ trục lợi trên nỗi đau dân thường:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thưa Chỉ huy, hành vi cố ý bán chất kích thích gây nghiện để bòn rút và hủy hoại gia đình dân thường chẳng khác nào tội ác chiến tranh hèn hạ cả,&quot; Suomi nói nhỏ nhưng rành mạch từng chữ. &quot;Dù cậu thanh niên này cũng có phần sai khi không giữ vững kỷ luật bản thân, kẻ chủ mưu đầu độc ngoài kia tuyệt đối không thể được dung túng.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Đúng lúc đó, một tín hiệu liên lạc nội bộ ngắn vang lên khẽ khàng trong tai nghe của Chỉ huy—giọng <strong>Groza</strong> từ ngoài bãi đậu xe truyền vào bình tĩnh và sắc bén đúng chất chiến lược gia:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chỉ huy, xét theo vị trí địa lý, quán ăn này nằm án ngữ ngay trục đường vòng Tây nối thẳng xuống Lexington. Giữ được lòng tin của bà chủ quán để lập điểm hậu cần lâu dài có lợi hơn nhiều so với một gã buôn thuốc lang thang. Tuy nhiên… hắn và cô vệ sĩ kia đã hạ vũ khí. Nếu chúng ta nổ súng hành quyết cả hai ngay giữa mặt đường thương đoàn thế này, tin đồn lan ra sẽ khiến các khu định cư quanh đây e ngại đánh đồng đội mình với lũ cướp.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hiểu rồi. Anh có cách xử lý sạch sẽ hơn mà không cần tốn một viên đạn nào.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy khẽ gật đầu trấn an bà Trudy rồi dẫn Suomi và Vepley đẩy cửa bước ngược trở lại bãi đậu xe rực nắng."
+    },
+    {
+      "type": "prose",
+      "html": "Vừa thấy Chỉ huy bước ra, Wolfgang lập tức nhoẻn miệng cười lấy lòng: <em>&quot;Sao rồi ông anh? Bà già cứng đầu đó chịu xì tiền ra trả cho tôi chưa?&quot;</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy dừng bước cách hắn đúng năm thước, đôi mắt bình thản nhưng lạnh lẽo như thép nguội nhìn thẳng vào mặt gã buôn thuốc:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thỏa thuận của tôi rất đơn giản, Wolfgang. Món nợ bẩn của cậu nhóc trong quán kể từ giây phút này coi như xóa sạch. Hai người thu dọn đồ đạc, cuốn gói khỏi <strong>Drumlin Diner</strong> ngay lập tức—và đừng bao giờ bén mảng lên trục đường phía Bắc này bán thứ rác rưởi đó nữa.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Nụ cười gượng trên môi Wolfgang lập tức tắt ngấm. Bản tính cò kè tham tiền cùng chút sĩ diện hão của dân giang hồ khiến hắn bất giác gân cổ lên gằn giọng:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Khoan đã, nói thế mà nghe được à?! Hàng tao bán có giấy trắng mực đen đàng hoàng, đâu phải tao tự nhét vào mồm thằng nhóc đó! Tụi bay cậy đông người kéo tới cướp trắng tiền vốn của tao thế này thì còn ra luật lệ đất hoang quái gì nữa?!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Đứng kế bên hắn, gương mặt đầy sẹo của <strong>Simone</strong> cũng lập tức vặn vẹo giận dữ. Ả nhăn mặt lẩm bẩm một câu chửi thề tục tĩu qua kẽ răng, bàn tay chai sần vô thức rụt nhẹ lại, lén nhích dần về phía báng khẩu súng tự chế đang đeo ngang sườn—"
+    },
+    {
+      "type": "thought",
+      "html": "<em>Cộp.</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Một bước chân nhẹ tênh nhưng dứt khoát vang lên trên mặt nhựa đường nóng rẫy."
+    },
+    {
+      "type": "prose",
+      "html": "Từ phía rìa đội hình, <strong>Mechty</strong> chậm rãi lướt lên nửa bước đứng ngang vai Chỉ huy. Cả Wolfgang lẫn Simone đều vô thức ngoái mắt sang nhìn cô gái có vóc dáng nhỏ nhắn nhất nhì nhóm kia—đôi mắt lờ đờ nửa khép nửa mở như vừa tỉnh giấc trưa, mái tóc bạc rối nhẹ trong nắng gắt."
+    },
+    {
+      "type": "prose",
+      "html": "Thế nhưng, nụ cười khinh khỉnh vừa chớm hiện trên khóe miệng Simone lập tức đông cứng lại khi ả nhìn rõ thứ nằm trên hai tay cô gái trước mặt."
+    },
+    {
+      "type": "prose",
+      "html": "Trên tay trái mảnh khảnh, Mechty đang cầm nhẹ tênh <strong>khẩu súng trường G11 hình khối vuông vức nguyên khối</strong>—không báng gỗ rỉ, không ống sắt hàn chắp vá, đường nét đen nhám sắc sảo gọn gàng trông tiên tiến chẳng khác nào thứ vũ khí ngoài hành tinh bước ra từ cơn ác mộng công nghệ cao. Còn <strong>bàn tay phải bọc giáp hợp kim màu xám thép trần trụi</strong> của cô thì thong thả vươn sang, nắm gọn lấy một <strong>trụ lan can bằng ống sắt rỉ dày cộp</strong> cắm ngay sát mép lối đi bên cạnh bãi đậu xe—"
+    },
+    {
+      "type": "prose",
+      "html": "Và rồi, ngay trước ánh mắt mở trừng kinh hoàng của cả Wolfgang lẫn Simone, năm ngón tay cơ khí của Mechty chỉ khẽ khép lại siết mạnh một cái."
+    },
+    {
+      "type": "sfx",
+      "html": "KÉTTTTTTT—RẮC!!"
+    },
+    {
+      "type": "prose",
+      "html": "Một tiếng kim loại rên xiết chói tai xé toạc buổi trưa yên ắng!"
+    },
+    {
+      "type": "prose",
+      "html": "Khối ống sắt đặc dày gần nửa phân lập tức lõm sâu hoắm, bẹp dúm rồi vặn xoắn ngoằn ngoèo gập hẳn sang một bên mềm oặt chẳng khác nào một vỏ lon nước ngọt rỗng bị trẻ con bóp nát! Bụi rỉ sắt màu nâu đỏ rơi lả tả xuống mũi ủng của Simone."
+    },
+    {
+      "type": "prose",
+      "html": "Suốt từ đầu đến cuối cú bóp sắt kinh hồn ấy, gương mặt nhỏ nhắn của <strong>Mechty</strong> thậm chí chẳng buồn đổi lấy một nét cơ. Cô buông bàn tay thép ra, giơ mu bàn tay trái che miệng ngáp một hơi nhỏ rồi càu nhàu bằng thứ giọng uể oải đều đều lạnh sống lưng:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;...Trưa nắng chang chang mà đứng cãi nhau ồn ào đau cả đầu… Này, muốn cuốn gói biến ngay bây giờ, hay muốn tôi bóp thử xem cái khẩu súng gỗ kia của cô có cứng hơn thanh sắt này không?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Sắc máu trên mặt <strong>Wolfgang</strong> và <strong>Simone</strong> lập tức rút sạch không còn lấy một giọt! Tay Simone giật nảy lên rời hẳn khỏi báng súng như vừa chạm phải sắt nung đỏ, còn đầu gối Wolfgang thì khẽ khuỵu xuống đúng một nhịp vì chân bủn rủn."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;T-Tụi tôi đi!! Đi ngay lập tức!! Xóa nợ! Xóa sạch không đòi một xu nào nữa hết!!&quot; Wolfgang lắp bắp hét lên thất thanh, kéo giật tay Simone lùi vội ra mép đường nhựa phía Đông."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đứng lại một giây,&quot; giọng <strong>Chỉ huy</strong> lạnh lùng chặn bước chân đang cuống cuồng tháo chạy của hắn. &quot;Trước khi biến khỏi tầm mắt tôi, ném lại đây <strong>một ống thuốc kích thích</strong> mà anh bán cho cậu nhóc kia. Coi như tang vật.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chẳng dám ho he mặc cả nửa lời, Wolfgang run rẩy móc túi áo da rút vội ra một ống hít bằng nhựa màu đỏ cam ném đánh <em>cạch!</em> xuống nền nhựa đường cách mũi giày Chỉ huy vài bước, rồi kéo xềnh xệch cô vệ sĩ mặt cắt không còn hột máu cắm đầu chạy mất dép dọc theo triền đồi phía Đông, chẳng dám ngoái đầu nhìn lại lấy một lần."
+    },
+    {
+      "type": "prose",
+      "html": "Cánh cửa kính của <strong>Drumlin Diner</strong> lập tức bật mở rộng khi bóng dáng tên buôn thuốc khuất hẳn sau rặng cây. <strong>Trudy</strong> hạ hẳn khẩu Shotgun xuống, lao ra nắm chặt tay Chỉ huy cảm tạ rối rít với đôi mắt đỏ hoe nhẹ nhõm:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cảm ơn… thật sự cảm ơn mấy anh chị nhiều lắm! Nếu hôm nay không gặp đội của anh đi ngang qua, mẹ con tôi chắc chắn không sống nổi qua tuần này rồi! Từ hôm nay trở đi, quán Drumlin Diner lúc nào cũng rộng cửa đón các anh chị—cần nghỉ chân, đổi đạn dược hay nhu yếu phẩm gì tôi đều tính giá gốc hết!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Phía sau quầy, <strong>Patrick</strong> cũng bước ra cúi gập đầu thật sâu trước Chỉ huy và mẹ mình, giọng nghẹn lại nhưng đã có chút kiên quyết: <em>&quot;Cảm ơn các anh chị đã không bắn chết tôi hay bỏ mặc mẹ tôi… Mẹ ơi, con hứa từ giờ con sẽ cai bằng được, không bao giờ đụng vào thứ rác rưởi đó nữa.&quot;</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Chờ hai mẹ con lắng dịu cảm xúc rồi quay vào quầy bày lại hàng hóa, <strong>Chỉ huy</strong> cúi xuống nhặt chiếc <strong>ống hít bằng nhựa màu đỏ cam</strong> mà Wolfgang vừa vứt lại lên soi kỹ dưới nắng. Hình dáng của nó trông chẳng khác nào một chiếc bình xịt chữa hen suyễn thông thường ở thế giới cũ, bên trên gắn kèm một lọ thủy tinh nhỏ xíu đọng lớp khí sương mờ nhạt."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Bà Trudy, thứ <strong>Jet</strong> này thực chất làm từ cái gì mà độc hại tới mức đó?&quot; Chỉ huy hỏi khi bước trở lại trước quầy gỗ."
+    },
+    {
+      "type": "prose",
+      "html": "Bà Trudy nhăn mặt thở dài đầy chua xót, giọng khinh tởm rõ rệt: <em>&quot;Thứ bẩn thỉu nhất vùng đất hoang đấy cậu ạ. Lũ dân pha chế chui chúng nó gom </em><strong>khí lên men từ phân bò đột biến</strong><em> rồi trộn thêm hóa chất công nghiệp rẻ tiền nén vào bình xịt. Hít một hơi vào thì đầu óc quay cuồng hưng phấn, cảm giác như thời gian chậm lại với sinh ảo giác—nhưng chỉ vài lần là nghiện nặng tới mức người vật vờ như xác sống, sẵn sàng bán cả nhà cửa lẫn mạng sống để mua liều tiếp theo.&quot;</em>"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ọe—!! Cái gì cơ?! Hít khí từ… phân bò á?!&quot; <strong>Vepley</strong> rùng mình một cái rõ mạnh, hai tay ôm cổ nhăn nhó ghê tởm. &quot;Eo ôi kinh khủng quá đi mất!! Sao trên đời lại có người chế ra thứ kinh dị thế cơ chứ?!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "<strong>Suomi</strong> cũng khẽ nhíu chặt đôi mày thanh tú, gật đầu đầy dứt khoát: <em>&quot;Đúng là một loại chất độc hủy hoại tinh thần khủng khiếp. Đuổi thẳng gã thương nhân kia đi là quyết định hoàn toàn chính xác.&quot;</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy không nói gì thêm, cẩn thận niêm phong ống hít <strong>Jet</strong> vào chung ngăn túi chống sốc đựng chiếc ống tiêm chữ thập và bịch dịch màu vàng cam nhặt ở Tháp Nước lúc sáng—tất cả sẽ là một bộ hồ sơ hóa học đầy thú vị để <strong>Colphne</strong> mổ xẻ khi về lại tàu Elmo."
+    },
+    {
+      "type": "prose",
+      "html": "Nhân bầu không khí bên trong quán ăn đã trở nên cởi mở và thân tình, <strong>Chỉ huy</strong> liếc nhẹ sang <strong>Groza</strong> rồi khéo léo chuyển hướng câu chuyện sang người phụ nữ họ vừa chạm mặt ở ngã ba phía trên:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;À, lúc đi xuống đây tụi tôi có gặp bà <strong>Trashcan Carla</strong> dừng bò ở ngã ba phía Bắc. Nghe bà ấy nhắc tới quán của bà nên mới ghé qua—bà ấy có hay chạy tuyến này không, Trudy?&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ôi dào, Carla thì quen mặt với cái quán này quá đi chứ!&quot; Trudy vừa lau quầy vừa cười xòa tự nhiên. &quot;Bà ấy nằm trong cùng mạng lưới thương nhân xuất phát từ <strong>Bunker Hill</strong> mà. Tuần nào chạy hàng lên phía Bắc bà ấy cũng ghé qua đây nghỉ chân, uống ly nước, đổi vài món đồ lặt vặt rồi ngồi buôn đủ thứ chuyện trên đời. Tính bà ấy mồm mép hơi chua ngoa với hay ép giá cắt cổ khách lạ lắm—nhưng làm ăn thì sòng phẳng, chưa từng quỵt hàng ai bao giờ.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Ngừng tay lau quầy đúng một nhịp, bà Trudy bỗng khẽ nhún vai, vô tư buột miệng thêm một câu nhận xét tưởng chừng hết sức bâng quơ:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;...Chỉ có điều đôi lúc tôi cũng thấy hơi lạ. Đường sá vùng Bắc này đầy rẫy cướp với quái vật, biết bao nhiêu thương đoàn thuê cả tiểu đội bảo kê mà vẫn mất tích sạch—thế mà Carla cứ lủi thủi dắt có mỗi một con bò chạy đơn độc khắp vùng bao nhiêu năm nay mà <strong>chưa bao giờ bị cướp sạch hay sứt mẻ lấy một cọng tóc</strong>. Mà bà ấy thính tin lắm nhé: cứ ở đâu có tin đồn <strong>người lạ mặt</strong> xuất hiện là kiểu gì vài hôm sau cũng thấy bà ấy ghé tận nơi ngồi hỏi thăm cặn kẽ từng chi tiết một.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Ngay khoảnh khắc câu nói vô tư ấy rơi xuống mặt quầy gỗ, ánh mắt của <strong>Chỉ huy</strong> và <strong>Groza</strong> lập tức chạm nhau sắc lẹm trong tích tắc."
+    },
+    {
+      "type": "prose",
+      "html": "Ký ức về ánh mắt dừng lại lâu bất thường dưới vành chiếc mũ mềm bạc màu trên cánh tay thép của <strong>Mechty</strong>, cùng hình ảnh bà thương nhân đứng nán lại rít thuốc nhìn theo bóng lưng họ giữa ngã ba nắng gắt cách đây chưa đầy hai mươi phút, chợt ùa về lạnh gáy. Không ai lên tiếng nói toạc ra trước mặt Trudy, nhưng cả Chỉ huy lẫn vị đội trưởng đều ngầm đánh một dấu hỏi đỏ chót to đùng cạnh cái tên <strong>Trashcan Carla</strong>."
+    },
+    {
+      "type": "prose",
+      "html": "Đúng lúc đó, từ góc bên trái quầy trưng bày—nơi chất lỉnh kỉnh đủ thứ đồ phế liệu sưu tầm, máy nướng bánh rỉ sét và phụ tùng cũ—bước chân đi dạo kiểm tra chu vi của <strong>Krolik</strong> bỗng khựng hẳn lại."
+    },
+    {
+      "type": "prose",
+      "html": "Đôi mắt đỏ sắc bén của nàng kiếm sĩ dừng chặt trên chiếc giá treo gỗ đóng sau vách quầy. Treo nổi bật giữa mớ dao rựa cùn là <strong>một thanh kiếm sĩ quan kiểu Á Đông</strong>: lưỡi thép hơi cong thanh thoát dài gần một thước, dọc theo phần sống lưỡi được xẻ những <strong>khía răng cưa sắc lạnh đầy tàn khốc</strong>. Nhưng thứ thực sự kéo đứng bước chân Krolik lại nằm ngay sát phần chuôi kiếm—ai đó đã độ chế hàn chết vào phần chắn tay <strong>một cụm tụ điện công nghiệp cũ kỹ kèm cuộn dây đồng trần quấn thô sơ chạy dọc theo rãnh thân lưỡi</strong> để dẫn dòng điện cao áp."
+    },
+    {
+      "type": "prose",
+      "html": "Nhận thấy ánh mắt chú ý của cô gái có đôi tai thỏ cá tính, Trudy liền cười tươi bước tới hạ thanh kiếm xuống đặt lên mặt quầy:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ôi, cô em tinh mắt đấy! Thanh kiếm đó là chiến lợi phẩm cổ thời trước bom rơi, trước kia có một gã thợ nhặt rác bán lại cho tôi—gã chế thêm cái bộ tụ kích điện gắn pin vào lưỡi chuyên dùng để <strong>chặt mấy con robot nổi điên</strong> ngoài bãi phế liệu, chém trúng một nhát là giật chập sạch mạch điện của chúng luôn! Nếu cô em thích tôi để giá hữu nghị cho ân nhân—cơ mà thứ này hàng độc nên vốn tôi nhập vào cũng cao lắm, tầm <strong>hơn năm trăm Nắp chai</strong> đấy nhé.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Krolik nhướng nhẹ một bên mày. Cô đưa bàn tay bọc găng nhấc thanh kiếm lên, khẽ xoay cổ tay lắc thử hai nhịp để cảm nhận trọng tâm rồi lập tức hừ mũi một tiếng ngắn gọn, đặt thanh kiếm ngay ngắn trở lại mặt quầy."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Trọng tâm dồn quá nhiều về phần chuôi do cục tụ điện thô kệch kia, lưỡi thép lại nặng đầu—độ cân bằng thua xa thanh kiếm nhiệt năng của tôi,&quot; Krolik khoanh tay nhận xét thẳng thừng không chút nể nang, đôi tai thỏ khẽ giật nhẹ khi nghe tới cái giá. &quot;Đã thế còn hơn năm trăm Nắp chai cho một món đồ độ chắp vá... đúng là đắt cắt cổ. Tôi không mua đâu.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Miệng chê thẳng thừng là thế, nhưng trước khi xoay người quay về phía Chỉ huy, ánh mắt nàng kiếm sĩ vẫn kín đáo liếc thêm một giây nữa vào cách đấu nối cuộn dây đồng dẫn xung điện dọc sống kiếm ấy—rõ ràng đang ghi nhớ kỹ nguyên lý chống máy móc thô sơ nhưng thực dụng đó để có dịp về bàn bạc thêm với <strong>Balthilde</strong>."
+    },
+    {
+      "type": "prose",
+      "html": "Nắng chiều đã bắt đầu nghiêng bóng dài trên bãi đậu xe bên ngoài. Sau khi mua bổ sung ít băng gạc sạch và nước đóng chai bằng một phần nhỏ tiền lẻ trong túi Nắp chai của ông Blake, <strong>Chỉ huy</strong> đặt tay lên mặt quầy, nghiêm túc hỏi câu hỏi quan trọng nhất của chuyến hành trình:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Bà Trudy, bọn tôi sắp đi thẳng xuống hướng <strong>Lexington</strong> phía Nam. Gần đây đoạn đường dưới đó có động tĩnh gì bất thường không?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Vừa nghe nhắc tới cái tên <strong>Lexington</strong>, nụ cười biết ơn trên gương mặt bà chủ quán lập tức đông cứng lại. Sắc mặt bà trầm hẳn xuống, thoáng hiện lên một nỗi kinh hãi vẫn còn chưa tan hết. Bà vô thức liếc nhìn qua ô cửa kính nứt về phía rặng đồi xám xịt phía Nam rồi hạ thấp giọng:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Mấy anh chị định đi xuống cái ổ quỷ đó thật á?! Trời ơi, bình thường khu đó đã đặc nghẹt đám xác sống điên loạn với bọn cướp ở nhà máy <strong>Corvega</strong> không ai dám bén mảng rồi… nhưng mà <strong>mới đêm hôm qua thôi</strong>, chuyện quái quỷ gì đó kinh khủng lắm vừa nổ ra ngay rìa phía Bắc thành phố đó!&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đêm hôm qua?!&quot; <strong>Groza</strong> lập tức siết nhẹ quai súng, ánh mắt sắc lạnh hẳn đi. &quot;Bà đã nghe thấy những gì?&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Khoảng quá nửa đêm, tôi với thằng Patrick còn chưa ngủ được thì bỗng thấy mặt đất rung nhẹ lên,&quot; Trudy nuốt khan, giọng vẫn còn hơi run khi nhớ lại. &quot;Từ phía rìa thành phố đổ nát đằng Nam vọng lên hàng loạt <strong>tiếng nổ chấn động long trời lở đất</strong>, kèm theo tiếng súng trường xả từng tràng cực kỳ dồn dập mà âm thanh nghe đanh gọn lạ tai lắm, hoàn toàn không giống súng tự chế của đám cướp! Nhưng thứ làm mẹ con tôi sợ đến chết khiếp nhất là…&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Bà chủ quán rùng mình một cái, cố tìm từ ngữ diễn tả lại thứ âm thanh đã ám ảnh mình suốt đêm trắng:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;...Là <strong>một tiếng gầm rú trầm đục, điên cuồng và kéo dài như tiếng một con quái thú bằng sắt đang phóng bạt mạng xuyên qua đống đổ nát</strong>! Kèm theo cả tiếng <strong>rít ma sát chói tai</strong> cào trên mặt nhựa đường nữa! Mấy chục năm sống chết trên cái đất Commonwealth này, tôi chưa từng nghe thấy thứ âm thanh nào quái đản và đáng sợ như thế cả!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cả căn quán ăn chợt chìm vào một sự tĩnh lặng sắc như dao cạo."
+    },
+    {
+      "type": "prose",
+      "html": "Đứng ngay cạnh mép quầy gỗ, bàn tay trái đang tựa hờ lên thân khẩu <strong>G11</strong> của <strong>Mechty</strong> đột ngột khựng cứng lại."
+    },
+    {
+      "type": "prose",
+      "html": "Toàn bộ vẻ lờ đờ buồn ngủ vốn dĩ luôn phủ kín trên gương mặt cô gái đội <strong>404</strong> lập tức bốc hơi sạch sẽ không còn dấu vết. Đôi đồng tử của Mechty thu hẹp lại sắc lẹm như mũi kim—trong đầu cô vang vọng lại tiếng rồ ga quen thuộc đến từng nhịp piston. Giữa một vùng đất hoang tàn nơi phương tiện vận chuyển duy nhất còn hoạt động chỉ là những con bò hai đầu lững thững đi bộ và hàng loạt xác ô tô mục nát chết cứng suốt hai trăm năm, thứ duy nhất có thể phát ra tiếng gầm động cơ điên cuồng cùng tiếng rít lốp cào trên mặt nhựa đường giữa vòng vây kẻ địch…"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ có thể là <strong>chiếc xe mô-tô phân khối lớn của Klukai</strong>!!"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;...Chị ấy ở ngay phía trước.&quot; Giọng Mechty hạ thấp xuống gần như thành tiếng thì thầm, nhưng năm ngón tay bọc giáp xám thép bên hông cô đã siết chặt đến mức khớp kim loại khẽ kêu cách một tiếng rắn đanh. &quot;Chỉ mới đêm hôm qua thôi… Chị Klukai vẫn còn đang ở ngay quanh khu đó!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "<strong>Chỉ huy</strong> không chần chừ lấy nửa giây, lập tức trao ánh mắt dứt khoát với <strong>Groza</strong>: <em>&quot;Cảm ơn thông tin quý giá này, Trudy. Tụi tôi phải xuất phát ngay bây giờ!&quot;</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Cả nhóm nhanh chóng vẫy chào hai mẹ con bà chủ quán rồi đẩy cửa bước ùa ra ngoài khoảng nắng chiều chói chang. Thế nhưng, họ còn chưa kịp chỉnh lại đội hình để tiến ra mặt đường nhựa thì một tiếng gọi lớn, đầy căng thẳng và nghiêm túc bất ngờ vang dội lên từ sát lề đường phía Nam bãi đậu xe."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chỉ huy!! Mọi người mau ra đây xem thứ này!!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Là <strong>Suomi</strong>—nãy giờ cô nàng Phần Lan đã chủ động bước ra ngoài trước để đi vòng quanh mép đường nhựa kiểm tra chu vi an toàn theo đúng kỷ luật trinh sát. Lúc này, cô đang quỳ một gối xuống sát rìa dải nhựa đường nứt nẻ, tay giơ cao vẫy gọi cả đội với gương mặt căng thẳng tột độ."
+    },
+    {
+      "type": "prose",
+      "html": "Cả năm người lập tức tăng tốc chạy ùa ra vây quanh vị trí của Suomi."
+    },
+    {
+      "type": "prose",
+      "html": "Và ngay khi cúi đầu nhìn xuống mặt đất dưới nắng chiều, trái tim trong lồng ngực của <strong>Chỉ huy</strong> cũng như mạch xử lý của cả năm nữ T-Doll đều đồng loạt giật thót lên một nhịp."
+    },
+    {
+      "type": "prose",
+      "html": "Cắt ngang qua lớp bụi đất đỏ khô mịn ven mép con đường nhựa nứt toác là <strong>một vệt lốp cao su bản lớn hằn sâu rõ mồn một</strong>—những đường rãnh gai lốp sắc nét in đậm xuống mặt đất bụi, thậm chí phần đất vụn bị bánh xe văng dạt sang hai bên mép vệt vẫn còn tơi xốp, sắc cạnh, chưa hề bị những cơn gió đất hoang thổi mờ đi chút nào."
+    },
+    {
+      "type": "prose",
+      "html": "Một dấu vết cực kỳ mới. Chiếc xe ấy chỉ vừa mới phóng bạt mạng ngang qua ngay bên ngoài quán ăn này <strong>chưa đầy một ngày trước</strong>!"
+    },
+    {
+      "type": "prose",
+      "html": "<strong>Mechty</strong> từ từ đứng thẳng người dậy, bàn tay trái siết chặt lấy khẩu <strong>G11</strong>, đôi mắt bùng lên thứ ánh lửa nóng rực quyết liệt chưa từng thấy ở cô nàng sâu ngủ."
+    },
+    {
+      "type": "prose",
+      "html": "Ánh mắt của cả sáu người đồng loạt ngước lên, dõi dọc theo vệt lốp cao su kéo dài thẳng tắp xuôi xuống con đường nhựa hoang vắng phía Nam—nơi nó đâm thẳng tắp về phía <strong>một tấm biển quảng cáo khổng lồ bằng sắt hoen gỉ đang sừng sững cắt ngang nền trời chiều ngay trước cửa ngõ thành phố đổ nát Lexington</strong>."
+    }
+  ]
+}

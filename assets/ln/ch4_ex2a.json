@@ -1,1 +1,467 @@
-{"id":"ch4_ex2a","chapter_num":4,"chapter_code":"VIỄN CHINH EX-2 · CHƯƠNG 4","chapter_title":"🏍️ Mũi Phía Nam (EX-2 · Klukai T-51 & Đội Cơ Giới)","code":"Hồi EX-2A","title":"Huyệt Mộ Bên Đường Ray, Lồng Thép Khóa Chặt & Vòm Kính Giữa Đất Chết","is_side_ops":false,"is_ex_branch":true,"ex_branch":"ex2","ex_branch_code":"EX-2","ex_branch_label":"🏍️ Mũi Phía Nam (EX-2 · Klukai T-51 & Đội Cơ Giới)","unlock_after":"ch4_04d","location":"Bãi Phế Liệu Jalbert Brothers ➔ Nhà Kính Graygarden","map_node":"graygarden","accent":"#f59e0b","scene":{"file":"assets/ln/scenes/ch4_ex/ex2_jalbert_disposal.webp","label":"Bãi Rác Phóng Xạ Jalbert Brothers","desc":"Huyệt mộ thép bên đường ray trên trục nam tiến về nhà kính Graygarden (Hồi EX-2A)","gradient":"linear-gradient(135deg, #2b1d0d 0%, #6b4316 50%, #140e07 100%)","accent":"#f59e0b","id":"ex2_jalbert_disposal","exists":true},"bgm":{"file":"assets/ln/bgm/fo4_wasteland_explore.mp3","label":"The Commonwealth — Tuần Tra Đất Hoang (FO4 OST)","desc":"Nhạc tuần tra khám phá Commonwealth: Red Rocket, Robotics Disposal, Drumlin, Starlight","id":"fo4_wasteland_explore","exists":true},"video":null,"cues":[{"file":"assets/ln/cues/supervisor_white_voice.mp3","kind":"voice","speaker":"Supervisor White","label":"🔊 Giọng Supervisor White — Quản lý trưởng Graygarden","quote":"\"Welcome to Graygarden! It's not easy keeping these greenhouses running smoothly.\"","id":"supervisor_white_voice","exists":true}],"excerpt":"Tiếng ống xả trầm đục của chiếc Speed Star xé toạc cái nắng đứng bóng trước cổng Lối 1 của Starlight Drive-In. Chiếc mô-tô đen nhám vọt qua khe hẹp bên xác xe buýt vàng, kéo theo cuộn b…","word_count":3137,"read_minutes":13,"has_video":false,"has_holotape":false,"has_voice":true,"cast_keys":["balthilde","asteria","klukai","lenna","vector","nagant","mosin-nagant","scribe_haylen","minutemen_robots"],"companions":[{"key":"balthilde","name":"Balthilde","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_balthilde","chibi_url":"assets/chibis/doll_balthilde.webp","cue_id":""},{"key":"asteria","name":"Asteria","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_asteria","chibi_url":"assets/chibis/gfl2_asteria.webp","cue_id":""},{"key":"klukai","name":"Klukai","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_klukai","chibi_url":"assets/chibis/gfl2_klukai.webp","cue_id":""},{"key":"lenna","name":"Lenna","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_lenna","chibi_url":"assets/chibis/doll_lenna.webp","cue_id":""},{"key":"vector","name":"Vector","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_vector","chibi_url":"assets/chibis/gfl2_vector.webp","cue_id":""},{"key":"nagant","name":"Nagant","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_nagant","chibi_url":"assets/chibis/gfl2_nagant.webp","cue_id":""},{"key":"mosin-nagant","name":"Mosin-Nagant","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_mosin_nagant","chibi_url":"assets/chibis/gfl2_mosin_nagant.webp","cue_id":""},{"key":"scribe_haylen","name":"Scribe Haylen","role":"Học giả kỹ thuật Đội Gladius","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/scribe_haylen.webp","cue_id":"scribe_haylen_voice","cue_file":"assets/ln/cues/scribe_haylen_voice.mp3","cue_exists":true},{"key":"minutemen_robots","name":"Đội Robot Xanh Lam Minutemen","role":"3 Mr. Handy tiếp tế + 1 Mr. Gutsy trấn thủ","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/minutemen_robots.webp","cue_id":"minutemen_robots_voice","cue_file":"assets/sfx/robots/mr_handy_1.mp3","cue_exists":true}],"blocks":[{"type":"prose","html":"Tiếng ống xả trầm đục của chiếc Speed Star xé toạc cái nắng đứng bóng trước cổng Lối 1 của Starlight Drive-In. Chiếc mô-tô đen nhám vọt qua khe hẹp bên xác xe buýt vàng, kéo theo cuộn bụi đỏ bốc cao quá đầu người trong khi lớp sơn tối nuốt trọn nắng trưa. Dọc hai bên yếm xe, tám ống phóng tên lửa tự chế gắn đều như hàng ống đại phong cầm."},{"type":"prose","html":"Klukai cúi rạp sau kính chắn gió, khẩu HK416 đeo chéo lưng, vặn mạnh tay ga cho bánh sau cày xuống mặt nhựa nứt rồi bẻ ngoặt sang trục đường nhựa phía Đông men theo sườn Tây Lexington. Việc của cô là trinh sát nhảy cóc: chạy trước, nhìn trước và mở đường cho đội đi bộ."},{"type":"prose","html":"Bốn người còn lại đứng chờ đến khi bụi đỏ lắng xuống. Không ai vẫy tay. Họ xoay lưng lại bãi chiếu phim, cắt qua đồng cỏ cháy sang triền Tây rồi bước lên hai thanh ray thép hoen gỉ chạy xuôi phương Nam."},{"type":"prose","html":"Asteria đi đầu mũi với khẩu súng trường 5.56mm chắn ngang ngực, nòng chúc xuống đất, mắt quét liên tục hai bên đường sắt. Sau lưng cô, Mosin-Nagant vác khẩu súng trường nạp tay 7.62×54mmR trên vai, giữ bước chân đều và chậm của người đã quen những chuyến tuần tra đường dài. Ở giữa hàng, Balthilde khoác khẩu trung liên LS/26 bên sườn trái, còn túi cờ-lê đeo hông phải nặng đến mức kéo lệch cả vạt áo, va nhau lách cách theo từng bước. Vector khóa đuôi đội hình, lặng lẽ bước sát mép cỏ trong lúc ngón cái tay phải cứ đều đặn bật mở rồi đóng sập nắp chiếc bật lửa kim loại."},{"type":"thought","html":"<em>Tách. Cạch.</em>"},{"type":"thought","html":"<em>Tách. Cạch.</em>"},{"type":"prose","html":"Âm thanh nhỏ xíu ấy lặp đi lặp lại như nhịp đồng hồ cũ. Giữa hai thanh ray, đám tà vẹt gỗ đã mục nát từ hai thế kỷ trước, mỗi đế ủng đạp xuống lại làm vỡ ra một mảng vụn khô."},{"type":"prose","html":"Bay là là sau gót họ là con Mr. Handy Xanh Lam viền Trắng #3, hai ngăn hộc chứa hàng bằng sắt ốp chặt hai bên sườn khối cầu để tránh luồng lửa đáy. Ngọn lửa cam phả xuống nền đá làm tro bụi bay tứ tung, và loa trước ngực nó lặp lại câu thoại mẫu bằng giọng quản gia Anh-Anh chán đời:"},{"type":"dialogue_p","html":"&quot;Ôi, lại quay về chuỗi công việc nhàm chán thường ngày.&quot;"},{"type":"dialogue_p","html":"&quot;Bớt kêu đi, số ba,&quot; Balthilde liếc nó, kéo lại quai LS/26. &quot;Hai hộc hàng bên sườn anh còn rỗng không đấy. Lát về gánh năm chục ký sắt vụn thì tha hồ than.&quot;"},{"type":"dialogue_p","html":"&quot;Đang bám đội hình. Khoang chứa trống.&quot;"},{"type":"prose","html":"Nó đáp đúng theo kịch bản lập trình, rồi xả tiếng <em>xì</em> khí nén đều đều từ van cân bằng."},{"type":"prose","html":"Asteria là người mở lời trước. Trên kênh Zener, giọng cô sắc và khô: &quot;<em>Tiếng ống xả của cô đủ đánh thức cả khu phố Lexington lẫn kích hoạt máy quét sóng của Scribe Haylen dưới Cambridge đấy, 416.</em>&quot;"},{"type":"prose","html":"Klukai đáp ngay sau đó, kiêu ngạo: &quot;<em>Biết lúc nào phải tắt máy thả trôi dốc là việc của tôi. Cô lo giữ nhịp chân đừng để tụt lại trên đống tà vẹt mục đó đi, AR-15.</em>&quot;"},{"type":"prose","html":"Đường truyền ngắt hẳn. Từ phía Đông Nam, tiếng động cơ của chiếc Speed Star nhỏ dần sau rặng thông khô rồi tan vào gió trưa."},{"type":"prose","html":"Balthilde hất cằm về phía chân trời nơi chiếc xe vừa khuất bóng. &quot;Tôi vác ba chục ký sắt với đồ nghề đi bộ. Còn có người ngồi xe máy gắn tám ống tên lửa.&quot;"},{"type":"dialogue_p","html":"&quot;Đây là hành quân trinh sát,&quot; Mosin-Nagant đáp mà không ngoái đầu. &quot;Klukai chạy trục nhựa kiểm tra rìa Lexington, còn tuyến đường sắt phía Tây phải giữ kín để số ba nối đường xuống Graygarden mà không đụng cướp hay lọt vào mắt đám quạ đen vùng Cambridge.&quot;"},{"type":"dialogue_p","html":"&quot;Một con robot không thể có lấy một phút yên thân sao?&quot; con Mr. Handy #3 lặp lại câu cài sẵn, giọng phẳng lì."},{"type":"prose","html":"Balthilde lắc đầu cười khẩy rồi quay sang Vector. &quot;Này, cô không thấy nắng đầu chiều gắt quá à?&quot;"},{"type":"prose","html":"Vector chỉ gật nhẹ, mắt lướt qua những tán thông khô bên triền Tây. Ngón cái cô bật nắp bật lửa kêu <em>tách</em>."},{"type":"dialogue_p","html":"&quot;Ít nhất mặt trời chưa chiếu thẳng vào ống ngắm,&quot; Asteria nói. &quot;Giữ cự ly năm bước. Qua khúc cong phía trước là ngang mặt sau Drumlin Diner rồi.&quot;"},{"type":"divider","html":""},{"type":"prose","html":"Qua đoạn chạy ngang phía Tây Drumlin Diner, con đường sắt nâng nhẹ lên một triền đồi đá thấp rồi uốn cong vào vạt rừng thưa phủ cỏ cao lút đầu gối. Gió quá trưa lùa qua sườn cây, mang mùi đất ẩm và lá mục, thứ mùi hiếm hoi không lẫn vị kim loại hay tro bụi."},{"type":"prose","html":"Asteria giơ nắm tay trái lên. Cả đội dừng bước ngay, hạ thấp người nép vào taluy bên trái sau mấy gốc cây đổ. Nhận hiệu tay từ Mosin-Nagant, con Mr. Handy #3 hạ sát ngọn cỏ, nén ngọn lửa đẩy chỉ còn đốm cam li ti."},{"type":"prose","html":"Phía trước chừng bốn chục bước, sát hàng rào gỗ mục ven đường ray, mở ra một khoảnh đất trống nhỏ với vài tấm bia đá mòn vẹt cắm lệch giữa cỏ cháy. Chính giữa khoảnh đất là một huyệt mộ mới đắp, lớp đất đỏ còn sẫm màu ẩm ướt. Đầu nấm mộ cắm tấm ván gỗ xẻ nham nhở viết nguệch ngoạc bằng than đen: MICK. BẠN TÔI. Dưới chân tấm ván đặt chiếc vỏ hộp thiếc cũ ố nâu, cắm mấy bông hoa dại màu vàng đã héo rũ."},{"type":"prose","html":"Một gã đàn ông quỳ một gối trước nấm mộ."},{"type":"prose","html":"Hắn mặc giáp da chắp vá từ lốp xe cũ cùng nhiều mảnh da khác màu, đúng kiểu của các băng cướp lang thang. Chiếc mũ vải bẩn đã tháo ra đặt bên gối; đầu hắn cúi gằm, hai bàn tay lấm bùn đỏ đan chặt trên đùi, còn đôi vai gầy dưới lớp giáp thỉnh thoảng lại giật nhẹ không thành tiếng. Cách tầm tay hắn gần hai mét, khẩu súng ống nước tự chế nằm lăn lóc trong cỏ."},{"type":"prose","html":"Trên hàng rào gỗ mục phía sau mộ, ba con quạ đen đậu thành hàng, mắt đỏ như than cời. Chúng nghiêng đầu nhìn về phía lùm cây nơi đội đang nấp, quay sang nhìn gã đàn ông, rồi lại nhìn về phía đội mà không con nào kêu."},{"type":"prose","html":"Asteria hạ thấp người, kê báng khẩu 5.56mm lên vai rồi đặt đầu ruồi vào đúng sau gáy gã đàn ông. Hơi thở cô giữ đều tăm tắp. Phép tính chiến thuật hiện ra rành mạch: đó là tên cướp đất hoang đứng sát tuyến tiếp tế tương lai, để lại kẻ vũ trang thù địch sau lưng chỉ chuốc thêm rủi ro cho những chuyến hàng sau."},{"type":"prose","html":"Ngón trỏ cô đặt lên vành cò."},{"type":"prose","html":"Một bàn tay bọc găng da sẫm vươn tới đặt lên thân nòng khẩu 5.56mm. Mosin-Nagant đã tiến sát bên từ lúc nào không một tiếng động, ấn mũi súng chúc xuống nửa phân, vừa đủ để đầu ruồi rời khỏi gáy gã. Phía sau hai bước, Balthilde đã hạ mũi LS/26 xuống đất. Bên kia gốc cây, Vector nhìn người đàn ông đang chôn đồng đội giữa vùng đất chết; tay phải cô buông thõng cạnh sườn, xa hẳn hàng bom cháy, còn nắp chiếc bật lửa đã thôi mở đóng từ lúc nào."},{"type":"prose","html":"Trên kênh Zener, Mosin-Nagant nhắn ngắn: &quot;<em>Hắn không mang vũ khí trên tay. Để yên cho hắn làm nốt việc của người sống.</em>&quot;"},{"type":"prose","html":"Asteria không đáp ngay. Cô giữ tầm mắt trên bóng lưng gã thêm một thoáng với ngón tay đặt hờ ngoài vành cò, rồi thở khẽ, hạ báng súng xuống ngang hông và gửi lại bốn chữ: &quot;<em>Ghi nợ cho cô đấy.</em>&quot;"},{"type":"prose","html":"Mosin-Nagant đáp đúng một chữ: &quot;<em>Ghi.</em>&quot;"},{"type":"prose","html":"Cả bốn lặng lẽ rời taluy, bọc vòng qua vạt cỏ cao phía Tây đường ray. Tuân theo hiệu tay từ Mosin-Nagant, con Mr. Handy #3 hạ công suất phản lực xuống mức thấp nhất rồi lướt êm qua ngọn cỏ không một tiếng động. Gã đàn ông vẫn không ngẩng đầu. Trên hàng rào gỗ mục, ba con quạ mắt đỏ dõi theo họ cho đến khi vạt rừng khép hẳn lại phía sau."},{"type":"divider","html":""},{"type":"prose","html":"Thoát khỏi vạt rừng, đội hình quay lại đường sắt khi nắng đầu chiều bắt đầu nghiêng về Tây, hơi nóng bám rát sau gáy. Xuôi thêm hơn một cây số, hai thanh ray cắt ngang một bãi đất trũng ngập cỏ dại cao ngang thắt lưng."},{"type":"prose","html":"Sát mép ray phía Đông, một toa tàu chở hàng quân sự tiền chiến nằm nghiêng hẳn sang bên. Nó đã trật bánh từ hai thế kỷ trước, nửa thân dưới chìm trong bùn khô và dây leo, lớp vỏ xanh ô-liu ăn mòn loang lổ nâu sẫm như vỏ cây chết. Trên sàn toa lộ thiên đặt chiếc lồng sắt an ninh cỡ lớn, song sắt to bằng cổ tay người, bám bụi xám trắng. Hàn chặt bên hông cửa lồng là chiếc máy tính đầu cuối quân sự kiểu cổ với màn hình tối đen."},{"type":"prose","html":"Asteria áp mặt vào song sắt, soi vào khoảng tối bên trong. Đứng bất động giữa lồng, phủ bụi dày như phấn, là một bộ Power Armor dòng T-45. Giáp ngực vuông vức cùng hai ống chân góc cạnh còn nguyên sơn xám cũ, nhưng phần cổ trống không vì thiếu mũ bảo hộ, khớp vai trái cũng trơ trục thép trần với vài đầu dây cáp đứt do cả cánh tay trái đã mất. Khoang ổ cắm sau lưng trống rỗng, chẳng có Fusion Core."},{"type":"dialogue_p","html":"&quot;Bộ này thiếu nhiều mảnh hơn tôi tưởng,&quot; Mosin-Nagant nói khẽ."},{"type":"prose","html":"Mắt Balthilde lại sáng rực. Với tay thợ máy chuyên gom khí tài về xưởng tàu Elmo, một bộ khung thép kèm thân giáp T-45 nguyên vẹn thế này vẫn là món hời lớn. Cô vắt khẩu LS/26 ra sau lưng, nhảy phốc lên sàn toa với cây cờ-lê đã nắm sẵn trên tay rồi tì mũi thép bẩy thử chốt cửa lồng. Thanh thép dày không nhúc nhích. Soi kỹ lại, ổ khóa từ trường đúc chìm thẳng vào khung dầm chữ I, chẳng chừa kẽ hở nào để phá bằng lực tay."},{"type":"prose","html":"Cô quay sang máy tính đầu cuối bên hông, bấm vài phím rồi mở nắp sau soi đèn pin vào trong. Không một đèn nào sáng; pin dự phòng đã chết khô từ lâu, còn dưới lớp bụi là mạch khóa mã hóa quân sự nhiều lớp."},{"type":"dialogue_p","html":"&quot;Nguồn chết sạch, khóa từ ăn liền khung thép,&quot; cô bực dọc nói. &quot;Tôi biết hàn, biết siết, biết đập. Tôi không biết đòi mật khẩu từ một cái hộp chết.&quot;"},{"type":"dialogue_p","html":"&quot;Lenna xử lý được trong mười phút,&quot; Asteria nói từ dưới đường ray, mắt vẫn canh sườn Đông."},{"type":"dialogue_p","html":"&quot;Tôi biết.&quot; Balthilde gõ cán cờ-lê vào song sắt kêu Cộp! rất nhẹ để xả nỗi tiếc rẻ, nhưng tiếng vang vẫn chạy dọc thân toa rỗng. Cả đội quay nhìn quanh bãi cỏ. Chẳng có gì động đậy. Balthilde nhăn mặt, hạ cờ-lê xuống thật khẽ như xin lỗi cái lồng rồi nhảy xuống đất."},{"type":"prose","html":"Mosin-Nagant trải bản đồ giấy lên thành sắt ngang hông toa tàu, chấm bút chì sát đường ray rồi ghi chú bên lề: toa tàu, lồng T-45, thiếu mũ và tay trái, không lõi nguồn. &quot;Về Starlight báo nhóm 404 xuống mở lồng. Lenna lo máy tính đầu cuối.&quot;"},{"type":"dialogue_p","html":"&quot;Nếu kẻ khác tới trước thì sao?&quot; Balthilde hỏi, phủi lớp bụi nâu trên tay."},{"type":"dialogue_p","html":"&quot;Thì họ sẽ gặp đúng cái khóa này,&quot; Mosin-Nagant đáp, gập bản đồ cất túi."},{"type":"prose","html":"Balthilde ậm ừ gật đầu. Khóe miệng cô dịu xuống, dù ngoài mặt vẫn cố tỏ ra tiếc rẻ."},{"type":"prose","html":"Đội rời toa tàu, tiến về phía Nam. Mười lăm phút sau, khi sườn đồi bên trái mở ra bãi phế liệu Jalbert Brothers, hai máy đo bức xạ bên hông Balthilde và Asteria đồng loạt kêu gắt."},{"type":"sfx","html":"Tạch-tạch-tạch."},{"type":"prose","html":"Tiếng đếm hạt dồn dập hẳn lên. Asteria phất tay cho đội dạt sang mép đất cao bên phải, tránh xa hàng rào lưới thép rách toác bên trái đường sắt. Xuyên qua những mảng lưới đổ sập, họ thấy hố trũng ngổn ngang thùng phuy sơn xanh thủng đáy; thứ chất lỏng sánh đục phát sáng xanh nhợt rỉ ra thành vũng, bốc hơi nóng ẩm. Lảo đảo bước vòng quanh đống thùng phuy là nửa tá xác sống da nhăn nheo, cổ họng khò khè, đi đều quanh một cái xác mục mặc áo choàng vải bố thô kệch vẽ ký hiệu kỳ dị trong vòng tuần hành câm lặng."},{"type":"prose","html":"Balthilde chỉ tay vào mấy sợi dây đồng mảnh giăng ngang mắt cá chân ngay lối rào rách, nối với các lon thiếc buộc thuốc nổ."},{"type":"dialogue_p","html":"&quot;Mìn dây giăng kín lối vào,&quot; cô thì thầm rồi lắc đầu. &quot;Tốn đạn, hại giày, nhiễm xạ. Ba món lỗ vốn gộp thành một.&quot;"},{"type":"prose","html":"Vector nhìn đám xác sống lâu hơn những người khác một chút. Ngón tay cô gõ lên nắp bật lửa nhưng không mở, rồi quay đi."},{"type":"dialogue_p","html":"&quot;Tuyệt vời. Thật sự tuyệt vời,&quot; con Mr. Handy #3 lặp câu thoại mẫu với tông giọng đều đều."},{"type":"dialogue_p","html":"&quot;Bỏ qua,&quot; Mosin-Nagant chốt ngắn. &quot;Bám sườn đất cao bên Tây, lách qua thật êm.&quot;"},{"type":"prose","html":"Bốn người cùng con robot rẽ khỏi nền đá dăm, men theo triền dốc phía Tây cho tới khi tiếng <em>tạch-tạch</em> từ hai máy đo thưa dần rồi im bặt sau lưng họ."},{"type":"divider","html":""},{"type":"prose","html":"Nắng xế ngả vàng mật, đổ bóng dài xuống đường sắt cũ sau quãng hành quân liên tục từ quá trưa. Chân Balthilde mỏi nhừ, vai Mosin-Nagant hằn dây súng, còn loa ngực con Mr. Handy #3 cứ mười phút lại đều đặn báo bụi bám khe hút khí."},{"type":"prose","html":"Gần cửa ngõ sông Charles, rừng thưa lùi lại nhường chỗ cho những triền đồi khô cằn rải rác khung xe cũ. Qua khúc quanh có hàng cột điện đổ nghiêng, địa hình trước mặt mở toang thành một thung lũng nông. Vắt ngang bầu trời phía trước là cây cầu vượt cao tốc khổng lồ sơn xanh lá bạc màu, các trụ bê-tông vươn cao hàng chục thước đỡ lấy mặt đường tầng trên đã gãy đứt ở hai đầu, treo lơ lửng giữa không trung. Kẹt cứng ở tầng giàn thép bên dưới là xác chiếc xe buýt học sinh màu vàng nằm nghiêng, kính vỡ sạch như đang ngủ quên lưng chừng trời."},{"type":"prose","html":"Nhưng thứ giữ chân cả đội trên đỉnh dốc lại nằm nép dưới bóng khối cầu vượt ấy."},{"type":"prose","html":"Giữa vùng đất chết toàn sắt vụn và cỏ úa, hai dãy nhà kính khung thép lớn nằm song song, hàng trăm tấm kính dày gần như nguyên vẹn phản chiếu nắng chiều lấp lánh. Sau lớp kính phủ bụi mỏng là một màu xanh mướt sống động trải kín bên trong: từng luống Mutfruit sai trĩu quả đỏ tím, hàng Tato xếp thẳng tắp cạnh những rặng ngô cao quá đầu người có tán lá rung nhẹ dưới luồng gió thông khí. Lơ lửng giữa các lối đi là nửa tá Mr. Handy làm vườn gắn kẹp cắt tỉa và vòi phun sương mịn, loa sắt trước ngực ngân nga giai điệu đồng quê tiền chiến vui tươi, mỗi cỗ lệch tông theo một kiểu riêng."},{"type":"prose","html":"Balthilde đứng sững bên triền dốc. Mắt cô lia dọc từ khung vòm chịu lực xuống hệ thống ống đồng tưới tuần hoàn chạy sát chân tường rồi dừng ở hàng trăm tấm kính sáng bóng. Cô rút cuốn sổ tay dính dầu nhớt trong túi áo, lật trang trắng và phác nhanh sơ đồ giàn ống."},{"type":"dialogue_p","html":"&quot;Hai trăm năm,&quot; cô lẩm bẩm, bút chì chạy sột soạt. &quot;Ống cấp áp lực khép kín, kính chắn bức xạ không nứt. Tôi muốn biết ai lau đống kính này.&quot;"},{"type":"dialogue_p","html":"&quot;Đám robot làm vườn bên trong đấy,&quot; Asteria nói, mắt không rời mặt kính. &quot;Chúng chạy lịch bảo trì đều như đồng hồ.&quot;"},{"type":"dialogue_p","html":"&quot;Đem kiểu giàn tưới tuần hoàn này về dựng ở Starlight Drive-In thì khỏi lo đói cả mùa đông,&quot; Balthilde nói thêm, mắt dính chặt vào mái vòm."},{"type":"prose","html":"Bên cạnh, Mosin-Nagant khẽ mỉm cười, đôi vai cô thả lỏng lần đầu kể từ lúc rời Starlight. Cách hai bước, Vector đứng im lặng. Lần trước cô ghé nơi này cùng Asteria là vào đêm tối lúc hệ thống bơm đang trục trặc, nên nay nhìn cả vòm kính bừng xanh dưới nắng chiều, ánh mắt cô nán lại rất lâu trong khi nắp bật lửa nằm yên trong lòng bàn tay."},{"type":"prose","html":"Tiếng ống phản lực rít nhẹ bên vai họ. Con Mr. Handy Xanh Lam viền Trắng #3 bay nhích lên ngang hàng, hai ngăn hộc chứa hàng bên sườn hơi lắc. Thấu kính giữa của nó quét chùm cảm biến xanh qua dàn máy cùng mẫu rồi phát tiếng <em>tít</em> máy móc:"},{"type":"dialogue_p","html":"&quot;Phát hiện đơn vị General Atomics tương thích. Tín hiệu an toàn.&quot;"},{"type":"prose","html":"Ở luống ngoài cùng sát vách kính, một cỗ làm vườn nghe tiếng liền xoay cụm mắt lại, lịch sự giơ kẹp cắt tỉa lên vẫy chào."},{"type":"dialogue_p","html":"&quot;Khoan đã, đừng bay xuống trước khi bọn tôi kiểm tra xong đấy, số ba,&quot; Balthilde nhắc, mắt vẫn dán vào cuốn sổ dính dầu. &quot;Nhỡ đồng nghiệp của anh chập mạch tưởng anh là sâu bọ thì khổ.&quot;"},{"type":"dialogue_p","html":"&quot;Đồng minh từ đợt trước rồi,&quot; Asteria đáp phẳng lì. &quot;Không bắn ai đâu.&quot;"},{"type":"prose","html":"Mosin-Nagant vẫy tay ra hiệu cả nhóm men theo lối đất dốc xuống cổng nông trại. Balthilde, Vector và con Mr. Handy #3 lần lượt bước xuống trước."},{"type":"prose","html":"Bước xuống dốc sau cùng, Asteria không nhìn dãy nhà kính xanh mướt dưới chân đồi mà ngẩng mặt lia dọc nhịp cầu vượt cao tốc sơn xanh sừng sững trên đỉnh đầu. Suốt từ lúc tách ngả ở cổng Starlight Drive-In tới tận nắng xế chiều, kênh Zener của Klukai vẫn im bặt, chẳng có lấy một tọa độ hay báo cáo nào từ rìa Lexington, và giữa thung lũng thoáng gió này cũng không hề nghe thấy tiếng ống xả trầm đục của chiếc Speed Star vọng sang từ hướng Đông. Với tính cách kiêu ngạo của Klukai, cô ta không đời nào chịu ngồi yên suốt nửa buổi chiều mà chẳng làm gì."},{"type":"prose","html":"Asteria khẽ nhíu mày. Cô hạ tầm nhìn về phía khung cổng vòm mở rộng dưới chân dốc, nâng khẩu 5.56mm ngang ngực rồi sải bước theo đồng đội."},{"type":"cue","file":"assets/ln/cues/supervisor_white_voice.mp3","kind":"voice","speaker":"Supervisor White","label":"🔊 Giọng Supervisor White — Quản lý trưởng Graygarden","quote":"\"Welcome to Graygarden! It's not easy keeping these greenhouses running smoothly.\"","id":"supervisor_white_voice","exists":true}]}
+{
+  "id": "ch4_ex2a",
+  "chapter_num": 4,
+  "chapter_code": "VIỄN CHINH EX-2 · CHƯƠNG 4",
+  "chapter_title": "🏍️ Mũi Phía Nam (EX-2 · Klukai T-51 & Đội Cơ Giới)",
+  "code": "Hồi EX-2A",
+  "title": "Huyệt Mộ Bên Đường Ray, Lồng Thép Khóa Chặt & Vòm Kính Giữa Đất Chết",
+  "is_side_ops": false,
+  "is_ex_branch": true,
+  "ex_branch": "ex2",
+  "ex_branch_code": "EX-2",
+  "ex_branch_label": "🏍️ Mũi Phía Nam (EX-2 · Klukai T-51 & Đội Cơ Giới)",
+  "unlock_after": "ch4_04d",
+  "location": "Bãi Phế Liệu Jalbert Brothers ➔ Nhà Kính Graygarden",
+  "map_node": "graygarden",
+  "accent": "#f59e0b",
+  "scene": {
+    "file": "assets/ln/scenes/ch4_ex/ex2_jalbert_disposal.webp",
+    "label": "Bãi Rác Phóng Xạ Jalbert Brothers",
+    "desc": "Huyệt mộ thép bên đường ray trên trục nam tiến về nhà kính Graygarden (Hồi EX-2A)",
+    "gradient": "linear-gradient(135deg, #2b1d0d 0%, #6b4316 50%, #140e07 100%)",
+    "accent": "#f59e0b",
+    "id": "ex2_jalbert_disposal",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/fo4_wasteland_explore.mp3",
+    "label": "The Commonwealth — Tuần Tra Đất Hoang (FO4 OST)",
+    "desc": "Nhạc tuần tra khám phá Commonwealth: Red Rocket, Robotics Disposal, Drumlin, Starlight",
+    "id": "fo4_wasteland_explore",
+    "exists": true
+  },
+  "video": null,
+  "cues": [
+    {
+      "file": "assets/ln/cues/supervisor_white_voice.mp3",
+      "kind": "voice",
+      "speaker": "Supervisor White",
+      "label": "🔊 Giọng Supervisor White — Quản lý trưởng Graygarden",
+      "quote": "\"Welcome to Graygarden! It's not easy keeping these greenhouses running smoothly.\"",
+      "id": "supervisor_white_voice",
+      "exists": true
+    }
+  ],
+  "excerpt": "Tiếng ống xả trầm đục của chiếc Speed Star xé toạc cái nắng đứng bóng trước cổng Lối 1 của Starlight Drive-In. Chiếc mô-tô đen nhám vọt qua khe hẹp bên xác xe buýt vàng, kéo theo cuộn b…",
+  "word_count": 3137,
+  "read_minutes": 13,
+  "has_video": false,
+  "has_holotape": false,
+  "has_voice": true,
+  "cast_keys": [
+    "balthilde",
+    "asteria",
+    "klukai",
+    "lenna",
+    "vector",
+    "nagant",
+    "mosin-nagant",
+    "scribe_haylen",
+    "minutemen_robots"
+  ],
+  "companions": [
+    {
+      "key": "balthilde",
+      "name": "Balthilde",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_balthilde",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "asteria",
+      "name": "Asteria",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_asteria",
+      "chibi_url": "assets/chibis/gfl2_asteria.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "klukai",
+      "name": "Klukai",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_klukai",
+      "chibi_url": "assets/chibis/gfl2_klukai.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "lenna",
+      "name": "Lenna",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_lenna",
+      "chibi_url": "assets/chibis/doll_lenna.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "vector",
+      "name": "Vector",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_vector",
+      "chibi_url": "assets/chibis/gfl2_vector.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "nagant",
+      "name": "Nagant",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_nagant",
+      "chibi_url": "assets/chibis/gfl2_nagant.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mosin-nagant",
+      "name": "Mosin-Nagant",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_mosin_nagant",
+      "chibi_url": "assets/chibis/gfl2_mosin_nagant.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "scribe_haylen",
+      "name": "Scribe Haylen",
+      "role": "Học giả kỹ thuật Đội Gladius",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/scribe_haylen.webp",
+      "cue_id": "scribe_haylen_voice",
+      "cue_file": "assets/ln/cues/scribe_haylen_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "minutemen_robots",
+      "name": "Đội Robot Xanh Lam Minutemen",
+      "role": "3 Mr. Handy tiếp tế + 1 Mr. Gutsy trấn thủ",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/minutemen_robots.webp",
+      "cue_id": "minutemen_robots_voice",
+      "cue_file": "assets/sfx/robots/mr_handy_1.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "html": "Tiếng ống xả trầm đục của chiếc Speed Star xé toạc cái nắng đứng bóng trước cổng Lối 1 của Starlight Drive-In. Chiếc mô-tô đen nhám vọt qua khe hẹp bên xác xe buýt vàng, kéo theo cuộn bụi đỏ bốc cao quá đầu người trong khi lớp sơn tối nuốt trọn nắng trưa. Dọc hai bên yếm xe, tám ống phóng tên lửa tự chế gắn đều như hàng ống đại phong cầm."
+    },
+    {
+      "type": "prose",
+      "html": "Klukai cúi rạp sau kính chắn gió, khẩu HK416 đeo chéo lưng, vặn mạnh tay ga cho bánh sau cày xuống mặt nhựa nứt rồi bẻ ngoặt sang trục đường nhựa phía Đông men theo sườn Tây Lexington. Việc của cô là trinh sát nhảy cóc: chạy trước, nhìn trước và mở đường cho đội đi bộ."
+    },
+    {
+      "type": "prose",
+      "html": "Bốn người còn lại đứng chờ đến khi bụi đỏ lắng xuống. Không ai vẫy tay. Họ xoay lưng lại bãi chiếu phim, cắt qua đồng cỏ cháy sang triền Tây rồi bước lên hai thanh ray thép hoen gỉ chạy xuôi phương Nam."
+    },
+    {
+      "type": "prose",
+      "html": "Asteria đi đầu mũi với khẩu súng trường 5.56mm chắn ngang ngực, nòng chúc xuống đất, mắt quét liên tục hai bên đường sắt. Sau lưng cô, Mosin-Nagant vác khẩu súng trường nạp tay 7.62×54mmR trên vai, giữ bước chân đều và chậm của người đã quen những chuyến tuần tra đường dài. Ở giữa hàng, Balthilde khoác khẩu trung liên LS/26 bên sườn trái, còn túi cờ-lê đeo hông phải nặng đến mức kéo lệch cả vạt áo, va nhau lách cách theo từng bước. Vector khóa đuôi đội hình, lặng lẽ bước sát mép cỏ trong lúc ngón cái tay phải cứ đều đặn bật mở rồi đóng sập nắp chiếc bật lửa kim loại."
+    },
+    {
+      "type": "thought",
+      "html": "<em>Tách. Cạch.</em>"
+    },
+    {
+      "type": "thought",
+      "html": "<em>Tách. Cạch.</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Âm thanh nhỏ xíu ấy lặp đi lặp lại như nhịp đồng hồ cũ. Giữa hai thanh ray, đám tà vẹt gỗ đã mục nát từ hai thế kỷ trước, mỗi đế ủng đạp xuống lại làm vỡ ra một mảng vụn khô."
+    },
+    {
+      "type": "prose",
+      "html": "Bay là là sau gót họ là con Mr. Handy Xanh Lam viền Trắng #3, hai ngăn hộc chứa hàng bằng sắt ốp chặt hai bên sườn khối cầu để tránh luồng lửa đáy. Ngọn lửa cam phả xuống nền đá làm tro bụi bay tứ tung, và loa trước ngực nó lặp lại câu thoại mẫu bằng giọng quản gia Anh-Anh chán đời:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ôi, lại quay về chuỗi công việc nhàm chán thường ngày.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Bớt kêu đi, số ba,&quot; Balthilde liếc nó, kéo lại quai LS/26. &quot;Hai hộc hàng bên sườn anh còn rỗng không đấy. Lát về gánh năm chục ký sắt vụn thì tha hồ than.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đang bám đội hình. Khoang chứa trống.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Nó đáp đúng theo kịch bản lập trình, rồi xả tiếng <em>xì</em> khí nén đều đều từ van cân bằng."
+    },
+    {
+      "type": "prose",
+      "html": "Asteria là người mở lời trước. Trên kênh Zener, giọng cô sắc và khô: &quot;<em>Tiếng ống xả của cô đủ đánh thức cả khu phố Lexington lẫn kích hoạt máy quét sóng của Scribe Haylen dưới Cambridge đấy, 416.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Klukai đáp ngay sau đó, kiêu ngạo: &quot;<em>Biết lúc nào phải tắt máy thả trôi dốc là việc của tôi. Cô lo giữ nhịp chân đừng để tụt lại trên đống tà vẹt mục đó đi, AR-15.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Đường truyền ngắt hẳn. Từ phía Đông Nam, tiếng động cơ của chiếc Speed Star nhỏ dần sau rặng thông khô rồi tan vào gió trưa."
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde hất cằm về phía chân trời nơi chiếc xe vừa khuất bóng. &quot;Tôi vác ba chục ký sắt với đồ nghề đi bộ. Còn có người ngồi xe máy gắn tám ống tên lửa.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đây là hành quân trinh sát,&quot; Mosin-Nagant đáp mà không ngoái đầu. &quot;Klukai chạy trục nhựa kiểm tra rìa Lexington, còn tuyến đường sắt phía Tây phải giữ kín để số ba nối đường xuống Graygarden mà không đụng cướp hay lọt vào mắt đám quạ đen vùng Cambridge.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Một con robot không thể có lấy một phút yên thân sao?&quot; con Mr. Handy #3 lặp lại câu cài sẵn, giọng phẳng lì."
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde lắc đầu cười khẩy rồi quay sang Vector. &quot;Này, cô không thấy nắng đầu chiều gắt quá à?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Vector chỉ gật nhẹ, mắt lướt qua những tán thông khô bên triền Tây. Ngón cái cô bật nắp bật lửa kêu <em>tách</em>."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ít nhất mặt trời chưa chiếu thẳng vào ống ngắm,&quot; Asteria nói. &quot;Giữ cự ly năm bước. Qua khúc cong phía trước là ngang mặt sau Drumlin Diner rồi.&quot;"
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Qua đoạn chạy ngang phía Tây Drumlin Diner, con đường sắt nâng nhẹ lên một triền đồi đá thấp rồi uốn cong vào vạt rừng thưa phủ cỏ cao lút đầu gối. Gió quá trưa lùa qua sườn cây, mang mùi đất ẩm và lá mục, thứ mùi hiếm hoi không lẫn vị kim loại hay tro bụi."
+    },
+    {
+      "type": "prose",
+      "html": "Asteria giơ nắm tay trái lên. Cả đội dừng bước ngay, hạ thấp người nép vào taluy bên trái sau mấy gốc cây đổ. Nhận hiệu tay từ Mosin-Nagant, con Mr. Handy #3 hạ sát ngọn cỏ, nén ngọn lửa đẩy chỉ còn đốm cam li ti."
+    },
+    {
+      "type": "prose",
+      "html": "Phía trước chừng bốn chục bước, sát hàng rào gỗ mục ven đường ray, mở ra một khoảnh đất trống nhỏ với vài tấm bia đá mòn vẹt cắm lệch giữa cỏ cháy. Chính giữa khoảnh đất là một huyệt mộ mới đắp, lớp đất đỏ còn sẫm màu ẩm ướt. Đầu nấm mộ cắm tấm ván gỗ xẻ nham nhở viết nguệch ngoạc bằng than đen: MICK. BẠN TÔI. Dưới chân tấm ván đặt chiếc vỏ hộp thiếc cũ ố nâu, cắm mấy bông hoa dại màu vàng đã héo rũ."
+    },
+    {
+      "type": "prose",
+      "html": "Một gã đàn ông quỳ một gối trước nấm mộ."
+    },
+    {
+      "type": "prose",
+      "html": "Hắn mặc giáp da chắp vá từ lốp xe cũ cùng nhiều mảnh da khác màu, đúng kiểu của các băng cướp lang thang. Chiếc mũ vải bẩn đã tháo ra đặt bên gối; đầu hắn cúi gằm, hai bàn tay lấm bùn đỏ đan chặt trên đùi, còn đôi vai gầy dưới lớp giáp thỉnh thoảng lại giật nhẹ không thành tiếng. Cách tầm tay hắn gần hai mét, khẩu súng ống nước tự chế nằm lăn lóc trong cỏ."
+    },
+    {
+      "type": "prose",
+      "html": "Trên hàng rào gỗ mục phía sau mộ, ba con quạ đen đậu thành hàng, mắt đỏ như than cời. Chúng nghiêng đầu nhìn về phía lùm cây nơi đội đang nấp, quay sang nhìn gã đàn ông, rồi lại nhìn về phía đội mà không con nào kêu."
+    },
+    {
+      "type": "prose",
+      "html": "Asteria hạ thấp người, kê báng khẩu 5.56mm lên vai rồi đặt đầu ruồi vào đúng sau gáy gã đàn ông. Hơi thở cô giữ đều tăm tắp. Phép tính chiến thuật hiện ra rành mạch: đó là tên cướp đất hoang đứng sát tuyến tiếp tế tương lai, để lại kẻ vũ trang thù địch sau lưng chỉ chuốc thêm rủi ro cho những chuyến hàng sau."
+    },
+    {
+      "type": "prose",
+      "html": "Ngón trỏ cô đặt lên vành cò."
+    },
+    {
+      "type": "prose",
+      "html": "Một bàn tay bọc găng da sẫm vươn tới đặt lên thân nòng khẩu 5.56mm. Mosin-Nagant đã tiến sát bên từ lúc nào không một tiếng động, ấn mũi súng chúc xuống nửa phân, vừa đủ để đầu ruồi rời khỏi gáy gã. Phía sau hai bước, Balthilde đã hạ mũi LS/26 xuống đất. Bên kia gốc cây, Vector nhìn người đàn ông đang chôn đồng đội giữa vùng đất chết; tay phải cô buông thõng cạnh sườn, xa hẳn hàng bom cháy, còn nắp chiếc bật lửa đã thôi mở đóng từ lúc nào."
+    },
+    {
+      "type": "prose",
+      "html": "Trên kênh Zener, Mosin-Nagant nhắn ngắn: &quot;<em>Hắn không mang vũ khí trên tay. Để yên cho hắn làm nốt việc của người sống.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Asteria không đáp ngay. Cô giữ tầm mắt trên bóng lưng gã thêm một thoáng với ngón tay đặt hờ ngoài vành cò, rồi thở khẽ, hạ báng súng xuống ngang hông và gửi lại bốn chữ: &quot;<em>Ghi nợ cho cô đấy.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant đáp đúng một chữ: &quot;<em>Ghi.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cả bốn lặng lẽ rời taluy, bọc vòng qua vạt cỏ cao phía Tây đường ray. Tuân theo hiệu tay từ Mosin-Nagant, con Mr. Handy #3 hạ công suất phản lực xuống mức thấp nhất rồi lướt êm qua ngọn cỏ không một tiếng động. Gã đàn ông vẫn không ngẩng đầu. Trên hàng rào gỗ mục, ba con quạ mắt đỏ dõi theo họ cho đến khi vạt rừng khép hẳn lại phía sau."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Thoát khỏi vạt rừng, đội hình quay lại đường sắt khi nắng đầu chiều bắt đầu nghiêng về Tây, hơi nóng bám rát sau gáy. Xuôi thêm hơn một cây số, hai thanh ray cắt ngang một bãi đất trũng ngập cỏ dại cao ngang thắt lưng."
+    },
+    {
+      "type": "prose",
+      "html": "Sát mép ray phía Đông, một toa tàu chở hàng quân sự tiền chiến nằm nghiêng hẳn sang bên. Nó đã trật bánh từ hai thế kỷ trước, nửa thân dưới chìm trong bùn khô và dây leo, lớp vỏ xanh ô-liu ăn mòn loang lổ nâu sẫm như vỏ cây chết. Trên sàn toa lộ thiên đặt chiếc lồng sắt an ninh cỡ lớn, song sắt to bằng cổ tay người, bám bụi xám trắng. Hàn chặt bên hông cửa lồng là chiếc máy tính đầu cuối quân sự kiểu cổ với màn hình tối đen."
+    },
+    {
+      "type": "prose",
+      "html": "Asteria áp mặt vào song sắt, soi vào khoảng tối bên trong. Đứng bất động giữa lồng, phủ bụi dày như phấn, là một bộ Power Armor dòng T-45. Giáp ngực vuông vức cùng hai ống chân góc cạnh còn nguyên sơn xám cũ, nhưng phần cổ trống không vì thiếu mũ bảo hộ, khớp vai trái cũng trơ trục thép trần với vài đầu dây cáp đứt do cả cánh tay trái đã mất. Khoang ổ cắm sau lưng trống rỗng, chẳng có Fusion Core."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Bộ này thiếu nhiều mảnh hơn tôi tưởng,&quot; Mosin-Nagant nói khẽ."
+    },
+    {
+      "type": "prose",
+      "html": "Mắt Balthilde lại sáng rực. Với tay thợ máy chuyên gom khí tài về xưởng tàu Elmo, một bộ khung thép kèm thân giáp T-45 nguyên vẹn thế này vẫn là món hời lớn. Cô vắt khẩu LS/26 ra sau lưng, nhảy phốc lên sàn toa với cây cờ-lê đã nắm sẵn trên tay rồi tì mũi thép bẩy thử chốt cửa lồng. Thanh thép dày không nhúc nhích. Soi kỹ lại, ổ khóa từ trường đúc chìm thẳng vào khung dầm chữ I, chẳng chừa kẽ hở nào để phá bằng lực tay."
+    },
+    {
+      "type": "prose",
+      "html": "Cô quay sang máy tính đầu cuối bên hông, bấm vài phím rồi mở nắp sau soi đèn pin vào trong. Không một đèn nào sáng; pin dự phòng đã chết khô từ lâu, còn dưới lớp bụi là mạch khóa mã hóa quân sự nhiều lớp."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nguồn chết sạch, khóa từ ăn liền khung thép,&quot; cô bực dọc nói. &quot;Tôi biết hàn, biết siết, biết đập. Tôi không biết đòi mật khẩu từ một cái hộp chết.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Lenna xử lý được trong mười phút,&quot; Asteria nói từ dưới đường ray, mắt vẫn canh sườn Đông."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tôi biết.&quot; Balthilde gõ cán cờ-lê vào song sắt kêu Cộp! rất nhẹ để xả nỗi tiếc rẻ, nhưng tiếng vang vẫn chạy dọc thân toa rỗng. Cả đội quay nhìn quanh bãi cỏ. Chẳng có gì động đậy. Balthilde nhăn mặt, hạ cờ-lê xuống thật khẽ như xin lỗi cái lồng rồi nhảy xuống đất."
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant trải bản đồ giấy lên thành sắt ngang hông toa tàu, chấm bút chì sát đường ray rồi ghi chú bên lề: toa tàu, lồng T-45, thiếu mũ và tay trái, không lõi nguồn. &quot;Về Starlight báo nhóm 404 xuống mở lồng. Lenna lo máy tính đầu cuối.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nếu kẻ khác tới trước thì sao?&quot; Balthilde hỏi, phủi lớp bụi nâu trên tay."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thì họ sẽ gặp đúng cái khóa này,&quot; Mosin-Nagant đáp, gập bản đồ cất túi."
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde ậm ừ gật đầu. Khóe miệng cô dịu xuống, dù ngoài mặt vẫn cố tỏ ra tiếc rẻ."
+    },
+    {
+      "type": "prose",
+      "html": "Đội rời toa tàu, tiến về phía Nam. Mười lăm phút sau, khi sườn đồi bên trái mở ra bãi phế liệu Jalbert Brothers, hai máy đo bức xạ bên hông Balthilde và Asteria đồng loạt kêu gắt."
+    },
+    {
+      "type": "sfx",
+      "html": "Tạch-tạch-tạch."
+    },
+    {
+      "type": "prose",
+      "html": "Tiếng đếm hạt dồn dập hẳn lên. Asteria phất tay cho đội dạt sang mép đất cao bên phải, tránh xa hàng rào lưới thép rách toác bên trái đường sắt. Xuyên qua những mảng lưới đổ sập, họ thấy hố trũng ngổn ngang thùng phuy sơn xanh thủng đáy; thứ chất lỏng sánh đục phát sáng xanh nhợt rỉ ra thành vũng, bốc hơi nóng ẩm. Lảo đảo bước vòng quanh đống thùng phuy là nửa tá xác sống da nhăn nheo, cổ họng khò khè, đi đều quanh một cái xác mục mặc áo choàng vải bố thô kệch vẽ ký hiệu kỳ dị trong vòng tuần hành câm lặng."
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde chỉ tay vào mấy sợi dây đồng mảnh giăng ngang mắt cá chân ngay lối rào rách, nối với các lon thiếc buộc thuốc nổ."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Mìn dây giăng kín lối vào,&quot; cô thì thầm rồi lắc đầu. &quot;Tốn đạn, hại giày, nhiễm xạ. Ba món lỗ vốn gộp thành một.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Vector nhìn đám xác sống lâu hơn những người khác một chút. Ngón tay cô gõ lên nắp bật lửa nhưng không mở, rồi quay đi."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tuyệt vời. Thật sự tuyệt vời,&quot; con Mr. Handy #3 lặp câu thoại mẫu với tông giọng đều đều."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Bỏ qua,&quot; Mosin-Nagant chốt ngắn. &quot;Bám sườn đất cao bên Tây, lách qua thật êm.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Bốn người cùng con robot rẽ khỏi nền đá dăm, men theo triền dốc phía Tây cho tới khi tiếng <em>tạch-tạch</em> từ hai máy đo thưa dần rồi im bặt sau lưng họ."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Nắng xế ngả vàng mật, đổ bóng dài xuống đường sắt cũ sau quãng hành quân liên tục từ quá trưa. Chân Balthilde mỏi nhừ, vai Mosin-Nagant hằn dây súng, còn loa ngực con Mr. Handy #3 cứ mười phút lại đều đặn báo bụi bám khe hút khí."
+    },
+    {
+      "type": "prose",
+      "html": "Gần cửa ngõ sông Charles, rừng thưa lùi lại nhường chỗ cho những triền đồi khô cằn rải rác khung xe cũ. Qua khúc quanh có hàng cột điện đổ nghiêng, địa hình trước mặt mở toang thành một thung lũng nông. Vắt ngang bầu trời phía trước là cây cầu vượt cao tốc khổng lồ sơn xanh lá bạc màu, các trụ bê-tông vươn cao hàng chục thước đỡ lấy mặt đường tầng trên đã gãy đứt ở hai đầu, treo lơ lửng giữa không trung. Kẹt cứng ở tầng giàn thép bên dưới là xác chiếc xe buýt học sinh màu vàng nằm nghiêng, kính vỡ sạch như đang ngủ quên lưng chừng trời."
+    },
+    {
+      "type": "prose",
+      "html": "Nhưng thứ giữ chân cả đội trên đỉnh dốc lại nằm nép dưới bóng khối cầu vượt ấy."
+    },
+    {
+      "type": "prose",
+      "html": "Giữa vùng đất chết toàn sắt vụn và cỏ úa, hai dãy nhà kính khung thép lớn nằm song song, hàng trăm tấm kính dày gần như nguyên vẹn phản chiếu nắng chiều lấp lánh. Sau lớp kính phủ bụi mỏng là một màu xanh mướt sống động trải kín bên trong: từng luống Mutfruit sai trĩu quả đỏ tím, hàng Tato xếp thẳng tắp cạnh những rặng ngô cao quá đầu người có tán lá rung nhẹ dưới luồng gió thông khí. Lơ lửng giữa các lối đi là nửa tá Mr. Handy làm vườn gắn kẹp cắt tỉa và vòi phun sương mịn, loa sắt trước ngực ngân nga giai điệu đồng quê tiền chiến vui tươi, mỗi cỗ lệch tông theo một kiểu riêng."
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde đứng sững bên triền dốc. Mắt cô lia dọc từ khung vòm chịu lực xuống hệ thống ống đồng tưới tuần hoàn chạy sát chân tường rồi dừng ở hàng trăm tấm kính sáng bóng. Cô rút cuốn sổ tay dính dầu nhớt trong túi áo, lật trang trắng và phác nhanh sơ đồ giàn ống."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hai trăm năm,&quot; cô lẩm bẩm, bút chì chạy sột soạt. &quot;Ống cấp áp lực khép kín, kính chắn bức xạ không nứt. Tôi muốn biết ai lau đống kính này.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đám robot làm vườn bên trong đấy,&quot; Asteria nói, mắt không rời mặt kính. &quot;Chúng chạy lịch bảo trì đều như đồng hồ.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đem kiểu giàn tưới tuần hoàn này về dựng ở Starlight Drive-In thì khỏi lo đói cả mùa đông,&quot; Balthilde nói thêm, mắt dính chặt vào mái vòm."
+    },
+    {
+      "type": "prose",
+      "html": "Bên cạnh, Mosin-Nagant khẽ mỉm cười, đôi vai cô thả lỏng lần đầu kể từ lúc rời Starlight. Cách hai bước, Vector đứng im lặng. Lần trước cô ghé nơi này cùng Asteria là vào đêm tối lúc hệ thống bơm đang trục trặc, nên nay nhìn cả vòm kính bừng xanh dưới nắng chiều, ánh mắt cô nán lại rất lâu trong khi nắp bật lửa nằm yên trong lòng bàn tay."
+    },
+    {
+      "type": "prose",
+      "html": "Tiếng ống phản lực rít nhẹ bên vai họ. Con Mr. Handy Xanh Lam viền Trắng #3 bay nhích lên ngang hàng, hai ngăn hộc chứa hàng bên sườn hơi lắc. Thấu kính giữa của nó quét chùm cảm biến xanh qua dàn máy cùng mẫu rồi phát tiếng <em>tít</em> máy móc:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Phát hiện đơn vị General Atomics tương thích. Tín hiệu an toàn.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Ở luống ngoài cùng sát vách kính, một cỗ làm vườn nghe tiếng liền xoay cụm mắt lại, lịch sự giơ kẹp cắt tỉa lên vẫy chào."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Khoan đã, đừng bay xuống trước khi bọn tôi kiểm tra xong đấy, số ba,&quot; Balthilde nhắc, mắt vẫn dán vào cuốn sổ dính dầu. &quot;Nhỡ đồng nghiệp của anh chập mạch tưởng anh là sâu bọ thì khổ.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đồng minh từ đợt trước rồi,&quot; Asteria đáp phẳng lì. &quot;Không bắn ai đâu.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant vẫy tay ra hiệu cả nhóm men theo lối đất dốc xuống cổng nông trại. Balthilde, Vector và con Mr. Handy #3 lần lượt bước xuống trước."
+    },
+    {
+      "type": "prose",
+      "html": "Bước xuống dốc sau cùng, Asteria không nhìn dãy nhà kính xanh mướt dưới chân đồi mà ngẩng mặt lia dọc nhịp cầu vượt cao tốc sơn xanh sừng sững trên đỉnh đầu. Suốt từ lúc tách ngả ở cổng Starlight Drive-In tới tận nắng xế chiều, kênh Zener của Klukai vẫn im bặt, chẳng có lấy một tọa độ hay báo cáo nào từ rìa Lexington, và giữa thung lũng thoáng gió này cũng không hề nghe thấy tiếng ống xả trầm đục của chiếc Speed Star vọng sang từ hướng Đông. Với tính cách kiêu ngạo của Klukai, cô ta không đời nào chịu ngồi yên suốt nửa buổi chiều mà chẳng làm gì."
+    },
+    {
+      "type": "prose",
+      "html": "Asteria khẽ nhíu mày. Cô hạ tầm nhìn về phía khung cổng vòm mở rộng dưới chân dốc, nâng khẩu 5.56mm ngang ngực rồi sải bước theo đồng đội."
+    },
+    {
+      "type": "cue",
+      "file": "assets/ln/cues/supervisor_white_voice.mp3",
+      "kind": "voice",
+      "speaker": "Supervisor White",
+      "label": "🔊 Giọng Supervisor White — Quản lý trưởng Graygarden",
+      "quote": "\"Welcome to Graygarden! It's not easy keeping these greenhouses running smoothly.\"",
+      "id": "supervisor_white_voice",
+      "exists": true
+    }
+  ]
+}

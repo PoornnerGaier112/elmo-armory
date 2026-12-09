@@ -1,1 +1,504 @@
-{"id":"ch0_06","chapter_num":0,"chapter_code":"CHƯƠNG 0","chapter_title":"Cú Bắt Trật Định Mệnh","code":"Hồi 0.6","title":"Phép Màu Hạt Nhân Hai Trăm Năm, Cơn Thịnh Nộ Của Colphne & Cú Parkour Lên Nóc Bảo Tàng Concord","location":"Thị Trấn & Bảo Tàng Concord","map_node":"concord","accent":"#f59e0b","scene":{"file":"assets/ln/scenes/concord_museum.webp","label":"Bảo Tàng Tự Do Concord","desc":"Quảng trường thị trấn Concord, Bảo tàng Tự do & bộ giáp T-45 trên nóc nhà (Hồi 0.6–0.7)","gradient":"linear-gradient(135deg, #2d2112 0%, #6b4c24 48%, #14100b 100%)","accent":"#f59e0b","id":"concord_museum","exists":true},"bgm":{"file":"assets/ln/bgm/fo4_concord_combat.mp3","label":"Predator and Prey — Tác Chiến Concord (FO4 OST)","desc":"Nhạc tác chiến kịch tính giải vây Bảo tàng Concord & quyết chiến Deathclaw dưới cống ngầm","id":"fo4_concord_combat","exists":true},"video":null,"cues":[{"file":"assets/ln/cues/preston_concord.mp3","kind":"voice","speaker":"Preston Garvey","label":"🔊 Giọng Preston Garvey — Dân quân Minutemen","quote":"\"Hey! Up here on the balcony! Grab that laser musket and help us out!\"","id":"preston_concord","exists":true}],"excerpt":"Cánh cửa sập phụ bên mạn chiến xa Elmo còn chưa kịp trượt mở hết hành trình thì bóng dáng nhỏ nhắn của Mayling Shen đã lao vội từ khoang máy ra ngoài, tay vẫn nắm chặt chiếc cờ-lê dính…","word_count":5262,"read_minutes":22,"has_video":false,"has_holotape":false,"has_voice":true,"cast_keys":["groza","krolik","colphne","vepley","mayling shen","doro"],"companions":[{"key":"groza","name":"Groza","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_groza","chibi_url":"assets/chibis/gfl2_groza.webp","cue_id":""},{"key":"krolik","name":"Krolik","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_krolik","chibi_url":"assets/chibis/doll_krolik.webp","cue_id":""},{"key":"colphne","name":"Colphne","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_colphne","chibi_url":"assets/chibis/doll_colphne.webp","cue_id":""},{"key":"vepley","name":"Vepley","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_vepley","chibi_url":"assets/chibis/gfl2_vepley.webp","cue_id":""},{"key":"mayling shen","name":"Mayling Shen","role":"Kỹ sư tàu MBV Elmo","kind":"elmo_npc","doll_id":"","chibi_url":"assets/chibis/speaker_mayling.webp","cue_id":""},{"key":"doro","name":"Doro","role":"Sinh vật hồng bí ẩn","kind":"fo4_npc","doll_id":"","chibi_url":"assets/chibis/doll_doro.webp","cue_id":"doro_chirp","cue_file":"assets/ln/cues/doro_chirp.mp3","cue_exists":true}],"blocks":[{"type":"prose","html":"Cánh cửa sập phụ bên mạn chiến xa Elmo còn chưa kịp trượt mở hết hành trình thì bóng dáng nhỏ nhắn của Mayling Shen đã lao vội từ khoang máy ra ngoài, tay vẫn nắm chặt chiếc cờ-lê dính dầu mỡ. Vừa ngước lên bắt gặp gương mặt quen thuộc đang vẫy tay rạng rỡ phía sau lưng Chỉ huy giữa làn khói mỏng bốc lên từ sườn đồi đất đỏ, đôi mắt cô bé lập tức mở lớn rồi vỡ òa mừng rỡ."},{"type":"dialogue_p","html":"&quot;Chị Vepley!! Chị không sao thật rồi!! Em cứ tưởng mọi người bị hất văng xa lắm cơ—hức!&quot; Mayling chạy tới ôm chầm lấy cô nàng thần tượng khiến con gấu bông Mr. Pizza kẹp giữa hai người kêu lên một tiếng chít nhỏ xíu. &quot;Ơ mà cái mùi gì khen khét thế...?&quot;"},{"type":"prose","html":"Lời hỏi thăm còn chưa dứt, <strong>Groza</strong> và <strong>Vepley</strong> đã đặt hai kiện bọc bạt chì nặng trịch xuống chiếc bàn kỹ thuật gần cửa khoang."},{"type":"sfx","html":"TẠCH-TẠCH-TẠCH-TẠCH-TẠCH!!"},{"type":"prose","html":"Chiếc máy đo Geiger di động đặt trên bàn của Mayling cùng thiết bị trên chiếc <strong>Pip-Boy</strong> ở cổ tay Chỉ huy lập tức gào rú lên điên cuồng như sắp nổ tung màn hình. Kim chỉ số phóng xạ vọt thẳng lên vùng đỏ rực dù lớp bạt chì tạm bợ đã che bớt một phần."},{"type":"dialogue_p","html":"&quot;Á!! Nguy hiểm lắm!! Mọi người tránh ra xa, Chỉ huy cũng lùi ra cửa đi ạ!&quot; Mayling giật bắn người, phản xạ kỹ sư lập tức lấn át nỗi xúc động. Cô vội vàng kéo Chỉ huy lùi lại phía sau vách kính chì ngăn cách khoang bảo trì rồi quay sang gọi với vào trong: &quot;Chị Vepley ơi, làm ơn ở lại tàu giúp em một tay với! Mức phóng xạ từ cụm máy bị nứt kia quá cao đối với cơ thể con người, em không dám lại gần trực tiếp đâu—chị là T-Doll miễn nhiễm phóng xạ, chị đứng sát bàn kỹ thuật dùng bộ kìm cách ly thao tác theo hướng dẫn từ xa của em để tháo rời, phân rã rồi khóa ổn định lõi rò rỉ này trước nhé!&quot;"},{"type":"dialogue_p","html":"&quot;Để đó cho thần tượng Vepley lo hết~!&quot; Vepley gật đầu cái rụp đầy hăng hái, đặt con gấu bông lên nóc thùng đồ xa xa rồi lập tức xắn tay áo đứng vào bàn kỹ thuật."},{"type":"prose","html":"Đứng sau lớp kính bảo hộ dày cộp, Mayling bật đèn soi quang phổ và phóng đại hình ảnh từ camera tay cơ khí chiếu thẳng vào lớp vỏ kim loại hoen gỉ của cụm máy phát mini vừa mang về từ hang chuột. Vừa đọc rõ dãy tem nhãn khắc nổi bằng hợp kim công nghiệp <strong>CalPower-238B</strong> trên thân máy và nhìn sang khoang chứa nhiên liệu hạt nhân đi kèm bên cạnh, gương mặt cô bé thợ máy bỗng đông cứng lại—hai mắt trợn tròn, miệng há hốc ra không thốt nổi một lời suốt mấy giây liền."},{"type":"dialogue_p","html":"&quot;K-Không thể nào... Cái mã hiệu <strong>CalPower-238B</strong> này...&quot; Mayling thì thào, ngón tay chỉ run run qua lớp kính về phía cụm nhiên liệu hạt nhân đã hoạt động âm ỉ suốt hai thế kỷ. &quot;Chỉ huy ơi, chị Groza ơi... nền văn minh ở thế giới này bị điên hay là thiên tài vậy ạ?! Họ thực sự đã làm chủ được công nghệ <strong>năng lượng hạt nhân thu nhỏ</strong> có thể tự duy trì phản ứng liên tục suốt <strong>hai trăm năm</strong> chỉ trong một khối máy bé bằng thùng đạn thế này sao?!&quot;"},{"type":"dialogue_p","html":"&quot;Nó mạnh hơn lò phản ứng của Elmo à?&quot; Krolik nhướng mày hỏi."},{"type":"dialogue_p","html":"&quot;Xét về mật độ công suất cực đại thì không bá đạo bằng lõi lò phản ứng chính của tàu Elmo nhà mình đâu...&quot; Mayling lắc đầu, ánh mắt kỹ sư vẫn dán chặt vào biểu đồ suy giảm bức xạ đầy thán phục. &quot;Nhưng nếu xét về <strong>độ an toàn sinh học</strong> thì thứ này xứng đáng đứng <strong>số một</strong>! Chỉ cần lớp vỏ chì không bị đập nứt như cái cụm rò rỉ kia, nó chạy êm ru hai trăm năm mà không hề sinh ra sóng ăn mòn tế bào, <strong>không biến người dùng thành quái vật kết tinh hay đưa con người về chầu trời một cách đau đớn như bức xạ Collapse và ELID</strong> bên thế giới chúng ta! Chỉ cần em với chị Vepley tách xong phần lõi rò rỉ này và đấu qua bộ chuyển áp, lò phản ứng mười hai phần trăm của Elmo chắc chắn được cứu sống!&quot;"},{"type":"prose","html":"Nói đoạn, Mayling quay sang nhìn <strong>cục lõi hình trụ màu vàng còn nguyên vẹn (Fusion Core)</strong> đang nằm gọn trên khay kim loại bên phía an toàn—nơi máy đo Geiger hoàn toàn im lặng. Cô cầm nó lên xoay qua xoay lại vài vòng, hàng lông mày hơi nhíu lại đầy tò mò rồi đưa thẳng về phía Chỉ huy:"},{"type":"dialogue_p","html":"&quot;Còn cục hình trụ vàng này... hiện tại em đang phải dồn toàn bộ thời gian xử lý cái cụm CalPower-238B đang rò xạ kia nên chưa kịp mổ xẻ cấu trúc mạch bên trong nó. Em thú thật là chưa biết hết bên trong nó chứa thứ công nghệ bá đạo tới mức nào, nhưng nhìn hàng chân giắc tiếp xúc chuẩn quân sự ở hai đầu thì em đoán nó đóng vai trò như một <strong>cục pin dự phòng hoặc pin cấp nguồn di động</strong> cho máy móc hạng nặng nào đó của thời đại này. Chỉ huy cứ bỏ vào ba lô mang theo bên mình đi, biết đâu xuống thị trấn phía trước gặp thiết bị cổ còn dùng được tới nó thì sao!&quot;"},{"type":"prose","html":"Chỉ huy gật đầu, cất gọn khối trụ nặng trịch màu vàng vào túi hông chiến thuật. Để lại <strong>Mayling</strong> đứng sau vách chì hò hét chỉ đạo từ xa cùng <strong>Vepley</strong> đang vừa ngân nga hát vừa cẩn thận vặn từng con ốc trên cụm máy phát, đội hình bốn người cùng một sinh vật kỳ dị—<strong>Chỉ huy, Groza, Krolik, Colphne và Doro</strong>—chính thức quay ngược xuống đồi, băng qua trạm xăng Red Rocket rồi tiến thẳng theo trục đường nhựa hướng vào thị trấn <strong>Concord</strong>."},{"type":"prose","html":"Con đường dẫn vào rìa thị trấn Concord chìm trong cái nắng chiều gắt gao và mùi bụi khô mặn chát. Những tấm biển quảng cáo gỗ mục nát nghiêng ngả bên vệ đường, phía trước là dãy nhà gạch đỏ hai tầng mang kiến trúc thuộc địa cổ kính nhưng mái ngói đã sụp lở gần hết."},{"type":"prose","html":"Cả đội vừa rẽ qua khúc cua đầu thị trấn thì tiếng <em>vo ve</em> trầm đục, nặng nề như động cơ máy cắt cỏ đột ngột vang lên ngay phía trước."},{"type":"dialogue_p","html":"&quot;Mục tiêu sinh học! Mười hai giờ!&quot; <strong>Groza</strong> hô ngắn gọn, lập tức quỳ một gối nâng súng."},{"type":"prose","html":"Cách họ chưa đầy ba mươi mét bên lề đường, một cảnh tượng khiến ai nấy đều phải nổi da gà hiện ra rõ mồn một: <strong>một đàn muỗi đột biến khổng lồ to ngang ngửa cả một con chó trưởng thành</strong> với đôi cánh màng xơ xác, phần bụng phình to đỏ lòm máu tươi và chiếc vòi dài nhọn hoắt như mũi giáo thép đang bâu kín lấy một cái xác động vật đồ sộ nằm gục cạnh cột điện đổ. Nghe tiếng bước chân, hai con lập tức vỗ cánh bay vọt lên không trung, nhắm thẳng mũi vòi ghê tởm lao sầm về phía cả nhóm."},{"type":"dialogue_p","html":"&quot;Thứ côn trùng kinh tởm gì thế này?!&quot; <strong>Krolik</strong> nhăn mặt rùng mình, không đợi chúng áp sát đã vung lưỡi kiếm nhiệt năng chém ngang một đường lửa đỏ rực."},{"type":"sfx","html":"XOẸT! ĐOÀNG—ĐOÀNG—ĐOÀNG!"},{"type":"prose","html":"Con muỗi lao đầu vào bị chém đứt đôi giữa không trung, dịch máu đỏ thẫm bắn tung tóe xuống mặt nhựa đường. Ngay lập tức, khẩu OTs-14 trên tay <strong>Groza</strong>, súng ngắn của <strong>Colphne</strong> và khẩu 10mm mới nhặt của <strong>Chỉ huy</strong> đồng loạt khạc lửa chính xác. Chỉ trong chưa đầy mười giây, toàn bộ đàn côn trùng khổng lồ đã bị bắn rụng tơi tả xuống lề đường, giật nhẹ mấy cái chân dài ngoằng rồi nằm bất động. Cục bông <strong>Doro</strong> nấp sau ống quần Chỉ huy lúc nãy giờ mới dám ló đầu ra, khịt mũi một cái rồi giơ chân trước đập <em>bộp</em> một phát đầy vẻ khinh bỉ lên xác con muỗi gần nhất: <em>&quot;Doro!&quot;</em>"},{"type":"prose","html":"Cả đội cẩn thận tiến lại gần kiểm tra. Nhìn cận cảnh những chiếc vòi hút máu dài bằng cẳng tay người của đám muỗi đột biến kia đã đủ khiến Colphne nhăn mũi, nhưng thứ làm cả bốn người khựng lại ngỡ ngàng thực sự lại là nạn nhân khổng lồ nằm bên cạnh."},{"type":"prose","html":"Đó là xác một con gia súc to lớn nặng hàng trăm ký, lớp da nâu sạm phủ đầy vết sẹo và những mảnh băng vải thồ hàng đã đứt tung—một con bò, nhưng từ phần vai to bè của nó lại <strong>mọc song song hẳn hai cái đầu hoàn chỉnh</strong> với bốn hốc mắt trợn trừng đã chết cứng từ trước."},{"type":"dialogue_p","html":"&quot;Bò... hai đầu?!&quot; Krolik khoanh tay nhìn chằm chằm vào hai cặp sừng xô lệch của con quái vật hiền lành xấu số, giọng đầy vẻ không tin nổi. &quot;Trông nó có vẻ được con người thuần hóa để thồ hàng... Đừng nói với tôi là dân ở cái thế giới này thực sự nuôi đám bò hai đầu này lấy sữa với thịt ăn hằng ngày nhé?&quot;"},{"type":"dialogue_p","html":"&quot;Cấu trúc đột biến ổn định đến mức cân đối cả hai hộp sọ và cột sống cổ...&quot; Colphne cúi nhìn sơ qua rồi khẽ rùng mình đứng thẳng dậy. &quot;Hoàn toàn chẳng giống bất kỳ sinh vật nào từng tồn tại ở thế giới cũ của chúng ta. Đi tiếp thôi Chỉ huy—phía trong thị trấn có tiếng gì đó.&quot;"},{"type":"sfx","html":"ĐOÀNG! CẠCH-CẠCH-CẠCH! ĐOÀNG!!"},{"type":"prose","html":"Những tràng súng chát chúa trộn lẫn tiếng hò hét man rợ đột ngột xé toạc bầu không khí tĩnh mịch từ sâu bên trong trục phố chính Concord. Cả đội lập tức tăng tốc bám sát các bức tường gạch vỡ tiến lên phía trước."},{"type":"prose","html":"Quảng trường nhỏ cuối con phố hiện ra giữa làn khói súng mỏng. Sừng sững ở đầu đường là một tòa nhà bảo tàng lớn có mặt tiền ốp cột trắng cổ điển và bức tượng người lính cầm súng đặt ngay lối vào. Quanh những ụ xe hơi cháy rụi dưới chân cầu thang đá, hơn nửa tá gã đàn ông và đàn bà mặc giáp sắt hàn chắp vá từ lốp xe, biển báo giao thông và da thuộc bẩn thỉu—những tên cướp <strong>Raider</strong> hung hãn—đang tản ra nã đạn điên cuồng lên ban công tầng hai của tòa nhà."},{"type":"prose","html":"Trên ban công đầy vết đạn cày nát ấy, một <strong>người đàn ông da màu</strong> mặc chiếc áo khoác dài bạc màu và đội mũ rộng vành kiểu cổ điển đang nghiến răng thò người ra bắn trả từng phát tia sáng đỏ rực đầy tuyệt vọng để chặn bước đám cướp đang tìm cách tràn vào cửa chính."},{"type":"dialogue_p","html":"&quot;Bọn chuột nhắt trên kia hết hơi rồi anh em ơi!!&quot; Một tên Raider đầu cạo trọc đeo mặt nạ sắt rỉ sét cười sằng sặc đầy man rợ, vừa thay băng đạn vừa gào rống lên át cả tiếng súng: &quot;Đạp bung cửa xông vào đi! <strong>Cướp sạch đồ đạc, giết không chừa một mống nào, rồi lôi hết đám đàn bà con gái trong đó ra đây vui vẻ nào!!</strong>&quot;"},{"type":"prose","html":"Ngay khoảnh khắc câu gào sặc mùi đồ sát dân thường ấy dội thẳng vào màng nhĩ—"},{"type":"prose","html":"Không khí ngay bên cạnh Chỉ huy đột ngột lạnh xuống âm độ."},{"type":"prose","html":"Nụ cười tinh nghịch, dịu dàng quen thuộc thường trực trên gương mặt <strong>Colphne</strong> biến mất sạch sành sanh trong chớp mắt. Đôi mắt màu xanh lam của cô quân y nhỏ nhắn đột ngột tối sầm lại, trống rỗng và sắc lạnh đến rợn người—hệt như khoảnh khắc vết sẹo đẫm máu nhất trong ký ức cô về bọn thổ phỉ <strong>Varjagers</strong> năm xưa từng tàn sát không thương tiếc cả đội y tế không tấc sắt bị ai đó dùng dao cùn rạch toạc ra lần nữa."},{"type":"dialogue_p","html":"&quot;...Bọn cặn bã...&quot; Giọng Colphne khẽ thoát ra từ kẽ răng nghiến chặt, nặng trĩu sát khí tới mức Krolik đứng sát bên cũng phải giật mình liếc sang. &quot;Dù ở thế giới nào... cái lũ súc sinh chuyên cướp bóc và giết chóc dân thường vô tội vẫn tồn tại y hệt nhau...&quot;"},{"type":"dialogue_p","html":"&quot;Đừng để chúng vào được bên trong! Khai hỏa yểm trợ ngay lập tức!&quot; Chỉ huy không chút do dự, lập tức hạ lệnh dứt khoát và bóp cò phát đầu tiên mở màn."},{"type":"prose","html":"Bị đánh úp bất ngờ từ phía sau lưng bởi một đội hình chiến thuật chuẩn mực đến từ thế giới khác, toán Raider ô hợp hoàn toàn không có nổi một cơ hội chống cự. Khẩu OTs-14 của <strong>Groza</strong> nhả từng loạt điểm xạ ba viên gọn lỏn xé nát bọn đứng sau xác xe; <strong>Krolik</strong> lao vút lên như một tia chớp, vung thanh kiếm lửa chém đứt đôi khẩu súng tự chế lẫn lớp giáp sắt mỏng manh của hai tên đứng cánh sườn; còn <strong>Colphne</strong> bắn tỉa từng phát chí mạng với tốc độ lạnh lùng đến đáng sợ."},{"type":"prose","html":"Chưa đầy hai mươi giây, toàn bộ toán Raider ngoài sân quảng trường đã ngã gục sạch sẽ giữa vũng bụi đỏ."},{"type":"prose","html":"Thế nhưng, cơn thịnh nộ trong lồng ngực cô quân y vẫn chưa hề nguôi ngoai. Trong khi Groza còn đang quét nòng kiểm tra các ô cửa sổ xung quanh, <strong>Colphne</strong> chậm rãi bước từng bước nặng nề tới ngay sát cái xác còn hơi giật nhẹ của đúng tên Raider đeo mặt nạ sắt vừa mở miệng gào thét câu đe dọa lúc nãy. Không nói lấy một lời, gương mặt lạnh băng không chút biểu cảm, cô giơ thẳng họng súng ngắn chĩa sát xuống đầu hắn rồi bóp cò liên hồi."},{"type":"thought","html":"PẰNG! PẰNG! PẰNG! PẰNG! PẰNG! PẰNG! Cạch... cạch..."},{"type":"prose","html":"Colphne lạnh lùng xả sạch thêm nguyên một băng đạn nữa vào thẳng sọ tên cướp đã chết cho đến khi khóa nòng giật lùi rỗng không, khói trắng bốc lên cay xè từ đầu nòng súng nóng bỏng. Cô hậm hực hạ tay xuống, ngực phập phồng từng nhịp thở dồn nén rồi mới chịu thay băng đạn mới."},{"type":"dialogue_p","html":"&quot;Ê... này các người ở dưới kia!!&quot;"},{"type":"prose","html":"Tiếng gọi mừng rỡ pha lẫn hốt hoảng vang xuống từ ban công tầng hai. Người đàn ông da màu đội mũ rộng vành thò đầu qua lan can vỡ, ánh mắt đầy kinh ngạc nhìn đội hình kỳ lạ vừa quét sạch đám cướp ngoài sân chỉ trong nháy mắt—từ vị chỉ huy mang máy đeo tay cổ đại cho đến ba cô gái mặc trang bị tác chiến tối tân và cả một cục bông màu hồng đang ngồi vẫy đuôi cạnh bậc thềm."},{"type":"dialogue_p","html":"&quot;Cảm ơn trời đất đã đưa các vị tới đây! Tôi không biết các vị là ai, nhưng xin hãy giúp chúng tôi với!&quot; Ông ta hét vọng xuống, giọng khẩn thiết khi tiếng đập cửa rầm rầm cùng tiếng la hét của một toán Raider khác vang vọng từ bên trong đại sảnh tòa bảo tàng. &quot;Vẫn còn hơn chục tên cướp đã phá cửa xông vào trong rồi! Tôi có mấy người dân thường không có vũ khí đang bị dồn góc ở phòng trên lầu—chúng tôi sắp không cầm cự nổi nữa rồi!&quot;"},{"type":"dialogue_p","html":"&quot;Yên tâm, giữ vững vị trí trên đó đi!&quot; Chỉ huy giơ tay ra hiệu xác nhận lên ban công, rồi nhanh chóng cúi xuống lướt mắt kiểm tra vũ khí rơi quanh những cái xác ngay dưới chân mình để nắm bắt hỏa lực đối phương trước khi đột kích."},{"type":"prose","html":"Nhấc lên một trong những khẩu súng nằm la liệt bên cạnh xác đám Raider, Chỉ huy không nhịn được bật cười lắc đầu cảm thán: <em>&quot;Thật không thể tin nổi... Lúc nãy ở Sanctuary thấy một khẩu còn tưởng là hàng cá biệt, ai ngờ thứ súng lắp từ gỗ tạp với ống nước trông thô sơ như đồ chơi trẻ con thế này mà bọn cướp ở đây lại dùng đại trà cả một đống.&quot;</em>"},{"type":"prose","html":"Thế nhưng, nụ cười ấy lập tức tắt đi và chuyển thành vẻ tò mò cao độ khi ngài bước tới bên thềm đá—nơi nằm lại thi thể một người phòng thủ mặc áo khoác giống người đàn ông trên ban công. Rơi ngay cạnh bàn tay đã lạnh ngắt của anh ta là một khẩu súng trường mang thiết kế quái dị chưa từng xuất hiện trong bất kỳ cuốn cẩm nang quân giới nào của thế giới cũ."},{"type":"prose","html":"Chỉ huy nhặt nó lên, <strong>Groza</strong> cũng bước tới nghiêng đầu quan sát kỹ lưỡng. Thân súng dài thượt, mang hình dáng thô ráp cổ điển hệt như một khẩu súng hỏa mai thời thế kỷ mười tám, nhưng dọc thân lại chằng chịt ống tụ điện, thấu kính quang học và một <strong>chiếc tay quay cơ học bằng sắt gắn ngay bên hông</strong> để quay tay nạp điện trực tiếp vào buồng bắn trước mỗi phát bóp cò. Cạnh hông xác người lính còn vương vãi vài vật thể hình trụ màu đỏ-vàng vuông vức trông hệt như <strong>những viên pin cỡ bự</strong>."},{"type":"dialogue_p","html":"&quot;Tay quay phát điện cơ học... kết hợp với buồng hội tụ tia laser?&quot; Groza nhíu mày đánh giá đầy kinh ngạc. &quot;Và đạn của nó là những viên pin năng lượng cỡ lớn... Một thứ vũ khí lai tạp đến kỳ quái giữa công nghệ năng lượng cao và cơ chế thủ công thời tiền công nghiệp.&quot;"},{"type":"dialogue_p","html":"&quot;Đủ rồi đấy, Chỉ huy! Để mặc đống sắt vụn đó lại đi—lũ cặn bã bên trong đang sắp xông lên phòng dân thường rồi, em vào xử sạch chúng ngay bây giờ!&quot;"},{"type":"prose","html":"Ánh mắt vẫn còn rực lên ngọn lửa sát khí âm ỉ, <strong>Colphne</strong> xoay người sải bước thẳng về phía cánh cửa chính đồ sộ của tòa bảo tàng, tay đã lăm lăm khẩu súng nạp đầy đạn chuẩn bị đạp cửa lao vào ăn thua đủ."},{"type":"prose","html":"Một bàn tay vững chãi lập tức đặt mạnh lên bả vai nhỏ nhắn của cô quân y, giữ cô đứng khựng lại."},{"type":"dialogue_p","html":"&quot;Khoan đã, Colphne. Bình tĩnh lại một nhịp.&quot; Giọng <strong>Chỉ huy</strong> trầm tĩnh nhưng đầy uy lực. Ngài không nhìn vào cánh cửa chính tối om trước mặt, mà ngước mắt chỉ thẳng lên phía trên cao bên hông quảng trường. &quot;Đâm đầu thẳng vào cửa chính lúc này là hạ sách—bên trong bảo tàng chắc chắn có hành lang hai tầng và nhiều góc khuất, lũ Raider đang phục kích sẵn ở sảnh sẽ dễ dàng bao vây xả đạn vào chúng ta từ tứ phía.&quot;"},{"type":"prose","html":"Theo hướng ngón tay Chỉ huy, Groza, Krolik và Colphne đồng loạt ngẩng đầu lên. Nằm sát sạt ngay bên cạnh tòa bảo tàng là một <strong>ngôi nhà thờ cổ bằng gỗ sơn trắng</strong> có phần gác chuông đổ nát vươn cao ngang bằng mái bảo tàng. Và vắt ngang, đâm gãy nát ngay trên rìa nóc tòa bảo tàng phía đối diện—chỉ cách mái nhà thờ một khoảng trống chừng vài mét—là <strong>phần đuôi thép dài ngoằng của một chiếc phương tiện bay kỳ lạ</strong> bị rơi từ thời tiền chiến."},{"type":"prose","html":"Khóe môi Chỉ huy khẽ nhếch lên một đường nét táo bạo: <em>&quot;Thay vì chui đầu vào cửa chính làm bia tập bắn, chúng ta sẽ </em><strong>leo lên gác chuông ngôi nhà thờ kia, rồi nhảy parkour băng qua khoảng không đáp thẳng lên phần đuôi chiếc máy bay trên nóc bảo tàng</strong><em>. Đánh úp thẳng từ tầng thượng xuống đầu bọn chúng—vừa đảm bảo an toàn cho nhóm dân thường trên lầu, vừa cho cô thỏa sức xả giận. Thấy sao?&quot;</em>"},{"type":"dialogue_p","html":"&quot;Một lộ trình đột kích trên cao hoàn hảo! Lũ cướp bên trong chắc chắn không bao giờ ngờ có người rơi xuống từ mái nhà!&quot; Groza gật đầu tán thành ngay lập tức."},{"type":"prose","html":"Chỉ mất hơn một phút băng qua cầu thang gỗ mục nát bên trong ngôi nhà thờ bỏ hoang, cả đội đã đứng trên phần mái dốc phủ đầy ván vỡ sát gác chuông, gió chiều thổi phần phật qua tai. Phía trước là khoảng không sâu hun hút hơn mười mét dẫn thẳng sang phần đuôi thép xám xịt nhô ra của xác máy bay trên nóc bảo tàng."},{"type":"dialogue_p","html":"&quot;Để tôi mở đường trước!&quot; <strong>Krolik</strong> nhếch mép, lấy đà ba bước rồi bật nhảy cực kỳ thanh thoát như một mũi tên, đáp gọn gàng không một tiếng động lên tấm vây đuôi kim loại. Ngay phía sau cô, <strong>Groza</strong> cũng tung người bật qua chuẩn xác theo đúng kỹ thuật đổ bộ chiến thuật. Chẳng chịu kém cạnh, cục bông <strong>Doro</strong> kêu lên một tiếng &quot;Doro!!&quot; đầy khí thế, chạy lạch bạch vài bước rồi bất ngờ bật nhảy bằng cả bốn chân bay vọt qua khoảng hở nhẹ tênh như thể trọng lực chẳng có ý nghĩa gì với nó, đáp phịch xuống ngay cạnh chân Krolik rồi vẫy đuôi đắc ý."},{"type":"prose","html":"Chỉ huy hít sâu một hơi, chạy lấy đà và bật hết sức qua khoảng không, bám gọn lên mép thép rồi lăn một vòng tiếp đất êm ru bên cạnh Groza."},{"type":"prose","html":"Cuối cùng chỉ còn lại <strong>Colphne</strong> đứng bên mép mái nhà thờ. Khí thế báo thù lúc nãy thì ngùn ngụt, nhưng khi nhìn khoảng trống phía dưới bằng đôi chân hơi lùn của mình, khóe môi cô quân y bất giác hơi giật nhẹ."},{"type":"dialogue_p","html":"&quot;Hừ... Chỉ là cái khe hở bé tí thôi mà!&quot; Colphne cắn răng chạy lấy đà hết tốc lực rồi bật nhảy sang phía bên kia."},{"type":"sfx","html":"CỐP—XOẠT!!"},{"type":"prose","html":"Quả nhiên vì sải chân ngắn hơn hẳn hai cô nàng cao ráo kia nên cô bé bị hụt đà đúng nửa gang tay! Mũi giày của Colphne chỉ vừa kịp quệt trúng mép đuôi kim loại, trượt đánh <em>xoạt</em> một cái làm cả người cô suýt nữa thì lộn nhào té chổng vó xuống dưới mặt đường lát đá!"},{"type":"dialogue_p","html":"&quot;Á—!!&quot;"},{"type":"prose","html":"May mắn là phản xạ của một T-Doll vẫn cực nhanh: hai bàn tay nhỏ bé của Colphne lập tức bấu chặt cứng vào gờ thép gãy rìa đuôi máy bay, hai chân đung đưa giữa không trung. Groza và Krolik lập tức lao tới nắm lấy hai cổ tay cô kéo tuột một phát lên nóc an toàn."},{"type":"dialogue_p","html":"&quot;Hừm... cảm ơn nhé, không cần cười thầm đâu đồ thỏ tai dài!&quot; Colphne đỏ bừng tai phủi bụi váy, cố giữ lại vẻ mặt hung dữ trước khi bước theo Chỉ huy trèo qua thân đuôi máy bay tiến lên khoảng sân thượng rộng lớn của tòa bảo tàng."},{"type":"prose","html":"Và rồi, cả bốn người cùng lúc khựng sững lại giữa nền mái ngói vỡ nát."},{"type":"prose","html":"Ánh nắng chiều tà hắt lên hai khối khí tài quân sự tiền chiến khổng lồ nằm án ngữ ngay giữa sân thượng—một cảnh tượng đủ sức làm tim của bất kỳ người lính nào cũng phải đập lỡ một nhịp."},{"type":"prose","html":"Nằm chúi mũi vỡ nát buồng lái gần mép mái là xác một <strong>chiếc phương tiện bay trực thăng lai máy bay cánh quạt nghiêng (Vertibird)</strong> màu xanh quân sự đã tróc sơn, hai cụm động cơ xoay gắn cánh quạt lớn vắt ngang hai bên thân như đôi cánh sắt gãy rụng. Gắn chết trên giá xoay bên cửa hông mở toang của nó là một <strong>khẩu pháo xoay nhiều nòng khổng lồ—lai giữa súng máy hạng nặng và Minigun</strong> với hộp đạn dây băng cỡ lớn vẫn còn nạp đầy ắp."},{"type":"prose","html":"Và đứng sừng sững bất động ngay sát bên cạnh buồng lái như một pho tượng chiến thần ngủ quên suốt hai trăm năm là một <strong>bộ giáp cơ giới hạng nặng bằng thép tấm dày cộm (Power Armor T-45)</strong> cao hơn hai mét, đôi vai phồng lớn đồ sộ, chiếc mũ bảo hiểm gắn ống lọc khí hầm hố và bộ khung thủy lực cứng cáp phủ đầy lớp gỉ nâu phong sương."},{"type":"dialogue_p","html":"&quot;Cái phương tiện cánh quạt nghiêng kia...&quot; Groza bước tới gần, ánh mắt không giấu nổi vẻ chấn động khi bàn tay lướt qua lớp hợp kim thân vỏ. &quot;Kết cấu khí động học thô hơn một chút, nhưng ý tưởng vận hành hoàn toàn tương đồng với dòng <strong>trực thăng vũ trang VTOL đổ bộ hạng nặng của quân đội KCCO và URNC</strong> bên thế giới chúng ta...&quot;"},{"type":"dialogue_p","html":"&quot;Còn bộ giáp sắt đứng sừng sững kia nữa...&quot; Krolik ngước cổ nhìn pho tượng kim loại cao vượt hẳn đầu mình, không khỏi liên tưởng ngay tới những cỗ máy chiến tranh khủng khiếp của thế giới cũ. &quot;Tuy không có lớp giáp nano bóng bẩy hay trường lực điện từ, nhìn hơi thô kệch nặng nề... nhưng rõ ràng nó chính là phiên bản tiền chiến của <strong>khung xương ngoại vi và giáp cơ giới chiến đấu hạng nặng</strong> dành cho bộ binh xung kích!&quot;"},{"type":"prose","html":"Chỉ huy lập tức tiến tới bên buồng lái vỡ kính của chiếc phi cơ, nơi một bộ xương khô mặc đồ bay quân đội đã gục chết từ ngày bom rơi. Ngay bên cạnh bảng điều khiển nứt toác, ngài nhặt lên một <strong>cuộn băng từ Holotape</strong> mang ký hiệu hướng dẫn vận hành khẩn cấp, lập tức cắm thẳng vào khe đọc trên chiếc <strong>Pip-Boy</strong> ở cổ tay."},{"type":"prose","html":"Giọng nói trầm đục, gấp gáp của một sĩ quan tiền chiến vang lên rè rè giữa tiếng gió trên mái nhà—vừa thuật lại sự cố rơi máy bay trong cơn sóng xung kích hạt nhân, vừa đọc rõ quy trình khởi động nhanh bộ giáp cơ giới <strong>T-45</strong> bằng cách cắm trực tiếp <strong>lõi năng lượng tiêu chuẩn vào khe xoay sau lưng khung giáp</strong> trước khi tháo khẩu pháo xoay trên giá cửa xuống hỗ trợ tác chiến mặt đất."},{"type":"prose","html":"Chỉ huy dừng băng, đôi mắt sáng rực lên khi quay sang nhìn phần khe cắm hình trụ trống rỗng nằm ngay sau lưng bộ giáp thép khổng lồ—kích thước và rãnh ngàm của nó <strong>khớp khít một trăm phần trăm</strong> với thứ &quot;pin dự phòng&quot; màu vàng mà Mayling vừa dặn ngài mang theo!"},{"type":"prose","html":"Không chần chừ một giây, Chỉ huy rút cục <strong>Fusion Core</strong> màu vàng từ túi hông ra, bước tới sau lưng pho tượng sắt rồi ấn mạnh vào ổ khóa nguồn rồi xoay dứt khoát."},{"type":"sfx","html":"CẠCH—ÙNG... XÌIIIIII!!"},{"type":"prose","html":"Cả bộ khung thép nặng hàng tạ lập tức rung lên bần bật! Một tiếng gầm cơ khí trầm đục vang lên từ cụm động cơ thủy lực sau lưng, bóng đèn pha gắn trên trán chiếc mũ giáp bật sáng rực một luồng sáng trắng lạnh lẽo. Chỉ một tích tắc sau, chốt áp suất bật mở với tiếng xả khí nén sắc gọn—toàn bộ phần lưng của bộ giáp <strong>T-45</strong> tự động tách đôi ra hai bên, để lộ khoang khung xương cơ khí sẵn sàng đón người điều khiển."},{"type":"prose","html":"Bên dưới tầng nhà, tiếng súng cùng tiếng cười khoái trá của lũ Raider đang ngày càng tiến sát phòng cố thủ của những người dân thường."},{"type":"prose","html":"Chỉ huy xoay người lại, ánh mắt nhìn thẳng vào cô quân y nhỏ con nhất trong đội—người mà đôi mắt vẫn đang ánh lên ngọn lửa giận dữ lạnh lẽo chưa hề tắt kể từ ngoài quảng trường. Ngài hất cằm về phía khoang giáp đang mở toang sáng đèn:"},{"type":"dialogue_p","html":"&quot;Colphne. Lên giáp đi. Đám cặn bã dưới kia giao cho cô dọn sạch đấy.&quot;"},{"type":"prose","html":"Khóe môi Colphne lúc này mới từ từ nhếch lên—không phải nụ cười ngọt ngào giả tạo, cũng chẳng phải nụ cười vô tư, mà là một nụ cười sắc lạnh đầy mãn nguyện đến rợn sống lưng."},{"type":"dialogue_p","html":"&quot;Cảm ơn Chỉ huy~ Em sẽ &#x27;khám bệnh&#x27; cho từng tên một thật chu đáo luôn!&quot;"},{"type":"prose","html":"Không chút do dự, Colphne bước thẳng vào trong bộ khung thép khổng lồ. Ngay khi cô đặt chân vào bàn đạp và nắm lấy hai tay điều khiển, toàn bộ các tấm giáp ngực, lưng và vai lập tức gập lại <strong>RẦM</strong> một tiếng chắc nịch, khóa kín hoàn toàn lấy cơ thể nhỏ nhắn của cô quân y."},{"type":"prose","html":"Đứng sừng sững giữa ánh nắng chiều rực đỏ trên nóc bảo tàng lúc này không còn là cô bé quân y thấp lùn suýt trượt chân nhảy nhà thờ vài phút trước nữa—mà là một <strong>gã khổng lồ sắt thép cao hơn hai mét</strong>, từng bước chân dậm xuống nền bê tông vang lên những tiếng <strong>THÌNH! THÌNH!</strong> nặng trịch rung chuyển cả mái nhà, tỏa ra một luồng sát khí đặc quánh đến nghẹt thở."},{"type":"prose","html":"Được cường hóa sức mạnh gấp bội nhờ khung thủy lực chạy lõi nhiệt hạch kết hợp cùng lực cơ khí vốn có của T-Doll, Colphne sải những bước chân nặng nề tiến thẳng tới bên hông chiếc trực thăng rơi. Hai bàn tay bọc thép to lớn nắm chặt lấy thân khẩu pháo xoay nhiều nòng gắn trên giá đỡ."},{"type":"sfx","html":"RẮC—KENG!!"},{"type":"prose","html":"Chỉ bằng một cú giật mạnh dứt khoát, Colphne <strong>nhổ phăng nguyên khẩu Minigun khổng lồ</strong> ra khỏi giá treo kim loại cong vênh, nhấc bổng cỗ máy hủy diệt nặng gần một tạ ấy lên ngang hông nhẹ tênh như cầm một khẩu tiểu liên. Ngón tay bọc thép khẽ nhấp thử cò điều tốc—sáu nòng súng thép lập tức quay tít một vòng, phát ra tiếng <strong>VÙUUUUUUU</strong> rít lên man rợ vang dội khắp sân thượng."},{"type":"prose","html":"Groza, Krolik và Chỉ huy lập tức giương súng đứng áp sát ngay phía sau bộ giáp khổng lồ, sẵn sàng tràn xuống yểm trợ phía sau. Còn cục bông <strong>Doro</strong> đứng trên mép tường mái nhà, mắt tím sáng rực đầy ngưỡng mộ trước &quot;bác sĩ phiên bản xe tăng&quot; trước mặt."},{"type":"prose","html":"Khí thế báo thù dâng trào đến đỉnh điểm, <strong>Colphne</strong> xoay người bước thẳng tới cánh cửa sắt dẫn xuống khu vực cầu thang lộ thiên bên trong đại sảnh tòa bảo tàng—nơi tiếng chửi rủa và tiếng xả đạn của lũ Raider đang vang lên ngay phía dưới bậc thềm."},{"type":"prose","html":"Không cần mở khóa. Không cần cảnh báo."},{"type":"prose","html":"Colphne nhấc bổng chiếc ủng thép nặng hàng chục cân lên, <strong>vung chân đạp thẳng một cú trời giáng</strong> vào giữa cánh cửa sắt!"},{"type":"sfx","html":"RẦMMMMM—KENG!!"},{"type":"prose","html":"Cả cánh cửa sắt dày cộp bị thổi bay bung cả bản lề, văng lăn lóc xuống giữa cầu thang tạo nên một tiếng động kinh thiên động địa. Toàn bộ đám Raider bên trong đại sảnh đang cười cợt nạp đạn đột ngột khựng lại, ngơ ngác ngước đầu lên phía lối vào sân thượng phủ đầy bụi mù—chỉ kịp nhìn thấy bóng dáng một pho tượng thép khổng lồ lóe sáng đèn mắt trắng xóa đang chĩa thẳng sáu nòng <strong>Minigun</strong> đang quay tít rít gào xuống thẳng đỉnh đầu mình."},{"type":"dialogue_p","html":"&quot;Giờ khám bệnh tới rồi, lũ cặn bã!&quot;"},{"type":"prose","html":"Giọng Colphne vang lên méo mó, trầm rền qua chiếc loa bộ đàm của mũ giáp sắt—ngay khoảnh khắc ngón tay cô siết chặt lấy cò súng, chính thức khai màn cuộc đồ sát kinh hoàng."},{"type":"cue","file":"assets/ln/cues/preston_concord.mp3","kind":"voice","speaker":"Preston Garvey","label":"🔊 Giọng Preston Garvey — Dân quân Minutemen","quote":"\"Hey! Up here on the balcony! Grab that laser musket and help us out!\"","id":"preston_concord","exists":true}]}
+{
+  "id": "ch0_06",
+  "chapter_num": 0,
+  "chapter_code": "CHƯƠNG 0",
+  "chapter_title": "Cú Bắt Trật Định Mệnh",
+  "code": "Hồi 0.6",
+  "title": "Phép Màu Hạt Nhân Hai Trăm Năm, Cơn Thịnh Nộ Của Colphne & Cú Parkour Lên Nóc Bảo Tàng Concord",
+  "location": "Thị Trấn & Bảo Tàng Concord",
+  "map_node": "concord",
+  "accent": "#f59e0b",
+  "scene": {
+    "file": "assets/ln/scenes/concord_museum.webp",
+    "label": "Bảo Tàng Tự Do Concord",
+    "desc": "Quảng trường thị trấn Concord, Bảo tàng Tự do & bộ giáp T-45 trên nóc nhà (Hồi 0.6–0.7)",
+    "gradient": "linear-gradient(135deg, #2d2112 0%, #6b4c24 48%, #14100b 100%)",
+    "accent": "#f59e0b",
+    "id": "concord_museum",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/fo4_concord_combat.mp3",
+    "label": "Predator and Prey — Tác Chiến Concord (FO4 OST)",
+    "desc": "Nhạc tác chiến kịch tính giải vây Bảo tàng Concord & quyết chiến Deathclaw dưới cống ngầm",
+    "id": "fo4_concord_combat",
+    "exists": true
+  },
+  "video": null,
+  "cues": [
+    {
+      "file": "assets/ln/cues/preston_concord.mp3",
+      "kind": "voice",
+      "speaker": "Preston Garvey",
+      "label": "🔊 Giọng Preston Garvey — Dân quân Minutemen",
+      "quote": "\"Hey! Up here on the balcony! Grab that laser musket and help us out!\"",
+      "id": "preston_concord",
+      "exists": true
+    }
+  ],
+  "excerpt": "Cánh cửa sập phụ bên mạn chiến xa Elmo còn chưa kịp trượt mở hết hành trình thì bóng dáng nhỏ nhắn của Mayling Shen đã lao vội từ khoang máy ra ngoài, tay vẫn nắm chặt chiếc cờ-lê dính…",
+  "word_count": 5262,
+  "read_minutes": 22,
+  "has_video": false,
+  "has_holotape": false,
+  "has_voice": true,
+  "cast_keys": [
+    "groza",
+    "krolik",
+    "colphne",
+    "vepley",
+    "mayling shen",
+    "doro"
+  ],
+  "companions": [
+    {
+      "key": "groza",
+      "name": "Groza",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_groza",
+      "chibi_url": "assets/chibis/gfl2_groza.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "krolik",
+      "name": "Krolik",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_krolik",
+      "chibi_url": "assets/chibis/doll_krolik.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "colphne",
+      "name": "Colphne",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_colphne",
+      "chibi_url": "assets/chibis/doll_colphne.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "vepley",
+      "name": "Vepley",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_vepley",
+      "chibi_url": "assets/chibis/gfl2_vepley.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mayling shen",
+      "name": "Mayling Shen",
+      "role": "Kỹ sư tàu MBV Elmo",
+      "kind": "elmo_npc",
+      "doll_id": "",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "doro",
+      "name": "Doro",
+      "role": "Sinh vật hồng bí ẩn",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/chibis/doll_doro.webp",
+      "cue_id": "doro_chirp",
+      "cue_file": "assets/ln/cues/doro_chirp.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "html": "Cánh cửa sập phụ bên mạn chiến xa Elmo còn chưa kịp trượt mở hết hành trình thì bóng dáng nhỏ nhắn của Mayling Shen đã lao vội từ khoang máy ra ngoài, tay vẫn nắm chặt chiếc cờ-lê dính dầu mỡ. Vừa ngước lên bắt gặp gương mặt quen thuộc đang vẫy tay rạng rỡ phía sau lưng Chỉ huy giữa làn khói mỏng bốc lên từ sườn đồi đất đỏ, đôi mắt cô bé lập tức mở lớn rồi vỡ òa mừng rỡ."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chị Vepley!! Chị không sao thật rồi!! Em cứ tưởng mọi người bị hất văng xa lắm cơ—hức!&quot; Mayling chạy tới ôm chầm lấy cô nàng thần tượng khiến con gấu bông Mr. Pizza kẹp giữa hai người kêu lên một tiếng chít nhỏ xíu. &quot;Ơ mà cái mùi gì khen khét thế...?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Lời hỏi thăm còn chưa dứt, <strong>Groza</strong> và <strong>Vepley</strong> đã đặt hai kiện bọc bạt chì nặng trịch xuống chiếc bàn kỹ thuật gần cửa khoang."
+    },
+    {
+      "type": "sfx",
+      "html": "TẠCH-TẠCH-TẠCH-TẠCH-TẠCH!!"
+    },
+    {
+      "type": "prose",
+      "html": "Chiếc máy đo Geiger di động đặt trên bàn của Mayling cùng thiết bị trên chiếc <strong>Pip-Boy</strong> ở cổ tay Chỉ huy lập tức gào rú lên điên cuồng như sắp nổ tung màn hình. Kim chỉ số phóng xạ vọt thẳng lên vùng đỏ rực dù lớp bạt chì tạm bợ đã che bớt một phần."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Á!! Nguy hiểm lắm!! Mọi người tránh ra xa, Chỉ huy cũng lùi ra cửa đi ạ!&quot; Mayling giật bắn người, phản xạ kỹ sư lập tức lấn át nỗi xúc động. Cô vội vàng kéo Chỉ huy lùi lại phía sau vách kính chì ngăn cách khoang bảo trì rồi quay sang gọi với vào trong: &quot;Chị Vepley ơi, làm ơn ở lại tàu giúp em một tay với! Mức phóng xạ từ cụm máy bị nứt kia quá cao đối với cơ thể con người, em không dám lại gần trực tiếp đâu—chị là T-Doll miễn nhiễm phóng xạ, chị đứng sát bàn kỹ thuật dùng bộ kìm cách ly thao tác theo hướng dẫn từ xa của em để tháo rời, phân rã rồi khóa ổn định lõi rò rỉ này trước nhé!&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Để đó cho thần tượng Vepley lo hết~!&quot; Vepley gật đầu cái rụp đầy hăng hái, đặt con gấu bông lên nóc thùng đồ xa xa rồi lập tức xắn tay áo đứng vào bàn kỹ thuật."
+    },
+    {
+      "type": "prose",
+      "html": "Đứng sau lớp kính bảo hộ dày cộp, Mayling bật đèn soi quang phổ và phóng đại hình ảnh từ camera tay cơ khí chiếu thẳng vào lớp vỏ kim loại hoen gỉ của cụm máy phát mini vừa mang về từ hang chuột. Vừa đọc rõ dãy tem nhãn khắc nổi bằng hợp kim công nghiệp <strong>CalPower-238B</strong> trên thân máy và nhìn sang khoang chứa nhiên liệu hạt nhân đi kèm bên cạnh, gương mặt cô bé thợ máy bỗng đông cứng lại—hai mắt trợn tròn, miệng há hốc ra không thốt nổi một lời suốt mấy giây liền."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;K-Không thể nào... Cái mã hiệu <strong>CalPower-238B</strong> này...&quot; Mayling thì thào, ngón tay chỉ run run qua lớp kính về phía cụm nhiên liệu hạt nhân đã hoạt động âm ỉ suốt hai thế kỷ. &quot;Chỉ huy ơi, chị Groza ơi... nền văn minh ở thế giới này bị điên hay là thiên tài vậy ạ?! Họ thực sự đã làm chủ được công nghệ <strong>năng lượng hạt nhân thu nhỏ</strong> có thể tự duy trì phản ứng liên tục suốt <strong>hai trăm năm</strong> chỉ trong một khối máy bé bằng thùng đạn thế này sao?!&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nó mạnh hơn lò phản ứng của Elmo à?&quot; Krolik nhướng mày hỏi."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Xét về mật độ công suất cực đại thì không bá đạo bằng lõi lò phản ứng chính của tàu Elmo nhà mình đâu...&quot; Mayling lắc đầu, ánh mắt kỹ sư vẫn dán chặt vào biểu đồ suy giảm bức xạ đầy thán phục. &quot;Nhưng nếu xét về <strong>độ an toàn sinh học</strong> thì thứ này xứng đáng đứng <strong>số một</strong>! Chỉ cần lớp vỏ chì không bị đập nứt như cái cụm rò rỉ kia, nó chạy êm ru hai trăm năm mà không hề sinh ra sóng ăn mòn tế bào, <strong>không biến người dùng thành quái vật kết tinh hay đưa con người về chầu trời một cách đau đớn như bức xạ Collapse và ELID</strong> bên thế giới chúng ta! Chỉ cần em với chị Vepley tách xong phần lõi rò rỉ này và đấu qua bộ chuyển áp, lò phản ứng mười hai phần trăm của Elmo chắc chắn được cứu sống!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Nói đoạn, Mayling quay sang nhìn <strong>cục lõi hình trụ màu vàng còn nguyên vẹn (Fusion Core)</strong> đang nằm gọn trên khay kim loại bên phía an toàn—nơi máy đo Geiger hoàn toàn im lặng. Cô cầm nó lên xoay qua xoay lại vài vòng, hàng lông mày hơi nhíu lại đầy tò mò rồi đưa thẳng về phía Chỉ huy:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Còn cục hình trụ vàng này... hiện tại em đang phải dồn toàn bộ thời gian xử lý cái cụm CalPower-238B đang rò xạ kia nên chưa kịp mổ xẻ cấu trúc mạch bên trong nó. Em thú thật là chưa biết hết bên trong nó chứa thứ công nghệ bá đạo tới mức nào, nhưng nhìn hàng chân giắc tiếp xúc chuẩn quân sự ở hai đầu thì em đoán nó đóng vai trò như một <strong>cục pin dự phòng hoặc pin cấp nguồn di động</strong> cho máy móc hạng nặng nào đó của thời đại này. Chỉ huy cứ bỏ vào ba lô mang theo bên mình đi, biết đâu xuống thị trấn phía trước gặp thiết bị cổ còn dùng được tới nó thì sao!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy gật đầu, cất gọn khối trụ nặng trịch màu vàng vào túi hông chiến thuật. Để lại <strong>Mayling</strong> đứng sau vách chì hò hét chỉ đạo từ xa cùng <strong>Vepley</strong> đang vừa ngân nga hát vừa cẩn thận vặn từng con ốc trên cụm máy phát, đội hình bốn người cùng một sinh vật kỳ dị—<strong>Chỉ huy, Groza, Krolik, Colphne và Doro</strong>—chính thức quay ngược xuống đồi, băng qua trạm xăng Red Rocket rồi tiến thẳng theo trục đường nhựa hướng vào thị trấn <strong>Concord</strong>."
+    },
+    {
+      "type": "prose",
+      "html": "Con đường dẫn vào rìa thị trấn Concord chìm trong cái nắng chiều gắt gao và mùi bụi khô mặn chát. Những tấm biển quảng cáo gỗ mục nát nghiêng ngả bên vệ đường, phía trước là dãy nhà gạch đỏ hai tầng mang kiến trúc thuộc địa cổ kính nhưng mái ngói đã sụp lở gần hết."
+    },
+    {
+      "type": "prose",
+      "html": "Cả đội vừa rẽ qua khúc cua đầu thị trấn thì tiếng <em>vo ve</em> trầm đục, nặng nề như động cơ máy cắt cỏ đột ngột vang lên ngay phía trước."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Mục tiêu sinh học! Mười hai giờ!&quot; <strong>Groza</strong> hô ngắn gọn, lập tức quỳ một gối nâng súng."
+    },
+    {
+      "type": "prose",
+      "html": "Cách họ chưa đầy ba mươi mét bên lề đường, một cảnh tượng khiến ai nấy đều phải nổi da gà hiện ra rõ mồn một: <strong>một đàn muỗi đột biến khổng lồ to ngang ngửa cả một con chó trưởng thành</strong> với đôi cánh màng xơ xác, phần bụng phình to đỏ lòm máu tươi và chiếc vòi dài nhọn hoắt như mũi giáo thép đang bâu kín lấy một cái xác động vật đồ sộ nằm gục cạnh cột điện đổ. Nghe tiếng bước chân, hai con lập tức vỗ cánh bay vọt lên không trung, nhắm thẳng mũi vòi ghê tởm lao sầm về phía cả nhóm."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thứ côn trùng kinh tởm gì thế này?!&quot; <strong>Krolik</strong> nhăn mặt rùng mình, không đợi chúng áp sát đã vung lưỡi kiếm nhiệt năng chém ngang một đường lửa đỏ rực."
+    },
+    {
+      "type": "sfx",
+      "html": "XOẸT! ĐOÀNG—ĐOÀNG—ĐOÀNG!"
+    },
+    {
+      "type": "prose",
+      "html": "Con muỗi lao đầu vào bị chém đứt đôi giữa không trung, dịch máu đỏ thẫm bắn tung tóe xuống mặt nhựa đường. Ngay lập tức, khẩu OTs-14 trên tay <strong>Groza</strong>, súng ngắn của <strong>Colphne</strong> và khẩu 10mm mới nhặt của <strong>Chỉ huy</strong> đồng loạt khạc lửa chính xác. Chỉ trong chưa đầy mười giây, toàn bộ đàn côn trùng khổng lồ đã bị bắn rụng tơi tả xuống lề đường, giật nhẹ mấy cái chân dài ngoằng rồi nằm bất động. Cục bông <strong>Doro</strong> nấp sau ống quần Chỉ huy lúc nãy giờ mới dám ló đầu ra, khịt mũi một cái rồi giơ chân trước đập <em>bộp</em> một phát đầy vẻ khinh bỉ lên xác con muỗi gần nhất: <em>&quot;Doro!&quot;</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Cả đội cẩn thận tiến lại gần kiểm tra. Nhìn cận cảnh những chiếc vòi hút máu dài bằng cẳng tay người của đám muỗi đột biến kia đã đủ khiến Colphne nhăn mũi, nhưng thứ làm cả bốn người khựng lại ngỡ ngàng thực sự lại là nạn nhân khổng lồ nằm bên cạnh."
+    },
+    {
+      "type": "prose",
+      "html": "Đó là xác một con gia súc to lớn nặng hàng trăm ký, lớp da nâu sạm phủ đầy vết sẹo và những mảnh băng vải thồ hàng đã đứt tung—một con bò, nhưng từ phần vai to bè của nó lại <strong>mọc song song hẳn hai cái đầu hoàn chỉnh</strong> với bốn hốc mắt trợn trừng đã chết cứng từ trước."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Bò... hai đầu?!&quot; Krolik khoanh tay nhìn chằm chằm vào hai cặp sừng xô lệch của con quái vật hiền lành xấu số, giọng đầy vẻ không tin nổi. &quot;Trông nó có vẻ được con người thuần hóa để thồ hàng... Đừng nói với tôi là dân ở cái thế giới này thực sự nuôi đám bò hai đầu này lấy sữa với thịt ăn hằng ngày nhé?&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cấu trúc đột biến ổn định đến mức cân đối cả hai hộp sọ và cột sống cổ...&quot; Colphne cúi nhìn sơ qua rồi khẽ rùng mình đứng thẳng dậy. &quot;Hoàn toàn chẳng giống bất kỳ sinh vật nào từng tồn tại ở thế giới cũ của chúng ta. Đi tiếp thôi Chỉ huy—phía trong thị trấn có tiếng gì đó.&quot;"
+    },
+    {
+      "type": "sfx",
+      "html": "ĐOÀNG! CẠCH-CẠCH-CẠCH! ĐOÀNG!!"
+    },
+    {
+      "type": "prose",
+      "html": "Những tràng súng chát chúa trộn lẫn tiếng hò hét man rợ đột ngột xé toạc bầu không khí tĩnh mịch từ sâu bên trong trục phố chính Concord. Cả đội lập tức tăng tốc bám sát các bức tường gạch vỡ tiến lên phía trước."
+    },
+    {
+      "type": "prose",
+      "html": "Quảng trường nhỏ cuối con phố hiện ra giữa làn khói súng mỏng. Sừng sững ở đầu đường là một tòa nhà bảo tàng lớn có mặt tiền ốp cột trắng cổ điển và bức tượng người lính cầm súng đặt ngay lối vào. Quanh những ụ xe hơi cháy rụi dưới chân cầu thang đá, hơn nửa tá gã đàn ông và đàn bà mặc giáp sắt hàn chắp vá từ lốp xe, biển báo giao thông và da thuộc bẩn thỉu—những tên cướp <strong>Raider</strong> hung hãn—đang tản ra nã đạn điên cuồng lên ban công tầng hai của tòa nhà."
+    },
+    {
+      "type": "prose",
+      "html": "Trên ban công đầy vết đạn cày nát ấy, một <strong>người đàn ông da màu</strong> mặc chiếc áo khoác dài bạc màu và đội mũ rộng vành kiểu cổ điển đang nghiến răng thò người ra bắn trả từng phát tia sáng đỏ rực đầy tuyệt vọng để chặn bước đám cướp đang tìm cách tràn vào cửa chính."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Bọn chuột nhắt trên kia hết hơi rồi anh em ơi!!&quot; Một tên Raider đầu cạo trọc đeo mặt nạ sắt rỉ sét cười sằng sặc đầy man rợ, vừa thay băng đạn vừa gào rống lên át cả tiếng súng: &quot;Đạp bung cửa xông vào đi! <strong>Cướp sạch đồ đạc, giết không chừa một mống nào, rồi lôi hết đám đàn bà con gái trong đó ra đây vui vẻ nào!!</strong>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Ngay khoảnh khắc câu gào sặc mùi đồ sát dân thường ấy dội thẳng vào màng nhĩ—"
+    },
+    {
+      "type": "prose",
+      "html": "Không khí ngay bên cạnh Chỉ huy đột ngột lạnh xuống âm độ."
+    },
+    {
+      "type": "prose",
+      "html": "Nụ cười tinh nghịch, dịu dàng quen thuộc thường trực trên gương mặt <strong>Colphne</strong> biến mất sạch sành sanh trong chớp mắt. Đôi mắt màu xanh lam của cô quân y nhỏ nhắn đột ngột tối sầm lại, trống rỗng và sắc lạnh đến rợn người—hệt như khoảnh khắc vết sẹo đẫm máu nhất trong ký ức cô về bọn thổ phỉ <strong>Varjagers</strong> năm xưa từng tàn sát không thương tiếc cả đội y tế không tấc sắt bị ai đó dùng dao cùn rạch toạc ra lần nữa."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;...Bọn cặn bã...&quot; Giọng Colphne khẽ thoát ra từ kẽ răng nghiến chặt, nặng trĩu sát khí tới mức Krolik đứng sát bên cũng phải giật mình liếc sang. &quot;Dù ở thế giới nào... cái lũ súc sinh chuyên cướp bóc và giết chóc dân thường vô tội vẫn tồn tại y hệt nhau...&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đừng để chúng vào được bên trong! Khai hỏa yểm trợ ngay lập tức!&quot; Chỉ huy không chút do dự, lập tức hạ lệnh dứt khoát và bóp cò phát đầu tiên mở màn."
+    },
+    {
+      "type": "prose",
+      "html": "Bị đánh úp bất ngờ từ phía sau lưng bởi một đội hình chiến thuật chuẩn mực đến từ thế giới khác, toán Raider ô hợp hoàn toàn không có nổi một cơ hội chống cự. Khẩu OTs-14 của <strong>Groza</strong> nhả từng loạt điểm xạ ba viên gọn lỏn xé nát bọn đứng sau xác xe; <strong>Krolik</strong> lao vút lên như một tia chớp, vung thanh kiếm lửa chém đứt đôi khẩu súng tự chế lẫn lớp giáp sắt mỏng manh của hai tên đứng cánh sườn; còn <strong>Colphne</strong> bắn tỉa từng phát chí mạng với tốc độ lạnh lùng đến đáng sợ."
+    },
+    {
+      "type": "prose",
+      "html": "Chưa đầy hai mươi giây, toàn bộ toán Raider ngoài sân quảng trường đã ngã gục sạch sẽ giữa vũng bụi đỏ."
+    },
+    {
+      "type": "prose",
+      "html": "Thế nhưng, cơn thịnh nộ trong lồng ngực cô quân y vẫn chưa hề nguôi ngoai. Trong khi Groza còn đang quét nòng kiểm tra các ô cửa sổ xung quanh, <strong>Colphne</strong> chậm rãi bước từng bước nặng nề tới ngay sát cái xác còn hơi giật nhẹ của đúng tên Raider đeo mặt nạ sắt vừa mở miệng gào thét câu đe dọa lúc nãy. Không nói lấy một lời, gương mặt lạnh băng không chút biểu cảm, cô giơ thẳng họng súng ngắn chĩa sát xuống đầu hắn rồi bóp cò liên hồi."
+    },
+    {
+      "type": "thought",
+      "html": "PẰNG! PẰNG! PẰNG! PẰNG! PẰNG! PẰNG! Cạch... cạch..."
+    },
+    {
+      "type": "prose",
+      "html": "Colphne lạnh lùng xả sạch thêm nguyên một băng đạn nữa vào thẳng sọ tên cướp đã chết cho đến khi khóa nòng giật lùi rỗng không, khói trắng bốc lên cay xè từ đầu nòng súng nóng bỏng. Cô hậm hực hạ tay xuống, ngực phập phồng từng nhịp thở dồn nén rồi mới chịu thay băng đạn mới."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ê... này các người ở dưới kia!!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Tiếng gọi mừng rỡ pha lẫn hốt hoảng vang xuống từ ban công tầng hai. Người đàn ông da màu đội mũ rộng vành thò đầu qua lan can vỡ, ánh mắt đầy kinh ngạc nhìn đội hình kỳ lạ vừa quét sạch đám cướp ngoài sân chỉ trong nháy mắt—từ vị chỉ huy mang máy đeo tay cổ đại cho đến ba cô gái mặc trang bị tác chiến tối tân và cả một cục bông màu hồng đang ngồi vẫy đuôi cạnh bậc thềm."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cảm ơn trời đất đã đưa các vị tới đây! Tôi không biết các vị là ai, nhưng xin hãy giúp chúng tôi với!&quot; Ông ta hét vọng xuống, giọng khẩn thiết khi tiếng đập cửa rầm rầm cùng tiếng la hét của một toán Raider khác vang vọng từ bên trong đại sảnh tòa bảo tàng. &quot;Vẫn còn hơn chục tên cướp đã phá cửa xông vào trong rồi! Tôi có mấy người dân thường không có vũ khí đang bị dồn góc ở phòng trên lầu—chúng tôi sắp không cầm cự nổi nữa rồi!&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Yên tâm, giữ vững vị trí trên đó đi!&quot; Chỉ huy giơ tay ra hiệu xác nhận lên ban công, rồi nhanh chóng cúi xuống lướt mắt kiểm tra vũ khí rơi quanh những cái xác ngay dưới chân mình để nắm bắt hỏa lực đối phương trước khi đột kích."
+    },
+    {
+      "type": "prose",
+      "html": "Nhấc lên một trong những khẩu súng nằm la liệt bên cạnh xác đám Raider, Chỉ huy không nhịn được bật cười lắc đầu cảm thán: <em>&quot;Thật không thể tin nổi... Lúc nãy ở Sanctuary thấy một khẩu còn tưởng là hàng cá biệt, ai ngờ thứ súng lắp từ gỗ tạp với ống nước trông thô sơ như đồ chơi trẻ con thế này mà bọn cướp ở đây lại dùng đại trà cả một đống.&quot;</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Thế nhưng, nụ cười ấy lập tức tắt đi và chuyển thành vẻ tò mò cao độ khi ngài bước tới bên thềm đá—nơi nằm lại thi thể một người phòng thủ mặc áo khoác giống người đàn ông trên ban công. Rơi ngay cạnh bàn tay đã lạnh ngắt của anh ta là một khẩu súng trường mang thiết kế quái dị chưa từng xuất hiện trong bất kỳ cuốn cẩm nang quân giới nào của thế giới cũ."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy nhặt nó lên, <strong>Groza</strong> cũng bước tới nghiêng đầu quan sát kỹ lưỡng. Thân súng dài thượt, mang hình dáng thô ráp cổ điển hệt như một khẩu súng hỏa mai thời thế kỷ mười tám, nhưng dọc thân lại chằng chịt ống tụ điện, thấu kính quang học và một <strong>chiếc tay quay cơ học bằng sắt gắn ngay bên hông</strong> để quay tay nạp điện trực tiếp vào buồng bắn trước mỗi phát bóp cò. Cạnh hông xác người lính còn vương vãi vài vật thể hình trụ màu đỏ-vàng vuông vức trông hệt như <strong>những viên pin cỡ bự</strong>."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tay quay phát điện cơ học... kết hợp với buồng hội tụ tia laser?&quot; Groza nhíu mày đánh giá đầy kinh ngạc. &quot;Và đạn của nó là những viên pin năng lượng cỡ lớn... Một thứ vũ khí lai tạp đến kỳ quái giữa công nghệ năng lượng cao và cơ chế thủ công thời tiền công nghiệp.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đủ rồi đấy, Chỉ huy! Để mặc đống sắt vụn đó lại đi—lũ cặn bã bên trong đang sắp xông lên phòng dân thường rồi, em vào xử sạch chúng ngay bây giờ!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Ánh mắt vẫn còn rực lên ngọn lửa sát khí âm ỉ, <strong>Colphne</strong> xoay người sải bước thẳng về phía cánh cửa chính đồ sộ của tòa bảo tàng, tay đã lăm lăm khẩu súng nạp đầy đạn chuẩn bị đạp cửa lao vào ăn thua đủ."
+    },
+    {
+      "type": "prose",
+      "html": "Một bàn tay vững chãi lập tức đặt mạnh lên bả vai nhỏ nhắn của cô quân y, giữ cô đứng khựng lại."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Khoan đã, Colphne. Bình tĩnh lại một nhịp.&quot; Giọng <strong>Chỉ huy</strong> trầm tĩnh nhưng đầy uy lực. Ngài không nhìn vào cánh cửa chính tối om trước mặt, mà ngước mắt chỉ thẳng lên phía trên cao bên hông quảng trường. &quot;Đâm đầu thẳng vào cửa chính lúc này là hạ sách—bên trong bảo tàng chắc chắn có hành lang hai tầng và nhiều góc khuất, lũ Raider đang phục kích sẵn ở sảnh sẽ dễ dàng bao vây xả đạn vào chúng ta từ tứ phía.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Theo hướng ngón tay Chỉ huy, Groza, Krolik và Colphne đồng loạt ngẩng đầu lên. Nằm sát sạt ngay bên cạnh tòa bảo tàng là một <strong>ngôi nhà thờ cổ bằng gỗ sơn trắng</strong> có phần gác chuông đổ nát vươn cao ngang bằng mái bảo tàng. Và vắt ngang, đâm gãy nát ngay trên rìa nóc tòa bảo tàng phía đối diện—chỉ cách mái nhà thờ một khoảng trống chừng vài mét—là <strong>phần đuôi thép dài ngoằng của một chiếc phương tiện bay kỳ lạ</strong> bị rơi từ thời tiền chiến."
+    },
+    {
+      "type": "prose",
+      "html": "Khóe môi Chỉ huy khẽ nhếch lên một đường nét táo bạo: <em>&quot;Thay vì chui đầu vào cửa chính làm bia tập bắn, chúng ta sẽ </em><strong>leo lên gác chuông ngôi nhà thờ kia, rồi nhảy parkour băng qua khoảng không đáp thẳng lên phần đuôi chiếc máy bay trên nóc bảo tàng</strong><em>. Đánh úp thẳng từ tầng thượng xuống đầu bọn chúng—vừa đảm bảo an toàn cho nhóm dân thường trên lầu, vừa cho cô thỏa sức xả giận. Thấy sao?&quot;</em>"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Một lộ trình đột kích trên cao hoàn hảo! Lũ cướp bên trong chắc chắn không bao giờ ngờ có người rơi xuống từ mái nhà!&quot; Groza gật đầu tán thành ngay lập tức."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ mất hơn một phút băng qua cầu thang gỗ mục nát bên trong ngôi nhà thờ bỏ hoang, cả đội đã đứng trên phần mái dốc phủ đầy ván vỡ sát gác chuông, gió chiều thổi phần phật qua tai. Phía trước là khoảng không sâu hun hút hơn mười mét dẫn thẳng sang phần đuôi thép xám xịt nhô ra của xác máy bay trên nóc bảo tàng."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Để tôi mở đường trước!&quot; <strong>Krolik</strong> nhếch mép, lấy đà ba bước rồi bật nhảy cực kỳ thanh thoát như một mũi tên, đáp gọn gàng không một tiếng động lên tấm vây đuôi kim loại. Ngay phía sau cô, <strong>Groza</strong> cũng tung người bật qua chuẩn xác theo đúng kỹ thuật đổ bộ chiến thuật. Chẳng chịu kém cạnh, cục bông <strong>Doro</strong> kêu lên một tiếng &quot;Doro!!&quot; đầy khí thế, chạy lạch bạch vài bước rồi bất ngờ bật nhảy bằng cả bốn chân bay vọt qua khoảng hở nhẹ tênh như thể trọng lực chẳng có ý nghĩa gì với nó, đáp phịch xuống ngay cạnh chân Krolik rồi vẫy đuôi đắc ý."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy hít sâu một hơi, chạy lấy đà và bật hết sức qua khoảng không, bám gọn lên mép thép rồi lăn một vòng tiếp đất êm ru bên cạnh Groza."
+    },
+    {
+      "type": "prose",
+      "html": "Cuối cùng chỉ còn lại <strong>Colphne</strong> đứng bên mép mái nhà thờ. Khí thế báo thù lúc nãy thì ngùn ngụt, nhưng khi nhìn khoảng trống phía dưới bằng đôi chân hơi lùn của mình, khóe môi cô quân y bất giác hơi giật nhẹ."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hừ... Chỉ là cái khe hở bé tí thôi mà!&quot; Colphne cắn răng chạy lấy đà hết tốc lực rồi bật nhảy sang phía bên kia."
+    },
+    {
+      "type": "sfx",
+      "html": "CỐP—XOẠT!!"
+    },
+    {
+      "type": "prose",
+      "html": "Quả nhiên vì sải chân ngắn hơn hẳn hai cô nàng cao ráo kia nên cô bé bị hụt đà đúng nửa gang tay! Mũi giày của Colphne chỉ vừa kịp quệt trúng mép đuôi kim loại, trượt đánh <em>xoạt</em> một cái làm cả người cô suýt nữa thì lộn nhào té chổng vó xuống dưới mặt đường lát đá!"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Á—!!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "May mắn là phản xạ của một T-Doll vẫn cực nhanh: hai bàn tay nhỏ bé của Colphne lập tức bấu chặt cứng vào gờ thép gãy rìa đuôi máy bay, hai chân đung đưa giữa không trung. Groza và Krolik lập tức lao tới nắm lấy hai cổ tay cô kéo tuột một phát lên nóc an toàn."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hừm... cảm ơn nhé, không cần cười thầm đâu đồ thỏ tai dài!&quot; Colphne đỏ bừng tai phủi bụi váy, cố giữ lại vẻ mặt hung dữ trước khi bước theo Chỉ huy trèo qua thân đuôi máy bay tiến lên khoảng sân thượng rộng lớn của tòa bảo tàng."
+    },
+    {
+      "type": "prose",
+      "html": "Và rồi, cả bốn người cùng lúc khựng sững lại giữa nền mái ngói vỡ nát."
+    },
+    {
+      "type": "prose",
+      "html": "Ánh nắng chiều tà hắt lên hai khối khí tài quân sự tiền chiến khổng lồ nằm án ngữ ngay giữa sân thượng—một cảnh tượng đủ sức làm tim của bất kỳ người lính nào cũng phải đập lỡ một nhịp."
+    },
+    {
+      "type": "prose",
+      "html": "Nằm chúi mũi vỡ nát buồng lái gần mép mái là xác một <strong>chiếc phương tiện bay trực thăng lai máy bay cánh quạt nghiêng (Vertibird)</strong> màu xanh quân sự đã tróc sơn, hai cụm động cơ xoay gắn cánh quạt lớn vắt ngang hai bên thân như đôi cánh sắt gãy rụng. Gắn chết trên giá xoay bên cửa hông mở toang của nó là một <strong>khẩu pháo xoay nhiều nòng khổng lồ—lai giữa súng máy hạng nặng và Minigun</strong> với hộp đạn dây băng cỡ lớn vẫn còn nạp đầy ắp."
+    },
+    {
+      "type": "prose",
+      "html": "Và đứng sừng sững bất động ngay sát bên cạnh buồng lái như một pho tượng chiến thần ngủ quên suốt hai trăm năm là một <strong>bộ giáp cơ giới hạng nặng bằng thép tấm dày cộm (Power Armor T-45)</strong> cao hơn hai mét, đôi vai phồng lớn đồ sộ, chiếc mũ bảo hiểm gắn ống lọc khí hầm hố và bộ khung thủy lực cứng cáp phủ đầy lớp gỉ nâu phong sương."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cái phương tiện cánh quạt nghiêng kia...&quot; Groza bước tới gần, ánh mắt không giấu nổi vẻ chấn động khi bàn tay lướt qua lớp hợp kim thân vỏ. &quot;Kết cấu khí động học thô hơn một chút, nhưng ý tưởng vận hành hoàn toàn tương đồng với dòng <strong>trực thăng vũ trang VTOL đổ bộ hạng nặng của quân đội KCCO và URNC</strong> bên thế giới chúng ta...&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Còn bộ giáp sắt đứng sừng sững kia nữa...&quot; Krolik ngước cổ nhìn pho tượng kim loại cao vượt hẳn đầu mình, không khỏi liên tưởng ngay tới những cỗ máy chiến tranh khủng khiếp của thế giới cũ. &quot;Tuy không có lớp giáp nano bóng bẩy hay trường lực điện từ, nhìn hơi thô kệch nặng nề... nhưng rõ ràng nó chính là phiên bản tiền chiến của <strong>khung xương ngoại vi và giáp cơ giới chiến đấu hạng nặng</strong> dành cho bộ binh xung kích!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy lập tức tiến tới bên buồng lái vỡ kính của chiếc phi cơ, nơi một bộ xương khô mặc đồ bay quân đội đã gục chết từ ngày bom rơi. Ngay bên cạnh bảng điều khiển nứt toác, ngài nhặt lên một <strong>cuộn băng từ Holotape</strong> mang ký hiệu hướng dẫn vận hành khẩn cấp, lập tức cắm thẳng vào khe đọc trên chiếc <strong>Pip-Boy</strong> ở cổ tay."
+    },
+    {
+      "type": "prose",
+      "html": "Giọng nói trầm đục, gấp gáp của một sĩ quan tiền chiến vang lên rè rè giữa tiếng gió trên mái nhà—vừa thuật lại sự cố rơi máy bay trong cơn sóng xung kích hạt nhân, vừa đọc rõ quy trình khởi động nhanh bộ giáp cơ giới <strong>T-45</strong> bằng cách cắm trực tiếp <strong>lõi năng lượng tiêu chuẩn vào khe xoay sau lưng khung giáp</strong> trước khi tháo khẩu pháo xoay trên giá cửa xuống hỗ trợ tác chiến mặt đất."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy dừng băng, đôi mắt sáng rực lên khi quay sang nhìn phần khe cắm hình trụ trống rỗng nằm ngay sau lưng bộ giáp thép khổng lồ—kích thước và rãnh ngàm của nó <strong>khớp khít một trăm phần trăm</strong> với thứ &quot;pin dự phòng&quot; màu vàng mà Mayling vừa dặn ngài mang theo!"
+    },
+    {
+      "type": "prose",
+      "html": "Không chần chừ một giây, Chỉ huy rút cục <strong>Fusion Core</strong> màu vàng từ túi hông ra, bước tới sau lưng pho tượng sắt rồi ấn mạnh vào ổ khóa nguồn rồi xoay dứt khoát."
+    },
+    {
+      "type": "sfx",
+      "html": "CẠCH—ÙNG... XÌIIIIII!!"
+    },
+    {
+      "type": "prose",
+      "html": "Cả bộ khung thép nặng hàng tạ lập tức rung lên bần bật! Một tiếng gầm cơ khí trầm đục vang lên từ cụm động cơ thủy lực sau lưng, bóng đèn pha gắn trên trán chiếc mũ giáp bật sáng rực một luồng sáng trắng lạnh lẽo. Chỉ một tích tắc sau, chốt áp suất bật mở với tiếng xả khí nén sắc gọn—toàn bộ phần lưng của bộ giáp <strong>T-45</strong> tự động tách đôi ra hai bên, để lộ khoang khung xương cơ khí sẵn sàng đón người điều khiển."
+    },
+    {
+      "type": "prose",
+      "html": "Bên dưới tầng nhà, tiếng súng cùng tiếng cười khoái trá của lũ Raider đang ngày càng tiến sát phòng cố thủ của những người dân thường."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy xoay người lại, ánh mắt nhìn thẳng vào cô quân y nhỏ con nhất trong đội—người mà đôi mắt vẫn đang ánh lên ngọn lửa giận dữ lạnh lẽo chưa hề tắt kể từ ngoài quảng trường. Ngài hất cằm về phía khoang giáp đang mở toang sáng đèn:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Colphne. Lên giáp đi. Đám cặn bã dưới kia giao cho cô dọn sạch đấy.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Khóe môi Colphne lúc này mới từ từ nhếch lên—không phải nụ cười ngọt ngào giả tạo, cũng chẳng phải nụ cười vô tư, mà là một nụ cười sắc lạnh đầy mãn nguyện đến rợn sống lưng."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cảm ơn Chỉ huy~ Em sẽ &#x27;khám bệnh&#x27; cho từng tên một thật chu đáo luôn!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Không chút do dự, Colphne bước thẳng vào trong bộ khung thép khổng lồ. Ngay khi cô đặt chân vào bàn đạp và nắm lấy hai tay điều khiển, toàn bộ các tấm giáp ngực, lưng và vai lập tức gập lại <strong>RẦM</strong> một tiếng chắc nịch, khóa kín hoàn toàn lấy cơ thể nhỏ nhắn của cô quân y."
+    },
+    {
+      "type": "prose",
+      "html": "Đứng sừng sững giữa ánh nắng chiều rực đỏ trên nóc bảo tàng lúc này không còn là cô bé quân y thấp lùn suýt trượt chân nhảy nhà thờ vài phút trước nữa—mà là một <strong>gã khổng lồ sắt thép cao hơn hai mét</strong>, từng bước chân dậm xuống nền bê tông vang lên những tiếng <strong>THÌNH! THÌNH!</strong> nặng trịch rung chuyển cả mái nhà, tỏa ra một luồng sát khí đặc quánh đến nghẹt thở."
+    },
+    {
+      "type": "prose",
+      "html": "Được cường hóa sức mạnh gấp bội nhờ khung thủy lực chạy lõi nhiệt hạch kết hợp cùng lực cơ khí vốn có của T-Doll, Colphne sải những bước chân nặng nề tiến thẳng tới bên hông chiếc trực thăng rơi. Hai bàn tay bọc thép to lớn nắm chặt lấy thân khẩu pháo xoay nhiều nòng gắn trên giá đỡ."
+    },
+    {
+      "type": "sfx",
+      "html": "RẮC—KENG!!"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ bằng một cú giật mạnh dứt khoát, Colphne <strong>nhổ phăng nguyên khẩu Minigun khổng lồ</strong> ra khỏi giá treo kim loại cong vênh, nhấc bổng cỗ máy hủy diệt nặng gần một tạ ấy lên ngang hông nhẹ tênh như cầm một khẩu tiểu liên. Ngón tay bọc thép khẽ nhấp thử cò điều tốc—sáu nòng súng thép lập tức quay tít một vòng, phát ra tiếng <strong>VÙUUUUUUU</strong> rít lên man rợ vang dội khắp sân thượng."
+    },
+    {
+      "type": "prose",
+      "html": "Groza, Krolik và Chỉ huy lập tức giương súng đứng áp sát ngay phía sau bộ giáp khổng lồ, sẵn sàng tràn xuống yểm trợ phía sau. Còn cục bông <strong>Doro</strong> đứng trên mép tường mái nhà, mắt tím sáng rực đầy ngưỡng mộ trước &quot;bác sĩ phiên bản xe tăng&quot; trước mặt."
+    },
+    {
+      "type": "prose",
+      "html": "Khí thế báo thù dâng trào đến đỉnh điểm, <strong>Colphne</strong> xoay người bước thẳng tới cánh cửa sắt dẫn xuống khu vực cầu thang lộ thiên bên trong đại sảnh tòa bảo tàng—nơi tiếng chửi rủa và tiếng xả đạn của lũ Raider đang vang lên ngay phía dưới bậc thềm."
+    },
+    {
+      "type": "prose",
+      "html": "Không cần mở khóa. Không cần cảnh báo."
+    },
+    {
+      "type": "prose",
+      "html": "Colphne nhấc bổng chiếc ủng thép nặng hàng chục cân lên, <strong>vung chân đạp thẳng một cú trời giáng</strong> vào giữa cánh cửa sắt!"
+    },
+    {
+      "type": "sfx",
+      "html": "RẦMMMMM—KENG!!"
+    },
+    {
+      "type": "prose",
+      "html": "Cả cánh cửa sắt dày cộp bị thổi bay bung cả bản lề, văng lăn lóc xuống giữa cầu thang tạo nên một tiếng động kinh thiên động địa. Toàn bộ đám Raider bên trong đại sảnh đang cười cợt nạp đạn đột ngột khựng lại, ngơ ngác ngước đầu lên phía lối vào sân thượng phủ đầy bụi mù—chỉ kịp nhìn thấy bóng dáng một pho tượng thép khổng lồ lóe sáng đèn mắt trắng xóa đang chĩa thẳng sáu nòng <strong>Minigun</strong> đang quay tít rít gào xuống thẳng đỉnh đầu mình."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Giờ khám bệnh tới rồi, lũ cặn bã!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Giọng Colphne vang lên méo mó, trầm rền qua chiếc loa bộ đàm của mũ giáp sắt—ngay khoảnh khắc ngón tay cô siết chặt lấy cò súng, chính thức khai màn cuộc đồ sát kinh hoàng."
+    },
+    {
+      "type": "cue",
+      "file": "assets/ln/cues/preston_concord.mp3",
+      "kind": "voice",
+      "speaker": "Preston Garvey",
+      "label": "🔊 Giọng Preston Garvey — Dân quân Minutemen",
+      "quote": "\"Hey! Up here on the balcony! Grab that laser musket and help us out!\"",
+      "id": "preston_concord",
+      "exists": true
+    }
+  ]
+}

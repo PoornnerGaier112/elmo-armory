@@ -1,1 +1,528 @@
-{"id":"ch4_ex2c","chapter_num":4,"chapter_code":"VIỄN CHINH EX-2 · CHƯƠNG 4","chapter_title":"🏍️ Mũi Phía Nam (EX-2 · Klukai T-51 & Đội Cơ Giới)","code":"Hồi EX-2C","title":"Tử Thần Trên Cầu Xanh, Vị Bác Sĩ Khẩu Xà & Đường Sang Bờ Nam","is_side_ops":false,"is_ex_branch":true,"ex_branch":"ex2","ex_branch_code":"EX-2","ex_branch_label":"🏍️ Mũi Phía Nam (EX-2 · Klukai T-51 & Đội Cơ Giới)","unlock_after":"ch4_ex2b","location":"Cầu Xanh Bờ Nam ➔ Trạm Đường Sắt Oberland Station","map_node":"oberland_station","accent":"#f59e0b","scene":{"file":"assets/ln/scenes/ch4_ex/ex2_oberland_station.webp","label":"Trạm Đường Sắt Oberland Station","desc":"Tháp tín hiệu gạch bờ Nam sông Charles nhìn ra tuyến đường ray chiến lược (Hồi EX-2C)","gradient":"linear-gradient(135deg, #291c0e 0%, #6e4519 50%, #140d07 100%)","accent":"#f59e0b","id":"ex2_oberland_station","exists":true},"bgm":{"file":"assets/ln/bgm/fo4_wasteland_explore.mp3","label":"The Commonwealth — Tuần Tra Đất Hoang (FO4 OST)","desc":"Nhạc tuần tra khám phá Commonwealth: Red Rocket, Robotics Disposal, Drumlin, Starlight","id":"fo4_wasteland_explore","exists":true},"video":null,"cues":[],"excerpt":"Khói lửa trại khét lẹt, quyện mùi thuốc súng và mùi máu tươi. Sau tảng đá lớn ven đường ray, ngay đầu cầu sắt bờ Bắc sông Charles, ba người ép sát vào khoảng trống chỉ vừa đủ che một th…","word_count":3431,"read_minutes":14,"has_video":false,"has_holotape":false,"has_voice":false,"cast_keys":["balthilde","asteria","klukai","vector","nagant","mosin-nagant","preston","penny_fitzgerald","supervisor_white","supervisor_greene","supervisor_brown","talia_mcgovern","brian_fitzgerald","minutemen_robots","doc_anderson"],"companions":[{"key":"balthilde","name":"Balthilde","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_balthilde","chibi_url":"assets/chibis/doll_balthilde.webp","cue_id":""},{"key":"asteria","name":"Asteria","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_asteria","chibi_url":"assets/chibis/gfl2_asteria.webp","cue_id":""},{"key":"klukai","name":"Klukai","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_klukai","chibi_url":"assets/chibis/gfl2_klukai.webp","cue_id":""},{"key":"vector","name":"Vector","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_vector","chibi_url":"assets/chibis/gfl2_vector.webp","cue_id":""},{"key":"nagant","name":"Nagant","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_nagant","chibi_url":"assets/chibis/gfl2_nagant.webp","cue_id":""},{"key":"mosin-nagant","name":"Mosin-Nagant","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_mosin_nagant","chibi_url":"assets/chibis/gfl2_mosin_nagant.webp","cue_id":""},{"key":"preston","name":"Preston Garvey","role":"Dân quân Minutemen","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/preston.webp","cue_id":"preston_concord","cue_file":"assets/ln/cues/preston_concord.mp3","cue_exists":true},{"key":"penny_fitzgerald","name":"Penny Fitzgerald","role":"Chủ tiệm tạp hóa thị trấn Covenant","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/penny_fitzgerald.webp","cue_id":"penny_fitzgerald_voice","cue_file":"assets/ln/cues/penny_fitzgerald_voice.mp3","cue_exists":true},{"key":"supervisor_white","name":"Supervisor White","role":"Quản lý trưởng nhà kính Graygarden","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/supervisor_white.webp","cue_id":"supervisor_white_voice","cue_file":"assets/ln/cues/supervisor_white_voice.mp3","cue_exists":true},{"key":"supervisor_greene","name":"Supervisor Greene","role":"Quản lý thương mại Graygarden","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/supervisor_greene.webp","cue_id":"supervisor_greene_voice","cue_file":"assets/ln/cues/supervisor_greene_voice.mp3","cue_exists":true},{"key":"supervisor_brown","name":"Supervisor Brown","role":"Quản lý bảo trì nông trại Graygarden","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/supervisor_brown.webp","cue_id":"supervisor_brown_voice","cue_file":"assets/ln/cues/supervisor_brown_voice.mp3","cue_exists":true},{"key":"talia_mcgovern","name":"Talia McGovern","role":"Thợ cơ khí & bảo trì thiết bị Covenant","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/talia_mcgovern.webp","cue_id":"talia_mcgovern_voice","cue_file":"assets/ln/cues/talia_mcgovern_voice.mp3","cue_exists":true},{"key":"brian_fitzgerald","name":"Brian Fitzgerald","role":"Cư dân thị trấn Covenant & chồng Penny Fitzgerald","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/brian_fitzgerald.webp","cue_id":"brian_fitzgerald_voice","cue_file":"assets/ln/cues/brian_fitzgerald_voice.mp3","cue_exists":true},{"key":"minutemen_robots","name":"Đội Robot Xanh Lam Minutemen","role":"3 Mr. Handy tiếp tế + 1 Mr. Gutsy trấn thủ","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/minutemen_robots.webp","cue_id":"minutemen_robots_voice","cue_file":"assets/sfx/robots/mr_handy_1.mp3","cue_exists":true},{"key":"doc_anderson","name":"Doc Anderson","role":"Nữ bác sĩ lang thang Commonwealth","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/doc_anderson.webp","cue_id":"","cue_file":"","cue_exists":false}],"blocks":[{"type":"prose","html":"Khói lửa trại khét lẹt, quyện mùi thuốc súng và mùi máu tươi. Sau tảng đá lớn ven đường ray, ngay đầu cầu sắt bờ Bắc sông Charles, ba người ép sát vào khoảng trống chỉ vừa đủ che một thân người. Người đàn ông trung niên trúng đạn ở đùi nghiến răng dùng hai bàn tay run rẩy bịt chặt vết thương, máu vẫn thấm qua kẽ ngón. Người phụ nữ đi cùng ôm lấy vai anh, run bần bật không dám ngó ra ngoài mép đá."},{"type":"prose","html":"Doc Anderson thì nhìn thẳng ra ngoài. Bà bác sĩ tóc hoa râm đứng chắn trước hai người, áo khoác bụi bặm loang lổ cả vết máu cũ lẫn mới, hai tay giữ khẩu súng lục ngắn vững như cầm một ống tiêm."},{"type":"prose","html":"Bà bóp cò. <em>Tách!</em>"},{"type":"prose","html":"Ổ đạn trống rỗng. Tiếng kim hỏa đập vào khoảng không nghe nhỏ và nhục nhã."},{"type":"prose","html":"Tên cướp vạm vỡ cười khành khạch. Hắn bước vòng qua mép đá, giày giẫm sỏi lạo xạo, hai tay vung cao lưỡi mã tấu sáng lờ mờ ánh lửa trại."},{"type":"dialogue_p","html":"&quot;Hết đạn rồi hả, bà già?&quot; Hắn nghiêng đầu, nhe hàm răng vàng ố. &quot;Tao chặt cái tay cầm súng trước.&quot;"},{"type":"prose","html":"Doc Anderson không lùi. Bà nhìn thẳng mắt hắn, quai hàm bạnh ra trong lúc người phụ nữ sau lưng bật ra một tiếng nấc nghẹn. Lưỡi mã tấu bổ xuống."},{"type":"sfx","html":"BỤP!"},{"type":"prose","html":"Lưỡi thép chưa kịp hạ tới nửa đường, viên đạn 5.56mm đã xuyên thẳng giữa trán tên cướp, phá vỡ sau gáy hắn rồi hất một luồng máu nóng lên vạt áo khoác bà bác sĩ. Thân hình vạm vỡ đứng trân thêm một thoáng như chưa hiểu chuyện gì, rồi đổ sập xuống bãi sỏi; lưỡi mã tấu rơi theo kêu <em>keng</em> rát tai."},{"type":"prose","html":"Doc Anderson đứng yên. Một giọt máu chảy từ cằm bà xuống cổ áo, và bà không đưa tay lau."},{"type":"prose","html":"Tiếng súng trường khô sắc từ rất xa mới vọng tới, dội qua các trụ cầu bê-tông, va vào vách đá rồi vang ngược từ ba hướng. Bốn tên cướp còn lại quay nhìn quanh, chẳng tên nào biết đạn bay từ đâu tới."},{"type":"dialogue_p","html":"&quot;Ai vậy...?&quot; người phụ nữ thì thào."},{"type":"dialogue_p","html":"&quot;Im,&quot; Doc Anderson nói rất khẽ, không ngoái lại, mắt vẫn dán vào bãi cỏ như đang đếm."},{"type":"prose","html":"Một phát đạn nữa xé ngang bụi rậm. Tên đứng gần nhất vỡ toác thái dương, gục sấp xuống cỏ như con rối bị cắt dây trước khi âm thanh tiếng nổ kịp dội tới chân cầu. Lúc này sự hoảng loạn mới bùng nổ. Một tên gào lên chửi thề, kẻ khác vứt luôn khẩu súng ống nước chạy bạt mạng về phía đầu cầu sắt; cả ba tên còn lại bỏ sạch kế hoạch, giẫm lên nhau mà băng qua cả đống lửa trại. Hai tiếng đạn vang nối đuôi nhau giữa đám khói mỏng: tên thứ ba ngã dúi xuống bãi cỏ cháy với một lỗ đạn đỏ lòm sau ót, tên thứ tư vừa vấp thanh ray đầu cầu liền đổ sập bất động."},{"type":"prose","html":"Chỉ còn tên cuối cùng. Hắn thở hồng hộc, chạy thoát ra khoảng trống thoáng đãng sát đầu cầu sắt, nơi lúc nãy bị tán cây và vách đá che khuất. Trước khi nhảy xuống gầm cầu, hắn ngoái đầu nhìn ngược lên phía Đông Bắc."},{"type":"prose","html":"Cách hơn hai trăm mét, nhịp cầu vượt cao tốc sơn xanh vắt cao hơn hai chục thước như xương sườn một con thú, và trên mép bê-tông vỡ có một khối thép xanh ô-liu đang quỳ một gối. Hắn chết sững. Bộ Power Armor T-51 ấy quỳ bình thản, tì khẩu súng trường thông thường lên vai bắn từng phát một mà chẳng cần giá đỡ hay ống ngắm tầm xa, chỉ có bàn tay thép cùng tấm kính cong hướng thẳng xuống mặt hắn."},{"type":"prose","html":"Một chớp lửa nhỏ lóe lên trên tầng cao. <em>BỤP!</em> Tên cướp thứ năm vỡ toác hộp sọ, đổ sập xuống giữa hai thanh ray im bặt."},{"type":"prose","html":"Đầu cầu sắt lặng ngắt. Khói trại vẫn cuộn lên, còn dưới gầm cầu nước sông Charles chảy đục và chậm, vỗ vào trụ đá từng tiếng khẽ. Hơn nửa phút trôi qua, dài như cả buổi chiều. Ba người sau tảng đá ôm lấy nhau, không dám thở mạnh, chẳng hiểu phép màu hay ác quỷ nào vừa ghé qua; người đàn ông thôi rên, còn người phụ nữ cắn chặt môi tới bật máu."},{"type":"prose","html":"Rồi từ phía trên nhịp cầu vượt cong nối từ nhánh Đông vòng tới ngay trên đỉnh đầu họ vang xuống tiếng bước chân chạy dồn dập."},{"type":"sfx","html":"THÌNH… THỊCH… THÌNH… THỊCH…"},{"type":"prose","html":"Nửa tấn thép nện nặng trịch trên mặt nhựa cao tốc, mỗi bước làm bụi rơi lả tả từ các thanh dầm xuống vai áo họ. Tiếng bước dừng phắt lại. Ba người chậm rãi ngẩng cổ lên. Đứng ngay mép bê-tông đứt gãy treo lơ lửng phía trên hơn hai chục thước là pho tượng chiến binh thép xanh ô-liu với ánh chiều ngả cam in viền mỏng quanh cầu vai bo tròn. Không một lời cảnh báo hay ngập ngừng, nó bước thẳng ra khoảng không."},{"type":"sfx","html":"RẦM!!"},{"type":"prose","html":"Nửa tấn thép nện xuống nền sỏi ngay trước mũi giày họ. Mặt đất nứt thành mạng nhện, bụi đá vọt lên mù mịt, còn cơn chấn động truyền ngược lên triền đồi làm rung khẽ cả dãy mái kính Graygarden."},{"type":"divider","html":""},{"type":"prose","html":"Khói bụi lắng xuống chậm rãi. Bộ giáp T-51 đứng thẳng dậy từng khớp một, ống thủy lực xả hơi kêu <em>xì</em> trầm đục, tấm kính cong che kín mặt bên trong. Nó quay sang đống lửa trại đang bốc khói sát đầu cầu rồi nhìn xuống ba người sau tảng đá."},{"type":"prose","html":"Một giọng nữ lạnh băng vang qua loa lọc âm của chiếc mũ, bề trên và mệt mỏi như người đã nhắc câu này quá nhiều lần:"},{"type":"dialogue_p","html":"&quot;Đốt lửa trại ngay sát mũi bọn cướp rồi ngồi chờ chết à? Băng bó xong thì biến khỏi trục đường chính đi.&quot;"},{"type":"prose","html":"Doc Anderson chẳng sợ. Tay bà vẫn dính máu tên cướp vừa chết, nhưng bà nhìn bộ giáp thép tiền chiến như nhìn một con bò bướng. Nghe giọng hống hách ấy cùng lớp giáp quen thuộc, bà kết luận ngay đây là lính Brotherhood of Steel từ mạn Cambridge mò ra. Đôi mắt sắc sảo của bà nheo lại, gắt ngược không chút nể nang:"},{"type":"dialogue_p","html":"&quot;Nếu cô mặc đống sắt đó tới đây để đòi tịch thu hộp thuốc hay lên lớp đạo đức thì cút cho rảnh. Tôi không mượn Brotherhood of Steel ban ơn!&quot;"},{"type":"prose","html":"Bà chẳng chờ câu trả lời. Doc Anderson nhét khẩu súng lục rỗng vào bao, cúi xuống gom vội cuộn băng bẩn với túi y tế, định lôi bệnh nhân chuồn thẳng cho khuất mắt. Tay bà rất nhanh, hơi thở nặng nhọc."},{"type":"prose","html":"Khối thép không tiến thêm bước nào mà chỉ nghiêng mũ giáp, giọng qua loa càng gắt hơn: &quot;Tôi không quan tâm bà nghĩ tôi là ai. Tôi chỉ không muốn xác người nằm thối rữa trên tuyến tiếp tế.&quot;"},{"type":"prose","html":"Người phụ nữ ôm người đàn ông cố nâng anh dậy. Anh hít một hơi rít qua kẽ răng khi vết thương ở đùi lại rỉ máu, thấm ướt sũng lớp gạc tạm. Đúng lúc đó, tiếng ủng chạy dồn dập đổ xuống từ triền dốc Graygarden. Bốn bóng người cắt qua bụi rậm, tới đúng tọa độ Zener vừa được gửi về: Mosin-Nagant, Asteria, Balthilde và Vector."},{"type":"prose","html":"Mosin-Nagant hạ nòng súng trường xuống, bước vào khoảng giữa bộ giáp T-51 và bà bác sĩ với hai bàn tay để mở, giọng trầm ấm:"},{"type":"dialogue_p","html":"&quot;Bình tĩnh nào, thưa bác sĩ. Chúng tôi không phải Brotherhood of Steel. Chúng tôi là lính đánh thuê độc lập đi cùng mạng lưới Minutemen trên đồi.&quot;"},{"type":"prose","html":"Doc Anderson vẫn cau có, kéo mạnh quai túi lên vai. &quot;Độc lập hay cái quái gì cũng mặc. Đừng chắn đường bệnh nhân của tôi.&quot;"},{"type":"dialogue_p","html":"&quot;Anh ta sẽ mất máu chết trước khi đi nổi nửa dặm,&quot; Mosin-Nagant nói, không nâng giọng, chỉ xuống vệt đỏ loang trên ống quần người đàn ông. &quot;Tiếng súng vừa rồi sớm muộn cũng kéo thêm cướp bên kia sông sang. Ngay trên dốc có trạm nhà kính, có nước sạch, bàn gỗ và tường rào bảo vệ.&quot;"},{"type":"prose","html":"Asteria đã tới mép đường ray kiểm tra xác tên cướp cầm mã tấu, còn Vector lặng lẽ đứng chắn hướng đầu cầu sắt phía Nam để đề phòng viện binh. Bà bác sĩ im lặng nhìn sắc mặt tái nhợt cùng lớp mồ hôi đọng trên trán bệnh nhân, rồi liếc qua năm cái xác cướp nằm la liệt trên sỏi và lưỡi mã tấu cũ nằm trong vũng máu."},{"type":"prose","html":"Bà tặc lưỡi cộc lốc, mắng đổng cả vùng đất: &quot;Cái nơi chó ăn đá gà ăn sỏi này, chẳng có lấy một góc yên ổn để khâu vết thương cho ra hồn! Muốn giúp thì phụ khiêng cậu ta lên dốc, đừng đứng nhìn!&quot;"},{"type":"prose","html":"Mosin-Nagant mỉm cười nhẹ. Bà bác sĩ luồn vai dưới nách người đàn ông xốc anh dậy, Mosin-Nagant đỡ phía bên kia, còn Vector lặng lẽ đưa người phụ nữ ra khỏi lối đá rồi hỗ trợ giữ phần chân bị thương. Họ dìu bệnh nhân ngược lên sườn đồi Graygarden. Phía sau, khối thép T-51 đứng yên một lúc giữa mùi khói tàn, nhìn theo tấm lưng áo khoác bụi bặm của bà bác sĩ mà chẳng nói thêm lời nào."},{"type":"divider","html":""},{"type":"prose","html":"Lên tới sân Graygarden, tiền đồn nông nghiệp đã đứng vững chãi như vốn có từ lâu: tường gỗ kẹp lốp xe bao quanh dải luống ngoài trời, chòi canh tôn dựng cao với lá cờ xanh lam Minutemen phấp phới, quầy tạp hóa mái bạt xanh của Greene bày sẵn mấy sọt rau cạnh trạm bơm nước sạch của White ở vách Tây, còn dưới mái hiên bên gian kho gỗ của Brown là chiếc bàn gỗ dài nằm yên trong bóng râm. Không ai chạm vào chiếc Bàn Đỏ đặt sát vách tôn."},{"type":"prose","html":"Balthilde là người đầu tiên lao tới bộ giáp T-51. Cô xách cây cờ-lê to đùng, vừa bước tới vừa gõ <em>cộp cộp</em> vào khớp gối thép như thầy thuốc gõ đầu gối bệnh nhân."},{"type":"dialogue_p","html":"&quot;Hai chục thước! Hai chục thước đấy, 416!&quot; Cô gắt ầm lên bằng giọng thợ máy khàn đặc. &quot;Tôi chưa kịp tra dầu giảm chấn vào hai khớp gối này mà cô dám nhảy thẳng xuống nền sỏi à? Hỏng ty thủy lực thì lấy đâu ra phụ tùng thay?!&quot;"},{"type":"prose","html":"Klukai kéo chốt lưng, <em>xì!</em> một làn hơi nén trắng mỏng bật lên. Cô bước ra khỏi khoang giáp, chỉnh dây khẩu HK416, phủi bụi xám trên vai áo mà chẳng cãi lại hay nhìn Balthilde lấy một cái, rồi sải bước thẳng về hướng trụ cầu vượt phía Đông nơi chiếc Speed Star đang giấu. Lần này cô quyết không rời xe thêm một phút nào nữa."},{"type":"prose","html":"Asteria tựa cột chòi canh, nói với theo: &quot;Nhớ tắt máy khi lượn gần bờ sông đấy, 416. Vừa nãy cô nhảy cái rầm xuống suýt bị bà bác sĩ vác dao mổ đuổi đánh cả đội rồi.&quot;"},{"type":"prose","html":"Klukai hừ một tiếng qua vai rồi khuất sau rặng cây."},{"type":"prose","html":"Trên chiếc bàn gỗ dài dưới mái hiên, Doc Anderson đã bắt tay vào việc. Bà hứng ca nước trong vắt từ trạm bơm mới của White, rửa sạch bùn đất quanh vết thương rồi dùng nhíp gắp từng mảnh chì méo mó ra khỏi bắp đùi bệnh nhân, bàn tay vững như đã làm việc này cả vạn lần. Người đàn ông cắn chặt mảnh vải giữa hai hàm răng, không rên tiếng nào."},{"type":"prose","html":"Supervisor White bay tới sát vai bà, càng trắng vẫy vẫy. &quot;Ôi, dahling~, một ca phẫu thuật dã chiến ngay giữa vườn thủy canh! Thật là...&quot;"},{"type":"dialogue_p","html":"&quot;Lùi ra,&quot; bà bác sĩ gắt, không ngẩng đầu. &quot;Lùi ra, cái hộp biết bay kia, kẻo gió thổi bụi rớt thẳng vào vết khâu của tôi!&quot;"},{"type":"prose","html":"White lùi ra tận mép tường kính thật. Ba mắt kính của White chớp ngượng nghịu rồi lượn sang quầy tạp hóa của Greene."},{"type":"prose","html":"Người phụ nữ đứng nép bên mép bàn, hai tay siết chặt, ánh mắt dừng mãi trên lá cờ xanh lam in hai khẩu súng hỏa mai chéo trên đỉnh chòi canh."},{"type":"dialogue_p","html":"&quot;Vợ chồng nhà Fitzgerald, bà Penny với ông Brian,&quot; cô ngập ngừng, giọng khàn đi. &quot;Và cô Talia McGovern. Họ còn ổn chứ?&quot;"},{"type":"prose","html":"Mosin-Nagant đặt khẩu súng trường xuống mép bàn, nhìn thẳng vào cô. &quot;Tất cả đều an toàn. Họ đang dựng nhà và mở quầy buôn bán ở Starlight Drive-In phía Bắc.&quot;"},{"type":"prose","html":"Người phụ nữ nhắm mắt, thở ra một hơi dài rồi bật cười méo xệch. &quot;Bọn tôi là dân Covenant,&quot; cô nói khẽ, giọng cay đắng. &quot;Hôm trước bướng bỉnh không chịu theo ông Preston, cứ đinh ninh đi về Nam tìm căn hầm trú ẩn lớn thì sẽ sống yên thân hơn.&quot;"},{"type":"dialogue_p","html":"&quot;Tới tận cửa thép Vault 81, đám gác mặc đồ xanh chỉ hé khe kính nhìn bọn tôi như nhìn rác,&quot; người đàn ông trên bàn tiếp lời qua hàm răng nghiến chặt. &quot;Họ đòi đủ ba lõi Fusion Core làm phí vào cửa. Tay trắng, bọn tôi đành quay ngược lên Bắc lần theo sóng radio Minutemen trưa nay, vừa tới đầu cầu thì đụng ổ cướp.&quot;"},{"type":"prose","html":"Bên bàn gỗ, Doc Anderson chỉ còn hai mũi chỉ cuối. Bà liếc xuống chiếc túi da y tế gần cạn sạch bông băng và nửa chai cồn đục, thở dài cộc lốc. &quot;Tôi hành nghề lang thang quanh vùng này, gặp ai rách da thì khâu. Trưa nay nghe đài phía Bắc nói đang gom người tị nạn giữa mùa dịch và cướp bóc, tôi mới ngược đường lên xem có chỗ nào tử tế không.&quot;"},{"type":"prose","html":"Mosin-Nagant mở ba lô, lấy ra một bọc băng gạc vô trùng cùng bốn ống thuốc cầm máu đặt ngay ngắn lên bàn rồi nhìn thẳng vào mắt bà bác sĩ:"},{"type":"dialogue_p","html":"&quot;Starlight Drive-In có tường thép, có nước sạch và lính gác. Chúng tôi vừa dựng xong một gian trạm xá nhưng đang thiếu một người thầy thuốc thật sự. Mời bác sĩ về đó.&quot;"},{"type":"prose","html":"Doc Anderson nheo mắt nhìn Mosin-Nagant, ngón tay vẫn giữ nguyên mũi kim chỉ trên mép băng. &quot;Trên đó có đủ nước sạch với tường chắn thật không, hay lại là cái ổ cướp treo cờ giả?&quot;"},{"type":"dialogue_p","html":"&quot;Tường thép kín bốn mặt, máy lọc chạy suốt ngày đêm và hai chục dân tị nạn đã dựng lán bên trong,&quot; Mosin-Nagant đáp bình thản. &quot;Bà cứ lên tận nơi xem, không vừa mắt thì sáng hôm sau quay gót đi cũng chẳng ai cản.&quot;"},{"type":"prose","html":"Doc Anderson nhìn bọc băng vô trùng sạch sẽ trên bàn, liếc sang hai bệnh nhân vừa thoát chết rồi gật đầu dứt khoát. &quot;Nghe được đấy. Đỡ phải ngủ bụi với cái túi bông băng rỗng ruột này. Đợi tôi khâu nốt mũi cuối, kiểm tra lại băng cho cậu ta rồi tôi theo người của cô lên đó.&quot;"},{"type":"prose","html":"Chưa đầy mười phút sau, mũi khâu cuối đã băng kín và người đàn ông đã chống được gậy gỗ đi chậm cùng vợ. Ngoài cổng nhà kính, con Mr. Handy Xanh Lam viền Trắng #3 bay nhích lên trước, hai ngăn hộc thép ốp bên sườn đóng chặt với sáu thùng Mutfruit và Tato tươi."},{"type":"dialogue_p","html":"&quot;Hoàn tất kiểm tải,&quot; nó báo bằng giọng máy móc đều đều. &quot;Đã xác nhận lộ trình tuyến Starlight Drive-In. Ôi, lại quay về chuỗi công việc nhàm chán thường ngày.&quot;"},{"type":"prose","html":"Con robot lơ lửng dẫn đầu làm hộ tống, đưa Doc Anderson và hai cư dân Covenant men ngược lên trục đường ray phía Tây hướng về Starlight."},{"type":"divider","html":""},{"type":"prose","html":"Chờ bóng đoàn người cùng con robot khuất sau triền đồi phía Bắc, bốn cô gái chuẩn bị cho chặng tiếp theo đã chốt từ lúc xuất quân: vượt sông Charles sang bờ Nam mở đầu cầu liên minh tại ga Oberland Station, vừa khơi thông lối tốt nhất về Diamond City, vừa kiểm tra sào huyệt bọn cướp bên kia sông."},{"type":"prose","html":"Balthilde kiểm tra xong khớp gối và bơm thêm mỡ giảm chấn từ túi đồ nghề. Cô gõ cờ-lê ba tiếng vào mắt cá chân bộ giáp, gật đầu hài lòng rồi tháo chiếc túi vải nặng trịch bên hông đặt xuống đất trước khi bước vào khoang lái bộ Power Armor T-51 xanh ô-liu. Nắp lưng sập lại kêu <em>kịch!</em> chắc nịch. Cô giơ hai nắm đấm thép to đùng gõ vào nhau kêu <em>cốp</em>, giọng hào hứng vang qua loa lọc âm:"},{"type":"dialogue_p","html":"&quot;Thứ này mới gọi là giáp chứ! Đấm vỡ cửa thép cũng chẳng trầy tay!&quot;"},{"type":"prose","html":"Từ rặng cây phía Đông vang lên tiếng ống xả trầm thấp. Chiếc Speed Star đen nhám lăn ra mép đường đất rồi hạ tua cầm chừng, tám ống phóng tên lửa tự chế gắn hai bên yếm xe ánh lên dưới nắng chiều ngả cam như hàng răng thép. Balthilde dùng tay phải nhấc chiếc túi đồ nghề ném nhẹ qua mép đường: &quot;Cầm hộ túi cờ-lê này sang bên kia sông đi, 416. Chui vào bộ giáp này tôi không đeo ngang hông được.&quot; Klukai bắt lấy bằng một tay, liếc cô thợ máy một cái sắc lẻm rồi vẫn lẳng lặng chằng chặt chiếc túi lên giá sau yên."},{"type":"prose","html":"Cô nhìn bộ giáp T-51 một lúc rồi liếc sang cây cầu sắt. Trên kênh Zener, Klukai nhắn bằng giọng khô và phẳng: &quot;<em>Cầu đường sắt toàn tà vẹt mục, tôi không phá trục xe trên đó. Tôi sang cầu đường nhựa phía Đông vòng bờ Nam, quét trước mặt ngoài nhà máy bia rồi gặp nhau trước tháp ga.</em>&quot;"},{"type":"prose","html":"Không chờ ai gật đầu, cô quay mũi Speed Star rẽ sang con đường nhựa phía Đông, vút qua cây cầu xe cơ giới bắc ngang sông Charles cho tới khi tiếng động cơ nhỏ dần sau những trụ bê-tông lớn. Ôm cua cắt vòng sang bờ Nam, Klukai nhìn xa qua kẽ cây khô bên trái, thoáng thấy những ống khói gạch cũ của Beantown Brewery đang nhả khói mỏng phía sau tuyến bao cát chắn ngang đầu đường đất. Cô giữ nguyên tốc độ, vòng rộng sang hướng Tây không đánh động ổ cướp."},{"type":"prose","html":"Trên trục đường sắt, Balthilde trong bộ T-51 đi đầu mở đường, dẫn Mosin-Nagant, Asteria và Vector băng qua cây cầu sắt dài bắc ngang mặt nước sông Charles đục ngầu. Tà vẹt cũ kêu răng rắc dưới sức nặng nửa tấn thép, còn nước sông bên dưới chảy chậm, nâu đục, kéo theo bọt cặn từ thượng nguồn. Giữa nhịp cầu có đống khung sắt vụn cùng chiếc thùng phuy cũ bị kéo ra chắn ngang lối bộ. Balthilde không giảm bước; cô nghiêng cầu vai thép bo tròn húc mạnh một cú, gạt phăng đống rác sắt qua mép cầu rơi xuống mặt sông kêu <em>tủm</em> chìm nghỉm, mở thông lối đi êm ru."},{"type":"prose","html":"Balthilde tiếp tục dẫn đầu. Mosin-Nagant bước theo ngay sau, súng trường hạ thấp, mắt quét dọc bờ Nam; Asteria giữ khoảng cách phía sau ngắm qua vai đồng đội; còn Vector khóa đuôi lặng lẽ như cái bóng với tay đặt hờ trên báng súng."},{"type":"prose","html":"Rời đầu cầu sắt bờ Nam chừng một trăm bước, tiếng ống xả trầm đục vang lên từ nhánh đường đất bên trái khi chiếc Speed Star rẽ ra nhập đội hình chuẩn xác như hẹn giờ. Klukai giảm ga chạy song song bên sườn trái."},{"type":"prose","html":"Cả năm người lên tới một triền đồi cỏ cháy. Phía trước, kẹp sát bên đường ray giữa sườn đất cằn, là Oberland Station: một tháp tín hiệu đường sắt cũ xây bằng gạch nâu bạc màu có mái ngói sụp hẳn một góc, quanh chân tháp chỉ lưa thưa vài luống Tato cằn cỗi rũ xuống như người ốm sau hàng rào gỗ thấp vá víu bằng dây thép."},{"type":"prose","html":"Tiếng bước chân nửa tấn thép của bộ Power Armor T-51 hòa cùng tiếng máy mô-tô đen nhám vừa vang tới chân đồi, hai bóng người phụ nữ trẻ gầy gò mang nhiều nét giống nhau bật dậy ngay từ sau gốc tháp gạch. Hai khẩu súng ống nước tự chế giơ thẳng lên chĩa vào mặt đội hình."}]}
+{
+  "id": "ch4_ex2c",
+  "chapter_num": 4,
+  "chapter_code": "VIỄN CHINH EX-2 · CHƯƠNG 4",
+  "chapter_title": "🏍️ Mũi Phía Nam (EX-2 · Klukai T-51 & Đội Cơ Giới)",
+  "code": "Hồi EX-2C",
+  "title": "Tử Thần Trên Cầu Xanh, Vị Bác Sĩ Khẩu Xà & Đường Sang Bờ Nam",
+  "is_side_ops": false,
+  "is_ex_branch": true,
+  "ex_branch": "ex2",
+  "ex_branch_code": "EX-2",
+  "ex_branch_label": "🏍️ Mũi Phía Nam (EX-2 · Klukai T-51 & Đội Cơ Giới)",
+  "unlock_after": "ch4_ex2b",
+  "location": "Cầu Xanh Bờ Nam ➔ Trạm Đường Sắt Oberland Station",
+  "map_node": "oberland_station",
+  "accent": "#f59e0b",
+  "scene": {
+    "file": "assets/ln/scenes/ch4_ex/ex2_oberland_station.webp",
+    "label": "Trạm Đường Sắt Oberland Station",
+    "desc": "Tháp tín hiệu gạch bờ Nam sông Charles nhìn ra tuyến đường ray chiến lược (Hồi EX-2C)",
+    "gradient": "linear-gradient(135deg, #291c0e 0%, #6e4519 50%, #140d07 100%)",
+    "accent": "#f59e0b",
+    "id": "ex2_oberland_station",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/fo4_wasteland_explore.mp3",
+    "label": "The Commonwealth — Tuần Tra Đất Hoang (FO4 OST)",
+    "desc": "Nhạc tuần tra khám phá Commonwealth: Red Rocket, Robotics Disposal, Drumlin, Starlight",
+    "id": "fo4_wasteland_explore",
+    "exists": true
+  },
+  "video": null,
+  "cues": [],
+  "excerpt": "Khói lửa trại khét lẹt, quyện mùi thuốc súng và mùi máu tươi. Sau tảng đá lớn ven đường ray, ngay đầu cầu sắt bờ Bắc sông Charles, ba người ép sát vào khoảng trống chỉ vừa đủ che một th…",
+  "word_count": 3431,
+  "read_minutes": 14,
+  "has_video": false,
+  "has_holotape": false,
+  "has_voice": false,
+  "cast_keys": [
+    "balthilde",
+    "asteria",
+    "klukai",
+    "vector",
+    "nagant",
+    "mosin-nagant",
+    "preston",
+    "penny_fitzgerald",
+    "supervisor_white",
+    "supervisor_greene",
+    "supervisor_brown",
+    "talia_mcgovern",
+    "brian_fitzgerald",
+    "minutemen_robots",
+    "doc_anderson"
+  ],
+  "companions": [
+    {
+      "key": "balthilde",
+      "name": "Balthilde",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_balthilde",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "asteria",
+      "name": "Asteria",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_asteria",
+      "chibi_url": "assets/chibis/gfl2_asteria.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "klukai",
+      "name": "Klukai",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_klukai",
+      "chibi_url": "assets/chibis/gfl2_klukai.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "vector",
+      "name": "Vector",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_vector",
+      "chibi_url": "assets/chibis/gfl2_vector.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "nagant",
+      "name": "Nagant",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_nagant",
+      "chibi_url": "assets/chibis/gfl2_nagant.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mosin-nagant",
+      "name": "Mosin-Nagant",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_mosin_nagant",
+      "chibi_url": "assets/chibis/gfl2_mosin_nagant.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "preston",
+      "name": "Preston Garvey",
+      "role": "Dân quân Minutemen",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/preston.webp",
+      "cue_id": "preston_concord",
+      "cue_file": "assets/ln/cues/preston_concord.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "penny_fitzgerald",
+      "name": "Penny Fitzgerald",
+      "role": "Chủ tiệm tạp hóa thị trấn Covenant",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/penny_fitzgerald.webp",
+      "cue_id": "penny_fitzgerald_voice",
+      "cue_file": "assets/ln/cues/penny_fitzgerald_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "supervisor_white",
+      "name": "Supervisor White",
+      "role": "Quản lý trưởng nhà kính Graygarden",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/supervisor_white.webp",
+      "cue_id": "supervisor_white_voice",
+      "cue_file": "assets/ln/cues/supervisor_white_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "supervisor_greene",
+      "name": "Supervisor Greene",
+      "role": "Quản lý thương mại Graygarden",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/supervisor_greene.webp",
+      "cue_id": "supervisor_greene_voice",
+      "cue_file": "assets/ln/cues/supervisor_greene_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "supervisor_brown",
+      "name": "Supervisor Brown",
+      "role": "Quản lý bảo trì nông trại Graygarden",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/supervisor_brown.webp",
+      "cue_id": "supervisor_brown_voice",
+      "cue_file": "assets/ln/cues/supervisor_brown_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "talia_mcgovern",
+      "name": "Talia McGovern",
+      "role": "Thợ cơ khí & bảo trì thiết bị Covenant",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/talia_mcgovern.webp",
+      "cue_id": "talia_mcgovern_voice",
+      "cue_file": "assets/ln/cues/talia_mcgovern_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "brian_fitzgerald",
+      "name": "Brian Fitzgerald",
+      "role": "Cư dân thị trấn Covenant & chồng Penny Fitzgerald",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/brian_fitzgerald.webp",
+      "cue_id": "brian_fitzgerald_voice",
+      "cue_file": "assets/ln/cues/brian_fitzgerald_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "minutemen_robots",
+      "name": "Đội Robot Xanh Lam Minutemen",
+      "role": "3 Mr. Handy tiếp tế + 1 Mr. Gutsy trấn thủ",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/minutemen_robots.webp",
+      "cue_id": "minutemen_robots_voice",
+      "cue_file": "assets/sfx/robots/mr_handy_1.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "doc_anderson",
+      "name": "Doc Anderson",
+      "role": "Nữ bác sĩ lang thang Commonwealth",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/doc_anderson.webp",
+      "cue_id": "",
+      "cue_file": "assets/ln/cues/doc_anderson_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "html": "Khói lửa trại khét lẹt, quyện mùi thuốc súng và mùi máu tươi. Sau tảng đá lớn ven đường ray, ngay đầu cầu sắt bờ Bắc sông Charles, ba người ép sát vào khoảng trống chỉ vừa đủ che một thân người. Người đàn ông trung niên trúng đạn ở đùi nghiến răng dùng hai bàn tay run rẩy bịt chặt vết thương, máu vẫn thấm qua kẽ ngón. Người phụ nữ đi cùng ôm lấy vai anh, run bần bật không dám ngó ra ngoài mép đá."
+    },
+    {
+      "type": "prose",
+      "html": "Doc Anderson thì nhìn thẳng ra ngoài. Bà bác sĩ tóc hoa râm đứng chắn trước hai người, áo khoác bụi bặm loang lổ cả vết máu cũ lẫn mới, hai tay giữ khẩu súng lục ngắn vững như cầm một ống tiêm."
+    },
+    {
+      "type": "prose",
+      "html": "Bà bóp cò. <em>Tách!</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Ổ đạn trống rỗng. Tiếng kim hỏa đập vào khoảng không nghe nhỏ và nhục nhã."
+    },
+    {
+      "type": "prose",
+      "html": "Tên cướp vạm vỡ cười khành khạch. Hắn bước vòng qua mép đá, giày giẫm sỏi lạo xạo, hai tay vung cao lưỡi mã tấu sáng lờ mờ ánh lửa trại."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hết đạn rồi hả, bà già?&quot; Hắn nghiêng đầu, nhe hàm răng vàng ố. &quot;Tao chặt cái tay cầm súng trước.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Doc Anderson không lùi. Bà nhìn thẳng mắt hắn, quai hàm bạnh ra trong lúc người phụ nữ sau lưng bật ra một tiếng nấc nghẹn. Lưỡi mã tấu bổ xuống."
+    },
+    {
+      "type": "sfx",
+      "html": "BỤP!"
+    },
+    {
+      "type": "prose",
+      "html": "Lưỡi thép chưa kịp hạ tới nửa đường, viên đạn 5.56mm đã xuyên thẳng giữa trán tên cướp, phá vỡ sau gáy hắn rồi hất một luồng máu nóng lên vạt áo khoác bà bác sĩ. Thân hình vạm vỡ đứng trân thêm một thoáng như chưa hiểu chuyện gì, rồi đổ sập xuống bãi sỏi; lưỡi mã tấu rơi theo kêu <em>keng</em> rát tai."
+    },
+    {
+      "type": "prose",
+      "html": "Doc Anderson đứng yên. Một giọt máu chảy từ cằm bà xuống cổ áo, và bà không đưa tay lau."
+    },
+    {
+      "type": "prose",
+      "html": "Tiếng súng trường khô sắc từ rất xa mới vọng tới, dội qua các trụ cầu bê-tông, va vào vách đá rồi vang ngược từ ba hướng. Bốn tên cướp còn lại quay nhìn quanh, chẳng tên nào biết đạn bay từ đâu tới."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ai vậy...?&quot; người phụ nữ thì thào."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Im,&quot; Doc Anderson nói rất khẽ, không ngoái lại, mắt vẫn dán vào bãi cỏ như đang đếm."
+    },
+    {
+      "type": "prose",
+      "html": "Một phát đạn nữa xé ngang bụi rậm. Tên đứng gần nhất vỡ toác thái dương, gục sấp xuống cỏ như con rối bị cắt dây trước khi âm thanh tiếng nổ kịp dội tới chân cầu. Lúc này sự hoảng loạn mới bùng nổ. Một tên gào lên chửi thề, kẻ khác vứt luôn khẩu súng ống nước chạy bạt mạng về phía đầu cầu sắt; cả ba tên còn lại bỏ sạch kế hoạch, giẫm lên nhau mà băng qua cả đống lửa trại. Hai tiếng đạn vang nối đuôi nhau giữa đám khói mỏng: tên thứ ba ngã dúi xuống bãi cỏ cháy với một lỗ đạn đỏ lòm sau ót, tên thứ tư vừa vấp thanh ray đầu cầu liền đổ sập bất động."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ còn tên cuối cùng. Hắn thở hồng hộc, chạy thoát ra khoảng trống thoáng đãng sát đầu cầu sắt, nơi lúc nãy bị tán cây và vách đá che khuất. Trước khi nhảy xuống gầm cầu, hắn ngoái đầu nhìn ngược lên phía Đông Bắc."
+    },
+    {
+      "type": "prose",
+      "html": "Cách hơn hai trăm mét, nhịp cầu vượt cao tốc sơn xanh vắt cao hơn hai chục thước như xương sườn một con thú, và trên mép bê-tông vỡ có một khối thép xanh ô-liu đang quỳ một gối. Hắn chết sững. Bộ Power Armor T-51 ấy quỳ bình thản, tì khẩu súng trường thông thường lên vai bắn từng phát một mà chẳng cần giá đỡ hay ống ngắm tầm xa, chỉ có bàn tay thép cùng tấm kính cong hướng thẳng xuống mặt hắn."
+    },
+    {
+      "type": "prose",
+      "html": "Một chớp lửa nhỏ lóe lên trên tầng cao. <em>BỤP!</em> Tên cướp thứ năm vỡ toác hộp sọ, đổ sập xuống giữa hai thanh ray im bặt."
+    },
+    {
+      "type": "prose",
+      "html": "Đầu cầu sắt lặng ngắt. Khói trại vẫn cuộn lên, còn dưới gầm cầu nước sông Charles chảy đục và chậm, vỗ vào trụ đá từng tiếng khẽ. Hơn nửa phút trôi qua, dài như cả buổi chiều. Ba người sau tảng đá ôm lấy nhau, không dám thở mạnh, chẳng hiểu phép màu hay ác quỷ nào vừa ghé qua; người đàn ông thôi rên, còn người phụ nữ cắn chặt môi tới bật máu."
+    },
+    {
+      "type": "prose",
+      "html": "Rồi từ phía trên nhịp cầu vượt cong nối từ nhánh Đông vòng tới ngay trên đỉnh đầu họ vang xuống tiếng bước chân chạy dồn dập."
+    },
+    {
+      "type": "sfx",
+      "html": "THÌNH… THỊCH… THÌNH… THỊCH…"
+    },
+    {
+      "type": "prose",
+      "html": "Nửa tấn thép nện nặng trịch trên mặt nhựa cao tốc, mỗi bước làm bụi rơi lả tả từ các thanh dầm xuống vai áo họ. Tiếng bước dừng phắt lại. Ba người chậm rãi ngẩng cổ lên. Đứng ngay mép bê-tông đứt gãy treo lơ lửng phía trên hơn hai chục thước là pho tượng chiến binh thép xanh ô-liu với ánh chiều ngả cam in viền mỏng quanh cầu vai bo tròn. Không một lời cảnh báo hay ngập ngừng, nó bước thẳng ra khoảng không."
+    },
+    {
+      "type": "sfx",
+      "html": "RẦM!!"
+    },
+    {
+      "type": "prose",
+      "html": "Nửa tấn thép nện xuống nền sỏi ngay trước mũi giày họ. Mặt đất nứt thành mạng nhện, bụi đá vọt lên mù mịt, còn cơn chấn động truyền ngược lên triền đồi làm rung khẽ cả dãy mái kính Graygarden."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Khói bụi lắng xuống chậm rãi. Bộ giáp T-51 đứng thẳng dậy từng khớp một, ống thủy lực xả hơi kêu <em>xì</em> trầm đục, tấm kính cong che kín mặt bên trong. Nó quay sang đống lửa trại đang bốc khói sát đầu cầu rồi nhìn xuống ba người sau tảng đá."
+    },
+    {
+      "type": "prose",
+      "html": "Một giọng nữ lạnh băng vang qua loa lọc âm của chiếc mũ, bề trên và mệt mỏi như người đã nhắc câu này quá nhiều lần:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đốt lửa trại ngay sát mũi bọn cướp rồi ngồi chờ chết à? Băng bó xong thì biến khỏi trục đường chính đi.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Doc Anderson chẳng sợ. Tay bà vẫn dính máu tên cướp vừa chết, nhưng bà nhìn bộ giáp thép tiền chiến như nhìn một con bò bướng. Nghe giọng hống hách ấy cùng lớp giáp quen thuộc, bà kết luận ngay đây là lính Brotherhood of Steel từ mạn Cambridge mò ra. Đôi mắt sắc sảo của bà nheo lại, gắt ngược không chút nể nang:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nếu cô mặc đống sắt đó tới đây để đòi tịch thu hộp thuốc hay lên lớp đạo đức thì cút cho rảnh. Tôi không mượn Brotherhood of Steel ban ơn!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Bà chẳng chờ câu trả lời. Doc Anderson nhét khẩu súng lục rỗng vào bao, cúi xuống gom vội cuộn băng bẩn với túi y tế, định lôi bệnh nhân chuồn thẳng cho khuất mắt. Tay bà rất nhanh, hơi thở nặng nhọc."
+    },
+    {
+      "type": "prose",
+      "html": "Khối thép không tiến thêm bước nào mà chỉ nghiêng mũ giáp, giọng qua loa càng gắt hơn: &quot;Tôi không quan tâm bà nghĩ tôi là ai. Tôi chỉ không muốn xác người nằm thối rữa trên tuyến tiếp tế.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Người phụ nữ ôm người đàn ông cố nâng anh dậy. Anh hít một hơi rít qua kẽ răng khi vết thương ở đùi lại rỉ máu, thấm ướt sũng lớp gạc tạm. Đúng lúc đó, tiếng ủng chạy dồn dập đổ xuống từ triền dốc Graygarden. Bốn bóng người cắt qua bụi rậm, tới đúng tọa độ Zener vừa được gửi về: Mosin-Nagant, Asteria, Balthilde và Vector."
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant hạ nòng súng trường xuống, bước vào khoảng giữa bộ giáp T-51 và bà bác sĩ với hai bàn tay để mở, giọng trầm ấm:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Bình tĩnh nào, thưa bác sĩ. Chúng tôi không phải Brotherhood of Steel. Chúng tôi là lính đánh thuê độc lập đi cùng mạng lưới Minutemen trên đồi.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Doc Anderson vẫn cau có, kéo mạnh quai túi lên vai. &quot;Độc lập hay cái quái gì cũng mặc. Đừng chắn đường bệnh nhân của tôi.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Anh ta sẽ mất máu chết trước khi đi nổi nửa dặm,&quot; Mosin-Nagant nói, không nâng giọng, chỉ xuống vệt đỏ loang trên ống quần người đàn ông. &quot;Tiếng súng vừa rồi sớm muộn cũng kéo thêm cướp bên kia sông sang. Ngay trên dốc có trạm nhà kính, có nước sạch, bàn gỗ và tường rào bảo vệ.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Asteria đã tới mép đường ray kiểm tra xác tên cướp cầm mã tấu, còn Vector lặng lẽ đứng chắn hướng đầu cầu sắt phía Nam để đề phòng viện binh. Bà bác sĩ im lặng nhìn sắc mặt tái nhợt cùng lớp mồ hôi đọng trên trán bệnh nhân, rồi liếc qua năm cái xác cướp nằm la liệt trên sỏi và lưỡi mã tấu cũ nằm trong vũng máu."
+    },
+    {
+      "type": "prose",
+      "html": "Bà tặc lưỡi cộc lốc, mắng đổng cả vùng đất: &quot;Cái nơi chó ăn đá gà ăn sỏi này, chẳng có lấy một góc yên ổn để khâu vết thương cho ra hồn! Muốn giúp thì phụ khiêng cậu ta lên dốc, đừng đứng nhìn!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant mỉm cười nhẹ. Bà bác sĩ luồn vai dưới nách người đàn ông xốc anh dậy, Mosin-Nagant đỡ phía bên kia, còn Vector lặng lẽ đưa người phụ nữ ra khỏi lối đá rồi hỗ trợ giữ phần chân bị thương. Họ dìu bệnh nhân ngược lên sườn đồi Graygarden. Phía sau, khối thép T-51 đứng yên một lúc giữa mùi khói tàn, nhìn theo tấm lưng áo khoác bụi bặm của bà bác sĩ mà chẳng nói thêm lời nào."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Lên tới sân Graygarden, tiền đồn nông nghiệp đã đứng vững chãi như vốn có từ lâu: tường gỗ kẹp lốp xe bao quanh dải luống ngoài trời, chòi canh tôn dựng cao với lá cờ xanh lam Minutemen phấp phới, quầy tạp hóa mái bạt xanh của Greene bày sẵn mấy sọt rau cạnh trạm bơm nước sạch của White ở vách Tây, còn dưới mái hiên bên gian kho gỗ của Brown là chiếc bàn gỗ dài nằm yên trong bóng râm. Không ai chạm vào chiếc Bàn Đỏ đặt sát vách tôn."
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde là người đầu tiên lao tới bộ giáp T-51. Cô xách cây cờ-lê to đùng, vừa bước tới vừa gõ <em>cộp cộp</em> vào khớp gối thép như thầy thuốc gõ đầu gối bệnh nhân."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hai chục thước! Hai chục thước đấy, 416!&quot; Cô gắt ầm lên bằng giọng thợ máy khàn đặc. &quot;Tôi chưa kịp tra dầu giảm chấn vào hai khớp gối này mà cô dám nhảy thẳng xuống nền sỏi à? Hỏng ty thủy lực thì lấy đâu ra phụ tùng thay?!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Klukai kéo chốt lưng, <em>xì!</em> một làn hơi nén trắng mỏng bật lên. Cô bước ra khỏi khoang giáp, chỉnh dây khẩu HK416, phủi bụi xám trên vai áo mà chẳng cãi lại hay nhìn Balthilde lấy một cái, rồi sải bước thẳng về hướng trụ cầu vượt phía Đông nơi chiếc Speed Star đang giấu. Lần này cô quyết không rời xe thêm một phút nào nữa."
+    },
+    {
+      "type": "prose",
+      "html": "Asteria tựa cột chòi canh, nói với theo: &quot;Nhớ tắt máy khi lượn gần bờ sông đấy, 416. Vừa nãy cô nhảy cái rầm xuống suýt bị bà bác sĩ vác dao mổ đuổi đánh cả đội rồi.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Klukai hừ một tiếng qua vai rồi khuất sau rặng cây."
+    },
+    {
+      "type": "prose",
+      "html": "Trên chiếc bàn gỗ dài dưới mái hiên, Doc Anderson đã bắt tay vào việc. Bà hứng ca nước trong vắt từ trạm bơm mới của White, rửa sạch bùn đất quanh vết thương rồi dùng nhíp gắp từng mảnh chì méo mó ra khỏi bắp đùi bệnh nhân, bàn tay vững như đã làm việc này cả vạn lần. Người đàn ông cắn chặt mảnh vải giữa hai hàm răng, không rên tiếng nào."
+    },
+    {
+      "type": "prose",
+      "html": "Supervisor White bay tới sát vai bà, càng trắng vẫy vẫy. &quot;Ôi, dahling~, một ca phẫu thuật dã chiến ngay giữa vườn thủy canh! Thật là...&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Lùi ra,&quot; bà bác sĩ gắt, không ngẩng đầu. &quot;Lùi ra, cái hộp biết bay kia, kẻo gió thổi bụi rớt thẳng vào vết khâu của tôi!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "White lùi ra tận mép tường kính thật. Ba mắt kính của White chớp ngượng nghịu rồi lượn sang quầy tạp hóa của Greene."
+    },
+    {
+      "type": "prose",
+      "html": "Người phụ nữ đứng nép bên mép bàn, hai tay siết chặt, ánh mắt dừng mãi trên lá cờ xanh lam in hai khẩu súng hỏa mai chéo trên đỉnh chòi canh."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Vợ chồng nhà Fitzgerald, bà Penny với ông Brian,&quot; cô ngập ngừng, giọng khàn đi. &quot;Và cô Talia McGovern. Họ còn ổn chứ?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant đặt khẩu súng trường xuống mép bàn, nhìn thẳng vào cô. &quot;Tất cả đều an toàn. Họ đang dựng nhà và mở quầy buôn bán ở Starlight Drive-In phía Bắc.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Người phụ nữ nhắm mắt, thở ra một hơi dài rồi bật cười méo xệch. &quot;Bọn tôi là dân Covenant,&quot; cô nói khẽ, giọng cay đắng. &quot;Hôm trước bướng bỉnh không chịu theo ông Preston, cứ đinh ninh đi về Nam tìm căn hầm trú ẩn lớn thì sẽ sống yên thân hơn.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tới tận cửa thép Vault 81, đám gác mặc đồ xanh chỉ hé khe kính nhìn bọn tôi như nhìn rác,&quot; người đàn ông trên bàn tiếp lời qua hàm răng nghiến chặt. &quot;Họ đòi đủ ba lõi Fusion Core làm phí vào cửa. Tay trắng, bọn tôi đành quay ngược lên Bắc lần theo sóng radio Minutemen trưa nay, vừa tới đầu cầu thì đụng ổ cướp.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Bên bàn gỗ, Doc Anderson chỉ còn hai mũi chỉ cuối. Bà liếc xuống chiếc túi da y tế gần cạn sạch bông băng và nửa chai cồn đục, thở dài cộc lốc. &quot;Tôi hành nghề lang thang quanh vùng này, gặp ai rách da thì khâu. Trưa nay nghe đài phía Bắc nói đang gom người tị nạn giữa mùa dịch và cướp bóc, tôi mới ngược đường lên xem có chỗ nào tử tế không.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant mở ba lô, lấy ra một bọc băng gạc vô trùng cùng bốn ống thuốc cầm máu đặt ngay ngắn lên bàn rồi nhìn thẳng vào mắt bà bác sĩ:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Starlight Drive-In có tường thép, có nước sạch và lính gác. Chúng tôi vừa dựng xong một gian trạm xá nhưng đang thiếu một người thầy thuốc thật sự. Mời bác sĩ về đó.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Doc Anderson nheo mắt nhìn Mosin-Nagant, ngón tay vẫn giữ nguyên mũi kim chỉ trên mép băng. &quot;Trên đó có đủ nước sạch với tường chắn thật không, hay lại là cái ổ cướp treo cờ giả?&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tường thép kín bốn mặt, máy lọc chạy suốt ngày đêm và hai chục dân tị nạn đã dựng lán bên trong,&quot; Mosin-Nagant đáp bình thản. &quot;Bà cứ lên tận nơi xem, không vừa mắt thì sáng hôm sau quay gót đi cũng chẳng ai cản.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Doc Anderson nhìn bọc băng vô trùng sạch sẽ trên bàn, liếc sang hai bệnh nhân vừa thoát chết rồi gật đầu dứt khoát. &quot;Nghe được đấy. Đỡ phải ngủ bụi với cái túi bông băng rỗng ruột này. Đợi tôi khâu nốt mũi cuối, kiểm tra lại băng cho cậu ta rồi tôi theo người của cô lên đó.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chưa đầy mười phút sau, mũi khâu cuối đã băng kín và người đàn ông đã chống được gậy gỗ đi chậm cùng vợ. Ngoài cổng nhà kính, con Mr. Handy Xanh Lam viền Trắng #3 bay nhích lên trước, hai ngăn hộc thép ốp bên sườn đóng chặt với sáu thùng Mutfruit và Tato tươi."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hoàn tất kiểm tải,&quot; nó báo bằng giọng máy móc đều đều. &quot;Đã xác nhận lộ trình tuyến Starlight Drive-In. Ôi, lại quay về chuỗi công việc nhàm chán thường ngày.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Con robot lơ lửng dẫn đầu làm hộ tống, đưa Doc Anderson và hai cư dân Covenant men ngược lên trục đường ray phía Tây hướng về Starlight."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Chờ bóng đoàn người cùng con robot khuất sau triền đồi phía Bắc, bốn cô gái chuẩn bị cho chặng tiếp theo đã chốt từ lúc xuất quân: vượt sông Charles sang bờ Nam mở đầu cầu liên minh tại ga Oberland Station, vừa khơi thông lối tốt nhất về Diamond City, vừa kiểm tra sào huyệt bọn cướp bên kia sông."
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde kiểm tra xong khớp gối và bơm thêm mỡ giảm chấn từ túi đồ nghề. Cô gõ cờ-lê ba tiếng vào mắt cá chân bộ giáp, gật đầu hài lòng rồi tháo chiếc túi vải nặng trịch bên hông đặt xuống đất trước khi bước vào khoang lái bộ Power Armor T-51 xanh ô-liu. Nắp lưng sập lại kêu <em>kịch!</em> chắc nịch. Cô giơ hai nắm đấm thép to đùng gõ vào nhau kêu <em>cốp</em>, giọng hào hứng vang qua loa lọc âm:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thứ này mới gọi là giáp chứ! Đấm vỡ cửa thép cũng chẳng trầy tay!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Từ rặng cây phía Đông vang lên tiếng ống xả trầm thấp. Chiếc Speed Star đen nhám lăn ra mép đường đất rồi hạ tua cầm chừng, tám ống phóng tên lửa tự chế gắn hai bên yếm xe ánh lên dưới nắng chiều ngả cam như hàng răng thép. Balthilde dùng tay phải nhấc chiếc túi đồ nghề ném nhẹ qua mép đường: &quot;Cầm hộ túi cờ-lê này sang bên kia sông đi, 416. Chui vào bộ giáp này tôi không đeo ngang hông được.&quot; Klukai bắt lấy bằng một tay, liếc cô thợ máy một cái sắc lẻm rồi vẫn lẳng lặng chằng chặt chiếc túi lên giá sau yên."
+    },
+    {
+      "type": "prose",
+      "html": "Cô nhìn bộ giáp T-51 một lúc rồi liếc sang cây cầu sắt. Trên kênh Zener, Klukai nhắn bằng giọng khô và phẳng: &quot;<em>Cầu đường sắt toàn tà vẹt mục, tôi không phá trục xe trên đó. Tôi sang cầu đường nhựa phía Đông vòng bờ Nam, quét trước mặt ngoài nhà máy bia rồi gặp nhau trước tháp ga.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Không chờ ai gật đầu, cô quay mũi Speed Star rẽ sang con đường nhựa phía Đông, vút qua cây cầu xe cơ giới bắc ngang sông Charles cho tới khi tiếng động cơ nhỏ dần sau những trụ bê-tông lớn. Ôm cua cắt vòng sang bờ Nam, Klukai nhìn xa qua kẽ cây khô bên trái, thoáng thấy những ống khói gạch cũ của Beantown Brewery đang nhả khói mỏng phía sau tuyến bao cát chắn ngang đầu đường đất. Cô giữ nguyên tốc độ, vòng rộng sang hướng Tây không đánh động ổ cướp."
+    },
+    {
+      "type": "prose",
+      "html": "Trên trục đường sắt, Balthilde trong bộ T-51 đi đầu mở đường, dẫn Mosin-Nagant, Asteria và Vector băng qua cây cầu sắt dài bắc ngang mặt nước sông Charles đục ngầu. Tà vẹt cũ kêu răng rắc dưới sức nặng nửa tấn thép, còn nước sông bên dưới chảy chậm, nâu đục, kéo theo bọt cặn từ thượng nguồn. Giữa nhịp cầu có đống khung sắt vụn cùng chiếc thùng phuy cũ bị kéo ra chắn ngang lối bộ. Balthilde không giảm bước; cô nghiêng cầu vai thép bo tròn húc mạnh một cú, gạt phăng đống rác sắt qua mép cầu rơi xuống mặt sông kêu <em>tủm</em> chìm nghỉm, mở thông lối đi êm ru."
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde tiếp tục dẫn đầu. Mosin-Nagant bước theo ngay sau, súng trường hạ thấp, mắt quét dọc bờ Nam; Asteria giữ khoảng cách phía sau ngắm qua vai đồng đội; còn Vector khóa đuôi lặng lẽ như cái bóng với tay đặt hờ trên báng súng."
+    },
+    {
+      "type": "prose",
+      "html": "Rời đầu cầu sắt bờ Nam chừng một trăm bước, tiếng ống xả trầm đục vang lên từ nhánh đường đất bên trái khi chiếc Speed Star rẽ ra nhập đội hình chuẩn xác như hẹn giờ. Klukai giảm ga chạy song song bên sườn trái."
+    },
+    {
+      "type": "prose",
+      "html": "Cả năm người lên tới một triền đồi cỏ cháy. Phía trước, kẹp sát bên đường ray giữa sườn đất cằn, là Oberland Station: một tháp tín hiệu đường sắt cũ xây bằng gạch nâu bạc màu có mái ngói sụp hẳn một góc, quanh chân tháp chỉ lưa thưa vài luống Tato cằn cỗi rũ xuống như người ốm sau hàng rào gỗ thấp vá víu bằng dây thép."
+    },
+    {
+      "type": "prose",
+      "html": "Tiếng bước chân nửa tấn thép của bộ Power Armor T-51 hòa cùng tiếng máy mô-tô đen nhám vừa vang tới chân đồi, hai bóng người phụ nữ trẻ gầy gò mang nhiều nét giống nhau bật dậy ngay từ sau gốc tháp gạch. Hai khẩu súng ống nước tự chế giơ thẳng lên chĩa vào mặt đội hình."
+    }
+  ]
+}

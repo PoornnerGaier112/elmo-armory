@@ -1,1 +1,413 @@
-{"id":"ch4_ex1c","chapter_num":4,"chapter_code":"VIỄN CHINH EX-1 · CHƯƠNG 4","chapter_title":"🧭 Mũi Đông Bắc (EX-1 · Đội 404 & POL-03)","code":"Hồi EX-1C","title":"Cánh Quạt Trên Nhịp Cầu Gãy, Thung Lũng Cánh Nhôm & Cổng Vòm Hai Trăm Năm","is_side_ops":false,"is_ex_branch":true,"ex_branch":"ex1","ex_branch_code":"EX-1","ex_branch_label":"🧭 Mũi Đông Bắc (EX-1 · Đội 404 & POL-03)","unlock_after":"ch4_ex1b","location":"Skylanes Flight 1981 ➔ Cổng Vòm Galleria","map_node":"skylanes_1981","accent":"#06b6d4","scene":{"file":"assets/ln/scenes/ch4_ex/ex1_skylanes_1981.webp","label":"Xác Chuyến Bay Skylanes Flight 1981","desc":"Thung lũng cánh nhôm vương vãi xác máy bay phản lực dân dụng giữa rừng thông Đông Bắc (Hồi EX-1C)","gradient":"linear-gradient(135deg, #11222c 0%, #244e66 50%, #091218 100%)","accent":"#22d3ee","id":"ex1_skylanes_1981","exists":true},"bgm":{"file":"assets/ln/bgm/fo4_olivia_stealth.mp3","label":"Darkness Falls — Hầm Ngầm USAF Olivia (FO4 OST)","desc":"Nhạc đột kích hầm tối & Phòng Intel 2077 tại Trạm vệ tinh USAF Olivia","id":"fo4_olivia_stealth","exists":true},"video":null,"cues":[],"excerpt":"Đất đỏ vỡ vụn dưới đế ủng, từng mảng sỏi lăn rào rào xuống sườn dốc trước mặt như toán tiền trạm không ai mời. Leva đi đầu, khẩu UMP45 giảm thanh áp sát ngực, mỗi bước đặt xuống đúng ch…","word_count":2422,"read_minutes":10,"has_video":false,"has_holotape":false,"has_voice":false,"cast_keys":["cheeta","klukai","leva","lenna","welrod","papasha","ada","the_director"],"companions":[{"key":"cheeta","name":"Cheeta","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_cheeta","chibi_url":"assets/chibis/gfl2_cheeta.webp","cue_id":""},{"key":"klukai","name":"Klukai","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_klukai","chibi_url":"assets/chibis/gfl2_klukai.webp","cue_id":""},{"key":"leva","name":"Leva","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_leva","chibi_url":"assets/chibis/gfl2_leva.webp","cue_id":""},{"key":"lenna","name":"Lenna","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_lenna","chibi_url":"assets/chibis/doll_lenna.webp","cue_id":""},{"key":"welrod","name":"Welrod","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_welrod","chibi_url":"assets/chibis/gfl2_welrod.webp","cue_id":""},{"key":"papasha","name":"Papasha","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_papasha","chibi_url":"assets/chibis/gfl2_papasha.webp","cue_id":""},{"key":"ada","name":"Ada","role":"Chiến binh Automatron sống sót đoàn buôn Jackson","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/ada.webp","cue_id":"ada_voice","cue_file":"assets/sfx/robots/ada_1.mp3","cue_exists":true},{"key":"the_director","name":"The Director","role":"Mr. Handy Giám đốc điều hành Galleria","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/the_director.webp","cue_id":"","cue_file":"","cue_exists":false}],"blocks":[{"type":"prose","html":"Đất đỏ vỡ vụn dưới đế ủng, từng mảng sỏi lăn rào rào xuống sườn dốc trước mặt như toán tiền trạm không ai mời. Leva đi đầu, khẩu UMP45 giảm thanh áp sát ngực, mỗi bước đặt xuống đúng chỗ đá nằm yên. Phía sau cô là Lenna bước nhẹ như mèo, Cheeta ngậm lệch que kẹo cam, Papasha đeo chiếc ba lô còn nặng túi củ Tato, và Welrod khép vạt áo măng-tô đi chốt đuôi."},{"type":"prose","html":"Rừng thông khô thưa dần. Dưới chân vách đồi, họ cắt ngang tuyến đường ray rỉ sét chạy dọc Bắc–Nam ngay đoạn cong trũng phía Nam, nơi cỏ dại cùng bụi gai mọc ngập tà vẹt. Bụi rậm che kín tầm nhìn hun hút lên phía Bắc. Leva băng qua lòng ray rồi dẫn đội áp sát dải đường cao tốc bê-tông cũ chạy ngang thung lũng, mặt đường vỡ mảng lòi lên những ngón tay cốt thép gỉ."},{"type":"prose","html":"Vừa tới rặng bụi rậm ven chân taluy, cô giơ nắm tay trái lên. Cả đội dừng bước."},{"type":"prose","html":"Một âm thanh trầm đều cắt ngang gió chiều. <em>Ù… ù… ù…</em> Tiếng cánh quạt công suất lớn quay đều đặn, quá đều để là tiếng gió tự nhiên."},{"type":"prose","html":"Leva ra hiệu. Cả năm rạp xuống sau mô đá phủ rêu khô. Cô và Welrod giơ ống nhòm soi chếch về phía Nam, dọc theo nhịp cầu vượt cao tốc đứt gãy treo lơ lửng giữa trời như một cánh tay cụt."},{"type":"prose","html":"Trên đỉnh nhịp cầu đổ nát ấy có thứ không thuộc về đất hoang: trật tự. Một cánh quạt tuabin gió cỡ lớn quay đều bên mép sàn, cấp điện cho khu phía sau. Một khung thang máy kéo cơ học nối thẳng từ mặt đất lên mép cầu, dây cáp căng thẳng, bánh đà bôi mỡ còn ánh bóng. Dọc lan can gãy dựng kín tuyến công sự bằng bao cát, ván thép hàn chéo và mảng bê-tông xếp khít không lọt khe sáng."},{"type":"prose","html":"Giữa khe bao cát, một lính gác bước ngang, súng trường quân sự vắt trước ngực. Trên giàn giáo cao hơn sát chân tuabin gió, một tay súng thứ hai tì báng ghìm hướng lòng thung lũng, tạo thành hai tầng bắn chéo kín kẽ. Cả hai đều mặc bộ giáp chiến đấu sơn xanh rêu, sắc giáp mà Leva từng thấy dưới nhà xe Bắc Cambridge."},{"type":"prose","html":"Cô hạ ống nhòm xuống nửa phân, mở kênh Zener:"},{"type":"dialogue_p","html":"&quot;Giáp xanh rêu. Tuabin gió, thang máy kéo, công sự hai tầng. Bọn Gunners từng định cạy chiếc Speed Star của Klukai dưới Cambridge.&quot;"},{"type":"prose","html":"Welrod không hạ ống nhòm, đáp trên kênh Zener: &quot;<em>Xác nhận. Cùng sắc giáp, cùng kiểu chia tầng bắn chéo.</em>&quot;"},{"type":"prose","html":"Lenna lên tiếng trên kênh chung, giọng nhẹ bẫng: &quot;<em>Chúng đẩy chốt lên tận sườn Đông rồi đấy. Cách Starlight chưa tới nửa ngày đi bộ.</em>&quot;"},{"type":"prose","html":"Leva liếc sang Papasha và Cheeta. Hai người chưa từng chạm mặt phe này: Papasha mới từ tòa nhà điện tử về đội hôm trước, còn hồi vụ Cambridge thì Cheeta đang trực trên chiến xa Elmo."},{"type":"prose","html":"Welrod giải thích ngắn trên kênh Zener cho hai người: &quot;<em>Lính đánh thuê bài bản, tham công nghệ tiền chiến và bắn có đội hình. Đừng coi chúng như lũ cướp ống nước.</em>&quot;"},{"type":"prose","html":"Papasha gật khẽ, ngón tay siết thêm vào báng gỗ khẩu PPSh-41. Cheeta rút que kẹo nhìn một giây rồi ngậm lại."},{"type":"prose","html":"Leva mở bản đồ cầm tay, chấm tọa độ chốt cầu vượt, ghi hướng gió để báo về Starlight rồi chốt lệnh trên Zener:"},{"type":"dialogue_p","html":"&quot;Không tiếng động. Giữ thấp trọng tâm. Bám rặng thông phía Đông đi tiếp.&quot;"},{"type":"prose","html":"Năm bóng người rút khỏi mô đá, lách qua bụi rậm như nước chảy qua kẽ tay. Phía trên đầu, cánh quạt vẫn quay <em>ù… ù… ù…</em> Không tên gác nào trên cầu cúi nhìn."},{"type":"divider","html":""},{"type":"prose","html":"Nắng bắt đầu xế, kéo bóng thông dài thành những vệt đen vắt ngang sườn dốc. Họ men theo rặng cây khô hướng xuống thung lũng, yên ắng đến mức tiếng vải áo cọ cành khô cũng nghe rõ."},{"type":"prose","html":"Bên tay phải, mặt đất sụt xuống thành một khe núi sâu. Vắt ngang đáy khe là xác chiếc máy bay chở khách khổng lồ thời Đại Chiến gãy làm nhiều khúc. Cánh nhôm bạc phếch chọc nghiêng lên trời chiều như lưỡi dao cắm ngược; khoang thân rách toác phơi từng bó dây cáp xuống đáy khe. Vài vệt chữ sơn trên vỏ đã bị hai trăm năm gió mưa bào mòn tới không đọc nổi."},{"type":"prose","html":"Cheeta dừng bước, đảo viên kẹo liên hồi trước đống hợp kim hàng không còn nguyên tấm. Bên cạnh, Papasha nghiêng đầu, gõ nhẹ ngón tay lên báng PPSh-41, ước lượng độ dày lớp vỏ nhôm bằng cách nhìn rất lâu."},{"type":"prose","html":"Leva không quay đầu, chỉ gõ thẳng câu lệnh trên kênh Zener:"},{"type":"dialogue_p","html":"&quot;Đừng mơ. Chui xuống khe lộ thiên ngay dưới tầm ngắm cầu vượt kia là tự đút cổ vào thòng lọng. Đi tiếp.&quot;"},{"type":"prose","html":"Cheeta tặc lưỡi tiếc nuối rồi ngoan ngoãn bước theo. Papasha nhìn xác máy bay thêm đúng hai giây, như người nhớ địa chỉ một tiệm bánh ngon, rồi quay đi."},{"type":"prose","html":"Rừng thông thưa dần. Vượt rặng cây cuối ở rìa khe núi, nơi sau tán cây phía Bắc đã lấp ló mặt hồ rộng phản chiếu nắng xế thành tấm gương vàng nhạt, cả năm dừng chân bên mép bãi đỗ xe nhựa nứt toác mọc ngập cỏ dại."},{"type":"prose","html":"Trước mặt họ hiện ra một khung cảnh phi lý đến rợn người giữa đất hoang."},{"type":"prose","html":"Một tổ hợp thương mại hình vòng cung với dãy cửa tiệm kính mờ trải dài như nụ cười méo. Mấy tấm bảng hiệu neon tiền chiến vẫn còn điện, chập chờn kêu <em>rè rè</em> dưới ánh nắng xế. Giữa quảng trường vươn cao bức tượng Mr. Handy khổng lồ đúc kim loại bạc phếch, ba cánh tay dang rộng đón những vị khách đã chết từ hai thế kỷ trước."},{"type":"prose","html":"Quanh bãi xe và sân trong, vài cỗ Guard Gutsy sơn xanh quân đội bay tuần theo quỹ đạo máy móc đều đặn. Ống phản lực rít trầm; mắt cảm biến quét qua từng xác xe rỉ, từng bụi cỏ mà không phát ra lấy một lời. Sự im lặng của chúng nặng hơn bất kỳ tiếng quát nào."},{"type":"sfx","html":"Rẹt!"},{"type":"prose","html":"Tiếng tĩnh điện xé ngang không khí. Từ cụm loa phóng thanh trên đỉnh bức tượng khổng lồ, giọng gã Giám Đốc—The Director—dội xuống chát chúa như sĩ quan huấn luyện, đủ lớn để rung mấy mảnh kính vỡ dọc bãi xe:"},{"type":"dialogue_p","html":"&quot;Nhắc lại: Nghiêm cấm sử dụng vũ lực với khách hàng!&quot;"},{"type":"prose","html":"Một khoảng lặng ngắn. Tĩnh điện rít dài."},{"type":"dialogue_p","html":"&quot;General Atomics Galleria vẫn đang đóng cửa theo lệnh Giám Đốc! Cảnh giác trộm cắp, kẻ xâm nhập trái phép và gián điệp! Giám Đốc đã phê duyệt quyền sử dụng vũ lực sát thương đối với kẻ hôi của!&quot;"},{"type":"prose","html":"Một con Guard Gutsy lướt ngang cách họ ba chục bước, quét đèn cảm biến qua hàng xe cuối bãi rồi lượn đi."},{"type":"prose","html":"Cheeta chớp mắt, gãi má rồi nhắn trên kênh Zener: &quot;<em>Cấm đánh khách hàng, mà hễ bước vào lúc đang đóng cửa thì bắn chết luôn? Ai viết cái đoạn mã quản lý này vậy trời?</em>&quot;"},{"type":"prose","html":"Welrod chỉ nghiêng đầu như người vừa nghe hết một bài thơ dở."},{"type":"divider","html":""},{"type":"prose","html":"Leva quét mắt tìm dấu vết bầy robot sơn vàng công nghiệp từng san phẳng Covenant, và không thấy gì. Toàn bộ máy móc ở đây đều giữ nước sơn nhà máy nguyên bản bong tróc hai trăm năm: xanh quân đội ở lũ Guard Gutsy, bạc phếch ở bức tượng, trắng ngà tróc mảng trên những cánh tay Mr. Handy sau khung kính. Không có sơn vàng."},{"type":"prose","html":"Nổ súng ở đây vừa hỏng nguồn linh kiện quý, vừa đánh động chốt cầu vượt Gunners sau lưng. Leva nhìn sang Welrod. Hai người hiểu ý nhau không cần nói thêm."},{"type":"prose","html":"Leva chốt trên kênh Zener: &quot;<em>Đi thẳng cửa chính. Bằng cái đầu.</em>&quot;"},{"type":"prose","html":"Năm người rời bóng cây, thong thả băng qua bãi xe tới cổng vòm. Bước chân đều, vai thả lỏng, nòng súng chúc xuống như tổ tuần tra vừa hết ca. Một cỗ Guard Gutsy lướt êm tới chắn chếch sườn phải, cụm nòng hơi hạ nhưng đủ gần để quét cả năm người. Loa dưới thân nó rít luồng tĩnh điện cảnh báo trầm nặng rồi im bặt chờ lệnh."},{"type":"prose","html":"Cheeta nuốt nước bọt. Tay Papasha chạm báng PPSh-41 theo phản xạ. Leva lắc đầu đúng một lần."},{"type":"prose","html":"Dưới cổng vòm, một con Mr. Handy tiếp tân rít động cơ vọt ra đón đầu, lớp vỏ cầu bạc ngả màu tróc sơn, ba con mắt xoay tít. Nó hơi cúi thân theo lễ nghi quản gia Anh-Anh hớn hở đến mức khó phân biệt là chương trình hay cảm xúc:"},{"type":"dialogue_p","html":"&quot;Chào mừng! Chào mừng quý vị tới Tổ hợp General Atomics Galleria! Ôi, người sống! Người sống thật sự, xin thứ lỗi cho vẻ xúc động của tôi!&quot; Ba cụm mắt đảo tới lui đếm đầu từng người. &quot;Khoan, để tôi đoán! Quý vị chính là đội Giám sát mới được cử tới phụ trách Lễ Tái Khai Trương, đúng không ạ?&quot;"},{"type":"prose","html":"Leva giữ nét mặt bất động."},{"type":"dialogue_p","html":"&quot;Tuy nhiên,&quot; con Greeter hạ giọng tế nhị, &quot;tôi buộc phải thông báo rằng khu mua sắm hiện vẫn đóng cửa chờ lệnh Giám Đốc.&quot;"},{"type":"prose","html":"Welrod bước lên nửa bước, bám thẳng vào hai chữ nó vừa buột miệng để ứng biến. Sống lưng cô thẳng như thước kẻ, cằm hơi nâng, bàn tay đeo găng buông bên hông thờ ơ như người quen sai việc:"},{"type":"dialogue_p","html":"&quot;Không phải đội Giám sát,&quot; cô nói chậm rãi, từng âm tiết lạnh và kiên nhẫn. &quot;Chúng tôi thuộc tổ tiền kiểm an ninh và kỹ thuật, được phái xuống rà mặt bằng các cửa tiệm trước giờ Tái Khai Trương. Đội Giám sát chính thức sẽ tới sau.&quot;"},{"type":"prose","html":"Bên cạnh cô, phản xạ nghề nghiệp của Sở An Ninh khiến Papasha tự động dựng thẳng người đứng nghiêm, hai gót chạm nhau, mắt nhìn thẳng. Vỏ bọc lập tức dày thêm ba tầng."},{"type":"prose","html":"Leva nối lời bằng giọng khô khốc: &quot;Chúng tôi cần kiểm tra từng cửa tiệm trước khi trời tối để gửi báo cáo về trên.&quot;"},{"type":"prose","html":"Con Greeter quay ba mắt xuống nhìn năm khẩu súng sạch bóng. Hai giây im lặng trôi qua, chỉ còn tiếng neon kêu <em>rè rè</em> và tiếng rít mỏng từ ống phản lực con Guard Gutsy."},{"type":"dialogue_p","html":"&quot;Còn những thứ này,&quot; Welrod đáp không đổi sắc mặt, nhấc nhẹ khẩu lục giảm thanh như nhấc một chiếc ô, &quot;là trang bị bảo hộ chống sâu bọ ngoài bãi đỗ xe.&quot;"},{"type":"prose","html":"Bộ xử lý lỗi hai thế kỷ của con Greeter nuốt trọn cú bốc phét ấy trong hai giây."},{"type":"dialogue_p","html":"&quot;Ôi, thật chu đáo quá!&quot; Nó cúi gập thân cầu mừng rỡ. &quot;Sâu bọ quả là tai họa ở đây! Xin mời tổ tiền kiểm tự do rà soát các cửa tiệm! Chỉ lưu ý muốn bật lại hệ thống và nhận quyền truy cập đầy đủ, lát nữa quý vị nhớ đi thang máy lên gặp Giám Đốc trên đỉnh bức tượng trung tâm ạ.&quot;"},{"type":"prose","html":"Cỗ Guard Gutsy bên cạnh phát tiếng <em>tách</em> khô khốc, hạ góc nòng rồi lặng lẽ lùi sang bên nhường lối."},{"type":"prose","html":"Leva bước qua cổng vòm không ngoái lại. Sau lưng cô, Lenna thì thầm trên kênh Zener: &quot;<em>Thiên tài.</em>&quot;"},{"type":"divider","html":""},{"type":"prose","html":"Qua cổng vòm, quảng trường tròn mở rộng trước mắt. Án ngữ chính giữa là chân đế bê-tông của bức tượng Mr. Handy khổng lồ, gắn cánh cửa thang máy bọc thép dẫn thẳng lên khoang điều khiển trên đầu tượng. Xếp vòng tròn quanh sân là bảy cửa tiệm mang biển hiệu phai màu: Madden&#x27;s Boxing Gym, General Atomics Outlet, Handy Eats, Back Alley Bowling, Fallon&#x27;s, Pinelli&#x27;s Bakery và Slocum&#x27;s Joe."},{"type":"prose","html":"Qua các khung kính mờ bụi, hàng loạt Mr. Handy nhân viên vẫn kẹt vòng lặp năm 2077, phục vụ khoảng không và càu nhàu giọng Anh-Anh chán đời về ca làm không bao giờ dứt. Một con miệt mài lau đi lau lại đúng một vệt trên mặt kính trống. Con khác đặt lên quầy chiếc bánh đã hóa than với vẻ trang trọng của kẻ dọn tiệc cho vua."},{"type":"prose","html":"<em>Rẹt!</em> Giọng sĩ quan huấn luyện lại gào chát chúa từ loa trên đỉnh tượng:"},{"type":"dialogue_p","html":"&quot;Nghe đây lũ sâu bọ! Tao muốn các cửa tiệm phải được dọn sạch từ hôm qua! Nhanh lên, nhanh lên!&quot;"},{"type":"prose","html":"Con Mr. Handy gần nhất dừng tay lau kính, ba mắt ngước lên đỉnh tượng, thở dài một tiếng như cái nồi áp suất mệt mỏi rồi cúi xuống lau tiếp vệt cũ."},{"type":"prose","html":"Lenna dừng cạnh bệ đá giữa sân, ngửa cổ nhìn khoang kính tít trên cao rồi hỏi trên kênh Zener: &quot;<em>Giờ chia người lên gặp gã Giám Đốc kia luôn không chị?</em>&quot;"},{"type":"prose","html":"Leva lắc đầu, trả lời ngắn trên Zener: &quot;<em>Chưa. Con trên tháp đang chập mạch. Lên ngay mà nó nổi điên thì kẹt cứng trên cao.</em>&quot;"},{"type":"prose","html":"Welrod tiếp lời trên kênh chung: &quot;<em>Ta cũng chưa biết đám robot trong bảy cửa tiệm này hỏng tới mức nào, liệu có lao ra chặn đường rút không.</em>&quot;"},{"type":"dialogue_p","html":"&quot;Đi một vòng quanh sân trước,&quot; Leva chốt trên Zener. &quot;Tìm tụ điện cho Ada, tiện thể đo mức độ hỏng của đám máy dưới này rồi mới lên đỉnh tượng.&quot;"},{"type":"prose","html":"Cheeta đảo viên kẹo trong má, mắt sáng lên. Sục sạo một tổ hợp nguyên bản hãng General Atomics đồng nghĩa cơ hội tìm được tụ điện siêu sạch lẫn linh kiện chuẩn nhà máy."},{"type":"prose","html":"Cả đội rẽ sang cửa tiệm đầu tiên bên tay trái ngay sát lối vào. Tấm biển tróc sơn vẽ đôi găng đỏ mang dòng chữ Madden&#x27;s Boxing Gym. Qua khe cửa kính mở hé vọng ra giọng bầu sô hội chợ sang sảng của một con Mr. Handy đứng cạnh sàn đấu:"},{"type":"dialogue_p","html":"&quot;Lại đây nào! Lại đây nào quý vị! Bước lên võ đài và thử sức với Nhà Vô Địch bất bại của chúng tôi—The Champ!&quot;"},{"type":"prose","html":"Sau lớp kính bám bụi chỉ lờ mờ thấy bóng một cỗ máy hình cầu đang lơ lửng đấm gió giữa bốn sợi dây thừng. Leva thở ra nhẹ qua mũi, đẩy cánh cửa kính kêu <em>két</em> rồi dẫn cả đội bước vào trong."}]}
+{
+  "id": "ch4_ex1c",
+  "chapter_num": 4,
+  "chapter_code": "VIỄN CHINH EX-1 · CHƯƠNG 4",
+  "chapter_title": "🧭 Mũi Đông Bắc (EX-1 · Đội 404 & POL-03)",
+  "code": "Hồi EX-1C",
+  "title": "Cánh Quạt Trên Nhịp Cầu Gãy, Thung Lũng Cánh Nhôm & Cổng Vòm Hai Trăm Năm",
+  "is_side_ops": false,
+  "is_ex_branch": true,
+  "ex_branch": "ex1",
+  "ex_branch_code": "EX-1",
+  "ex_branch_label": "🧭 Mũi Đông Bắc (EX-1 · Đội 404 & POL-03)",
+  "unlock_after": "ch4_ex1b",
+  "location": "Skylanes Flight 1981 ➔ Cổng Vòm Galleria",
+  "map_node": "skylanes_1981",
+  "accent": "#06b6d4",
+  "scene": {
+    "file": "assets/ln/scenes/ch4_ex/ex1_skylanes_1981.webp",
+    "label": "Xác Chuyến Bay Skylanes Flight 1981",
+    "desc": "Thung lũng cánh nhôm vương vãi xác máy bay phản lực dân dụng giữa rừng thông Đông Bắc (Hồi EX-1C)",
+    "gradient": "linear-gradient(135deg, #11222c 0%, #244e66 50%, #091218 100%)",
+    "accent": "#22d3ee",
+    "id": "ex1_skylanes_1981",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/fo4_olivia_stealth.mp3",
+    "label": "Darkness Falls — Hầm Ngầm USAF Olivia (FO4 OST)",
+    "desc": "Nhạc đột kích hầm tối & Phòng Intel 2077 tại Trạm vệ tinh USAF Olivia",
+    "id": "fo4_olivia_stealth",
+    "exists": true
+  },
+  "video": null,
+  "cues": [],
+  "excerpt": "Đất đỏ vỡ vụn dưới đế ủng, từng mảng sỏi lăn rào rào xuống sườn dốc trước mặt như toán tiền trạm không ai mời. Leva đi đầu, khẩu UMP45 giảm thanh áp sát ngực, mỗi bước đặt xuống đúng ch…",
+  "word_count": 2422,
+  "read_minutes": 10,
+  "has_video": false,
+  "has_holotape": false,
+  "has_voice": false,
+  "cast_keys": [
+    "cheeta",
+    "klukai",
+    "leva",
+    "lenna",
+    "welrod",
+    "papasha",
+    "ada",
+    "the_director"
+  ],
+  "companions": [
+    {
+      "key": "cheeta",
+      "name": "Cheeta",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_cheeta",
+      "chibi_url": "assets/chibis/gfl2_cheeta.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "klukai",
+      "name": "Klukai",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_klukai",
+      "chibi_url": "assets/chibis/gfl2_klukai.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "leva",
+      "name": "Leva",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_leva",
+      "chibi_url": "assets/chibis/gfl2_leva.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "lenna",
+      "name": "Lenna",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_lenna",
+      "chibi_url": "assets/chibis/doll_lenna.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "welrod",
+      "name": "Welrod",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_welrod",
+      "chibi_url": "assets/chibis/gfl2_welrod.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "papasha",
+      "name": "Papasha",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_papasha",
+      "chibi_url": "assets/chibis/gfl2_papasha.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "ada",
+      "name": "Ada",
+      "role": "Chiến binh Automatron sống sót đoàn buôn Jackson",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/ada.webp",
+      "cue_id": "ada_voice",
+      "cue_file": "assets/sfx/robots/ada_1.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "the_director",
+      "name": "The Director",
+      "role": "Mr. Handy Giám đốc điều hành Galleria",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/the_director.webp",
+      "cue_id": "",
+      "cue_file": "assets/ln/cues/the_director_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "html": "Đất đỏ vỡ vụn dưới đế ủng, từng mảng sỏi lăn rào rào xuống sườn dốc trước mặt như toán tiền trạm không ai mời. Leva đi đầu, khẩu UMP45 giảm thanh áp sát ngực, mỗi bước đặt xuống đúng chỗ đá nằm yên. Phía sau cô là Lenna bước nhẹ như mèo, Cheeta ngậm lệch que kẹo cam, Papasha đeo chiếc ba lô còn nặng túi củ Tato, và Welrod khép vạt áo măng-tô đi chốt đuôi."
+    },
+    {
+      "type": "prose",
+      "html": "Rừng thông khô thưa dần. Dưới chân vách đồi, họ cắt ngang tuyến đường ray rỉ sét chạy dọc Bắc–Nam ngay đoạn cong trũng phía Nam, nơi cỏ dại cùng bụi gai mọc ngập tà vẹt. Bụi rậm che kín tầm nhìn hun hút lên phía Bắc. Leva băng qua lòng ray rồi dẫn đội áp sát dải đường cao tốc bê-tông cũ chạy ngang thung lũng, mặt đường vỡ mảng lòi lên những ngón tay cốt thép gỉ."
+    },
+    {
+      "type": "prose",
+      "html": "Vừa tới rặng bụi rậm ven chân taluy, cô giơ nắm tay trái lên. Cả đội dừng bước."
+    },
+    {
+      "type": "prose",
+      "html": "Một âm thanh trầm đều cắt ngang gió chiều. <em>Ù… ù… ù…</em> Tiếng cánh quạt công suất lớn quay đều đặn, quá đều để là tiếng gió tự nhiên."
+    },
+    {
+      "type": "prose",
+      "html": "Leva ra hiệu. Cả năm rạp xuống sau mô đá phủ rêu khô. Cô và Welrod giơ ống nhòm soi chếch về phía Nam, dọc theo nhịp cầu vượt cao tốc đứt gãy treo lơ lửng giữa trời như một cánh tay cụt."
+    },
+    {
+      "type": "prose",
+      "html": "Trên đỉnh nhịp cầu đổ nát ấy có thứ không thuộc về đất hoang: trật tự. Một cánh quạt tuabin gió cỡ lớn quay đều bên mép sàn, cấp điện cho khu phía sau. Một khung thang máy kéo cơ học nối thẳng từ mặt đất lên mép cầu, dây cáp căng thẳng, bánh đà bôi mỡ còn ánh bóng. Dọc lan can gãy dựng kín tuyến công sự bằng bao cát, ván thép hàn chéo và mảng bê-tông xếp khít không lọt khe sáng."
+    },
+    {
+      "type": "prose",
+      "html": "Giữa khe bao cát, một lính gác bước ngang, súng trường quân sự vắt trước ngực. Trên giàn giáo cao hơn sát chân tuabin gió, một tay súng thứ hai tì báng ghìm hướng lòng thung lũng, tạo thành hai tầng bắn chéo kín kẽ. Cả hai đều mặc bộ giáp chiến đấu sơn xanh rêu, sắc giáp mà Leva từng thấy dưới nhà xe Bắc Cambridge."
+    },
+    {
+      "type": "prose",
+      "html": "Cô hạ ống nhòm xuống nửa phân, mở kênh Zener:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Giáp xanh rêu. Tuabin gió, thang máy kéo, công sự hai tầng. Bọn Gunners từng định cạy chiếc Speed Star của Klukai dưới Cambridge.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Welrod không hạ ống nhòm, đáp trên kênh Zener: &quot;<em>Xác nhận. Cùng sắc giáp, cùng kiểu chia tầng bắn chéo.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Lenna lên tiếng trên kênh chung, giọng nhẹ bẫng: &quot;<em>Chúng đẩy chốt lên tận sườn Đông rồi đấy. Cách Starlight chưa tới nửa ngày đi bộ.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Leva liếc sang Papasha và Cheeta. Hai người chưa từng chạm mặt phe này: Papasha mới từ tòa nhà điện tử về đội hôm trước, còn hồi vụ Cambridge thì Cheeta đang trực trên chiến xa Elmo."
+    },
+    {
+      "type": "prose",
+      "html": "Welrod giải thích ngắn trên kênh Zener cho hai người: &quot;<em>Lính đánh thuê bài bản, tham công nghệ tiền chiến và bắn có đội hình. Đừng coi chúng như lũ cướp ống nước.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Papasha gật khẽ, ngón tay siết thêm vào báng gỗ khẩu PPSh-41. Cheeta rút que kẹo nhìn một giây rồi ngậm lại."
+    },
+    {
+      "type": "prose",
+      "html": "Leva mở bản đồ cầm tay, chấm tọa độ chốt cầu vượt, ghi hướng gió để báo về Starlight rồi chốt lệnh trên Zener:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Không tiếng động. Giữ thấp trọng tâm. Bám rặng thông phía Đông đi tiếp.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Năm bóng người rút khỏi mô đá, lách qua bụi rậm như nước chảy qua kẽ tay. Phía trên đầu, cánh quạt vẫn quay <em>ù… ù… ù…</em> Không tên gác nào trên cầu cúi nhìn."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Nắng bắt đầu xế, kéo bóng thông dài thành những vệt đen vắt ngang sườn dốc. Họ men theo rặng cây khô hướng xuống thung lũng, yên ắng đến mức tiếng vải áo cọ cành khô cũng nghe rõ."
+    },
+    {
+      "type": "prose",
+      "html": "Bên tay phải, mặt đất sụt xuống thành một khe núi sâu. Vắt ngang đáy khe là xác chiếc máy bay chở khách khổng lồ thời Đại Chiến gãy làm nhiều khúc. Cánh nhôm bạc phếch chọc nghiêng lên trời chiều như lưỡi dao cắm ngược; khoang thân rách toác phơi từng bó dây cáp xuống đáy khe. Vài vệt chữ sơn trên vỏ đã bị hai trăm năm gió mưa bào mòn tới không đọc nổi."
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta dừng bước, đảo viên kẹo liên hồi trước đống hợp kim hàng không còn nguyên tấm. Bên cạnh, Papasha nghiêng đầu, gõ nhẹ ngón tay lên báng PPSh-41, ước lượng độ dày lớp vỏ nhôm bằng cách nhìn rất lâu."
+    },
+    {
+      "type": "prose",
+      "html": "Leva không quay đầu, chỉ gõ thẳng câu lệnh trên kênh Zener:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đừng mơ. Chui xuống khe lộ thiên ngay dưới tầm ngắm cầu vượt kia là tự đút cổ vào thòng lọng. Đi tiếp.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta tặc lưỡi tiếc nuối rồi ngoan ngoãn bước theo. Papasha nhìn xác máy bay thêm đúng hai giây, như người nhớ địa chỉ một tiệm bánh ngon, rồi quay đi."
+    },
+    {
+      "type": "prose",
+      "html": "Rừng thông thưa dần. Vượt rặng cây cuối ở rìa khe núi, nơi sau tán cây phía Bắc đã lấp ló mặt hồ rộng phản chiếu nắng xế thành tấm gương vàng nhạt, cả năm dừng chân bên mép bãi đỗ xe nhựa nứt toác mọc ngập cỏ dại."
+    },
+    {
+      "type": "prose",
+      "html": "Trước mặt họ hiện ra một khung cảnh phi lý đến rợn người giữa đất hoang."
+    },
+    {
+      "type": "prose",
+      "html": "Một tổ hợp thương mại hình vòng cung với dãy cửa tiệm kính mờ trải dài như nụ cười méo. Mấy tấm bảng hiệu neon tiền chiến vẫn còn điện, chập chờn kêu <em>rè rè</em> dưới ánh nắng xế. Giữa quảng trường vươn cao bức tượng Mr. Handy khổng lồ đúc kim loại bạc phếch, ba cánh tay dang rộng đón những vị khách đã chết từ hai thế kỷ trước."
+    },
+    {
+      "type": "prose",
+      "html": "Quanh bãi xe và sân trong, vài cỗ Guard Gutsy sơn xanh quân đội bay tuần theo quỹ đạo máy móc đều đặn. Ống phản lực rít trầm; mắt cảm biến quét qua từng xác xe rỉ, từng bụi cỏ mà không phát ra lấy một lời. Sự im lặng của chúng nặng hơn bất kỳ tiếng quát nào."
+    },
+    {
+      "type": "sfx",
+      "html": "Rẹt!"
+    },
+    {
+      "type": "prose",
+      "html": "Tiếng tĩnh điện xé ngang không khí. Từ cụm loa phóng thanh trên đỉnh bức tượng khổng lồ, giọng gã Giám Đốc—The Director—dội xuống chát chúa như sĩ quan huấn luyện, đủ lớn để rung mấy mảnh kính vỡ dọc bãi xe:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nhắc lại: Nghiêm cấm sử dụng vũ lực với khách hàng!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Một khoảng lặng ngắn. Tĩnh điện rít dài."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;General Atomics Galleria vẫn đang đóng cửa theo lệnh Giám Đốc! Cảnh giác trộm cắp, kẻ xâm nhập trái phép và gián điệp! Giám Đốc đã phê duyệt quyền sử dụng vũ lực sát thương đối với kẻ hôi của!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Một con Guard Gutsy lướt ngang cách họ ba chục bước, quét đèn cảm biến qua hàng xe cuối bãi rồi lượn đi."
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta chớp mắt, gãi má rồi nhắn trên kênh Zener: &quot;<em>Cấm đánh khách hàng, mà hễ bước vào lúc đang đóng cửa thì bắn chết luôn? Ai viết cái đoạn mã quản lý này vậy trời?</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Welrod chỉ nghiêng đầu như người vừa nghe hết một bài thơ dở."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Leva quét mắt tìm dấu vết bầy robot sơn vàng công nghiệp từng san phẳng Covenant, và không thấy gì. Toàn bộ máy móc ở đây đều giữ nước sơn nhà máy nguyên bản bong tróc hai trăm năm: xanh quân đội ở lũ Guard Gutsy, bạc phếch ở bức tượng, trắng ngà tróc mảng trên những cánh tay Mr. Handy sau khung kính. Không có sơn vàng."
+    },
+    {
+      "type": "prose",
+      "html": "Nổ súng ở đây vừa hỏng nguồn linh kiện quý, vừa đánh động chốt cầu vượt Gunners sau lưng. Leva nhìn sang Welrod. Hai người hiểu ý nhau không cần nói thêm."
+    },
+    {
+      "type": "prose",
+      "html": "Leva chốt trên kênh Zener: &quot;<em>Đi thẳng cửa chính. Bằng cái đầu.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Năm người rời bóng cây, thong thả băng qua bãi xe tới cổng vòm. Bước chân đều, vai thả lỏng, nòng súng chúc xuống như tổ tuần tra vừa hết ca. Một cỗ Guard Gutsy lướt êm tới chắn chếch sườn phải, cụm nòng hơi hạ nhưng đủ gần để quét cả năm người. Loa dưới thân nó rít luồng tĩnh điện cảnh báo trầm nặng rồi im bặt chờ lệnh."
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta nuốt nước bọt. Tay Papasha chạm báng PPSh-41 theo phản xạ. Leva lắc đầu đúng một lần."
+    },
+    {
+      "type": "prose",
+      "html": "Dưới cổng vòm, một con Mr. Handy tiếp tân rít động cơ vọt ra đón đầu, lớp vỏ cầu bạc ngả màu tróc sơn, ba con mắt xoay tít. Nó hơi cúi thân theo lễ nghi quản gia Anh-Anh hớn hở đến mức khó phân biệt là chương trình hay cảm xúc:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chào mừng! Chào mừng quý vị tới Tổ hợp General Atomics Galleria! Ôi, người sống! Người sống thật sự, xin thứ lỗi cho vẻ xúc động của tôi!&quot; Ba cụm mắt đảo tới lui đếm đầu từng người. &quot;Khoan, để tôi đoán! Quý vị chính là đội Giám sát mới được cử tới phụ trách Lễ Tái Khai Trương, đúng không ạ?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Leva giữ nét mặt bất động."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tuy nhiên,&quot; con Greeter hạ giọng tế nhị, &quot;tôi buộc phải thông báo rằng khu mua sắm hiện vẫn đóng cửa chờ lệnh Giám Đốc.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Welrod bước lên nửa bước, bám thẳng vào hai chữ nó vừa buột miệng để ứng biến. Sống lưng cô thẳng như thước kẻ, cằm hơi nâng, bàn tay đeo găng buông bên hông thờ ơ như người quen sai việc:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Không phải đội Giám sát,&quot; cô nói chậm rãi, từng âm tiết lạnh và kiên nhẫn. &quot;Chúng tôi thuộc tổ tiền kiểm an ninh và kỹ thuật, được phái xuống rà mặt bằng các cửa tiệm trước giờ Tái Khai Trương. Đội Giám sát chính thức sẽ tới sau.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Bên cạnh cô, phản xạ nghề nghiệp của Sở An Ninh khiến Papasha tự động dựng thẳng người đứng nghiêm, hai gót chạm nhau, mắt nhìn thẳng. Vỏ bọc lập tức dày thêm ba tầng."
+    },
+    {
+      "type": "prose",
+      "html": "Leva nối lời bằng giọng khô khốc: &quot;Chúng tôi cần kiểm tra từng cửa tiệm trước khi trời tối để gửi báo cáo về trên.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Con Greeter quay ba mắt xuống nhìn năm khẩu súng sạch bóng. Hai giây im lặng trôi qua, chỉ còn tiếng neon kêu <em>rè rè</em> và tiếng rít mỏng từ ống phản lực con Guard Gutsy."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Còn những thứ này,&quot; Welrod đáp không đổi sắc mặt, nhấc nhẹ khẩu lục giảm thanh như nhấc một chiếc ô, &quot;là trang bị bảo hộ chống sâu bọ ngoài bãi đỗ xe.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Bộ xử lý lỗi hai thế kỷ của con Greeter nuốt trọn cú bốc phét ấy trong hai giây."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ôi, thật chu đáo quá!&quot; Nó cúi gập thân cầu mừng rỡ. &quot;Sâu bọ quả là tai họa ở đây! Xin mời tổ tiền kiểm tự do rà soát các cửa tiệm! Chỉ lưu ý muốn bật lại hệ thống và nhận quyền truy cập đầy đủ, lát nữa quý vị nhớ đi thang máy lên gặp Giám Đốc trên đỉnh bức tượng trung tâm ạ.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cỗ Guard Gutsy bên cạnh phát tiếng <em>tách</em> khô khốc, hạ góc nòng rồi lặng lẽ lùi sang bên nhường lối."
+    },
+    {
+      "type": "prose",
+      "html": "Leva bước qua cổng vòm không ngoái lại. Sau lưng cô, Lenna thì thầm trên kênh Zener: &quot;<em>Thiên tài.</em>&quot;"
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Qua cổng vòm, quảng trường tròn mở rộng trước mắt. Án ngữ chính giữa là chân đế bê-tông của bức tượng Mr. Handy khổng lồ, gắn cánh cửa thang máy bọc thép dẫn thẳng lên khoang điều khiển trên đầu tượng. Xếp vòng tròn quanh sân là bảy cửa tiệm mang biển hiệu phai màu: Madden&#x27;s Boxing Gym, General Atomics Outlet, Handy Eats, Back Alley Bowling, Fallon&#x27;s, Pinelli&#x27;s Bakery và Slocum&#x27;s Joe."
+    },
+    {
+      "type": "prose",
+      "html": "Qua các khung kính mờ bụi, hàng loạt Mr. Handy nhân viên vẫn kẹt vòng lặp năm 2077, phục vụ khoảng không và càu nhàu giọng Anh-Anh chán đời về ca làm không bao giờ dứt. Một con miệt mài lau đi lau lại đúng một vệt trên mặt kính trống. Con khác đặt lên quầy chiếc bánh đã hóa than với vẻ trang trọng của kẻ dọn tiệc cho vua."
+    },
+    {
+      "type": "prose",
+      "html": "<em>Rẹt!</em> Giọng sĩ quan huấn luyện lại gào chát chúa từ loa trên đỉnh tượng:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nghe đây lũ sâu bọ! Tao muốn các cửa tiệm phải được dọn sạch từ hôm qua! Nhanh lên, nhanh lên!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Con Mr. Handy gần nhất dừng tay lau kính, ba mắt ngước lên đỉnh tượng, thở dài một tiếng như cái nồi áp suất mệt mỏi rồi cúi xuống lau tiếp vệt cũ."
+    },
+    {
+      "type": "prose",
+      "html": "Lenna dừng cạnh bệ đá giữa sân, ngửa cổ nhìn khoang kính tít trên cao rồi hỏi trên kênh Zener: &quot;<em>Giờ chia người lên gặp gã Giám Đốc kia luôn không chị?</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Leva lắc đầu, trả lời ngắn trên Zener: &quot;<em>Chưa. Con trên tháp đang chập mạch. Lên ngay mà nó nổi điên thì kẹt cứng trên cao.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Welrod tiếp lời trên kênh chung: &quot;<em>Ta cũng chưa biết đám robot trong bảy cửa tiệm này hỏng tới mức nào, liệu có lao ra chặn đường rút không.</em>&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đi một vòng quanh sân trước,&quot; Leva chốt trên Zener. &quot;Tìm tụ điện cho Ada, tiện thể đo mức độ hỏng của đám máy dưới này rồi mới lên đỉnh tượng.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta đảo viên kẹo trong má, mắt sáng lên. Sục sạo một tổ hợp nguyên bản hãng General Atomics đồng nghĩa cơ hội tìm được tụ điện siêu sạch lẫn linh kiện chuẩn nhà máy."
+    },
+    {
+      "type": "prose",
+      "html": "Cả đội rẽ sang cửa tiệm đầu tiên bên tay trái ngay sát lối vào. Tấm biển tróc sơn vẽ đôi găng đỏ mang dòng chữ Madden&#x27;s Boxing Gym. Qua khe cửa kính mở hé vọng ra giọng bầu sô hội chợ sang sảng của một con Mr. Handy đứng cạnh sàn đấu:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Lại đây nào! Lại đây nào quý vị! Bước lên võ đài và thử sức với Nhà Vô Địch bất bại của chúng tôi—The Champ!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Sau lớp kính bám bụi chỉ lờ mờ thấy bóng một cỗ máy hình cầu đang lơ lửng đấm gió giữa bốn sợi dây thừng. Leva thở ra nhẹ qua mũi, đẩy cánh cửa kính kêu <em>két</em> rồi dẫn cả đội bước vào trong."
+    }
+  ]
+}

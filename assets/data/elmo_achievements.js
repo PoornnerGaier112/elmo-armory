@@ -1,5 +1,5 @@
 /* ============================================================================
- * ELMO GUN FACT — HỆ THỐNG 190 THÀNH TỰU ĐA VŨ TRỤ (100 GỐC + 60 EASTER EGG + 15 COMBO + 15 V3.6)
+ * ELMO GUN FACT — HỆ THỐNG 215 THÀNH TỰU ĐA VŨ TRỤ (100 GỐC + 60 EASTER EGG + 15 COMBO + 15 V3.6 + 25 V3.9)
  * File mô-đun rời: assets/data/elmo_achievements.js (gộp chung duy nhất 1 Modal Thành Tựu)
  * ============================================================================ */
 (function () {
@@ -455,6 +455,35 @@
         { num: 188, id: "v36_ada_soul", group: "fallout", title: "Cỗ Máy Mang Linh Hồn (Ada)", desc: "Mở Hồ Sơ NPC Automatron Ada hoặc bấm kiểm tra ghim Tòa Nhà Điện Tử Wattz trên Bản Đồ Hành Quân.", reward: { targeted: 3, lunchbox: 1 }, check: (t) => t.viewedNpcs.includes("ada") || (t.viewedMapNodes || []).includes("wattz_electronics") },
         { num: 189, id: "v36_minutemen_beacon", group: "fallout", title: "Ngọn Hải Đăng Minutemen", desc: "Đọc Hồi 4.4D Chính Truyện và mở Tab Ch.4 trong Bảng Trạng Thái Elmo (#lnStatusModal).", reward: { targeted: 5, lunchbox: 2 }, check: (t) => (t.readLnEps || []).includes("ch4_04d") && (t.statusTabsViewed || []).includes("4"), prog: (t) => [((t.readLnEps || []).includes("ch4_04d") ? 1 : 0) + ((t.statusTabsViewed || []).includes("4") ? 1 : 0), 2] },
         { num: 190, id: "v36_elmo_cinema_director", group: "easter_egg", subgroup: "Nhóm V3.6 · Mùa 6 & Chương 4", hidden: true, title: "Đạo Diễn Rạp Chiếu Elmo", hint: "Chiêm ngưỡng hầu hết mọi phân cảnh Special Cutscenes sống động đang lưu trữ trong Rạp Chiếu Elmo.", desc: "Mở khóa ít nhất 9 / 11 Special Cutscenes trong Rạp Cutscene trên chiến xa Elmo!", reward: { targeted: 8, rings: 1 }, check: (t) => (t.cutscenesSeen || []).length >= 9, prog: (t) => [Math.min(9, (t.cutscenesSeen || []).length), 9] },
+
+        // =====================================================================
+        // --- V3.9 MỞ RỘNG: MÙA 6 TẬP 43–44, EX-1/2/3, SẢNH THỆ ƯỚC & PHÒNG HUẤN LUYỆN (#191 -> #215) ---
+        // =====================================================================
+        { num: 191, id: "v39_ep43_zucchero", group: "story", icon: "assets/icons/achievements/ach_191.webp", title: "Khách Quen Café Zucchero", desc: "Đọc hoàn chỉnh Gun Fact Mùa 6 Tập 43 — Café Zucchero & Tam Chị Em Nhà G36.", reward: { targeted: 4, cores: 20 }, check: (t) => (t.readGunFactEps || []).includes("ep_43") },
+        { num: 192, id: "v39_ep44_range_6am", group: "story", icon: "assets/icons/achievements/ach_192.webp", title: "Bãi Bắn 6 Giờ Sáng", desc: "Đọc hoàn chỉnh Gun Fact Mùa 6 Tập 44 — Tứ Hùng Shotgun, Đại Chiến 6.8mm & Hỏa Tiễn Diệt Bia.", reward: { targeted: 4, cores: 20 }, check: (t) => (t.readGunFactEps || []).includes("ep_44") },
+        { num: 193, id: "v39_ex1_northeast", group: "story", icon: "assets/icons/achievements/ach_193.webp", title: "Mũi Viễn Chinh Đông Bắc (EX-1)", desc: "Hoàn thành toàn bộ 6 hồi Ngoại Truyện EX-1 từ Thicket Excavations đến General Atomics Galleria.", reward: { targeted: 5, lunchbox: 2 }, check: (t) => hasAll(t.readLnEps || [], ["ch4_ex1a", "ch4_ex1b", "ch4_ex1c", "ch4_ex1d", "ch4_ex1e", "ch4_ex1f"]), prog: (t) => [countIn(t.readLnEps || [], ["ch4_ex1a", "ch4_ex1b", "ch4_ex1c", "ch4_ex1d", "ch4_ex1e", "ch4_ex1f"]), 6] },
+        { num: 194, id: "v39_ex2_south", group: "story", icon: "assets/icons/achievements/ach_194.webp", title: "Mũi Viễn Chinh Phía Nam (EX-2)", desc: "Hoàn thành toàn bộ 6 hồi Ngoại Truyện EX-2 qua Graygarden, Oberland Station & Beantown Brewery.", reward: { targeted: 5, lunchbox: 2 }, check: (t) => hasAll(t.readLnEps || [], ["ch4_ex2a", "ch4_ex2b", "ch4_ex2c", "ch4_ex2d", "ch4_ex2e", "ch4_ex2f"]), prog: (t) => [countIn(t.readLnEps || [], ["ch4_ex2a", "ch4_ex2b", "ch4_ex2c", "ch4_ex2d", "ch4_ex2e", "ch4_ex2f"]), 6] },
+        { num: 195, id: "v39_ex3_southwest", group: "story", icon: "assets/icons/achievements/ach_195.webp", title: "Mũi Viễn Chinh Tây Nam (EX-3)", desc: "Hoàn thành toàn bộ 4 hồi Ngoại Truyện EX-3 qua Wicked Shipping, Sunshine Tidings & Federal Ration Stockpile.", reward: { targeted: 5, lunchbox: 2 }, check: (t) => hasAll(t.readLnEps || [], ["ch4_ex3a", "ch4_ex3b", "ch4_ex3c", "ch4_ex3d"]), prog: (t) => [countIn(t.readLnEps || [], ["ch4_ex3a", "ch4_ex3b", "ch4_ex3c", "ch4_ex3d"]), 4] },
+        { num: 196, id: "v39_map_29_nodes", group: "fallout", icon: "assets/icons/achievements/ach_196.webp", title: "Chinh Phục 29 Địa Danh Commonwealth", desc: "Mở và khám phá đầy đủ cả 29 tọa độ địa danh trên Bản đồ Chiến thuật Pip-Boy Commonwealth.", reward: { targeted: 8, lunchbox: 3 }, check: (t) => (t.viewedMapNodes || []).length >= 29, prog: (t) => [Math.min(29, (t.viewedMapNodes || []).length), 29] },
+        { num: 197, id: "v39_g36_sisters", group: "gfl", icon: "assets/icons/achievements/ach_197.webp", title: "Tam Chị Em Nhà G36", desc: "Chiêu mộ trọn bộ 3 chị em dòng súng G36: Centaureissi (G36), Andoris (G36K) & Cecilia (G36C).", reward: { targeted: 8, cores: 40 }, check: (t, g) => hasAllDolls(g, ["gfl2_centaureissi", "gfl2_andoris", "gfl2_cecilia"]), prog: (t, g) => [countDolls(g, ["gfl2_centaureissi", "gfl2_andoris", "gfl2_cecilia"]), 3] },
+        { num: 198, id: "v39_idol_squad", group: "gfl", icon: "assets/icons/achievements/ach_198.webp", title: "Hội Thần Tượng Sân Khấu Elmo", desc: "Chiêu mộ trọn bộ tam ca thần tượng: Yoohee (K2), Vepley & Sharkry vào Kho Elmo.", reward: { targeted: 8, cores: 40 }, check: (t, g) => hasAllDolls(g, ["gfl2_yoohee", "gfl2_vepley", "doll_sharkry"]), prog: (t, g) => [countDolls(g, ["gfl2_yoohee", "gfl2_vepley", "doll_sharkry"]), 3] },
+        { num: 199, id: "v39_chibi_switch", group: "gfl", icon: "assets/icons/achievements/ach_199.webp", title: "Biến Hóa Chibi GFL1 ⇄ GFL2", desc: "Chuyển đổi phong cách Chibi động giữa GFL1 và GFL2 trong hồ sơ T-Doll.", reward: { standard: 3, cores: 15 }, check: (t) => (t.chibiStyleSwitches || 0) >= 1, prog: (t) => [Math.min(1, t.chibiStyleSwitches || 0), 1] },
+        { num: 200, id: "v39_victory_dance_10", group: "gfl", icon: "assets/icons/achievements/ach_200.webp", title: "Vũ Điệu Chiến Thắng ×10", desc: "Chạm Chibi T-Doll kích hoạt hoạt ảnh múa ăn mừng Victory đủ 10 lần trên tàu Elmo.", reward: { targeted: 4, cores: 20 }, check: (t) => (t.chibiVictoryCount || 0) >= 10, prog: (t) => [Math.min(10, t.chibiVictoryCount || 0), 10] },
+        { num: 201, id: "v39_iop_historian", group: "armory", icon: "assets/icons/achievements/ach_201.webp", title: "Nhà Sử Học Vũ Khí IOP", desc: "Đọc mục Mô tả chính thức (Official Description · IOPWiki) trong hồ sơ ít nhất 5 T-Doll khác nhau.", reward: { standard: 4, cores: 20 }, check: (t) => (t.officialDescDolls || []).length >= 5, prog: (t) => [Math.min(5, (t.officialDescDolls || []).length), 5] },
+        { num: 202, id: "v39_oath_hall_open", group: "gfl", icon: "assets/icons/achievements/ach_202.webp", title: "Mở Cửa Sảnh Thệ Ước", desc: "Đặt chân vào Sảnh Thệ Ước MBV Elmo (#oathHallModal) để xem phòng kỷ niệm & Thẻ Chỉ Huy.", reward: { standard: 3, cores: 15 }, check: (t) => (t.oathHallOpens || 0) >= 1 },
+        { num: 203, id: "v39_oath_harem_3", group: "gfl", icon: "assets/icons/achievements/ach_203.webp", title: "Hậu Cung Ba Chiếc Nhẫn", desc: "Trao Nhẫn Thệ Ước (Covenant Ring) cho ít nhất 3 T-Doll khác nhau trên chiến xa Elmo.", reward: { targeted: 10, rings: 1 }, check: (t, g) => (g.oathCount || 0) >= 3, prog: (t, g) => [Math.min(3, g.oathCount || 0), 3] },
+        { num: 204, id: "v39_custom_nickname", group: "gfl", icon: "assets/icons/achievements/ach_204.webp", title: "Biệt Danh Dành Riêng Cho Em", desc: "Đặt và lưu biệt danh riêng cho một T-Doll đã trao Nhẫn Thệ Ước.", reward: { targeted: 3, cores: 15 }, check: (t, g) => (t.oathNicknamesSet || 0) >= 1 || (g.oathNicknameCount || 0) >= 1 },
+        { num: 205, id: "v39_export_commander_card", group: "squad", icon: "assets/icons/achievements/ach_205.webp", title: "Thẻ Định Danh Chỉ Huy Elmo", desc: "Xuất thành công ảnh Thẻ Căn Cước Chỉ Huy MBV Elmo định dạng .PNG trong Sảnh Thệ Ước.", reward: { targeted: 4, cores: 20 }, check: (t) => (t.commanderCardExports || 0) >= 1 },
+        { num: 206, id: "v39_training_rookie", group: "armory", icon: "assets/icons/achievements/ach_206.webp", title: "Tân Binh Phòng Huấn Luyện", desc: "Tham gia thử thách đầu tiên tại Phòng Huấn Luyện Chiến Thuật Elmo.", reward: { standard: 3, cores: 15 }, check: (t) => (t.arcadePlays || 0) >= 1, prog: (t) => [Math.min(1, t.arcadePlays || 0), 1] },
+        { num: 207, id: "v39_voice_streak_5", group: "armory", icon: "assets/icons/achievements/ach_207.webp", title: "Thính Giác Chuẩn Xác (Chuỗi 5)", desc: "Đạt chuỗi 5 câu trả lời đúng liên tiếp trong chế độ Đoán Giọng T-Doll.", reward: { targeted: 3, cores: 15 }, check: (t) => (t.bestVoiceStreak || 0) >= 5, prog: (t) => [Math.min(5, t.bestVoiceStreak || 0), 5] },
+        { num: 208, id: "v39_voice_streak_10", group: "armory", icon: "assets/icons/achievements/ach_208.webp", title: "Đôi Tai Vàng Chiến Xa (Chuỗi 10)", desc: "Đạt chuỗi 10 câu trả lời đúng liên tiếp trong chế độ Đoán Giọng T-Doll.", reward: { targeted: 6, cores: 30 }, check: (t) => (t.bestVoiceStreak || 0) >= 10, prog: (t) => [Math.min(10, t.bestVoiceStreak || 0), 10] },
+        { num: 209, id: "v39_silhouette_streak_5", group: "armory", icon: "assets/icons/achievements/ach_209.webp", title: "Thợ Súng Nhìn Bóng Biết Tên (Chuỗi 5)", desc: "Đạt chuỗi 5 câu trả lời đúng liên tiếp trong chế độ Soi Bóng Vũ Khí.", reward: { targeted: 3, cores: 15 }, check: (t) => (t.bestWeaponStreak || 0) >= 5, prog: (t) => [Math.min(5, t.bestWeaponStreak || 0), 5] },
+        { num: 210, id: "v39_silhouette_streak_10", group: "armory", icon: "assets/icons/achievements/ach_210.webp", title: "Xạ Thủ Soi Bóng Bách Phát (Chuỗi 10)", desc: "Đạt chuỗi 10 câu trả lời đúng liên tiếp trong chế độ Soi Bóng Vũ Khí.", reward: { targeted: 6, cores: 30 }, check: (t) => (t.bestWeaponStreak || 0) >= 10, prog: (t) => [Math.min(10, t.bestWeaponStreak || 0), 10] },
+        { num: 211, id: "v39_robco_hack_clear", group: "fallout", icon: "assets/icons/achievements/ach_211.webp", title: "Phá Khóa Terminal RobCo", desc: "Giải mã thành công màn hình Terminal RobCo Industries (TM) Termlink đầu tiên.", reward: { lunchbox: 2, cores: 15 }, check: (t) => (t.hackWins || 0) >= 1, prog: (t) => [Math.min(1, t.hackWins || 0), 1] },
+        { num: 212, id: "v39_robco_hack_master", group: "fallout", icon: "assets/icons/achievements/ach_212.webp", title: "Ác Mộng Của RobCo", desc: "Phá khóa thành công Terminal RobCo ở cấp bậc thầy hoặc thắng đủ 5 màn không khóa máy.", reward: { targeted: 5, lunchbox: 2 }, check: (t) => (t.hackMasterWins || 0) >= 1 || (t.hackWins || 0) >= 5, prog: (t) => [(t.hackMasterWins || 0) >= 1 ? 5 : Math.min(5, t.hackWins || 0), 5] },
+        { num: 213, id: "v39_chibi_memory_14", group: "gfl", icon: "assets/icons/achievements/ach_213.webp", title: "Siêu Trí Nhớ Lật Thẻ Chibi", desc: "Hoàn thành bàn mini-game Lật Thẻ Chibi T-Doll trong dưới 14 lượt lật.", reward: { targeted: 5, cores: 25 }, check: (t) => (t.bestMemoryMoves || 0) > 0 && (t.bestMemoryMoves || 999) < 14 },
+        { num: 214, id: "v39_quiz_50_correct", group: "armory", icon: "assets/icons/achievements/ach_214.webp", title: "Giáo Quan Trường Bắn Elmo (50 Câu)", desc: "Tích lũy tổng cộng 50 câu trả lời đúng trên tất cả các chế độ Phòng Huấn Luyện.", reward: { targeted: 8, cores: 40 }, check: (t) => (t.arcadeTotalCorrect || 0) >= 50, prog: (t) => [Math.min(50, t.arcadeTotalCorrect || 0), 50] },
+        { num: 215, id: "v39_gacha_ticket_hunter", group: "gacha", icon: "assets/icons/achievements/ach_215.webp", title: "Thợ Săn Vé Procurement", desc: "Nhận phần thưởng Vé Gacha từ các thử thách Phòng Huấn Luyện Elmo.", reward: { targeted: 5, standard: 5 }, check: (t) => (t.arcadeRewardsClaimed || 0) >= 1, prog: (t) => [Math.min(1, t.arcadeRewardsClaimed || 0), 1] },
     ];
     // Phủ nền đồng đều 100% cho toàn bộ 175 thẻ Thành Tựu (ảnh riêng + xoay vòng danh mục chống trùng nền liền kề)
     (function assignAchievementBackgrounds() {
@@ -628,6 +657,21 @@
             viewedMapNodes: [],
             statusTabsViewed: [],
             compared46mm: false,
+            // V3.9 Tracker Fields (Sảnh Thệ Ước, Thẻ Chỉ Huy & Hooks Phòng Huấn Luyện Phần B2)
+            chibiStyleSwitches: 0,
+            chibiVictoryCount: 0,
+            officialDescDolls: [],
+            oathHallOpens: 0,
+            oathNicknamesSet: 0,
+            commanderCardExports: 0,
+            arcadePlays: 0,
+            bestVoiceStreak: 0,
+            bestWeaponStreak: 0,
+            hackWins: 0,
+            hackMasterWins: 0,
+            bestMemoryMoves: 0,
+            arcadeTotalCorrect: 0,
+            arcadeRewardsClaimed: 0,
         };
     }
 
@@ -649,7 +693,7 @@
                 "filteredUniverses", "heardSfx", "readGunFactEps", "lnChaptersDone",
                 "mapModes", "secretKeywords", "viewedMeleeIds", "viewedEnergyIds",
                 "squadBgs", "radioChannels", "cutscenesSeen",
-                "readLnEps", "viewedMapNodes", "statusTabsViewed",
+                "readLnEps", "viewedMapNodes", "statusTabsViewed", "officialDescDolls",
             ].forEach((k) => {
                 tr[k] = Array.isArray(tr[k]) ? Array.from(new Set(tr[k])) : [];
             });
@@ -933,6 +977,16 @@
         .ach-card.claimable { border-color: #fbbf24; box-shadow: 0 0 18px rgba(251, 191, 36, 0.24); }
         .ach-card.locked { opacity: 0.84; }
         .ach-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+        .ach-card-head-left { display: flex; align-items: flex-start; gap: 10px; min-width: 0; flex: 1; }
+        .ach-icon-badge {
+            width: 48px; height: 48px; border-radius: 9px; flex-shrink: 0;
+            background: radial-gradient(circle at 50% 45%, rgba(251, 191, 36, 0.16), rgba(8, 13, 22, 0.90));
+            border: 1.5px solid rgba(148, 163, 184, 0.38);
+            display: flex; align-items: center; justify-content: center; padding: 3px; box-sizing: border-box;
+        }
+        .ach-card.unlocked .ach-icon-badge { border-color: rgba(251, 191, 36, 0.68); box-shadow: 0 0 12px rgba(251, 191, 36, 0.22); }
+        .ach-icon-badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .ach-card.locked .ach-icon-badge img { filter: grayscale(0.45) brightness(0.82); }
         .ach-num { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--g-accent, #94a3b8); display: inline-flex; align-items: center; gap: 5px; }
         .ach-title { font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 14.5px; font-weight: 700; color: #f8fafc; line-height: 1.25; }
         .ach-desc { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin: 0; }
@@ -1255,8 +1309,11 @@
         const gMeta = GROUPS.find((g) => g.id === ach.group) || GROUPS[0];
         const card = document.createElement("div");
         card.className = `ach-toast-card ${ach.num === 100 ? "miracle" : ""}`;
+        const toastIcoHtml = ach.icon
+            ? `<img class="ui-icon-img lg" src="${esc(ach.icon)}" alt="" aria-hidden="true" style="width:36px;height:36px;object-fit:contain;">`
+            : (ach.num === 100 ? achIconImg(ACH_UI_ICONS.secret, "lg") : achIconImg(gMeta.icon, "lg"));
         card.innerHTML = `
-            <div class="ach-toast-ico">${ach.num === 100 ? achIconImg(ACH_UI_ICONS.secret, "lg") : achIconImg(gMeta.icon, "lg")}</div>
+            <div class="ach-toast-ico">${toastIcoHtml}</div>
             <div style="min-width:0; flex:1;">
                 <div class="ach-toast-kicker">MỞ KHÓA THÀNH TỰU #${String(ach.num).padStart(3, "0")} · ${esc(gMeta.label)}</div>
                 <div class="ach-toast-title">${esc(ach.title)}</div>
@@ -1531,12 +1588,19 @@
             const bgClass = hasBg ? (isSecretLocked ? " has-bg secret-blur" : " has-bg") : "";
             const bgStyle = hasBg ? `; --ach-bg:url('${esc(cardBg)}')` : "";
 
+            const iconBadgeHtml = (a.icon && !isSecretLocked)
+                ? `<div class="ach-icon-badge"><img src="${esc(a.icon)}" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>`
+                : "";
+
             return `
                 <div class="ach-card ${isUnl ? (isClm ? "unlocked" : "unlocked claimable") : "locked"}${bgClass}" style="--g-accent:${gMeta.accent}${bgStyle}">
                     <div class="ach-card-top">
-                        <div>
-                            <div class="ach-num">#${String(a.num).padStart(3, "0")} · ${achIconImg(gMeta.icon, "sm")} ${esc(badgeLabel)}</div>
-                            <div class="ach-title">${esc(titleTxt)}</div>
+                        <div class="ach-card-head-left">
+                            ${iconBadgeHtml}
+                            <div style="min-width:0; flex:1;">
+                                <div class="ach-num">#${String(a.num).padStart(3, "0")} · ${achIconImg(gMeta.icon, "sm")} ${esc(badgeLabel)}</div>
+                                <div class="ach-title">${esc(titleTxt)}</div>
+                            </div>
                         </div>
                         ${progHtml}
                     </div>
@@ -1790,6 +1854,74 @@
             }
             case "planner_run": {
                 tr.plannerRuns = (tr.plannerRuns || 0) + 1;
+                break;
+            }
+            // === V3.9 EVENTS (#199-#205) ===
+            case "doll_chibi_switch": {
+                tr.chibiStyleSwitches = (tr.chibiStyleSwitches || 0) + 1;
+                break;
+            }
+            case "chibi_victory_dance": {
+                tr.chibiVictoryCount = (tr.chibiVictoryCount || 0) + 1;
+                break;
+            }
+            case "official_desc_read": {
+                const did = String(data || "");
+                if (did) pushUnique(tr.officialDescDolls, did);
+                break;
+            }
+            case "oath_hall_open": {
+                tr.oathHallOpens = (tr.oathHallOpens || 0) + 1;
+                break;
+            }
+            case "oath_nickname_set": {
+                tr.oathNicknamesSet = (tr.oathNicknamesSet || 0) + 1;
+                break;
+            }
+            case "commander_card_export": {
+                tr.commanderCardExports = (tr.commanderCardExports || 0) + 1;
+                break;
+            }
+            // === V3.9 PART B2 READY HOOKS (PHÒNG HUẤN LUYỆN ELMO #206-#215) ===
+            case "arcade_play": {
+                tr.arcadePlays = (tr.arcadePlays || 0) + 1;
+                break;
+            }
+            case "quiz_voice_streak": {
+                const stv = Number(typeof data === "object" && data ? (data.streak ?? data.best ?? 0) : data) || 0;
+                tr.bestVoiceStreak = Math.max(tr.bestVoiceStreak || 0, stv);
+                break;
+            }
+            case "quiz_weapon_streak": {
+                const stw = Number(typeof data === "object" && data ? (data.streak ?? data.best ?? 0) : data) || 0;
+                tr.bestWeaponStreak = Math.max(tr.bestWeaponStreak || 0, stw);
+                break;
+            }
+            case "hack_win": {
+                tr.hackWins = (tr.hackWins || 0) + 1;
+                if (data && typeof data === "object" && (data.master || data.hard || Number(data.difficulty || 0) >= 2)) {
+                    tr.hackMasterWins = (tr.hackMasterWins || 0) + 1;
+                }
+                break;
+            }
+            case "memory_win": {
+                const mv = Number(typeof data === "object" && data ? (data.moves ?? data.turns ?? 0) : data) || 0;
+                if (mv > 0) {
+                    tr.bestMemoryMoves = tr.bestMemoryMoves > 0 ? Math.min(tr.bestMemoryMoves, mv) : mv;
+                }
+                break;
+            }
+            case "arcade_total_correct": {
+                if (data && typeof data === "object" && data.total !== undefined) {
+                    tr.arcadeTotalCorrect = Math.max(tr.arcadeTotalCorrect || 0, Number(data.total) || 0);
+                } else {
+                    const inc = Number(typeof data === "object" && data ? (data.delta ?? 1) : (data ?? 1)) || 1;
+                    tr.arcadeTotalCorrect = (tr.arcadeTotalCorrect || 0) + inc;
+                }
+                break;
+            }
+            case "arcade_reward_claim": {
+                tr.arcadeRewardsClaimed = (tr.arcadeRewardsClaimed || 0) + 1;
                 break;
             }
             case "gacha_state_sync": {

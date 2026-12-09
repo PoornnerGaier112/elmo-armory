@@ -1,1 +1,424 @@
-{"id":"ch2_17","chapter_num":2,"chapter_code":"CHƯƠNG 2","chapter_title":"Đường Vòng Phương Tây & Pháo Đài Thép","code":"Hồi 2.17","title":"Lỗ Tường Gạch, Biển Lửa Tầng Hầm & Quái Vật Giáp Hàn Mui Xe","location":"Tầng Hầm & Dây Chuyền Lắp Ráp Corvega","map_node":"lexington_corvega","accent":"#f97316","scene":{"file":"assets/ln/scenes/corvega_assembly.webp","label":"Khu Dây Chuyền Lắp Ráp Corvega","desc":"Dây chuyền cánh tay robot đúc & lắp ráp khung xe tiền chiến trong lõi Pháo đài Corvega (Hồi 2.17–2.18)","gradient":"linear-gradient(135deg, #2b130e 0%, #6b2b1a 48%, #120907 100%)","accent":"#f97316","id":"corvega_assembly","exists":true},"bgm":{"file":"assets/ln/bgm/fo4_corvega_raid.mp3","label":"Dominant Species — Đột Kích Corvega (FO4 OST)","desc":"Nhạc hành quân đánh chiếm Lexington & tổng tiến công Pháo đài thép Corvega","id":"fo4_corvega_raid","exists":true},"video":null,"cues":[],"excerpt":"Đôi ủng thép nặng trịch của bộ Power Armor T-45b giậm mạnh, húc bung cặp cửa đôi cuối Sảnh Lễ tân bật đập vào vách tường bê tông. Làn khói trắng khét lẹt từ cây cột đang cháy vẫn còn cu…","word_count":2928,"read_minutes":12,"has_video":false,"has_holotape":false,"has_voice":false,"cast_keys":["groza","krolik","vepley","mechty","balthilde","suomi","cheeta","asteria","lind","feral_ghoul"],"companions":[{"key":"groza","name":"Groza","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_groza","chibi_url":"assets/chibis/gfl2_groza.webp","cue_id":""},{"key":"krolik","name":"Krolik","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_krolik","chibi_url":"assets/chibis/doll_krolik.webp","cue_id":""},{"key":"vepley","name":"Vepley","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_vepley","chibi_url":"assets/chibis/gfl2_vepley.webp","cue_id":""},{"key":"mechty","name":"Mechty","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_mechty","chibi_url":"assets/chibis/gfl2_mechty.webp","cue_id":""},{"key":"balthilde","name":"Balthilde","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_balthilde","chibi_url":"assets/chibis/doll_balthilde.webp","cue_id":""},{"key":"suomi","name":"Suomi","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_suomi","chibi_url":"assets/chibis/gfl2_suomi.webp","cue_id":""},{"key":"cheeta","name":"Cheeta","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_cheeta","chibi_url":"assets/chibis/gfl2_cheeta.webp","cue_id":""},{"key":"asteria","name":"Asteria","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_asteria","chibi_url":"assets/chibis/gfl2_asteria.webp","cue_id":""},{"key":"lind","name":"Lind","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_lind","chibi_url":"assets/chibis/gfl2_lind.webp","cue_id":""},{"key":"feral_ghoul","name":"Feral Ghoul","role":"Xác sống nhiễm phóng xạ","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/feral_ghoul.jpg","cue_id":"","cue_file":"","cue_exists":false}],"blocks":[{"type":"sfx","html":"RẦM!!"},{"type":"prose","html":"Đôi ủng thép nặng trịch của bộ <strong>Power Armor T-45b</strong> giậm mạnh, húc bung cặp cửa đôi cuối <strong>Sảnh Lễ tân</strong> bật đập vào vách tường bê tông. Làn khói trắng khét lẹt từ cây cột đang cháy vẫn còn cuộn vờn sau lưng <strong>Chỉ huy</strong>—khẩu súng sáu nòng cạn đạn đã bị bỏ lại trên nền gạch vỡ, còn nằm gọn trong bàn tay phải bọc thép của ngài lúc này là <strong>khẩu súng lục 10mm Tự động nổ</strong> vừa độ sáng nay."},{"type":"prose","html":"Vừa ló qua ngưỡng cửa, một tràng đạn súng ống nước lập tức gầm lên tóe lửa từ cuối hành lang. Lối đi thẳng phía trước đã bị đám Raider chất đầy bàn sắt, khung thép và tủ gỗ dựng thành một <strong>chiến lũy chướng ngại vật</strong> bít kín mít; thấp thoáng sau khe hở là mấy nòng súng phục kích, kẹp giữa ba căn phòng văn phòng đổ nát nằm dọc hai bên sườn."},{"type":"dialogue_p","html":"&quot;Cánh phải! Xuyên phòng!&quot;"},{"type":"prose","html":"Không cần đợi lệnh dài dòng, <strong>Groza</strong>, <strong>Krolik</strong> và <strong>Lind</strong> lập tức rẽ phắt sang dãy văn phòng bên tay phải, đạp văng cánh cửa gỗ mục, nhảy gọn qua đống tủ hồ sơ sắt lật nghiêng rồi <strong>luồn thẳng qua mảng tường gạch bị sập thủng toang hoác</strong> để bọc sườn phía sau lớp chiến lũy."},{"type":"prose","html":"Với khung giáp thép cao hơn hai mét rưỡi trên người, Chỉ huy chẳng thể—và cũng chẳng buồn—cúi mình chui qua cái lỗ tường chật hẹp đó. Ngài sải thẳng bước thép ra giữa hành lang tối mờ. Vài viên đạn chì yếu ớt bật tóe hoa lửa <em>KENG! CHÁT!</em> vô hại trên tấm giáp ngực mang biểu tượng chiến xa <strong>Elmo</strong>. Chỉ huy giơ thẳng cánh tay phải—khung trợ lực thủy lực của bộ <strong>T-45b</strong> khóa cứng khớp cổ tay, triệt tiêu sạch hoàn toàn độ giật—rồi siết cò khẩu <strong>10mm Tự động nổ</strong> một nhịp ngắn:"},{"type":"sfx","html":"BÙM-BÙM-BÙM-BÙM!!"},{"type":"prose","html":"Bốn quả cầu lửa phản vật lý liên hoàn nổ bùng ngay chính giữa lớp chướng ngại vật! Bàn gỗ và khung sắt bị xé toạc văng tung tóe trong làn bụi gạch mù mịt, hất văng cả tốp Raider phòng thủ ngã ngửa ra sau—đập thẳng vào tầm họng khẩu <strong>OTs-14</strong> của Groza và loạt <strong>AA-12</strong> trầm đục của Lind vừa chui ra từ lỗ tường gạch quét sạch gọn lỏn."},{"type":"prose","html":"Dọn trắng dãy văn phòng, cả đội tiến xuống một nhịp cầu thang bê tông ngắn, hạ gọn hai tên gác hoảng loạn rồi dừng phanh ngay tại <strong>ngã ba chữ T</strong> lạnh lẽo mùi dầu máy. Nhìn hai nhánh đường chia đôi rõ rệt trước mắt, giọng nói vang âm kim loại qua bộ loa mũ giáp của <strong>Chỉ huy</strong> lập tức chốt phương án gọng kìm:"},{"type":"dialogue_p","html":"&quot;Chia đôi tại đây. Balthilde, Lind, Vepley theo tôi vào buồng thang máy bên trái—chúng ta lên thẳng tầng trên cùng làm mũi búa tạ hút toàn bộ hỏa lực. Groza dẫn Krolik, Mechty, Suomi và Cheeta rẽ phải bám theo mũi tên trắng, đi vòng qua khu bếp ăn công nhân đánh thọc sườn hệ thống sàn trên cao!&quot;"},{"type":"sfx","html":"KÉTTTT—RẦM!!"},{"type":"prose","html":"Bốn người của <strong>Mũi Húc Thẳng</strong> lập tức bước gọn vào <strong>buồng thang máy chở hàng công nghiệp</strong> rỉ sét bên trái. Cánh cửa lưới sắt vừa kéo sập xuống, sợi dây cáp thép bên trên rít lên kèn kẹt, nặng nề kéo khối thép sơn lửa đỏ cùng ba nữ T-Doll đi thẳng lên lòng pháo đài. Cùng tích tắc ấy, năm bóng dáng của <strong>Mũi Đánh Úp</strong> đã rẽ phắt sang phải, nối đuôi nhau lao vọt theo những mũi tên sơn trắng bong tróc trên vách bê tông."},{"type":"prose","html":"Ánh đèn pin trên mũi súng <strong>Groza</strong> quét ngang hành lang tầng lửng ẩm thấp. Ngay khi năm người của Mũi 2 vừa áp sát khúc rẽ dẫn sâu xuống khu <strong>tầng hầm máy ngập dầu hỏa</strong>—nhánh tối om ăn thông thẳng ra đường ống cống ngoài Lexington—một tràng cười man rợ đột ngột dội xuống từ bậc cầu thang phía trên!"},{"type":"sfx","html":"KÉTTTT—RẦM!!"},{"type":"prose","html":"Một tên Raider phục kích trên đầu cầu thang giật mạnh cần gạt cơ học mở toang cánh cửa sập tầng hầm, rồi cùng đồng bọn vung tay <strong>ném liền hai chai bom xăng cháy rực xuống thẳng vũng dầu đen kịt bên dưới!</strong>"},{"type":"sfx","html":"PHỪNGGGGGGG!!"},{"type":"prose","html":"Một bức tường lửa đỏ rực cuồn cuộn khói đen lập tức bốc cao chạm trần, chắn phăng lối đi trong tích tắc! Kinh dị hơn nữa, lao xuyên thẳng qua màn lửa hừng hực đang tràn ngược lên các bậc thang bê tông là <strong>cả một bầy Feral Ghoul bị đám cướp nhốt sẵn dưới hầm</strong>—da thịt chúng bốc cháy rừng rực mùi khét lẹt, gào rú điên dại tràn lên như lũ thiêu thân, quyết ép chặt Mũi 2 vào thế kẹt giữa biển lửa bên dưới và mưa đạn từ trên tầng lửng!"},{"type":"dialogue_p","html":"&quot;Lùi nửa bước! Để tôi dập nó!&quot;"},{"type":"prose","html":"Giữa luồng khí nóng rát phả thẳng vào mặt, <strong>Suomi</strong> chẳng hề nao núng. Cô nàng Phần Lan bước xoẹt lên trước một bước, dùng răng giật phăng chốt an toàn của <strong>quả lựu đạn sương băng</strong> rồi tung thẳng vào chính giữa khúc cổ chai đang bùng cháy!"},{"type":"sfx","html":"XOÈÈÈÈÈÈ—RẮC!!"},{"type":"prose","html":"Một đám mây khí lạnh âm sâu lập tức bung tỏa dữ dội như hơi thở bão tuyết! Ngọn lửa dầu hung hãn tắt ngấm trong đúng nửa giây; lớp dầu loang lẫn mặt sàn bê tông tức thì phủ trắng một tầng băng đặc cứng lạo xạo, <strong>đóng đông cứng ngắc cả tốp Feral Ghoul đi đầu thành những pho tượng băng méo mó ngay tại chỗ!</strong>"},{"type":"prose","html":"Khoảng thở ba giây vàng ngọc vừa mở ra."},{"type":"prose","html":"<strong>Mechty</strong> lập tức bước lên mép tường, tì cứng <strong>cánh tay phải bọc giáp xám thép</strong> lên khung sắt khóa trục vững như bàn thạch. Khẩu <strong>G11</strong> nguyên khối trên tay cô khẽ rít lên những tràng ba viên siêu tốc, cực êm mà chuẩn xác đến lạnh gáy—<strong>tạch-tạch-tạch! tạch-tạch-tạch!</strong>—xuyên vỡ sọ sạch sẽ đám xác sống vừa trồi sau lớp băng!"},{"type":"dialogue_p","html":"&quot;Mở đường xong rồi—lên!!&quot; <strong>Krolik</strong> bật vọt qua hàng băng tan, thanh kiếm nhiệt năng đỏ rực vung ngang chặt gục tên cướp gác cầu thang. Theo sát sau lưng cô, <strong>Groza</strong> và <strong>Cheeta</strong> khóa gọn hai góc sườn, cả năm người tràn phăng qua khu <strong>bếp ăn công nhân</strong> bừa bộn bàn ghế đổ nát, lao thẳng về phía cánh cửa thông lên tầng lửng Đại sảnh."},{"type":"prose","html":"Cùng lúc đó, ở đầu bên kia dây cáp—"},{"type":"sfx","html":"RẦM!!"},{"type":"prose","html":"Cánh cửa lưới sắt của chiếc thang máy chở hàng mở bung ra trước một không gian choáng ngợp đến nghẹt thở: <strong>Đại sảnh Dây chuyền Lắp ráp Corvega</strong>. Căn nhà xưởng khổng lồ cao như một nhà thờ thép, tầng dưới chất đầy những cỗ máy ép thủy lực nặng hàng chục tấn cùng kho phôi thép luyện kim sáng lờ mờ; còn vắt ngang lưng chừng không trung là hệ thống <strong>sàn lưới thép</strong> chằng chịt, nơi hàng chục khung vỏ xe hơi Corvega rỉ sét đang treo lơ lửng trên đường ray cẩu trục."},{"type":"sfx","html":"—RÈÈÈÈ—HÁ HÁ HÁ HÁ!!—"},{"type":"prose","html":"Tiếng cười gào khàn đặc, điên dại đầy mùi thuốc kích thích của <strong>Jared</strong> bất ngờ rè vang khắp hệ thống loa công nghiệp cũ kỹ. Ngay tích tắc ấy, toàn bộ đèn trần mờ ảo đồng loạt vụt tắt tối om!"},{"type":"sfx","html":"TÁCH! VÙÙÙÙ!!"},{"type":"prose","html":"Hai cụm <strong>đèn pha quét công suất lớn</strong> từ tầng cao bất ngờ bừng sáng chói lòa, chiếu xộc thẳng vào cửa thang máy gây lóa trắng mắt! Cùng lúc đó, tiếng mô-tơ bánh răng gầm lên <em>KÈN KẸT!</em>—cả hệ thống <strong>dây chuyền khung vỏ xe treo bắt đầu rầm rầm chuyển động</strong>, biến hàng chục thân xe bằng thép thành những tấm lá chắn di động che khuất cho gần hai chục tên Raider trên các tầng sàn lưới thép đồng loạt xả đạn như mưa rào xuống dưới!"},{"type":"sfx","html":"TẠCH-TẠCH-TẠCH-TẠCH!! CHÍU!! ĐOÀNG!!"},{"type":"dialogue_p","html":"&quot;Tản ra sau trụ thép ngay!!&quot; <strong>Chỉ huy</strong> giậm bước sắt chắn thẳng trước cửa thang máy, giơ cánh tay thép làm bức tường sống che cho <strong>Vepley</strong>, <strong>Lind</strong> và <strong>Balthilde</strong> nhanh chóng lăn người vào sau mấy chân cột dầm chữ I. Mưa đạn chì găm keng keng dày đặc trên lớp sơn lửa đỏ; thậm chí hai phát tia năng lượng nóng rẫy bắn xiên xuống vai Lind vừa lọt vào tầm hoạt động quanh Chỉ huy cũng đột ngột chạm phải <strong>trường cộng hưởng tán xạ</strong> vô hình từ chiếc <strong>Pip-Boy</strong>, bẻ góc trượt lệch cắm vào mặt sàn bê tông vô hại!"},{"type":"prose","html":"Thế nhưng luồng sáng trắng xóa từ hai cụm đèn pha trên cao vẫn đang ép chặt tầm ngắm của Mũi 1, không cho ai ngóc đầu lên bắn trả chuẩn xác—"},{"type":"sfx","html":"CHÁT!! CHÁT!!"},{"type":"prose","html":"Hai tiếng súng trường đanh gọn, sắc lạnh đến rợn người bất ngờ dội thẳng từ tầng xà thép sát mái vòm nhà xưởng xuống!"},{"type":"sfx","html":"XOẢNG!! XẸT!!"},{"type":"prose","html":"Cả hai cụm đèn pha chói lòa đồng loạt vỡ tan thành màn tia lửa điện nổ lách tách, trả lại bóng tối mờ ảo đầy thuận lợi cho bên dưới! Giọng nói lạnh tanh không chút gợn sóng của <strong>Asteria</strong> lập tức vang lên trên kênh <strong>Zener</strong>—bỏ qua hoàn toàn lối Sảnh Lễ tân tầng trệt, cựu đặc nhiệm 16Lab đã <strong>đột nhập trực tiếp qua cánh cửa phụ trên hệ thống giàn giáo thép xanh ngoài trời</strong>, âm thầm chiếm gọn điểm cao tối thượng trên dãy xà sắt mái vòm:"},{"type":"dialogue_p","html":"&quot;Đèn pha đã tắt. Mũi dưới cứ tiến—tầng trên để tôi khóa.&quot;"},{"type":"prose","html":"Ánh sáng chói mắt vừa tắt phụt, cán cân trận chiến lập tức lật ngược chỉ trong vài nhịp thở!"},{"type":"prose","html":"Từ trên xà thép sát trần, khẩu súng trường hiệu chuẩn đạn 5.56mm của <strong>Asteria</strong> liên tiếp gõ nhịp <em>CHÁT! CHÁT!</em> lạnh lùng tỉa rụng từng tay súng bắn tỉa trên cao. Dưới mặt sàn, <strong>Lind</strong> bật khỏi sau trụ thép xả liên thanh <strong>AA-12</strong> thổi bay tuyến trước, <strong>Vepley</strong> và <strong>Balthilde</strong> bắn yểm trợ sát cánh bên sườn <strong>Chỉ huy</strong>. Và đúng tích tắc ấy, cánh cửa sắt bên hông tầng lửng bật tung <em>RẦM!</em>—toàn bộ <strong>Mũi 2</strong> của <strong>Groza, Krolik, Mechty, Suomi và Cheeta</strong> tràn ùa ra đánh thọc thẳng vào sườn hệ thống sàn lưới thép, xé nát tuyến phòng thủ của đám Raider thành từng mảnh vụn!"},{"type":"prose","html":"Tiếng la hét hoảng loạn của lũ cướp vang dội khắp đại sảnh. Thế nhưng, ngay khi cả đội đang chuẩn bị dồn quân tiến thẳng về phía khu văn phòng trên cao của Jared—"},{"type":"sfx","html":"RẦM!! RẦM!! RẦM!!"},{"type":"prose","html":"Toàn bộ hệ thống sàn lưới thép dưới chân họ đột ngột rung lên bần bật theo từng bước giậm điên cuồng, nặng trịch đến rợn tóc gáy!"},{"type":"prose","html":"Lao xộc ra từ sau một hàng khung vỏ xe hơi đang lướt qua trên dây chuyền là con bài cận vệ cuối cùng mà đám thợ cơ khí điên rồ của Jared chắp vá ngay trong lòng nhà máy ô tô này: <strong>một gã Raider cao lớn dị thường</strong>, đôi mắt trợn trừng đỏ ngầu như sắp nổ tung vì tiêm quá liều <strong>Psycho-Jet</strong>. Thân thể gã bị bắt vít cố định vào <strong>một bộ khung xương Power Armor trần trụi không lớp vỏ chuẩn</strong>; hàn chết trước ngực gã là nguyên <strong>một tấm nắp ca-pô xe hơi Corvega đen kịt uốn cong</strong> làm tấm khiên thép thô bạo, hai bên cầu vai tua tủa những đoạn ống xả xe cắt nhọn lởm chởm. Và vung lên trên hai bàn tay sắt của gã là <strong>một cây búa tạ phản lực khổng lồ</strong>, phía sau đầu búa gắn động cơ đẩy đang phun ra một luồng lửa xanh gầm rít điên cuồng!"},{"type":"dialogue_p","html":"&quot;GIẾT HẾT CHÚNG MÀYYYYY!!&quot;"},{"type":"prose","html":"Gầm lên như một con bò mộng mất trí, <strong>Gã Giáp Hàn Mui Xe</strong> lao bổ thẳng tới như chiếc xe tải mất phanh, tận dụng đà chạy vung ngược cây <strong>búa tạ phản lực</strong> gầm rú xé gió giáng một cú trời giáng thẳng xuống đầu <strong>Lind</strong> và <strong>Vepley</strong>—đúng tích tắc cả hai cô nàng vừa bắn cạn băng đạn chưa kịp rút chốt thay băng mới!"},{"type":"prose","html":"Không một phần mười giây do dự!"},{"type":"prose","html":"Bên trong mũ giáp <strong>T-45b</strong>, <strong>Chỉ huy</strong> đẩy hết công suất mô-tơ khớp gối lao chắn ngang thẳng vào quỹ đạo cú đập! Ngài siết chặt hai bàn tay thép, vung bắt chéo cả hai cẳng tay sơn ngọn lửa đỏ lên đón đỡ trực diện vào cán búa sắt!"},{"type":"sfx","html":"CHOANGGGGGGGGGGG!!"},{"type":"prose","html":"Một vụ nổ hoa lửa chói lòa phun tung tóe ngập cả khoang sàn lưới thép!"},{"type":"prose","html":"Động cơ phản lực gắn sau đầu búa gầm rít điên dại, ép hai bàn chân thép của bộ <strong>T-45b</strong> trượt lùi hẳn nửa bước, cày thành hai vệt sáng rực lửa trên mặt lưới sắt! Các khớp thủy lực trên vai và khuỷu tay Chỉ huy rên rỉ kèn kẹt dưới áp lực nặng hàng tấn—thế nhưng <strong>bộ khung thép do chính tay Balthilde đại tu vẫn trụ vững sừng sững như một ngọn núi, không hề sụp đổ!</strong>"},{"type":"prose","html":"Cú chặn đứng đột ngột làm chính gã khổng lồ giáp hàn bị dội ngược lực, khựng đà mất thăng bằng đúng một nhịp thở. Và đối với Chỉ huy, một nhịp thở là quá đủ!"},{"type":"sfx","html":"RẦM!!"},{"type":"prose","html":"Ngài dốc lực thúc thẳng một cú lên gối bọc thép nện trúng ngay vào phần khung bụng hở không che chắn của gã cận vệ, khiến hắn gập người gào lên sặc máu! Ngay lập tức, cánh tay phải của T-45b vung lên, <strong>ghì dí thẳng nòng khẩu 10mm Tự động nổ sát vào đúng khe mối hàn thô sơ bên dưới tấm nắp ca-pô xe hơi</strong> rồi siết chặt cò—"},{"type":"sfx","html":"BÙM-BÙM-BÙM-BÙM!!"},{"type":"prose","html":"Bốn phát đạn nổ phản vật lý gầm lên ở cự ly áp sát bỏ mặc luồng sóng nổ dội ngược làm cháy xém lớp sơn lửa đỏ dọc cẳng tay thép ! Áp suất nổ kinh hoàng lùa thẳng vào khe hở lập tức <strong>xé toạc phăng tấm nắp ca-pô xe Corvega hàn chắp vá bay văng ra sau thành hàng đống mảnh sắt vụn nóng rẫy</strong>!"},{"type":"prose","html":"Gã quái vật loạng choạng gào thét điên loạn, vung mạnh cánh tay trái định hất ngược cây búa phản lực quét ngang—"},{"type":"sfx","html":"VÙ—!!"},{"type":"prose","html":"Từ mép sàn tầng lửng ngay sát bên trên, một tia chớp mảnh khảnh đã bật người phóng vút xuống nhanh hơn cả mắt thường! Ngay khoảnh khắc <strong>Krolik</strong> lao lọt trọn vào <strong>vòng hào quang cộng hưởng cận chiến</strong> tỏa ra quanh Chỉ huy, thanh kiếm nhiệt năng trên tay cô bùng cháy lên sắc đỏ rực chói lòa—cô xoay người giữa không trung, vung ngang một đường kiếm sắc ngọt không chút lực cản!"},{"type":"sfx","html":"XÈO—RẮC!!"},{"type":"prose","html":"Toàn bộ cụm khớp thủy lực đầu gối phải của bộ khung xương trần bị <strong>chém phăng đứt lìa</strong>, dầu máy đen kịt bắn tung tóe khắp mặt lưới sắt! Khối thép khổng lồ mất trụ khuỵu sụp xuống một bên—và ngay tích tắc đó, <strong>Balthilde</strong> đã lướt gọn tới ngang hông Chỉ huy, gương mặt lạnh băng đầy khinh bỉ trước mớ mối hàn rác rưởi kia mà bóp cò khẩu <strong>LS/26</strong> bồi trọn một tràng điểm xạ lạnh lùng găm thẳng vào cái đầu không đội mũ giáp của tên cuồng nộ!"},{"type":"sfx","html":"TẠCH-TẠCH-TẠCH!!"},{"type":"prose","html":"Tiếng gầm điên dại tắt ngấm ngay tức thì. Khối thép khổng lồ nặng gần nửa tấn đổ ngửa ra sau, ép gãy thanh lan can sắt rồi rơi tự do <strong>RẦMMMMMMMM!!</strong> xuống đè bẹp dúm một khung vỏ xe Corvega trên dây chuyền bên dưới trong một trận mưa tia lửa điện rực sáng!"},{"type":"prose","html":"Khói thuốc súng cùng mùi dầu máy cháy khét lững lờ trôi khắp <strong>Đại sảnh Dây chuyền Lắp ráp</strong>. Toàn bộ mười chiến binh của chiến xa Elmo lúc này đã hội tụ đầy đủ trên các tầng sàn lưới—đám Raider thường hoặc đã gục chết la liệt, hoặc vứt súng bỏ chạy tán loạn xuống các lối thoát hiểm bên dưới."},{"type":"prose","html":"Phía cuối đại sảnh trên tầng cao nhất, cách biệt hoàn toàn qua một khoảng không sâu hoắm là khu <strong>văn phòng mở không cửa của Jared</strong>—thế nhưng <strong>cây cầu sắt bắc ngang nối liền hai bờ đã bị kéo thu gọn lại</strong>. Trấn giữ ngay mép đầu cầu bên kia là <strong>hai trụ súng máy tự động</strong> đang xoay nòng gầm gừ khóa cứng toàn bộ góc bắn, án ngữ ngay sát bên cạnh <strong>một buồng sạc bằng thép đóng kín chứa con robot bảo vệ hình trụ</strong> im lìm."},{"type":"sfx","html":"TẠCH-TẠCH-TẠCH!!"},{"type":"prose","html":"Một loạt đạn quét sắc lạnh từ hai trụ súng buộc cả nhóm phải thu người nép sát sau dãy cột thép cạnh <strong>Chỉ huy</strong>. Thế nhưng, giữa lúc mọi người đang tính toán góc bắn phá trụ súng qua khoảng không rộng lớn, đôi mắt tinh quái của <strong>Cheeta</strong> chợt sáng rực lên khi cô liếc sang một <strong>bàn điều khiển sàn nhà máy</strong> vẫn đang nhấp nháy ánh đèn xanh rì rầm đặt ngay sát lan can tầng lửng cạnh chỗ họ nấp."},{"type":"prose","html":"Cô nàng kỹ sư rút phắt một que kẹo mút mới tinh nhét tọt vào miệng, đôi tay đã lăm lăm sợi cáp máy tính bảng mà nhếch mép cười cực kỳ gian xảo:"},{"type":"dialogue_p","html":"&quot;Hai cái trụ súng với cây cầu rút kia phiền phức thật đấy <strong>Người Chăm Sóc</strong>… nhưng xem kìa—hình như lão trùm kia quên rút điện cái lồng sắt chứa con robot bảo vệ ngay sát sau lưng lão rồi!&quot;"}]}
+{
+  "id": "ch2_17",
+  "chapter_num": 2,
+  "chapter_code": "CHƯƠNG 2",
+  "chapter_title": "Đường Vòng Phương Tây & Pháo Đài Thép",
+  "code": "Hồi 2.17",
+  "title": "Lỗ Tường Gạch, Biển Lửa Tầng Hầm & Quái Vật Giáp Hàn Mui Xe",
+  "location": "Tầng Hầm & Dây Chuyền Lắp Ráp Corvega",
+  "map_node": "lexington_corvega",
+  "accent": "#f97316",
+  "scene": {
+    "file": "assets/ln/scenes/corvega_assembly.webp",
+    "label": "Khu Dây Chuyền Lắp Ráp Corvega",
+    "desc": "Dây chuyền cánh tay robot đúc & lắp ráp khung xe tiền chiến trong lõi Pháo đài Corvega (Hồi 2.17–2.18)",
+    "gradient": "linear-gradient(135deg, #2b130e 0%, #6b2b1a 48%, #120907 100%)",
+    "accent": "#f97316",
+    "id": "corvega_assembly",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/fo4_corvega_raid.mp3",
+    "label": "Dominant Species — Đột Kích Corvega (FO4 OST)",
+    "desc": "Nhạc hành quân đánh chiếm Lexington & tổng tiến công Pháo đài thép Corvega",
+    "id": "fo4_corvega_raid",
+    "exists": true
+  },
+  "video": null,
+  "cues": [],
+  "excerpt": "Đôi ủng thép nặng trịch của bộ Power Armor T-45b giậm mạnh, húc bung cặp cửa đôi cuối Sảnh Lễ tân bật đập vào vách tường bê tông. Làn khói trắng khét lẹt từ cây cột đang cháy vẫn còn cu…",
+  "word_count": 2928,
+  "read_minutes": 12,
+  "has_video": false,
+  "has_holotape": false,
+  "has_voice": false,
+  "cast_keys": [
+    "groza",
+    "krolik",
+    "vepley",
+    "mechty",
+    "balthilde",
+    "suomi",
+    "cheeta",
+    "asteria",
+    "lind",
+    "feral_ghoul"
+  ],
+  "companions": [
+    {
+      "key": "groza",
+      "name": "Groza",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_groza",
+      "chibi_url": "assets/chibis/gfl2_groza.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "krolik",
+      "name": "Krolik",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_krolik",
+      "chibi_url": "assets/chibis/doll_krolik.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "vepley",
+      "name": "Vepley",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_vepley",
+      "chibi_url": "assets/chibis/gfl2_vepley.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mechty",
+      "name": "Mechty",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_mechty",
+      "chibi_url": "assets/chibis/gfl2_mechty.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "balthilde",
+      "name": "Balthilde",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_balthilde",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "suomi",
+      "name": "Suomi",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_suomi",
+      "chibi_url": "assets/chibis/gfl2_suomi.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "cheeta",
+      "name": "Cheeta",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_cheeta",
+      "chibi_url": "assets/chibis/gfl2_cheeta.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "asteria",
+      "name": "Asteria",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_asteria",
+      "chibi_url": "assets/chibis/gfl2_asteria.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "lind",
+      "name": "Lind",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_lind",
+      "chibi_url": "assets/chibis/gfl2_lind.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "feral_ghoul",
+      "name": "Feral Ghoul",
+      "role": "Xác sống nhiễm phóng xạ",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/feral_ghoul.jpg",
+      "cue_id": "",
+      "cue_file": "",
+      "cue_exists": false,
+      "voice_mode": "terminal_only"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "sfx",
+      "html": "RẦM!!"
+    },
+    {
+      "type": "prose",
+      "html": "Đôi ủng thép nặng trịch của bộ <strong>Power Armor T-45b</strong> giậm mạnh, húc bung cặp cửa đôi cuối <strong>Sảnh Lễ tân</strong> bật đập vào vách tường bê tông. Làn khói trắng khét lẹt từ cây cột đang cháy vẫn còn cuộn vờn sau lưng <strong>Chỉ huy</strong>—khẩu súng sáu nòng cạn đạn đã bị bỏ lại trên nền gạch vỡ, còn nằm gọn trong bàn tay phải bọc thép của ngài lúc này là <strong>khẩu súng lục 10mm Tự động nổ</strong> vừa độ sáng nay."
+    },
+    {
+      "type": "prose",
+      "html": "Vừa ló qua ngưỡng cửa, một tràng đạn súng ống nước lập tức gầm lên tóe lửa từ cuối hành lang. Lối đi thẳng phía trước đã bị đám Raider chất đầy bàn sắt, khung thép và tủ gỗ dựng thành một <strong>chiến lũy chướng ngại vật</strong> bít kín mít; thấp thoáng sau khe hở là mấy nòng súng phục kích, kẹp giữa ba căn phòng văn phòng đổ nát nằm dọc hai bên sườn."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cánh phải! Xuyên phòng!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Không cần đợi lệnh dài dòng, <strong>Groza</strong>, <strong>Krolik</strong> và <strong>Lind</strong> lập tức rẽ phắt sang dãy văn phòng bên tay phải, đạp văng cánh cửa gỗ mục, nhảy gọn qua đống tủ hồ sơ sắt lật nghiêng rồi <strong>luồn thẳng qua mảng tường gạch bị sập thủng toang hoác</strong> để bọc sườn phía sau lớp chiến lũy."
+    },
+    {
+      "type": "prose",
+      "html": "Với khung giáp thép cao hơn hai mét rưỡi trên người, Chỉ huy chẳng thể—và cũng chẳng buồn—cúi mình chui qua cái lỗ tường chật hẹp đó. Ngài sải thẳng bước thép ra giữa hành lang tối mờ. Vài viên đạn chì yếu ớt bật tóe hoa lửa <em>KENG! CHÁT!</em> vô hại trên tấm giáp ngực mang biểu tượng chiến xa <strong>Elmo</strong>. Chỉ huy giơ thẳng cánh tay phải—khung trợ lực thủy lực của bộ <strong>T-45b</strong> khóa cứng khớp cổ tay, triệt tiêu sạch hoàn toàn độ giật—rồi siết cò khẩu <strong>10mm Tự động nổ</strong> một nhịp ngắn:"
+    },
+    {
+      "type": "sfx",
+      "html": "BÙM-BÙM-BÙM-BÙM!!"
+    },
+    {
+      "type": "prose",
+      "html": "Bốn quả cầu lửa phản vật lý liên hoàn nổ bùng ngay chính giữa lớp chướng ngại vật! Bàn gỗ và khung sắt bị xé toạc văng tung tóe trong làn bụi gạch mù mịt, hất văng cả tốp Raider phòng thủ ngã ngửa ra sau—đập thẳng vào tầm họng khẩu <strong>OTs-14</strong> của Groza và loạt <strong>AA-12</strong> trầm đục của Lind vừa chui ra từ lỗ tường gạch quét sạch gọn lỏn."
+    },
+    {
+      "type": "prose",
+      "html": "Dọn trắng dãy văn phòng, cả đội tiến xuống một nhịp cầu thang bê tông ngắn, hạ gọn hai tên gác hoảng loạn rồi dừng phanh ngay tại <strong>ngã ba chữ T</strong> lạnh lẽo mùi dầu máy. Nhìn hai nhánh đường chia đôi rõ rệt trước mắt, giọng nói vang âm kim loại qua bộ loa mũ giáp của <strong>Chỉ huy</strong> lập tức chốt phương án gọng kìm:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chia đôi tại đây. Balthilde, Lind, Vepley theo tôi vào buồng thang máy bên trái—chúng ta lên thẳng tầng trên cùng làm mũi búa tạ hút toàn bộ hỏa lực. Groza dẫn Krolik, Mechty, Suomi và Cheeta rẽ phải bám theo mũi tên trắng, đi vòng qua khu bếp ăn công nhân đánh thọc sườn hệ thống sàn trên cao!&quot;"
+    },
+    {
+      "type": "sfx",
+      "html": "KÉTTTT—RẦM!!"
+    },
+    {
+      "type": "prose",
+      "html": "Bốn người của <strong>Mũi Húc Thẳng</strong> lập tức bước gọn vào <strong>buồng thang máy chở hàng công nghiệp</strong> rỉ sét bên trái. Cánh cửa lưới sắt vừa kéo sập xuống, sợi dây cáp thép bên trên rít lên kèn kẹt, nặng nề kéo khối thép sơn lửa đỏ cùng ba nữ T-Doll đi thẳng lên lòng pháo đài. Cùng tích tắc ấy, năm bóng dáng của <strong>Mũi Đánh Úp</strong> đã rẽ phắt sang phải, nối đuôi nhau lao vọt theo những mũi tên sơn trắng bong tróc trên vách bê tông."
+    },
+    {
+      "type": "prose",
+      "html": "Ánh đèn pin trên mũi súng <strong>Groza</strong> quét ngang hành lang tầng lửng ẩm thấp. Ngay khi năm người của Mũi 2 vừa áp sát khúc rẽ dẫn sâu xuống khu <strong>tầng hầm máy ngập dầu hỏa</strong>—nhánh tối om ăn thông thẳng ra đường ống cống ngoài Lexington—một tràng cười man rợ đột ngột dội xuống từ bậc cầu thang phía trên!"
+    },
+    {
+      "type": "sfx",
+      "html": "KÉTTTT—RẦM!!"
+    },
+    {
+      "type": "prose",
+      "html": "Một tên Raider phục kích trên đầu cầu thang giật mạnh cần gạt cơ học mở toang cánh cửa sập tầng hầm, rồi cùng đồng bọn vung tay <strong>ném liền hai chai bom xăng cháy rực xuống thẳng vũng dầu đen kịt bên dưới!</strong>"
+    },
+    {
+      "type": "sfx",
+      "html": "PHỪNGGGGGGG!!"
+    },
+    {
+      "type": "prose",
+      "html": "Một bức tường lửa đỏ rực cuồn cuộn khói đen lập tức bốc cao chạm trần, chắn phăng lối đi trong tích tắc! Kinh dị hơn nữa, lao xuyên thẳng qua màn lửa hừng hực đang tràn ngược lên các bậc thang bê tông là <strong>cả một bầy Feral Ghoul bị đám cướp nhốt sẵn dưới hầm</strong>—da thịt chúng bốc cháy rừng rực mùi khét lẹt, gào rú điên dại tràn lên như lũ thiêu thân, quyết ép chặt Mũi 2 vào thế kẹt giữa biển lửa bên dưới và mưa đạn từ trên tầng lửng!"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Lùi nửa bước! Để tôi dập nó!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Giữa luồng khí nóng rát phả thẳng vào mặt, <strong>Suomi</strong> chẳng hề nao núng. Cô nàng Phần Lan bước xoẹt lên trước một bước, dùng răng giật phăng chốt an toàn của <strong>quả lựu đạn sương băng</strong> rồi tung thẳng vào chính giữa khúc cổ chai đang bùng cháy!"
+    },
+    {
+      "type": "sfx",
+      "html": "XOÈÈÈÈÈÈ—RẮC!!"
+    },
+    {
+      "type": "prose",
+      "html": "Một đám mây khí lạnh âm sâu lập tức bung tỏa dữ dội như hơi thở bão tuyết! Ngọn lửa dầu hung hãn tắt ngấm trong đúng nửa giây; lớp dầu loang lẫn mặt sàn bê tông tức thì phủ trắng một tầng băng đặc cứng lạo xạo, <strong>đóng đông cứng ngắc cả tốp Feral Ghoul đi đầu thành những pho tượng băng méo mó ngay tại chỗ!</strong>"
+    },
+    {
+      "type": "prose",
+      "html": "Khoảng thở ba giây vàng ngọc vừa mở ra."
+    },
+    {
+      "type": "prose",
+      "html": "<strong>Mechty</strong> lập tức bước lên mép tường, tì cứng <strong>cánh tay phải bọc giáp xám thép</strong> lên khung sắt khóa trục vững như bàn thạch. Khẩu <strong>G11</strong> nguyên khối trên tay cô khẽ rít lên những tràng ba viên siêu tốc, cực êm mà chuẩn xác đến lạnh gáy—<strong>tạch-tạch-tạch! tạch-tạch-tạch!</strong>—xuyên vỡ sọ sạch sẽ đám xác sống vừa trồi sau lớp băng!"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Mở đường xong rồi—lên!!&quot; <strong>Krolik</strong> bật vọt qua hàng băng tan, thanh kiếm nhiệt năng đỏ rực vung ngang chặt gục tên cướp gác cầu thang. Theo sát sau lưng cô, <strong>Groza</strong> và <strong>Cheeta</strong> khóa gọn hai góc sườn, cả năm người tràn phăng qua khu <strong>bếp ăn công nhân</strong> bừa bộn bàn ghế đổ nát, lao thẳng về phía cánh cửa thông lên tầng lửng Đại sảnh."
+    },
+    {
+      "type": "prose",
+      "html": "Cùng lúc đó, ở đầu bên kia dây cáp—"
+    },
+    {
+      "type": "sfx",
+      "html": "RẦM!!"
+    },
+    {
+      "type": "prose",
+      "html": "Cánh cửa lưới sắt của chiếc thang máy chở hàng mở bung ra trước một không gian choáng ngợp đến nghẹt thở: <strong>Đại sảnh Dây chuyền Lắp ráp Corvega</strong>. Căn nhà xưởng khổng lồ cao như một nhà thờ thép, tầng dưới chất đầy những cỗ máy ép thủy lực nặng hàng chục tấn cùng kho phôi thép luyện kim sáng lờ mờ; còn vắt ngang lưng chừng không trung là hệ thống <strong>sàn lưới thép</strong> chằng chịt, nơi hàng chục khung vỏ xe hơi Corvega rỉ sét đang treo lơ lửng trên đường ray cẩu trục."
+    },
+    {
+      "type": "sfx",
+      "html": "—RÈÈÈÈ—HÁ HÁ HÁ HÁ!!—"
+    },
+    {
+      "type": "prose",
+      "html": "Tiếng cười gào khàn đặc, điên dại đầy mùi thuốc kích thích của <strong>Jared</strong> bất ngờ rè vang khắp hệ thống loa công nghiệp cũ kỹ. Ngay tích tắc ấy, toàn bộ đèn trần mờ ảo đồng loạt vụt tắt tối om!"
+    },
+    {
+      "type": "sfx",
+      "html": "TÁCH! VÙÙÙÙ!!"
+    },
+    {
+      "type": "prose",
+      "html": "Hai cụm <strong>đèn pha quét công suất lớn</strong> từ tầng cao bất ngờ bừng sáng chói lòa, chiếu xộc thẳng vào cửa thang máy gây lóa trắng mắt! Cùng lúc đó, tiếng mô-tơ bánh răng gầm lên <em>KÈN KẸT!</em>—cả hệ thống <strong>dây chuyền khung vỏ xe treo bắt đầu rầm rầm chuyển động</strong>, biến hàng chục thân xe bằng thép thành những tấm lá chắn di động che khuất cho gần hai chục tên Raider trên các tầng sàn lưới thép đồng loạt xả đạn như mưa rào xuống dưới!"
+    },
+    {
+      "type": "sfx",
+      "html": "TẠCH-TẠCH-TẠCH-TẠCH!! CHÍU!! ĐOÀNG!!"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tản ra sau trụ thép ngay!!&quot; <strong>Chỉ huy</strong> giậm bước sắt chắn thẳng trước cửa thang máy, giơ cánh tay thép làm bức tường sống che cho <strong>Vepley</strong>, <strong>Lind</strong> và <strong>Balthilde</strong> nhanh chóng lăn người vào sau mấy chân cột dầm chữ I. Mưa đạn chì găm keng keng dày đặc trên lớp sơn lửa đỏ; thậm chí hai phát tia năng lượng nóng rẫy bắn xiên xuống vai Lind vừa lọt vào tầm hoạt động quanh Chỉ huy cũng đột ngột chạm phải <strong>trường cộng hưởng tán xạ</strong> vô hình từ chiếc <strong>Pip-Boy</strong>, bẻ góc trượt lệch cắm vào mặt sàn bê tông vô hại!"
+    },
+    {
+      "type": "prose",
+      "html": "Thế nhưng luồng sáng trắng xóa từ hai cụm đèn pha trên cao vẫn đang ép chặt tầm ngắm của Mũi 1, không cho ai ngóc đầu lên bắn trả chuẩn xác—"
+    },
+    {
+      "type": "sfx",
+      "html": "CHÁT!! CHÁT!!"
+    },
+    {
+      "type": "prose",
+      "html": "Hai tiếng súng trường đanh gọn, sắc lạnh đến rợn người bất ngờ dội thẳng từ tầng xà thép sát mái vòm nhà xưởng xuống!"
+    },
+    {
+      "type": "sfx",
+      "html": "XOẢNG!! XẸT!!"
+    },
+    {
+      "type": "prose",
+      "html": "Cả hai cụm đèn pha chói lòa đồng loạt vỡ tan thành màn tia lửa điện nổ lách tách, trả lại bóng tối mờ ảo đầy thuận lợi cho bên dưới! Giọng nói lạnh tanh không chút gợn sóng của <strong>Asteria</strong> lập tức vang lên trên kênh <strong>Zener</strong>—bỏ qua hoàn toàn lối Sảnh Lễ tân tầng trệt, cựu đặc nhiệm 16Lab đã <strong>đột nhập trực tiếp qua cánh cửa phụ trên hệ thống giàn giáo thép xanh ngoài trời</strong>, âm thầm chiếm gọn điểm cao tối thượng trên dãy xà sắt mái vòm:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đèn pha đã tắt. Mũi dưới cứ tiến—tầng trên để tôi khóa.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Ánh sáng chói mắt vừa tắt phụt, cán cân trận chiến lập tức lật ngược chỉ trong vài nhịp thở!"
+    },
+    {
+      "type": "prose",
+      "html": "Từ trên xà thép sát trần, khẩu súng trường hiệu chuẩn đạn 5.56mm của <strong>Asteria</strong> liên tiếp gõ nhịp <em>CHÁT! CHÁT!</em> lạnh lùng tỉa rụng từng tay súng bắn tỉa trên cao. Dưới mặt sàn, <strong>Lind</strong> bật khỏi sau trụ thép xả liên thanh <strong>AA-12</strong> thổi bay tuyến trước, <strong>Vepley</strong> và <strong>Balthilde</strong> bắn yểm trợ sát cánh bên sườn <strong>Chỉ huy</strong>. Và đúng tích tắc ấy, cánh cửa sắt bên hông tầng lửng bật tung <em>RẦM!</em>—toàn bộ <strong>Mũi 2</strong> của <strong>Groza, Krolik, Mechty, Suomi và Cheeta</strong> tràn ùa ra đánh thọc thẳng vào sườn hệ thống sàn lưới thép, xé nát tuyến phòng thủ của đám Raider thành từng mảnh vụn!"
+    },
+    {
+      "type": "prose",
+      "html": "Tiếng la hét hoảng loạn của lũ cướp vang dội khắp đại sảnh. Thế nhưng, ngay khi cả đội đang chuẩn bị dồn quân tiến thẳng về phía khu văn phòng trên cao của Jared—"
+    },
+    {
+      "type": "sfx",
+      "html": "RẦM!! RẦM!! RẦM!!"
+    },
+    {
+      "type": "prose",
+      "html": "Toàn bộ hệ thống sàn lưới thép dưới chân họ đột ngột rung lên bần bật theo từng bước giậm điên cuồng, nặng trịch đến rợn tóc gáy!"
+    },
+    {
+      "type": "prose",
+      "html": "Lao xộc ra từ sau một hàng khung vỏ xe hơi đang lướt qua trên dây chuyền là con bài cận vệ cuối cùng mà đám thợ cơ khí điên rồ của Jared chắp vá ngay trong lòng nhà máy ô tô này: <strong>một gã Raider cao lớn dị thường</strong>, đôi mắt trợn trừng đỏ ngầu như sắp nổ tung vì tiêm quá liều <strong>Psycho-Jet</strong>. Thân thể gã bị bắt vít cố định vào <strong>một bộ khung xương Power Armor trần trụi không lớp vỏ chuẩn</strong>; hàn chết trước ngực gã là nguyên <strong>một tấm nắp ca-pô xe hơi Corvega đen kịt uốn cong</strong> làm tấm khiên thép thô bạo, hai bên cầu vai tua tủa những đoạn ống xả xe cắt nhọn lởm chởm. Và vung lên trên hai bàn tay sắt của gã là <strong>một cây búa tạ phản lực khổng lồ</strong>, phía sau đầu búa gắn động cơ đẩy đang phun ra một luồng lửa xanh gầm rít điên cuồng!"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;GIẾT HẾT CHÚNG MÀYYYYY!!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Gầm lên như một con bò mộng mất trí, <strong>Gã Giáp Hàn Mui Xe</strong> lao bổ thẳng tới như chiếc xe tải mất phanh, tận dụng đà chạy vung ngược cây <strong>búa tạ phản lực</strong> gầm rú xé gió giáng một cú trời giáng thẳng xuống đầu <strong>Lind</strong> và <strong>Vepley</strong>—đúng tích tắc cả hai cô nàng vừa bắn cạn băng đạn chưa kịp rút chốt thay băng mới!"
+    },
+    {
+      "type": "prose",
+      "html": "Không một phần mười giây do dự!"
+    },
+    {
+      "type": "prose",
+      "html": "Bên trong mũ giáp <strong>T-45b</strong>, <strong>Chỉ huy</strong> đẩy hết công suất mô-tơ khớp gối lao chắn ngang thẳng vào quỹ đạo cú đập! Ngài siết chặt hai bàn tay thép, vung bắt chéo cả hai cẳng tay sơn ngọn lửa đỏ lên đón đỡ trực diện vào cán búa sắt!"
+    },
+    {
+      "type": "sfx",
+      "html": "CHOANGGGGGGGGGGG!!"
+    },
+    {
+      "type": "prose",
+      "html": "Một vụ nổ hoa lửa chói lòa phun tung tóe ngập cả khoang sàn lưới thép!"
+    },
+    {
+      "type": "prose",
+      "html": "Động cơ phản lực gắn sau đầu búa gầm rít điên dại, ép hai bàn chân thép của bộ <strong>T-45b</strong> trượt lùi hẳn nửa bước, cày thành hai vệt sáng rực lửa trên mặt lưới sắt! Các khớp thủy lực trên vai và khuỷu tay Chỉ huy rên rỉ kèn kẹt dưới áp lực nặng hàng tấn—thế nhưng <strong>bộ khung thép do chính tay Balthilde đại tu vẫn trụ vững sừng sững như một ngọn núi, không hề sụp đổ!</strong>"
+    },
+    {
+      "type": "prose",
+      "html": "Cú chặn đứng đột ngột làm chính gã khổng lồ giáp hàn bị dội ngược lực, khựng đà mất thăng bằng đúng một nhịp thở. Và đối với Chỉ huy, một nhịp thở là quá đủ!"
+    },
+    {
+      "type": "sfx",
+      "html": "RẦM!!"
+    },
+    {
+      "type": "prose",
+      "html": "Ngài dốc lực thúc thẳng một cú lên gối bọc thép nện trúng ngay vào phần khung bụng hở không che chắn của gã cận vệ, khiến hắn gập người gào lên sặc máu! Ngay lập tức, cánh tay phải của T-45b vung lên, <strong>ghì dí thẳng nòng khẩu 10mm Tự động nổ sát vào đúng khe mối hàn thô sơ bên dưới tấm nắp ca-pô xe hơi</strong> rồi siết chặt cò—"
+    },
+    {
+      "type": "sfx",
+      "html": "BÙM-BÙM-BÙM-BÙM!!"
+    },
+    {
+      "type": "prose",
+      "html": "Bốn phát đạn nổ phản vật lý gầm lên ở cự ly áp sát bỏ mặc luồng sóng nổ dội ngược làm cháy xém lớp sơn lửa đỏ dọc cẳng tay thép ! Áp suất nổ kinh hoàng lùa thẳng vào khe hở lập tức <strong>xé toạc phăng tấm nắp ca-pô xe Corvega hàn chắp vá bay văng ra sau thành hàng đống mảnh sắt vụn nóng rẫy</strong>!"
+    },
+    {
+      "type": "prose",
+      "html": "Gã quái vật loạng choạng gào thét điên loạn, vung mạnh cánh tay trái định hất ngược cây búa phản lực quét ngang—"
+    },
+    {
+      "type": "sfx",
+      "html": "VÙ—!!"
+    },
+    {
+      "type": "prose",
+      "html": "Từ mép sàn tầng lửng ngay sát bên trên, một tia chớp mảnh khảnh đã bật người phóng vút xuống nhanh hơn cả mắt thường! Ngay khoảnh khắc <strong>Krolik</strong> lao lọt trọn vào <strong>vòng hào quang cộng hưởng cận chiến</strong> tỏa ra quanh Chỉ huy, thanh kiếm nhiệt năng trên tay cô bùng cháy lên sắc đỏ rực chói lòa—cô xoay người giữa không trung, vung ngang một đường kiếm sắc ngọt không chút lực cản!"
+    },
+    {
+      "type": "sfx",
+      "html": "XÈO—RẮC!!"
+    },
+    {
+      "type": "prose",
+      "html": "Toàn bộ cụm khớp thủy lực đầu gối phải của bộ khung xương trần bị <strong>chém phăng đứt lìa</strong>, dầu máy đen kịt bắn tung tóe khắp mặt lưới sắt! Khối thép khổng lồ mất trụ khuỵu sụp xuống một bên—và ngay tích tắc đó, <strong>Balthilde</strong> đã lướt gọn tới ngang hông Chỉ huy, gương mặt lạnh băng đầy khinh bỉ trước mớ mối hàn rác rưởi kia mà bóp cò khẩu <strong>LS/26</strong> bồi trọn một tràng điểm xạ lạnh lùng găm thẳng vào cái đầu không đội mũ giáp của tên cuồng nộ!"
+    },
+    {
+      "type": "sfx",
+      "html": "TẠCH-TẠCH-TẠCH!!"
+    },
+    {
+      "type": "prose",
+      "html": "Tiếng gầm điên dại tắt ngấm ngay tức thì. Khối thép khổng lồ nặng gần nửa tấn đổ ngửa ra sau, ép gãy thanh lan can sắt rồi rơi tự do <strong>RẦMMMMMMMM!!</strong> xuống đè bẹp dúm một khung vỏ xe Corvega trên dây chuyền bên dưới trong một trận mưa tia lửa điện rực sáng!"
+    },
+    {
+      "type": "prose",
+      "html": "Khói thuốc súng cùng mùi dầu máy cháy khét lững lờ trôi khắp <strong>Đại sảnh Dây chuyền Lắp ráp</strong>. Toàn bộ mười chiến binh của chiến xa Elmo lúc này đã hội tụ đầy đủ trên các tầng sàn lưới—đám Raider thường hoặc đã gục chết la liệt, hoặc vứt súng bỏ chạy tán loạn xuống các lối thoát hiểm bên dưới."
+    },
+    {
+      "type": "prose",
+      "html": "Phía cuối đại sảnh trên tầng cao nhất, cách biệt hoàn toàn qua một khoảng không sâu hoắm là khu <strong>văn phòng mở không cửa của Jared</strong>—thế nhưng <strong>cây cầu sắt bắc ngang nối liền hai bờ đã bị kéo thu gọn lại</strong>. Trấn giữ ngay mép đầu cầu bên kia là <strong>hai trụ súng máy tự động</strong> đang xoay nòng gầm gừ khóa cứng toàn bộ góc bắn, án ngữ ngay sát bên cạnh <strong>một buồng sạc bằng thép đóng kín chứa con robot bảo vệ hình trụ</strong> im lìm."
+    },
+    {
+      "type": "sfx",
+      "html": "TẠCH-TẠCH-TẠCH!!"
+    },
+    {
+      "type": "prose",
+      "html": "Một loạt đạn quét sắc lạnh từ hai trụ súng buộc cả nhóm phải thu người nép sát sau dãy cột thép cạnh <strong>Chỉ huy</strong>. Thế nhưng, giữa lúc mọi người đang tính toán góc bắn phá trụ súng qua khoảng không rộng lớn, đôi mắt tinh quái của <strong>Cheeta</strong> chợt sáng rực lên khi cô liếc sang một <strong>bàn điều khiển sàn nhà máy</strong> vẫn đang nhấp nháy ánh đèn xanh rì rầm đặt ngay sát lan can tầng lửng cạnh chỗ họ nấp."
+    },
+    {
+      "type": "prose",
+      "html": "Cô nàng kỹ sư rút phắt một que kẹo mút mới tinh nhét tọt vào miệng, đôi tay đã lăm lăm sợi cáp máy tính bảng mà nhếch mép cười cực kỳ gian xảo:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hai cái trụ súng với cây cầu rút kia phiền phức thật đấy <strong>Người Chăm Sóc</strong>… nhưng xem kìa—hình như lão trùm kia quên rút điện cái lồng sắt chứa con robot bảo vệ ngay sát sau lưng lão rồi!&quot;"
+    }
+  ]
+}

@@ -1,1 +1,334 @@
-{"id":"ch3_07","chapter_num":3,"chapter_code":"CHƯƠNG 3","chapter_title":"Bóng Ma Cambridge & Khối Thép Brotherhood","code":"Hồi 3.7","title":"Hành Lang Lửa Giữa College Square, Bức Tường Thép Xám & Kẻ Xâm Nhập Kênh Zener","location":"Quảng Trường College Square","map_node":"cambridge_pd","accent":"#fb7185","scene":{"file":"assets/ln/scenes/college_square.webp","label":"Quảng Trường College Square","desc":"Quảng trường đổ nát & ga tàu điện ngầm Cambridge ngập đàn xác sống (Hồi 3.4–3.7)","gradient":"linear-gradient(135deg, #261318 0%, #5c242d 50%, #12090c 100%)","accent":"#fb7185","id":"college_square","exists":true},"bgm":{"file":"assets/ln/bgm/fo4_concord_combat.mp3","label":"Predator and Prey — Tác Chiến Concord (FO4 OST)","desc":"Nhạc tác chiến kịch tính giải vây Bảo tàng Concord & quyết chiến Deathclaw dưới cống ngầm","id":"fo4_concord_combat","exists":true},"video":null,"cues":[],"excerpt":"Sáu tiếng cạch chưa kịp tan thì bảy người đã bật khỏi góc tường bê-tông.","word_count":2684,"read_minutes":11,"has_video":false,"has_holotape":false,"has_voice":false,"cast_keys":["groza","mechty","asteria","klukai","leva","lenna","vector","welrod","feral_ghoul"],"companions":[{"key":"groza","name":"Groza","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_groza","chibi_url":"assets/chibis/gfl2_groza.webp","cue_id":""},{"key":"mechty","name":"Mechty","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_mechty","chibi_url":"assets/chibis/gfl2_mechty.webp","cue_id":""},{"key":"asteria","name":"Asteria","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_asteria","chibi_url":"assets/chibis/gfl2_asteria.webp","cue_id":""},{"key":"klukai","name":"Klukai","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_klukai","chibi_url":"assets/chibis/gfl2_klukai.webp","cue_id":""},{"key":"leva","name":"Leva","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_leva","chibi_url":"assets/chibis/gfl2_leva.webp","cue_id":""},{"key":"lenna","name":"Lenna","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_lenna","chibi_url":"assets/chibis/doll_lenna.webp","cue_id":""},{"key":"vector","name":"Vector","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_vector","chibi_url":"assets/chibis/gfl2_vector.webp","cue_id":""},{"key":"welrod","name":"Welrod","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_welrod","chibi_url":"assets/chibis/gfl2_welrod.webp","cue_id":""},{"key":"feral_ghoul","name":"Feral Ghoul","role":"Xác sống nhiễm phóng xạ","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/feral_ghoul.jpg","cue_id":"","cue_file":"","cue_exists":false}],"blocks":[{"type":"prose","html":"Sáu tiếng <em>cạch</em> chưa kịp tan thì bảy người đã bật khỏi góc tường bê-tông."},{"type":"prose","html":"Mặt đường nhựa nứt toác phơi ra dưới nắng cam cuối chiều, hầm hập hơi đất đá của một ngày dài. Hàng chục con Feral Ghoul quay đầu cùng một lúc, những cái cổ khẳng khiu vặn rắc rắc về phía tiếng đế ủng. Tiếng rít khản đặc của chúng dội lên thành một bức tường âm thanh ngập mùi thịt rữa. Chỉ huy chạy giữa đội hình, dây quai mũ giáp tiền chiến siết chặt dưới cằm, ngón cái gạt chốt khẩu 10mm Tự động nổ."},{"type":"prose","html":"Khe thứ nhất, <em>Truyền Cảm Hứng</em> của Groza, chạy đều dưới lớp da ngài như một nhịp trống thấp, giữ đôi chân không run và bàn tay cầm súng không lạnh. Một con Ghoul lao vọt ra từ khe hở giữa hai xác xe cháy, móng vuốt đen vươn thẳng tới bắp chân ngài. Khẩu 10mm trong tay Chỉ huy nổ đanh một tiếng—<em>Đoàng!</em>—vụ nổ nhỏ thổi hất cái đầu khô quắt sang bên, thân xác nó đổ úp xuống mặt nhựa."},{"type":"dialogue_p","html":"&quot;Không đấu sức!&quot; ngài hô gọn qua kênh Zener. &quot;Mở đường, khóa miệng hầm, cắt ngang!&quot;"},{"type":"prose","html":"Klukai sải lên trước tất cả nửa nhịp. Lần này trên đầu cô không còn mảng trần nhà xe nứt toác hay dầm cầu vượt gãy nào cản trở—chỉ có khoảng trời chiều mở rộng. Cô không dừng bước ngắm, chỉ hạ vai nâng nòng HK416, ngón trỏ tìm cò ống phóng lựu 40mm bên dưới. Nơi cổ tay Chỉ huy, Khe 2 nhói lên một nhịp ấm: thứ năng lượng <em>Chuyên Gia Chất Nổ</em> vừa ngấm trọn vào quả đạn trên nòng."},{"type":"sfx","html":"Bụp… ầm!!"},{"type":"prose","html":"Quả lựu xé gió rơi chính giữa cụm Feral Ghoul dày nhất giữa quảng trường. Gạch vụn và nhựa đường bốc lên thành cột bụi mù mịt; sóng xung kích phóng đại quét bung một vệt đường trống rộng hoác xuyên thẳng qua biển xác sống, hất hàng chục thân hình rách nát văng dạt sang hai bên như rác sau cơn bão."},{"type":"dialogue_p","html":"&quot;Ba giây,&quot; Klukai nói không quay đầu, tay trái gạt chốt bẻ hông ống phóng đẩy vỏ đạn rỗng rơi xuống nhựa đường. &quot;Dùng cho khéo.&quot;"},{"type":"prose","html":"Vector tận dụng đúng ba giây khói nổ. Cô bứt tốc lao chếch sang cánh trái, rút một chai bom cháy bên hông, bật chiếc bật lửa kim loại châm mồi rồi xoay eo vung mạnh cánh tay. Chiếc chai thủy tinh vẽ đường cong thấp qua màn bụi, rơi cắm chuẩn xác xuống giữa miệng cầu thang tối om của ga tàu điện ngầm College Square—nơi hàng chục bàn tay xám bợt đang bám vào từng bậc đá trồi lên."},{"type":"sfx","html":"Choang!!"},{"type":"prose","html":"Ngọn lửa cam rực bùng lên, dựng thành một bức tường nhiệt hung bạo chặn đứng dòng Feral Ghoul đang chen chúc từ lòng đất. Những con đi đầu bị lửa bám dính táp thẳng vào mặt, giãy giụa lăn ngược xuống bóng tối, khóa cứng luôn lối lên phía sau. Mùi thịt cháy và mùi xăng khét lẹt át sạch mùi mục rữa. Vector chẳng buồn ngoái lại xem thành quả; cô lùi gọn về hàng, vỗ nhẹ bàn tay lên chai bom cháy dự phòng còn lại bên hông."},{"type":"dialogue_p","html":"&quot;Một chai thôi,&quot; cô nói, giọng bằng phẳng. &quot;Cái còn lại để dành cho chỗ nào thật sự cần.&quot;"},{"type":"prose","html":"Chỉ huy dẫn cả đội chạy cắt chéo qua vệt đường vừa mở. Bên cánh trái, Groza và Asteria khóa cứng sườn bằng những loạt điểm xạ chuẩn từng viên vào đầu những con lao ra từ xác chiếc xe buýt cháy xém: tiếng OTs-14 của Groza gõ đều như máy khâu, còn tiếng khẩu trường 5.56mm của Asteria tách riêng ra, lạnh và thưa. Bên cánh phải, Welrod bước mượt mà, khẩu súng ngắn giảm thanh nhả từng tiếng <em>phụt</em> khô gọn kèm nhịp vặn khóa nòng <em>cạch</em> không thừa lấy một phát. Kẹp sát trong cô, Mechty ghì khẩu G11 vào hõm vai—dưới ống áo dài tay, cánh tay hợp kim phải bọc kín băng vải tối màu khóa thân súng vững như một bệ thép, nhả từng loạt ba viên đạn không vỏ không rung lấy một li."},{"type":"prose","html":"Chưa đầy một phút, cả bảy người đã xé toạc vòng vây và lọt sâu vào dãy phố đổ nát bên kia ngã tư. Phía sau họ, biển xác sống vẫn gào rít bất lực sau bức tường lửa. Không một ai bị trầy xước."},{"type":"prose","html":"Chỉ huy dừng sau một mảng tường gạch vỡ, thở dốc, đếm đủ bảy đầu người chỉ trong một cái liếc. Má Asteria lấm bụi gạch nhưng ngón trỏ vẫn đặt ngay ngắn bên vành cò. Mechty khẽ xoay cổ tay hợp kim dưới lớp băng vải, tiếng khớp thép kêu <em>tách</em> rất khẽ. Ngài thả ra một hơi thở dài—và chợt nhận ra suốt cả cuộc chạy xuyên biển xác sống vừa rồi, ngài không nghe thấy một nhịp thở hoảng loạn nào từ sáu người quanh mình."},{"type":"divider","html":""},{"type":"prose","html":"Họ luồn qua dãy nhà gạch nứt toác theo hàng dọc, nòng súng chia góc quét từng khung cửa sổ vỡ và chân cầu thang tối. Nắng chiều xiên qua khe giữa hai mái nhà, kéo bóng họ dài trên nền gạch vụn. Càng áp sát phía trước, mùi thịt rữa càng lùi lại sau mùi ozon hăng nồng đặc trưng của vũ khí năng lượng; tiếng súng nổ giòn rát dội thẳng vào lồng ngực như nhịp đập của một trái tim thứ hai. Giữa những loạt đạn dồn dập, Chỉ huy nghe rõ giọng ai đó đang hô lệnh theo nhịp—cứng rắn và ngắn gọn như người đang đếm giây giữ trận địa."},{"type":"prose","html":"Tới rìa Đông Bắc của Đồn Cảnh sát Cambridge, Chỉ huy giơ nắm tay ra hiệu dừng. Cả đội hạ thấp trọng tâm sau một mảng tường đổ ngang ngực nhìn chéo ra khoảng sân trước đồn, và lần đầu tiên tận mắt thấy chủ nhân của <em>Tần Số Quân Sự AF95</em>."},{"type":"prose","html":"Hàng rào thép gai căng dọc mép sân. Các ụ bao cát xếp so le từng lớp ngay ngắn, chừa sẵn lỗ châu mai đúng tầm vai, chuẩn mực tới mức chẳng giống bất kỳ công sự dựng vội nào trên đất hoang. Dưới chân hàng rào, xác Feral Ghoul nằm la liệt thành lớp đen sẫm còn bốc những vệt khói mỏng."},{"type":"prose","html":"Và đứng sừng sững chắn ngay bậc thềm đá trước cửa chính là một chiến binh bọc kín trong bộ giáp cơ giới màu xám thép đồ sộ."},{"type":"prose","html":"Chỉ huy nhớ tới bộ T-45 cũ kỹ trên tàu Elmo, cồng kềnh và kẽo kẹt rỉ sét. Thứ đứng ngoài sân kia ở một đẳng cấp khác hẳn. Từng tấm giáp dày dặn, vát góc cạnh sắc nét, lớp sơn xám quân sự lỳ lợm gần như không chắp vá; các khớp thủy lực vận hành trơn tru và đanh chắc, tỏa ra áp lực thiết giáp nặng nề của một tòa tháp biết di chuyển. Trên đôi bàn tay thép khổng lồ là khẩu súng trường Laser liên tiếp phóng ra những chùm tia đỏ rực chính xác đến lạnh người, cắt gọn từng con Ghoul vừa trèo qua thép gai mà không phí một loạt thừa."},{"type":"prose","html":"Sau lưng gã giáp thép là hai người lính mặc giáp chiến đấu nhẹ hơn, giữ hai góc bao cát yểm trợ. Bên trái, một nữ quân nhân bắn điểm xạ đều đặn như đang tập trên thao trường. Bên phải, một người đàn ông rõ ràng đã bị thương nặng ở chân—ống quần sẫm máu buộc ga-rô tạm—phải quỳ một gối tì lưng vào bao cát, mồ hôi ròng ròng trên cằm nhưng vẫn nghiến răng bám vị trí không lùi. Mỗi khi nữ quân nhân bên cạnh liếc sang, anh lại khẽ gật đầu một cái như nhắc rằng mình vẫn còn giữ được súng."},{"type":"dialogue_p","html":"&quot;Đội hình chốt ba người,&quot; Welrod nhận xét rất khẽ trên kênh Zener. &quot;Một mũi giáp nặng làm trục, hai mũi nhẹ khóa hai cánh, kỷ luật không vỡ dù đã có thương binh. Không phải dân quân tự phát—đây là tổ trinh sát tiền phương của một lực lượng quân đội chính quy.&quot;"},{"type":"prose","html":"Từ hai con hẻm tối đối diện đồn cảnh sát, một đợt Feral Ghoul mới lại ùa ra xô nghiêng đoạn hàng rào thép gai. Asteria áp mắt vào ống ngắm, thì thầm bên tai Chỉ huy: &quot;Ba mươi, có thể bốn mươi con. Ba người đó không giữ nổi lâu nữa nếu cạn pin.&quot;"},{"type":"dialogue_p","html":"&quot;Giữ vững hàng ngũ! Đừng để chúng tràn qua mép bao cát!&quot; Giọng nói trầm ấm mà sắt đá y hệt trên sóng AF95 vang rền qua bộ khuếch đại mũ giáp khi gã chiến binh giáp xám bước hẳn xuống một bậc thềm chắn đòn cho hai đồng đội."},{"type":"dialogue_p","html":"&quot;Và gã đó vẫn chưa lùi một bước nào,&quot; Groza nói khẽ."},{"type":"prose","html":"Trong đầu Chỉ huy, hai phương án chồng khít lên nhau. Bọc sườn từ hướng Đông Bắc này nổ súng giải vây để tạo thiện cảm, đổi lấy thông tin về khu đô thị phương Nam. Hay đứng ngoài quan sát kỹ hơn theo đúng Luật Đeo Mặt Nạ vừa đóng đinh tối qua—bảy lính đánh thuê con người, không tự đưa đầu vào họng máy quét của một đạo quân sở hữu công nghệ vượt xa Covenant lẫn Gunners. Bên kia sân, người lính bị thương chao vai một nhịp rồi lại bám chặt mép bao cát. Ngón trỏ Chỉ huy trượt êm vào sát vành cò khẩu 10mm."},{"type":"prose","html":"Đúng tích tắc ngài chuẩn bị hạ khẩu lệnh—"},{"type":"sfx","html":"Xẹtttt…!"},{"type":"prose","html":"Toàn bộ kênh liên lạc nội bộ Zener đang chạy tầng mã hóa kín của sáu nữ T-Doll bất chợt rít lên một vệt nhiễu siêu mảnh rồi bị cắt ngang. Trơn tru, ở cự ly gần, mà không hề kích hoạt lấy một dòng cảnh báo tường lửa."},{"type":"prose","html":"Toàn thân Klukai và Mechty cứng đờ trong phần mười giây. Vector xoay phắt nòng tiểu liên quét lên các ô cửa sổ tối om xung quanh, ngón trỏ lọt gọn vào vành cò. Groza giữ nguyên tư thế nhưng nghiêng đầu khóa hướng nguồn nhiễu; Asteria quay phắt nòng 5.56mm khỏi sân đồn, chĩa thẳng lên mái nhà bên kia con hẻm. Không một ai cất tiếng bằng giọng thường—họ đã quá quen với việc đối thủ nghe trọn cả lời thì thầm."},{"type":"prose","html":"Chỉ huy hiểu rõ điều vừa xảy ra. Trên đời này, số người đủ trình độ thọc thẳng tay vào kênh mã hóa độc quyền của 404 êm ru như đẩy cánh cửa nhà mình chỉ đếm gọn trên đầu ngón tay."},{"type":"divider","html":""},{"type":"prose","html":"Giữa dải tĩnh điện mỏng tới mức tưởng như có ai đó đang ghé sát tai thì thầm, một giọng nữ vang lên xuyên thẳng qua sóng nội bộ—trầm, mảnh, lười biếng nhưng thấm đẫm nét cười nửa miệng cáo già:"},{"type":"dialogue_p","html":"&quot;Ô kìa, đội hình đông đủ ghê nhỉ. Định cứ thế vác mặt lao ra làm anh hùng cứu mấy ông kẹ giáp sắt ngoài kia mà chưa đọc kỹ nội quy địa phương sao, Chỉ huy?&quot;"},{"type":"prose","html":"Đôi mắt xanh băng của Klukai giãn ra một phân, thay bằng cái nhíu mày vừa bực bội vừa nhẹ nhõm quá đỗi quen thuộc. Cạnh đó, Mechty gần như thở hắt ra một hơi thật dài, thứ hơi thở của người vừa đặt xuống tảng đá nặng đã đeo suốt mấy ngày nay."},{"type":"prose","html":"Vector hạ nòng tiểu liên xuống nửa chừng. &quot;Tôi cứ tưởng mình đang nghe ma,&quot; cô nói, giọng khô khốc nhưng bàn tay cầm súng đã thôi siết."},{"type":"dialogue_p","html":"&quot;Một bóng ma biết rõ chúng ta đang đứng ở đâu,&quot; Welrod đáp, mắt vẫn quét các ô cửa tối. &quot;Chúng ta nên mừng vì đó là người nhà.&quot;"},{"type":"prose","html":"Klukai chưa kịp mở miệng gắt ngược lại câu nào thì đầu dây bên kia đã ném gọn một tọa độ kèm sơ đồ lối rẽ lên giao diện truyền tin: cách họ chưa đầy nửa dãy phố, bỏ qua mặt đường lớn, lách vào hẻm phụ phía sau tòa nhà gạch đổ nát ba tầng nằm chéo góc đối diện Đồn Cảnh sát. Điểm cao ấy soi trọn toàn bộ sân đồn mà hoàn toàn khuất tầm quét của đám giáp sắt."},{"type":"dialogue_p","html":"&quot;Lên nhanh đi,&quot; giọng nữ lười biếng bổ sung trước khi tắt kênh êm ru. &quot;Đứng ngoài đó lâu quá là đám quạ đen trên dây điện lại mò tới đếm đầu người đấy.&quot;"},{"type":"prose","html":"Chỉ huy liếc sang Klukai, rồi liếc sang Mechty. Cả hai không nói nửa lời, nhưng hai bờ vai gồng cứng của họ đã hạ xuống—thế là đủ làm câu trả lời. Ngài vẫy tay thu đội hình."},{"type":"prose","html":"Bảy người rút êm khỏi mảng tường đổ, cắt vào con hẻm hẹp ngập rác và mùi nước cống ẩm dưới bầu trời đang nhuộm dần sắc đỏ sẫm. Họ bám theo dãy cầu thang thoát hiểm bằng sắt rỉ sét chạy dọc hông tòa nhà ba tầng; mỗi bước chân đều ép sát thanh dầm chịu lực mà khung sắt vẫn khẽ rên dưới đế ủng. Vector bám sát sau lưng Chỉ huy, nòng tiểu liên khóa góc phía trên. Welrod chốt hậu, thỉnh thoảng ngoái nhìn xuống khoảng tối bên dưới như đang đếm từng cái bóng."},{"type":"prose","html":"Mechty đi trước Chỉ huy một bậc, tay trái nắm lan can, cánh tay hợp kim phải giấu kín trong ống áo dài. Cô leo nhanh hơn hẳn thường lệ, mà không ngáp lấy một lần. Nhìn sau gáy cô, Chỉ huy chợt hiểu: có những người chỉ có thể ngủ yên khi tận mắt thấy người cuối cùng của mình còn sống."},{"type":"prose","html":"Lên tới chiếu nghỉ tầng ba, họ men dọc hành lang tối mờ tới cánh cửa gỗ chèn chốt tạm ở căn phòng góc. Chỉ huy chưa kịp đưa tay gõ, cánh cửa đã kêu <em>kẹt</em> một tiếng khẽ rồi tự mở vào từ bên trong."},{"type":"prose","html":"Không gian tối mờ sau cánh cửa phả ra mùi bụi khô pha mùi chì hàn điện tử—một ổ trinh sát dã chiến dựng gọn gàng đến khó tin. Giữa phòng kê chiếc bàn gỗ đặt mấy đài radio tiền chiến đã bị tháo tung vỏ, dây đồng câu nối chằng chịt như mạng nhện để nghe lén trọn vẹn luồng sóng AF95. Trên bậu cửa sổ vỡ hướng thẳng xuống sân Đồn Cảnh sát, một cặp ống nhòm quân dụng gác ngay ngắn cạnh hai bao cát nhỏ che ánh sáng hắt ngược vào trong."},{"type":"prose","html":"Đứng cạnh bậu cửa, Lenna vẫy tay rạng rỡ, đôi mắt cong thành hai vầng trăng khuyết đầy nhẹ nhõm khi nhìn thấy đủ mặt Chỉ huy, Klukai, Mechty lẫn Vector và Welrod—nhưng cô vẫn kịp đặt gọn một ngón tay lên môi ra hiệu giữ tuyệt đối yên lặng."},{"type":"prose","html":"Đứng ngay sau chiếc bàn đặt dàn đài radio bị mổ ruột là Leva."},{"type":"prose","html":"Tia nắng đỏ cuối chiều xiên chéo qua khung cửa vỡ, hắt sáng lên vết sẹo mảnh vắt ngang bên mắt trái cô. Không có cái ôm nào, chẳng có nửa câu hàn huyên sướt mướt. Đội trưởng 404 chỉ khẽ hất cằm qua ô cửa sổ vỡ về phía sân Đồn Cảnh sát Cambridge—nơi những chùm tia laser đỏ vừa lóe sáng dồn dập hơn trước một đợt xác sống mới tràn vào. Chỉ huy nhìn cô, nhìn xuống sân đồn nơi người lính bị thương vẫn quỳ giữa ánh sáng đỏ rực, rồi nhìn lại cô. Căn phòng tĩnh lặng tới mức tiếng tĩnh điện rè nhẹ từ mấy chiếc đài trên bàn nghe như nhịp thở."},{"type":"prose","html":"Rồi Leva nhếch môi, nụ cười nửa miệng lạnh lẽo và cáo già:"},{"type":"dialogue_p","html":"&quot;Chào mừng tới khu vực của 404, Chỉ huy. Nhưng trước khi ngài quyết định nổ phát súng nào giúp đám mặc giáp sắt ngoài kia… tôi nghĩ ngài nên nghe thử bọn chúng gọi những kẻ giống chúng ta là gì đã.&quot;"}]}
+{
+  "id": "ch3_07",
+  "chapter_num": 3,
+  "chapter_code": "CHƯƠNG 3",
+  "chapter_title": "Bóng Ma Cambridge & Khối Thép Brotherhood",
+  "code": "Hồi 3.7",
+  "title": "Hành Lang Lửa Giữa College Square, Bức Tường Thép Xám & Kẻ Xâm Nhập Kênh Zener",
+  "location": "Quảng Trường College Square",
+  "map_node": "cambridge_pd",
+  "accent": "#fb7185",
+  "scene": {
+    "file": "assets/ln/scenes/college_square.webp",
+    "label": "Quảng Trường College Square",
+    "desc": "Quảng trường đổ nát & ga tàu điện ngầm Cambridge ngập đàn xác sống (Hồi 3.4–3.7)",
+    "gradient": "linear-gradient(135deg, #261318 0%, #5c242d 50%, #12090c 100%)",
+    "accent": "#fb7185",
+    "id": "college_square",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/fo4_concord_combat.mp3",
+    "label": "Predator and Prey — Tác Chiến Concord (FO4 OST)",
+    "desc": "Nhạc tác chiến kịch tính giải vây Bảo tàng Concord & quyết chiến Deathclaw dưới cống ngầm",
+    "id": "fo4_concord_combat",
+    "exists": true
+  },
+  "video": null,
+  "cues": [],
+  "excerpt": "Sáu tiếng cạch chưa kịp tan thì bảy người đã bật khỏi góc tường bê-tông.",
+  "word_count": 2684,
+  "read_minutes": 11,
+  "has_video": false,
+  "has_holotape": false,
+  "has_voice": false,
+  "cast_keys": [
+    "groza",
+    "mechty",
+    "asteria",
+    "klukai",
+    "leva",
+    "lenna",
+    "vector",
+    "welrod",
+    "feral_ghoul"
+  ],
+  "companions": [
+    {
+      "key": "groza",
+      "name": "Groza",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_groza",
+      "chibi_url": "assets/chibis/gfl2_groza.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mechty",
+      "name": "Mechty",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_mechty",
+      "chibi_url": "assets/chibis/gfl2_mechty.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "asteria",
+      "name": "Asteria",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_asteria",
+      "chibi_url": "assets/chibis/gfl2_asteria.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "klukai",
+      "name": "Klukai",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_klukai",
+      "chibi_url": "assets/chibis/gfl2_klukai.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "leva",
+      "name": "Leva",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_leva",
+      "chibi_url": "assets/chibis/gfl2_leva.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "lenna",
+      "name": "Lenna",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_lenna",
+      "chibi_url": "assets/chibis/doll_lenna.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "vector",
+      "name": "Vector",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_vector",
+      "chibi_url": "assets/chibis/gfl2_vector.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "welrod",
+      "name": "Welrod",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_welrod",
+      "chibi_url": "assets/chibis/gfl2_welrod.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "feral_ghoul",
+      "name": "Feral Ghoul",
+      "role": "Xác sống nhiễm phóng xạ",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/feral_ghoul.jpg",
+      "cue_id": "",
+      "cue_file": "",
+      "cue_exists": false,
+      "voice_mode": "terminal_only"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "html": "Sáu tiếng <em>cạch</em> chưa kịp tan thì bảy người đã bật khỏi góc tường bê-tông."
+    },
+    {
+      "type": "prose",
+      "html": "Mặt đường nhựa nứt toác phơi ra dưới nắng cam cuối chiều, hầm hập hơi đất đá của một ngày dài. Hàng chục con Feral Ghoul quay đầu cùng một lúc, những cái cổ khẳng khiu vặn rắc rắc về phía tiếng đế ủng. Tiếng rít khản đặc của chúng dội lên thành một bức tường âm thanh ngập mùi thịt rữa. Chỉ huy chạy giữa đội hình, dây quai mũ giáp tiền chiến siết chặt dưới cằm, ngón cái gạt chốt khẩu 10mm Tự động nổ."
+    },
+    {
+      "type": "prose",
+      "html": "Khe thứ nhất, <em>Truyền Cảm Hứng</em> của Groza, chạy đều dưới lớp da ngài như một nhịp trống thấp, giữ đôi chân không run và bàn tay cầm súng không lạnh. Một con Ghoul lao vọt ra từ khe hở giữa hai xác xe cháy, móng vuốt đen vươn thẳng tới bắp chân ngài. Khẩu 10mm trong tay Chỉ huy nổ đanh một tiếng—<em>Đoàng!</em>—vụ nổ nhỏ thổi hất cái đầu khô quắt sang bên, thân xác nó đổ úp xuống mặt nhựa."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Không đấu sức!&quot; ngài hô gọn qua kênh Zener. &quot;Mở đường, khóa miệng hầm, cắt ngang!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Klukai sải lên trước tất cả nửa nhịp. Lần này trên đầu cô không còn mảng trần nhà xe nứt toác hay dầm cầu vượt gãy nào cản trở—chỉ có khoảng trời chiều mở rộng. Cô không dừng bước ngắm, chỉ hạ vai nâng nòng HK416, ngón trỏ tìm cò ống phóng lựu 40mm bên dưới. Nơi cổ tay Chỉ huy, Khe 2 nhói lên một nhịp ấm: thứ năng lượng <em>Chuyên Gia Chất Nổ</em> vừa ngấm trọn vào quả đạn trên nòng."
+    },
+    {
+      "type": "sfx",
+      "html": "Bụp… ầm!!"
+    },
+    {
+      "type": "prose",
+      "html": "Quả lựu xé gió rơi chính giữa cụm Feral Ghoul dày nhất giữa quảng trường. Gạch vụn và nhựa đường bốc lên thành cột bụi mù mịt; sóng xung kích phóng đại quét bung một vệt đường trống rộng hoác xuyên thẳng qua biển xác sống, hất hàng chục thân hình rách nát văng dạt sang hai bên như rác sau cơn bão."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ba giây,&quot; Klukai nói không quay đầu, tay trái gạt chốt bẻ hông ống phóng đẩy vỏ đạn rỗng rơi xuống nhựa đường. &quot;Dùng cho khéo.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Vector tận dụng đúng ba giây khói nổ. Cô bứt tốc lao chếch sang cánh trái, rút một chai bom cháy bên hông, bật chiếc bật lửa kim loại châm mồi rồi xoay eo vung mạnh cánh tay. Chiếc chai thủy tinh vẽ đường cong thấp qua màn bụi, rơi cắm chuẩn xác xuống giữa miệng cầu thang tối om của ga tàu điện ngầm College Square—nơi hàng chục bàn tay xám bợt đang bám vào từng bậc đá trồi lên."
+    },
+    {
+      "type": "sfx",
+      "html": "Choang!!"
+    },
+    {
+      "type": "prose",
+      "html": "Ngọn lửa cam rực bùng lên, dựng thành một bức tường nhiệt hung bạo chặn đứng dòng Feral Ghoul đang chen chúc từ lòng đất. Những con đi đầu bị lửa bám dính táp thẳng vào mặt, giãy giụa lăn ngược xuống bóng tối, khóa cứng luôn lối lên phía sau. Mùi thịt cháy và mùi xăng khét lẹt át sạch mùi mục rữa. Vector chẳng buồn ngoái lại xem thành quả; cô lùi gọn về hàng, vỗ nhẹ bàn tay lên chai bom cháy dự phòng còn lại bên hông."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Một chai thôi,&quot; cô nói, giọng bằng phẳng. &quot;Cái còn lại để dành cho chỗ nào thật sự cần.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy dẫn cả đội chạy cắt chéo qua vệt đường vừa mở. Bên cánh trái, Groza và Asteria khóa cứng sườn bằng những loạt điểm xạ chuẩn từng viên vào đầu những con lao ra từ xác chiếc xe buýt cháy xém: tiếng OTs-14 của Groza gõ đều như máy khâu, còn tiếng khẩu trường 5.56mm của Asteria tách riêng ra, lạnh và thưa. Bên cánh phải, Welrod bước mượt mà, khẩu súng ngắn giảm thanh nhả từng tiếng <em>phụt</em> khô gọn kèm nhịp vặn khóa nòng <em>cạch</em> không thừa lấy một phát. Kẹp sát trong cô, Mechty ghì khẩu G11 vào hõm vai—dưới ống áo dài tay, cánh tay hợp kim phải bọc kín băng vải tối màu khóa thân súng vững như một bệ thép, nhả từng loạt ba viên đạn không vỏ không rung lấy một li."
+    },
+    {
+      "type": "prose",
+      "html": "Chưa đầy một phút, cả bảy người đã xé toạc vòng vây và lọt sâu vào dãy phố đổ nát bên kia ngã tư. Phía sau họ, biển xác sống vẫn gào rít bất lực sau bức tường lửa. Không một ai bị trầy xước."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy dừng sau một mảng tường gạch vỡ, thở dốc, đếm đủ bảy đầu người chỉ trong một cái liếc. Má Asteria lấm bụi gạch nhưng ngón trỏ vẫn đặt ngay ngắn bên vành cò. Mechty khẽ xoay cổ tay hợp kim dưới lớp băng vải, tiếng khớp thép kêu <em>tách</em> rất khẽ. Ngài thả ra một hơi thở dài—và chợt nhận ra suốt cả cuộc chạy xuyên biển xác sống vừa rồi, ngài không nghe thấy một nhịp thở hoảng loạn nào từ sáu người quanh mình."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Họ luồn qua dãy nhà gạch nứt toác theo hàng dọc, nòng súng chia góc quét từng khung cửa sổ vỡ và chân cầu thang tối. Nắng chiều xiên qua khe giữa hai mái nhà, kéo bóng họ dài trên nền gạch vụn. Càng áp sát phía trước, mùi thịt rữa càng lùi lại sau mùi ozon hăng nồng đặc trưng của vũ khí năng lượng; tiếng súng nổ giòn rát dội thẳng vào lồng ngực như nhịp đập của một trái tim thứ hai. Giữa những loạt đạn dồn dập, Chỉ huy nghe rõ giọng ai đó đang hô lệnh theo nhịp—cứng rắn và ngắn gọn như người đang đếm giây giữ trận địa."
+    },
+    {
+      "type": "prose",
+      "html": "Tới rìa Đông Bắc của Đồn Cảnh sát Cambridge, Chỉ huy giơ nắm tay ra hiệu dừng. Cả đội hạ thấp trọng tâm sau một mảng tường đổ ngang ngực nhìn chéo ra khoảng sân trước đồn, và lần đầu tiên tận mắt thấy chủ nhân của <em>Tần Số Quân Sự AF95</em>."
+    },
+    {
+      "type": "prose",
+      "html": "Hàng rào thép gai căng dọc mép sân. Các ụ bao cát xếp so le từng lớp ngay ngắn, chừa sẵn lỗ châu mai đúng tầm vai, chuẩn mực tới mức chẳng giống bất kỳ công sự dựng vội nào trên đất hoang. Dưới chân hàng rào, xác Feral Ghoul nằm la liệt thành lớp đen sẫm còn bốc những vệt khói mỏng."
+    },
+    {
+      "type": "prose",
+      "html": "Và đứng sừng sững chắn ngay bậc thềm đá trước cửa chính là một chiến binh bọc kín trong bộ giáp cơ giới màu xám thép đồ sộ."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy nhớ tới bộ T-45 cũ kỹ trên tàu Elmo, cồng kềnh và kẽo kẹt rỉ sét. Thứ đứng ngoài sân kia ở một đẳng cấp khác hẳn. Từng tấm giáp dày dặn, vát góc cạnh sắc nét, lớp sơn xám quân sự lỳ lợm gần như không chắp vá; các khớp thủy lực vận hành trơn tru và đanh chắc, tỏa ra áp lực thiết giáp nặng nề của một tòa tháp biết di chuyển. Trên đôi bàn tay thép khổng lồ là khẩu súng trường Laser liên tiếp phóng ra những chùm tia đỏ rực chính xác đến lạnh người, cắt gọn từng con Ghoul vừa trèo qua thép gai mà không phí một loạt thừa."
+    },
+    {
+      "type": "prose",
+      "html": "Sau lưng gã giáp thép là hai người lính mặc giáp chiến đấu nhẹ hơn, giữ hai góc bao cát yểm trợ. Bên trái, một nữ quân nhân bắn điểm xạ đều đặn như đang tập trên thao trường. Bên phải, một người đàn ông rõ ràng đã bị thương nặng ở chân—ống quần sẫm máu buộc ga-rô tạm—phải quỳ một gối tì lưng vào bao cát, mồ hôi ròng ròng trên cằm nhưng vẫn nghiến răng bám vị trí không lùi. Mỗi khi nữ quân nhân bên cạnh liếc sang, anh lại khẽ gật đầu một cái như nhắc rằng mình vẫn còn giữ được súng."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đội hình chốt ba người,&quot; Welrod nhận xét rất khẽ trên kênh Zener. &quot;Một mũi giáp nặng làm trục, hai mũi nhẹ khóa hai cánh, kỷ luật không vỡ dù đã có thương binh. Không phải dân quân tự phát—đây là tổ trinh sát tiền phương của một lực lượng quân đội chính quy.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Từ hai con hẻm tối đối diện đồn cảnh sát, một đợt Feral Ghoul mới lại ùa ra xô nghiêng đoạn hàng rào thép gai. Asteria áp mắt vào ống ngắm, thì thầm bên tai Chỉ huy: &quot;Ba mươi, có thể bốn mươi con. Ba người đó không giữ nổi lâu nữa nếu cạn pin.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Giữ vững hàng ngũ! Đừng để chúng tràn qua mép bao cát!&quot; Giọng nói trầm ấm mà sắt đá y hệt trên sóng AF95 vang rền qua bộ khuếch đại mũ giáp khi gã chiến binh giáp xám bước hẳn xuống một bậc thềm chắn đòn cho hai đồng đội."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Và gã đó vẫn chưa lùi một bước nào,&quot; Groza nói khẽ."
+    },
+    {
+      "type": "prose",
+      "html": "Trong đầu Chỉ huy, hai phương án chồng khít lên nhau. Bọc sườn từ hướng Đông Bắc này nổ súng giải vây để tạo thiện cảm, đổi lấy thông tin về khu đô thị phương Nam. Hay đứng ngoài quan sát kỹ hơn theo đúng Luật Đeo Mặt Nạ vừa đóng đinh tối qua—bảy lính đánh thuê con người, không tự đưa đầu vào họng máy quét của một đạo quân sở hữu công nghệ vượt xa Covenant lẫn Gunners. Bên kia sân, người lính bị thương chao vai một nhịp rồi lại bám chặt mép bao cát. Ngón trỏ Chỉ huy trượt êm vào sát vành cò khẩu 10mm."
+    },
+    {
+      "type": "prose",
+      "html": "Đúng tích tắc ngài chuẩn bị hạ khẩu lệnh—"
+    },
+    {
+      "type": "sfx",
+      "html": "Xẹtttt…!"
+    },
+    {
+      "type": "prose",
+      "html": "Toàn bộ kênh liên lạc nội bộ Zener đang chạy tầng mã hóa kín của sáu nữ T-Doll bất chợt rít lên một vệt nhiễu siêu mảnh rồi bị cắt ngang. Trơn tru, ở cự ly gần, mà không hề kích hoạt lấy một dòng cảnh báo tường lửa."
+    },
+    {
+      "type": "prose",
+      "html": "Toàn thân Klukai và Mechty cứng đờ trong phần mười giây. Vector xoay phắt nòng tiểu liên quét lên các ô cửa sổ tối om xung quanh, ngón trỏ lọt gọn vào vành cò. Groza giữ nguyên tư thế nhưng nghiêng đầu khóa hướng nguồn nhiễu; Asteria quay phắt nòng 5.56mm khỏi sân đồn, chĩa thẳng lên mái nhà bên kia con hẻm. Không một ai cất tiếng bằng giọng thường—họ đã quá quen với việc đối thủ nghe trọn cả lời thì thầm."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy hiểu rõ điều vừa xảy ra. Trên đời này, số người đủ trình độ thọc thẳng tay vào kênh mã hóa độc quyền của 404 êm ru như đẩy cánh cửa nhà mình chỉ đếm gọn trên đầu ngón tay."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Giữa dải tĩnh điện mỏng tới mức tưởng như có ai đó đang ghé sát tai thì thầm, một giọng nữ vang lên xuyên thẳng qua sóng nội bộ—trầm, mảnh, lười biếng nhưng thấm đẫm nét cười nửa miệng cáo già:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ô kìa, đội hình đông đủ ghê nhỉ. Định cứ thế vác mặt lao ra làm anh hùng cứu mấy ông kẹ giáp sắt ngoài kia mà chưa đọc kỹ nội quy địa phương sao, Chỉ huy?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Đôi mắt xanh băng của Klukai giãn ra một phân, thay bằng cái nhíu mày vừa bực bội vừa nhẹ nhõm quá đỗi quen thuộc. Cạnh đó, Mechty gần như thở hắt ra một hơi thật dài, thứ hơi thở của người vừa đặt xuống tảng đá nặng đã đeo suốt mấy ngày nay."
+    },
+    {
+      "type": "prose",
+      "html": "Vector hạ nòng tiểu liên xuống nửa chừng. &quot;Tôi cứ tưởng mình đang nghe ma,&quot; cô nói, giọng khô khốc nhưng bàn tay cầm súng đã thôi siết."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Một bóng ma biết rõ chúng ta đang đứng ở đâu,&quot; Welrod đáp, mắt vẫn quét các ô cửa tối. &quot;Chúng ta nên mừng vì đó là người nhà.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Klukai chưa kịp mở miệng gắt ngược lại câu nào thì đầu dây bên kia đã ném gọn một tọa độ kèm sơ đồ lối rẽ lên giao diện truyền tin: cách họ chưa đầy nửa dãy phố, bỏ qua mặt đường lớn, lách vào hẻm phụ phía sau tòa nhà gạch đổ nát ba tầng nằm chéo góc đối diện Đồn Cảnh sát. Điểm cao ấy soi trọn toàn bộ sân đồn mà hoàn toàn khuất tầm quét của đám giáp sắt."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Lên nhanh đi,&quot; giọng nữ lười biếng bổ sung trước khi tắt kênh êm ru. &quot;Đứng ngoài đó lâu quá là đám quạ đen trên dây điện lại mò tới đếm đầu người đấy.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy liếc sang Klukai, rồi liếc sang Mechty. Cả hai không nói nửa lời, nhưng hai bờ vai gồng cứng của họ đã hạ xuống—thế là đủ làm câu trả lời. Ngài vẫy tay thu đội hình."
+    },
+    {
+      "type": "prose",
+      "html": "Bảy người rút êm khỏi mảng tường đổ, cắt vào con hẻm hẹp ngập rác và mùi nước cống ẩm dưới bầu trời đang nhuộm dần sắc đỏ sẫm. Họ bám theo dãy cầu thang thoát hiểm bằng sắt rỉ sét chạy dọc hông tòa nhà ba tầng; mỗi bước chân đều ép sát thanh dầm chịu lực mà khung sắt vẫn khẽ rên dưới đế ủng. Vector bám sát sau lưng Chỉ huy, nòng tiểu liên khóa góc phía trên. Welrod chốt hậu, thỉnh thoảng ngoái nhìn xuống khoảng tối bên dưới như đang đếm từng cái bóng."
+    },
+    {
+      "type": "prose",
+      "html": "Mechty đi trước Chỉ huy một bậc, tay trái nắm lan can, cánh tay hợp kim phải giấu kín trong ống áo dài. Cô leo nhanh hơn hẳn thường lệ, mà không ngáp lấy một lần. Nhìn sau gáy cô, Chỉ huy chợt hiểu: có những người chỉ có thể ngủ yên khi tận mắt thấy người cuối cùng của mình còn sống."
+    },
+    {
+      "type": "prose",
+      "html": "Lên tới chiếu nghỉ tầng ba, họ men dọc hành lang tối mờ tới cánh cửa gỗ chèn chốt tạm ở căn phòng góc. Chỉ huy chưa kịp đưa tay gõ, cánh cửa đã kêu <em>kẹt</em> một tiếng khẽ rồi tự mở vào từ bên trong."
+    },
+    {
+      "type": "prose",
+      "html": "Không gian tối mờ sau cánh cửa phả ra mùi bụi khô pha mùi chì hàn điện tử—một ổ trinh sát dã chiến dựng gọn gàng đến khó tin. Giữa phòng kê chiếc bàn gỗ đặt mấy đài radio tiền chiến đã bị tháo tung vỏ, dây đồng câu nối chằng chịt như mạng nhện để nghe lén trọn vẹn luồng sóng AF95. Trên bậu cửa sổ vỡ hướng thẳng xuống sân Đồn Cảnh sát, một cặp ống nhòm quân dụng gác ngay ngắn cạnh hai bao cát nhỏ che ánh sáng hắt ngược vào trong."
+    },
+    {
+      "type": "prose",
+      "html": "Đứng cạnh bậu cửa, Lenna vẫy tay rạng rỡ, đôi mắt cong thành hai vầng trăng khuyết đầy nhẹ nhõm khi nhìn thấy đủ mặt Chỉ huy, Klukai, Mechty lẫn Vector và Welrod—nhưng cô vẫn kịp đặt gọn một ngón tay lên môi ra hiệu giữ tuyệt đối yên lặng."
+    },
+    {
+      "type": "prose",
+      "html": "Đứng ngay sau chiếc bàn đặt dàn đài radio bị mổ ruột là Leva."
+    },
+    {
+      "type": "prose",
+      "html": "Tia nắng đỏ cuối chiều xiên chéo qua khung cửa vỡ, hắt sáng lên vết sẹo mảnh vắt ngang bên mắt trái cô. Không có cái ôm nào, chẳng có nửa câu hàn huyên sướt mướt. Đội trưởng 404 chỉ khẽ hất cằm qua ô cửa sổ vỡ về phía sân Đồn Cảnh sát Cambridge—nơi những chùm tia laser đỏ vừa lóe sáng dồn dập hơn trước một đợt xác sống mới tràn vào. Chỉ huy nhìn cô, nhìn xuống sân đồn nơi người lính bị thương vẫn quỳ giữa ánh sáng đỏ rực, rồi nhìn lại cô. Căn phòng tĩnh lặng tới mức tiếng tĩnh điện rè nhẹ từ mấy chiếc đài trên bàn nghe như nhịp thở."
+    },
+    {
+      "type": "prose",
+      "html": "Rồi Leva nhếch môi, nụ cười nửa miệng lạnh lẽo và cáo già:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chào mừng tới khu vực của 404, Chỉ huy. Nhưng trước khi ngài quyết định nổ phát súng nào giúp đám mặc giáp sắt ngoài kia… tôi nghĩ ngài nên nghe thử bọn chúng gọi những kẻ giống chúng ta là gì đã.&quot;"
+    }
+  ]
+}

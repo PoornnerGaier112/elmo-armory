@@ -1,1 +1,536 @@
-{"id":"ch3_02b","chapter_num":3,"chapter_code":"CHƯƠNG 3","chapter_title":"Bóng Ma Cambridge & Khối Thép Brotherhood","code":"Hồi 3.2B","title":"Cánh Cửa Bánh Răng, Lối Đi Tiền Chiến & Cảnh Báo Đỏ Dưới Lòng Đất","location":"Cánh Cửa Bánh Răng Vault 111","map_node":"vault111_hill","accent":"#38bdf8","scene":{"file":"assets/ln/scenes/vault111_cryo.webp","label":"Hành Lang Đông Lạnh Vault 111","desc":"Cánh cửa bánh răng và hành lang buồng đông lạnh sâu dưới lòng Đồi Vault 111 (Hồi 3.2A–3.2B)","gradient":"linear-gradient(135deg, #0c1c2e 0%, #1a476e 50%, #070e18 100%)","accent":"#38bdf8","id":"vault111_cryo","exists":true},"bgm":{"file":"assets/ln/bgm/fo4_olivia_stealth.mp3","label":"Darkness Falls — Hầm Ngầm USAF Olivia (FO4 OST)","desc":"Nhạc đột kích hầm tối & Phòng Intel 2077 tại Trạm vệ tinh USAF Olivia","id":"fo4_olivia_stealth","exists":true},"video":null,"cues":[{"file":"assets/ln/cues/doro_chirp.mp3","kind":"voice","speaker":"Doro","label":"🔊 Tiếng Kêu \"Doro~ Dorororo~!\"","quote":"\"Doro~? Dorororo~!\"","id":"doro_chirp","exists":true}],"excerpt":"Tiếng gầm trầm đục dội từ bụng con tàu xuống đất đỏ sáng Ngày 6, làm sỏi trên bệ thép tròn nảy lách tách. Trong buồng lái, Mayling Shen cúi rạp trên bảng đồng hồ, một tay giữ cần ga. Ng…","word_count":2849,"read_minutes":12,"has_video":false,"has_holotape":true,"has_voice":true,"cast_keys":["groza","colphne","mayling shen","doro","balthilde","cheeta","welrod","nora","nate"],"companions":[{"key":"groza","name":"Groza","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_groza","chibi_url":"assets/chibis/gfl2_groza.webp","cue_id":""},{"key":"colphne","name":"Colphne","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_colphne","chibi_url":"assets/chibis/doll_colphne.webp","cue_id":""},{"key":"mayling shen","name":"Mayling Shen","role":"Kỹ sư tàu MBV Elmo","kind":"elmo_npc","doll_id":"","chibi_url":"assets/chibis/speaker_mayling.webp","cue_id":""},{"key":"doro","name":"Doro","role":"Sinh vật hồng bí ẩn","kind":"fo4_npc","doll_id":"","chibi_url":"assets/chibis/doll_doro.webp","cue_id":"doro_chirp","cue_file":"assets/ln/cues/doro_chirp.mp3","cue_exists":true},{"key":"balthilde","name":"Balthilde","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_balthilde","chibi_url":"assets/chibis/doll_balthilde.webp","cue_id":""},{"key":"cheeta","name":"Cheeta","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_cheeta","chibi_url":"assets/chibis/gfl2_cheeta.webp","cue_id":""},{"key":"welrod","name":"Welrod","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_welrod","chibi_url":"assets/chibis/gfl2_welrod.webp","cue_id":""},{"key":"nora","name":"Nora","role":"Chủ nhân tiền chiến căn nhà xanh & cuộn băng \"Hi Honey!\"","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/nora.webp","cue_id":"holotape_hihoney","cue_file":"assets/ln/cues/holotape_hihoney.mp3","cue_exists":true},{"key":"nate","name":"Nate","role":"Cựu binh tiền chiến tại hành lang Vault 111","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/nate.webp","cue_id":"nate_voice","cue_file":"assets/ln/cues/nate_voice.mp3","cue_exists":true}],"blocks":[{"type":"prose","html":"Động cơ của Elmo ho một tiếng khàn, rồi gầm lên."},{"type":"prose","html":"Tiếng gầm trầm đục dội từ bụng con tàu xuống đất đỏ sáng Ngày 6, làm sỏi trên bệ thép tròn nảy lách tách. Trong buồng lái, Mayling Shen cúi rạp trên bảng đồng hồ, một tay giữ cần ga. Ngoài bãi cỏ cháy, Balthilde đứng chống nạnh cạnh guồng xích sau, kính bảo hộ đẩy ngược lên trán:"},{"type":"dialogue_p","html":"&quot;Từ từ thôi,&quot; Balthilde gọi vọng vào. &quot;Thép này mới nguội nửa ngày. Ép nó là nó gãy như bánh quy.&quot;"},{"type":"dialogue_p","html":"&quot;Một nấc,&quot; giọng Mayling vọng ra. &quot;Chỉ một nấc thôi.&quot;"},{"type":"sfx","html":"Két."},{"type":"prose","html":"Bốn phôi xích thô, rèn từ thép phế liệu Corvega suốt hai đêm, nghiến xuống đất. Mối hàn còn vằn xanh tím chưa đủ độ tôi nhiệt để chạy đường dài, nhưng vẫn cắn sâu vào sỏi đá, kéo cả khối sắt khổng lồ nhích dần: một mét, ba mét, năm mét. Elmo trườn hẳn khỏi rìa bệ thang máy in con số 111, cày lại hai vệt lằn sâu hoắm. Lần đầu tiên kể từ đêm Vùng Đỏ, nó tự di chuyển bằng sức của chính mình."},{"type":"prose","html":"Mayling thò đầu qua cửa khoang lái, mặt lấm dầu, cười toe. Balthilde hất cằm về phía gầm tàu, bảo Chỉ huy cứ xuống trước để hai người ở lại cân chỉnh độ căng xích."},{"type":"prose","html":"Tổ khảo sát năm người tập hợp quanh mép bệ thép. Groza kiểm tra hộp tiếp đạn khẩu OTs-14 tới lần thứ ba. Colphne khoác túi quân y chéo vai. Cheeta ôm máy tính bảng chẩn đoán sát ngực, khẩu MP7 lủng lẳng bên hông. Welrod đứng hơi tách ra, áo khoác du hành tối màu không một nếp nhăn, súng ngắn giảm thanh nằm yên dưới nách."},{"type":"prose","html":"Chỉ huy hất cằm về phía bốt điều khiển màu vàng rỉ sét sát mép bệ—nơi Doro từng ngồi chờ họ vào sáng đầu tiên trên ngọn đồi này. Cheeta cạy nắp, câu hai sợi cáp từ bộ pin phụ vào hàng cực đồng xỉn màu. Tia lửa xanh lóe lên. Cô gạt công tắc."},{"type":"sfx","html":"Rầm."},{"type":"prose","html":"Lan can bật dựng từ mép bệ, khép thành vòng. <em>Két… két…</em> Sàn thép bắt đầu tụt xuống chậm và nặng, như miệng giếng nuốt dần ánh sáng ban ngày. Đúng lúc thanh chắn cuối cùng sập khóa, một cục bông hồng phấn phóng vèo qua khe hở, đáp gọn giữa đôi ủng của Chỉ huy."},{"type":"dialogue_p","html":"&quot;Doro!&quot; Cheeta bật cười khẽ. &quot;Ai cho bé đi theo hả?&quot;"},{"type":"cue","file":"assets/ln/cues/doro_chirp.mp3","kind":"voice","speaker":"Doro","label":"🔊 Tiếng Kêu \"Doro~ Dorororo~!\"","quote":"\"Doro~? Dorororo~!\"","id":"doro_chirp","exists":true},{"type":"dialogue_p","html":"&quot;Doro~&quot;"},{"type":"prose","html":"Cục bông thu bốn chân trắng ngắn lại, ngồi thẳng lưng, búi tóc hoa hồng thắt nơ tím khẽ lắc nhẹ, ngước đôi mắt tím vô tri nhìn ngài bằng vẻ mặt của kẻ đã quyết định xong từ lâu. Chỉ huy không đuổi nó về."},{"type":"prose","html":"Vòng sáng trên đầu thu nhỏ dần rồi tắt. Bệ thang máy dằn xuống đáy giếng, phả luồng khí lạnh sặc mùi đá ẩm trộn dầu máy cũ."},{"type":"prose","html":"Bức tường cuối sảnh đá không phải là tường. Đó là khối thép đúc hình bánh răng dày cả mét, cao gấp ba người đứng, chính giữa dập nổi con số 111 màu vàng bong tróc. Các răng thép ăn khớp sâu vào khung đá, im lìm như đã ngủ hai trăm năm."},{"type":"dialogue_p","html":"&quot;Cái này đâu phải cửa nhà,&quot; Cheeta ngửa cổ nhìn lên, giọng nhỏ hẳn. &quot;Đây là cửa két cho cả một thị trấn.&quot;"},{"type":"prose","html":"Sát vách đá là một trụ điều khiển sơn xanh vàng của Vault-Tec, mặt nghiêng có khe cắm dẹt uốn theo đường cong cổ tay. Chỉ huy kéo sợi cáp xoắn từ hông chiếc Pip-Boy, cắm thẳng vào."},{"type":"thought","html":"<em>Tách.</em>"},{"type":"prose","html":"Đèn báo trên trụ bật đỏ rực. Còi trầm dài rúc lên sau lớp đá. Trên trần, cánh tay cẩu thủy lực bung khỏi hốc tường, sà xuống, ngàm thép bấu chặt tâm bánh răng."},{"type":"thought","html":"<em>Xì…</em>"},{"type":"prose","html":"Khối thép giật lùi nửa mét, bụi đá lả tả rụng khỏi rãnh khớp rồi lăn ầm ầm sang bên phải dọc đường ray âm, cuốn theo màn bụi xám tích tụ hai thế kỷ. Phía sau mở ra đại sảnh bê-tông cao vút; đèn khẩn cấp chớp vàng dọc trần soi lờ mờ những ban công, đường ống và cầu thang sắt dẫn sâu vào lòng đồi."},{"type":"prose","html":"Groza bước qua ngưỡng thép, dừng lại ngước nhìn mái vòm."},{"type":"dialogue_p","html":"&quot;Cái hầm sau nhà ở Sanctuary Hills,&quot; cô nói khẽ. &quot;Vừa đủ chỗ cho một cái két sắt và ba thỏi vàng.&quot;"},{"type":"dialogue_p","html":"&quot;Còn chỗ này chứa được cả khu dân cư,&quot; Colphne lắc đầu. &quot;Họ chuẩn bị cho ngày tận thế ở quy mô này. Từ trước khi nó xảy ra.&quot;"},{"type":"prose","html":"Cheeta là người đầu tiên thấy bộ xương. Nó gục sát chân bảng điều khiển, mặc bộ đồ kỹ thuật viên mục rữa từng mảng, hộp sọ nghiêng sang bên như ngủ gật giữa ca trực. Cheeta quỳ xuống cạnh nó rồi khựng tay:"},{"type":"dialogue_p","html":"&quot;Người Chăm Sóc. Ngài lại đây xem này.&quot;"},{"type":"prose","html":"Quấn trên cổ tay xương khô là một chiếc Pip-Boy—cùng vỏ xám rêu, cùng núm xoay, cùng ba nút bấm dưới màn hình. Cheeta lần ngón tay theo hàng ốc nắp lưng, đếm thầm: &quot;Giống hệt. Từng con ốc luôn.&quot;"},{"type":"prose","html":"Groza cúi xuống nhìn rồi liếc sang cổ tay Chỉ huy. Cô và Cheeta trao nhau một cái nhìn dài."},{"type":"dialogue_p","html":"&quot;Đồ phát đại trà,&quot; Groza nói chậm. &quot;Cả cái khe cắm ngoài kia nữa. Nhân viên dưới này ai cũng đeo một chiếc.&quot;"},{"type":"dialogue_p","html":"&quot;Mạch bên trong chỉ là phần cứng vi tính cổ điển bình thường,&quot; Cheeta chạm mũi găng vào kính nứt rồi liếc lên tay ngài. &quot;Nên cái lạ không nằm ở vỏ máy. Cái lạ là máy của ngài tự hiện ra từ Bàn Đỏ ngoài làng, lại còn bắt được sóng Zener của bọn em.&quot;"},{"type":"prose","html":"Cô cúi sát hơn để đọc dãy số sê-ri khắc mờ dưới mép vỏ."},{"type":"sfx","html":"Soạt!"},{"type":"prose","html":"Một con gián đột biến to cỡ bắp đùi trườn vọt ra từ khe nứt bảng điều khiển, vỏ nâu bóng nhẫy xòe cánh rít lên, lao thẳng vào mặt Cheeta. Groza vừa nhấc nòng OTs-14 được nửa đường thì một vệt hồng phấn vọt qua tầm ngắm nhanh hơn cả đạn."},{"type":"prose","html":"Doro bật khỏi sàn, thu hai chân trước đứng thẳng tắp trên hai chân sau:"},{"type":"dialogue_p","html":"&quot;DORO!!&quot;"},{"type":"prose","html":"Nó xoay người giữa không trung, tung một cú đá vòng gọn đến khó tin. <em>BÉP!</em> Con gián bay ngược, đập dẹt dính luôn lên vách bê-tông, sáu chân co giật vài cái rồi thôi. Doro đáp xuống, lắc nhẹ búi tóc hoa hồng phủi bụi."},{"type":"prose","html":"Cheeta ngồi bệt dưới sàn đơ mất một giây, rồi phì cười vỗ tay bôm bốp: &quot;Nộ Long Cước! Bé vừa tung Nộ Long Cước đó!&quot;"},{"type":"prose","html":"Groza hạ nòng, nhìn vết bẹp trên tường, khóe môi nhếch nhẹ: &quot;Lần sau nhớ chừa phần chị một con.&quot;"},{"type":"prose","html":"Colphne bật cười. Ngay cả Welrod cũng khẽ thở ra qua sống mũi—một âm thanh rất gần với tiếng cười."},{"type":"divider","html":""},{"type":"prose","html":"Tiếng cười tắt dần khi họ rời đại sảnh."},{"type":"prose","html":"Hành lang chính chạy thẳng vào bóng tối dẫn tới văn phòng Giám sát đang khóa kín cửa an ninh; từ sâu nhánh đó vọng lại tiếng máy rè xen lẫn tiếng lách tách của lũ côn trùng. Welrod không bước về phía đó. Mắt cô dừng ở sườn trái, nơi một hộp đồ nghề thép sơn đỏ dựng sát chân tường—ngay cạnh nó là một cánh cửa sắt nhỏ không biển hiệu, đang mở hé chừng một gang tay."},{"type":"dialogue_p","html":"&quot;Nó tự nhả chốt,&quot; Welrod nói, ngón tay bọc găng chạm vào đèn khóa điện tử đang nhấp nháy xanh. &quot;Lúc cửa bánh răng 111 khởi động, điện dự phòng chạy qua trục này và mở theo.&quot;"},{"type":"prose","html":"Cheeta mở sơ đồ vừa sao chép từ trụ điều khiển: &quot;Lối hành lang tiền chiến của nhân viên. Nối thẳng từ khu tiếp nhận sang khu cấp đông.&quot;"},{"type":"prose","html":"Chỉ huy giơ hai ngón tay chỉ sang trái. Welrod dẫn đầu, Groza chặn hậu. Hành lang hẹp và trần thấp, ống dẫn dọc tường phủ sương mỏng. Qua khúc cua đầu tiên, tiếng máy rè phía sau tắt hẳn."},{"type":"prose","html":"Không khí đổi khác: cái lạnh khô và sâu bám vào sống mũi, lẫn một mùi ngọt lợ mờ nhạt nhưng dai dẳng của tử khí. Doro khựng phắt lại. Không một tiếng kêu, nó hạ thấp bốn chân ngắn, rụt cổ im lặng lùi về bám sát gót ủng Chỉ huy."},{"type":"prose","html":"Hành lang mở ra Phòng Cấp Đông số 1. Hai hàng buồng thép hình trụ dựng dọc hai vách, mặt kính phủ kín sương trắng—đứng im lìm, đều tăm tắp như dãy quan tài ai đó quên đặt nằm xuống."},{"type":"prose","html":"Cheeta bước tới máy trạm màn hình xanh lục cuối phòng. Cô gõ phím, ban đầu nhanh rồi chậm dần cho tới khi nụ cười tắt hẳn."},{"type":"dialogue_p","html":"&quot;Họ không được báo trước,&quot; cô đọc, giọng phẳng lặng. &quot;Vault-Tec bảo đây là buồng khử trùng, vài phút là xong. Thật ra là thí nghiệm đóng băng dài hạn. Không có ngày rã đông.&quot;"},{"type":"prose","html":"Ngón tay cô dừng hẳn, xoay màn hình sang Chỉ huy: một bảng trạng thái đỏ rực mọi ô."},{"type":"dialogue_p","html":"&quot;Lệnh ghi đè từ xa. Cố tình ngắt nguồn duy trì sự sống của toàn bộ buồng trong phòng này cùng một lúc.&quot;"},{"type":"prose","html":"Welrod nghiêng người đọc mốc thời gian: &quot;Sáu mươi năm trước.&quot;"},{"type":"prose","html":"Chỉ huy gật đầu với Colphne, chỉ chiếc buồng gần nhất. Colphne xoay chốt. <em>Xì…</em> Hơi lạnh thoát ra mỏng tang như hơi thở cuối. Bên trong là thi thể một người đàn ông trung niên mặc đồ xanh vàng số 111, da xám ngoét; hai tay ông vẫn bám thanh vịn như thể trong khoảnh khắc cuối cùng ông đã cố đẩy cửa ra, băng đóng vảy mỏng trên đôi lông mày. Colphne nhìn ông rất lâu, rồi nhẹ nhàng khép cửa lại."},{"type":"prose","html":"Ô cửa cuối phòng thông thẳng sang Phòng Cấp Đông số 2."},{"type":"prose","html":"Ở đó có ánh sáng: duy nhất một đốm xanh lục mờ và đều giữa hai hàng buồng tối đen. Chiếc buồng ấy nằm hàng bên phải ngay trục giữa, khoang máy vọng ra tiếng rì rì yếu ớt như mạch đập của người ngủ say. Đối diện hàng bên trái là một chiếc buồng khác; mặt kính dày hằn một lỗ thủng tròn ngang tầm ngực, vết nứt tỏa ra như mạng nhện, mặt trong loang mảng đen sẫm khô cứng đóng vảy."},{"type":"prose","html":"Welrod cúi sát lỗ thủng, không chạm vào kính."},{"type":"dialogue_p","html":"&quot;Đạn súng lục, cự ly rất gần,&quot; cô nói, chỉ dọc vết xước dài trên rãnh thép. &quot;Cửa bị kéo mở cưỡng bức, xảy ra giằng co ngay ngưỡng cửa trước khi viên đạn xuyên qua, rồi cánh cửa bị đẩy đóng lại.&quot;"},{"type":"prose","html":"Cheeta cắm cáp chẩn đoán vào bảng điều khiển bên hông buồng:"},{"type":"dialogue_p","html":"&quot;Hồ sơ: Nate. Đi kèm một trẻ sơ sinh… Shaun. Nhật ký ghi lệnh mở cưỡng bức từ bên ngoài, sáu mươi năm trước, kích hoạt đúng hai buồng đối diện này. Đứa bé biến mất không dấu vết. Còn buồng sáng đèn kia…&quot;"},{"type":"prose","html":"Welrod đã đứng trước buồng bên phải, đọc nhãn tên in trên khung thép: &quot;Nora.&quot;"},{"type":"prose","html":"Cheeta chuyển cáp sang. Lần này cô đọc lâu hơn, lúc ngẩng lên mặt tái đi."},{"type":"dialogue_p","html":"&quot;Sau khi đóng hai buồng lại, lệnh ghi đè tắt nguồn cả hầm—nhưng không tắt hết,&quot; cô nuốt khan. &quot;Nó cắt sạch khu khác, gom toàn bộ chút điện dự phòng cuối cùng của cả Vault 111 dồn về đúng một chỗ. Nuôi sống duy nhất buồng này suốt sáu mươi năm.&quot;"},{"type":"prose","html":"Ánh mắt Welrod dịch chậm giữa mảng máu khô bên trái và chấm đèn xanh bên phải. Ngón tay cô siết quanh chuôi súng trong bao da:"},{"type":"dialogue_p","html":"&quot;Bắn chết người chồng. Cướp đứa trẻ. Cắt hơi thở toàn bộ những người còn lại. Rồi cố tình giữ sống duy nhất người phụ nữ này suốt sáu thập kỷ như một món hàng dự trữ trong kho.&quot; Cô nhìn sang Chỉ huy. &quot;Kẻ nào đứng sau căn hầm này—chúng lạnh máu và ở tầm đáng sợ hơn mụ tiến sĩ dưới đáy hồ Covenant gấp trăm lần.&quot;"},{"type":"prose","html":"Chỉ huy không đáp. Ngài nhìn chiếc buồng sáng đèn, và lần đầu tiên kể từ khi xuống hầm, bàn tay ngài rời khỏi báng khẩu 10mm."},{"type":"divider","html":""},{"type":"prose","html":"Máy tính bảng của Cheeta kêu <em>bíp</em>."},{"type":"prose","html":"Đường đồ thị sinh học nối từ buồng của Nora, vốn phẳng lì như nét kẻ, nhô lên một gợn nhỏ—rồi gợn thứ hai cao hơn. Giọng Cheeta vỡ ra đầy kinh ngạc:"},{"type":"dialogue_p","html":"&quot;Khoan đã—cái kén này còn báo nhịp sinh học sống thật nè!!&quot;"},{"type":"prose","html":"Chỉ huy quay phắt lại: &quot;Xả băng khẩn cấp. Mở cửa ngay!&quot;"},{"type":"prose","html":"Còi xả áp rú ngắn và gắt. <em>Xììì…</em> Hơi lạnh rút phăng đi, chốt khóa gãy <em>tách!</em> khô khốc rồi cửa kính bật mở, phả từng cuộn sương trắng đặc quánh tràn kín sàn thép. Một người phụ nữ mặc đồ liền thân xanh vàng số 111 loạng choạng bước ra, tóc sẫm bết vào thái dương trắng bệch. Bước thứ nhất, gối cô run bần bật. Bước thứ hai, chân cô khuỵu xuống."},{"type":"prose","html":"Colphne đã lao tới quỳ một gối, áp hai ngón tay mảnh nhưng chắc chắn lên động mạch cổ cô:"},{"type":"dialogue_p","html":"&quot;Nhịp tim yếu nhưng đang tăng dần, hạ thân nhiệt sâu—đưa ngay tấm giữ nhiệt! Cô ấy còn sống!&quot;"},{"type":"prose","html":"Groza giật tấm chăn bạc khỏi túi quân y, giũ mạnh. Trước khi đầu gối Nora chạm nền thép lạnh băng, Chỉ huy đã đón gọn hai bờ vai run rẩy của cô vào tay mình. Cả người cô lạnh như vừa vớt lên từ đáy hồ băng."},{"type":"prose","html":"Mười ngón tay lạnh ngắt bấu chặt ống tay áo ngài. Đôi môi tím tái mấp máy giữa hàm răng va lập cập, bật ra đúng hai cái tên vỡ vụn:"},{"type":"dialogue_p","html":"&quot;…Nate… Shaun…&quot;"},{"type":"prose","html":"Cô cố ngẩng đầu. Đôi mắt mờ đục lướt qua vai ngài, xuyên qua làn sương đang tan, dừng chết trên mảng máu đông đen sau lớp kính buồng đối diện. Một giây. Hai giây. Rồi toàn thân cô mềm nhũn như sợi dây vừa đứt, ngất lịm trong vòng tay ngài."},{"type":"dialogue_p","html":"&quot;Mạch vẫn đều, chỉ sốc tâm lý cộng tụt thân nhiệt sau rã đông thôi,&quot; Colphne nhanh tay kiểm tra đồng tử rồi cùng Groza quấn kín chăn giữ nhiệt quanh vai cô. &quot;Đưa thẳng lên khoang y tế Elmo truyền ấm ngay!&quot;"},{"type":"prose","html":"Chỉ huy bế Nora trao cho Groza và Colphne đưa nhanh ra hành lang, về phía thang máy. Cheeta ôm máy tính bảng chạy theo. Doro bám sau cùng, ngoái lại nhìn ngài một lần. Welrod dừng bên ngưỡng cửa, chờ."},{"type":"prose","html":"Chỉ huy đứng trước chiếc buồng có lỗ đạn. Một giây. Hai giây. Ba giây."},{"type":"prose","html":"Ngài kéo chốt. Cửa kính rạn mở ra với tiếng kẽo kẹt khô khốc. Bên trong, người đàn ông ngoài ba mươi tuổi tên Nate nghiêng đầu dựa vách khoang, mắt khép như đang ngủ; ngực áo sẫm một mảng đen lớn, hai cánh tay vẫn giữ nguyên tư thế ôm lấy một thứ không còn ở đó. Trên ngón áp út bàn tay trái anh lồng một chiếc nhẫn vàng trơn."},{"type":"prose","html":"Chỉ huy tháo găng, cầm lấy bàn tay đông cứng ấy rồi chậm rãi xoay chiếc nhẫn ra. Kim loại lạnh buốt đến tê da. Ngài khép chặt nó trong lòng bàn tay ấm cho tới khi sắc vàng ấm dần lên—để trao tận tay lại cho người vợ khi cô tỉnh lại."},{"type":"prose","html":"Ngài khép cửa buồng, nhẹ như khép cửa phòng một người đang ngủ, rồi quay lưng bước ra. Welrod không hỏi nửa lời, chỉ lùi sang một bên nhường lối."},{"type":"divider","html":""},{"type":"prose","html":"Căn phòng trắng không có bóng."},{"type":"prose","html":"Ánh sáng xanh lam tỏa đều từ trần, từ vách, từ sàn, vô trùng và không chừa một góc tối. Không bụi. Không tiếng động, trừ tiếng ù rất khẽ của những cỗ máy đang tính toán sau lớp tường."},{"type":"prose","html":"Một cột đèn đỏ bật sáng dọc cạnh tấm màn hình kính trong suốt. Tiếng chuông ngắn, đều, lặp lại."},{"type":"terminal","variant":"alert","header":"PIP-BOY 3000 // SYSTEM ALERT","lines_html":["[CẢNH BÁO TÍN HIỆU NGẦM — KHU VỰC TÂY BẮC: CƠ SỞ 111]"]},{"type":"prose","html":"<strong>TRẠNG THÁI: </strong><em>Cửa hầm đã mở. Buồng bảo quản dự phòng bị xả băng trái phép. Mất tín hiệu sinh học mục tiêu.</em>"},{"type":"prose","html":"Bản đồ Bắc Commonwealth trượt lên, chồng khít lớp cảnh báo. Tọa độ vừa chớp sáng rơi trùng khít từng milimet lên chấm đỏ rực đã nằm sẵn ở đó, gắn hai mã nguồn C-04 và L-09: <em>Dị thường vũ trang chưa đăng ký — Khu vực phía Bắc.</em>"},{"type":"prose","html":"Một bàn tay đeo găng trắng chạm nhẹ lên mặt kính lạnh băng. Giọng nói điềm tĩnh, sạch bóng cảm xúc vang lên giữa căn phòng trắng:"},{"type":"dialogue_p","html":"&quot;Cùng một nhóm đối tượng. Chúng vừa tự ý lấy đi Phương án dự phòng. Chuyển toàn bộ hồ sơ sang bộ phận thu hồi thực địa—kích hoạt tài sản mặt đất của chúng ta. Khóa chặt mọi tuyến đường dẫn xuống phía Nam.&quot;"}]}
+{
+  "id": "ch3_02b",
+  "chapter_num": 3,
+  "chapter_code": "CHƯƠNG 3",
+  "chapter_title": "Bóng Ma Cambridge & Khối Thép Brotherhood",
+  "code": "Hồi 3.2B",
+  "title": "Cánh Cửa Bánh Răng, Lối Đi Tiền Chiến & Cảnh Báo Đỏ Dưới Lòng Đất",
+  "location": "Cánh Cửa Bánh Răng Vault 111",
+  "map_node": "vault111_hill",
+  "accent": "#38bdf8",
+  "scene": {
+    "file": "assets/ln/scenes/vault111_cryo.webp",
+    "label": "Hành Lang Đông Lạnh Vault 111",
+    "desc": "Cánh cửa bánh răng và hành lang buồng đông lạnh sâu dưới lòng Đồi Vault 111 (Hồi 3.2A–3.2B)",
+    "gradient": "linear-gradient(135deg, #0c1c2e 0%, #1a476e 50%, #070e18 100%)",
+    "accent": "#38bdf8",
+    "id": "vault111_cryo",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/fo4_olivia_stealth.mp3",
+    "label": "Darkness Falls — Hầm Ngầm USAF Olivia (FO4 OST)",
+    "desc": "Nhạc đột kích hầm tối & Phòng Intel 2077 tại Trạm vệ tinh USAF Olivia",
+    "id": "fo4_olivia_stealth",
+    "exists": true
+  },
+  "video": null,
+  "cues": [
+    {
+      "file": "assets/ln/cues/doro_chirp.mp3",
+      "kind": "voice",
+      "speaker": "Doro",
+      "label": "🔊 Tiếng Kêu \"Doro~ Dorororo~!\"",
+      "quote": "\"Doro~? Dorororo~!\"",
+      "id": "doro_chirp",
+      "exists": true
+    }
+  ],
+  "excerpt": "Tiếng gầm trầm đục dội từ bụng con tàu xuống đất đỏ sáng Ngày 6, làm sỏi trên bệ thép tròn nảy lách tách. Trong buồng lái, Mayling Shen cúi rạp trên bảng đồng hồ, một tay giữ cần ga. Ng…",
+  "word_count": 2849,
+  "read_minutes": 12,
+  "has_video": false,
+  "has_holotape": true,
+  "has_voice": true,
+  "cast_keys": [
+    "groza",
+    "colphne",
+    "mayling shen",
+    "doro",
+    "balthilde",
+    "cheeta",
+    "welrod",
+    "nora",
+    "nate"
+  ],
+  "companions": [
+    {
+      "key": "groza",
+      "name": "Groza",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_groza",
+      "chibi_url": "assets/chibis/gfl2_groza.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "colphne",
+      "name": "Colphne",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_colphne",
+      "chibi_url": "assets/chibis/doll_colphne.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mayling shen",
+      "name": "Mayling Shen",
+      "role": "Kỹ sư tàu MBV Elmo",
+      "kind": "elmo_npc",
+      "doll_id": "",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "doro",
+      "name": "Doro",
+      "role": "Sinh vật hồng bí ẩn",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/chibis/doll_doro.webp",
+      "cue_id": "doro_chirp",
+      "cue_file": "assets/ln/cues/doro_chirp.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "balthilde",
+      "name": "Balthilde",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_balthilde",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "cheeta",
+      "name": "Cheeta",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_cheeta",
+      "chibi_url": "assets/chibis/gfl2_cheeta.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "welrod",
+      "name": "Welrod",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_welrod",
+      "chibi_url": "assets/chibis/gfl2_welrod.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "nora",
+      "name": "Nora",
+      "role": "Chủ nhân tiền chiến căn nhà xanh & cuộn băng \"Hi Honey!\"",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/nora.webp",
+      "cue_id": "holotape_hihoney",
+      "cue_file": "assets/ln/cues/holotape_hihoney.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "nate",
+      "name": "Nate",
+      "role": "Cựu binh tiền chiến tại hành lang Vault 111",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/nate.webp",
+      "cue_id": "nate_voice",
+      "cue_file": "assets/ln/cues/nate_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "html": "Động cơ của Elmo ho một tiếng khàn, rồi gầm lên."
+    },
+    {
+      "type": "prose",
+      "html": "Tiếng gầm trầm đục dội từ bụng con tàu xuống đất đỏ sáng Ngày 6, làm sỏi trên bệ thép tròn nảy lách tách. Trong buồng lái, Mayling Shen cúi rạp trên bảng đồng hồ, một tay giữ cần ga. Ngoài bãi cỏ cháy, Balthilde đứng chống nạnh cạnh guồng xích sau, kính bảo hộ đẩy ngược lên trán:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Từ từ thôi,&quot; Balthilde gọi vọng vào. &quot;Thép này mới nguội nửa ngày. Ép nó là nó gãy như bánh quy.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Một nấc,&quot; giọng Mayling vọng ra. &quot;Chỉ một nấc thôi.&quot;"
+    },
+    {
+      "type": "sfx",
+      "html": "Két."
+    },
+    {
+      "type": "prose",
+      "html": "Bốn phôi xích thô, rèn từ thép phế liệu Corvega suốt hai đêm, nghiến xuống đất. Mối hàn còn vằn xanh tím chưa đủ độ tôi nhiệt để chạy đường dài, nhưng vẫn cắn sâu vào sỏi đá, kéo cả khối sắt khổng lồ nhích dần: một mét, ba mét, năm mét. Elmo trườn hẳn khỏi rìa bệ thang máy in con số 111, cày lại hai vệt lằn sâu hoắm. Lần đầu tiên kể từ đêm Vùng Đỏ, nó tự di chuyển bằng sức của chính mình."
+    },
+    {
+      "type": "prose",
+      "html": "Mayling thò đầu qua cửa khoang lái, mặt lấm dầu, cười toe. Balthilde hất cằm về phía gầm tàu, bảo Chỉ huy cứ xuống trước để hai người ở lại cân chỉnh độ căng xích."
+    },
+    {
+      "type": "prose",
+      "html": "Tổ khảo sát năm người tập hợp quanh mép bệ thép. Groza kiểm tra hộp tiếp đạn khẩu OTs-14 tới lần thứ ba. Colphne khoác túi quân y chéo vai. Cheeta ôm máy tính bảng chẩn đoán sát ngực, khẩu MP7 lủng lẳng bên hông. Welrod đứng hơi tách ra, áo khoác du hành tối màu không một nếp nhăn, súng ngắn giảm thanh nằm yên dưới nách."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy hất cằm về phía bốt điều khiển màu vàng rỉ sét sát mép bệ—nơi Doro từng ngồi chờ họ vào sáng đầu tiên trên ngọn đồi này. Cheeta cạy nắp, câu hai sợi cáp từ bộ pin phụ vào hàng cực đồng xỉn màu. Tia lửa xanh lóe lên. Cô gạt công tắc."
+    },
+    {
+      "type": "sfx",
+      "html": "Rầm."
+    },
+    {
+      "type": "prose",
+      "html": "Lan can bật dựng từ mép bệ, khép thành vòng. <em>Két… két…</em> Sàn thép bắt đầu tụt xuống chậm và nặng, như miệng giếng nuốt dần ánh sáng ban ngày. Đúng lúc thanh chắn cuối cùng sập khóa, một cục bông hồng phấn phóng vèo qua khe hở, đáp gọn giữa đôi ủng của Chỉ huy."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Doro!&quot; Cheeta bật cười khẽ. &quot;Ai cho bé đi theo hả?&quot;"
+    },
+    {
+      "type": "cue",
+      "file": "assets/ln/cues/doro_chirp.mp3",
+      "kind": "voice",
+      "speaker": "Doro",
+      "label": "🔊 Tiếng Kêu \"Doro~ Dorororo~!\"",
+      "quote": "\"Doro~? Dorororo~!\"",
+      "id": "doro_chirp",
+      "exists": true
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Doro~&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cục bông thu bốn chân trắng ngắn lại, ngồi thẳng lưng, búi tóc hoa hồng thắt nơ tím khẽ lắc nhẹ, ngước đôi mắt tím vô tri nhìn ngài bằng vẻ mặt của kẻ đã quyết định xong từ lâu. Chỉ huy không đuổi nó về."
+    },
+    {
+      "type": "prose",
+      "html": "Vòng sáng trên đầu thu nhỏ dần rồi tắt. Bệ thang máy dằn xuống đáy giếng, phả luồng khí lạnh sặc mùi đá ẩm trộn dầu máy cũ."
+    },
+    {
+      "type": "prose",
+      "html": "Bức tường cuối sảnh đá không phải là tường. Đó là khối thép đúc hình bánh răng dày cả mét, cao gấp ba người đứng, chính giữa dập nổi con số 111 màu vàng bong tróc. Các răng thép ăn khớp sâu vào khung đá, im lìm như đã ngủ hai trăm năm."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cái này đâu phải cửa nhà,&quot; Cheeta ngửa cổ nhìn lên, giọng nhỏ hẳn. &quot;Đây là cửa két cho cả một thị trấn.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Sát vách đá là một trụ điều khiển sơn xanh vàng của Vault-Tec, mặt nghiêng có khe cắm dẹt uốn theo đường cong cổ tay. Chỉ huy kéo sợi cáp xoắn từ hông chiếc Pip-Boy, cắm thẳng vào."
+    },
+    {
+      "type": "thought",
+      "html": "<em>Tách.</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Đèn báo trên trụ bật đỏ rực. Còi trầm dài rúc lên sau lớp đá. Trên trần, cánh tay cẩu thủy lực bung khỏi hốc tường, sà xuống, ngàm thép bấu chặt tâm bánh răng."
+    },
+    {
+      "type": "thought",
+      "html": "<em>Xì…</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Khối thép giật lùi nửa mét, bụi đá lả tả rụng khỏi rãnh khớp rồi lăn ầm ầm sang bên phải dọc đường ray âm, cuốn theo màn bụi xám tích tụ hai thế kỷ. Phía sau mở ra đại sảnh bê-tông cao vút; đèn khẩn cấp chớp vàng dọc trần soi lờ mờ những ban công, đường ống và cầu thang sắt dẫn sâu vào lòng đồi."
+    },
+    {
+      "type": "prose",
+      "html": "Groza bước qua ngưỡng thép, dừng lại ngước nhìn mái vòm."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cái hầm sau nhà ở Sanctuary Hills,&quot; cô nói khẽ. &quot;Vừa đủ chỗ cho một cái két sắt và ba thỏi vàng.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Còn chỗ này chứa được cả khu dân cư,&quot; Colphne lắc đầu. &quot;Họ chuẩn bị cho ngày tận thế ở quy mô này. Từ trước khi nó xảy ra.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta là người đầu tiên thấy bộ xương. Nó gục sát chân bảng điều khiển, mặc bộ đồ kỹ thuật viên mục rữa từng mảng, hộp sọ nghiêng sang bên như ngủ gật giữa ca trực. Cheeta quỳ xuống cạnh nó rồi khựng tay:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Người Chăm Sóc. Ngài lại đây xem này.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Quấn trên cổ tay xương khô là một chiếc Pip-Boy—cùng vỏ xám rêu, cùng núm xoay, cùng ba nút bấm dưới màn hình. Cheeta lần ngón tay theo hàng ốc nắp lưng, đếm thầm: &quot;Giống hệt. Từng con ốc luôn.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Groza cúi xuống nhìn rồi liếc sang cổ tay Chỉ huy. Cô và Cheeta trao nhau một cái nhìn dài."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đồ phát đại trà,&quot; Groza nói chậm. &quot;Cả cái khe cắm ngoài kia nữa. Nhân viên dưới này ai cũng đeo một chiếc.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Mạch bên trong chỉ là phần cứng vi tính cổ điển bình thường,&quot; Cheeta chạm mũi găng vào kính nứt rồi liếc lên tay ngài. &quot;Nên cái lạ không nằm ở vỏ máy. Cái lạ là máy của ngài tự hiện ra từ Bàn Đỏ ngoài làng, lại còn bắt được sóng Zener của bọn em.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cô cúi sát hơn để đọc dãy số sê-ri khắc mờ dưới mép vỏ."
+    },
+    {
+      "type": "sfx",
+      "html": "Soạt!"
+    },
+    {
+      "type": "prose",
+      "html": "Một con gián đột biến to cỡ bắp đùi trườn vọt ra từ khe nứt bảng điều khiển, vỏ nâu bóng nhẫy xòe cánh rít lên, lao thẳng vào mặt Cheeta. Groza vừa nhấc nòng OTs-14 được nửa đường thì một vệt hồng phấn vọt qua tầm ngắm nhanh hơn cả đạn."
+    },
+    {
+      "type": "prose",
+      "html": "Doro bật khỏi sàn, thu hai chân trước đứng thẳng tắp trên hai chân sau:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;DORO!!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Nó xoay người giữa không trung, tung một cú đá vòng gọn đến khó tin. <em>BÉP!</em> Con gián bay ngược, đập dẹt dính luôn lên vách bê-tông, sáu chân co giật vài cái rồi thôi. Doro đáp xuống, lắc nhẹ búi tóc hoa hồng phủi bụi."
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta ngồi bệt dưới sàn đơ mất một giây, rồi phì cười vỗ tay bôm bốp: &quot;Nộ Long Cước! Bé vừa tung Nộ Long Cước đó!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Groza hạ nòng, nhìn vết bẹp trên tường, khóe môi nhếch nhẹ: &quot;Lần sau nhớ chừa phần chị một con.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Colphne bật cười. Ngay cả Welrod cũng khẽ thở ra qua sống mũi—một âm thanh rất gần với tiếng cười."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Tiếng cười tắt dần khi họ rời đại sảnh."
+    },
+    {
+      "type": "prose",
+      "html": "Hành lang chính chạy thẳng vào bóng tối dẫn tới văn phòng Giám sát đang khóa kín cửa an ninh; từ sâu nhánh đó vọng lại tiếng máy rè xen lẫn tiếng lách tách của lũ côn trùng. Welrod không bước về phía đó. Mắt cô dừng ở sườn trái, nơi một hộp đồ nghề thép sơn đỏ dựng sát chân tường—ngay cạnh nó là một cánh cửa sắt nhỏ không biển hiệu, đang mở hé chừng một gang tay."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nó tự nhả chốt,&quot; Welrod nói, ngón tay bọc găng chạm vào đèn khóa điện tử đang nhấp nháy xanh. &quot;Lúc cửa bánh răng 111 khởi động, điện dự phòng chạy qua trục này và mở theo.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta mở sơ đồ vừa sao chép từ trụ điều khiển: &quot;Lối hành lang tiền chiến của nhân viên. Nối thẳng từ khu tiếp nhận sang khu cấp đông.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy giơ hai ngón tay chỉ sang trái. Welrod dẫn đầu, Groza chặn hậu. Hành lang hẹp và trần thấp, ống dẫn dọc tường phủ sương mỏng. Qua khúc cua đầu tiên, tiếng máy rè phía sau tắt hẳn."
+    },
+    {
+      "type": "prose",
+      "html": "Không khí đổi khác: cái lạnh khô và sâu bám vào sống mũi, lẫn một mùi ngọt lợ mờ nhạt nhưng dai dẳng của tử khí. Doro khựng phắt lại. Không một tiếng kêu, nó hạ thấp bốn chân ngắn, rụt cổ im lặng lùi về bám sát gót ủng Chỉ huy."
+    },
+    {
+      "type": "prose",
+      "html": "Hành lang mở ra Phòng Cấp Đông số 1. Hai hàng buồng thép hình trụ dựng dọc hai vách, mặt kính phủ kín sương trắng—đứng im lìm, đều tăm tắp như dãy quan tài ai đó quên đặt nằm xuống."
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta bước tới máy trạm màn hình xanh lục cuối phòng. Cô gõ phím, ban đầu nhanh rồi chậm dần cho tới khi nụ cười tắt hẳn."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Họ không được báo trước,&quot; cô đọc, giọng phẳng lặng. &quot;Vault-Tec bảo đây là buồng khử trùng, vài phút là xong. Thật ra là thí nghiệm đóng băng dài hạn. Không có ngày rã đông.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Ngón tay cô dừng hẳn, xoay màn hình sang Chỉ huy: một bảng trạng thái đỏ rực mọi ô."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Lệnh ghi đè từ xa. Cố tình ngắt nguồn duy trì sự sống của toàn bộ buồng trong phòng này cùng một lúc.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Welrod nghiêng người đọc mốc thời gian: &quot;Sáu mươi năm trước.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy gật đầu với Colphne, chỉ chiếc buồng gần nhất. Colphne xoay chốt. <em>Xì…</em> Hơi lạnh thoát ra mỏng tang như hơi thở cuối. Bên trong là thi thể một người đàn ông trung niên mặc đồ xanh vàng số 111, da xám ngoét; hai tay ông vẫn bám thanh vịn như thể trong khoảnh khắc cuối cùng ông đã cố đẩy cửa ra, băng đóng vảy mỏng trên đôi lông mày. Colphne nhìn ông rất lâu, rồi nhẹ nhàng khép cửa lại."
+    },
+    {
+      "type": "prose",
+      "html": "Ô cửa cuối phòng thông thẳng sang Phòng Cấp Đông số 2."
+    },
+    {
+      "type": "prose",
+      "html": "Ở đó có ánh sáng: duy nhất một đốm xanh lục mờ và đều giữa hai hàng buồng tối đen. Chiếc buồng ấy nằm hàng bên phải ngay trục giữa, khoang máy vọng ra tiếng rì rì yếu ớt như mạch đập của người ngủ say. Đối diện hàng bên trái là một chiếc buồng khác; mặt kính dày hằn một lỗ thủng tròn ngang tầm ngực, vết nứt tỏa ra như mạng nhện, mặt trong loang mảng đen sẫm khô cứng đóng vảy."
+    },
+    {
+      "type": "prose",
+      "html": "Welrod cúi sát lỗ thủng, không chạm vào kính."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đạn súng lục, cự ly rất gần,&quot; cô nói, chỉ dọc vết xước dài trên rãnh thép. &quot;Cửa bị kéo mở cưỡng bức, xảy ra giằng co ngay ngưỡng cửa trước khi viên đạn xuyên qua, rồi cánh cửa bị đẩy đóng lại.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta cắm cáp chẩn đoán vào bảng điều khiển bên hông buồng:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hồ sơ: Nate. Đi kèm một trẻ sơ sinh… Shaun. Nhật ký ghi lệnh mở cưỡng bức từ bên ngoài, sáu mươi năm trước, kích hoạt đúng hai buồng đối diện này. Đứa bé biến mất không dấu vết. Còn buồng sáng đèn kia…&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Welrod đã đứng trước buồng bên phải, đọc nhãn tên in trên khung thép: &quot;Nora.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta chuyển cáp sang. Lần này cô đọc lâu hơn, lúc ngẩng lên mặt tái đi."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Sau khi đóng hai buồng lại, lệnh ghi đè tắt nguồn cả hầm—nhưng không tắt hết,&quot; cô nuốt khan. &quot;Nó cắt sạch khu khác, gom toàn bộ chút điện dự phòng cuối cùng của cả Vault 111 dồn về đúng một chỗ. Nuôi sống duy nhất buồng này suốt sáu mươi năm.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Ánh mắt Welrod dịch chậm giữa mảng máu khô bên trái và chấm đèn xanh bên phải. Ngón tay cô siết quanh chuôi súng trong bao da:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Bắn chết người chồng. Cướp đứa trẻ. Cắt hơi thở toàn bộ những người còn lại. Rồi cố tình giữ sống duy nhất người phụ nữ này suốt sáu thập kỷ như một món hàng dự trữ trong kho.&quot; Cô nhìn sang Chỉ huy. &quot;Kẻ nào đứng sau căn hầm này—chúng lạnh máu và ở tầm đáng sợ hơn mụ tiến sĩ dưới đáy hồ Covenant gấp trăm lần.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy không đáp. Ngài nhìn chiếc buồng sáng đèn, và lần đầu tiên kể từ khi xuống hầm, bàn tay ngài rời khỏi báng khẩu 10mm."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Máy tính bảng của Cheeta kêu <em>bíp</em>."
+    },
+    {
+      "type": "prose",
+      "html": "Đường đồ thị sinh học nối từ buồng của Nora, vốn phẳng lì như nét kẻ, nhô lên một gợn nhỏ—rồi gợn thứ hai cao hơn. Giọng Cheeta vỡ ra đầy kinh ngạc:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Khoan đã—cái kén này còn báo nhịp sinh học sống thật nè!!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy quay phắt lại: &quot;Xả băng khẩn cấp. Mở cửa ngay!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Còi xả áp rú ngắn và gắt. <em>Xììì…</em> Hơi lạnh rút phăng đi, chốt khóa gãy <em>tách!</em> khô khốc rồi cửa kính bật mở, phả từng cuộn sương trắng đặc quánh tràn kín sàn thép. Một người phụ nữ mặc đồ liền thân xanh vàng số 111 loạng choạng bước ra, tóc sẫm bết vào thái dương trắng bệch. Bước thứ nhất, gối cô run bần bật. Bước thứ hai, chân cô khuỵu xuống."
+    },
+    {
+      "type": "prose",
+      "html": "Colphne đã lao tới quỳ một gối, áp hai ngón tay mảnh nhưng chắc chắn lên động mạch cổ cô:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nhịp tim yếu nhưng đang tăng dần, hạ thân nhiệt sâu—đưa ngay tấm giữ nhiệt! Cô ấy còn sống!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Groza giật tấm chăn bạc khỏi túi quân y, giũ mạnh. Trước khi đầu gối Nora chạm nền thép lạnh băng, Chỉ huy đã đón gọn hai bờ vai run rẩy của cô vào tay mình. Cả người cô lạnh như vừa vớt lên từ đáy hồ băng."
+    },
+    {
+      "type": "prose",
+      "html": "Mười ngón tay lạnh ngắt bấu chặt ống tay áo ngài. Đôi môi tím tái mấp máy giữa hàm răng va lập cập, bật ra đúng hai cái tên vỡ vụn:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;…Nate… Shaun…&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cô cố ngẩng đầu. Đôi mắt mờ đục lướt qua vai ngài, xuyên qua làn sương đang tan, dừng chết trên mảng máu đông đen sau lớp kính buồng đối diện. Một giây. Hai giây. Rồi toàn thân cô mềm nhũn như sợi dây vừa đứt, ngất lịm trong vòng tay ngài."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Mạch vẫn đều, chỉ sốc tâm lý cộng tụt thân nhiệt sau rã đông thôi,&quot; Colphne nhanh tay kiểm tra đồng tử rồi cùng Groza quấn kín chăn giữ nhiệt quanh vai cô. &quot;Đưa thẳng lên khoang y tế Elmo truyền ấm ngay!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy bế Nora trao cho Groza và Colphne đưa nhanh ra hành lang, về phía thang máy. Cheeta ôm máy tính bảng chạy theo. Doro bám sau cùng, ngoái lại nhìn ngài một lần. Welrod dừng bên ngưỡng cửa, chờ."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy đứng trước chiếc buồng có lỗ đạn. Một giây. Hai giây. Ba giây."
+    },
+    {
+      "type": "prose",
+      "html": "Ngài kéo chốt. Cửa kính rạn mở ra với tiếng kẽo kẹt khô khốc. Bên trong, người đàn ông ngoài ba mươi tuổi tên Nate nghiêng đầu dựa vách khoang, mắt khép như đang ngủ; ngực áo sẫm một mảng đen lớn, hai cánh tay vẫn giữ nguyên tư thế ôm lấy một thứ không còn ở đó. Trên ngón áp út bàn tay trái anh lồng một chiếc nhẫn vàng trơn."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy tháo găng, cầm lấy bàn tay đông cứng ấy rồi chậm rãi xoay chiếc nhẫn ra. Kim loại lạnh buốt đến tê da. Ngài khép chặt nó trong lòng bàn tay ấm cho tới khi sắc vàng ấm dần lên—để trao tận tay lại cho người vợ khi cô tỉnh lại."
+    },
+    {
+      "type": "prose",
+      "html": "Ngài khép cửa buồng, nhẹ như khép cửa phòng một người đang ngủ, rồi quay lưng bước ra. Welrod không hỏi nửa lời, chỉ lùi sang một bên nhường lối."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Căn phòng trắng không có bóng."
+    },
+    {
+      "type": "prose",
+      "html": "Ánh sáng xanh lam tỏa đều từ trần, từ vách, từ sàn, vô trùng và không chừa một góc tối. Không bụi. Không tiếng động, trừ tiếng ù rất khẽ của những cỗ máy đang tính toán sau lớp tường."
+    },
+    {
+      "type": "prose",
+      "html": "Một cột đèn đỏ bật sáng dọc cạnh tấm màn hình kính trong suốt. Tiếng chuông ngắn, đều, lặp lại."
+    },
+    {
+      "type": "terminal",
+      "variant": "alert",
+      "header": "PIP-BOY 3000 // SYSTEM ALERT",
+      "lines_html": [
+        "[CẢNH BÁO TÍN HIỆU NGẦM — KHU VỰC TÂY BẮC: CƠ SỞ 111]"
+      ]
+    },
+    {
+      "type": "prose",
+      "html": "<strong>TRẠNG THÁI: </strong><em>Cửa hầm đã mở. Buồng bảo quản dự phòng bị xả băng trái phép. Mất tín hiệu sinh học mục tiêu.</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Bản đồ Bắc Commonwealth trượt lên, chồng khít lớp cảnh báo. Tọa độ vừa chớp sáng rơi trùng khít từng milimet lên chấm đỏ rực đã nằm sẵn ở đó, gắn hai mã nguồn C-04 và L-09: <em>Dị thường vũ trang chưa đăng ký — Khu vực phía Bắc.</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Một bàn tay đeo găng trắng chạm nhẹ lên mặt kính lạnh băng. Giọng nói điềm tĩnh, sạch bóng cảm xúc vang lên giữa căn phòng trắng:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cùng một nhóm đối tượng. Chúng vừa tự ý lấy đi Phương án dự phòng. Chuyển toàn bộ hồ sơ sang bộ phận thu hồi thực địa—kích hoạt tài sản mặt đất của chúng ta. Khóa chặt mọi tuyến đường dẫn xuống phía Nam.&quot;"
+    }
+  ]
+}

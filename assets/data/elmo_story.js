@@ -2766,9 +2766,13 @@
                         const ava = c.chibi_url
                             ? `<img class="${imgCls}" src="${esc(c.chibi_url)}" alt="${esc(c.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
                             : `<span>${esc((c.name || "NP").slice(0, 2).toUpperCase())}</span>`;
+                        const isTermOnly = isNpc && !c.cue_exists && (c.voice_mode === "terminal_only" || !c.cue_file);
+                        const badgeHtml = c.cue_exists
+                            ? " 🔊"
+                            : (isTermOnly ? ` <span class="ln-comp-term-badge" title="Hồ sơ ghi nhận qua nhật ký RobCo Terminal">📟 Terminal</span>` : "");
                         const tip = c.doll_id
                             ? `Bấm mở Hồ Sơ T-Doll ${c.name}`
-                            : `Bấm mở Hồ Sơ Nhân Vật ${c.name}${c.cue_exists ? " (có Voice Chip 🔊)" : ""}`;
+                            : `Bấm mở Hồ Sơ Nhân Vật ${c.name}${c.cue_exists ? " (có Voice Chip 🔊)" : (isTermOnly ? " (📟 Nhật ký Terminal)" : "")}`;
                         return `
                             <button type="button" class="ln-comp-chip ${isNpc ? "fo4-npc" : ""}"
                                     data-ln-comp-doll="${esc(c.doll_id || "")}"
@@ -2779,7 +2783,7 @@
                                     title="${esc(tip)}">
                                 <span class="ln-comp-ava">${ava}</span>
                                 <span class="ln-comp-meta">
-                                    <span class="ln-comp-name">${esc(c.name)}${c.cue_exists ? " 🔊" : ""}</span>
+                                    <span class="ln-comp-name">${esc(c.name)}${badgeHtml}</span>
                                     <span class="ln-comp-role">${esc(c.role)}</span>
                                 </span>
                             </button>
@@ -2945,9 +2949,21 @@
             ? prof.cue_files.filter((f) => f && String(f).trim())
             : ((prof.cue_exists && prof.cue_file && String(prof.cue_file).trim()) ? [prof.cue_file] : []);
         const hasVoiceChip = Boolean(prof.cue_exists && cuePool.length > 0);
+        const voiceQuoteTxt = String(prof.voice_quote_vi || prof.voice_quote_en || "").trim();
+        const isTerminalOnly = !hasVoiceChip;
         const voiceHtml = hasVoiceChip
-            ? `<button type="button" class="ln-cue-btn ln-npc-voice-btn" data-npc-play-cue="${esc(cuePool[0])}" data-npc-play-pool="${esc(JSON.stringify(cuePool))}">🔊 Nghe Voice Chip</button>`
-            : "";
+            ? `<button type="button" class="ln-cue-btn ln-npc-voice-btn" data-npc-play-cue="${esc(cuePool[0])}" data-npc-play-pool="${esc(JSON.stringify(cuePool))}">🔊 Nghe Voice Chip</button>${voiceQuoteTxt ? `<div class="ln-npc-voice-quote">"${esc(voiceQuoteTxt)}"</div>` : ""}`
+            : `<div class="ln-npc-terminal-pill" title="Lưu trữ dạng nhật ký RobCo Terminal chuẩn lore Fallout 4">📟 Terminal · Lore Log</div>`;
+        const termHeader = String(prof.terminal_header || `ROBCO INDUSTRIES TERMLINK // ${(prof.faction || "COMMONWEALTH").toUpperCase()}`);
+        const termBody = String(prof.terminal_log || `GHI NHẬN HỒ SƠ PIP-BOY: Dữ liệu của ${prof.name || npcKey} được lưu trữ dưới dạng bản ghi văn bản Terminal trên mạng lưới liên lạc Commonwealth.`);
+        const termAutoPath = String(prof.auto_detect_path || "");
+        const terminalLogHtml = isTerminalOnly ? `
+            <div class="ln-npc-terminal-box">
+                <div class="ln-npc-terminal-hdr">📟 ${esc(termHeader)}</div>
+                <div>${esc(termBody)}</div>
+                ${termAutoPath ? `<div class="ln-npc-terminal-hint">&gt; Voice Slot dự phòng (B.A.E.): <code>${esc(termAutoPath)}</code></div>` : ""}
+            </div>
+        ` : "";
 
         const eps = prof.episodes || [];
         const epBtnsHtml = eps.length
@@ -2984,6 +3000,7 @@
             </div>
             <div class="ln-npc-info-col">
                 <div class="ln-npc-bio-box">${esc(prof.bio || "")}</div>
+                ${terminalLogHtml}
                 <div class="ln-npc-ep-hdr">📖 CÁC HỒI XUẤT HIỆN (${eps.length} HỒI · KHÔNG SPOILER CHƯƠNG SAU)</div>
                 <div class="ln-npc-ep-list">${epBtnsHtml}</div>
             </div>

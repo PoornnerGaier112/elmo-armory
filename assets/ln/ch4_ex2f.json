@@ -1,1 +1,501 @@
-{"id":"ch4_ex2f","chapter_num":4,"chapter_code":"VIỄN CHINH EX-2 · CHƯƠNG 4","chapter_title":"🏍️ Mũi Phía Nam (EX-2 · Klukai T-51 & Đội Cơ Giới)","code":"Hồi EX-2F","title":"Phiên Tòa Sàn Thép, Lá Cờ Bờ Nam & Con Quạ Bên Miệng Hố","is_side_ops":false,"is_ex_branch":true,"ex_branch":"ex2","ex_branch_code":"EX-2","ex_branch_label":"🏍️ Mũi Phía Nam (EX-2 · Klukai T-51 & Đội Cơ Giới)","unlock_after":"ch4_ex2e","location":"Beantown Brewery ➔ Bờ Nam Oberland Station","map_node":"beantown_brewery","accent":"#f59e0b","scene":{"file":"assets/ln/scenes/ch4_ex/ex2_ufo_crash.webp","label":"Vệt Lửa Xanh & Hố Đáp Bờ Nam","desc":"Vệt sáng xanh kỳ lạ xé ngang bầu trời phía Nam Oberland và khu rừng cháy sém (Hồi EX-2D & 2F)","gradient":"linear-gradient(135deg, #1b2410 0%, #4d5e19 50%, #0e1308 100%)","accent":"#eab308","id":"ex2_ufo_crash","exists":true},"bgm":{"file":"assets/ln/bgm/fo4_concord_combat.mp3","label":"Predator and Prey — Tác Chiến Concord (FO4 OST)","desc":"Nhạc tác chiến kịch tính giải vây Bảo tàng Concord & quyết chiến Deathclaw dưới cống ngầm","id":"fo4_concord_combat","exists":true},"video":null,"cues":[],"excerpt":"Tia laser đỏ từ khẩu HK416 của Klukai vẫn bám chết giữa trán người phụ nữ tóc đỏ qua làn hơi cồn đặc quánh. Dưới gót ủng thép của Balthilde, Tower Tom là kẻ vỡ trận trước, giọng khản đặ…","word_count":3197,"read_minutes":13,"has_video":false,"has_holotape":false,"has_voice":false,"cast_keys":["groza","mayling shen","mechty","balthilde","cheeta","asteria","klukai","vector","lind","nagant","mosin-nagant","preston","doc_anderson","tower_tom","red_tourette"],"companions":[{"key":"groza","name":"Groza","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_groza","chibi_url":"assets/chibis/gfl2_groza.webp","cue_id":""},{"key":"mayling shen","name":"Mayling Shen","role":"Kỹ sư tàu MBV Elmo","kind":"elmo_npc","doll_id":"","chibi_url":"assets/chibis/speaker_mayling.webp","cue_id":""},{"key":"mechty","name":"Mechty","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_mechty","chibi_url":"assets/chibis/gfl2_mechty.webp","cue_id":""},{"key":"balthilde","name":"Balthilde","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_balthilde","chibi_url":"assets/chibis/doll_balthilde.webp","cue_id":""},{"key":"cheeta","name":"Cheeta","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_cheeta","chibi_url":"assets/chibis/gfl2_cheeta.webp","cue_id":""},{"key":"asteria","name":"Asteria","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_asteria","chibi_url":"assets/chibis/gfl2_asteria.webp","cue_id":""},{"key":"klukai","name":"Klukai","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_klukai","chibi_url":"assets/chibis/gfl2_klukai.webp","cue_id":""},{"key":"vector","name":"Vector","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_vector","chibi_url":"assets/chibis/gfl2_vector.webp","cue_id":""},{"key":"lind","name":"Lind","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_lind","chibi_url":"assets/chibis/gfl2_lind.webp","cue_id":""},{"key":"nagant","name":"Nagant","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_nagant","chibi_url":"assets/chibis/gfl2_nagant.webp","cue_id":""},{"key":"mosin-nagant","name":"Mosin-Nagant","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_mosin_nagant","chibi_url":"assets/chibis/gfl2_mosin_nagant.webp","cue_id":""},{"key":"preston","name":"Preston Garvey","role":"Dân quân Minutemen","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/preston.webp","cue_id":"preston_concord","cue_file":"assets/ln/cues/preston_concord.mp3","cue_exists":true},{"key":"doc_anderson","name":"Doc Anderson","role":"Nữ bác sĩ lang thang Commonwealth","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/doc_anderson.webp","cue_id":"","cue_file":"","cue_exists":false},{"key":"tower_tom","name":"Tower Tom","role":"Thủ lĩnh băng Raider Beantown Brewery","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/tower_tom.webp","cue_id":"","cue_file":"","cue_exists":false},{"key":"red_tourette","name":"Red Tourette","role":"Nữ thủ lĩnh băng Raider kho liên bang","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/red_tourette.webp","cue_id":"","cue_file":"","cue_exists":false}],"blocks":[{"type":"thought","html":"<em>Phì… phì…</em>"},{"type":"prose","html":"Tia laser đỏ từ khẩu HK416 của Klukai vẫn bám chết giữa trán người phụ nữ tóc đỏ qua làn hơi cồn đặc quánh. Dưới gót ủng thép của Balthilde, Tower Tom là kẻ vỡ trận trước, giọng khản đặc vỡ ra vì sợ:"},{"type":"dialogue_p","html":"&quot;Red! Nghe tao giải thích đã! Không phải tao. Là thằng đần kia lỡ tay...&quot;"},{"type":"prose","html":"Một gã trong hàng băng đỏ dịch chân làm lưới sàn thép kêu <em>kẹt</em>. Người phụ nữ tóc đỏ giơ hai ngón tay lên mà không quay đầu; gã đứng yên. Cô ta không liếc xuống Tom mà nhìn năm kẻ lạ đang chiếm sảnh bồn ủ không chớp mắt."},{"type":"prose","html":"Từ cửa bốt điều hành tầng lửng phía Đông, Asteria bước nửa bước ra mép lan can. Không rời mắt khỏi hàng súng băng đỏ, cô vung tay ném một bọc giấy cùng vật nhỏ băng ngang khoảng không lên sàn thép tầng hai."},{"type":"thought","html":"<em>Bịch.</em>"},{"type":"prose","html":"Xấp mười hai lá thư cũ nhàu kẹp cùng một tờ xé ra từ cuốn sổ kê khai lương thực của Tom rơi xuống lưới thép ngay trước mũi giày Red Tourette. Sợi dây chuyền mặt bạc xỉn đập vào mép giấy kêu <em>keng</em> một tiếng mảnh, để lộ mảng máu khô sẫm đen quanh viền nắp bạc. Không một ai mở lời giảng giải."},{"type":"prose","html":"Khoảng lặng kéo dài giữa tiếng hơi cồn xì đều. Red Tourette đứng bất động, ánh mắt rơi xuống mặt dây chuyền dính máu khô, rồi lướt sang những dòng chữ nghiêng gãy giống hệt nhau trên hai tờ giấy nằm sát cạnh. Đôi mắt cô ta đỏ vằn lên, bàn tay ghì khẩu súng trường khẽ run, và giọng cô ta bật ra khàn và sắc:"},{"type":"dialogue_p","html":"&quot;...Sao nó ở đây?&quot;"},{"type":"prose","html":"Từ góc cầu thang sắt phía Bắc, Mosin-Nagant đáp khẽ: &quot;Cô hỏi hắn đi.&quot;"},{"type":"dialogue_p","html":"&quot;Nói láo!&quot; Tom gào lên từ dưới sàn. &quot;Chúng nó bịa hết! Chị Red, em thề với chị...&quot;"},{"type":"prose","html":"Balthilde ấn gót ủng thép xuống thêm một chút làm câu thề còn lại tắc thành tiếng rít qua kẽ răng. Rồi cô nhấc chân, dùng mũi ủng thép của bộ T-51 hất lăn gã trùm lông lốc qua vũng bia vỡ tới sát chân cầu thang sắt, vừa ho sặc sụa vừa gào van xin."},{"type":"prose","html":"Từ cửa chính tầng trệt, Klukai vẫn giữ nguyên nòng súng cùng tia laser đỏ trên trán Red Tourette, giọng thấp và đều:"},{"type":"dialogue_p","html":"&quot;Chúng tôi chỉ lấy kho cồn sát trùng với đống đồng phế liệu để dẹp yên trạm ga phía Nam. Gã này của cô. Lôi hắn về phía Tây sông mà tính sổ. Băng của cô mà ló mặt sang bờ Đông hay bén mảng gần Oberland Station, lần tới thứ chờ sẵn không phải đàm phán đâu.&quot;"},{"type":"prose","html":"Red Tourette liếc xuống vết thép chảy cháy sém còn ám khói trên vai trái bộ T-51, rồi quét qua năm tay súng đang khóa kín mọi góc cầu thang giữa làn hơi cồn dày đặc. Cô ta nghiến răng, gằn từng chữ:"},{"type":"dialogue_p","html":"&quot;Giữ cái trạm rác của bọn mày đi. Đừng có vác mặt sang Kho Quân Nhu của tao.&quot;"},{"type":"prose","html":"Dứt lời, cô ta hất cằm ra hiệu. Hai tên đàn em đeo súng ra sau lưng, chạy xuống cầu thang trói gô Tom đang giãy giụa rồi xốc nách lôi hắn đi về phía cửa kho phía Tây."},{"type":"prose","html":"Đúng lúc hai tên lính vừa kéo được Tom ra gần tới khung cửa kho bị phá toang, chiếc bộ đàm quân sự cũ bên thắt lưng Red Tourette bỗng rè lên rát tai. Tiếng súng tự động nổ rền vỡ òa qua màng loa, chen lẫn tiếng gào đứt quãng của lính gác ở hậu cứ:"},{"type":"dialogue_p","html":"&quot;Rè…! Chị Red!! Cửa chính vỡ rồi!! Lũ giáp xanh rêu đầu lâu mọc cánh tràn vào Kho Quân Nhu Liên Bang rồi! Chúng móc cả lối hầm nhà thờ... Á!!&quot;"},{"type":"prose","html":"Một tiếng nổ trầm dội qua sóng rồi chiếc bộ đàm tắt phụt. Gương mặt chằng chịt sẹo của Red Tourette tái mét. Không kịp giữ chút thể diện nào, cô ta quát khàn cổ ra lệnh cả toán lôi sống Tower Tom chạy thục mạng ra cửa kho phía Tây cứu căn cứ, trước khi khuất sau làn khói đen vẫn ngoái lại ném một cái lườm sắc lẻm."},{"type":"prose","html":"Sảnh bồn ủ trở lại tĩnh lặng, chỉ còn tiếng hơi cồn xì yếu dần. Năm người trao nhau ánh nhìn rất nhanh. Trên kênh Zener, Asteria lên tiếng: &quot;<em>Giáp xanh rêu đầu lâu mọc cánh. Là Gunners. Chúng vừa đánh thẳng vào sườn Tây rồi.</em>&quot;"},{"type":"prose","html":"Mosin-Nagant gật đầu rồi bước xuống cầu thang Bắc. Chuyện giữa băng áo đỏ và bọn Gunners đã thành chuyện của kẻ khác; việc của họ ở đây chưa xong."},{"type":"divider","html":""},{"type":"prose","html":"Balthilde bước tới bồn đồng, dùng tay thép phải nắm bánh xe van tổng vặn mạnh cắt đứt nguồn áp suất. Tiếng <em>phì phì</em> nhỏ dần rồi tắt hẳn; mùi cồn vẫn vương trong sảnh nhưng không còn bóp nghẹt cổ họng."},{"type":"dialogue_p","html":"&quot;Lấy nhanh thứ cần rồi rút,&quot; Klukai nói. &quot;Bọn ngoài kia không bận cả đêm đâu.&quot;"},{"type":"dialogue_p","html":"&quot;Xe cô chở nổi bao nhiêu?&quot; Mosin-Nagant hỏi."},{"type":"dialogue_p","html":"&quot;Đủ cho thùng cồn y tế, mớ chai kia với túi đồ nghề của cô thôi,&quot; Klukai đáp. &quot;Trục sau xe đang lệch, đừng hòng chất thêm đồng lên đó.&quot;"},{"type":"dialogue_p","html":"&quot;Vậy bốn cuộn đồng để tôi vác,&quot; Balthilde nhấc thử cánh tay thép bên phải vẫn hoạt động êm ru. &quot;Ít ra nửa bên phải còn chịu làm việc.&quot;"},{"type":"dialogue_p","html":"&quot;Nhanh tay lên,&quot; Klukai nói rồi quay ra kiểm tra lối bến hàng."},{"type":"prose","html":"Họ chia nhau rà các khoang xưởng còn lành lặn. Vector kiểm tra cửa hậu và cầu thang thoát hiểm, ghi nhớ từng góc chết rồi quay lại khu chiết xuất. Dưới bệ bồn ủ có một thùng cồn y tế độ tinh khiết cao còn nguyên nắp niêm phong thiếc; Vector gõ báng súng lên vỏ thùng nghe tiếng đặc rồi gật đầu. Mosin-Nagant bước tới kiểm lại nhãn niêm phong, khẽ mỉm cười gật gù: có thùng này mang về cho phòng xá của bác sĩ Anderson ở Starlight Drive-In thì đỡ phải chờ bộ nồi chưng cất bên Graygarden chạy xong mẻ đầu."},{"type":"prose","html":"Bốn cuộn dây đồng công nghiệp sạch chưa oxy hóa được thu lại xếp lên bến hàng cho xưởng tàu Elmo. Cạnh xác hai cận vệ của Tom, Asteria nhặt hai khẩu súng trường chiến đấu quân sự cùng bốn băng đạn sạch, kiểm tra từng băng bằng ngón cái rồi buộc thành bó mang về cho hai chị em ở Oberland Station."},{"type":"prose","html":"Balthilde đi kiểm tra phòng nghỉ tầng trệt. Góc phòng đặt một chiếc tủ mát tiền chiến vỏ dày vẫn còn thoáng hơi mát qua khe gioăng cũ; cô dùng tay phải giật bật cánh tủ, thấy bên trong xếp ngay ngắn sáu chai bia Gwinnett cổ cao còn đóng kín nắp thiếc. Cô nhếch môi khoái chí, ngoắc Vector đứng ở cửa phòng lại phụ bọc từng chai bằng vải sạch xếp vào túi hành quân."},{"type":"dialogue_p","html":"&quot;Quà cứu tinh cho con bé Mayling Shen thức trắng mấy đêm nay dưới khoang máy,&quot; Balthilde nói."},{"type":"dialogue_p","html":"&quot;Gói kỹ. Vỡ là tôi vứt,&quot; Vector đáp cộc lốc khi cuộn vải tới chai thứ ba."},{"type":"dialogue_p","html":"&quot;Yên tâm, cứ giữ cho Mayling hết. Sáu chai mà chia cho cả tàu thì mỗi người một ngụm, chẳng ai nhớ nổi mùi.&quot;"},{"type":"prose","html":"Sau bức tường bê-tông của bến bốc hàng phía Đông, chiếc Speed Star đen nhám đậu yên ngoài tầm đạn, máy đã nguội. Balthilde mở chốt lưng bộ T-51 kêu <em>Xì!</em> xả hơi nén trắng xóa, bước khỏi pho tượng thép rồi rút túi đồ nghề của mình từ giá sau yên xe. Cô làm việc chậm rãi trước hàng ống phóng tên lửa: ống một tới sáu đã trống, ống số tám vẫn còn nguyên một quả sống chưa kích hỏa. Balthilde quỳ một gối, luồn kìm cách điện vào khe đánh lửa cắt dây kích rồi xoay ngược tháo kíp an toàn quả đạn ống số tám; chỉ khi nghe tiếng <em>tách</em> khẽ báo kíp đã rời, cô mới rút thân đạn bọc vải cất riêng. Kế tiếp, cô dùng kìm cách điện cắt đứt dây kích nối vào ống số bảy, cẩn thận rút quả tên lửa kẹt ngòi cháy đen ra khỏi ống rồi ôm nhẹ tay đi tới đặt khuất sau gờ bê-tông bờ sông, buộc lên một dải vải đỏ đánh dấu cảnh báo để không ai giẫm phải."},{"type":"prose","html":"Quay lại soi lớp sơn vè trước bị xém và đường nứt mảnh trên mối hàn giàn gá, Balthilde tặc lưỡi: &quot;Lỗi tản nhiệt giàn gá do tôi hàn sát ống quá. Về Đồi Vault 111 tôi phải tiện lại khớp chống giật, sẵn căn lại trục thép sau cho mạch tự hành của cô.&quot;"},{"type":"prose","html":"Klukai đứng dựa tường bê-tông mà không mắng lấy một câu. Mọi khi chỉ cần xe trầy sơn là cô đã gắt; lần này cô bước tới nhặt cây cờ-lê cỡ lớn trên nền sỏi rồi lặng lẽ chìa sang cho Balthilde. Balthilde đón lấy, luồn đầu sắt vào khe khớp vai trái bộ T-51 bị chập từ vết cháy của thứ vũ khí lạ kia. Mấy tiếng kim loại vang lên <em>cạch, cạch</em> khi cô đóng chốt cơ khí cố định tạm cánh tay liệt sát vào thân giáp để khỏi bị vung vẩy dọc đường về. Giữa hai kẻ cứng đầu nhất đội, chẳng ai nói thêm lời nào ngoài tiếng cờ-lê siết ốc và gió chiều thổi qua tường bến hàng."},{"type":"divider","html":""},{"type":"prose","html":"Khi năm người quay lại Oberland Station dọc đường đất ven bờ Nam, mặt trời đã lặn hẳn, bầu trời chuyển sang sắc tím sẫm chạng vạng. Balthilde mặc lại bộ T-51 với cánh tay trái chốt cứng, vai phải khoác bốn cuộn dây đồng sạch nặng trịch, còn Klukai giữ Speed Star chạy số thấp chở thùng cồn y tế, túi đồ nghề và túi sáu chai bia Gwinnett buộc chặt sau yên."},{"type":"prose","html":"Mosin-Nagant gọi một tiếng trầm ấm trước hàng rào gỗ. Tiếng then cài lạch cạch mở ra, cánh cửa gỗ tháp gạch hé rộng. Hai chị em bước ra với hai cây súng ống nước cũ kỹ vẫn nắm chặt trên tay; từ lúc trời xế, họ chưa dám rời tháp một bước. Mosin-Nagant báo ngắn: băng Tower Tom đã bị xóa sổ và sẽ không bao giờ quay lại."},{"type":"prose","html":"Người em gái khuỵu gối ngồi sụp xuống bậc gạch bật khóc nức nở, còn người chị quỳ xuống ôm chặt vai em, hốc mắt đỏ hoe nhưng không khóc thành tiếng. Đợi hai chị em dịu lại, Mosin-Nagant dừng trước bậc gạch, nói thẳng:"},{"type":"dialogue_p","html":"&quot;Chúng tôi mời hai cô thu dọn đồ đạc, sáng mai đi cùng về phía Bắc. Starlight Drive-In hoặc Abernathy Farm đều có tường thép và đông người bảo vệ. Hai cô gái đơn độc khó giữ nổi mảnh đất này mãi giữa vùng nhiều cướp.&quot;"},{"type":"prose","html":"Người chị lau mắt, nhìn quanh tháp gạch cũ, nhìn mấy luống Tato còi cọc rồi nhìn dải đường ray thép chạy xa vào bóng tối. Cô lắc đầu: &quot;Đây là đất cha mẹ bọn tôi để lại. Hai chị em thuộc từng viên đá dọc đường ray này. Bọn tôi muốn giữ nó, cho tới khi sông Charles yên bình trở lại.&quot;"},{"type":"prose","html":"Mosin-Nagant gật đầu, không nài thêm. Người em ngẩng lên, mắt còn ướt: &quot;Nếu bọn khác kéo tới thì sao?&quot;"},{"type":"dialogue_p","html":"&quot;Thì hai cô chạy,&quot; Mosin-Nagant đáp ngay. &quot;Chạy trước, nghĩ sau. Tháp gạch dựng lại được. Người thì không.&quot;"},{"type":"prose","html":"Người em nhìn sang chị. Người chị gật rất chậm. Không ai bàn thêm chuyện đi hay ở nữa."},{"type":"prose","html":"Họ bắt tay lập lớp bảo vệ ngay tại chỗ. Asteria đặt hai khẩu súng trường quân sự cùng bốn băng đạn sạch lên bàn gỗ, đẩy hai cây súng ống nước sang bên rồi chỉ từng bước cách tháo chốt an toàn, chậm và rõ. &quot;Ngón tay đặt ngoài vòng cò,&quot; cô nhắc. &quot;Chỉ đưa vào khi đã nhìn rõ mục tiêu.&quot; Người em làm đúng lời dặn; bàn tay cô còn run nhưng ngón trỏ đặt đúng chỗ, và Asteria không sửa thêm gì. Ngay sát khung cửa gỗ tháp gạch, Vector cúi nhìn đống củi khô hai chị em chất dựa vào vách rồi dùng mũi ủng đá văng sang bên: &quot;Đừng chất củi khô sát cửa gỗ. Kẻ muốn ép các cô chui ra chỉ cần một mồi lửa thôi.&quot;"},{"type":"prose","html":"Mosin-Nagant chốt phương án khẩn cấp: tối nay bờ Nam sạch bóng Tower Tom còn băng áo đỏ phải rút chạy về phương Tây cứu căn cứ, nhưng từ ngày mai hễ thấy nhóm vũ trang lạ kéo tới đường ray, hai chị em bỏ tháp lại ngay và chạy thẳng qua cầu sắt lên Graygarden nơi có tường gỗ cùng hai ụ pháo hạng nặng khóa sẵn đầu cầu."},{"type":"dialogue_p","html":"&quot;Vài hôm nữa, khi dòng người nghe đài của Preston ổn định,&quot; cô nói thêm, &quot;chúng tôi sẽ cử dân quân, cư dân và tuyến tiếp tế xuống đây. Oberland Station sẽ thành tiền đồn kiên cố.&quot;"},{"type":"prose","html":"Người chị không nói, chỉ nắm tay em gái chặt hơn. Trước lúc chia tay, Mosin-Nagant đặt vào tay cô tấm vải gấp vuông vức. Cô mở ra: lá cờ xanh lam đậm in hai khẩu súng hỏa mai bắt chéo của Minutemen. Cô đứng nhìn một lúc lâu, ngón tay vuốt dọc đường chỉ may, không hỏi nó là gì mà chỉ hỏi nên treo ở đâu."},{"type":"dialogue_p","html":"&quot;Đỉnh tháp,&quot; Mosin-Nagant đáp. &quot;Chỗ ai đi trên đường ray cũng thấy.&quot;"},{"type":"prose","html":"Dưới ánh chạng vạng tím sẫm, hai chị em tự tay buộc dây vào sợi cáp cũ bên hông tháp gạch. Tiếng ròng rọc cũ kỹ kêu <em>kẹt, kẹt</em> vang trong im lặng khi lá cờ xanh lam leo lên tới đỉnh tháp rồi bung mạnh ra phần phật đón gió sông Charles. Dưới sân, Balthilde đứng nghiêm nhìn theo lá cờ, Klukai im lặng gác tay lên ghi-đông, còn Vector cầm khẩu tiểu liên ngang người đứng quay lưng lại ngọn tháp, mắt dõi sâu vào bóng tối dọc đường ray."},{"type":"prose","html":"Bờ Nam sông Charles đã có người giữ."},{"type":"divider","html":""},{"type":"prose","html":"Năm người rời Oberland Station, men ngược lên sống đồi cỏ cháy hướng về cầu sông Charles để trở lại Graygarden nghỉ đêm trước khi hành quân về Bắc. Lên tới đỉnh dốc lộng gió, họ dừng chân nhìn lại bờ Nam đang trải rộng dưới trời tối sẫm: đường ray chạy dài vào đêm, mặt sông Charles ánh lên màu chì xám xịt, còn tháp gạch Oberland Station phía sau đã thu nhỏ thành một khối đen với chấm cờ thỉnh thoảng bị gió quật lên."},{"type":"prose","html":"Mosin-Nagant mở sóng báo cáo mật qua kênh Zener nối thẳng về Starlight Drive-In, nơi Chỉ huy đang túc trực cùng Groza và Lind bên bàn trực, còn Mechty nằm gác trên mái hiên tôn quầy đồ ăn."},{"type":"prose","html":"Trên kênh Zener, giọng Mosin-Nagant trầm ổn: &quot;<em>Báo cáo Chỉ huy. Graygarden đã nối tuyến và gia cố xong. Số ba đang hộ tống bác sĩ Anderson cùng hai người dân về Starlight. Oberland Station đã treo cờ Minutemen sau khi xóa sổ băng nhà máy bia. Tin quan trọng nhất: người phụ nữ mặc đồ xanh hầm trú ẩn đi cùng con robot bạc và chó chăn cừu Đức đã ghé qua đây hôm trước. Cô ấy bình an, hướng về Diamond City.</em>&quot;"},{"type":"prose","html":"Đầu dây bên kia im lặng một thoáng, rồi giọng Chỉ huy vang lại nhẹ hẳn đi như vừa trút tảng đá: &quot;<em>Nhận rõ. Cảm ơn mọi người.</em>&quot;"},{"type":"dialogue_p","html":"&quot;Đã ghi. Tổ trực Starlight vẫn đủ người,&quot; Groza xác nhận ngắn."},{"type":"prose","html":"Mosin-Nagant mở tấm bản đồ giấy gấp tư trong túi áo, liếc dấu ký hiệu kho hậu cần quân đội cũ phía Tây rồi báo tiếp: &quot;<em>Cảnh báo sườn Tây: bọn Gunners đang tập kích kho quân nhu cũ ở phía Tây sông Charles, đúng hướng băng áo đỏ rút chạy. Nhờ chuyển tin ngay cho tổ của Preston ngoài hướng Abernathy đề phòng.</em>&quot;"},{"type":"prose","html":"Cuối cùng cô hạ giọng, liếc bọc vải bạt buộc kín trong túi hành quân nơi giấu khẩu súng lục bạc cùng vệt thép chảy trên vai trái bộ T-51 của Balthilde: &quot;<em>Một vật thể hình đĩa bạc vừa rơi xuống sườn đồi Đông Nam. Kết cấu vỏ không phải kỹ thuật Trái Đất. Khẩu súng lục của kẻ lái tàu đốt chảy thép đúc T-51.</em>&quot;"},{"type":"prose","html":"Cả kênh liên lạc lắng đi dưới sức nặng câu báo cáo đó. Đúng lúc ấy, từ mái hiên tôn bên Starlight, một giọng ngái ngủ bỗng tỉnh táo bất thường chen thẳng vào sóng chung vì máu mọt phim."},{"type":"dialogue_p","html":"&quot;Khoan đã!&quot; giọng Mechty léo nhéo. &quot;Đĩa bay bạc không phải kỹ thuật Trái Đất á? Kiểu mấy con mắt đen da xám cầm súng tia xanh trong cuộn phim người ngoài hành tinh hạng B hồi trước em xem ấy hả? Nó có định chiếu đèn bắt mấy con bò hai đầu không đấy?&quot;"},{"type":"dialogue_p","html":"&quot;Câm miệng và nằm ngủ tiếp đi, Mechty,&quot; Klukai cắt ngang ngay."},{"type":"prose","html":"Balthilde bật cười khẽ trong mũ giáp, nhắn chen vào sóng: &quot;<em>Nó không bắt bò đâu nhóc. Nó đục lõm vai T-51 của chị đây này.</em>&quot;"},{"type":"prose","html":"Giọng Chỉ huy điềm tĩnh khép đường truyền: &quot;<em>Giữ kín bọc mẫu vật, tuyệt đối không để người ngoài thấy. Mai mang thẳng về khoang xưởng Elmo cho Mayling và Cheeta. Toàn đội rút an toàn.</em>&quot;"},{"type":"prose","html":"Sóng Zener tắt. Gió chạng vạng thổi dài qua dải đường ray thép dưới chân đồi."},{"type":"prose","html":"Bên mép taluy, Vector mở khuy túi áo ngực, rút ra chiếc bật lửa kim loại cô đã cất kín suốt trận hầm hơi cồn. Ngón cái bật nắp. <em>Tách.</em> Ngọn lửa cam nhỏ nhảy lên giữa bóng tối, soi sáng đôi mắt phẳng lặng của cô trong một thoáng. Rồi nắp thép đóng sập. <em>Cạch.</em>"},{"type":"prose","html":"Bốn người lần lượt bước xuống dốc, hướng về ánh đèn vàng ấm của Graygarden sáng lấp lánh bên kia sông Charles."},{"type":"prose","html":"Đi sau cùng, Asteria bỗng dừng bước khi gió chiều đổi hướng, thoảng tới từ phía Đông Nam một mùi khét rất nhẹ không giống gỗ cháy và cũng không giống kim loại nóng. Cô không nhìn về ánh đèn nhà kính nữa mà nâng khẩu 5.56mm lên vai, áp mắt vào kính ngắm soi ngược về rặng thông cháy sém nơi chiếc đĩa bạc không mối hàn vẫn cắm sâu dưới đáy hố."},{"type":"prose","html":"Ánh sáng cuối cùng của buổi chạng vạng sắp tắt hẳn. Trên một cành thông cháy đen sát miệng hố va chạm, một con quạ đen đậu im lìm. Đôi mắt nhỏ xíu của nó rực lên hai đốm đỏ thẫm giữa nền lông đen. Nó nghiêng đầu, nhìn thẳng xuống lớp vỏ hợp kim bạc không thuộc về Trái Đất, hoàn toàn bất động."},{"type":"prose","html":"Asteria hạ súng xuống. Không nói một lời, cô xoay lưng sải bước xuống dốc theo đồng đội, hòa vào bóng đêm đang buông xuống dòng sông Charles."}]}
+{
+  "id": "ch4_ex2f",
+  "chapter_num": 4,
+  "chapter_code": "VIỄN CHINH EX-2 · CHƯƠNG 4",
+  "chapter_title": "🏍️ Mũi Phía Nam (EX-2 · Klukai T-51 & Đội Cơ Giới)",
+  "code": "Hồi EX-2F",
+  "title": "Phiên Tòa Sàn Thép, Lá Cờ Bờ Nam & Con Quạ Bên Miệng Hố",
+  "is_side_ops": false,
+  "is_ex_branch": true,
+  "ex_branch": "ex2",
+  "ex_branch_code": "EX-2",
+  "ex_branch_label": "🏍️ Mũi Phía Nam (EX-2 · Klukai T-51 & Đội Cơ Giới)",
+  "unlock_after": "ch4_ex2e",
+  "location": "Beantown Brewery ➔ Bờ Nam Oberland Station",
+  "map_node": "beantown_brewery",
+  "accent": "#f59e0b",
+  "scene": {
+    "file": "assets/ln/scenes/ch4_ex/ex2_ufo_crash.webp",
+    "label": "Vệt Lửa Xanh & Hố Đáp Bờ Nam",
+    "desc": "Vệt sáng xanh kỳ lạ xé ngang bầu trời phía Nam Oberland và khu rừng cháy sém (Hồi EX-2D & 2F)",
+    "gradient": "linear-gradient(135deg, #1b2410 0%, #4d5e19 50%, #0e1308 100%)",
+    "accent": "#eab308",
+    "id": "ex2_ufo_crash",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/fo4_concord_combat.mp3",
+    "label": "Predator and Prey — Tác Chiến Concord (FO4 OST)",
+    "desc": "Nhạc tác chiến kịch tính giải vây Bảo tàng Concord & quyết chiến Deathclaw dưới cống ngầm",
+    "id": "fo4_concord_combat",
+    "exists": true
+  },
+  "video": null,
+  "cues": [],
+  "excerpt": "Tia laser đỏ từ khẩu HK416 của Klukai vẫn bám chết giữa trán người phụ nữ tóc đỏ qua làn hơi cồn đặc quánh. Dưới gót ủng thép của Balthilde, Tower Tom là kẻ vỡ trận trước, giọng khản đặ…",
+  "word_count": 3197,
+  "read_minutes": 13,
+  "has_video": false,
+  "has_holotape": false,
+  "has_voice": false,
+  "cast_keys": [
+    "groza",
+    "mayling shen",
+    "mechty",
+    "balthilde",
+    "cheeta",
+    "asteria",
+    "klukai",
+    "vector",
+    "lind",
+    "nagant",
+    "mosin-nagant",
+    "preston",
+    "doc_anderson",
+    "tower_tom",
+    "red_tourette"
+  ],
+  "companions": [
+    {
+      "key": "groza",
+      "name": "Groza",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_groza",
+      "chibi_url": "assets/chibis/gfl2_groza.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mayling shen",
+      "name": "Mayling Shen",
+      "role": "Kỹ sư tàu MBV Elmo",
+      "kind": "elmo_npc",
+      "doll_id": "",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mechty",
+      "name": "Mechty",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_mechty",
+      "chibi_url": "assets/chibis/gfl2_mechty.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "balthilde",
+      "name": "Balthilde",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_balthilde",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "cheeta",
+      "name": "Cheeta",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_cheeta",
+      "chibi_url": "assets/chibis/gfl2_cheeta.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "asteria",
+      "name": "Asteria",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_asteria",
+      "chibi_url": "assets/chibis/gfl2_asteria.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "klukai",
+      "name": "Klukai",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_klukai",
+      "chibi_url": "assets/chibis/gfl2_klukai.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "vector",
+      "name": "Vector",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_vector",
+      "chibi_url": "assets/chibis/gfl2_vector.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "lind",
+      "name": "Lind",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_lind",
+      "chibi_url": "assets/chibis/gfl2_lind.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "nagant",
+      "name": "Nagant",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_nagant",
+      "chibi_url": "assets/chibis/gfl2_nagant.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mosin-nagant",
+      "name": "Mosin-Nagant",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_mosin_nagant",
+      "chibi_url": "assets/chibis/gfl2_mosin_nagant.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "preston",
+      "name": "Preston Garvey",
+      "role": "Dân quân Minutemen",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/preston.webp",
+      "cue_id": "preston_concord",
+      "cue_file": "assets/ln/cues/preston_concord.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "doc_anderson",
+      "name": "Doc Anderson",
+      "role": "Nữ bác sĩ lang thang Commonwealth",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/doc_anderson.webp",
+      "cue_id": "",
+      "cue_file": "assets/ln/cues/doc_anderson_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "tower_tom",
+      "name": "Tower Tom",
+      "role": "Thủ lĩnh băng Raider Beantown Brewery",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/tower_tom.webp",
+      "cue_id": "",
+      "cue_file": "",
+      "cue_exists": false,
+      "voice_mode": "terminal_only"
+    },
+    {
+      "key": "red_tourette",
+      "name": "Red Tourette",
+      "role": "Nữ thủ lĩnh băng Raider kho liên bang",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/red_tourette.webp",
+      "cue_id": "",
+      "cue_file": "",
+      "cue_exists": false,
+      "voice_mode": "terminal_only"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "thought",
+      "html": "<em>Phì… phì…</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Tia laser đỏ từ khẩu HK416 của Klukai vẫn bám chết giữa trán người phụ nữ tóc đỏ qua làn hơi cồn đặc quánh. Dưới gót ủng thép của Balthilde, Tower Tom là kẻ vỡ trận trước, giọng khản đặc vỡ ra vì sợ:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Red! Nghe tao giải thích đã! Không phải tao. Là thằng đần kia lỡ tay...&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Một gã trong hàng băng đỏ dịch chân làm lưới sàn thép kêu <em>kẹt</em>. Người phụ nữ tóc đỏ giơ hai ngón tay lên mà không quay đầu; gã đứng yên. Cô ta không liếc xuống Tom mà nhìn năm kẻ lạ đang chiếm sảnh bồn ủ không chớp mắt."
+    },
+    {
+      "type": "prose",
+      "html": "Từ cửa bốt điều hành tầng lửng phía Đông, Asteria bước nửa bước ra mép lan can. Không rời mắt khỏi hàng súng băng đỏ, cô vung tay ném một bọc giấy cùng vật nhỏ băng ngang khoảng không lên sàn thép tầng hai."
+    },
+    {
+      "type": "thought",
+      "html": "<em>Bịch.</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Xấp mười hai lá thư cũ nhàu kẹp cùng một tờ xé ra từ cuốn sổ kê khai lương thực của Tom rơi xuống lưới thép ngay trước mũi giày Red Tourette. Sợi dây chuyền mặt bạc xỉn đập vào mép giấy kêu <em>keng</em> một tiếng mảnh, để lộ mảng máu khô sẫm đen quanh viền nắp bạc. Không một ai mở lời giảng giải."
+    },
+    {
+      "type": "prose",
+      "html": "Khoảng lặng kéo dài giữa tiếng hơi cồn xì đều. Red Tourette đứng bất động, ánh mắt rơi xuống mặt dây chuyền dính máu khô, rồi lướt sang những dòng chữ nghiêng gãy giống hệt nhau trên hai tờ giấy nằm sát cạnh. Đôi mắt cô ta đỏ vằn lên, bàn tay ghì khẩu súng trường khẽ run, và giọng cô ta bật ra khàn và sắc:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;...Sao nó ở đây?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Từ góc cầu thang sắt phía Bắc, Mosin-Nagant đáp khẽ: &quot;Cô hỏi hắn đi.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nói láo!&quot; Tom gào lên từ dưới sàn. &quot;Chúng nó bịa hết! Chị Red, em thề với chị...&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde ấn gót ủng thép xuống thêm một chút làm câu thề còn lại tắc thành tiếng rít qua kẽ răng. Rồi cô nhấc chân, dùng mũi ủng thép của bộ T-51 hất lăn gã trùm lông lốc qua vũng bia vỡ tới sát chân cầu thang sắt, vừa ho sặc sụa vừa gào van xin."
+    },
+    {
+      "type": "prose",
+      "html": "Từ cửa chính tầng trệt, Klukai vẫn giữ nguyên nòng súng cùng tia laser đỏ trên trán Red Tourette, giọng thấp và đều:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chúng tôi chỉ lấy kho cồn sát trùng với đống đồng phế liệu để dẹp yên trạm ga phía Nam. Gã này của cô. Lôi hắn về phía Tây sông mà tính sổ. Băng của cô mà ló mặt sang bờ Đông hay bén mảng gần Oberland Station, lần tới thứ chờ sẵn không phải đàm phán đâu.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Red Tourette liếc xuống vết thép chảy cháy sém còn ám khói trên vai trái bộ T-51, rồi quét qua năm tay súng đang khóa kín mọi góc cầu thang giữa làn hơi cồn dày đặc. Cô ta nghiến răng, gằn từng chữ:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Giữ cái trạm rác của bọn mày đi. Đừng có vác mặt sang Kho Quân Nhu của tao.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Dứt lời, cô ta hất cằm ra hiệu. Hai tên đàn em đeo súng ra sau lưng, chạy xuống cầu thang trói gô Tom đang giãy giụa rồi xốc nách lôi hắn đi về phía cửa kho phía Tây."
+    },
+    {
+      "type": "prose",
+      "html": "Đúng lúc hai tên lính vừa kéo được Tom ra gần tới khung cửa kho bị phá toang, chiếc bộ đàm quân sự cũ bên thắt lưng Red Tourette bỗng rè lên rát tai. Tiếng súng tự động nổ rền vỡ òa qua màng loa, chen lẫn tiếng gào đứt quãng của lính gác ở hậu cứ:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Rè…! Chị Red!! Cửa chính vỡ rồi!! Lũ giáp xanh rêu đầu lâu mọc cánh tràn vào Kho Quân Nhu Liên Bang rồi! Chúng móc cả lối hầm nhà thờ... Á!!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Một tiếng nổ trầm dội qua sóng rồi chiếc bộ đàm tắt phụt. Gương mặt chằng chịt sẹo của Red Tourette tái mét. Không kịp giữ chút thể diện nào, cô ta quát khàn cổ ra lệnh cả toán lôi sống Tower Tom chạy thục mạng ra cửa kho phía Tây cứu căn cứ, trước khi khuất sau làn khói đen vẫn ngoái lại ném một cái lườm sắc lẻm."
+    },
+    {
+      "type": "prose",
+      "html": "Sảnh bồn ủ trở lại tĩnh lặng, chỉ còn tiếng hơi cồn xì yếu dần. Năm người trao nhau ánh nhìn rất nhanh. Trên kênh Zener, Asteria lên tiếng: &quot;<em>Giáp xanh rêu đầu lâu mọc cánh. Là Gunners. Chúng vừa đánh thẳng vào sườn Tây rồi.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant gật đầu rồi bước xuống cầu thang Bắc. Chuyện giữa băng áo đỏ và bọn Gunners đã thành chuyện của kẻ khác; việc của họ ở đây chưa xong."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde bước tới bồn đồng, dùng tay thép phải nắm bánh xe van tổng vặn mạnh cắt đứt nguồn áp suất. Tiếng <em>phì phì</em> nhỏ dần rồi tắt hẳn; mùi cồn vẫn vương trong sảnh nhưng không còn bóp nghẹt cổ họng."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Lấy nhanh thứ cần rồi rút,&quot; Klukai nói. &quot;Bọn ngoài kia không bận cả đêm đâu.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Xe cô chở nổi bao nhiêu?&quot; Mosin-Nagant hỏi."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đủ cho thùng cồn y tế, mớ chai kia với túi đồ nghề của cô thôi,&quot; Klukai đáp. &quot;Trục sau xe đang lệch, đừng hòng chất thêm đồng lên đó.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Vậy bốn cuộn đồng để tôi vác,&quot; Balthilde nhấc thử cánh tay thép bên phải vẫn hoạt động êm ru. &quot;Ít ra nửa bên phải còn chịu làm việc.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nhanh tay lên,&quot; Klukai nói rồi quay ra kiểm tra lối bến hàng."
+    },
+    {
+      "type": "prose",
+      "html": "Họ chia nhau rà các khoang xưởng còn lành lặn. Vector kiểm tra cửa hậu và cầu thang thoát hiểm, ghi nhớ từng góc chết rồi quay lại khu chiết xuất. Dưới bệ bồn ủ có một thùng cồn y tế độ tinh khiết cao còn nguyên nắp niêm phong thiếc; Vector gõ báng súng lên vỏ thùng nghe tiếng đặc rồi gật đầu. Mosin-Nagant bước tới kiểm lại nhãn niêm phong, khẽ mỉm cười gật gù: có thùng này mang về cho phòng xá của bác sĩ Anderson ở Starlight Drive-In thì đỡ phải chờ bộ nồi chưng cất bên Graygarden chạy xong mẻ đầu."
+    },
+    {
+      "type": "prose",
+      "html": "Bốn cuộn dây đồng công nghiệp sạch chưa oxy hóa được thu lại xếp lên bến hàng cho xưởng tàu Elmo. Cạnh xác hai cận vệ của Tom, Asteria nhặt hai khẩu súng trường chiến đấu quân sự cùng bốn băng đạn sạch, kiểm tra từng băng bằng ngón cái rồi buộc thành bó mang về cho hai chị em ở Oberland Station."
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde đi kiểm tra phòng nghỉ tầng trệt. Góc phòng đặt một chiếc tủ mát tiền chiến vỏ dày vẫn còn thoáng hơi mát qua khe gioăng cũ; cô dùng tay phải giật bật cánh tủ, thấy bên trong xếp ngay ngắn sáu chai bia Gwinnett cổ cao còn đóng kín nắp thiếc. Cô nhếch môi khoái chí, ngoắc Vector đứng ở cửa phòng lại phụ bọc từng chai bằng vải sạch xếp vào túi hành quân."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Quà cứu tinh cho con bé Mayling Shen thức trắng mấy đêm nay dưới khoang máy,&quot; Balthilde nói."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Gói kỹ. Vỡ là tôi vứt,&quot; Vector đáp cộc lốc khi cuộn vải tới chai thứ ba."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Yên tâm, cứ giữ cho Mayling hết. Sáu chai mà chia cho cả tàu thì mỗi người một ngụm, chẳng ai nhớ nổi mùi.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Sau bức tường bê-tông của bến bốc hàng phía Đông, chiếc Speed Star đen nhám đậu yên ngoài tầm đạn, máy đã nguội. Balthilde mở chốt lưng bộ T-51 kêu <em>Xì!</em> xả hơi nén trắng xóa, bước khỏi pho tượng thép rồi rút túi đồ nghề của mình từ giá sau yên xe. Cô làm việc chậm rãi trước hàng ống phóng tên lửa: ống một tới sáu đã trống, ống số tám vẫn còn nguyên một quả sống chưa kích hỏa. Balthilde quỳ một gối, luồn kìm cách điện vào khe đánh lửa cắt dây kích rồi xoay ngược tháo kíp an toàn quả đạn ống số tám; chỉ khi nghe tiếng <em>tách</em> khẽ báo kíp đã rời, cô mới rút thân đạn bọc vải cất riêng. Kế tiếp, cô dùng kìm cách điện cắt đứt dây kích nối vào ống số bảy, cẩn thận rút quả tên lửa kẹt ngòi cháy đen ra khỏi ống rồi ôm nhẹ tay đi tới đặt khuất sau gờ bê-tông bờ sông, buộc lên một dải vải đỏ đánh dấu cảnh báo để không ai giẫm phải."
+    },
+    {
+      "type": "prose",
+      "html": "Quay lại soi lớp sơn vè trước bị xém và đường nứt mảnh trên mối hàn giàn gá, Balthilde tặc lưỡi: &quot;Lỗi tản nhiệt giàn gá do tôi hàn sát ống quá. Về Đồi Vault 111 tôi phải tiện lại khớp chống giật, sẵn căn lại trục thép sau cho mạch tự hành của cô.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Klukai đứng dựa tường bê-tông mà không mắng lấy một câu. Mọi khi chỉ cần xe trầy sơn là cô đã gắt; lần này cô bước tới nhặt cây cờ-lê cỡ lớn trên nền sỏi rồi lặng lẽ chìa sang cho Balthilde. Balthilde đón lấy, luồn đầu sắt vào khe khớp vai trái bộ T-51 bị chập từ vết cháy của thứ vũ khí lạ kia. Mấy tiếng kim loại vang lên <em>cạch, cạch</em> khi cô đóng chốt cơ khí cố định tạm cánh tay liệt sát vào thân giáp để khỏi bị vung vẩy dọc đường về. Giữa hai kẻ cứng đầu nhất đội, chẳng ai nói thêm lời nào ngoài tiếng cờ-lê siết ốc và gió chiều thổi qua tường bến hàng."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Khi năm người quay lại Oberland Station dọc đường đất ven bờ Nam, mặt trời đã lặn hẳn, bầu trời chuyển sang sắc tím sẫm chạng vạng. Balthilde mặc lại bộ T-51 với cánh tay trái chốt cứng, vai phải khoác bốn cuộn dây đồng sạch nặng trịch, còn Klukai giữ Speed Star chạy số thấp chở thùng cồn y tế, túi đồ nghề và túi sáu chai bia Gwinnett buộc chặt sau yên."
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant gọi một tiếng trầm ấm trước hàng rào gỗ. Tiếng then cài lạch cạch mở ra, cánh cửa gỗ tháp gạch hé rộng. Hai chị em bước ra với hai cây súng ống nước cũ kỹ vẫn nắm chặt trên tay; từ lúc trời xế, họ chưa dám rời tháp một bước. Mosin-Nagant báo ngắn: băng Tower Tom đã bị xóa sổ và sẽ không bao giờ quay lại."
+    },
+    {
+      "type": "prose",
+      "html": "Người em gái khuỵu gối ngồi sụp xuống bậc gạch bật khóc nức nở, còn người chị quỳ xuống ôm chặt vai em, hốc mắt đỏ hoe nhưng không khóc thành tiếng. Đợi hai chị em dịu lại, Mosin-Nagant dừng trước bậc gạch, nói thẳng:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chúng tôi mời hai cô thu dọn đồ đạc, sáng mai đi cùng về phía Bắc. Starlight Drive-In hoặc Abernathy Farm đều có tường thép và đông người bảo vệ. Hai cô gái đơn độc khó giữ nổi mảnh đất này mãi giữa vùng nhiều cướp.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Người chị lau mắt, nhìn quanh tháp gạch cũ, nhìn mấy luống Tato còi cọc rồi nhìn dải đường ray thép chạy xa vào bóng tối. Cô lắc đầu: &quot;Đây là đất cha mẹ bọn tôi để lại. Hai chị em thuộc từng viên đá dọc đường ray này. Bọn tôi muốn giữ nó, cho tới khi sông Charles yên bình trở lại.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant gật đầu, không nài thêm. Người em ngẩng lên, mắt còn ướt: &quot;Nếu bọn khác kéo tới thì sao?&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thì hai cô chạy,&quot; Mosin-Nagant đáp ngay. &quot;Chạy trước, nghĩ sau. Tháp gạch dựng lại được. Người thì không.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Người em nhìn sang chị. Người chị gật rất chậm. Không ai bàn thêm chuyện đi hay ở nữa."
+    },
+    {
+      "type": "prose",
+      "html": "Họ bắt tay lập lớp bảo vệ ngay tại chỗ. Asteria đặt hai khẩu súng trường quân sự cùng bốn băng đạn sạch lên bàn gỗ, đẩy hai cây súng ống nước sang bên rồi chỉ từng bước cách tháo chốt an toàn, chậm và rõ. &quot;Ngón tay đặt ngoài vòng cò,&quot; cô nhắc. &quot;Chỉ đưa vào khi đã nhìn rõ mục tiêu.&quot; Người em làm đúng lời dặn; bàn tay cô còn run nhưng ngón trỏ đặt đúng chỗ, và Asteria không sửa thêm gì. Ngay sát khung cửa gỗ tháp gạch, Vector cúi nhìn đống củi khô hai chị em chất dựa vào vách rồi dùng mũi ủng đá văng sang bên: &quot;Đừng chất củi khô sát cửa gỗ. Kẻ muốn ép các cô chui ra chỉ cần một mồi lửa thôi.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant chốt phương án khẩn cấp: tối nay bờ Nam sạch bóng Tower Tom còn băng áo đỏ phải rút chạy về phương Tây cứu căn cứ, nhưng từ ngày mai hễ thấy nhóm vũ trang lạ kéo tới đường ray, hai chị em bỏ tháp lại ngay và chạy thẳng qua cầu sắt lên Graygarden nơi có tường gỗ cùng hai ụ pháo hạng nặng khóa sẵn đầu cầu."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Vài hôm nữa, khi dòng người nghe đài của Preston ổn định,&quot; cô nói thêm, &quot;chúng tôi sẽ cử dân quân, cư dân và tuyến tiếp tế xuống đây. Oberland Station sẽ thành tiền đồn kiên cố.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Người chị không nói, chỉ nắm tay em gái chặt hơn. Trước lúc chia tay, Mosin-Nagant đặt vào tay cô tấm vải gấp vuông vức. Cô mở ra: lá cờ xanh lam đậm in hai khẩu súng hỏa mai bắt chéo của Minutemen. Cô đứng nhìn một lúc lâu, ngón tay vuốt dọc đường chỉ may, không hỏi nó là gì mà chỉ hỏi nên treo ở đâu."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đỉnh tháp,&quot; Mosin-Nagant đáp. &quot;Chỗ ai đi trên đường ray cũng thấy.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Dưới ánh chạng vạng tím sẫm, hai chị em tự tay buộc dây vào sợi cáp cũ bên hông tháp gạch. Tiếng ròng rọc cũ kỹ kêu <em>kẹt, kẹt</em> vang trong im lặng khi lá cờ xanh lam leo lên tới đỉnh tháp rồi bung mạnh ra phần phật đón gió sông Charles. Dưới sân, Balthilde đứng nghiêm nhìn theo lá cờ, Klukai im lặng gác tay lên ghi-đông, còn Vector cầm khẩu tiểu liên ngang người đứng quay lưng lại ngọn tháp, mắt dõi sâu vào bóng tối dọc đường ray."
+    },
+    {
+      "type": "prose",
+      "html": "Bờ Nam sông Charles đã có người giữ."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Năm người rời Oberland Station, men ngược lên sống đồi cỏ cháy hướng về cầu sông Charles để trở lại Graygarden nghỉ đêm trước khi hành quân về Bắc. Lên tới đỉnh dốc lộng gió, họ dừng chân nhìn lại bờ Nam đang trải rộng dưới trời tối sẫm: đường ray chạy dài vào đêm, mặt sông Charles ánh lên màu chì xám xịt, còn tháp gạch Oberland Station phía sau đã thu nhỏ thành một khối đen với chấm cờ thỉnh thoảng bị gió quật lên."
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant mở sóng báo cáo mật qua kênh Zener nối thẳng về Starlight Drive-In, nơi Chỉ huy đang túc trực cùng Groza và Lind bên bàn trực, còn Mechty nằm gác trên mái hiên tôn quầy đồ ăn."
+    },
+    {
+      "type": "prose",
+      "html": "Trên kênh Zener, giọng Mosin-Nagant trầm ổn: &quot;<em>Báo cáo Chỉ huy. Graygarden đã nối tuyến và gia cố xong. Số ba đang hộ tống bác sĩ Anderson cùng hai người dân về Starlight. Oberland Station đã treo cờ Minutemen sau khi xóa sổ băng nhà máy bia. Tin quan trọng nhất: người phụ nữ mặc đồ xanh hầm trú ẩn đi cùng con robot bạc và chó chăn cừu Đức đã ghé qua đây hôm trước. Cô ấy bình an, hướng về Diamond City.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Đầu dây bên kia im lặng một thoáng, rồi giọng Chỉ huy vang lại nhẹ hẳn đi như vừa trút tảng đá: &quot;<em>Nhận rõ. Cảm ơn mọi người.</em>&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đã ghi. Tổ trực Starlight vẫn đủ người,&quot; Groza xác nhận ngắn."
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant mở tấm bản đồ giấy gấp tư trong túi áo, liếc dấu ký hiệu kho hậu cần quân đội cũ phía Tây rồi báo tiếp: &quot;<em>Cảnh báo sườn Tây: bọn Gunners đang tập kích kho quân nhu cũ ở phía Tây sông Charles, đúng hướng băng áo đỏ rút chạy. Nhờ chuyển tin ngay cho tổ của Preston ngoài hướng Abernathy đề phòng.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cuối cùng cô hạ giọng, liếc bọc vải bạt buộc kín trong túi hành quân nơi giấu khẩu súng lục bạc cùng vệt thép chảy trên vai trái bộ T-51 của Balthilde: &quot;<em>Một vật thể hình đĩa bạc vừa rơi xuống sườn đồi Đông Nam. Kết cấu vỏ không phải kỹ thuật Trái Đất. Khẩu súng lục của kẻ lái tàu đốt chảy thép đúc T-51.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cả kênh liên lạc lắng đi dưới sức nặng câu báo cáo đó. Đúng lúc ấy, từ mái hiên tôn bên Starlight, một giọng ngái ngủ bỗng tỉnh táo bất thường chen thẳng vào sóng chung vì máu mọt phim."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Khoan đã!&quot; giọng Mechty léo nhéo. &quot;Đĩa bay bạc không phải kỹ thuật Trái Đất á? Kiểu mấy con mắt đen da xám cầm súng tia xanh trong cuộn phim người ngoài hành tinh hạng B hồi trước em xem ấy hả? Nó có định chiếu đèn bắt mấy con bò hai đầu không đấy?&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Câm miệng và nằm ngủ tiếp đi, Mechty,&quot; Klukai cắt ngang ngay."
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde bật cười khẽ trong mũ giáp, nhắn chen vào sóng: &quot;<em>Nó không bắt bò đâu nhóc. Nó đục lõm vai T-51 của chị đây này.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Giọng Chỉ huy điềm tĩnh khép đường truyền: &quot;<em>Giữ kín bọc mẫu vật, tuyệt đối không để người ngoài thấy. Mai mang thẳng về khoang xưởng Elmo cho Mayling và Cheeta. Toàn đội rút an toàn.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Sóng Zener tắt. Gió chạng vạng thổi dài qua dải đường ray thép dưới chân đồi."
+    },
+    {
+      "type": "prose",
+      "html": "Bên mép taluy, Vector mở khuy túi áo ngực, rút ra chiếc bật lửa kim loại cô đã cất kín suốt trận hầm hơi cồn. Ngón cái bật nắp. <em>Tách.</em> Ngọn lửa cam nhỏ nhảy lên giữa bóng tối, soi sáng đôi mắt phẳng lặng của cô trong một thoáng. Rồi nắp thép đóng sập. <em>Cạch.</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Bốn người lần lượt bước xuống dốc, hướng về ánh đèn vàng ấm của Graygarden sáng lấp lánh bên kia sông Charles."
+    },
+    {
+      "type": "prose",
+      "html": "Đi sau cùng, Asteria bỗng dừng bước khi gió chiều đổi hướng, thoảng tới từ phía Đông Nam một mùi khét rất nhẹ không giống gỗ cháy và cũng không giống kim loại nóng. Cô không nhìn về ánh đèn nhà kính nữa mà nâng khẩu 5.56mm lên vai, áp mắt vào kính ngắm soi ngược về rặng thông cháy sém nơi chiếc đĩa bạc không mối hàn vẫn cắm sâu dưới đáy hố."
+    },
+    {
+      "type": "prose",
+      "html": "Ánh sáng cuối cùng của buổi chạng vạng sắp tắt hẳn. Trên một cành thông cháy đen sát miệng hố va chạm, một con quạ đen đậu im lìm. Đôi mắt nhỏ xíu của nó rực lên hai đốm đỏ thẫm giữa nền lông đen. Nó nghiêng đầu, nhìn thẳng xuống lớp vỏ hợp kim bạc không thuộc về Trái Đất, hoàn toàn bất động."
+    },
+    {
+      "type": "prose",
+      "html": "Asteria hạ súng xuống. Không nói một lời, cô xoay lưng sải bước xuống dốc theo đồng đội, hòa vào bóng đêm đang buông xuống dòng sông Charles."
+    }
+  ]
+}

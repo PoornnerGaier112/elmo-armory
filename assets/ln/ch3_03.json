@@ -1,1 +1,601 @@
-{"id":"ch3_03","chapter_num":3,"chapter_code":"CHƯƠNG 3","chapter_title":"Bóng Ma Cambridge & Khối Thép Brotherhood","code":"Hồi 3.3","title":"Ngôi Nhà Màu Xanh, Cuộn Băng \"Hi Honey!\" & Đôi Mắt Trên Dây Điện","location":"Sanctuary Hills · Ngôi Nhà Màu Xanh","map_node":"sanctuary_hills","accent":"#84cc16","scene":{"file":"assets/ln/scenes/sanctuary_hills.webp","label":"Sanctuary Hills","desc":"Khu dân cư hoang tàn hậu chiến bên bờ suối & căn nhà tiền chiến (Hồi 0.4, 1.2–1.3)","gradient":"linear-gradient(135deg, #1c281c 0%, #3d5234 50%, #111914 100%)","accent":"#84cc16","id":"sanctuary_hills","exists":true},"bgm":{"file":"assets/ln/bgm/fo4_sanctuary.mp3","label":"Rebuild, Renew — Sanctuary Hills (FO4 OST)","desc":"Nhạc hoài niệm đất hoang Sanctuary Hills, Abernathy Farm & Red Rocket","id":"fo4_sanctuary","exists":true},"video":null,"cues":[{"file":"assets/ln/cues/holotape_hihoney.mp3","kind":"holotape","speaker":"Nora (Holotape)","label":"▶ Phát Holotape \"Hi Honey!\"","quote":"\"Hi, honey… If you're listening to this, I guess I'm not around anymore…\"","id":"holotape_hihoney","exists":true}],"excerpt":"Ánh sáng trong khoang y tế tàu Elmo trắng, đều và ấm—thứ ánh sáng của một nơi đã đuổi cái lạnh ra ngoài từ lâu. Nora ngồi ở mép giường, khoác áo len quân dụng cũ màu xám phủ ngoài bộ đồ…","word_count":2792,"read_minutes":12,"has_video":false,"has_holotape":false,"has_voice":false,"cast_keys":["groza","krolik","colphne","vepley","mayling shen","mechty","balthilde","suomi","cheeta","asteria","klukai","welrod","faelynn","lind","basti","codsworth","preston","mama_murphy","penny_fitzgerald","nora","nate"],"companions":[{"key":"groza","name":"Groza","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_groza","chibi_url":"assets/chibis/gfl2_groza.webp","cue_id":""},{"key":"krolik","name":"Krolik","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_krolik","chibi_url":"assets/chibis/doll_krolik.webp","cue_id":""},{"key":"colphne","name":"Colphne","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_colphne","chibi_url":"assets/chibis/doll_colphne.webp","cue_id":""},{"key":"vepley","name":"Vepley","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_vepley","chibi_url":"assets/chibis/gfl2_vepley.webp","cue_id":""},{"key":"mayling shen","name":"Mayling Shen","role":"Kỹ sư tàu MBV Elmo","kind":"elmo_npc","doll_id":"","chibi_url":"assets/chibis/speaker_mayling.webp","cue_id":""},{"key":"mechty","name":"Mechty","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_mechty","chibi_url":"assets/chibis/gfl2_mechty.webp","cue_id":""},{"key":"balthilde","name":"Balthilde","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_balthilde","chibi_url":"assets/chibis/doll_balthilde.webp","cue_id":""},{"key":"suomi","name":"Suomi","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_suomi","chibi_url":"assets/chibis/gfl2_suomi.webp","cue_id":""},{"key":"cheeta","name":"Cheeta","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_cheeta","chibi_url":"assets/chibis/gfl2_cheeta.webp","cue_id":""},{"key":"asteria","name":"Asteria","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_asteria","chibi_url":"assets/chibis/gfl2_asteria.webp","cue_id":""},{"key":"klukai","name":"Klukai","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_klukai","chibi_url":"assets/chibis/gfl2_klukai.webp","cue_id":""},{"key":"welrod","name":"Welrod","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_welrod","chibi_url":"assets/chibis/gfl2_welrod.webp","cue_id":""},{"key":"faelynn","name":"Faelynn","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_faelynn","chibi_url":"assets/chibis/doll_faelynn.webp","cue_id":""},{"key":"lind","name":"Lind","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_lind","chibi_url":"assets/chibis/gfl2_lind.webp","cue_id":""},{"key":"basti","name":"Basti","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_basti","chibi_url":"assets/chibis/gfl2_basti.webp","cue_id":""},{"key":"codsworth","name":"Codsworth","role":"Quản gia Mister Handy","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/codsworth.jpg","cue_id":"codsworth_greet","cue_file":"assets/ln/cues/codsworth_greet.mp3","cue_exists":true},{"key":"preston","name":"Preston Garvey","role":"Dân quân Minutemen","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/preston.webp","cue_id":"preston_concord","cue_file":"assets/ln/cues/preston_concord.mp3","cue_exists":true},{"key":"mama_murphy","name":"Mama Murphy","role":"Nhà tiên tri Thị Kiến","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/mama_murphy.webp","cue_id":"mama_murphy_sight","cue_file":"assets/ln/cues/mama_murphy_sight.mp3","cue_exists":true},{"key":"penny_fitzgerald","name":"Penny Fitzgerald","role":"Chủ tiệm tạp hóa thị trấn Covenant","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/penny_fitzgerald.webp","cue_id":"penny_fitzgerald_voice","cue_file":"assets/ln/cues/penny_fitzgerald_voice.mp3","cue_exists":true},{"key":"nora","name":"Nora","role":"Chủ nhân tiền chiến căn nhà xanh & cuộn băng \"Hi Honey!\"","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/nora.webp","cue_id":"holotape_hihoney","cue_file":"assets/ln/cues/holotape_hihoney.mp3","cue_exists":true},{"key":"nate","name":"Nate","role":"Cựu binh tiền chiến tại hành lang Vault 111","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/nate.webp","cue_id":"nate_voice","cue_file":"assets/ln/cues/nate_voice.mp3","cue_exists":true}],"blocks":[{"type":"prose","html":"Ánh sáng trong khoang y tế tàu Elmo trắng, đều và ấm—thứ ánh sáng của một nơi đã đuổi cái lạnh ra ngoài từ lâu. Nora ngồi ở mép giường, khoác áo len quân dụng cũ màu xám phủ ngoài bộ đồ liền thân xanh vàng số 111, hai tay đặt trên đầu gối. Chỉ huy đứng cách cô ba bước, không chắn ô cửa tròn. Bên kia lớp kính dày, sườn đồi đất đỏ chạy xuống những mái nhà gãy lưng của Sanctuary Hills nằm yên trong nắng gần trưa Ngày 6."},{"type":"prose","html":"Colphne tháo ống nghe khỏi tai, ghi một dòng lên bảng theo dõi."},{"type":"dialogue_p","html":"&quot;Thân nhiệt lõi đã ổn định. Mạch hơi nhanh nhưng vẫn trong ngưỡng.&quot; Cô quân y liếc xuống đôi bàn tay Nora, nơi các đầu ngón vẫn rung rất khẽ. &quot;Tay còn run. Cô nên nằm thêm hai ngày nữa.&quot;"},{"type":"dialogue_p","html":"&quot;Tôi biết mình chưa khỏe hẳn.&quot; Giọng Nora còn khàn, nhưng từng chữ đặt xuống gọn gàng. &quot;Nhưng ngoài kia là nhà tôi, và tôi muốn tận mắt nhìn lại nó.&quot;"},{"type":"prose","html":"Colphne quay sang Chỉ huy, chờ phán quyết. Ngài nhìn Nora lâu hơn một nhịp thở. Có những lời từ chối chỉ là cách khác để tước đi thứ duy nhất người ta còn giữ được."},{"type":"dialogue_p","html":"&quot;Chỉ dưới chân đồi thôi,&quot; ngài nói. &quot;Và có người đi cùng.&quot;"},{"type":"prose","html":"Colphne thở ra hơi dài của bác sĩ vừa thua cuộc nhưng đã sẵn phương án. &quot;Ba mươi phút. Mạch vượt một trăm hai mươi là quay lên, không thương lượng.&quot;"},{"type":"prose","html":"Nora gật một lần, dứt khoát. Cô gật với Colphne như với một bác sĩ, rồi gật với Groza đang ôm OTs-14 đứng chờ bên cửa như với một sĩ quan. Chỉ huy nhận ra điều đó qua cách vai cô thẳng lên: trong đầu người phụ nữ năm 2077 này đã dựng xong một cái tên cho họ—một đơn vị đặc nhiệm của thế giới mới. Ngài không đính chính. Có những sự thật cần một chỗ đứng vững mới đỡ nổi, và chỗ đứng ấy cô chưa có."},{"type":"prose","html":"Con dốc đất đỏ trơn, lở từng mảng. Groza đỡ khuỷu tay Nora; Chỉ huy bước bên kia, không chạm vào, chỉ chừa một sải tay trống phòng khi cô chao người."},{"type":"dialogue_p","html":"&quot;Bám vào tôi,&quot; Groza nói, giọng đều và thấp. &quot;Đặt mũi chân trước, đừng dồn lên gót.&quot;"},{"type":"prose","html":"Nora làm theo. Cứ mươi bước cô lại dừng, thở, rồi đi tiếp. Không ai giục."},{"type":"prose","html":"Ngôi nhà nằm cuối con đường vòng, lớp sơn xanh nhạt bong thành từng mảng như da khô. Vách tường thủng lỗ chỗ, cỏ dại mọc ngập gối trên khoảng sân từng có hàng rào trắng. Tới ngưỡng cửa vỡ, bước chân Nora chùng hẳn xuống. Bàn tay cô đặt lên khung cửa, ngón cái miết đi miết lại chỗ vệt sơn còn sót như đang dò một dòng chữ nổi."},{"type":"prose","html":"Bên trong, nắng xiên qua mái dột rọi xuống sàn gỗ cong vênh và xác chiếc bếp rỉ sét. Xa hơn, qua khung cửa mất cánh cuối hành lang, Chỉ huy thấy một chiếc nôi nhỏ nằm nghiêng. Nora cũng thấy. Cô không nói gì, chỉ khẽ nuốt xuống một lần."},{"type":"prose","html":"Ngài lách qua cô, tới góc phòng khách nơi con robot quản gia hình cầu nằm im lìm dưới lớp bụi kể từ ngày Mayling Shen đưa nó về chế độ chờ. Ngài cúi xuống, luồn tay dưới nắp gầm, gạt công tắc cơ học."},{"type":"prose","html":"Cạch."},{"type":"prose","html":"Động cơ phản lực phụt lên làn khói mỏng. Thân cầu thép nhấc khỏi sàn, rung nhẹ rồi ba cụm thấu kính quang học xoay vù một vòng, chớp sáng và khóa thẳng vào gương mặt Nora."},{"type":"dialogue_p","html":"&quot;Bà chủ?&quot; Giọng Anh-Anh lịch lãm rè rè, vỡ giữa chừng. &quot;Bà chủ?! Ơn trời, bà chủ thực sự đã trở về!&quot;"},{"type":"prose","html":"Codsworth lao tới nửa đường rồi khựng lại, như sợ chạm mạnh sẽ làm vỡ giấc mơ. Thế nhưng khi ống kính quét qua bộ đồ 111 bạc màu, đôi mắt đỏ hoe câm lặng và khoảng trống sau lưng cô, nhịp động cơ của nó chùng hẳn xuống."},{"type":"dialogue_p","html":"&quot;Xin bà chủ thứ lỗi, mạch của tôi hơi quá tải… Tôi đã giữ căn nhà, bà chủ ạ, cho đến khi cạn cả pin dự phòng,&quot; giọng con máy lạc đi như đang nghẹn. &quot;Tôi buộc phải báo một điều, và tôi cầu mong bộ máy này đừng hỏng trước khi nói xong. Hai trăm mười năm. Hai trăm mười năm đã trôi qua rồi. Cả thế giới bà chủ từng biết… đã chết sạch rồi ạ.&quot;"},{"type":"prose","html":"Nora không ngã. Groza đã siết nhẹ khuỷu tay giữ cô lại trước khi đầu gối kịp khuỵu. Cô đứng đó, môi hé ra như người vừa nghe bản án bằng thứ tiếng mình hiểu từng chữ mà không hiểu nổi cả câu."},{"type":"prose","html":"Chỉ huy không buông lời an ủi nào. Ngài biết chúng nhẹ đến mức nào khi gió lùa qua khung cửa vỡ."},{"type":"prose","html":"Ngài bước tới, mở bàn tay đang nắm chặt đến trắng bệch của cô, đặt vào đó hai thứ: chiếc nhẫn cưới bằng vàng trơn của Nate vừa tháo dưới hầm 111, và một cuộn băng từ ố vàng góc nhãn quăn lại với hai chữ viết tay bằng bút dạ đen—Hi Honey!"},{"type":"cue","file":"assets/ln/cues/holotape_hihoney.mp3","kind":"holotape","speaker":"Nora (Holotape)","label":"▶ Phát Holotape \"Hi Honey!\"","quote":"\"Hi, honey… If you're listening to this, I guess I'm not around anymore…\"","id":"holotape_hihoney","exists":true},{"type":"prose","html":"Nora nhìn hai chữ ấy rất lâu. &quot;Đây là chữ của tôi,&quot; cô nói khẽ, như người vừa nhận diện một vật chứng."},{"type":"dialogue_p","html":"&quot;Mayling Shen tìm thấy nó trong ngăn chống sốc ở bụng Codsworth,&quot; ngài đáp."},{"type":"prose","html":"Ngài đẩy cuộn băng vào khe đọc bên hông chiếc Pip-Boy trên cổ tay trái rồi bấm nút. Cạch. Băng quay rèèè qua vài giây nhiễu trắng, rồi giữa căn phòng hoang có tiếng cười khẽ vang lên."},{"type":"dialogue_p","html":"&quot;Hi Honey! Em biết hôm nay anh sẽ đứng trước cả hội trường và tay lại toát mồ hôi như mọi lần. Em chỉ muốn anh nhớ một điều thôi, Nate ạ. Những đêm không ngủ ngoài chiến trường, cả những vết sẹo anh chẳng bao giờ chịu kể—mọi chuyện gian khổ nhất đều đã ở lại phía sau anh rồi. Bây giờ chỉ còn nhà mình, còn Shaun, còn những buổi chiều mình đẩy xe con dạo công viên nhìn thằng bé tập đi, rồi già đi thật chậm bên nhau trong ngôi nhà nhỏ này. Rất nhiều ngày bình yên đang chờ mình ở phía trước. Em yêu anh. Tối nay đi nói cho thật hay nhé.&quot;"},{"type":"prose","html":"Tách."},{"type":"prose","html":"Cuộn băng dừng. Không ai nhúc nhích. Gió lùa qua khung cửa vỡ, lật một mảnh giấy dán tường quăn góc. Codsworth cũng im, ba cụm thấu kính tối dần."},{"type":"prose","html":"Rồi Chỉ huy thấy điều ngài không chờ đợi. Giọng nói đầy nắng của sáng tháng Mười năm 2077 kia và mảng máu đông đen sau lớp kính dưới hầm 111 không thể cùng nằm trong một con người—vậy mà Nora không để thứ nào đánh gục mình. Nỗi tuyệt vọng trên mặt cô nguội dần, rắn lại thành thứ thép lạnh, sắc và tỉnh táo của một nữ luật sư chuẩn bị đứng dậy trước phiên tòa."},{"type":"prose","html":"Cô lau khô hai vệt nước mắt bằng mu bàn tay, từng bên một, thật kỹ. Cô siết chiếc nhẫn cưới của chồng vào lòng bàn tay rồi lồng vào ngón tay mình, ngẩng đầu nhìn thẳng vào mắt Chỉ huy:"},{"type":"dialogue_p","html":"&quot;Tôi muốn biết,&quot; giọng cô khàn mà rành rọt đến bất ngờ, &quot;làm thế nào để sống sót trong thế giới này. Và làm thế nào để tìm lại Shaun.&quot;"},{"type":"prose","html":"Ngài không đáp bằng lời hứa. &quot;Từng bước. Trước hết là đứng vững trên đôi chân mình. Tôi sẽ nói cho cô từng điều cô cần biết, đúng lúc cô cần.&quot;"},{"type":"prose","html":"Cô nhìn ngài thêm một nhịp rồi gật. Không phải cái gật của người bị thuyết phục—đó là cái gật của người vừa ghi nhận một điều khoản."},{"type":"prose","html":"Tiếng ủng nặng vang trên bậc thềm. Preston Garvey xuất hiện ngoài hiên nhà, tháo mũ rộng vành giữ trước ngực, theo sau là bà lão Mama Murphy chống chiếc gậy gỗ."},{"type":"dialogue_p","html":"&quot;Thưa cô, tôi là Preston Garvey. Căn nhà này luôn có người canh chừng, nhưng chưa ai chờ cô về như hôm nay.&quot;"},{"type":"prose","html":"Mama Murphy không chào. Bà nghiêng đầu nghe chuyện người chồng bị bắn sau lớp kính và đứa con sơ sinh bị cướp đi. Đôi mắt mờ đục của bà lão nheo lại, nhìn xuyên qua vai Nora về phía chân trời phương Nam."},{"type":"dialogue_p","html":"&quot;Bà thấy một bức tường xanh,&quot; bà lão nói chậm. &quot;Rất lớn, ở phía Nam. Người ta gọi nó là Diamond City. Trong đó có những kẻ chuyên đi tìm người mất tích. Hãy tới hỏi họ, cháu.&quot;"},{"type":"prose","html":"Chỉ huy chờ bà nói xong rồi quay sang Nora: &quot;Cô ở lại Sanctuary vài ngày. Codsworth lo ăn nghỉ, Preston giữ an ninh, Colphne theo dõi thể trạng cho cô.&quot;"},{"type":"dialogue_p","html":"&quot;Con trai tôi đang ở ngoài kia.&quot;"},{"type":"dialogue_p","html":"&quot;Tìm một đứa trẻ cần người đứng vững được, không phải người ra đường sớm rồi gục giữa đường,&quot; ngài đáp thẳng. &quot;Chúng tôi xuống phía Nam trinh sát. Khi trở về, ta cùng tính tiếp.&quot;"},{"type":"prose","html":"Nora im lặng cân nhắc như đọc kỹ một bản hợp đồng, rồi chốt gọn: &quot;Ba ngày.&quot;"},{"type":"dialogue_p","html":"&quot;Tôi sẽ pha trà cho bà chủ,&quot; Codsworth xen vào, &quot;nếu trong nhà còn cái ấm nào chưa gỉ hết.&quot;"},{"type":"prose","html":"Chỉ huy bước ra hiên. Phía sau, Nora ngồi xuống bậc thềm với chiếc nhẫn trong tay, Codsworth lơ lửng bên vai cô, còn Preston quay lưng đứng gác ngoài sân để cô có một khoảng riêng."},{"type":"divider","html":""},{"type":"prose","html":"Gần một giờ chiều, gió trên đỉnh Đồi Vault 111 thổi tạt qua thân tàu Elmo đỗ giữa đám cỏ cháy. Chỉ huy đứng trước hàng người, không diễn văn—chỉ khóa rạch ròi hai chốt giữ nhà trước giờ xuất phát."},{"type":"dialogue_p","html":"&quot;Đồi Vault 111 và Sanctuary,&quot; ngài nói. &quot;Mayling, Balthilde, Cheeta: tiếp tục tôi nhiệt và cân chỉnh bốn phôi xích thép thô cho xong trọn hệ xích của tàu Elmo.&quot;"},{"type":"prose","html":"Balthilde chống cán búa tạ cạnh giá làm nguội nơi mấy thanh phôi còn bốc hơi nóng, hất cằm: &quot;Xong khi nào nó chịu xong. Thép không biết xem đồng hồ đâu, Chỉ huy.&quot;"},{"type":"dialogue_p","html":"&quot;Em cân chỉnh kịp trước tối,&quot; Cheeta đáp, mắt dán vào bảng đo độ cứng, &quot;miễn là không ai đứng gần lò mà thở mạnh.&quot;"},{"type":"prose","html":"Mayling Shen ghi nhanh vào sổ: &quot;Bốn phôi, ba người, một lò. Và không ai được nổi hứng thử xích lên người.&quot;"},{"type":"prose","html":"Colphne giơ bảng theo dõi lên. &quot;Hai bệnh nhân, Nora và Faelynn, mỗi ngày bốn lần đo. Tôi không nhận thêm ca nào nữa.&quot;"},{"type":"prose","html":"Krolik không rời mắt khỏi màn hình radar: &quot;Nhiễu còn dày. Tôi lọc từng lớp một. Nemesis không giấu mãi được.&quot;"},{"type":"prose","html":"Vepley kẹp khẩu hoa cải tự động băng tròn mới dưới nách, đứng thẳng như lính gác: &quot;Em lo hậu cần làng. Và làm quen với món này nữa!&quot;"},{"type":"dialogue_p","html":"&quot;Làm quen bằng cách để nòng chĩa xuống đất,&quot; Mayling nói không ngẩng đầu."},{"type":"prose","html":"Vepley ngoan ngoãn chĩa nòng xuống đất."},{"type":"prose","html":"Tiền đồn Starlight Drive-In giao cứng cho bộ ba Lind, Suomi và Basti. Qua loa bộ đàm, giọng Basti vang lên hớn hở: &quot;Em đang vác thùng mìn Cuties về giữ bức tranh ngọn hải đăng của em đây!&quot;"},{"type":"dialogue_p","html":"&quot;Thùng đó đặt xuống đất, Basti,&quot; giọng Lind điềm tĩnh."},{"type":"dialogue_p","html":"&quot;Nhẹ tay thôi,&quot; Suomi nói thêm, rất khẽ."},{"type":"prose","html":"Chỉ huy bấm tắt máy trước khi nghe tiếng thùng chạm đất."},{"type":"prose","html":"Đội đột kích Nam tiến gồm sáu người: Chỉ huy, Groza, Klukai, Welrod, Asteria và Mechty. Klukai nhắm chiếc mô-tô vỡ trục và dấu vết đồng đội 404. Welrod lần dấu Đội B và lo ngụy trang. Asteria khóa tầm xa, rà bẫy. Riêng Mechty, Klukai chỉ miễn cưỡng gật đầu vì cô nàng là người duy nhất nhớ mã sóng riêng của nhóm đội trưởng 404."},{"type":"prose","html":"Bộ Power Armor T-45b sơn ngọn lửa đỏ ở lại trên đồi. Ngài để nó lại vì hai lẽ: giữa phố đổ nát, giáp nặng nghĩa là bước chân nặng, và chuyện về gã giáp lửa đỏ san phẳng Corvega đã chạy khắp giới thương nhân. Hôm nay ngài chỉ mặc giáp chiến thuật nhẹ, đội mũ giáp tiền chiến mua từ tiệm Penny, đeo khẩu lục 10mm Tự động nổ bên hông—trông chẳng khác một tay lính đánh thuê thiếu tiền sửa giáp."},{"type":"prose","html":"Ngay bên cửa sập, Klukai ép Mechty khoác áo chiến thuật dài tay rồi tự tay quấn từng vòng băng vải tối màu bọc kín toàn bộ cánh tay phải bằng hợp kim xám thép của cô nàng, không để lộ nửa phân kim loại nào."},{"type":"dialogue_p","html":"&quot;Nóng,&quot; Mechty ngáp dài, đứng yên cho chị đại quấn. &quot;Nặng tay nữa. Thế này khó bấm nút game lắm.&quot;"},{"type":"dialogue_p","html":"&quot;Ngoài đó không có nút game.&quot; Klukai siết chặt nút băng thêm một vòng."},{"type":"dialogue_p","html":"&quot;Trong đầu em thì có.&quot;"},{"type":"dialogue_p","html":"&quot;Cái tay đó mà lòi ra một phân cho người thế giới này lôi đi mổ bụng, chị cắt khẩu phần đồ ăn vặt của em một tuần.&quot;"},{"type":"prose","html":"Mechty ngừng ngáp, cúi nhìn cánh tay bọc kín rồi đứng thẳng như lính trước buổi duyệt binh. Không khí trước giờ hành quân dịu lại đúng một nhịp."},{"type":"prose","html":"Trước khi rời sườn đồi, Chỉ huy kiểm tra lần cuối bộ ba Khóa Chung trên cổ tay trái, giữ chặt giới hạn an toàn ba trên ba. Khe một: Groza, Truyền Cảm Hứng. Khe hai: Klukai, Chuyên Gia Chất Nổ. Khe ba, lần đầu tiên nạp tệp mới toanh thay thẻ của Suomi: Welrod, Người Lạ Bí Ẩn. Không còn chỗ trống nào nữa."},{"type":"divider","html":""},{"type":"prose","html":"Đầu giờ chiều, sáu người băng qua vùng đệm trống trải phía Nam xác Nhà máy Corvega, nơi gió cuốn sạch mọi thứ nhẹ hơn một viên gạch. Họ men theo trục đường nhựa nứt toác chạy dưới chân một đoạn cầu vượt cao tốc đã sập. Đầu cầu còn treo lủng lẳng tấm biển chỉ đường màu xanh lá rỉ sét, lỗ chỗ vết đạn, nhưng hàng chữ trắng bạc màu vẫn đọc rõ: CAMBRIDGE."},{"type":"prose","html":"Phía trước không còn vẻ thưa thớt của Lexington. Những khối nhà gạch và cao ốc bê-tông xám xịt mọc san sát, đổ bóng sâu hun hút xuống các con phố im ắng. Chưa thấy bóng cướp nào. Chưa nghe tiếng gào của xác sống. Chỉ có tiếng ủng gõ đều xuống mặt nhựa và tiếng gió rít khe khẽ qua những ô cửa mất kính."},{"type":"prose","html":"Chỉ huy chợt nhận ra, từ lúc đi qua tấm biển xanh kia, quanh họ không còn một tiếng chim nào. Đất hoang vốn không yên ắng đến vậy."},{"type":"prose","html":"Asteria đi mũi trước giơ thẳng nắm tay phải lên cao. Cả đội khựng lại, tiếng ủng tắt hẳn. Mọi ánh mắt trượt theo nòng khẩu súng trường 5.56mm của cô ngước lên phía trên đầu—nơi đoạn dây điện đen chùng xuống và chiếc cột đèn giao thông gỉ sét bên mép cầu vượt."},{"type":"prose","html":"Ba con quạ đen tuyền đậu im phăng phắc ở đó."},{"type":"prose","html":"Không tiếng kêu. Không con nào rỉa lông. Ba cái đầu cùng xoay chậm từng nhịp đều tăm tắp như gắn trục mô-tơ nhỏ, khóa hướng nhìn theo từng cử động của đội hình. Khi Chỉ huy nghiêng người sang trái, ba cái đầu trượt theo sang trái. Khi Mechty khẽ hắng giọng, cả ba quay về phía cô nàng. Sáu con mắt đen ánh đỏ đục không chớp lấy một lần. Con ở giữa nhích đầu thêm nửa nhịp, và sâu trong hốc mắt, Chỉ huy thấy một sợi sáng đỏ mảnh như chỉ lướt qua rồi tắt."},{"type":"prose","html":"Vai Klukai căng lên. Groza dịch người nửa bước, đủ để thân hình cô che bớt Chỉ huy khỏi hướng dây điện. Phía sau, Mechty đã thôi ngáp."},{"type":"prose","html":"Ngón cái Klukai trượt xuống gạt khóa an toàn khẩu HK416 kêu tách khẽ, mắt nheo lại, nòng súng bắt đầu nhấc lên để bắn rụng thử một con. Bàn tay bọc găng của Welrod khẽ đưa ra chặn bên hông nòng súng, nhẹ và dứt khoát như đặt một quân cờ xuống bàn."},{"type":"prose","html":"Ánh mắt nữ điệp viên Anh Quốc không dừng lại ở ba con chim. Nó quét qua những ô cửa sổ đen ngòm của dãy phố đổ nát phía trước, từng ô một, như đang đếm. Giọng cô trầm xuống, lạnh buốt dưới chân tấm biển Cambridge:"},{"type":"dialogue_p","html":"&quot;Đừng bắn. Một khi cô đập vỡ ống kính, kẻ ngồi sau màn hình sẽ biết chúng ta đã phát hiện ra chúng. Cứ bước tiếp đi—từ vạch đường này trở xuống, mọi bước chân của chúng ta đều đang bị ai đó đếm từng nhịp rồi.&quot;"}]}
+{
+  "id": "ch3_03",
+  "chapter_num": 3,
+  "chapter_code": "CHƯƠNG 3",
+  "chapter_title": "Bóng Ma Cambridge & Khối Thép Brotherhood",
+  "code": "Hồi 3.3",
+  "title": "Ngôi Nhà Màu Xanh, Cuộn Băng \"Hi Honey!\" & Đôi Mắt Trên Dây Điện",
+  "location": "Sanctuary Hills · Ngôi Nhà Màu Xanh",
+  "map_node": "sanctuary_hills",
+  "accent": "#84cc16",
+  "scene": {
+    "file": "assets/ln/scenes/sanctuary_hills.webp",
+    "label": "Sanctuary Hills",
+    "desc": "Khu dân cư hoang tàn hậu chiến bên bờ suối & căn nhà tiền chiến (Hồi 0.4, 1.2–1.3)",
+    "gradient": "linear-gradient(135deg, #1c281c 0%, #3d5234 50%, #111914 100%)",
+    "accent": "#84cc16",
+    "id": "sanctuary_hills",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/fo4_sanctuary.mp3",
+    "label": "Rebuild, Renew — Sanctuary Hills (FO4 OST)",
+    "desc": "Nhạc hoài niệm đất hoang Sanctuary Hills, Abernathy Farm & Red Rocket",
+    "id": "fo4_sanctuary",
+    "exists": true
+  },
+  "video": null,
+  "cues": [
+    {
+      "file": "assets/ln/cues/holotape_hihoney.mp3",
+      "kind": "holotape",
+      "speaker": "Nora (Holotape)",
+      "label": "▶ Phát Holotape \"Hi Honey!\"",
+      "quote": "\"Hi, honey… If you're listening to this, I guess I'm not around anymore…\"",
+      "id": "holotape_hihoney",
+      "exists": true
+    }
+  ],
+  "excerpt": "Ánh sáng trong khoang y tế tàu Elmo trắng, đều và ấm—thứ ánh sáng của một nơi đã đuổi cái lạnh ra ngoài từ lâu. Nora ngồi ở mép giường, khoác áo len quân dụng cũ màu xám phủ ngoài bộ đồ…",
+  "word_count": 2792,
+  "read_minutes": 12,
+  "has_video": false,
+  "has_holotape": false,
+  "has_voice": false,
+  "cast_keys": [
+    "groza",
+    "krolik",
+    "colphne",
+    "vepley",
+    "mayling shen",
+    "mechty",
+    "balthilde",
+    "suomi",
+    "cheeta",
+    "asteria",
+    "klukai",
+    "welrod",
+    "faelynn",
+    "lind",
+    "basti",
+    "codsworth",
+    "preston",
+    "mama_murphy",
+    "penny_fitzgerald",
+    "nora",
+    "nate"
+  ],
+  "companions": [
+    {
+      "key": "groza",
+      "name": "Groza",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_groza",
+      "chibi_url": "assets/chibis/gfl2_groza.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "krolik",
+      "name": "Krolik",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_krolik",
+      "chibi_url": "assets/chibis/doll_krolik.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "colphne",
+      "name": "Colphne",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_colphne",
+      "chibi_url": "assets/chibis/doll_colphne.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "vepley",
+      "name": "Vepley",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_vepley",
+      "chibi_url": "assets/chibis/gfl2_vepley.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mayling shen",
+      "name": "Mayling Shen",
+      "role": "Kỹ sư tàu MBV Elmo",
+      "kind": "elmo_npc",
+      "doll_id": "",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mechty",
+      "name": "Mechty",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_mechty",
+      "chibi_url": "assets/chibis/gfl2_mechty.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "balthilde",
+      "name": "Balthilde",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_balthilde",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "suomi",
+      "name": "Suomi",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_suomi",
+      "chibi_url": "assets/chibis/gfl2_suomi.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "cheeta",
+      "name": "Cheeta",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_cheeta",
+      "chibi_url": "assets/chibis/gfl2_cheeta.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "asteria",
+      "name": "Asteria",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_asteria",
+      "chibi_url": "assets/chibis/gfl2_asteria.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "klukai",
+      "name": "Klukai",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_klukai",
+      "chibi_url": "assets/chibis/gfl2_klukai.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "welrod",
+      "name": "Welrod",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_welrod",
+      "chibi_url": "assets/chibis/gfl2_welrod.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "faelynn",
+      "name": "Faelynn",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_faelynn",
+      "chibi_url": "assets/chibis/doll_faelynn.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "lind",
+      "name": "Lind",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_lind",
+      "chibi_url": "assets/chibis/gfl2_lind.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "basti",
+      "name": "Basti",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_basti",
+      "chibi_url": "assets/chibis/gfl2_basti.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "codsworth",
+      "name": "Codsworth",
+      "role": "Quản gia Mister Handy",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/codsworth.jpg",
+      "cue_id": "codsworth_greet",
+      "cue_file": "assets/ln/cues/codsworth_greet.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "preston",
+      "name": "Preston Garvey",
+      "role": "Dân quân Minutemen",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/preston.webp",
+      "cue_id": "preston_concord",
+      "cue_file": "assets/ln/cues/preston_concord.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "mama_murphy",
+      "name": "Mama Murphy",
+      "role": "Nhà tiên tri Thị Kiến",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/mama_murphy.webp",
+      "cue_id": "mama_murphy_sight",
+      "cue_file": "assets/ln/cues/mama_murphy_sight.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "penny_fitzgerald",
+      "name": "Penny Fitzgerald",
+      "role": "Chủ tiệm tạp hóa thị trấn Covenant",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/penny_fitzgerald.webp",
+      "cue_id": "penny_fitzgerald_voice",
+      "cue_file": "assets/ln/cues/penny_fitzgerald_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "nora",
+      "name": "Nora",
+      "role": "Chủ nhân tiền chiến căn nhà xanh & cuộn băng \"Hi Honey!\"",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/nora.webp",
+      "cue_id": "holotape_hihoney",
+      "cue_file": "assets/ln/cues/holotape_hihoney.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "nate",
+      "name": "Nate",
+      "role": "Cựu binh tiền chiến tại hành lang Vault 111",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/nate.webp",
+      "cue_id": "nate_voice",
+      "cue_file": "assets/ln/cues/nate_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "html": "Ánh sáng trong khoang y tế tàu Elmo trắng, đều và ấm—thứ ánh sáng của một nơi đã đuổi cái lạnh ra ngoài từ lâu. Nora ngồi ở mép giường, khoác áo len quân dụng cũ màu xám phủ ngoài bộ đồ liền thân xanh vàng số 111, hai tay đặt trên đầu gối. Chỉ huy đứng cách cô ba bước, không chắn ô cửa tròn. Bên kia lớp kính dày, sườn đồi đất đỏ chạy xuống những mái nhà gãy lưng của Sanctuary Hills nằm yên trong nắng gần trưa Ngày 6."
+    },
+    {
+      "type": "prose",
+      "html": "Colphne tháo ống nghe khỏi tai, ghi một dòng lên bảng theo dõi."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thân nhiệt lõi đã ổn định. Mạch hơi nhanh nhưng vẫn trong ngưỡng.&quot; Cô quân y liếc xuống đôi bàn tay Nora, nơi các đầu ngón vẫn rung rất khẽ. &quot;Tay còn run. Cô nên nằm thêm hai ngày nữa.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tôi biết mình chưa khỏe hẳn.&quot; Giọng Nora còn khàn, nhưng từng chữ đặt xuống gọn gàng. &quot;Nhưng ngoài kia là nhà tôi, và tôi muốn tận mắt nhìn lại nó.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Colphne quay sang Chỉ huy, chờ phán quyết. Ngài nhìn Nora lâu hơn một nhịp thở. Có những lời từ chối chỉ là cách khác để tước đi thứ duy nhất người ta còn giữ được."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chỉ dưới chân đồi thôi,&quot; ngài nói. &quot;Và có người đi cùng.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Colphne thở ra hơi dài của bác sĩ vừa thua cuộc nhưng đã sẵn phương án. &quot;Ba mươi phút. Mạch vượt một trăm hai mươi là quay lên, không thương lượng.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Nora gật một lần, dứt khoát. Cô gật với Colphne như với một bác sĩ, rồi gật với Groza đang ôm OTs-14 đứng chờ bên cửa như với một sĩ quan. Chỉ huy nhận ra điều đó qua cách vai cô thẳng lên: trong đầu người phụ nữ năm 2077 này đã dựng xong một cái tên cho họ—một đơn vị đặc nhiệm của thế giới mới. Ngài không đính chính. Có những sự thật cần một chỗ đứng vững mới đỡ nổi, và chỗ đứng ấy cô chưa có."
+    },
+    {
+      "type": "prose",
+      "html": "Con dốc đất đỏ trơn, lở từng mảng. Groza đỡ khuỷu tay Nora; Chỉ huy bước bên kia, không chạm vào, chỉ chừa một sải tay trống phòng khi cô chao người."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Bám vào tôi,&quot; Groza nói, giọng đều và thấp. &quot;Đặt mũi chân trước, đừng dồn lên gót.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Nora làm theo. Cứ mươi bước cô lại dừng, thở, rồi đi tiếp. Không ai giục."
+    },
+    {
+      "type": "prose",
+      "html": "Ngôi nhà nằm cuối con đường vòng, lớp sơn xanh nhạt bong thành từng mảng như da khô. Vách tường thủng lỗ chỗ, cỏ dại mọc ngập gối trên khoảng sân từng có hàng rào trắng. Tới ngưỡng cửa vỡ, bước chân Nora chùng hẳn xuống. Bàn tay cô đặt lên khung cửa, ngón cái miết đi miết lại chỗ vệt sơn còn sót như đang dò một dòng chữ nổi."
+    },
+    {
+      "type": "prose",
+      "html": "Bên trong, nắng xiên qua mái dột rọi xuống sàn gỗ cong vênh và xác chiếc bếp rỉ sét. Xa hơn, qua khung cửa mất cánh cuối hành lang, Chỉ huy thấy một chiếc nôi nhỏ nằm nghiêng. Nora cũng thấy. Cô không nói gì, chỉ khẽ nuốt xuống một lần."
+    },
+    {
+      "type": "prose",
+      "html": "Ngài lách qua cô, tới góc phòng khách nơi con robot quản gia hình cầu nằm im lìm dưới lớp bụi kể từ ngày Mayling Shen đưa nó về chế độ chờ. Ngài cúi xuống, luồn tay dưới nắp gầm, gạt công tắc cơ học."
+    },
+    {
+      "type": "prose",
+      "html": "Cạch."
+    },
+    {
+      "type": "prose",
+      "html": "Động cơ phản lực phụt lên làn khói mỏng. Thân cầu thép nhấc khỏi sàn, rung nhẹ rồi ba cụm thấu kính quang học xoay vù một vòng, chớp sáng và khóa thẳng vào gương mặt Nora."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Bà chủ?&quot; Giọng Anh-Anh lịch lãm rè rè, vỡ giữa chừng. &quot;Bà chủ?! Ơn trời, bà chủ thực sự đã trở về!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Codsworth lao tới nửa đường rồi khựng lại, như sợ chạm mạnh sẽ làm vỡ giấc mơ. Thế nhưng khi ống kính quét qua bộ đồ 111 bạc màu, đôi mắt đỏ hoe câm lặng và khoảng trống sau lưng cô, nhịp động cơ của nó chùng hẳn xuống."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Xin bà chủ thứ lỗi, mạch của tôi hơi quá tải… Tôi đã giữ căn nhà, bà chủ ạ, cho đến khi cạn cả pin dự phòng,&quot; giọng con máy lạc đi như đang nghẹn. &quot;Tôi buộc phải báo một điều, và tôi cầu mong bộ máy này đừng hỏng trước khi nói xong. Hai trăm mười năm. Hai trăm mười năm đã trôi qua rồi. Cả thế giới bà chủ từng biết… đã chết sạch rồi ạ.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Nora không ngã. Groza đã siết nhẹ khuỷu tay giữ cô lại trước khi đầu gối kịp khuỵu. Cô đứng đó, môi hé ra như người vừa nghe bản án bằng thứ tiếng mình hiểu từng chữ mà không hiểu nổi cả câu."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy không buông lời an ủi nào. Ngài biết chúng nhẹ đến mức nào khi gió lùa qua khung cửa vỡ."
+    },
+    {
+      "type": "prose",
+      "html": "Ngài bước tới, mở bàn tay đang nắm chặt đến trắng bệch của cô, đặt vào đó hai thứ: chiếc nhẫn cưới bằng vàng trơn của Nate vừa tháo dưới hầm 111, và một cuộn băng từ ố vàng góc nhãn quăn lại với hai chữ viết tay bằng bút dạ đen—Hi Honey!"
+    },
+    {
+      "type": "cue",
+      "file": "assets/ln/cues/holotape_hihoney.mp3",
+      "kind": "holotape",
+      "speaker": "Nora (Holotape)",
+      "label": "▶ Phát Holotape \"Hi Honey!\"",
+      "quote": "\"Hi, honey… If you're listening to this, I guess I'm not around anymore…\"",
+      "id": "holotape_hihoney",
+      "exists": true
+    },
+    {
+      "type": "prose",
+      "html": "Nora nhìn hai chữ ấy rất lâu. &quot;Đây là chữ của tôi,&quot; cô nói khẽ, như người vừa nhận diện một vật chứng."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Mayling Shen tìm thấy nó trong ngăn chống sốc ở bụng Codsworth,&quot; ngài đáp."
+    },
+    {
+      "type": "prose",
+      "html": "Ngài đẩy cuộn băng vào khe đọc bên hông chiếc Pip-Boy trên cổ tay trái rồi bấm nút. Cạch. Băng quay rèèè qua vài giây nhiễu trắng, rồi giữa căn phòng hoang có tiếng cười khẽ vang lên."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hi Honey! Em biết hôm nay anh sẽ đứng trước cả hội trường và tay lại toát mồ hôi như mọi lần. Em chỉ muốn anh nhớ một điều thôi, Nate ạ. Những đêm không ngủ ngoài chiến trường, cả những vết sẹo anh chẳng bao giờ chịu kể—mọi chuyện gian khổ nhất đều đã ở lại phía sau anh rồi. Bây giờ chỉ còn nhà mình, còn Shaun, còn những buổi chiều mình đẩy xe con dạo công viên nhìn thằng bé tập đi, rồi già đi thật chậm bên nhau trong ngôi nhà nhỏ này. Rất nhiều ngày bình yên đang chờ mình ở phía trước. Em yêu anh. Tối nay đi nói cho thật hay nhé.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Tách."
+    },
+    {
+      "type": "prose",
+      "html": "Cuộn băng dừng. Không ai nhúc nhích. Gió lùa qua khung cửa vỡ, lật một mảnh giấy dán tường quăn góc. Codsworth cũng im, ba cụm thấu kính tối dần."
+    },
+    {
+      "type": "prose",
+      "html": "Rồi Chỉ huy thấy điều ngài không chờ đợi. Giọng nói đầy nắng của sáng tháng Mười năm 2077 kia và mảng máu đông đen sau lớp kính dưới hầm 111 không thể cùng nằm trong một con người—vậy mà Nora không để thứ nào đánh gục mình. Nỗi tuyệt vọng trên mặt cô nguội dần, rắn lại thành thứ thép lạnh, sắc và tỉnh táo của một nữ luật sư chuẩn bị đứng dậy trước phiên tòa."
+    },
+    {
+      "type": "prose",
+      "html": "Cô lau khô hai vệt nước mắt bằng mu bàn tay, từng bên một, thật kỹ. Cô siết chiếc nhẫn cưới của chồng vào lòng bàn tay rồi lồng vào ngón tay mình, ngẩng đầu nhìn thẳng vào mắt Chỉ huy:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tôi muốn biết,&quot; giọng cô khàn mà rành rọt đến bất ngờ, &quot;làm thế nào để sống sót trong thế giới này. Và làm thế nào để tìm lại Shaun.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Ngài không đáp bằng lời hứa. &quot;Từng bước. Trước hết là đứng vững trên đôi chân mình. Tôi sẽ nói cho cô từng điều cô cần biết, đúng lúc cô cần.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cô nhìn ngài thêm một nhịp rồi gật. Không phải cái gật của người bị thuyết phục—đó là cái gật của người vừa ghi nhận một điều khoản."
+    },
+    {
+      "type": "prose",
+      "html": "Tiếng ủng nặng vang trên bậc thềm. Preston Garvey xuất hiện ngoài hiên nhà, tháo mũ rộng vành giữ trước ngực, theo sau là bà lão Mama Murphy chống chiếc gậy gỗ."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thưa cô, tôi là Preston Garvey. Căn nhà này luôn có người canh chừng, nhưng chưa ai chờ cô về như hôm nay.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mama Murphy không chào. Bà nghiêng đầu nghe chuyện người chồng bị bắn sau lớp kính và đứa con sơ sinh bị cướp đi. Đôi mắt mờ đục của bà lão nheo lại, nhìn xuyên qua vai Nora về phía chân trời phương Nam."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Bà thấy một bức tường xanh,&quot; bà lão nói chậm. &quot;Rất lớn, ở phía Nam. Người ta gọi nó là Diamond City. Trong đó có những kẻ chuyên đi tìm người mất tích. Hãy tới hỏi họ, cháu.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy chờ bà nói xong rồi quay sang Nora: &quot;Cô ở lại Sanctuary vài ngày. Codsworth lo ăn nghỉ, Preston giữ an ninh, Colphne theo dõi thể trạng cho cô.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Con trai tôi đang ở ngoài kia.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tìm một đứa trẻ cần người đứng vững được, không phải người ra đường sớm rồi gục giữa đường,&quot; ngài đáp thẳng. &quot;Chúng tôi xuống phía Nam trinh sát. Khi trở về, ta cùng tính tiếp.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Nora im lặng cân nhắc như đọc kỹ một bản hợp đồng, rồi chốt gọn: &quot;Ba ngày.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tôi sẽ pha trà cho bà chủ,&quot; Codsworth xen vào, &quot;nếu trong nhà còn cái ấm nào chưa gỉ hết.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy bước ra hiên. Phía sau, Nora ngồi xuống bậc thềm với chiếc nhẫn trong tay, Codsworth lơ lửng bên vai cô, còn Preston quay lưng đứng gác ngoài sân để cô có một khoảng riêng."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Gần một giờ chiều, gió trên đỉnh Đồi Vault 111 thổi tạt qua thân tàu Elmo đỗ giữa đám cỏ cháy. Chỉ huy đứng trước hàng người, không diễn văn—chỉ khóa rạch ròi hai chốt giữ nhà trước giờ xuất phát."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đồi Vault 111 và Sanctuary,&quot; ngài nói. &quot;Mayling, Balthilde, Cheeta: tiếp tục tôi nhiệt và cân chỉnh bốn phôi xích thép thô cho xong trọn hệ xích của tàu Elmo.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde chống cán búa tạ cạnh giá làm nguội nơi mấy thanh phôi còn bốc hơi nóng, hất cằm: &quot;Xong khi nào nó chịu xong. Thép không biết xem đồng hồ đâu, Chỉ huy.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Em cân chỉnh kịp trước tối,&quot; Cheeta đáp, mắt dán vào bảng đo độ cứng, &quot;miễn là không ai đứng gần lò mà thở mạnh.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mayling Shen ghi nhanh vào sổ: &quot;Bốn phôi, ba người, một lò. Và không ai được nổi hứng thử xích lên người.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Colphne giơ bảng theo dõi lên. &quot;Hai bệnh nhân, Nora và Faelynn, mỗi ngày bốn lần đo. Tôi không nhận thêm ca nào nữa.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Krolik không rời mắt khỏi màn hình radar: &quot;Nhiễu còn dày. Tôi lọc từng lớp một. Nemesis không giấu mãi được.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Vepley kẹp khẩu hoa cải tự động băng tròn mới dưới nách, đứng thẳng như lính gác: &quot;Em lo hậu cần làng. Và làm quen với món này nữa!&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Làm quen bằng cách để nòng chĩa xuống đất,&quot; Mayling nói không ngẩng đầu."
+    },
+    {
+      "type": "prose",
+      "html": "Vepley ngoan ngoãn chĩa nòng xuống đất."
+    },
+    {
+      "type": "prose",
+      "html": "Tiền đồn Starlight Drive-In giao cứng cho bộ ba Lind, Suomi và Basti. Qua loa bộ đàm, giọng Basti vang lên hớn hở: &quot;Em đang vác thùng mìn Cuties về giữ bức tranh ngọn hải đăng của em đây!&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thùng đó đặt xuống đất, Basti,&quot; giọng Lind điềm tĩnh."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nhẹ tay thôi,&quot; Suomi nói thêm, rất khẽ."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy bấm tắt máy trước khi nghe tiếng thùng chạm đất."
+    },
+    {
+      "type": "prose",
+      "html": "Đội đột kích Nam tiến gồm sáu người: Chỉ huy, Groza, Klukai, Welrod, Asteria và Mechty. Klukai nhắm chiếc mô-tô vỡ trục và dấu vết đồng đội 404. Welrod lần dấu Đội B và lo ngụy trang. Asteria khóa tầm xa, rà bẫy. Riêng Mechty, Klukai chỉ miễn cưỡng gật đầu vì cô nàng là người duy nhất nhớ mã sóng riêng của nhóm đội trưởng 404."
+    },
+    {
+      "type": "prose",
+      "html": "Bộ Power Armor T-45b sơn ngọn lửa đỏ ở lại trên đồi. Ngài để nó lại vì hai lẽ: giữa phố đổ nát, giáp nặng nghĩa là bước chân nặng, và chuyện về gã giáp lửa đỏ san phẳng Corvega đã chạy khắp giới thương nhân. Hôm nay ngài chỉ mặc giáp chiến thuật nhẹ, đội mũ giáp tiền chiến mua từ tiệm Penny, đeo khẩu lục 10mm Tự động nổ bên hông—trông chẳng khác một tay lính đánh thuê thiếu tiền sửa giáp."
+    },
+    {
+      "type": "prose",
+      "html": "Ngay bên cửa sập, Klukai ép Mechty khoác áo chiến thuật dài tay rồi tự tay quấn từng vòng băng vải tối màu bọc kín toàn bộ cánh tay phải bằng hợp kim xám thép của cô nàng, không để lộ nửa phân kim loại nào."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nóng,&quot; Mechty ngáp dài, đứng yên cho chị đại quấn. &quot;Nặng tay nữa. Thế này khó bấm nút game lắm.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ngoài đó không có nút game.&quot; Klukai siết chặt nút băng thêm một vòng."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Trong đầu em thì có.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cái tay đó mà lòi ra một phân cho người thế giới này lôi đi mổ bụng, chị cắt khẩu phần đồ ăn vặt của em một tuần.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mechty ngừng ngáp, cúi nhìn cánh tay bọc kín rồi đứng thẳng như lính trước buổi duyệt binh. Không khí trước giờ hành quân dịu lại đúng một nhịp."
+    },
+    {
+      "type": "prose",
+      "html": "Trước khi rời sườn đồi, Chỉ huy kiểm tra lần cuối bộ ba Khóa Chung trên cổ tay trái, giữ chặt giới hạn an toàn ba trên ba. Khe một: Groza, Truyền Cảm Hứng. Khe hai: Klukai, Chuyên Gia Chất Nổ. Khe ba, lần đầu tiên nạp tệp mới toanh thay thẻ của Suomi: Welrod, Người Lạ Bí Ẩn. Không còn chỗ trống nào nữa."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Đầu giờ chiều, sáu người băng qua vùng đệm trống trải phía Nam xác Nhà máy Corvega, nơi gió cuốn sạch mọi thứ nhẹ hơn một viên gạch. Họ men theo trục đường nhựa nứt toác chạy dưới chân một đoạn cầu vượt cao tốc đã sập. Đầu cầu còn treo lủng lẳng tấm biển chỉ đường màu xanh lá rỉ sét, lỗ chỗ vết đạn, nhưng hàng chữ trắng bạc màu vẫn đọc rõ: CAMBRIDGE."
+    },
+    {
+      "type": "prose",
+      "html": "Phía trước không còn vẻ thưa thớt của Lexington. Những khối nhà gạch và cao ốc bê-tông xám xịt mọc san sát, đổ bóng sâu hun hút xuống các con phố im ắng. Chưa thấy bóng cướp nào. Chưa nghe tiếng gào của xác sống. Chỉ có tiếng ủng gõ đều xuống mặt nhựa và tiếng gió rít khe khẽ qua những ô cửa mất kính."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy chợt nhận ra, từ lúc đi qua tấm biển xanh kia, quanh họ không còn một tiếng chim nào. Đất hoang vốn không yên ắng đến vậy."
+    },
+    {
+      "type": "prose",
+      "html": "Asteria đi mũi trước giơ thẳng nắm tay phải lên cao. Cả đội khựng lại, tiếng ủng tắt hẳn. Mọi ánh mắt trượt theo nòng khẩu súng trường 5.56mm của cô ngước lên phía trên đầu—nơi đoạn dây điện đen chùng xuống và chiếc cột đèn giao thông gỉ sét bên mép cầu vượt."
+    },
+    {
+      "type": "prose",
+      "html": "Ba con quạ đen tuyền đậu im phăng phắc ở đó."
+    },
+    {
+      "type": "prose",
+      "html": "Không tiếng kêu. Không con nào rỉa lông. Ba cái đầu cùng xoay chậm từng nhịp đều tăm tắp như gắn trục mô-tơ nhỏ, khóa hướng nhìn theo từng cử động của đội hình. Khi Chỉ huy nghiêng người sang trái, ba cái đầu trượt theo sang trái. Khi Mechty khẽ hắng giọng, cả ba quay về phía cô nàng. Sáu con mắt đen ánh đỏ đục không chớp lấy một lần. Con ở giữa nhích đầu thêm nửa nhịp, và sâu trong hốc mắt, Chỉ huy thấy một sợi sáng đỏ mảnh như chỉ lướt qua rồi tắt."
+    },
+    {
+      "type": "prose",
+      "html": "Vai Klukai căng lên. Groza dịch người nửa bước, đủ để thân hình cô che bớt Chỉ huy khỏi hướng dây điện. Phía sau, Mechty đã thôi ngáp."
+    },
+    {
+      "type": "prose",
+      "html": "Ngón cái Klukai trượt xuống gạt khóa an toàn khẩu HK416 kêu tách khẽ, mắt nheo lại, nòng súng bắt đầu nhấc lên để bắn rụng thử một con. Bàn tay bọc găng của Welrod khẽ đưa ra chặn bên hông nòng súng, nhẹ và dứt khoát như đặt một quân cờ xuống bàn."
+    },
+    {
+      "type": "prose",
+      "html": "Ánh mắt nữ điệp viên Anh Quốc không dừng lại ở ba con chim. Nó quét qua những ô cửa sổ đen ngòm của dãy phố đổ nát phía trước, từng ô một, như đang đếm. Giọng cô trầm xuống, lạnh buốt dưới chân tấm biển Cambridge:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đừng bắn. Một khi cô đập vỡ ống kính, kẻ ngồi sau màn hình sẽ biết chúng ta đã phát hiện ra chúng. Cứ bước tiếp đi—từ vạch đường này trở xuống, mọi bước chân của chúng ta đều đang bị ai đó đếm từng nhịp rồi.&quot;"
+    }
+  ]
+}

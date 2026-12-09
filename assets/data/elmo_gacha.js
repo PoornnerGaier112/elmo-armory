@@ -2771,6 +2771,10 @@
             const filled = curSq.filter((sl) => sl && sl.dollId).length;
             gSquadBadge.textContent = `${filled}/4`;
         }
+        const gOathHallBadgeEl = document.getElementById("gOathHallBadge");
+        if (gOathHallBadgeEl) {
+            gOathHallBadgeEl.textContent = String(Object.keys(state.oaths || {}).length);
+        }
         if (gStdDollBtn) gStdDollBtn.textContent = `Nhân Vật (${standardDolls5.length} Standard 5★)`;
         if (gStdWeapBtn) gStdWeapBtn.textContent = `Vũ Khí (${standardWeapons5.length} Standard 5★)`;
         if (m260DollTabBtn) m260DollTabBtn.textContent = `${standardDolls5.length} Nhân Vật 5★`;
@@ -4552,6 +4556,7 @@
         const offDescEn = (!isDorothyForm && d.official_desc_en) ? String(d.official_desc_en).trim() : "";
         const offDescSrc = String(d.official_desc_source || (d.game_version === "GFL2" ? "GFL2" : "GFL1")).toUpperCase();
         const hasOfficialDesc = Boolean(offDescVi || offDescEn);
+        if (hasOfficialDesc && achApi) achApi.record("official_desc_read", d.id);
         const officialDescBlockHtml = hasOfficialDesc ? `
             <div class="doll-official-desc-box" id="dollOfficialDescBox">
                 <div class="doll-official-desc-head">
@@ -4783,8 +4788,10 @@
         if (saveNickBtn && nickInput) {
             saveNickBtn.addEventListener("click", () => {
                 if (!state.oaths[d.id]) return;
-                state.oaths[d.id].nickname = String(nickInput.value || "").trim().slice(0, 24);
+                const savedNick = String(nickInput.value || "").trim().slice(0, 24);
+                state.oaths[d.id].nickname = savedNick;
                 saveState();
+                if (savedNick && achApi) achApi.record("oath_nickname_set", d.id);
                 if (activeGachaSub === "dex") renderDex();
                 if (activeGachaSub === "squad") renderSquad();
                 openDollDossierModal(d.id, false, isDorothyForm ? "dorothy" : "doro");
@@ -4816,6 +4823,7 @@
                     const nextStyle = btn.dataset.chibiStyle === "gfl2" ? "gfl2" : "gfl1";
                     if (getDollChibiStyle(d) === nextStyle) return;
                     setDollChibiStyle(d.id, nextStyle);
+                    if (achApi) achApi.record("doll_chibi_switch", { id: d.id, style: nextStyle });
                     playUiSfx("filter");
                     if (dollVictoryTimer) { clearTimeout(dollVictoryTimer); dollVictoryTimer = null; }
                     chibiStageEl.classList.remove("is-victory-dance");
@@ -4903,6 +4911,7 @@
                 }
                 const liveVis = resolveDollChibiVisual(d, isDorothyForm, dorothyProf);
                 if (liveVis.mode === "gfl1" && liveVis.animVictory && isChibiAnimActive()) {
+                    if (achApi) achApi.record("chibi_victory_dance", d.id);
                     if (dollVictoryTimer) { clearTimeout(dollVictoryTimer); dollVictoryTimer = null; }
                     chibiImgEl.classList.remove("idle-anim", "chibi-bounce");
                     chibiImgEl.classList.add("is-webp-anim");
@@ -6274,6 +6283,705 @@
         if (typeof window.__elmoRefreshLnLobby === "function") window.__elmoRefreshLnLobby();
         playSfx("gfl2");
     }
+
+    // === V3.9: MODAL 💍 SẢNH THỆ ƯỚC (OATH HALL) & 📸 THẺ CĂN CƯỚC CHỈ HUY PNG (1200×630 CORS-SAFE) ===
+    const CMD_NAME_STORAGE_KEY = "elmo_cmd_name_v1";
+    const oathHallModalEl = document.getElementById("oathHallModal");
+    const oathHallPaneEl = document.getElementById("oathHallPane");
+    const oathCardPaneEl = document.getElementById("oathCardPane");
+    const oathHallTabsEl = document.getElementById("oathHallTabs");
+    const closeOathHallBtnEl = document.getElementById("closeOathHallBtn");
+    const gOathHallBtnEl = document.getElementById("gOathHallBtn");
+    const cmdCardNameInputEl = document.getElementById("cmdCardNameInput");
+    const btnRefreshCmdCardEl = document.getElementById("btnRefreshCmdCard");
+    const btnDownloadCmdCardEl = document.getElementById("btnDownloadCmdCard");
+    const cmdCardCanvasEl = document.getElementById("cmdCardCanvas");
+    const cmdCardStatusEl = document.getElementById("cmdCardStatus");
+    let activeOathHallTab = "hall";
+    let cmdCardDrawSeq = 0;
+
+    function getSavedCommanderName() {
+        try {
+            const v = String(localStorage.getItem(CMD_NAME_STORAGE_KEY) || "").trim();
+            return v || "Chỉ Huy MBV Elmo";
+        } catch (_) {
+            return "Chỉ Huy MBV Elmo";
+        }
+    }
+
+    function saveCommanderName(name) {
+        const clean = String(name || "").trim().slice(0, 32);
+        try {
+            if (clean) localStorage.setItem(CMD_NAME_STORAGE_KEY, clean);
+            else localStorage.removeItem(CMD_NAME_STORAGE_KEY);
+        } catch (_) {}
+        return clean || "Chỉ Huy MBV Elmo";
+    }
+
+    function isLocalCanvasAsset(url) {
+        const s = String(url || "").trim();
+        if (!s) return false;
+        if (/^(?:https?:|\/\/|data:|blob:)/i.test(s)) return false;
+        return /^(?:assets|custom_images)\//i.test(s);
+    }
+
+    function pickLocalDollCanvasUrl(d) {
+        if (!d) return "";
+        const cands = [
+            d.chibi_gfl2_static,
+            d.chibi_gfl1_static,
+            d.chibi_url,
+            d.portrait_url,
+            d.full_image_url,
+        ];
+        for (let i = 0; i < cands.length; i += 1) {
+            if (isLocalCanvasAsset(cands[i])) return cands[i];
+        }
+        return "";
+    }
+
+    function loadLocalCanvasImage(url) {
+        return new Promise((resolve) => {
+            if (!isLocalCanvasAsset(url)) { resolve(null); return; }
+            const img = new Image();
+            let done = false;
+            const finish = (val) => {
+                if (done) return;
+                done = true;
+                resolve(val);
+            };
+            const timer = setTimeout(() => finish(null), 3500);
+            img.onload = () => { clearTimeout(timer); finish(img); };
+            img.onerror = () => { clearTimeout(timer); finish(null); };
+            img.src = url;
+        });
+    }
+
+    function drawRoundRectPath(ctx, x, y, w, h, r) {
+        const rad = Math.max(0, Math.min(r, w / 2, h / 2));
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.lineTo(x + w - rad, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+        ctx.lineTo(x + w, y + h - rad);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        ctx.lineTo(x + rad, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+        ctx.lineTo(x, y + rad);
+        ctx.quadraticCurveTo(x, y, x + rad, y);
+        ctx.closePath();
+    }
+
+    function drawContainedImg(ctx, img, x, y, w, h, alignBottom = false) {
+        if (!img || !img.naturalWidth || !img.naturalHeight) return;
+        const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+        const dw = img.naturalWidth * scale;
+        const dh = img.naturalHeight * scale;
+        const dx = x + (w - dw) / 2;
+        const dy = alignBottom ? (y + h - dh) : (y + (h - dh) / 2);
+        ctx.drawImage(img, dx, dy, dw, dh);
+    }
+
+    function clipTextFit(ctx, text, maxW) {
+        const s = String(text || "");
+        if (ctx.measureText(s).width <= maxW) return s;
+        let out = s;
+        while (out.length > 1 && ctx.measureText(out + "…").width > maxW) {
+            out = out.slice(0, -1);
+        }
+        return out + "…";
+    }
+
+    function getBestSquadFourDolls() {
+        let bestList = [];
+        let bestScore = -1;
+        (state.squads || []).forEach((sq, sqIdx) => {
+            if (!Array.isArray(sq)) return;
+            const posList = sanitizeSquadPosList((state.squadPositions || [])[sqIdx]);
+            let pow = 0;
+            const list = [];
+            sq.forEach((sl, slIdx) => {
+                if (sl && sl.dollId && dollById[sl.dollId]) {
+                    const st = calcSquadSlotStats(sl, slIdx, sq, posList);
+                    pow += st.power;
+                    list.push({ doll: dollById[sl.dollId], power: st.power });
+                }
+            });
+            if (list.length > 0 && pow > bestScore) {
+                bestScore = pow;
+                bestList = list;
+            }
+        });
+        if (bestList.length < 4) {
+            const used = new Set(bestList.map((x) => x.doll.id));
+            const extra = DOLL_ROSTER
+                .filter((d) => (state.ownedDolls[d.id] || 0) > 0 && !used.has(d.id))
+                .sort((a, b) => (b.rarity - a.rarity) || (getDollLevel(b) - getDollLevel(a)) || ((state.ownedDolls[b.id] || 0) - (state.ownedDolls[a.id] || 0)))
+                .slice(0, 4 - bestList.length)
+                .map((d) => ({ doll: d, power: 0 }));
+            bestList = bestList.concat(extra);
+        }
+        return bestList.slice(0, 4);
+    }
+
+    function renderOathHallPane() {
+        if (!oathHallPaneEl) return;
+        const oathIds = Object.keys(state.oaths || {}).filter((id) => Boolean(dollById[id]));
+        const rings = Number(state.covenantRings || 0);
+        const achApi = window.__elmoAch || null;
+        const dorothyUnlocked = Boolean(achApi && typeof achApi.isDorothyUnlocked === "function" && achApi.isDorothyUnlocked());
+
+        const barHtml = `
+            <div class="oath-hall-bar">
+                <span>💍 ĐÃ KẾT ƯỚC: <strong style="color:#fff;">${oathIds.length}</strong> T-DOLL &nbsp;·&nbsp; NHẪN HIỆN CÓ: <strong style="color:#fde047;">${rings}</strong></span>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="g-mini-btn" id="oathGoShopBtn" style="border-color:rgba(251,191,36,0.55); color:#fde68a;">🛒 Đổi Nhẫn (Trading Post)</button>
+                    <button type="button" class="g-mini-btn" id="oathGoCardTabBtn" style="border-color:rgba(56,189,248,0.55); color:#bae6fd;">📸 Xuất Thẻ Chỉ Huy</button>
+                </div>
+            </div>
+        `;
+
+        if (!oathIds.length) {
+            const sf = dollById["gfl2_springfield"];
+            const sfImg = (sf && isLocalCanvasAsset(sf.chibi_url)) ? sf.chibi_url : "assets/chibis/gfl2_springfield.webp";
+            oathHallPaneEl.innerHTML = `
+                ${barHtml}
+                <div class="oath-empty-box">
+                    <div class="oath-empty-ava">
+                        <img src="${esc(sfImg)}" alt="Springfield" decoding="async">
+                    </div>
+                    <div style="flex:1; min-width:220px; display:flex; flex-direction:column; gap:7px;">
+                        <div style="font-family:var(--font-mono); font-size:10.5px; color:#fde68a; font-weight:700;">☕ SPRINGFIELD · CHỦ QUÁN CAFÉ ZUCCHERO</div>
+                        <div style="font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:17px; font-weight:700; color:#fff;">Sảnh Thệ Ước đang chờ chiếc Nhẫn đầu tiên của Chỉ huy!</div>
+                        <p style="margin:0; font-size:13px; color:#e2e8f0; line-height:1.6;">
+                            "Thưa Chỉ huy, một lời hứa bền lâu luôn xứng đáng được lưu giữ trang trọng. Hãy nâng một T-Doll lên cấp tối đa (<strong>V6</strong> với GFL2 hoặc <strong>Dummy Link x5</strong> với GFL1), sau đó trao <strong>💍 Nhẫn Thệ Ước</strong> trong Hồ sơ nhân vật để mở khóa phòng kỷ niệm riêng cùng lời thề lồng tiếng của cô ấy nhé!"
+                        </p>
+                        <div style="font-family:var(--font-mono); font-size:11px; color:#f9a8d4; line-height:1.55;">
+                            • Cách kiếm Nhẫn: Đổi bằng <strong>150 Mảnh Tái Cấu Trúc</strong> tại Trading Post, hoặc nhận miễn phí từ các Thành Tựu cột mốc (MAX V6, 300 lượt quay, 291 vũ khí, Chuỗi thắng 50/50 ×3...).
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else {
+            const cardsHtml = oathIds.map((did) => {
+                const d = dollById[did];
+                const rec = state.oaths[did] || {};
+                const isDor = did === "doll_doro" && dorothyUnlocked;
+                const ov = pickCovenantVoice(d, isDor);
+                const qVi = (ov && (ov.quote_vi || ov.quote_en)) || "Cảm ơn Chỉ huy đã trao chiếc Nhẫn Thệ Ước quý giá này!";
+                const qEn = (ov && (ov.quote_en || ov.quote_vi)) || qVi;
+                const hasDiff = qVi !== qEn;
+                const hasAud = Boolean(ov && ov.url);
+                const chibiVic = (d.chibi_anim_victory && isChibiAnimActive()) ? d.chibi_anim_victory : "";
+                const chibiSrc = chibiVic || d.chibi_anim_idle || d.chibi_url || d.portrait_url || d.full_image_url || "";
+                const nickHtml = rec.nickname ? `<span class="oath-ring-pill">${oathRingSvg(11)}${esc(rec.nickname)}</span>` : "";
+                return `
+                    <div class="oath-hall-card" data-oath-card="${esc(did)}">
+                        <div class="oath-hall-chibi" data-oath-chibi-tap="${esc(did)}" data-has-vic="${chibiVic ? "1" : "0"}" title="${chibiVic ? "✨ Chạm để xem Chibi múa Victory & nghe giọng!" : "✨ Chạm để mở hồ sơ"}">
+                            <img src="${esc(chibiSrc)}" alt="${esc(d.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                        </div>
+                        <div class="oath-hall-meta">
+                            <div class="oath-hall-name-row">
+                                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                    <span class="oath-hall-name">${esc(isDor ? "Dorothy" : d.name)}</span>
+                                    ${nickHtml}
+                                </div>
+                                <span class="oath-hall-ts">💍 ${esc(rec.ts || "Đã kết ước")}</span>
+                            </div>
+                            <p class="oath-hall-quote" data-oath-qbox="${esc(did)}" data-qvi="${esc(qVi)}" data-qen="${esc(qEn)}">"${esc(qVi)}"</p>
+                            <div class="oath-hall-actions">
+                                ${hasAud ? `<button type="button" class="g-mini-btn" data-oath-play="${esc(did)}" style="border-color:#f472b6; color:#fbcfe8;">🔊 Nghe lời Thệ Ước</button>` : ""}
+                                ${hasDiff ? `<button type="button" class="g-lang-toggle" data-oath-lang="${esc(did)}" data-lang="vi">[VI/EN]</button>` : ""}
+                                <button type="button" class="g-mini-btn" data-oath-open-doll="${esc(did)}" style="margin-left:auto;">✏️ Hồ sơ / Biệt danh</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+            oathHallPaneEl.innerHTML = `${barHtml}<div class="oath-hall-grid">${cardsHtml}</div>`;
+        }
+
+        const goShop = document.getElementById("oathGoShopBtn");
+        if (goShop) goShop.addEventListener("click", () => {
+            closeOathHallModal();
+            const shopBtn = gSubtabBtns.find((b) => b.dataset.gsub === "shop");
+            if (shopBtn) shopBtn.click();
+        });
+        const goCard = document.getElementById("oathGoCardTabBtn");
+        if (goCard) goCard.addEventListener("click", () => {
+            activeOathHallTab = "card";
+            syncOathHallTabs();
+        });
+        oathHallPaneEl.querySelectorAll("[data-oath-lang]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const did = btn.dataset.oathLang;
+                const qEl = oathHallPaneEl.querySelector(`[data-oath-qbox="${did}"]`);
+                if (!qEl) return;
+                const next = btn.dataset.lang === "vi" ? "en" : "vi";
+                btn.dataset.lang = next;
+                btn.classList.toggle("is-en", next === "en");
+                btn.textContent = next === "vi" ? "[VI/EN]" : "[EN/VI]";
+                qEl.textContent = `"${next === "vi" ? qEl.dataset.qvi : qEl.dataset.qen}"`;
+            });
+        });
+        oathHallPaneEl.querySelectorAll("[data-oath-play]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const did = btn.dataset.oathPlay;
+                const d = dollById[did];
+                if (!d) return;
+                const isDor = did === "doll_doro" && dorothyUnlocked;
+                const cov = pickCovenantVoice(d, isDor);
+                if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+                if (cov && cov.url && typeof window.__elmoPlayTdollVoice === "function") {
+                    window.__elmoPlayTdollVoice(
+                        cov.url,
+                        () => { btn.textContent = "🔊 Đang phát..."; },
+                        () => { btn.textContent = "🔊 Nghe lời Thệ Ước"; }
+                    );
+                }
+            });
+        });
+        oathHallPaneEl.querySelectorAll("[data-oath-chibi-tap]").forEach((el) => {
+            el.addEventListener("click", () => {
+                const did = el.dataset.oathChibiTap;
+                const d = dollById[did];
+                if (!d) return;
+                if (el.dataset.hasVic === "1" && achApi) achApi.record("chibi_victory_dance", did);
+                const isDor = did === "doll_doro" && dorothyUnlocked;
+                const cov = pickCovenantVoice(d, isDor);
+                if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+                if (cov && cov.url && typeof window.__elmoPlayTdollVoice === "function") {
+                    window.__elmoPlayTdollVoice(cov.url, null, null);
+                }
+            });
+        });
+        oathHallPaneEl.querySelectorAll("[data-oath-open-doll]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const did = btn.dataset.oathOpenDoll;
+                closeOathHallModal();
+                openDollDossierModal(did, true);
+            });
+        });
+    }
+
+    async function renderCommanderCardCanvas() {
+        if (!cmdCardCanvasEl) return;
+        const seq = ++cmdCardDrawSeq;
+        const ctx = cmdCardCanvasEl.getContext("2d");
+        if (!ctx) return;
+
+        const W = 1200, H = 630;
+        const cmdName = getSavedCommanderName();
+        const luck = computeLuckAnalytics();
+        const ownedDollsCnt = Object.keys(state.ownedDolls || {}).filter((k) => state.ownedDolls[k] > 0).length;
+        const ownedWeapsCnt = Object.keys(state.ownedWeapons || {}).filter((k) => state.ownedWeapons[k] > 0).length;
+        const achApi = window.__elmoAch || null;
+        const achCounts = (achApi && typeof achApi.getCounts === "function") ? achApi.getCounts() : { unlocked: 0, total: 215 };
+        const bestSquad = getBestSquadFourDolls();
+        const oathedDolls = Object.keys(state.oaths || {})
+            .filter((id) => Boolean(dollById[id]))
+            .map((id) => ({ doll: dollById[id], rec: state.oaths[id] || {} }));
+
+        if (cmdCardStatusEl) cmdCardStatusEl.textContent = "Đang kết xuất Thẻ Chỉ Huy 1200×630px (100% ảnh cục bộ CORS-Safe)...";
+
+        // Nạp song song CHỈ ảnh cục bộ trong assets/... (tuyệt đối khóa CORS!)
+        const [logoElmo, logoFo4, ...extraImgs] = await Promise.all([
+            loadLocalCanvasImage("assets/logo_elmo.png"),
+            loadLocalCanvasImage("assets/logo_fallout4.png"),
+            ...bestSquad.map((s) => loadLocalCanvasImage(pickLocalDollCanvasUrl(s.doll))),
+            ...oathedDolls.slice(0, 6).map((o) => loadLocalCanvasImage(pickLocalDollCanvasUrl(o.doll))),
+        ]);
+        if (seq !== cmdCardDrawSeq) return;
+
+        const squadImgs = extraImgs.slice(0, bestSquad.length);
+        const oathImgs = extraImgs.slice(bestSquad.length);
+
+        // 1. Nền chiến thuật GFL2 × Pip-Boy (Deep Slate + Grid + Glow)
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, "#090f1a");
+        bgGrad.addColorStop(0.52, "#0f1829");
+        bgGrad.addColorStop(1, "#071510");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Ambient glow spots
+        const g1 = ctx.createRadialGradient(170, 90, 10, 170, 90, 360);
+        g1.addColorStop(0, "rgba(255, 107, 43, 0.22)");
+        g1.addColorStop(1, "rgba(255, 107, 43, 0)");
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, W, H);
+
+        const g2 = ctx.createRadialGradient(1040, 540, 10, 1040, 540, 380);
+        g2.addColorStop(0, "rgba(52, 211, 153, 0.20)");
+        g2.addColorStop(1, "rgba(52, 211, 153, 0)");
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle tactical grid
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.06)";
+        ctx.lineWidth = 1;
+        for (let gx = 40; gx < W; gx += 40) {
+            ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+        }
+        for (let gy = 40; gy < H; gy += 40) {
+            ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+        }
+
+        // Outer tactical frame
+        drawRoundRectPath(ctx, 18, 18, W - 36, H - 36, 16);
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.65)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Corner accent brackets
+        ctx.strokeStyle = "#34d399";
+        ctx.lineWidth = 4;
+        [[28, 28, 1, 1], [W - 28, 28, -1, 1], [28, H - 28, 1, -1], [W - 28, H - 28, -1, -1]].forEach(([cx, cy, sx, sy]) => {
+            ctx.beginPath();
+            ctx.moveTo(cx, cy + sy * 22);
+            ctx.lineTo(cx, cy);
+            ctx.lineTo(cx + sx * 22, cy);
+            ctx.stroke();
+        });
+
+        // 2. Header Banner (Logo Elmo + Title + Logo FO4)
+        drawRoundRectPath(ctx, 38, 34, W - 76, 86, 12);
+        ctx.fillStyle = "rgba(7, 12, 22, 0.84)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.34)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        if (logoElmo) drawContainedImg(ctx, logoElmo, 52, 42, 168, 70);
+        if (logoFo4) drawContainedImg(ctx, logoFo4, W - 224, 42, 172, 70);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#34d399";
+        ctx.font = "700 14px Consolas, monospace";
+        ctx.fillText("MBV ELMO ARMORY × PIP-BOY 3000 // COMMANDER CREDENTIAL", W / 2, 62);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 32px 'Chakra Petch', 'Segoe UI', sans-serif";
+        ctx.fillText(clipTextFit(ctx, cmdName, 640), W / 2, 102);
+
+        // 3. Left Column: Collection KPIs (3 boxes) + Gacha Luck Panel
+        const leftX = 38, leftW = 528;
+        ctx.textAlign = "left";
+        const kpis = [
+            { lbl: "HỒ SƠ T-DOLL", val: `${ownedDollsCnt} / ${DOLL_ROSTER.length}`, acc: "#38bdf8" },
+            { lbl: "KHO VŨ KHÍ", val: `${ownedWeapsCnt} / ${WEAPONS.length}`, acc: "#fbbf24" },
+            { lbl: "THÀNH TỰU", val: `${achCounts.unlocked} / ${achCounts.total}`, acc: "#34d399" },
+        ];
+        const kpiW = (leftW - 20) / 3;
+        kpis.forEach((k, idx) => {
+            const kx = leftX + idx * (kpiW + 10);
+            drawRoundRectPath(ctx, kx, 138, kpiW, 84, 10);
+            ctx.fillStyle = "rgba(13, 21, 35, 0.90)";
+            ctx.fill();
+            ctx.strokeStyle = k.acc;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = "700 12px Consolas, monospace";
+            ctx.fillText(k.lbl, kx + 14, 164);
+            ctx.fillStyle = k.acc;
+            ctx.font = "700 26px 'Chakra Petch', 'Segoe UI', sans-serif";
+            ctx.fillText(k.val, kx + 14, 204);
+        });
+
+        // Gacha Luck Box
+        drawRoundRectPath(ctx, leftX, 236, leftW, 208, 12);
+        ctx.fillStyle = "rgba(10, 17, 29, 0.92)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.42)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "700 14px Consolas, monospace";
+        ctx.fillText("★ THỐNG KÊ NHÂN PHẨM GACHA (SỔ 5★ VĨNH VIỄN)", leftX + 16, 264);
+
+        drawRoundRectPath(ctx, leftX + 16, 276, leftW - 32, 34, 7);
+        ctx.fillStyle = "rgba(251, 191, 36, 0.14)";
+        ctx.fill();
+        ctx.fillStyle = "#fde047";
+        ctx.font = "700 16px 'Chakra Petch', 'Segoe UI', sans-serif";
+        ctx.fillText(`DANH HIỆU: ${clipTextFit(ctx, luck.perk || "SCROUNGER", leftW - 140)}`, leftX + 28, 299);
+
+        const r50Str = luck.tot50 ? `${luck.pct50}% (${luck.w50}/${luck.tot50})` : "Chưa có";
+        const luckRows = [
+            ["Tổng lượt quay / Nổ 5★", `${luck.totalPulls} lượt · ${luck.star5Count}★`],
+            ["Pity 5★ trung bình", luck.avgPity ? `${luck.avgPity.toFixed(1)} nháy` : "—"],
+            ["Kỷ lục nổ sớm nhất", luck.minPity ? `Pity ${luck.minPity}` : "—"],
+            ["Tỷ lệ thắng 50/50", r50Str],
+        ];
+        luckRows.forEach(([k, v], i) => {
+            const ry = 334 + i * 26;
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "600 14px 'Segoe UI', sans-serif";
+            ctx.textAlign = "left";
+            ctx.fillText(k, leftX + 20, ry);
+            ctx.fillStyle = i === 0 ? "#fbbf24" : (i === 3 ? "#6ee7b7" : "#7dd3fc");
+            ctx.font = "700 15px Consolas, monospace";
+            ctx.textAlign = "right";
+            ctx.fillText(v, leftX + leftW - 20, ry);
+        });
+        ctx.textAlign = "left";
+
+        // 4. Right Column: Strongest 4-Member Squad
+        const rightX = 584, rightW = W - rightX - 38;
+        drawRoundRectPath(ctx, rightX, 138, rightW, 306, 12);
+        ctx.fillStyle = "rgba(10, 17, 29, 0.92)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.42)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#7dd3fc";
+        ctx.font = "700 14px Consolas, monospace";
+        ctx.fillText("⚔ ĐỘI HÌNH 4 NGƯỜI MẠNH NHẤT TRÊN BOONG ELMO", rightX + 16, 166);
+
+        const slotGap = 12;
+        const slotW = (rightW - 32 - slotGap * 3) / 4;
+        for (let i = 0; i < 4; i += 1) {
+            const sx = rightX + 16 + i * (slotW + slotGap);
+            const sy = 182;
+            const sh = 244;
+            const entry = bestSquad[i] || null;
+            drawRoundRectPath(ctx, sx, sy, slotW, sh, 10);
+            ctx.fillStyle = "rgba(15, 24, 40, 0.96)";
+            ctx.fill();
+            ctx.strokeStyle = entry ? (entry.doll.rarity === 5 ? "rgba(251, 191, 36, 0.65)" : "rgba(192, 132, 252, 0.55)") : "rgba(71, 85, 105, 0.42)";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            if (entry) {
+                const img = squadImgs[i];
+                if (img) {
+                    drawContainedImg(ctx, img, sx + 8, sy + 14, slotW - 16, 152, true);
+                } else {
+                    ctx.fillStyle = "#38bdf8";
+                    ctx.font = "700 32px 'Chakra Petch', sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText(entry.doll.name.slice(0, 2).toUpperCase(), sx + slotW / 2, sy + 104);
+                }
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "700 15px 'Chakra Petch', 'Segoe UI', sans-serif";
+                ctx.fillText(clipTextFit(ctx, entry.doll.name, slotW - 12), sx + slotW / 2, sy + 190);
+                ctx.fillStyle = entry.doll.rarity === 5 ? "#fbbf24" : "#c084fc";
+                ctx.font = "700 12px Consolas, monospace";
+                ctx.fillText(starsText(entry.doll.rarity), sx + slotW / 2, sy + 210);
+                ctx.fillStyle = "#6ee7b7";
+                ctx.font = "700 12px Consolas, monospace";
+                ctx.fillText(formatDollLevel(entry.doll, true), sx + slotW / 2, sy + 230);
+                ctx.textAlign = "left";
+            } else {
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#475569";
+                ctx.font = "700 13px Consolas, monospace";
+                ctx.fillText(`Ô #${i + 1}`, sx + slotW / 2, sy + 116);
+                ctx.fillText("TRỐNG", sx + slotW / 2, sy + 138);
+                ctx.textAlign = "left";
+            }
+        }
+
+        // 5. Bottom Strip: Oathed T-Dolls Showcase
+        drawRoundRectPath(ctx, 38, 460, W - 76, 114, 12);
+        ctx.fillStyle = "rgba(30, 15, 32, 0.88)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(244, 114, 182, 0.52)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#f9a8d4";
+        ctx.font = "700 14px Consolas, monospace";
+        ctx.fillText(`💍 SẢNH THỆ ƯỚC MBV ELMO (${oathedDolls.length} T-DOLL ĐÃ TRAO NHẪN)`, 56, 487);
+
+        if (!oathedDolls.length) {
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "italic 15px 'Segoe UI', sans-serif";
+            ctx.fillText("Chưa trao Nhẫn Thệ Ước nào — Hãy nâng MAX cấp T-Doll & ghé Trading Post đổi Nhẫn nhé!", 56, 534);
+        } else {
+            const showMax = Math.min(6, oathedDolls.length);
+            const pillW = 166;
+            for (let i = 0; i < showMax; i += 1) {
+                const od = oathedDolls[i];
+                const px = 56 + i * (pillW + 10);
+                const py = 500;
+                drawRoundRectPath(ctx, px, py, pillW, 60, 9);
+                ctx.fillStyle = "rgba(12, 16, 28, 0.9)";
+                ctx.fill();
+                ctx.strokeStyle = "rgba(249, 168, 212, 0.45)";
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+                const oImg = oathImgs[i];
+                if (oImg) {
+                    drawContainedImg(ctx, oImg, px + 6, py + 5, 48, 50, true);
+                }
+                ctx.fillStyle = "#fff";
+                ctx.font = "700 13.5px 'Chakra Petch', 'Segoe UI', sans-serif";
+                ctx.fillText(clipTextFit(ctx, od.doll.name, pillW - 64), px + 58, py + 26);
+                ctx.fillStyle = "#f9a8d4";
+                ctx.font = "600 11.5px Consolas, monospace";
+                ctx.fillText(clipTextFit(ctx, od.rec.nickname || "Thệ Ước 💍", pillW - 64), px + 58, py + 47);
+            }
+            if (oathedDolls.length > 6) {
+                ctx.fillStyle = "#fde68a";
+                ctx.font = "700 14px Consolas, monospace";
+                ctx.fillText(`+${oathedDolls.length - 6} khác`, 56 + 6 * (pillW + 10), 535);
+            }
+        }
+
+        // Footer watermark
+        ctx.fillStyle = "#64748b";
+        ctx.font = "600 12px Consolas, monospace";
+        ctx.fillText(`ELMO ARMORY V3.9 · XUẤT LÚC ${nowTimestampShort()}`, 42, H - 26);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#34d399";
+        ctx.fillText("100% LOCAL CANVAS · ZERO CORS TAINT", W - 42, H - 26);
+        ctx.textAlign = "left";
+
+        if (cmdCardStatusEl) cmdCardStatusEl.textContent = "✓ Sẵn sàng tải xuống (1200×630px PNG · 100% ảnh cục bộ CORS-Safe)!";
+    }
+
+    async function downloadCommanderCardPng() {
+        if (!cmdCardCanvasEl) return;
+        await renderCommanderCardCanvas();
+        const cmdName = getSavedCommanderName();
+        const slug = cmdName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 24) || "Commander";
+        const filename = `Elmo_Commander_Card_${slug}.png`;
+
+        const triggerLink = (href, revokeLater = false) => {
+            const a = document.createElement("a");
+            a.href = href;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            if (revokeLater) setTimeout(() => URL.revokeObjectURL(href), 2500);
+        };
+
+        try {
+            if (typeof cmdCardCanvasEl.toBlob === "function") {
+                cmdCardCanvasEl.toBlob((blob) => {
+                    if (blob) {
+                        triggerLink(URL.createObjectURL(blob), true);
+                    } else {
+                        triggerLink(cmdCardCanvasEl.toDataURL("image/png"), false);
+                    }
+                    if (window.__elmoAch) window.__elmoAch.record("commander_card_export", true);
+                    notify(`📸 Đã xuất Thẻ Căn Cước Chỉ Huy (${filename}) thành công!`);
+                }, "image/png");
+            } else {
+                triggerLink(cmdCardCanvasEl.toDataURL("image/png"), false);
+                if (window.__elmoAch) window.__elmoAch.record("commander_card_export", true);
+                notify(`📸 Đã xuất Thẻ Căn Cước Chỉ Huy (${filename}) thành công!`);
+            }
+        } catch (err) {
+            notify("⚠️ Trình duyệt không cho phép tải trực tiếp Canvas: " + String(err && err.message ? err.message : err));
+        }
+    }
+
+    function syncOathHallTabs() {
+        if (oathHallPaneEl) oathHallPaneEl.style.display = activeOathHallTab === "hall" ? "flex" : "none";
+        if (oathCardPaneEl) oathCardPaneEl.style.display = activeOathHallTab === "card" ? "flex" : "none";
+        if (oathHallTabsEl) {
+            oathHallTabsEl.querySelectorAll("[data-oath-tab]").forEach((b) => {
+                b.classList.toggle("active", b.dataset.oathTab === activeOathHallTab);
+            });
+        }
+        if (activeOathHallTab === "hall") {
+            renderOathHallPane();
+        } else {
+            if (cmdCardNameInputEl) cmdCardNameInputEl.value = getSavedCommanderName();
+            renderCommanderCardCanvas();
+        }
+    }
+
+    function openOathHallModal(defaultTab = "hall") {
+        if (!oathHallModalEl) return;
+        activeOathHallTab = defaultTab === "card" ? "card" : "hall";
+        syncOathHallTabs();
+        oathHallModalEl.classList.add("open");
+        if (window.__elmoAch) window.__elmoAch.record("oath_hall_open", true);
+        playUiSfx("modal_open");
+    }
+
+    function closeOathHallModal() {
+        if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio(true);
+        if (oathHallModalEl) oathHallModalEl.classList.remove("open");
+        playUiSfx("modal_close");
+    }
+
+    if (gOathHallBtnEl) gOathHallBtnEl.addEventListener("click", () => openOathHallModal("hall"));
+    if (closeOathHallBtnEl) closeOathHallBtnEl.addEventListener("click", closeOathHallModal);
+    if (oathHallModalEl) oathHallModalEl.addEventListener("click", (e) => { if (e.target === oathHallModalEl) closeOathHallModal(); });
+    if (oathHallTabsEl) {
+        oathHallTabsEl.addEventListener("click", (e) => {
+            const b = e.target.closest("[data-oath-tab]");
+            if (!b) return;
+            activeOathHallTab = b.dataset.oathTab === "card" ? "card" : "hall";
+            syncOathHallTabs();
+            playUiSfx("tab");
+        });
+    }
+    let cmdNameTimer = null;
+    if (cmdCardNameInputEl) {
+        cmdCardNameInputEl.addEventListener("input", () => {
+            saveCommanderName(cmdCardNameInputEl.value);
+            clearTimeout(cmdNameTimer);
+            cmdNameTimer = setTimeout(() => { renderCommanderCardCanvas(); }, 180);
+        });
+    }
+    if (btnRefreshCmdCardEl) {
+        btnRefreshCmdCardEl.addEventListener("click", () => {
+            if (cmdCardNameInputEl) saveCommanderName(cmdCardNameInputEl.value);
+            renderCommanderCardCanvas();
+            playUiSfx("filter");
+        });
+    }
+    if (btnDownloadCmdCardEl) {
+        btnDownloadCmdCardEl.addEventListener("click", () => {
+            if (cmdCardNameInputEl) saveCommanderName(cmdCardNameInputEl.value);
+            downloadCommanderCardPng();
+        });
+    }
+    window.__elmoOpenOathHall = openOathHallModal;
+
+    // === V3.9 PART B2: LAZY-LOADER NÚT 🎯 HUẤN LUYỆN (assets/data/elmo_arcade.js) ===
+    const gArcadeBtnEl = document.getElementById("gArcadeBtn");
+    let arcadeLoadPromise = null;
+    function openArcadeLazy(defaultMode = "voice") {
+        if (typeof window.__elmoOpenArcade === "function") {
+            window.__elmoOpenArcade(defaultMode);
+            playUiSfx("modal_open");
+            return;
+        }
+        if (!arcadeLoadPromise) {
+            if (gArcadeBtnEl) gArcadeBtnEl.textContent = "⏳ Đang nạp...";
+            arcadeLoadPromise = new Promise((resolve, reject) => {
+                const sc = document.createElement("script");
+                sc.src = "assets/data/elmo_arcade.js";
+                sc.async = true;
+                sc.onload = () => resolve(true);
+                sc.onerror = () => reject(new Error("Không thể tải assets/data/elmo_arcade.js"));
+                document.head.appendChild(sc);
+            }).finally(() => {
+                if (gArcadeBtnEl) gArcadeBtnEl.textContent = "🎯 Huấn Luyện";
+            });
+        }
+        arcadeLoadPromise.then(() => {
+            if (typeof window.__elmoOpenArcade === "function") {
+                window.__elmoOpenArcade(defaultMode);
+                playUiSfx("modal_open");
+            }
+        }).catch((err) => {
+            arcadeLoadPromise = null;
+            notify("⚠️ " + String(err && err.message ? err.message : err));
+        });
+    }
+    if (gArcadeBtnEl) gArcadeBtnEl.addEventListener("click", () => openArcadeLazy("voice"));
+    window.__elmoLaunchArcade = openArcadeLazy;
 
     // === SUB-TAB 4: SỔ SƯU TẦM (CHUNKED RENDERING CHỐNG OOM MOBILE: 18 MOBILE / 30 DESKTOP) ===
     let dexFilteredCache = [];
@@ -8453,6 +9161,9 @@
         if (lnMapEl && lnMapEl.classList.contains("open")) return;
         if (ppModalEl && ppModalEl.classList.contains("open")) { closePullPlannerModal(); return; }
         if (historyModal.classList.contains("open")) { historyModal.classList.remove("open"); playUiSfx("modal_close"); return; }
+        const arcModEl = document.getElementById("arcadeModal");
+        if (arcModEl && arcModEl.classList.contains("open")) return;
+        if (oathHallModalEl && oathHallModalEl.classList.contains("open")) { closeOathHallModal(); return; }
         if (saveCodeModal.classList.contains("open")) { saveCodeModal.classList.remove("open"); playUiSfx("modal_close"); return; }
         const achModEl = document.getElementById("achievementModal");
         if (achModEl && achModEl.classList.contains("open")) return;
@@ -8504,6 +9215,7 @@
             if (state.ownedWeapons[wid] > 0) maxWeaponLvl = Math.max(maxWeaponLvl, getWeaponLevel(Number(wid)));
         });
         const oathCount = Object.keys(state.oaths || {}).length;
+        const oathNicknameCount = Object.values(state.oaths || {}).filter((o) => o && String(o.nickname || "").trim().length > 0).length;
         let bestSquadFilled = 0, bestSquadSync = 0, bestSquadPower = 0, fullSquadPresets = 0;
         (state.squads || []).forEach((sq, sqIdx) => {
             if (!Array.isArray(sq)) return;
@@ -8535,6 +9247,7 @@
             maxGfl1Lvl,
             maxWeaponLvl,
             oathCount,
+            oathNicknameCount,
             lnClaimed: Object.assign({}, state.lnClaimedChapters || {}),
             bestSquadFilled,
             bestSquadSync,
@@ -8570,6 +9283,16 @@
         if (activeGachaSub === "prod") renderProduction();
         if (activeGachaSub === "dex") renderDex();
         if (activeGachaSub === "squad") renderSquad();
+    };
+    window.__elmoGrantArcadeReward = function (rew) {
+        if (!rew || typeof rew !== "object") return;
+        if (rew.standard) state.standardTickets += Math.max(0, Number(rew.standard) || 0);
+        if (rew.targeted) state.targetedTickets += Math.max(0, Number(rew.targeted) || 0);
+        if (rew.prodAll) addProdResources(Math.max(0, Number(rew.prodAll) || 0), true);
+        saveState();
+        renderHud();
+        if (activeGachaSub === "shop") renderTradingPost();
+        if (activeGachaSub === "prod") renderProduction();
     };
     window.__elmoAddRedundantPieces = function (amount) {
         const delta = Math.max(0, Math.floor(Number(amount) || 0));

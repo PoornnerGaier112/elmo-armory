@@ -1,1 +1,502 @@
-{"id":"ch4_ex1b","chapter_num":4,"chapter_code":"VIỄN CHINH EX-1 · CHƯƠNG 4","chapter_title":"🧭 Mũi Đông Bắc (EX-1 · Đội 404 & POL-03)","code":"Hồi EX-1B","title":"Khói Bếp Trên Vách Đồi, Con Buôn Áo Giáp & Lối Xuống Đường Đỏ","is_side_ops":false,"is_ex_branch":true,"ex_branch":"ex1","ex_branch_code":"EX-1","ex_branch_label":"🧭 Mũi Đông Bắc (EX-1 · Đội 404 & POL-03)","unlock_after":"ch4_ex1a","location":"Vách Đồi Tenpines Bluff · Đường Đỏ","map_node":"tenpines_bluff","accent":"#06b6d4","scene":{"file":"assets/ln/scenes/ch4_ex/ex1_tenpines_bluff.webp","label":"Vách Đồi Tenpines Bluff","desc":"Khu định cư nhỏ bên đường ray Đông Bắc — điểm dừng chân của thương nhân áo giáp Lucas Miller (Hồi EX-1B)","gradient":"linear-gradient(135deg, #10242a 0%, #1c5766 50%, #081216 100%)","accent":"#06b6d4","id":"ex1_tenpines_bluff","exists":true},"bgm":{"file":"assets/ln/bgm/fo4_sanctuary.mp3","label":"Rebuild, Renew — Sanctuary Hills (FO4 OST)","desc":"Nhạc hoài niệm đất hoang Sanctuary Hills, Abernathy Farm & Red Rocket","id":"fo4_sanctuary","exists":true},"video":null,"cues":[{"file":"assets/ln/cues/lucas_miller_voice.mp3","kind":"voice","speaker":"Lucas Miller","label":"🔊 Giọng Lucas Miller — Thương nhân bán giáp","quote":"\"If you want to survive out here, you need real armor — best prices north of Bunker Hill.\"","id":"lucas_miller_voice","exists":true}],"excerpt":"Một cành thông khô gãy tách dưới gót ủng Papasha giữa vạt rừng thưa dưới chân Trạm Vệ Tinh Olivia. Cô dừng lại nửa giây như vừa tự mình phạm quy. Đi sau, Cheeta chỉ đảo viên kẹo trong m…","word_count":2739,"read_minutes":11,"has_video":false,"has_holotape":false,"has_voice":true,"cast_keys":["cheeta","asteria","leva","lenna","welrod","nagant","papasha","mosin-nagant","preston","lucas_miller","sully_mathis"],"companions":[{"key":"cheeta","name":"Cheeta","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_cheeta","chibi_url":"assets/chibis/gfl2_cheeta.webp","cue_id":""},{"key":"asteria","name":"Asteria","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_asteria","chibi_url":"assets/chibis/gfl2_asteria.webp","cue_id":""},{"key":"leva","name":"Leva","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_leva","chibi_url":"assets/chibis/gfl2_leva.webp","cue_id":""},{"key":"lenna","name":"Lenna","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_lenna","chibi_url":"assets/chibis/doll_lenna.webp","cue_id":""},{"key":"welrod","name":"Welrod","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_welrod","chibi_url":"assets/chibis/gfl2_welrod.webp","cue_id":""},{"key":"nagant","name":"Nagant","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_nagant","chibi_url":"assets/chibis/gfl2_nagant.webp","cue_id":""},{"key":"papasha","name":"Papasha","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_papasha","chibi_url":"assets/chibis/gfl2_papasha.webp","cue_id":""},{"key":"mosin-nagant","name":"Mosin-Nagant","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_mosin_nagant","chibi_url":"assets/chibis/gfl2_mosin_nagant.webp","cue_id":""},{"key":"preston","name":"Preston Garvey","role":"Dân quân Minutemen","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/preston.webp","cue_id":"preston_concord","cue_file":"assets/ln/cues/preston_concord.mp3","cue_exists":true},{"key":"lucas_miller","name":"Lucas Miller","role":"Thương nhân bán giáp lưu động tuyến Bunker Hill","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/lucas_miller.webp","cue_id":"lucas_miller_voice","cue_file":"assets/ln/cues/lucas_miller_voice.mp3","cue_exists":true},{"key":"sully_mathis","name":"Sully Mathis","role":"Thợ tháo nước mỏ đá & đầu nậu phế liệu","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/sully_mathis.webp","cue_id":"","cue_file":"","cue_exists":false}],"blocks":[{"type":"prose","html":"Một cành thông khô gãy <em>tách</em> dưới gót ủng Papasha giữa vạt rừng thưa dưới chân Trạm Vệ Tinh Olivia. Cô dừng lại nửa giây như vừa tự mình phạm quy. Đi sau, Cheeta chỉ đảo viên kẹo trong miệng, chẳng buồn ngoái nhìn."},{"type":"prose","html":"Rặng cây thưa dần, mở ra dải đất trống cắt ngang bởi một con đường đất nứt nẻ lẫn lòng suối cạn đầy đá cuội, cách tuyến đường ray rỉ sét phía Đông vài trăm bước. Cả năm cúi thấp băng ngang từng đôi một rồi bắt đầu leo con dốc đất đá dựng đứng phía bên kia."},{"type":"prose","html":"Con dốc gắt hơn họ tưởng. Lenna bám mỏm đá lấy đà, ngoái xuống nhìn Cheeta đang đeo ba lô đồ nghề nặng trịch:"},{"type":"dialogue_p","html":"&quot;Que kẹo của cô vẫn còn chứ?&quot;"},{"type":"dialogue_p","html":"&quot;Còn,&quot; Cheeta nghiến nhẹ qua kẽ răng quanh que kẹo. &quot;Tôi thà bỏ ba lô.&quot;"},{"type":"prose","html":"Mép dốc mở ra đỉnh vách đồi Tenpines Bluff. Cảnh tượng trước mắt khiến cả năm dừng bước."},{"type":"prose","html":"Nông trại nhỏ bé phơi trọn lưng giữa gió, mong manh đến đáng ngại: khung xác ngôi nhà gỗ hai tầng đổ nát trơ dầm đen mục như xương sườn con thú chết, kế bên là cái lán tôn rỉ ghép tạm kê hai tấm nệm cũ. Trước lán chỉ có vài luống Tato cằn cỗi, một chiếc bơm nước quay tay han gỉ kẹt cứng cần sắt và đoạn hàng rào gỗ mục gãy toang ngay góc Đông."},{"type":"prose","html":"Nghe tiếng sỏi lăn, hai người nông dân gầy gò mặc quần áo vải vá chằng chịt vội nấp sau góc lán tôn, chĩa thẳng hai khẩu súng ống nước tự chế rỉ sét ra miệng dốc. Người đàn ông cố ghì chặt nòng súng nhưng ngón tay trên vòng cò hơi run. Người phụ nữ nhắm thẳng vào Leva, mắt không chớp."},{"type":"prose","html":"Nhưng thứ khiến Leva khẽ nâng bàn tay trái ra hiệu đội giãn đội hình không phải hai khẩu súng ống nước ấy. Là dải khói bếp màu lam đang bốc lên sau góc lán."},{"type":"prose","html":"Bên đống củi nhỏ, một con bò hai đầu thồ hàng đồ sộ đang nhai cỏ rì rầm, hai cái đầu nghiêng cùng hướng nhưng nhai lệch nhịp. Trên lưng nó chằng kín những hòm giáp kim loại buộc dây chắc nịch. Ngay cạnh đó, hai gã vệ sĩ mặc giáp da vừa thấy bóng người đã nhấc hai khẩu súng săn lên tư thế gác thuần thục."},{"type":"prose","html":"Một đoàn buôn đang dừng chân. Biến số ngoài kế hoạch."},{"type":"prose","html":"Leva mở kênh Zener:"},{"type":"dialogue_p","html":"&quot;Đoàn buôn giáp. Giữ đội hình lỏng, khóa Luật Đeo Mặt Nạ.&quot;"},{"type":"prose","html":"Papasha đáp trên Zener: &quot;<em>Rõ.</em>&quot; Cô hạ mũi PPSh-41 chúc xuống đất."},{"type":"prose","html":"Bốn người đứng im. Ở hàng đầu, Welrod bước lên hai bước tách khỏi hàng, hai bàn tay bọc găng buông mở tự nhiên tách hẳn vạt áo măng-tô tối màu. Nụ cười lịch thiệp nở trên môi cô:"},{"type":"dialogue_p","html":"&quot;Xin lỗi vì đã làm phiền buổi nghỉ chân của quý vị. Chúng tôi là lính đánh thuê đi ngang vùng này, thấy khói bếp nên ghé hỏi đường và kiếm chút việc làm.&quot;"},{"type":"divider","html":""},{"type":"prose","html":"Từ sau đống hòm giáp, một gã đàn ông bước ra chậm rãi, hai tay giơ ngang vai theo tác phong kẻ biết rõ mình đang nằm trong tầm ngắm. Áo khoác da sờn vai, chiếc mũ vải cũ sụp một bên mắt, cái miệng dẻo quẹo treo sẵn nụ cười, còn đôi mắt cáo già đảo nhanh qua năm khuôn mặt lạ như đang định giá hàng trên quầy."},{"type":"prose","html":"Lucas Miller, tay thương nhân bán áo giáp tuyến Bắc, dừng nửa giây rồi nhận ra ngay chiếc áo măng-tô tối màu."},{"type":"cue","file":"assets/ln/cues/lucas_miller_voice.mp3","kind":"voice","speaker":"Lucas Miller","label":"🔊 Giọng Lucas Miller — Thương nhân bán giáp","quote":"\"If you want to survive out here, you need real armor — best prices north of Bunker Hill.\"","id":"lucas_miller_voice","exists":true},{"type":"dialogue_p","html":"&quot;Ồ!&quot; Lucas cười khà khà. &quot;Quý cô Welrod! Đúng là người quen cũ! Hạ súng xuống đi mấy cậu, toàn người tử tế cả đấy!&quot;"},{"type":"prose","html":"Hai gã vệ sĩ nghe lệnh phẩy tay liền hạ nòng súng săn xuống ngang đùi. Hai người nông dân cũng hơi chùng vai lùi vào bóng râm góc lán, nhưng tay vẫn chưa rời khỏi hai khẩu súng ống nước."},{"type":"prose","html":"Lucas bước tới bếp lửa, miệng liến thoắng nhắc lại hai ngày đường Welrod từng đi hộ tống không công cho đoàn buôn dọc tuyến Bắc mà không đòi lấy một nắp chai, rồi nhắc cả lần chạm mặt ngắn ngủi ngoài cổng tường trắng Covenant hôm trước. Gã vẫy tay mời quanh chiếc ấm thiếc đang sôi sục:"},{"type":"dialogue_p","html":"&quot;Ngồi xuống làm hớp nước nóng đỡ gió đã. Mấy cô gái đi cùng này là cộng sự mới của quý cô à?&quot;"},{"type":"prose","html":"Welrod giữ nụ cười quý tộc điềm tĩnh, giới thiệu ngắn cả bốn là nhóm lính đánh thuê mới hợp tác chạy việc kiếm nắp chai mạn Bắc, tuyệt nhiên không hé nửa chữ về Starlight, con tàu trên đồi hay lực lượng dân quân."},{"type":"dialogue_p","html":"&quot;Gộp nhóm là khôn đấy, đừng đi lẻ tầm này,&quot; Lucas rót nước nóng vào mấy ca thiếc sứt miệng. Giọng gã hạ xuống kiểu tán gẫu nhà buôn, từng chữ nặng như chì. &quot;Tôi vừa vòng từ mạn Nam lên, chạy bán mạng mới thoát. Cô còn nhớ thị trấn tường trắng Covenant hôm trước gặp nhau ngoài cổng không? Sập sạch rồi.&quot;"},{"type":"prose","html":"Ngón tay Cheeta cầm que kẹo dừng chưa tới một phần mười giây. Trên mặt Welrod, nét ngạc nhiên hiện lên vừa vặn:"},{"type":"dialogue_p","html":"&quot;Bức tường bê-tông với dàn ụ súng quanh đó dày đến thế cơ mà?&quot;"},{"type":"dialogue_p","html":"&quot;Dày mấy cũng chẳng ăn thua với lũ sắt điên,&quot; Lucas chép miệng, vân vê vành mũ vải. &quot;Nguyên bầy robot sơn vàng công nghiệp ủi thẳng vào phá cổng. Lão thị trưởng với gã gác cổng chết sạch. Mấy người dân sống sót bỏ đống tường đổ dạt hết sang hướng Tây, ngay đúng chỗ cái rạp chiếu phim cũ trưa nay vừa bật sóng radio kêu gọi gì đó của đám Minutemen.&quot;"},{"type":"prose","html":"Nói tới chữ cuối, khóe mắt sắc lẻm của Lucas liếc ngang mặt Welrod nhanh như cái chớp để dò phản ứng."},{"type":"prose","html":"Gương mặt Welrod vẫn tĩnh như mặt hồ. Cô nhấp một ngụm nước nóng rồi đặt ca xuống phiến đá, hỏi thản nhiên:"},{"type":"dialogue_p","html":"&quot;Đám dân quân đó nghe nói tan rã lâu rồi mà. Thế ông Miller có định ghé bãi chiếu phim đó buôn bán không?&quot;"},{"type":"dialogue_p","html":"&quot;Còn tùy đám đó chịu trả bao nhiêu nắp chai,&quot; Lucas cười lớn, rồi hất cằm lên đỉnh đồi phía trên. &quot;Còn nếu các cô đi làm ăn quanh đây thì tránh xa hai hướng kẹp sát vách đồi này ra. Thứ nhất là cái tháp phát sóng radio cũ trên kia. Bọn cướp đóng ở đó mấy bữa nay ồn ào bất thường lắm. Nghe đồn thằng cầm đầu mặc hẳn bộ giáp sắt cơ giới hạng nặng, vác trên vai khẩu phóng đầu đạn nổ cỡ lớn.&quot;"},{"type":"prose","html":"Gã xoay tay chỉ xuống thung lũng phía Đông bên dưới vách đá:"},{"type":"dialogue_p","html":"&quot;Hướng Đông kia lại có nguyên một khu tổ hợp thương mại toàn robot đứng im chạy kịch bản bán hàng cũ rích suốt hai trăm năm. Xưa nay chúng chẳng đụng ai nên bà con trên đồi này cứ né xa là yên ổn. Khổ nỗi nãy tôi vừa kể chuyện Covenant bị bầy robot vàng san phẳng xong…&quot;"},{"type":"prose","html":"Lucas liếc sang bóng lán tôn, nơi người phụ nữ nông dân đã tái mét mặt còn người đàn ông nuốt khan hai lần liên tiếp."},{"type":"dialogue_p","html":"&quot;…thì hai chủ nhà ở đây mất hồn, sợ đám máy bên kia sắp đổi tính kéo lên đồi giết sạch.&quot;"},{"type":"prose","html":"Giữ tròn vỏ bọc lính đánh thuê thực dụng, Welrod và Leva mua tượng trưng mấy cuộn dây đai gia cố giáp cùng ít đạn phổ thông trả bằng nắp chai. Lucas đon đả mở hòm gỗ trên lưng con bò hai đầu, vừa cân dây đếm đạn vừa thao thao chuyện giá cả thời loạn."},{"type":"prose","html":"Trong lúc trao hàng, ánh mắt cáo già của gã lướt qua đội hình năm người và nán lại lâu hơn bình thường nửa giây."},{"type":"prose","html":"Nó dừng trên báng gỗ bóng sạch cùng hộp băng trống không một vết rỉ của khẩu PPSh-41 trên tay Papasha. Rồi trượt sang dáng súng vuông vức lạ mắt của khẩu MP7 trước ngực Cheeta. Cuối cùng là sự đồng bộ lạnh lùng không thừa một cử động giữa hai chị em Leva và Lenna, đứng cạnh nhau chuẩn xác như hai nửa của một cái cân."},{"type":"prose","html":"Chỉ nửa giây. Rồi ánh nhìn ấy biến mất như chưa từng tồn tại."},{"type":"prose","html":"Lucas không hỏi thêm lời nào. Gã cười khà khà gom nắp chai bỏ túi, đóng sập nắp hòm gỗ kêu <em>cộp</em>, vỗ hai cái vào hông con Ol&#x27; Girl rồi dẫn hai vệ sĩ lững thững rời vách đồi xuôi tuyến Đông Nam. Tiếng lục lạc sắt của con bò hai đầu kêu <em>leng keng</em> nhỏ dần sau rặng thông khô."},{"type":"prose","html":"Đợi bóng đoàn buôn khuất hẳn sau dốc, Leva mới lên tiếng trên kênh Zener:"},{"type":"dialogue_p","html":"&quot;Gã đó soi súng kỹ quá mức một con buôn.&quot;"},{"type":"prose","html":"Lenna đáp trên Zener, giọng lạnh hẳn đi: &quot;<em>Đoạn nhắc Covenant với sóng radio rạp chiếu phim rõ là ném đá dò đường.</em>&quot;"},{"type":"prose","html":"Welrod chốt ngắn trên kênh chung: &quot;<em>Ghi lại báo về sau. Giờ lo hai người sau góc lán trước.</em>&quot;"},{"type":"divider","html":""},{"type":"prose","html":"Đoàn buôn vừa khuất, hai người nông dân mới rụt rè bước khỏi bóng lán tôn. Hai khẩu súng ống nước đã chúc xuống đất nhưng họ vẫn nắm chặt như hai chiếc nạng."},{"type":"prose","html":"Người đàn ông ngập ngừng thừa nhận: trưa nay chiếc đài vỏ sắt cũ rè rè trong lán có bắt được giọng chiêu mộ của Preston Garvey từ bãi chiếu phim phía Tây Nam. Nhưng giữa đất hoang đầy kẻ lừa đảo, đến tiếng nói trên radio cũng có thể là mồi nhử thu tô. Họ già rồi, chẳng dám đặt cược mạng mình vào cái loa rè."},{"type":"prose","html":"Leva không nói đạo lý. Cô vỗ nhẹ lên túi áo ngực nơi cất cuộn băng từ màu xám, đặt thẳng sự thật lên bàn:"},{"type":"dialogue_p","html":"&quot;Dưới mỏ đá ngập nước phía Tây trưa nay có một tên trùm cướp tên Sully Mathis đang tiền trạm. Trong nhật ký của hắn, chỗ này là mục tiêu đánh úp đầu tiên.&quot;"},{"type":"prose","html":"Người phụ nữ nấc khẽ. Người đàn ông nghiến chặt quai hàm."},{"type":"dialogue_p","html":"&quot;Chúng tôi vừa phá hỏng máy bơm đuổi hắn chạy ngược lên hướng Bắc rồi,&quot; Leva nói tiếp. &quot;Nhưng sớm muộn hắn cũng dạt sang đám cướp quanh tháp radio gom quân quay lại.&quot;"},{"type":"prose","html":"Hai vợ chồng tái mặt: cướp ở phía Bắc, cướp dưới mỏ đá, máy móc ở phía Đông."},{"type":"prose","html":"Lúc ấy Welrod mới bước lên nửa bước, đặt điều kiện liên minh Minutemen rành mạch như một bản giao kèo. Mạng lưới Starlight không thu thuế cướp bóc mà cấp tuyến tuần tra bảo vệ chung. Đổi lại, Tenpines Bluff làm tai mắt cảnh giới sườn Đông Bắc và trao đổi nông sản công bằng khi vào mùa."},{"type":"dialogue_p","html":"&quot;Không bắt buộc,&quot; giọng cô mềm mà chắc. &quot;Chỉ là một lời đề nghị. Quý vị có toàn quyền từ chối.&quot;"},{"type":"prose","html":"Hai người nông dân nhìn nhau, ánh mắt còn đầy ngần ngừ."},{"type":"prose","html":"Cheeta và Papasha chẳng đợi ai thuyết phục thêm. Hai cô xắn tay áo, rút cờ-lê, kìm và cuộn dây thép từ ba lô ra bắt tay làm việc ngay trước mắt chủ nhà."},{"type":"prose","html":"Cheeta tháo tung phần đầu chiếc bơm nước quay tay han gỉ, đánh sạch cặn vôi bằng bàn chải thép, cắt miếng cao su dự phòng thay lớp gioăng đã mục rồi siết lại từng con bu-lông. Hai nhịp kéo thử đầu tiên, dòng nước mát trong vắt vọt ra <em>ào ào</em> xối đầy chậu thiếc. Người phụ nữ mở tròn mắt đưa hai tay ra hứng như chưa từng thấy nước sạch suốt nhiều tuần."},{"type":"prose","html":"Bên rìa Đông, Papasha vác mấy tấm ván gỗ lành nhất từ xác nhà đổ, đóng đinh <em>cộp cộp</em> rồi xoắn dây thép chằng cố định đoạn hàng rào gãy toang. Cứ vài nhát búa cô lại lùi ra một bước, nheo mắt kiểm tra độ thẳng như sắp mang đi nghiệm thu."},{"type":"prose","html":"Trong lán tôn, Lenna ngồi xổm trước chiếc đài vỏ sắt cũ, tuốt sạch đầu mối đồng ô-xy hóa rồi nối đoạn dây ăng-ten kéo vắt lên mép tôn mái. Tiếng rè đặc quánh dịu hẳn rồi tan biến, trả lại chất giọng trầm ấm của Preston Garvey đang phát lặp đều đặn:"},{"type":"dialogue_p","html":"&quot;…hãy đi về phía ánh đèn trên tấm màn chiếu xanh. Minutemen đã trở lại.&quot;"},{"type":"prose","html":"Khoảng sân lặng đi. Người đàn ông đứng sững bên khung cửa lán nghe trọn câu ấy thêm một lần nữa, rồi từ từ đặt khẩu súng ống nước dựa vào vách tôn."},{"type":"prose","html":"Ông ngập ngừng hỏi liệu năm người có thể giúp dẹp ổ cướp quanh tháp radio phía trên hay kiểm tra khu robot phía Đông không."},{"type":"prose","html":"Trên kênh Zener, Leva chốt nhanh: &quot;<em>Không có Mosin-Nagant hay Asteria, cũng không có đồ xuyên giáp. Lên đồi trống đấu tay đôi với tên mặc giáp cơ giới ôm đầu đạn nổ là tự sát. Ghi tọa độ báo về Starlight cử tổ bắn tỉa dọn sau.</em>&quot;"},{"type":"prose","html":"Lenna chen vào trên Zener, giọng tinh nghịch trở lại: &quot;<em>Chỗ toàn robot dưới thung lũng kia mới là kho đồ tụi mình cần mà chị.</em>&quot;"},{"type":"prose","html":"Cheeta lầm bầm trên kênh chung, tay vẫn vặn nốt con ốc cuối của chiếc bơm: &quot;<em>Khỏi bàn. Đi chỗ có hàng.</em>&quot;"},{"type":"prose","html":"Welrod gật nhẹ, quay sang hai vợ chồng nông dân:"},{"type":"dialogue_p","html":"&quot;Ổ cướp giáp nặng trên tháp phát sóng cần đội bắn tỉa chuyên biệt để tránh thương vong, chúng tôi sẽ báo về trung tâm điều người xử lý. Còn ngay chiều nay, cả năm chúng tôi sẽ sang khu tổ hợp thương mại phía Đông xem thực hư đám máy móc.&quot; Cô ngừng một thoáng. &quot;Chúng tôi không hứa bình yên. Chúng tôi chỉ hứa sẽ đi nhìn tận mắt.&quot;"},{"type":"divider","html":""},{"type":"prose","html":"Nhìn dòng nước mát đầy chậu thiếc, đoạn hàng rào gỗ mới chằng kín gió và nghe giọng Preston Garvey vang rõ từ chiếc đài trong lán, hai vợ chồng trao nhau ánh nhìn dài rồi gật đầu đồng ý gia nhập mạng lưới Minutemen."},{"type":"prose","html":"Không ai nói lời cảm ơn dài dòng. Người phụ nữ quay mặt đi thật nhanh, đưa mu bàn tay quệt ngang khóe mắt."},{"type":"prose","html":"Họ ra vườn nhổ đầy túi củ Tato tươi còn bám đất đỏ biếu năm người làm lộ phí, củ nào củ nấy sần sùi nhưng nặng tay. Papasha đón lấy bằng hai tay, nâng niu xếp vào ngăn trên cùng ba lô như nhận huân chương. Cheeta đứng bên cạnh đảo que kẹo qua má kia, chẳng nói câu nào."},{"type":"prose","html":"Người đàn ông dẫn cả đội ra sát mép vách đồi phía Đông. Bên dưới trải rộng thung lũng rừng thông khô đỏ nhạt trong nắng quá giữa chiều. Ông chỉ xuống lối mòn đất đỏ cắt xuyên lòng thung lũng, lối tắt nhanh nhất xuống khu tổ hợp thương mại bên bờ hồ."},{"type":"prose","html":"Trước lúc họ xuống dốc, giọng ông hạ thấp hẳn:"},{"type":"dialogue_p","html":"&quot;Đi lối này sẽ sượt ngang khe núi có xác một chiếc máy bay lớn rơi gãy đôi hồi chiến tranh. Các cô nhớ men thật sát sườn Bắc khe xác máy bay. Đừng mon men lại gần nhịp cầu vượt cao tốc gãy nằm chếch phía Nam.&quot;"},{"type":"dialogue_p","html":"&quot;Trên cầu vượt có gì bất thường sao, thưa ông?&quot; Welrod hỏi rất nhẹ."},{"type":"dialogue_p","html":"&quot;Tôi chẳng biết là ai, nhưng chắc chắn không phải đám cướp bình thường,&quot; ông nuốt khan, khẽ rùng mình. &quot;Chục năm nay cầu vượt gãy đó chết lặng. Vậy mà mấy hôm nay, cánh quạt máy phát cỡ lớn trên đỉnh nhịp cầu bỗng quay đều ù ù, chẳng rõ ai đã lên sửa điện. Đêm xuống từ đây nhìn sang thỉnh thoảng còn thấy hắt những quầng sáng trắng xanh lạ lắm.&quot;"},{"type":"prose","html":"Leva và Welrod liếc nhau. Thêm một biến số vũ trang chưa rõ danh tính đang án ngữ ngay sát con đường họ sắp đi."},{"type":"prose","html":"Nắng ngả vàng gắt phủ lên những ngọn thông khô. Chào hai người nông dân Tenpines Bluff xong, năm bóng người quay lưng, bắt đầu trượt xuống con dốc đất đỏ dẫn vào thung lũng xác máy bay."}]}
+{
+  "id": "ch4_ex1b",
+  "chapter_num": 4,
+  "chapter_code": "VIỄN CHINH EX-1 · CHƯƠNG 4",
+  "chapter_title": "🧭 Mũi Đông Bắc (EX-1 · Đội 404 & POL-03)",
+  "code": "Hồi EX-1B",
+  "title": "Khói Bếp Trên Vách Đồi, Con Buôn Áo Giáp & Lối Xuống Đường Đỏ",
+  "is_side_ops": false,
+  "is_ex_branch": true,
+  "ex_branch": "ex1",
+  "ex_branch_code": "EX-1",
+  "ex_branch_label": "🧭 Mũi Đông Bắc (EX-1 · Đội 404 & POL-03)",
+  "unlock_after": "ch4_ex1a",
+  "location": "Vách Đồi Tenpines Bluff · Đường Đỏ",
+  "map_node": "tenpines_bluff",
+  "accent": "#06b6d4",
+  "scene": {
+    "file": "assets/ln/scenes/ch4_ex/ex1_tenpines_bluff.webp",
+    "label": "Vách Đồi Tenpines Bluff",
+    "desc": "Khu định cư nhỏ bên đường ray Đông Bắc — điểm dừng chân của thương nhân áo giáp Lucas Miller (Hồi EX-1B)",
+    "gradient": "linear-gradient(135deg, #10242a 0%, #1c5766 50%, #081216 100%)",
+    "accent": "#06b6d4",
+    "id": "ex1_tenpines_bluff",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/fo4_sanctuary.mp3",
+    "label": "Rebuild, Renew — Sanctuary Hills (FO4 OST)",
+    "desc": "Nhạc hoài niệm đất hoang Sanctuary Hills, Abernathy Farm & Red Rocket",
+    "id": "fo4_sanctuary",
+    "exists": true
+  },
+  "video": null,
+  "cues": [
+    {
+      "file": "assets/ln/cues/lucas_miller_voice.mp3",
+      "kind": "voice",
+      "speaker": "Lucas Miller",
+      "label": "🔊 Giọng Lucas Miller — Thương nhân bán giáp",
+      "quote": "\"If you want to survive out here, you need real armor — best prices north of Bunker Hill.\"",
+      "id": "lucas_miller_voice",
+      "exists": true
+    }
+  ],
+  "excerpt": "Một cành thông khô gãy tách dưới gót ủng Papasha giữa vạt rừng thưa dưới chân Trạm Vệ Tinh Olivia. Cô dừng lại nửa giây như vừa tự mình phạm quy. Đi sau, Cheeta chỉ đảo viên kẹo trong m…",
+  "word_count": 2739,
+  "read_minutes": 11,
+  "has_video": false,
+  "has_holotape": false,
+  "has_voice": true,
+  "cast_keys": [
+    "cheeta",
+    "asteria",
+    "leva",
+    "lenna",
+    "welrod",
+    "nagant",
+    "papasha",
+    "mosin-nagant",
+    "preston",
+    "lucas_miller",
+    "sully_mathis"
+  ],
+  "companions": [
+    {
+      "key": "cheeta",
+      "name": "Cheeta",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_cheeta",
+      "chibi_url": "assets/chibis/gfl2_cheeta.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "asteria",
+      "name": "Asteria",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_asteria",
+      "chibi_url": "assets/chibis/gfl2_asteria.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "leva",
+      "name": "Leva",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_leva",
+      "chibi_url": "assets/chibis/gfl2_leva.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "lenna",
+      "name": "Lenna",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_lenna",
+      "chibi_url": "assets/chibis/doll_lenna.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "welrod",
+      "name": "Welrod",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_welrod",
+      "chibi_url": "assets/chibis/gfl2_welrod.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "nagant",
+      "name": "Nagant",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_nagant",
+      "chibi_url": "assets/chibis/gfl2_nagant.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "papasha",
+      "name": "Papasha",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_papasha",
+      "chibi_url": "assets/chibis/gfl2_papasha.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mosin-nagant",
+      "name": "Mosin-Nagant",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_mosin_nagant",
+      "chibi_url": "assets/chibis/gfl2_mosin_nagant.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "preston",
+      "name": "Preston Garvey",
+      "role": "Dân quân Minutemen",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/preston.webp",
+      "cue_id": "preston_concord",
+      "cue_file": "assets/ln/cues/preston_concord.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "lucas_miller",
+      "name": "Lucas Miller",
+      "role": "Thương nhân bán giáp lưu động tuyến Bunker Hill",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/lucas_miller.webp",
+      "cue_id": "lucas_miller_voice",
+      "cue_file": "assets/ln/cues/lucas_miller_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "sully_mathis",
+      "name": "Sully Mathis",
+      "role": "Thợ tháo nước mỏ đá & đầu nậu phế liệu",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/sully_mathis.webp",
+      "cue_id": "",
+      "cue_file": "",
+      "cue_exists": false,
+      "voice_mode": "terminal_only"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "html": "Một cành thông khô gãy <em>tách</em> dưới gót ủng Papasha giữa vạt rừng thưa dưới chân Trạm Vệ Tinh Olivia. Cô dừng lại nửa giây như vừa tự mình phạm quy. Đi sau, Cheeta chỉ đảo viên kẹo trong miệng, chẳng buồn ngoái nhìn."
+    },
+    {
+      "type": "prose",
+      "html": "Rặng cây thưa dần, mở ra dải đất trống cắt ngang bởi một con đường đất nứt nẻ lẫn lòng suối cạn đầy đá cuội, cách tuyến đường ray rỉ sét phía Đông vài trăm bước. Cả năm cúi thấp băng ngang từng đôi một rồi bắt đầu leo con dốc đất đá dựng đứng phía bên kia."
+    },
+    {
+      "type": "prose",
+      "html": "Con dốc gắt hơn họ tưởng. Lenna bám mỏm đá lấy đà, ngoái xuống nhìn Cheeta đang đeo ba lô đồ nghề nặng trịch:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Que kẹo của cô vẫn còn chứ?&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Còn,&quot; Cheeta nghiến nhẹ qua kẽ răng quanh que kẹo. &quot;Tôi thà bỏ ba lô.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mép dốc mở ra đỉnh vách đồi Tenpines Bluff. Cảnh tượng trước mắt khiến cả năm dừng bước."
+    },
+    {
+      "type": "prose",
+      "html": "Nông trại nhỏ bé phơi trọn lưng giữa gió, mong manh đến đáng ngại: khung xác ngôi nhà gỗ hai tầng đổ nát trơ dầm đen mục như xương sườn con thú chết, kế bên là cái lán tôn rỉ ghép tạm kê hai tấm nệm cũ. Trước lán chỉ có vài luống Tato cằn cỗi, một chiếc bơm nước quay tay han gỉ kẹt cứng cần sắt và đoạn hàng rào gỗ mục gãy toang ngay góc Đông."
+    },
+    {
+      "type": "prose",
+      "html": "Nghe tiếng sỏi lăn, hai người nông dân gầy gò mặc quần áo vải vá chằng chịt vội nấp sau góc lán tôn, chĩa thẳng hai khẩu súng ống nước tự chế rỉ sét ra miệng dốc. Người đàn ông cố ghì chặt nòng súng nhưng ngón tay trên vòng cò hơi run. Người phụ nữ nhắm thẳng vào Leva, mắt không chớp."
+    },
+    {
+      "type": "prose",
+      "html": "Nhưng thứ khiến Leva khẽ nâng bàn tay trái ra hiệu đội giãn đội hình không phải hai khẩu súng ống nước ấy. Là dải khói bếp màu lam đang bốc lên sau góc lán."
+    },
+    {
+      "type": "prose",
+      "html": "Bên đống củi nhỏ, một con bò hai đầu thồ hàng đồ sộ đang nhai cỏ rì rầm, hai cái đầu nghiêng cùng hướng nhưng nhai lệch nhịp. Trên lưng nó chằng kín những hòm giáp kim loại buộc dây chắc nịch. Ngay cạnh đó, hai gã vệ sĩ mặc giáp da vừa thấy bóng người đã nhấc hai khẩu súng săn lên tư thế gác thuần thục."
+    },
+    {
+      "type": "prose",
+      "html": "Một đoàn buôn đang dừng chân. Biến số ngoài kế hoạch."
+    },
+    {
+      "type": "prose",
+      "html": "Leva mở kênh Zener:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đoàn buôn giáp. Giữ đội hình lỏng, khóa Luật Đeo Mặt Nạ.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Papasha đáp trên Zener: &quot;<em>Rõ.</em>&quot; Cô hạ mũi PPSh-41 chúc xuống đất."
+    },
+    {
+      "type": "prose",
+      "html": "Bốn người đứng im. Ở hàng đầu, Welrod bước lên hai bước tách khỏi hàng, hai bàn tay bọc găng buông mở tự nhiên tách hẳn vạt áo măng-tô tối màu. Nụ cười lịch thiệp nở trên môi cô:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Xin lỗi vì đã làm phiền buổi nghỉ chân của quý vị. Chúng tôi là lính đánh thuê đi ngang vùng này, thấy khói bếp nên ghé hỏi đường và kiếm chút việc làm.&quot;"
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Từ sau đống hòm giáp, một gã đàn ông bước ra chậm rãi, hai tay giơ ngang vai theo tác phong kẻ biết rõ mình đang nằm trong tầm ngắm. Áo khoác da sờn vai, chiếc mũ vải cũ sụp một bên mắt, cái miệng dẻo quẹo treo sẵn nụ cười, còn đôi mắt cáo già đảo nhanh qua năm khuôn mặt lạ như đang định giá hàng trên quầy."
+    },
+    {
+      "type": "prose",
+      "html": "Lucas Miller, tay thương nhân bán áo giáp tuyến Bắc, dừng nửa giây rồi nhận ra ngay chiếc áo măng-tô tối màu."
+    },
+    {
+      "type": "cue",
+      "file": "assets/ln/cues/lucas_miller_voice.mp3",
+      "kind": "voice",
+      "speaker": "Lucas Miller",
+      "label": "🔊 Giọng Lucas Miller — Thương nhân bán giáp",
+      "quote": "\"If you want to survive out here, you need real armor — best prices north of Bunker Hill.\"",
+      "id": "lucas_miller_voice",
+      "exists": true
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ồ!&quot; Lucas cười khà khà. &quot;Quý cô Welrod! Đúng là người quen cũ! Hạ súng xuống đi mấy cậu, toàn người tử tế cả đấy!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Hai gã vệ sĩ nghe lệnh phẩy tay liền hạ nòng súng săn xuống ngang đùi. Hai người nông dân cũng hơi chùng vai lùi vào bóng râm góc lán, nhưng tay vẫn chưa rời khỏi hai khẩu súng ống nước."
+    },
+    {
+      "type": "prose",
+      "html": "Lucas bước tới bếp lửa, miệng liến thoắng nhắc lại hai ngày đường Welrod từng đi hộ tống không công cho đoàn buôn dọc tuyến Bắc mà không đòi lấy một nắp chai, rồi nhắc cả lần chạm mặt ngắn ngủi ngoài cổng tường trắng Covenant hôm trước. Gã vẫy tay mời quanh chiếc ấm thiếc đang sôi sục:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ngồi xuống làm hớp nước nóng đỡ gió đã. Mấy cô gái đi cùng này là cộng sự mới của quý cô à?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Welrod giữ nụ cười quý tộc điềm tĩnh, giới thiệu ngắn cả bốn là nhóm lính đánh thuê mới hợp tác chạy việc kiếm nắp chai mạn Bắc, tuyệt nhiên không hé nửa chữ về Starlight, con tàu trên đồi hay lực lượng dân quân."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Gộp nhóm là khôn đấy, đừng đi lẻ tầm này,&quot; Lucas rót nước nóng vào mấy ca thiếc sứt miệng. Giọng gã hạ xuống kiểu tán gẫu nhà buôn, từng chữ nặng như chì. &quot;Tôi vừa vòng từ mạn Nam lên, chạy bán mạng mới thoát. Cô còn nhớ thị trấn tường trắng Covenant hôm trước gặp nhau ngoài cổng không? Sập sạch rồi.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Ngón tay Cheeta cầm que kẹo dừng chưa tới một phần mười giây. Trên mặt Welrod, nét ngạc nhiên hiện lên vừa vặn:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Bức tường bê-tông với dàn ụ súng quanh đó dày đến thế cơ mà?&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Dày mấy cũng chẳng ăn thua với lũ sắt điên,&quot; Lucas chép miệng, vân vê vành mũ vải. &quot;Nguyên bầy robot sơn vàng công nghiệp ủi thẳng vào phá cổng. Lão thị trưởng với gã gác cổng chết sạch. Mấy người dân sống sót bỏ đống tường đổ dạt hết sang hướng Tây, ngay đúng chỗ cái rạp chiếu phim cũ trưa nay vừa bật sóng radio kêu gọi gì đó của đám Minutemen.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Nói tới chữ cuối, khóe mắt sắc lẻm của Lucas liếc ngang mặt Welrod nhanh như cái chớp để dò phản ứng."
+    },
+    {
+      "type": "prose",
+      "html": "Gương mặt Welrod vẫn tĩnh như mặt hồ. Cô nhấp một ngụm nước nóng rồi đặt ca xuống phiến đá, hỏi thản nhiên:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đám dân quân đó nghe nói tan rã lâu rồi mà. Thế ông Miller có định ghé bãi chiếu phim đó buôn bán không?&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Còn tùy đám đó chịu trả bao nhiêu nắp chai,&quot; Lucas cười lớn, rồi hất cằm lên đỉnh đồi phía trên. &quot;Còn nếu các cô đi làm ăn quanh đây thì tránh xa hai hướng kẹp sát vách đồi này ra. Thứ nhất là cái tháp phát sóng radio cũ trên kia. Bọn cướp đóng ở đó mấy bữa nay ồn ào bất thường lắm. Nghe đồn thằng cầm đầu mặc hẳn bộ giáp sắt cơ giới hạng nặng, vác trên vai khẩu phóng đầu đạn nổ cỡ lớn.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Gã xoay tay chỉ xuống thung lũng phía Đông bên dưới vách đá:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hướng Đông kia lại có nguyên một khu tổ hợp thương mại toàn robot đứng im chạy kịch bản bán hàng cũ rích suốt hai trăm năm. Xưa nay chúng chẳng đụng ai nên bà con trên đồi này cứ né xa là yên ổn. Khổ nỗi nãy tôi vừa kể chuyện Covenant bị bầy robot vàng san phẳng xong…&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Lucas liếc sang bóng lán tôn, nơi người phụ nữ nông dân đã tái mét mặt còn người đàn ông nuốt khan hai lần liên tiếp."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;…thì hai chủ nhà ở đây mất hồn, sợ đám máy bên kia sắp đổi tính kéo lên đồi giết sạch.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Giữ tròn vỏ bọc lính đánh thuê thực dụng, Welrod và Leva mua tượng trưng mấy cuộn dây đai gia cố giáp cùng ít đạn phổ thông trả bằng nắp chai. Lucas đon đả mở hòm gỗ trên lưng con bò hai đầu, vừa cân dây đếm đạn vừa thao thao chuyện giá cả thời loạn."
+    },
+    {
+      "type": "prose",
+      "html": "Trong lúc trao hàng, ánh mắt cáo già của gã lướt qua đội hình năm người và nán lại lâu hơn bình thường nửa giây."
+    },
+    {
+      "type": "prose",
+      "html": "Nó dừng trên báng gỗ bóng sạch cùng hộp băng trống không một vết rỉ của khẩu PPSh-41 trên tay Papasha. Rồi trượt sang dáng súng vuông vức lạ mắt của khẩu MP7 trước ngực Cheeta. Cuối cùng là sự đồng bộ lạnh lùng không thừa một cử động giữa hai chị em Leva và Lenna, đứng cạnh nhau chuẩn xác như hai nửa của một cái cân."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ nửa giây. Rồi ánh nhìn ấy biến mất như chưa từng tồn tại."
+    },
+    {
+      "type": "prose",
+      "html": "Lucas không hỏi thêm lời nào. Gã cười khà khà gom nắp chai bỏ túi, đóng sập nắp hòm gỗ kêu <em>cộp</em>, vỗ hai cái vào hông con Ol&#x27; Girl rồi dẫn hai vệ sĩ lững thững rời vách đồi xuôi tuyến Đông Nam. Tiếng lục lạc sắt của con bò hai đầu kêu <em>leng keng</em> nhỏ dần sau rặng thông khô."
+    },
+    {
+      "type": "prose",
+      "html": "Đợi bóng đoàn buôn khuất hẳn sau dốc, Leva mới lên tiếng trên kênh Zener:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Gã đó soi súng kỹ quá mức một con buôn.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Lenna đáp trên Zener, giọng lạnh hẳn đi: &quot;<em>Đoạn nhắc Covenant với sóng radio rạp chiếu phim rõ là ném đá dò đường.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Welrod chốt ngắn trên kênh chung: &quot;<em>Ghi lại báo về sau. Giờ lo hai người sau góc lán trước.</em>&quot;"
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Đoàn buôn vừa khuất, hai người nông dân mới rụt rè bước khỏi bóng lán tôn. Hai khẩu súng ống nước đã chúc xuống đất nhưng họ vẫn nắm chặt như hai chiếc nạng."
+    },
+    {
+      "type": "prose",
+      "html": "Người đàn ông ngập ngừng thừa nhận: trưa nay chiếc đài vỏ sắt cũ rè rè trong lán có bắt được giọng chiêu mộ của Preston Garvey từ bãi chiếu phim phía Tây Nam. Nhưng giữa đất hoang đầy kẻ lừa đảo, đến tiếng nói trên radio cũng có thể là mồi nhử thu tô. Họ già rồi, chẳng dám đặt cược mạng mình vào cái loa rè."
+    },
+    {
+      "type": "prose",
+      "html": "Leva không nói đạo lý. Cô vỗ nhẹ lên túi áo ngực nơi cất cuộn băng từ màu xám, đặt thẳng sự thật lên bàn:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Dưới mỏ đá ngập nước phía Tây trưa nay có một tên trùm cướp tên Sully Mathis đang tiền trạm. Trong nhật ký của hắn, chỗ này là mục tiêu đánh úp đầu tiên.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Người phụ nữ nấc khẽ. Người đàn ông nghiến chặt quai hàm."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chúng tôi vừa phá hỏng máy bơm đuổi hắn chạy ngược lên hướng Bắc rồi,&quot; Leva nói tiếp. &quot;Nhưng sớm muộn hắn cũng dạt sang đám cướp quanh tháp radio gom quân quay lại.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Hai vợ chồng tái mặt: cướp ở phía Bắc, cướp dưới mỏ đá, máy móc ở phía Đông."
+    },
+    {
+      "type": "prose",
+      "html": "Lúc ấy Welrod mới bước lên nửa bước, đặt điều kiện liên minh Minutemen rành mạch như một bản giao kèo. Mạng lưới Starlight không thu thuế cướp bóc mà cấp tuyến tuần tra bảo vệ chung. Đổi lại, Tenpines Bluff làm tai mắt cảnh giới sườn Đông Bắc và trao đổi nông sản công bằng khi vào mùa."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Không bắt buộc,&quot; giọng cô mềm mà chắc. &quot;Chỉ là một lời đề nghị. Quý vị có toàn quyền từ chối.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Hai người nông dân nhìn nhau, ánh mắt còn đầy ngần ngừ."
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta và Papasha chẳng đợi ai thuyết phục thêm. Hai cô xắn tay áo, rút cờ-lê, kìm và cuộn dây thép từ ba lô ra bắt tay làm việc ngay trước mắt chủ nhà."
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta tháo tung phần đầu chiếc bơm nước quay tay han gỉ, đánh sạch cặn vôi bằng bàn chải thép, cắt miếng cao su dự phòng thay lớp gioăng đã mục rồi siết lại từng con bu-lông. Hai nhịp kéo thử đầu tiên, dòng nước mát trong vắt vọt ra <em>ào ào</em> xối đầy chậu thiếc. Người phụ nữ mở tròn mắt đưa hai tay ra hứng như chưa từng thấy nước sạch suốt nhiều tuần."
+    },
+    {
+      "type": "prose",
+      "html": "Bên rìa Đông, Papasha vác mấy tấm ván gỗ lành nhất từ xác nhà đổ, đóng đinh <em>cộp cộp</em> rồi xoắn dây thép chằng cố định đoạn hàng rào gãy toang. Cứ vài nhát búa cô lại lùi ra một bước, nheo mắt kiểm tra độ thẳng như sắp mang đi nghiệm thu."
+    },
+    {
+      "type": "prose",
+      "html": "Trong lán tôn, Lenna ngồi xổm trước chiếc đài vỏ sắt cũ, tuốt sạch đầu mối đồng ô-xy hóa rồi nối đoạn dây ăng-ten kéo vắt lên mép tôn mái. Tiếng rè đặc quánh dịu hẳn rồi tan biến, trả lại chất giọng trầm ấm của Preston Garvey đang phát lặp đều đặn:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;…hãy đi về phía ánh đèn trên tấm màn chiếu xanh. Minutemen đã trở lại.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Khoảng sân lặng đi. Người đàn ông đứng sững bên khung cửa lán nghe trọn câu ấy thêm một lần nữa, rồi từ từ đặt khẩu súng ống nước dựa vào vách tôn."
+    },
+    {
+      "type": "prose",
+      "html": "Ông ngập ngừng hỏi liệu năm người có thể giúp dẹp ổ cướp quanh tháp radio phía trên hay kiểm tra khu robot phía Đông không."
+    },
+    {
+      "type": "prose",
+      "html": "Trên kênh Zener, Leva chốt nhanh: &quot;<em>Không có Mosin-Nagant hay Asteria, cũng không có đồ xuyên giáp. Lên đồi trống đấu tay đôi với tên mặc giáp cơ giới ôm đầu đạn nổ là tự sát. Ghi tọa độ báo về Starlight cử tổ bắn tỉa dọn sau.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Lenna chen vào trên Zener, giọng tinh nghịch trở lại: &quot;<em>Chỗ toàn robot dưới thung lũng kia mới là kho đồ tụi mình cần mà chị.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta lầm bầm trên kênh chung, tay vẫn vặn nốt con ốc cuối của chiếc bơm: &quot;<em>Khỏi bàn. Đi chỗ có hàng.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Welrod gật nhẹ, quay sang hai vợ chồng nông dân:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ổ cướp giáp nặng trên tháp phát sóng cần đội bắn tỉa chuyên biệt để tránh thương vong, chúng tôi sẽ báo về trung tâm điều người xử lý. Còn ngay chiều nay, cả năm chúng tôi sẽ sang khu tổ hợp thương mại phía Đông xem thực hư đám máy móc.&quot; Cô ngừng một thoáng. &quot;Chúng tôi không hứa bình yên. Chúng tôi chỉ hứa sẽ đi nhìn tận mắt.&quot;"
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Nhìn dòng nước mát đầy chậu thiếc, đoạn hàng rào gỗ mới chằng kín gió và nghe giọng Preston Garvey vang rõ từ chiếc đài trong lán, hai vợ chồng trao nhau ánh nhìn dài rồi gật đầu đồng ý gia nhập mạng lưới Minutemen."
+    },
+    {
+      "type": "prose",
+      "html": "Không ai nói lời cảm ơn dài dòng. Người phụ nữ quay mặt đi thật nhanh, đưa mu bàn tay quệt ngang khóe mắt."
+    },
+    {
+      "type": "prose",
+      "html": "Họ ra vườn nhổ đầy túi củ Tato tươi còn bám đất đỏ biếu năm người làm lộ phí, củ nào củ nấy sần sùi nhưng nặng tay. Papasha đón lấy bằng hai tay, nâng niu xếp vào ngăn trên cùng ba lô như nhận huân chương. Cheeta đứng bên cạnh đảo que kẹo qua má kia, chẳng nói câu nào."
+    },
+    {
+      "type": "prose",
+      "html": "Người đàn ông dẫn cả đội ra sát mép vách đồi phía Đông. Bên dưới trải rộng thung lũng rừng thông khô đỏ nhạt trong nắng quá giữa chiều. Ông chỉ xuống lối mòn đất đỏ cắt xuyên lòng thung lũng, lối tắt nhanh nhất xuống khu tổ hợp thương mại bên bờ hồ."
+    },
+    {
+      "type": "prose",
+      "html": "Trước lúc họ xuống dốc, giọng ông hạ thấp hẳn:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đi lối này sẽ sượt ngang khe núi có xác một chiếc máy bay lớn rơi gãy đôi hồi chiến tranh. Các cô nhớ men thật sát sườn Bắc khe xác máy bay. Đừng mon men lại gần nhịp cầu vượt cao tốc gãy nằm chếch phía Nam.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Trên cầu vượt có gì bất thường sao, thưa ông?&quot; Welrod hỏi rất nhẹ."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tôi chẳng biết là ai, nhưng chắc chắn không phải đám cướp bình thường,&quot; ông nuốt khan, khẽ rùng mình. &quot;Chục năm nay cầu vượt gãy đó chết lặng. Vậy mà mấy hôm nay, cánh quạt máy phát cỡ lớn trên đỉnh nhịp cầu bỗng quay đều ù ù, chẳng rõ ai đã lên sửa điện. Đêm xuống từ đây nhìn sang thỉnh thoảng còn thấy hắt những quầng sáng trắng xanh lạ lắm.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Leva và Welrod liếc nhau. Thêm một biến số vũ trang chưa rõ danh tính đang án ngữ ngay sát con đường họ sắp đi."
+    },
+    {
+      "type": "prose",
+      "html": "Nắng ngả vàng gắt phủ lên những ngọn thông khô. Chào hai người nông dân Tenpines Bluff xong, năm bóng người quay lưng, bắt đầu trượt xuống con dốc đất đỏ dẫn vào thung lũng xác máy bay."
+    }
+  ]
+}

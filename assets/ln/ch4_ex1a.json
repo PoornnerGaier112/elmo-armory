@@ -1,1 +1,607 @@
-{"id":"ch4_ex1a","chapter_num":4,"chapter_code":"VIỄN CHINH EX-1 · CHƯƠNG 4","chapter_title":"🧭 Mũi Đông Bắc (EX-1 · Đội 404 & POL-03)","code":"Hồi EX-1A","title":"Lòng Hồ Bốn Triệu Lít, Cây Búa Tạ Bên Máy Bơm & Cuộn Băng Phía Đông","is_side_ops":false,"is_ex_branch":true,"ex_branch":"ex1","ex_branch_code":"EX-1","ex_branch_label":"🧭 Mũi Đông Bắc (EX-1 · Đội 404 & POL-03)","unlock_after":"ch4_04d","location":"Mỏ Đá Thicket Excavations · Trạm Bơm","map_node":"thicket_excavations","accent":"#06b6d4","scene":{"file":"assets/ln/scenes/ch4_ex/ex1_thicket_excavations.webp","label":"Mỏ Đá Ngập Nước Thicket Excavations","desc":"Lòng hồ đá bốn triệu lít phía Đông Starlight cùng trạm bơm của Sully Mathis (Hồi EX-1A)","gradient":"linear-gradient(135deg, #0d232b 0%, #165568 50%, #071217 100%)","accent":"#06b6d4","id":"ex1_thicket_excavations","exists":true},"bgm":{"file":"assets/ln/bgm/fo4_wasteland_explore.mp3","label":"The Commonwealth — Tuần Tra Đất Hoang (FO4 OST)","desc":"Nhạc tuần tra khám phá Commonwealth: Red Rocket, Robotics Disposal, Drumlin, Starlight","id":"fo4_wasteland_explore","exists":true},"video":null,"cues":[],"excerpt":"Tiếng ống xả trầm đục của chiếc Speed Star xa dần về phương Nam, kéo theo vệt bụi khô bay ngược phía cổng xe buýt vàng Lối 1 của Starlight Drive-In. Bên triền đồi đỏ phía Tây Nam, bóng…","word_count":3157,"read_minutes":13,"has_video":false,"has_holotape":false,"has_voice":false,"cast_keys":["groza","suomi","cheeta","leva","lenna","welrod","lind","nagant","papasha","mosin-nagant","preston","sturges","ada","sully_mathis"],"companions":[{"key":"groza","name":"Groza","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_groza","chibi_url":"assets/chibis/gfl2_groza.webp","cue_id":""},{"key":"suomi","name":"Suomi","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_suomi","chibi_url":"assets/chibis/gfl2_suomi.webp","cue_id":""},{"key":"cheeta","name":"Cheeta","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_cheeta","chibi_url":"assets/chibis/gfl2_cheeta.webp","cue_id":""},{"key":"leva","name":"Leva","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_leva","chibi_url":"assets/chibis/gfl2_leva.webp","cue_id":""},{"key":"lenna","name":"Lenna","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_lenna","chibi_url":"assets/chibis/doll_lenna.webp","cue_id":""},{"key":"welrod","name":"Welrod","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_welrod","chibi_url":"assets/chibis/gfl2_welrod.webp","cue_id":""},{"key":"lind","name":"Lind","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_lind","chibi_url":"assets/chibis/gfl2_lind.webp","cue_id":""},{"key":"nagant","name":"Nagant","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_nagant","chibi_url":"assets/chibis/gfl2_nagant.webp","cue_id":""},{"key":"papasha","name":"Papasha","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_papasha","chibi_url":"assets/chibis/gfl2_papasha.webp","cue_id":""},{"key":"mosin-nagant","name":"Mosin-Nagant","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_mosin_nagant","chibi_url":"assets/chibis/gfl2_mosin_nagant.webp","cue_id":""},{"key":"preston","name":"Preston Garvey","role":"Dân quân Minutemen","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/preston.webp","cue_id":"preston_concord","cue_file":"assets/ln/cues/preston_concord.mp3","cue_exists":true},{"key":"sturges","name":"Sturges","role":"Kỹ sư & Thợ máy dân dụng","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/sturges.jpg","cue_id":"sturges_greet","cue_file":"assets/ln/cues/sturges_greet.mp3","cue_exists":true},{"key":"ada","name":"Ada","role":"Chiến binh Automatron sống sót đoàn buôn Jackson","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/ada.webp","cue_id":"ada_voice","cue_file":"assets/sfx/robots/ada_1.mp3","cue_exists":true},{"key":"sully_mathis","name":"Sully Mathis","role":"Thợ tháo nước mỏ đá & đầu nậu phế liệu","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/sully_mathis.webp","cue_id":"","cue_file":"","cue_exists":false}],"blocks":[{"type":"prose","html":"Tiếng ống xả trầm đục của chiếc Speed Star xa dần về phương Nam, kéo theo vệt bụi khô bay ngược phía cổng xe buýt vàng Lối 1 của Starlight Drive-In. Bên triền đồi đỏ phía Tây Nam, bóng Preston Garvey cùng Sturges vừa khuất hẳn. Ba cánh quân đã tản về ba ngả."},{"type":"prose","html":"Năm bóng người cắt qua cổng, đi ngược lên dải đồi cỏ cháy phía Bắc. Họ giữ thị trấn Concord chếch bên trái để tránh tầm mắt từ các mái nhà, đồng thời vòng xa tuyến đường ray Bedford Station bên phải nơi đám xác sống hay lảng vảng quanh mấy toa tàu trật bánh."},{"type":"prose","html":"Không còn lưới quang học xanh lục của Bàn Đỏ. Không có Chỉ huy đi kèm. Rời vòng tường tôn rỉ, mọi thứ trước mặt chỉ trông cậy vào súng đạn, tay nghề cơ khí thật và cái đầu tỉnh táo của chính năm người."},{"type":"prose","html":"Đây là chuyến công tác đầu tiên Papasha đi lẻ cùng Leva, Lenna, Welrod và Cheeta mà không có Mosin-Nagant hay Tiền bối Nagant bên cạnh. Độ vênh giữa hai nếp làm việc lộ ngay từ dặm đầu. Papasha giữ nhịp bước đều tăm tắp như tuần tra khu phố, tay đặt chuẩn trên khẩu PPSh-41, cứ vài trăm bước lại báo cáo theo nếp Sở An Ninh:"},{"type":"dialogue_p","html":"&quot;Trục tiến quân thoáng, không phát hiện nhân khẩu. Địa hình thấp, nguy cơ phục kích thấp.&quot;"},{"type":"dialogue_p","html":"&quot;Cảm ơn cô,&quot; Leva đáp lười biếng, vắt khẩu UMP45 giảm thanh lên vai. &quot;Tôi sẽ ghi vào sổ đời mình.&quot;"},{"type":"dialogue_p","html":"&quot;Chị Leva làm gì có sổ,&quot; Lenna cười, giọng cao lên cuối câu. &quot;Chị chỉ có sổ nợ thôi.&quot;"},{"type":"dialogue_p","html":"&quot;Nợ cũng là một loại sổ.&quot;"},{"type":"prose","html":"Leva nhếch môi dưới vết sẹo mảnh dọc mí mắt trái. Đêm qua cô phải đứng cạnh Suomi căn từng khung nhà gỗ dưới Starlight, canh lúc Preston quay lưng thì chỉnh lại cho khít từng phân. Sáng nay Chỉ huy vừa giao việc ấy lại cho Lind và Groza. Giờ mỗi bước ủng trên triền cỏ khô đều nhẹ hẳn."},{"type":"dialogue_p","html":"&quot;Cuối cùng cũng thoát kiếp cai thợ xây nửa đêm,&quot; cô nói với khoảng trời xám."},{"type":"prose","html":"Đi giữa đội hình, Cheeta ngậm lệch que kẹo cam, gõ nhịp lên thân MP7. Cô điểm lại ba điểm đến đã khóa: mỏ đá ngập nước ngay trước mặt, vách đồi Tenpines nối liên minh với dân nông trại, và chặng cuối là tổ hợp thương mại General Atomics. Ở đó có thể tìm được tụ điện siêu sạch đánh thức Ada cùng thép tấm dày cho dự án khung giáp trên tàu Elmo."},{"type":"dialogue_p","html":"&quot;Một chỗ có nước, một chỗ có người, một chỗ có hàng,&quot; Cheeta lầm bầm. &quot;Không chỗ nào nổ tung thì hôm nay coi như lời.&quot;"},{"type":"dialogue_p","html":"&quot;Nếu không chỗ nào nổ tung,&quot; Papasha đáp, &quot;tôi sẽ viết biên bản khen thưởng.&quot;"},{"type":"prose","html":"Đi sườn phải, Welrod sải bước êm trong chiếc áo măng-tô tối màu. Tới chân triền đá vôi thoải, cô mới cất giọng mềm mà sắc:"},{"type":"dialogue_p","html":"&quot;Nhắc nhỏ trước khi nhìn xuống dưới. Gặp ai ngoài kia, cả năm người đều là lính đánh thuê con người, không thêm không bớt. Chuyện con tàu trên đồi hay máy móc cất kín hết vào kênh Zener. Luật Đeo Mặt Nạ giữ nguyên.&quot;"},{"type":"dialogue_p","html":"&quot;Rõ,&quot; Papasha đáp."},{"type":"prose","html":"Họ lên hết đỉnh triền đá. Gió thổi ngược vào mặt mang theo mùi nước ẩm lạnh, đá vôi và sắt rỉ. Lọt thỏm giữa vùng đồi dưới chân là một miệng hố khai thác khổng lồ."},{"type":"divider","html":""},{"type":"prose","html":"Thicket Excavations trải rộng bên dưới như một vết sẹo sâu khoét vào lòng đất."},{"type":"prose","html":"Mỏ đá cẩm thạch lộ thiên thời tiền chiến rộng hàng trăm thước, nhưng hai thế kỷ bỏ hoang khiến nước mưa và mạch ngầm nhấn chìm thành một lòng hồ xanh đục tối om. Quanh vành trên, những bậc thềm đá cẩm thạch cắt tầng phơi khô trắng xám dưới nắng trưa rồi chìm dần xuống đáy nước lạnh."},{"type":"prose","html":"Năm người nằm rạp sau gờ đá phía Tây Nam quan sát. Quanh miệng hố rải rác mấy cần cẩu han gỉ bất động như những ngón tay chết. Bờ Nam và bờ Đông kê vài toa rơ-moóc kim loại của công nhân mỏ cũ. Sát mép nước bờ Nam là bến gỗ tạm đặt cụm máy bơm xả nước công nghiệp cỡ lớn nối ống sắt chìm xuống hồ. Dựa sát thân máy có một cây búa tạ sắt nặng trịch. Trên mặt hồ xanh đục, ba cụm bọt khí trắng sủi đều ở ba vị trí tách biệt."},{"type":"prose","html":"Leva đưa ống nhòm quét vòng ngoài. Vượt rặng cây khô bên kia mỏ, nổi bật trên nền trời nhạt là bóng chiếc chảo radar quân sự bị gãy một bên trụ chống, đổ nghiêng của Trạm Vệ Tinh Olivia, nơi phe ta từng dọn sạch ổ cướp từ những ngày đầu."},{"type":"dialogue_p","html":"&quot;Mốc radar phía trên vẫn im,&quot; Welrod khẽ nói. &quot;Tenpines nằm lệch hẳn sang sườn Đông của trục này.&quot;"},{"type":"prose","html":"Cheeta không nhìn chiếc chảo. Núp sau mấy khối đá bờ Tây Nam, cô tụt xuống mép nước, nhúng đầu dò đo độ dẫn và phóng xạ rồi bò lên sau vài giây."},{"type":"dialogue_p","html":"&quot;Nước ngọt, độ nhiễm xạ thấp bằng một phần tư nước sông bẩn,&quot; Cheeta báo, đảo viên kẹo trong miệng. &quot;Lọc qua màng công nghiệp là uống được. Ước chừng bốn triệu lít.&quot;"},{"type":"dialogue_p","html":"&quot;Bốn triệu,&quot; Lenna nhắc lại, mắt sáng lên."},{"type":"dialogue_p","html":"&quot;Vũng nước giữa sân Starlight nông lắm,&quot; Cheeta gõ nhẹ mặt đá. &quot;Giờ mới chục mạng nên máy lọc chạy dư, chứ Đài Chiêu Mộ của Preston vừa lên sóng, ít nữa dân tị nạn kéo về là cạn đáy ngay.&quot;"},{"type":"prose","html":"Papasha nhìn lòng hồ sâu rồi đảo mắt qua các bậc thềm đá cẩm thạch lộ thiên quanh vành trên:"},{"type":"dialogue_p","html":"&quot;Xả bốn triệu lít nước ngọt xuống đất khô để vét sắt vụn là phá của. Giữ nguyên mực nước sẽ biến chỗ này thành hồ dự trữ chiến lược cho cả vùng Bắc, còn đá xây tường cứ khai thác dần từ vành khô phía trên.&quot;"},{"type":"dialogue_p","html":"&quot;Mười tay nhặt phế liệu cả đời cũng không nghĩ tới chuyện đó đâu,&quot; Leva nhận xét, chẳng rõ khen hay mỉa."},{"type":"dialogue_p","html":"&quot;Đó là quy tắc hậu cần cơ bản thôi,&quot; Papasha đáp."},{"type":"prose","html":"Cả năm cùng nhìn xuống bến gỗ bờ Nam."},{"type":"prose","html":"Một gã đàn ông mặc đồ đất hoang lấm lem đi qua đi lại cạnh máy bơm, ủng gõ lộp cộp trên ván gỗ, thỉnh thoảng ngoái nhìn mặt nước. Vai hắn gồng cứng, tay phải chốc chốc lại đưa về bao súng bên hông rồi rút về."},{"type":"prose","html":"Leva lia ống nhòm sang toa rơ-moóc kim loại khóa kín bên bờ Đông, nơi có sợi dây cáp mảnh kéo từ bình ắc-quy ngoài vách luồn qua khe cửa. Cô mở kênh Zener:"},{"type":"dialogue_p","html":"&quot;Dáng đứng với tay đặt gần bao súng kia không giống thợ mỏ. Welrod xuống bến hỏi chuyện câu giờ. Cheeta với Papasha soi máy bơm và dò bờ Nam. Lenna theo tôi vòng sang toa rơ-moóc phía Đông.&quot;"},{"type":"prose","html":"Welrod đáp trên kênh Zener, thản nhiên như nhận lời mời trà chiều: &quot;<em>Tôi sẽ hỏi thật nhã nhặn.</em>&quot;"},{"type":"prose","html":"Lenna cười trên kênh chung: &quot;<em>Em khoái nhất mấy lúc chị Welrod nhã nhặn đấy.</em>&quot;"},{"type":"prose","html":"Không một tiếng sỏi lăn, hai chị em 404 biến mất sau mỏm đá vòng sang bờ Đông. Mười giây sau, Welrod vuốt cổ áo măng-tô, thong thả dẫn Cheeta và Papasha xuống dốc đất ra bến gỗ bờ Nam."},{"type":"divider","html":""},{"type":"prose","html":"Tiếng ủng trên sỏi làm gã đàn ông bên máy bơm giật mình xoay phắt lại. Tay hắn theo bản năng giật về thắt lưng, nhưng vừa thấy ba khẩu súng sạch bóng khác hẳn đồ ống nước chắp vá của đám cướp vặt, cả người hắn cứng đờ một giây."},{"type":"prose","html":"Vẻ phòng bị biến mất trong chớp mắt, thay bằng nụ cười niềm nở hơi quá đà. Hắn giơ hai tay trống ngang ngực:"},{"type":"dialogue_p","html":"&quot;Chà, chào các vị! Sully Mathis, dân nhặt phế liệu. Hiếm khi thấy toán lính đánh thuê nào đi ngang góc này mà súng ống sáng sủa thế. Các vị đến đúng lúc lắm!&quot;"},{"type":"prose","html":"Welrod dừng ở khoảng cách an toàn, treo sẵn nụ cười nhã nhặn. Cheeta và Papasha đứng lùi phía sau, đồ nghề lủng lẳng bên hông đúng dáng những tay đánh thuê kiếm nắp chai."},{"type":"dialogue_p","html":"&quot;Chào ông Mathis,&quot; Welrod nói, giọng mềm như nhung. &quot;Bọn tôi nhận việc quanh mạn Bắc kiếm ít nắp chai. Thấy ông loay hoay mãi bên máy bơm, có việc gì cần thuê người không?&quot;"},{"type":"prose","html":"Mắt Sully sáng lên khi nghe tới nắp chai. Giọng khàn như uống bụi, hắn chỉ ra lòng hồ xanh đục:"},{"type":"dialogue_p","html":"&quot;Đúng lúc quá! Đáy mỏ ngập này toàn máy móc tiền chiến với thép tốt. Tôi tốn cả tuần chỉnh máy bơm định rút cạn đáy xuống hốt mẻ lớn, khổ nỗi ống hút dưới sâu rò khí quá, không lên áp suất.&quot;"},{"type":"prose","html":"Hắn chỉ ba cụm bọt khí sủi đều trên mặt nước:"},{"type":"dialogue_p","html":"&quot;Thấy ba chỗ sủi bọt kia không? Ngay dưới đó là ba chiếc van vàng dọc thân ống. Ai lặn xuống xoay đóng chặt cả ba van là máy kéo nước chạy phăng phăng. Mấy cô giúp tôi, tôi trả nắp chai hậu hĩnh. Rút xong nước có đồ ngon dưới đáy mình chia phần luôn.&quot;"},{"type":"dialogue_p","html":"&quot;Ba chiếc van vàng,&quot; Welrod lặp lại từ tốn. &quot;Dưới ba cụm bọt khí.&quot;"},{"type":"dialogue_p","html":"&quot;Đúng thế, đúng thế!&quot;"},{"type":"prose","html":"Welrod giữ nụ cười lịch thiệp. Mắt cô lướt từ đôi ủng khô cong phủ bụi của Sully xuống cây búa tạ cán gỗ đầu sắt đen dựng sát máy bơm, hai mặt búa còn hằn vết va đập mới."},{"type":"dialogue_p","html":"&quot;Thưa ông Mathis, tôi có thắc mắc nhỏ,&quot; cô nghiêng đầu, đảo mắt từ cây búa lên mặt hắn. &quot;Ông muốn rút cạn cái mỏ sâu thế này, mà trên người không đồ lặn hay bình dưỡng khí, ủng chưa dính giọt nước nào. Ngược lại, bên chân ông dựng sừng sững một cây búa tạ sắt rất nặng. Búa tạ không giúp ai thở dưới nước.&quot;"},{"type":"prose","html":"Nụ cười trên mặt Sully tắt nửa giây. Hắn cười gượng xoa gáy, giải thích mình bơi kém, còn cây búa để gõ khớp ống rỉ kẹt ngoài bờ cho nhả ren."},{"type":"dialogue_p","html":"&quot;Ra vậy,&quot; Welrod hạ giọng nhẹ bẫng. &quot;Và những lần ông gõ vào đường ống?&quot;"},{"type":"prose","html":"Sully liếc vội mặt nước rồi nuốt khan:"},{"type":"dialogue_p","html":"&quot;Ờ… có mấy tiếng lục cục. Kiểu tiếng cào nặng nề vọng lên mỗi lần tôi đập vào ống. Chắc chỉ là nước dội trong ống cũ thôi!&quot; Hắn vung tay cười xòa, cố kéo câu chuyện đi chỗ khác. &quot;Chứ vùng này dạo này yên ắng lắm. Tôi mới dám mò xuống cắm chốt ở đây vì nghe đồn cả ổ cướp dữ tợn ở cái trạm có chảo radar gãy trên kia vừa bị ai quét sạch không còn một mống. Trống trải thế này, dễ làm ăn lắm.&quot;"},{"type":"prose","html":"Welrod chớp mắt đúng một lần, cất giữ mảnh tình báo vừa rơi vào tay."},{"type":"dialogue_p","html":"&quot;Thật là tin đáng mừng,&quot; cô đáp nhã nhặn. &quot;Đối với ông.&quot;"},{"type":"prose","html":"Trong lúc Welrod giữ chân Sully bằng chuyện thù lao, Papasha bước sát mép ván gỗ ẩm mục, cúi soi thân máy bơm rồi nhìn xuống làn nước đục quanh cụm bọt khí gần nhất."},{"type":"prose","html":"Gió trưa lặng xuống giữa lòng mỏ sâu."},{"type":"prose","html":"Papasha nghe nước gợn ngược gió, rồi một tiếng cạo khô đục, như lớp mai cứng khổng lồ vừa cọ vào thân ống sắt dưới sâu."},{"type":"prose","html":"Sống lưng cô căng lại. Không làm xáo động mặt nước, cô lùi nửa bước, mắt dõi theo đáy hồ tới khi tiếng cạo tan hẳn rồi nhắn trên kênh Zener:"},{"type":"dialogue_p","html":"&quot;Dưới đáy hồ có sinh vật săn mồi cỡ lớn mang vỏ cứng bám quanh đường ống. Tránh gây rung động mạnh lên mặt nước.&quot;"},{"type":"prose","html":"Cách đó vài chục bước về bờ Nam, Cheeta diễn tròn vai thợ máy khảo sát mặt bằng. Nhai nốt mẩu kẹo kêu <em>rộp</em>, cô đẩy hé cửa toa rơ-moóc bờ Nam. Ngoài mấy tấm ván gãy, lăn lóc trên sàn rỉ là cuốn tạp chí tiền chiến cũ mèm in kín họa tiết hình xăm gai góc. Cô nhặt bằng hai ngón tay, lật hai trang ố vàng rồi chép miệng:"},{"type":"dialogue_p","html":"&quot;Mực tàu trộn đầu lâu với hoa hồng… gu thẩm mỹ của mấy ông thời cổ đại đúng là hết thuốc chữa.&quot;"},{"type":"prose","html":"Cô ném trả cuốn tạp chí lên kệ nghe <em>bộp</em>, phủi tay quay lại bến gỗ."},{"type":"divider","html":""},{"type":"prose","html":"Lợi dụng bóng che các bậc đá và cần cẩu gỉ, Leva cùng Lenna áp sát toa rơ-moóc kim loại bờ Đông không gây tiếng động."},{"type":"prose","html":"Ổ khóa cửa sắt hoen rỉ chỉ cầm chân Leva mấy giây. Hai ngón tay mảnh xoay thanh kẹp thép trong lõi khóa kêu <em>tách</em>, rồi đẩy hé cửa vừa đủ lách vào."},{"type":"prose","html":"Bên trong khác hẳn vẻ nghèo nàn Sully diễn ngoài bến gỗ. Dọc vách xếp hai hòm gỗ đựng đạn dược mở hé, mấy gói băng gạc cùng thuốc cầm máu trên kệ sắt, vài chai rượu rỗng dưới gầm bàn. Góc phòng, nối dây ra bình ắc-quy ngoài vách, là chiếc máy tính đầu cuối cũ nhấp nháy đèn nguồn. Cắm nguyên trong khe đọc bên hông là một cuộn băng từ màu xám."},{"type":"prose","html":"Lenna ngồi xuống chiếc ghế gãy chân, bấm nút đánh thức máy. Màn hình xanh lục chập chờn tắt phụt hai lần vì đầu kẹp ắc-quy lỏng. Cô chui gầm bàn lắc chặt mối nối đồng, rồi mất gần nửa phút thử tới lượt mật khẩu thứ ba—một chuỗi ký tự thô tục quen thuộc của lũ cướp—thì màn hình mới mở được thư mục nhật ký trên cuộn băng."},{"type":"prose","html":"Nụ cười trên môi Lenna tắt hẳn. Leva chống tay lên lưng ghế, cúi nhìn qua vai em gái."},{"type":"prose","html":"Mấy mẩu ghi chép ngắn ngủi hiện lên bằng thứ chữ cụt lủn, sai chính tả tùm lum của kẻ quen cầm súng hơn cầm bút:"},{"type":"dialogue_p","html":"&quot;Ngắm đc cái hố đá này quá thơm. Gần đường bọn buôn đi qua, mà tụi điên mạn Nam không mò tới đc.&quot;"},{"type":"dialogue_p","html":"&quot;Đập búa vô ống 2 bữa rồi. Dưới nước có tiếng cào rít nghe lạnh gáy vl. Đéo ngu thò chân xuống. Kiếm đại thằng lính mới hoặc dụ mấy đứa vãng lai ngu ngơ nào ngang qua lặn thế mạng.&quot;"},{"type":"dialogue_p","html":"&quot;Rút cạn hố kéo anh em về đóng chốt. Mở hàng bằng mấy đứa trồng khoai trên vách đồi phía Đông Bắc trước, rồi chặn đường buôn dưới Nam.&quot;"},{"type":"dialogue_p","html":"&quot;Đạn với thuốc hụt quá. Nhớ kiểm lại đống ắc-quy kẻo máy chết.&quot;"},{"type":"dialogue_p","html":"&quot;Vãng lai ngu ngơ,&quot; Lenna lẩm bẩm, gõ ngón tay lên mép bàn. &quot;Hắn gọi tụi mình thế đấy.&quot;"},{"type":"prose","html":"Leva nhếch môi dưới vết sẹo mảnh, rút phăng cuộn băng từ khỏi khe đọc làm tang chứng, kẹp giữa hai ngón tay như vừa lật lá bài."},{"type":"dialogue_p","html":"&quot;Đủ rồi,&quot; cô nói khẽ."},{"type":"prose","html":"Lenna kiểm nhanh hòm đạn với túi thuốc, gật đầu xác nhận hàng sạch rồi cả hai lách khỏi toa, khép cửa sắt sau lưng kêu <em>tách</em>."},{"type":"prose","html":"Ra tới bóng cần cẩu gỉ, Leva mở kênh Zener sang bờ Nam:"},{"type":"dialogue_p","html":"&quot;Cướp tiền trạm. Định dụ người lặn thế mạng rồi kéo băng về chiếm mỏ đánh vách đồi phía trên. Tôi giữ tang chứng rồi. Kết thúc đi, Welrod.&quot;"},{"type":"divider","html":""},{"type":"prose","html":"Nhận tin trên Zener, vẻ ấm áp trên mặt Welrod tắt lịm."},{"type":"prose","html":"Tay phải cô thả lỏng sát vạt áo măng-tô nơi cài khẩu súng lục giảm thanh. Nụ cười nhã nhặn biến mất. Cô nhìn thẳng vào mắt Sully, giọng hạ thấp và nhẹ như đang hỏi giờ:"},{"type":"dialogue_p","html":"&quot;Mượn tay người lạ lặn xuống đóng van, rút cạn hồ rồi kéo băng về đóng ổ chặn đường buôn phía Nam. Ông Mathis định gọi bao nhiêu anh em về đây?&quot;"},{"type":"prose","html":"Đúng tích tắc Sully cứng họng chưa kịp chối, từ góc khuất bờ Đông, Leva thong thả bước ra chắn nửa đường thoát, xoay nhẹ cuộn băng từ giữa hai ngón tay. Trên gờ đá cao phía sau, Lenna quỳ một gối kê nòng UMP9 khóa góc."},{"type":"prose","html":"Máu trên mặt Sully rút sạch."},{"type":"prose","html":"Trước năm tay súng giữ đội hình chặt chẽ khác hẳn lũ nhặt rác nửa mùa, bản năng hèn nhát của tên trùm cướp trỗi dậy. Hắn đạp đổ phăng thùng phuy sắt rỉ chắn chân Welrod, giật khẩu súng ống nước tự chế từ thắt lưng."},{"type":"sfx","html":"ĐOÀNG!"},{"type":"prose","html":"Phát đạn hoảng loạn cày tung đất đá ngay trước mũi giày Cheeta và Papasha. Lợi dụng nửa giây khói bụi mù mịt, Sully vơ vội ba lô dưới bến lao bổ khỏi bờ Nam. Hắn chạy bán sống bán chết, leo ngược triền đá, cắt ngang vạt rừng khô dưới bóng chiếc chảo radar đổ nghiêng của Trạm Vệ Tinh Olivia rồi biến mất vào nếp đồi mù sương phía Bắc."},{"type":"prose","html":"Welrod đã lách gót né thùng phuy. Cạnh cô, theo phản xạ sĩ quan trị an, Papasha nâng khẩu PPSh-41 lên vai, ngón trỏ đặt sát vòng cò sẵn sàng bắn chặn chân."},{"type":"prose","html":"Leva bước tới, dùng hai ngón tay ấn nhẹ nòng PPSh-41 chúc xuống đất."},{"type":"dialogue_p","html":"&quot;Đuổi theo một con chuột chui sâu vào rừng chỉ đốt thời gian,&quot; Leva nói. &quot;Giữ máy bơm chết máy cho bốn triệu lít nước nằm nguyên trong hố, kế hoạch lập ổ của hắn coi như phá sản.&quot;"},{"type":"prose","html":"Papasha ngập ngừng hai giây rồi hạ súng, gạt chốt an toàn:"},{"type":"dialogue_p","html":"&quot;Rõ.&quot;"},{"type":"prose","html":"Cheeta và Papasha phối hợp bằng đồ nghề cơ khí thật. Cheeta tháo cầu chì khởi động cùng cuộn dây đánh lửa nhét vào túi áo như cất viên kẹo. Papasha khóa chết cần gạt máy bơm chính bằng kẹp thép lớn, siết tới khi bu-lông rên lên. Leva và Lenna quay lại toa phía Đông gom hai hòm đạn cùng túi thuốc y tế."},{"type":"prose","html":"Trước lúc rời bờ mỏ, Welrod ngoái nhìn bóng chảo radar gãy của Trạm Vệ Tinh Olivia:"},{"type":"dialogue_p","html":"&quot;Trạm radar trên kia trống không rồi. Bị lộ hang, hắn sẽ không tìm thấy chỗ nấp nào gần đây mà dạt sâu hơn sang mạn Đông Bắc gom đồng bọn cũ quay lại trả đũa.&quot; Cô liếc cuộn băng từ Leva vừa gài vào túi ngực. &quot;Mục tiêu đầu tiên nằm chắn ngay trục đó là đám nông dân trên vách đồi.&quot;"},{"type":"prose","html":"Không ai cần hỏi thêm. Họ phải sang cảnh báo và nối liên minh với Tenpines Bluff trước khi hắn kịp dẫn cả bầy quay về."},{"type":"prose","html":"Nắng đầu chiều đổ xiên trên nền đá cẩm thạch. Cả năm thu đội hình, bỏ lại sau lưng bốn triệu lít nước ngọt cùng thứ gì đó rất lớn vẫn nằm im dưới đáy, rồi rẽ vào rặng thông khô tiến về phía vách đồi nông trại."}]}
+{
+  "id": "ch4_ex1a",
+  "chapter_num": 4,
+  "chapter_code": "VIỄN CHINH EX-1 · CHƯƠNG 4",
+  "chapter_title": "🧭 Mũi Đông Bắc (EX-1 · Đội 404 & POL-03)",
+  "code": "Hồi EX-1A",
+  "title": "Lòng Hồ Bốn Triệu Lít, Cây Búa Tạ Bên Máy Bơm & Cuộn Băng Phía Đông",
+  "is_side_ops": false,
+  "is_ex_branch": true,
+  "ex_branch": "ex1",
+  "ex_branch_code": "EX-1",
+  "ex_branch_label": "🧭 Mũi Đông Bắc (EX-1 · Đội 404 & POL-03)",
+  "unlock_after": "ch4_04d",
+  "location": "Mỏ Đá Thicket Excavations · Trạm Bơm",
+  "map_node": "thicket_excavations",
+  "accent": "#06b6d4",
+  "scene": {
+    "file": "assets/ln/scenes/ch4_ex/ex1_thicket_excavations.webp",
+    "label": "Mỏ Đá Ngập Nước Thicket Excavations",
+    "desc": "Lòng hồ đá bốn triệu lít phía Đông Starlight cùng trạm bơm của Sully Mathis (Hồi EX-1A)",
+    "gradient": "linear-gradient(135deg, #0d232b 0%, #165568 50%, #071217 100%)",
+    "accent": "#06b6d4",
+    "id": "ex1_thicket_excavations",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/fo4_wasteland_explore.mp3",
+    "label": "The Commonwealth — Tuần Tra Đất Hoang (FO4 OST)",
+    "desc": "Nhạc tuần tra khám phá Commonwealth: Red Rocket, Robotics Disposal, Drumlin, Starlight",
+    "id": "fo4_wasteland_explore",
+    "exists": true
+  },
+  "video": null,
+  "cues": [],
+  "excerpt": "Tiếng ống xả trầm đục của chiếc Speed Star xa dần về phương Nam, kéo theo vệt bụi khô bay ngược phía cổng xe buýt vàng Lối 1 của Starlight Drive-In. Bên triền đồi đỏ phía Tây Nam, bóng…",
+  "word_count": 3157,
+  "read_minutes": 13,
+  "has_video": false,
+  "has_holotape": false,
+  "has_voice": false,
+  "cast_keys": [
+    "groza",
+    "suomi",
+    "cheeta",
+    "leva",
+    "lenna",
+    "welrod",
+    "lind",
+    "nagant",
+    "papasha",
+    "mosin-nagant",
+    "preston",
+    "sturges",
+    "ada",
+    "sully_mathis"
+  ],
+  "companions": [
+    {
+      "key": "groza",
+      "name": "Groza",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_groza",
+      "chibi_url": "assets/chibis/gfl2_groza.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "suomi",
+      "name": "Suomi",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_suomi",
+      "chibi_url": "assets/chibis/gfl2_suomi.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "cheeta",
+      "name": "Cheeta",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_cheeta",
+      "chibi_url": "assets/chibis/gfl2_cheeta.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "leva",
+      "name": "Leva",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_leva",
+      "chibi_url": "assets/chibis/gfl2_leva.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "lenna",
+      "name": "Lenna",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_lenna",
+      "chibi_url": "assets/chibis/doll_lenna.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "welrod",
+      "name": "Welrod",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_welrod",
+      "chibi_url": "assets/chibis/gfl2_welrod.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "lind",
+      "name": "Lind",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_lind",
+      "chibi_url": "assets/chibis/gfl2_lind.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "nagant",
+      "name": "Nagant",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_nagant",
+      "chibi_url": "assets/chibis/gfl2_nagant.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "papasha",
+      "name": "Papasha",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_papasha",
+      "chibi_url": "assets/chibis/gfl2_papasha.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mosin-nagant",
+      "name": "Mosin-Nagant",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_mosin_nagant",
+      "chibi_url": "assets/chibis/gfl2_mosin_nagant.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "preston",
+      "name": "Preston Garvey",
+      "role": "Dân quân Minutemen",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/preston.webp",
+      "cue_id": "preston_concord",
+      "cue_file": "assets/ln/cues/preston_concord.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "sturges",
+      "name": "Sturges",
+      "role": "Kỹ sư & Thợ máy dân dụng",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/sturges.jpg",
+      "cue_id": "sturges_greet",
+      "cue_file": "assets/ln/cues/sturges_greet.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "ada",
+      "name": "Ada",
+      "role": "Chiến binh Automatron sống sót đoàn buôn Jackson",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/ada.webp",
+      "cue_id": "ada_voice",
+      "cue_file": "assets/sfx/robots/ada_1.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "sully_mathis",
+      "name": "Sully Mathis",
+      "role": "Thợ tháo nước mỏ đá & đầu nậu phế liệu",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/sully_mathis.webp",
+      "cue_id": "",
+      "cue_file": "",
+      "cue_exists": false,
+      "voice_mode": "terminal_only"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "html": "Tiếng ống xả trầm đục của chiếc Speed Star xa dần về phương Nam, kéo theo vệt bụi khô bay ngược phía cổng xe buýt vàng Lối 1 của Starlight Drive-In. Bên triền đồi đỏ phía Tây Nam, bóng Preston Garvey cùng Sturges vừa khuất hẳn. Ba cánh quân đã tản về ba ngả."
+    },
+    {
+      "type": "prose",
+      "html": "Năm bóng người cắt qua cổng, đi ngược lên dải đồi cỏ cháy phía Bắc. Họ giữ thị trấn Concord chếch bên trái để tránh tầm mắt từ các mái nhà, đồng thời vòng xa tuyến đường ray Bedford Station bên phải nơi đám xác sống hay lảng vảng quanh mấy toa tàu trật bánh."
+    },
+    {
+      "type": "prose",
+      "html": "Không còn lưới quang học xanh lục của Bàn Đỏ. Không có Chỉ huy đi kèm. Rời vòng tường tôn rỉ, mọi thứ trước mặt chỉ trông cậy vào súng đạn, tay nghề cơ khí thật và cái đầu tỉnh táo của chính năm người."
+    },
+    {
+      "type": "prose",
+      "html": "Đây là chuyến công tác đầu tiên Papasha đi lẻ cùng Leva, Lenna, Welrod và Cheeta mà không có Mosin-Nagant hay Tiền bối Nagant bên cạnh. Độ vênh giữa hai nếp làm việc lộ ngay từ dặm đầu. Papasha giữ nhịp bước đều tăm tắp như tuần tra khu phố, tay đặt chuẩn trên khẩu PPSh-41, cứ vài trăm bước lại báo cáo theo nếp Sở An Ninh:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Trục tiến quân thoáng, không phát hiện nhân khẩu. Địa hình thấp, nguy cơ phục kích thấp.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cảm ơn cô,&quot; Leva đáp lười biếng, vắt khẩu UMP45 giảm thanh lên vai. &quot;Tôi sẽ ghi vào sổ đời mình.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chị Leva làm gì có sổ,&quot; Lenna cười, giọng cao lên cuối câu. &quot;Chị chỉ có sổ nợ thôi.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nợ cũng là một loại sổ.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Leva nhếch môi dưới vết sẹo mảnh dọc mí mắt trái. Đêm qua cô phải đứng cạnh Suomi căn từng khung nhà gỗ dưới Starlight, canh lúc Preston quay lưng thì chỉnh lại cho khít từng phân. Sáng nay Chỉ huy vừa giao việc ấy lại cho Lind và Groza. Giờ mỗi bước ủng trên triền cỏ khô đều nhẹ hẳn."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cuối cùng cũng thoát kiếp cai thợ xây nửa đêm,&quot; cô nói với khoảng trời xám."
+    },
+    {
+      "type": "prose",
+      "html": "Đi giữa đội hình, Cheeta ngậm lệch que kẹo cam, gõ nhịp lên thân MP7. Cô điểm lại ba điểm đến đã khóa: mỏ đá ngập nước ngay trước mặt, vách đồi Tenpines nối liên minh với dân nông trại, và chặng cuối là tổ hợp thương mại General Atomics. Ở đó có thể tìm được tụ điện siêu sạch đánh thức Ada cùng thép tấm dày cho dự án khung giáp trên tàu Elmo."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Một chỗ có nước, một chỗ có người, một chỗ có hàng,&quot; Cheeta lầm bầm. &quot;Không chỗ nào nổ tung thì hôm nay coi như lời.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nếu không chỗ nào nổ tung,&quot; Papasha đáp, &quot;tôi sẽ viết biên bản khen thưởng.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Đi sườn phải, Welrod sải bước êm trong chiếc áo măng-tô tối màu. Tới chân triền đá vôi thoải, cô mới cất giọng mềm mà sắc:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nhắc nhỏ trước khi nhìn xuống dưới. Gặp ai ngoài kia, cả năm người đều là lính đánh thuê con người, không thêm không bớt. Chuyện con tàu trên đồi hay máy móc cất kín hết vào kênh Zener. Luật Đeo Mặt Nạ giữ nguyên.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Rõ,&quot; Papasha đáp."
+    },
+    {
+      "type": "prose",
+      "html": "Họ lên hết đỉnh triền đá. Gió thổi ngược vào mặt mang theo mùi nước ẩm lạnh, đá vôi và sắt rỉ. Lọt thỏm giữa vùng đồi dưới chân là một miệng hố khai thác khổng lồ."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Thicket Excavations trải rộng bên dưới như một vết sẹo sâu khoét vào lòng đất."
+    },
+    {
+      "type": "prose",
+      "html": "Mỏ đá cẩm thạch lộ thiên thời tiền chiến rộng hàng trăm thước, nhưng hai thế kỷ bỏ hoang khiến nước mưa và mạch ngầm nhấn chìm thành một lòng hồ xanh đục tối om. Quanh vành trên, những bậc thềm đá cẩm thạch cắt tầng phơi khô trắng xám dưới nắng trưa rồi chìm dần xuống đáy nước lạnh."
+    },
+    {
+      "type": "prose",
+      "html": "Năm người nằm rạp sau gờ đá phía Tây Nam quan sát. Quanh miệng hố rải rác mấy cần cẩu han gỉ bất động như những ngón tay chết. Bờ Nam và bờ Đông kê vài toa rơ-moóc kim loại của công nhân mỏ cũ. Sát mép nước bờ Nam là bến gỗ tạm đặt cụm máy bơm xả nước công nghiệp cỡ lớn nối ống sắt chìm xuống hồ. Dựa sát thân máy có một cây búa tạ sắt nặng trịch. Trên mặt hồ xanh đục, ba cụm bọt khí trắng sủi đều ở ba vị trí tách biệt."
+    },
+    {
+      "type": "prose",
+      "html": "Leva đưa ống nhòm quét vòng ngoài. Vượt rặng cây khô bên kia mỏ, nổi bật trên nền trời nhạt là bóng chiếc chảo radar quân sự bị gãy một bên trụ chống, đổ nghiêng của Trạm Vệ Tinh Olivia, nơi phe ta từng dọn sạch ổ cướp từ những ngày đầu."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Mốc radar phía trên vẫn im,&quot; Welrod khẽ nói. &quot;Tenpines nằm lệch hẳn sang sườn Đông của trục này.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta không nhìn chiếc chảo. Núp sau mấy khối đá bờ Tây Nam, cô tụt xuống mép nước, nhúng đầu dò đo độ dẫn và phóng xạ rồi bò lên sau vài giây."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nước ngọt, độ nhiễm xạ thấp bằng một phần tư nước sông bẩn,&quot; Cheeta báo, đảo viên kẹo trong miệng. &quot;Lọc qua màng công nghiệp là uống được. Ước chừng bốn triệu lít.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Bốn triệu,&quot; Lenna nhắc lại, mắt sáng lên."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Vũng nước giữa sân Starlight nông lắm,&quot; Cheeta gõ nhẹ mặt đá. &quot;Giờ mới chục mạng nên máy lọc chạy dư, chứ Đài Chiêu Mộ của Preston vừa lên sóng, ít nữa dân tị nạn kéo về là cạn đáy ngay.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Papasha nhìn lòng hồ sâu rồi đảo mắt qua các bậc thềm đá cẩm thạch lộ thiên quanh vành trên:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Xả bốn triệu lít nước ngọt xuống đất khô để vét sắt vụn là phá của. Giữ nguyên mực nước sẽ biến chỗ này thành hồ dự trữ chiến lược cho cả vùng Bắc, còn đá xây tường cứ khai thác dần từ vành khô phía trên.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Mười tay nhặt phế liệu cả đời cũng không nghĩ tới chuyện đó đâu,&quot; Leva nhận xét, chẳng rõ khen hay mỉa."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đó là quy tắc hậu cần cơ bản thôi,&quot; Papasha đáp."
+    },
+    {
+      "type": "prose",
+      "html": "Cả năm cùng nhìn xuống bến gỗ bờ Nam."
+    },
+    {
+      "type": "prose",
+      "html": "Một gã đàn ông mặc đồ đất hoang lấm lem đi qua đi lại cạnh máy bơm, ủng gõ lộp cộp trên ván gỗ, thỉnh thoảng ngoái nhìn mặt nước. Vai hắn gồng cứng, tay phải chốc chốc lại đưa về bao súng bên hông rồi rút về."
+    },
+    {
+      "type": "prose",
+      "html": "Leva lia ống nhòm sang toa rơ-moóc kim loại khóa kín bên bờ Đông, nơi có sợi dây cáp mảnh kéo từ bình ắc-quy ngoài vách luồn qua khe cửa. Cô mở kênh Zener:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Dáng đứng với tay đặt gần bao súng kia không giống thợ mỏ. Welrod xuống bến hỏi chuyện câu giờ. Cheeta với Papasha soi máy bơm và dò bờ Nam. Lenna theo tôi vòng sang toa rơ-moóc phía Đông.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Welrod đáp trên kênh Zener, thản nhiên như nhận lời mời trà chiều: &quot;<em>Tôi sẽ hỏi thật nhã nhặn.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Lenna cười trên kênh chung: &quot;<em>Em khoái nhất mấy lúc chị Welrod nhã nhặn đấy.</em>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Không một tiếng sỏi lăn, hai chị em 404 biến mất sau mỏm đá vòng sang bờ Đông. Mười giây sau, Welrod vuốt cổ áo măng-tô, thong thả dẫn Cheeta và Papasha xuống dốc đất ra bến gỗ bờ Nam."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Tiếng ủng trên sỏi làm gã đàn ông bên máy bơm giật mình xoay phắt lại. Tay hắn theo bản năng giật về thắt lưng, nhưng vừa thấy ba khẩu súng sạch bóng khác hẳn đồ ống nước chắp vá của đám cướp vặt, cả người hắn cứng đờ một giây."
+    },
+    {
+      "type": "prose",
+      "html": "Vẻ phòng bị biến mất trong chớp mắt, thay bằng nụ cười niềm nở hơi quá đà. Hắn giơ hai tay trống ngang ngực:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chà, chào các vị! Sully Mathis, dân nhặt phế liệu. Hiếm khi thấy toán lính đánh thuê nào đi ngang góc này mà súng ống sáng sủa thế. Các vị đến đúng lúc lắm!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Welrod dừng ở khoảng cách an toàn, treo sẵn nụ cười nhã nhặn. Cheeta và Papasha đứng lùi phía sau, đồ nghề lủng lẳng bên hông đúng dáng những tay đánh thuê kiếm nắp chai."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chào ông Mathis,&quot; Welrod nói, giọng mềm như nhung. &quot;Bọn tôi nhận việc quanh mạn Bắc kiếm ít nắp chai. Thấy ông loay hoay mãi bên máy bơm, có việc gì cần thuê người không?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mắt Sully sáng lên khi nghe tới nắp chai. Giọng khàn như uống bụi, hắn chỉ ra lòng hồ xanh đục:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đúng lúc quá! Đáy mỏ ngập này toàn máy móc tiền chiến với thép tốt. Tôi tốn cả tuần chỉnh máy bơm định rút cạn đáy xuống hốt mẻ lớn, khổ nỗi ống hút dưới sâu rò khí quá, không lên áp suất.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Hắn chỉ ba cụm bọt khí sủi đều trên mặt nước:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thấy ba chỗ sủi bọt kia không? Ngay dưới đó là ba chiếc van vàng dọc thân ống. Ai lặn xuống xoay đóng chặt cả ba van là máy kéo nước chạy phăng phăng. Mấy cô giúp tôi, tôi trả nắp chai hậu hĩnh. Rút xong nước có đồ ngon dưới đáy mình chia phần luôn.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ba chiếc van vàng,&quot; Welrod lặp lại từ tốn. &quot;Dưới ba cụm bọt khí.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đúng thế, đúng thế!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Welrod giữ nụ cười lịch thiệp. Mắt cô lướt từ đôi ủng khô cong phủ bụi của Sully xuống cây búa tạ cán gỗ đầu sắt đen dựng sát máy bơm, hai mặt búa còn hằn vết va đập mới."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thưa ông Mathis, tôi có thắc mắc nhỏ,&quot; cô nghiêng đầu, đảo mắt từ cây búa lên mặt hắn. &quot;Ông muốn rút cạn cái mỏ sâu thế này, mà trên người không đồ lặn hay bình dưỡng khí, ủng chưa dính giọt nước nào. Ngược lại, bên chân ông dựng sừng sững một cây búa tạ sắt rất nặng. Búa tạ không giúp ai thở dưới nước.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Nụ cười trên mặt Sully tắt nửa giây. Hắn cười gượng xoa gáy, giải thích mình bơi kém, còn cây búa để gõ khớp ống rỉ kẹt ngoài bờ cho nhả ren."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ra vậy,&quot; Welrod hạ giọng nhẹ bẫng. &quot;Và những lần ông gõ vào đường ống?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Sully liếc vội mặt nước rồi nuốt khan:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ờ… có mấy tiếng lục cục. Kiểu tiếng cào nặng nề vọng lên mỗi lần tôi đập vào ống. Chắc chỉ là nước dội trong ống cũ thôi!&quot; Hắn vung tay cười xòa, cố kéo câu chuyện đi chỗ khác. &quot;Chứ vùng này dạo này yên ắng lắm. Tôi mới dám mò xuống cắm chốt ở đây vì nghe đồn cả ổ cướp dữ tợn ở cái trạm có chảo radar gãy trên kia vừa bị ai quét sạch không còn một mống. Trống trải thế này, dễ làm ăn lắm.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Welrod chớp mắt đúng một lần, cất giữ mảnh tình báo vừa rơi vào tay."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thật là tin đáng mừng,&quot; cô đáp nhã nhặn. &quot;Đối với ông.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Trong lúc Welrod giữ chân Sully bằng chuyện thù lao, Papasha bước sát mép ván gỗ ẩm mục, cúi soi thân máy bơm rồi nhìn xuống làn nước đục quanh cụm bọt khí gần nhất."
+    },
+    {
+      "type": "prose",
+      "html": "Gió trưa lặng xuống giữa lòng mỏ sâu."
+    },
+    {
+      "type": "prose",
+      "html": "Papasha nghe nước gợn ngược gió, rồi một tiếng cạo khô đục, như lớp mai cứng khổng lồ vừa cọ vào thân ống sắt dưới sâu."
+    },
+    {
+      "type": "prose",
+      "html": "Sống lưng cô căng lại. Không làm xáo động mặt nước, cô lùi nửa bước, mắt dõi theo đáy hồ tới khi tiếng cạo tan hẳn rồi nhắn trên kênh Zener:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Dưới đáy hồ có sinh vật săn mồi cỡ lớn mang vỏ cứng bám quanh đường ống. Tránh gây rung động mạnh lên mặt nước.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cách đó vài chục bước về bờ Nam, Cheeta diễn tròn vai thợ máy khảo sát mặt bằng. Nhai nốt mẩu kẹo kêu <em>rộp</em>, cô đẩy hé cửa toa rơ-moóc bờ Nam. Ngoài mấy tấm ván gãy, lăn lóc trên sàn rỉ là cuốn tạp chí tiền chiến cũ mèm in kín họa tiết hình xăm gai góc. Cô nhặt bằng hai ngón tay, lật hai trang ố vàng rồi chép miệng:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Mực tàu trộn đầu lâu với hoa hồng… gu thẩm mỹ của mấy ông thời cổ đại đúng là hết thuốc chữa.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cô ném trả cuốn tạp chí lên kệ nghe <em>bộp</em>, phủi tay quay lại bến gỗ."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Lợi dụng bóng che các bậc đá và cần cẩu gỉ, Leva cùng Lenna áp sát toa rơ-moóc kim loại bờ Đông không gây tiếng động."
+    },
+    {
+      "type": "prose",
+      "html": "Ổ khóa cửa sắt hoen rỉ chỉ cầm chân Leva mấy giây. Hai ngón tay mảnh xoay thanh kẹp thép trong lõi khóa kêu <em>tách</em>, rồi đẩy hé cửa vừa đủ lách vào."
+    },
+    {
+      "type": "prose",
+      "html": "Bên trong khác hẳn vẻ nghèo nàn Sully diễn ngoài bến gỗ. Dọc vách xếp hai hòm gỗ đựng đạn dược mở hé, mấy gói băng gạc cùng thuốc cầm máu trên kệ sắt, vài chai rượu rỗng dưới gầm bàn. Góc phòng, nối dây ra bình ắc-quy ngoài vách, là chiếc máy tính đầu cuối cũ nhấp nháy đèn nguồn. Cắm nguyên trong khe đọc bên hông là một cuộn băng từ màu xám."
+    },
+    {
+      "type": "prose",
+      "html": "Lenna ngồi xuống chiếc ghế gãy chân, bấm nút đánh thức máy. Màn hình xanh lục chập chờn tắt phụt hai lần vì đầu kẹp ắc-quy lỏng. Cô chui gầm bàn lắc chặt mối nối đồng, rồi mất gần nửa phút thử tới lượt mật khẩu thứ ba—một chuỗi ký tự thô tục quen thuộc của lũ cướp—thì màn hình mới mở được thư mục nhật ký trên cuộn băng."
+    },
+    {
+      "type": "prose",
+      "html": "Nụ cười trên môi Lenna tắt hẳn. Leva chống tay lên lưng ghế, cúi nhìn qua vai em gái."
+    },
+    {
+      "type": "prose",
+      "html": "Mấy mẩu ghi chép ngắn ngủi hiện lên bằng thứ chữ cụt lủn, sai chính tả tùm lum của kẻ quen cầm súng hơn cầm bút:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ngắm đc cái hố đá này quá thơm. Gần đường bọn buôn đi qua, mà tụi điên mạn Nam không mò tới đc.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đập búa vô ống 2 bữa rồi. Dưới nước có tiếng cào rít nghe lạnh gáy vl. Đéo ngu thò chân xuống. Kiếm đại thằng lính mới hoặc dụ mấy đứa vãng lai ngu ngơ nào ngang qua lặn thế mạng.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Rút cạn hố kéo anh em về đóng chốt. Mở hàng bằng mấy đứa trồng khoai trên vách đồi phía Đông Bắc trước, rồi chặn đường buôn dưới Nam.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đạn với thuốc hụt quá. Nhớ kiểm lại đống ắc-quy kẻo máy chết.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Vãng lai ngu ngơ,&quot; Lenna lẩm bẩm, gõ ngón tay lên mép bàn. &quot;Hắn gọi tụi mình thế đấy.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Leva nhếch môi dưới vết sẹo mảnh, rút phăng cuộn băng từ khỏi khe đọc làm tang chứng, kẹp giữa hai ngón tay như vừa lật lá bài."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đủ rồi,&quot; cô nói khẽ."
+    },
+    {
+      "type": "prose",
+      "html": "Lenna kiểm nhanh hòm đạn với túi thuốc, gật đầu xác nhận hàng sạch rồi cả hai lách khỏi toa, khép cửa sắt sau lưng kêu <em>tách</em>."
+    },
+    {
+      "type": "prose",
+      "html": "Ra tới bóng cần cẩu gỉ, Leva mở kênh Zener sang bờ Nam:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cướp tiền trạm. Định dụ người lặn thế mạng rồi kéo băng về chiếm mỏ đánh vách đồi phía trên. Tôi giữ tang chứng rồi. Kết thúc đi, Welrod.&quot;"
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Nhận tin trên Zener, vẻ ấm áp trên mặt Welrod tắt lịm."
+    },
+    {
+      "type": "prose",
+      "html": "Tay phải cô thả lỏng sát vạt áo măng-tô nơi cài khẩu súng lục giảm thanh. Nụ cười nhã nhặn biến mất. Cô nhìn thẳng vào mắt Sully, giọng hạ thấp và nhẹ như đang hỏi giờ:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Mượn tay người lạ lặn xuống đóng van, rút cạn hồ rồi kéo băng về đóng ổ chặn đường buôn phía Nam. Ông Mathis định gọi bao nhiêu anh em về đây?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Đúng tích tắc Sully cứng họng chưa kịp chối, từ góc khuất bờ Đông, Leva thong thả bước ra chắn nửa đường thoát, xoay nhẹ cuộn băng từ giữa hai ngón tay. Trên gờ đá cao phía sau, Lenna quỳ một gối kê nòng UMP9 khóa góc."
+    },
+    {
+      "type": "prose",
+      "html": "Máu trên mặt Sully rút sạch."
+    },
+    {
+      "type": "prose",
+      "html": "Trước năm tay súng giữ đội hình chặt chẽ khác hẳn lũ nhặt rác nửa mùa, bản năng hèn nhát của tên trùm cướp trỗi dậy. Hắn đạp đổ phăng thùng phuy sắt rỉ chắn chân Welrod, giật khẩu súng ống nước tự chế từ thắt lưng."
+    },
+    {
+      "type": "sfx",
+      "html": "ĐOÀNG!"
+    },
+    {
+      "type": "prose",
+      "html": "Phát đạn hoảng loạn cày tung đất đá ngay trước mũi giày Cheeta và Papasha. Lợi dụng nửa giây khói bụi mù mịt, Sully vơ vội ba lô dưới bến lao bổ khỏi bờ Nam. Hắn chạy bán sống bán chết, leo ngược triền đá, cắt ngang vạt rừng khô dưới bóng chiếc chảo radar đổ nghiêng của Trạm Vệ Tinh Olivia rồi biến mất vào nếp đồi mù sương phía Bắc."
+    },
+    {
+      "type": "prose",
+      "html": "Welrod đã lách gót né thùng phuy. Cạnh cô, theo phản xạ sĩ quan trị an, Papasha nâng khẩu PPSh-41 lên vai, ngón trỏ đặt sát vòng cò sẵn sàng bắn chặn chân."
+    },
+    {
+      "type": "prose",
+      "html": "Leva bước tới, dùng hai ngón tay ấn nhẹ nòng PPSh-41 chúc xuống đất."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đuổi theo một con chuột chui sâu vào rừng chỉ đốt thời gian,&quot; Leva nói. &quot;Giữ máy bơm chết máy cho bốn triệu lít nước nằm nguyên trong hố, kế hoạch lập ổ của hắn coi như phá sản.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Papasha ngập ngừng hai giây rồi hạ súng, gạt chốt an toàn:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Rõ.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta và Papasha phối hợp bằng đồ nghề cơ khí thật. Cheeta tháo cầu chì khởi động cùng cuộn dây đánh lửa nhét vào túi áo như cất viên kẹo. Papasha khóa chết cần gạt máy bơm chính bằng kẹp thép lớn, siết tới khi bu-lông rên lên. Leva và Lenna quay lại toa phía Đông gom hai hòm đạn cùng túi thuốc y tế."
+    },
+    {
+      "type": "prose",
+      "html": "Trước lúc rời bờ mỏ, Welrod ngoái nhìn bóng chảo radar gãy của Trạm Vệ Tinh Olivia:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Trạm radar trên kia trống không rồi. Bị lộ hang, hắn sẽ không tìm thấy chỗ nấp nào gần đây mà dạt sâu hơn sang mạn Đông Bắc gom đồng bọn cũ quay lại trả đũa.&quot; Cô liếc cuộn băng từ Leva vừa gài vào túi ngực. &quot;Mục tiêu đầu tiên nằm chắn ngay trục đó là đám nông dân trên vách đồi.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Không ai cần hỏi thêm. Họ phải sang cảnh báo và nối liên minh với Tenpines Bluff trước khi hắn kịp dẫn cả bầy quay về."
+    },
+    {
+      "type": "prose",
+      "html": "Nắng đầu chiều đổ xiên trên nền đá cẩm thạch. Cả năm thu đội hình, bỏ lại sau lưng bốn triệu lít nước ngọt cùng thứ gì đó rất lớn vẫn nằm im dưới đáy, rồi rẽ vào rặng thông khô tiến về phía vách đồi nông trại."
+    }
+  ]
+}

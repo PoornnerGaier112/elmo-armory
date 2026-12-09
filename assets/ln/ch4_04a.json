@@ -1,1 +1,836 @@
-{"id":"ch4_04a","chapter_num":4,"chapter_code":"CHƯƠNG 4","chapter_title":"Di Sản Minutemen (Phần 1 · Đang cập nhật)","code":"Hồi 4.4A","title":"CHỢ SẮT VỤN VỀ BÃI, NGÒI NỔ DƯỚI TRANH HẢI ĐĂNG & CHUYẾN RÚT QUÂN TRONG ĐÊM","location":"Pháo Đài Starlight · Chợ Sắt Vụn & Đêm Rút Quân","map_node":"starlight_drivein","accent":"#fb923c","scene":{"file":"assets/ln/scenes/ch4/ch4_starlight_fort.webp","label":"Công Trường Pháo Đài Starlight","desc":"Sân rạp chiếu Starlight dựng tường tôn thép, chợ sắt vụn và bệ pháo phòng thủ (Hồi 4.4A)","gradient":"linear-gradient(135deg, #1d1a14 0%, #524024 50%, #0f0d0a 100%)","accent":"#fb923c","id":"ch4_starlight_fort","exists":true},"bgm":{"file":"assets/ln/bgm/gfl2_elmo_night.mp3","label":"Revealing Sincerity — Đêm Trên Boong Elmo (GFL2)","desc":"Nhạc sinh hoạt đêm yên tĩnh trên boong tàu Elmo & Đồi Vault 111","id":"gfl2_elmo_night","exists":true},"video":null,"cues":[{"file":"assets/ln/cues/doctor_patricia_voice.mp3","kind":"voice","speaker":"Doctor Patricia","label":"🔊 Giọng Doctor Patricia — Phòng y tế Covenant","quote":"\"Let me take a look if you're hurt. We keep everyone in Covenant healthy.\"","id":"doctor_patricia_voice","exists":true}],"excerpt":"Chiều muộn, nắng trên Starlight Drive-In ngả màu mật ong cũ.","word_count":3100,"read_minutes":13,"has_video":false,"has_holotape":false,"has_voice":true,"cast_keys":["groza","vepley","mayling shen","mechty","balthilde","suomi","cheeta","asteria","klukai","leva","lenna","vector","welrod","faelynn","lind","nagant","papasha","mosin-nagant","basti","preston","sturges","mama_murphy","jun_long","marcy_long","sentry_bot","swanson","penny_fitzgerald","doctor_patricia","jacob_orden","deezer","roslyn_chambers","nora","ada","talia_mcgovern","brian_fitzgerald","ted_huntley"],"companions":[{"key":"groza","name":"Groza","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_groza","chibi_url":"assets/chibis/gfl2_groza.webp","cue_id":""},{"key":"vepley","name":"Vepley","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_vepley","chibi_url":"assets/chibis/gfl2_vepley.webp","cue_id":""},{"key":"mayling shen","name":"Mayling Shen","role":"Kỹ sư tàu MBV Elmo","kind":"elmo_npc","doll_id":"","chibi_url":"assets/chibis/speaker_mayling.webp","cue_id":""},{"key":"mechty","name":"Mechty","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_mechty","chibi_url":"assets/chibis/gfl2_mechty.webp","cue_id":""},{"key":"balthilde","name":"Balthilde","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_balthilde","chibi_url":"assets/chibis/doll_balthilde.webp","cue_id":""},{"key":"suomi","name":"Suomi","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_suomi","chibi_url":"assets/chibis/gfl2_suomi.webp","cue_id":""},{"key":"cheeta","name":"Cheeta","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_cheeta","chibi_url":"assets/chibis/gfl2_cheeta.webp","cue_id":""},{"key":"asteria","name":"Asteria","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_asteria","chibi_url":"assets/chibis/gfl2_asteria.webp","cue_id":""},{"key":"klukai","name":"Klukai","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_klukai","chibi_url":"assets/chibis/gfl2_klukai.webp","cue_id":""},{"key":"leva","name":"Leva","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_leva","chibi_url":"assets/chibis/gfl2_leva.webp","cue_id":""},{"key":"lenna","name":"Lenna","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_lenna","chibi_url":"assets/chibis/doll_lenna.webp","cue_id":""},{"key":"vector","name":"Vector","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_vector","chibi_url":"assets/chibis/gfl2_vector.webp","cue_id":""},{"key":"welrod","name":"Welrod","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_welrod","chibi_url":"assets/chibis/gfl2_welrod.webp","cue_id":""},{"key":"faelynn","name":"Faelynn","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_faelynn","chibi_url":"assets/chibis/doll_faelynn.webp","cue_id":""},{"key":"lind","name":"Lind","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_lind","chibi_url":"assets/chibis/gfl2_lind.webp","cue_id":""},{"key":"nagant","name":"Nagant","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_nagant","chibi_url":"assets/chibis/gfl2_nagant.webp","cue_id":""},{"key":"papasha","name":"Papasha","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_papasha","chibi_url":"assets/chibis/gfl2_papasha.webp","cue_id":""},{"key":"mosin-nagant","name":"Mosin-Nagant","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_mosin_nagant","chibi_url":"assets/chibis/gfl2_mosin_nagant.webp","cue_id":""},{"key":"basti","name":"Basti","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_basti","chibi_url":"assets/chibis/gfl2_basti.webp","cue_id":""},{"key":"preston","name":"Preston Garvey","role":"Dân quân Minutemen","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/preston.webp","cue_id":"preston_concord","cue_file":"assets/ln/cues/preston_concord.mp3","cue_exists":true},{"key":"sturges","name":"Sturges","role":"Kỹ sư & Thợ máy dân dụng","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/sturges.jpg","cue_id":"sturges_greet","cue_file":"assets/ln/cues/sturges_greet.mp3","cue_exists":true},{"key":"mama_murphy","name":"Mama Murphy","role":"Nhà tiên tri Thị Kiến","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/mama_murphy.webp","cue_id":"mama_murphy_sight","cue_file":"assets/ln/cues/mama_murphy_sight.mp3","cue_exists":true},{"key":"jun_long","name":"Jun Long","role":"Cư dân Sanctuary Hills","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/jun_long.jpg","cue_id":"jun_long_voice","cue_file":"assets/ln/cues/jun_long_voice.mp3","cue_exists":true},{"key":"marcy_long","name":"Marcy Long","role":"Cư dân Sanctuary Hills","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/marcy_long.jpg","cue_id":"marcy_long_voice","cue_file":"assets/ln/cues/marcy_long_voice.mp3","cue_exists":true},{"key":"sentry_bot","name":"Prototype Sentry Bot","role":"Xe tăng tự hành ba chân Mk. IV","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/sentry_bot.jpg","cue_id":"sentry_bot_voice","cue_file":"assets/sfx/robots/sentry_bot_1.mp3","cue_exists":true},{"key":"swanson","name":"Swanson","role":"Người gác cổng & giám khảo bài kiểm tra SAFE","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/swanson.webp","cue_id":"swanson_safe_test","cue_file":"assets/ln/cues/swanson_safe_test.mp3","cue_exists":true},{"key":"penny_fitzgerald","name":"Penny Fitzgerald","role":"Chủ tiệm tạp hóa thị trấn Covenant","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/penny_fitzgerald.webp","cue_id":"penny_fitzgerald_voice","cue_file":"assets/ln/cues/penny_fitzgerald_voice.mp3","cue_exists":true},{"key":"doctor_patricia","name":"Doctor Patricia","role":"Bác sĩ phòng y tế Covenant","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/doctor_patricia.webp","cue_id":"doctor_patricia_voice","cue_file":"assets/ln/cues/doctor_patricia_voice.mp3","cue_exists":true},{"key":"jacob_orden","name":"Jacob Orden","role":"Thị trưởng thị trấn Covenant","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/jacob_orden.webp","cue_id":"jacob_orden_voice","cue_file":"assets/ln/cues/jacob_orden_voice.mp3","cue_exists":true},{"key":"deezer","name":"Deezer","role":"Mister Handy bán nước chanh Covenant","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/deezer.webp","cue_id":"deezer_lemonade","cue_file":"assets/ln/cues/deezer_lemonade.mp3","cue_exists":true},{"key":"roslyn_chambers","name":"Roslyn Chambers","role":"Nhà nghiên cứu trưởng khu phức hợp ngầm","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/roslyn_chambers.webp","cue_id":"roslyn_chambers_voice","cue_file":"assets/ln/cues/roslyn_chambers_voice.mp3","cue_exists":true},{"key":"nora","name":"Nora","role":"Chủ nhân tiền chiến căn nhà xanh & cuộn băng \"Hi Honey!\"","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/nora.webp","cue_id":"holotape_hihoney","cue_file":"assets/ln/cues/holotape_hihoney.mp3","cue_exists":true},{"key":"ada","name":"Ada","role":"Chiến binh Automatron sống sót đoàn buôn Jackson","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/ada.webp","cue_id":"ada_voice","cue_file":"assets/sfx/robots/ada_1.mp3","cue_exists":true},{"key":"talia_mcgovern","name":"Talia McGovern","role":"Thợ cơ khí & bảo trì thiết bị Covenant","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/talia_mcgovern.webp","cue_id":"talia_mcgovern_voice","cue_file":"assets/ln/cues/talia_mcgovern_voice.mp3","cue_exists":true},{"key":"brian_fitzgerald","name":"Brian Fitzgerald","role":"Cư dân thị trấn Covenant & chồng Penny Fitzgerald","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/brian_fitzgerald.webp","cue_id":"brian_fitzgerald_voice","cue_file":"assets/ln/cues/brian_fitzgerald_voice.mp3","cue_exists":true},{"key":"ted_huntley","name":"Ted Huntley","role":"Thợ săn & lính gác tháp Covenant","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/ted_huntley.webp","cue_id":"ted_huntley_voice","cue_file":"assets/ln/cues/ted_huntley_voice.mp3","cue_exists":true}],"blocks":[{"type":"prose","html":"Chiều muộn, nắng trên Starlight Drive-In ngả màu mật ong cũ."},{"type":"prose","html":"Balthilde vừa từ gara Đồi Vault 111 đi bộ xuống sau khi tiện xong trục chính cho chiếc <em>Speed Star</em>, bụi thép còn vương trên tạp dề. Cô đứng cùng Lind và Suomi gần cửa trượt thép của gian nhà kho bê-tông dưới chân màn chiếu xanh, chờ lô linh kiện lớn Cheeta báo trước qua <em>Zener</em>. Trên chòi giàn giáo, Vector ngồi vắt chân, ngón cái mở rồi đóng nắp chiếc bật lửa. Trên mái hiên tôn quầy đồ ăn, Mechty nằm im trong lô cốt ván gỗ xộc xệch, ngay phía trên bức tranh con mèo béo treo nghiêng ba độ bên hông vách tôn. Dưới mái che tôn rỉ bảo vệ bức tranh ngọn hải đăng giữa sân, Basti mặc áo khoác kín cổ che đường sẹo keo polyme trên vai, ngồi xổm kiểm lại dây kíp hàng mìn <em>Cuties</em>, từng sợi một như người đếm hạt tràng."},{"type":"prose","html":"Từ hướng Đông, một đám rước lạch bạch kéo tới."},{"type":"prose","html":"Cheeta đi đầu, cầm que kẹo mút như gậy chỉ huy. Papasha khoác khẩu <em>PPSh-41</em> lùa ở sườn sau. Sáu cỗ máy cửa hàng tàn tạ chui qua chốt cổng chữ S kẹp xác xe buýt vàng dưới biển nước ngọt—lần lượt, rè rè và lệch nhịp như một đoàn đưa tang đã quên mất ai nằm trong quan tài."},{"type":"prose","html":"Hai con <em>Protectron</em> lành lặn nhất bước trước. Con đầu dùng đôi tay tải nặng bế gọn khung xác ngủ đông của Ada; con sau ôm hai sọt sắt xếp chồng đầy phế liệu mô-đun, lớp sơn tróc từng mảng. Chúng bước đều, vô cảm, mỗi bước một tiếng <em>cạch</em>."},{"type":"dialogue_p","html":"&quot;Đang thi hành nhiệm vụ,&quot; con bên trái nói, giọng phẳng như tờ giấy. &quot;Xin hãy giữ bình tĩnh.&quot;"},{"type":"prose","html":"Chẳng ai đang hoảng cả."},{"type":"prose","html":"Sau chúng là con biến thể <em>Gutsy</em>—Trợ lý Quản lý. Nó mất sạch tay laser lẫn một càng phụ, chỉ còn hai càng lơ lửng phụt khói đen, thân cầu nghiêng lệch nhưng vẫn tiến vào sân như dẫn đầu đại đội. Loa rè gầm vang giọng sĩ quan quân đội khàn gắt:"},{"type":"dialogue_p","html":"&quot;Tao mới chỉ khởi động thôi! Hoo-ah! Đau đớn chỉ là sự yếu đuối đang thoát khỏi cơ thể thôi!&quot;"},{"type":"dialogue_p","html":"&quot;Nó chưa biết mình bị cụt đâu,&quot; Cheeta thì thầm với Balthilde. &quot;Đừng báo.&quot;"},{"type":"prose","html":"Cuối đoàn là ba con <em>Mr. Handy</em>. Một con mất sạch ba tay, chỉ còn quả cầu thân trơ trụi bay chòng chành như bong bóng xì hơi. Con thứ hai còn đúng một càng kẹp vung vẩy. Con thứ ba cầm cưa đĩa, lành lặn nhất và chán đời nhất. Quả cầu không tay lắc lư qua ngưỡng kho, cất giọng quản gia Anh-Anh mỉa mai:"},{"type":"dialogue_p","html":"&quot;Một con robot không thể có lấy một phút yên thân sao?&quot;"},{"type":"prose","html":"Balthilde chẳng nghe lọt câu nào. Con <em>Protectron</em> vừa hạ hai sọt xuống nền kho khô ráo, tấm bạt hé ra, và mắt cô dính chặt vào đó: cụm đầu phát tia laser vỏ còn nguyên, tay cưa đĩa răng thô cùng cuộn dây đồng phóng điện từ Covenant lẫn tòa nhà điện tử xếp lớp gọn gàng."},{"type":"prose","html":"Papasha bước vào sau cùng, nhìn khắp bãi bằng ánh mắt người mới rơi xuống thế giới này hồi sáng chưa đọc xong tờ hướng dẫn. Cheeta chỉ vào gian kho dưới chân màn chiếu:"},{"type":"dialogue_p","html":"&quot;Cất Ada vào kho trước. Khô, mát, khuất mắt.&quot; Cô quay sang Balthilde, giọng vẫn vui. &quot;Bên Covenant xong rồi chị ơi. Bức tường trắng sập luôn. Chỉ huy đang dẫn người về sau.&quot;"},{"type":"prose","html":"Dưới chân bức tranh hải đăng, bàn tay Basti ngừng trên sợi dây kíp."},{"type":"prose","html":"Cô đứng dậy, bước chậm lại gần cửa kho. Giọng cô thấp và lạnh như lưỡi dao vừa rút vỏ:"},{"type":"dialogue_p","html":"&quot;Thế đám người trong cái làng sơn trắng đó chết hết rồi chứ?&quot;"},{"type":"prose","html":"Cheeta quay phắt sang định cản, nhưng Papasha nhanh hơn. Không biết nửa chữ về căn hầm mổ dưới đáy hồ, cô đáp thật thà như nói chuyện thời tiết:"},{"type":"dialogue_p","html":"&quot;Mấy kẻ cầm đầu chết hết rồi chị ạ. Còn sáu bảy người sống sót, Chỉ huy với một người tên Preston đang dẫn về đây ở tạm.&quot;"},{"type":"prose","html":"Mắt Basti tối sầm."},{"type":"prose","html":"Chỉ có thế. Không tiếng thét, không đổi sắc mặt. Cô quay phắt về hòm đạn, vơ túi mìn <em>Cuties</em> vẽ mặt mèo kẹp cuộn kíp nổ rồi sải bước thẳng ra chốt cổng chữ S Lối 1. Đón đầu. Thổi sạch trước khi chúng kịp đặt chân vào sân."},{"type":"prose","html":"Balthilde đã sải bước chặn trước, hai tay khóa cứng cả hai cổ tay Basti bằng sức cơ khí không chừa khe giằng co. Lind gác khẩu <em>AA-12</em> cùng Suomi trượt ra chắn ngang cửa trượt thép. Trên giàn giáo, chiếc bật lửa của Vector đóng sập lại đánh <em>tách</em>."},{"type":"dialogue_p","html":"&quot;Nghe em,&quot; Cheeta nói rất nhanh. &quot;Bọn đầu sỏ năm xưa—mụ tiến sĩ, lão trưởng làng, bà bác sĩ, gã gác cổng—chết sạch rồi! Đám đang tới chỉ là bà thợ máy với vợ chồng chủ tiệm mất hết nhà cửa. Chỉ huy dẫn họ về thì chắc chắn có lý do.&quot;"},{"type":"prose","html":"Papasha đứng khựng lại nửa bước. Cô vừa chạm trúng vết sẹo cũ mình không hề hay biết, và lần đầu tiên từ sáng, cô thôi nhìn quanh như khách tham quan."},{"type":"prose","html":"Basti gồng cổ tay trong gọng kìm của Balthilde thêm hai nhịp thở, rồi buông lỏng. Túi mìn bay qua vai Suomi đập xuống bê-tông; mấy quả <em>Cuties</em> chưa lắp kíp lăn lóc dưới chân Lind, mặt mèo cười toe toét nhìn trời."},{"type":"prose","html":"Cơn giận không tắt—nó chỉ chìm xuống, cháy lạnh dưới lớp áo khoác kín cổ che vết sẹo vai. Cô quay lưng về bóng tối dưới chân bức tranh ngọn hải đăng, ngồi xuống ghim mắt ra chốt cổng xe buýt Lối 1, chờ Chỉ huy về nói cho ra lẽ."},{"type":"divider","html":""},{"type":"prose","html":"Đoàn di tản vượt đỉnh dốc cuối khi nắng phía Tây chuyển tím thẫm."},{"type":"prose","html":"Chỉ huy đi đầu trong bộ <em>Power Armor T-51</em> xanh ô-liu, mỗi bước thép nện xuống mặt đường nặng và đều. Qua lớp kính cong liền khối, ngài đếm đủ tám bóng người bọc hai sườn: Groza, Klukai, Asteria, Welrod, Leva, Lenna, Mosin-Nagant và Tiền bối Nagant. Ở giữa, Preston Garvey dẫn đám dân Covenant lê bước: Talia McGovern ôm hòm đồ nghề cùng con mèo mướp thò đầu khỏi cổ áo khoác, vợ chồng Penny và Brian Fitzgerald kéo xe chở két sắt nặng bên cạnh con <em>Deezer</em> xanh dương cụt một càng bay rè rè, Ted Huntley lầm lũi đẩy càng xe trái, còn hai cư dân ôm hòm quỹ nắp chai của Orden, túi hạt giống cùng bộ dụng cụ phẫu thuật và thuốc men."},{"type":"prose","html":"Starlight Drive-In hiện ra sừng sững trước mắt họ."},{"type":"prose","html":"Chỉ sau một đêm, bãi chiếu phim mục nát đã mọc thành pháo đài tôn thép rỉ sét, lỳ lợm như vốn đứng đó từ trước chiến tranh. Xác xe buýt vàng kẹp chặt làm cổng chữ S dưới biển nước ngọt. Tháp bắn tỉa giàn giáo vươn lên đỉnh tấm màn chiếu sắt xanh. Dãy đèn dây bóng tròn của Suomi vừa bật sáng ánh vàng ấm, còn giữa bãi, <em>Máy Lọc Nước Công Nghiệp</em> rền trầm ổn—tiếng của thứ đang chạy đúng thiết kế."},{"type":"prose","html":"Dân Covenant đứng thở. Brian chớp mắt hai lần như sợ cảnh tượng tan biến mất."},{"type":"prose","html":"Cửa trượt thép mở ra. Gót người cuối vừa lách qua cổng xe buýt vào sân thì từ trục nhựa phía Bắc vọng tới tiếng thép nện rền đất."},{"type":"sfx","html":"Rầm… rầm… rầm…"},{"type":"prose","html":"<em>Prototype Sentry Bot MK IV</em> vừa kết thúc vòng chạy tuyến tiếp tế từ hướng Sanctuary. Gã khổng lồ ba chân dừng ngang rìa cổng Bắc, phụt hai luồng hơi trắng tản nhiệt rít <em>xìiiii!</em> chói tai."},{"type":"prose","html":"Cả nhóm dân Covenant cứng đờ."},{"type":"prose","html":"Mới vài tiếng trước, một cỗ máy ba chân sơn vàng vừa tự hủy thổi tan xác thị trưởng Jacob Orden trước mắt họ. Brian kéo Penny lùi sát thành xe. Ted buông tuột càng xe, mặt cắt không còn giọt máu. Con mèo mướp của Talia rụt hẳn đầu vào áo."},{"type":"prose","html":"Chỉ huy vừa nhấc tay trong lớp giáp thì Preston đã nhanh hơn. Anh bước chắn lên trước, hai tay xòe ra bình thản:"},{"type":"dialogue_p","html":"&quot;Không sao đâu. Bình tĩnh. Nó là của bên mình.&quot;"},{"type":"prose","html":"Balthilde từ cạnh nhà kho sải bước ra, chùi dầu vào tạp dề rồi đứng sát thân thép vỗ <em>bốp!</em> lên đùi sắt nó, hất cằm chỉ con mắt cảm biến sáng xanh lục đều đặn—không sơn vàng công nghiệp, không mũi khoan đỏ:"},{"type":"dialogue_p","html":"&quot;Thấy màu mắt chưa? Xanh. Đơn vị tuần tra hạng nặng của phe ta giữ sạch trục phía Bắc. Đường các người vừa đi không có cướp hay quái vật bén mảng là nhờ đứa này.&quot;"},{"type":"prose","html":"Nó xoay đầu cảm biến một vòng như đang nghe mình bị đem làm ví dụ, rồi phát một tiếng <em>bíp</em> lịch sự."},{"type":"prose","html":"Nỗi khiếp đảm trên mặt dân Covenant lỏng ra từng chút. Brian thở hắt dài. Ted nhặt lại càng xe. Penny nhìn gã khổng lồ thêm một nhịp rồi mới nhẹ nhõm thật sự."},{"type":"prose","html":"Đội nhà giữ nghiêm <em>Luật Đeo Mặt Nạ</em>. Nước sạch từ hồ lọc được phát bằng gáo, lán tạm bằng ván và bạt chia gọn quanh quầy đồ ăn. Gian nhà kho bê-tông giấu sáu con máy cửa hàng và khung Ada đóng chặt cửa thép, Cheeta cùng Papasha đứng canh ngoài như hai bà gác cổng."},{"type":"prose","html":"Bên hiên quầy, Penny và Brian kê két sắt sát tường như đặt đứa trẻ ngủ. Talia thả con mèo mướp trên túi vải, mở hòm đồ nghề cúi xuống con <em>Deezer</em> cụt càng. Cô không thay cánh tay mới hay độ vũ khí—chỉ gò vết móp cháy xém trên lớp vỏ xanh dương, bọc cách điện kín bó dây ở khớp cụt và lọc sạch bụi cháy trong loa, rồi gõ nhẹ thân nó lùi lại."},{"type":"dialogue_p","html":"&quot;Nước chanh miễn phí… sẵn sàng phục vụ quý khách,&quot; giọng Deezer vang trong trẻo, hết hẳn tiếng rè. Vết cụt vẫn ở đó—dấu tích sống của một nơi không còn nữa."},{"type":"prose","html":"Chờ dân tị nạn vào hết lán nghỉ, Chỉ huy ra khoảng sân tối phía sau gian nhà kho—khuất hẳn tầm mắt và tầm nghe của Preston lẫn dân thường—xả chốt bước ra khỏi bộ <em>T-51</em> dựng gọn bên tường. Vừa xoay người, Basti đã đứng chắn ngay lối đi."},{"type":"prose","html":"Không còn vỏ bọc lính đánh thuê, giọng cô nén chặt vừa giận vừa uất nghẹn:"},{"type":"dialogue_p","html":"&quot;Darling.&quot;"},{"type":"prose","html":"Chỉ huy dừng lại."},{"type":"dialogue_p","html":"&quot;Nụ cười ngọt giả tạo của đám đó đã dụ Faelynn chui vào bẫy Mìn Xung Điện,&quot; cô nói, tay siết vạt áo kín vai. &quot;Lưỡi cưa nhiệt quay sát thái dương con bé dưới căn hầm đáy hồ. Giờ anh để chính người làng đó ngủ cạnh bức tranh em vẽ bằng cả mạng sống để gọi anh về. Tại sao?&quot;"},{"type":"prose","html":"Ngài không lùi, không bảo cô bình tĩnh."},{"type":"dialogue_p","html":"&quot;Em không phải tha thứ cho ai,&quot; ngài đáp thẳng. &quot;Cũng không ai đòi em rộng lượng.&quot;"},{"type":"prose","html":"Ngài điểm rõ từng sự thật: toàn bộ đầu sỏ gây tội—Chambers, Orden, Patricia, Swanson—đều đã trả giá bằng mạng sống. Những người ngoài lán kia mất sạch tường trắng lẫn ảo tưởng, đổi lại họ mang tới tay nghề thợ máy, vốn buôn, bộ dụng cụ phẫu thuật sạch—và là nền móng dân sự để Preston dựng lại <em>Minutemen</em> làm lá chắn tuyến Bắc."},{"type":"cue","file":"assets/ln/cues/doctor_patricia_voice.mp3","kind":"voice","speaker":"Doctor Patricia","label":"🔊 Giọng Doctor Patricia — Phòng y tế Covenant","quote":"\"Let me take a look if you're hurt. We keep everyone in Covenant healthy.\"","id":"doctor_patricia_voice","exists":true},{"type":"dialogue_p","html":"&quot;Còn đây là ranh giới,&quot; ngài nói, giọng đều và cứng như thép. &quot;Em không bao giờ phải mỉm cười với họ. Không một ai trong số họ được bén mảng lên Đồi 111, hay lại gần Faelynn.&quot;"},{"type":"prose","html":"Basti cắn môi im lặng thật lâu. Ánh đèn hắt mờ từ góc mái tôn quệt lên nửa gương mặt cô, nơi cơn thịnh nộ lắng xuống thành một thỏa thuận lạnh lẽo:"},{"type":"dialogue_p","html":"&quot;Nếu chỉ cần một đứa trong số chúng dám trưng lại cái mặt cười giả tạo đó trước mặt em—em không nương tay đâu.&quot;"},{"type":"dialogue_p","html":"&quot;Biết rồi.&quot;"},{"type":"prose","html":"Cô quay lưng bước ngược về bóng tối cạnh bức tranh ngọn hải đăng."},{"type":"divider","html":""},{"type":"prose","html":"Sân chiếu phim lắng xuống trong tiếng <em>Máy Lọc Nước Công Nghiệp</em> rền đều. Dưới mái hiên quầy đồ ăn, Chỉ huy ngồi cùng Groza và Leva đối diện Preston Garvey. Chiếc mũ rộng vành đặt trên gối anh; dưới ánh đèn dây vàng ấm, đôi mắt Preston đã rũ sạch vẻ rệu rã từ những ngày ở Concord, chỉ còn ánh nhìn của người sắp có việc để làm."},{"type":"prose","html":"Chỉ huy xác nhận thẳng: Starlight Drive-In giao cho Preston đứng tên, phát triển thành tổng hành dinh tiền phương, trung tâm tị nạn và ngã tư giao thương của <em>Minutemen</em>."},{"type":"prose","html":"Preston im lặng một nhịp."},{"type":"dialogue_p","html":"&quot;Tôi nghe nhiều lời hứa về chỗ đứng rồi,&quot; anh nói. &quot;Đây là lần đầu có người đưa tận tay tôi một cái cổng bằng xe buýt.&quot;"},{"type":"prose","html":"Anh vuốt vành mũ rồi vào việc ngay: sáng mai định về Sanctuary đón luôn Sturges, Mama Murphy cùng vợ chồng Jun và Marcy Long xuống phụ một tay."},{"type":"prose","html":"Chỉ huy liếc Groza. Giọng cô mềm nhưng rành mạch:"},{"type":"dialogue_p","html":"&quot;Chia hai nhịp hợp lý hơn, anh Garvey. Sáng mai chỉ gọi Sturges sang trước, kèm Vepley đi cùng phụ hậu cần. Cần tay nghề ông ấy phối hợp công khai với cô McGovern đóng nhà gỗ dân sự và dựng Tháp Đài Phát Thanh Chiêu Mộ lên đỉnh màn chiếu xanh.&quot;"},{"type":"dialogue_p","html":"&quot;Còn Mama Murphy với nhà Long thì khoan vội,&quot; Leva tiếp, ngón tay gõ khẽ mặt bàn. &quot;Sân mới chỉ có lán tạm. Kéo một cụ bà và người đa nghi như cô Marcy xuống bãi công trường chỉ thêm rối. Đợi đài phát sóng, khu nhà ở, trạm y tế với sạp chợ thành hình rồi hẵng đón cả nhóm Sanctuary chuyển hẳn xuống.&quot;"},{"type":"prose","html":"Vừa hợp tâm lý dân thường, vừa khớp một tính toán ngài không nói ra trước mặt Preston: Sanctuary Hills phải yên tĩnh tuyệt đối, ngôi nhà xanh của Nora được giữ nguyên vẹn, và về sau chân Đồi Vault 111 sạch bóng tai mắt dân sự."},{"type":"prose","html":"Preston gật chậm, tâm phục khẩu phục: &quot;Tôi không thấy chỗ nào cần sửa.&quot;"},{"type":"prose","html":"Anh đứng dậy đội lại mũ, chủ động đề nghị:"},{"type":"dialogue_p","html":"&quot;Tối nay tôi ở lại trực chốt. Họ vừa trải qua chuyện không ai nên trải qua—có gương mặt quen bên ngoài, họ ngủ dễ hơn. Cho tôi nhận ca gác cổng Bắc. Một nơi nữa cần giúp, như tôi vẫn quen nói.&quot;"},{"type":"prose","html":"Khóe miệng anh nhích lên một phân—với Preston, đó đã là nụ cười. Ngoài cổng Bắc, <em>Prototype Sentry Bot MK IV</em> vẫn giữ chế độ tuần tra tuyến liên vùng, đều đặn lượn một vòng trục Bắc rồi quay về dừng nạp nhiệt trước chốt anh—vừa là tấm khiên thép gác chung, vừa giữ đường liên kết kho tổng trên <em>Bàn Đỏ</em> sáng xanh không đứt. Preston bảo trong tất cả những người từng gác cùng, nó là kẻ ít than phiền nhất."},{"type":"dialogue_p","html":"&quot;Tổ chốt giữ qua đêm,&quot; Groza đếm gọn. &quot;Tôi, Leva, Suomi, Welrod, Lind, Basti, Vector và Mechty.&quot;"},{"type":"dialogue_p","html":"&quot;Mechty ngủ cũng tính là gác à?&quot; Leva nhướng mày."},{"type":"dialogue_p","html":"&quot;Trên mái nhà thì tính là gác trên cao,&quot; Groza đáp rất nghiêm túc."},{"type":"prose","html":"Preston xách súng bước ra cổng Bắc. Tiếng xả hơi <em>xìiiii</em> ngắn ngủi của gã khổng lồ ba chân vọng lại như lời chào giữa hai kẻ gác đêm lâu năm."},{"type":"divider","html":""},{"type":"prose","html":"Quá nửa đêm, dân tị nạn Covenant đã thiếp ngủ trong khu lán quanh quầy đồ ăn. Ngoài cổng Bắc, bóng lưng Preston Garvey ngồi tựa thùng đạn cạnh tiếng thở hơi trầm đục của con <em>Sentry Bot</em>."},{"type":"prose","html":"Chỉ huy đứng một mình cạnh <em>Bàn Đỏ</em>. Lưới xanh lục bung lên dưới lòng bàn tay, hiện kho vật tư liên thông từ Sanctuary. Đường truyền vẫn xanh nhờ các vòng chạy tuyến của cỗ máy ba chân. Ngài lướt qua gỗ ván, thép tấm và dây đồng, nhẩm tính lượng cần dựng khu nhà ở cho dân mới: đủ cho hai dãy, thiếu cho ba. Ngài không đụng vào nhánh chia sẻ quyền bản vẽ—còn những việc khác đang chờ trên đỉnh đồi."},{"type":"prose","html":"Chắc chắn không còn mắt người ngoài, ngài lặng lẽ kéo cửa trượt thép gian nhà kho dưới màn chiếu, bước vào khoang lái bộ <em>Power Armor T-51</em> xanh ô-liu. Khớp lưng khép kín kêu <em>tách</em>."},{"type":"prose","html":"Ngài phát lệnh câm lặng qua kênh <em>Zener</em>:"},{"type":"dialogue_p","html":"&quot;Đội hình rút đêm tập hợp. Xuất phát về Đồi 111. Giữ im lặng.&quot;"},{"type":"dialogue_p","html":"&quot;Rõ,&quot; Klukai, Cheeta và Papasha nối nhau đáp gọn."},{"type":"prose","html":"Đoàn rút quân lách êm qua cửa trượt thép Lối 3 sát hông tòa rạp, khuất sau gò đất tránh trọn tầm mắt Preston bên cổng Bắc. Chỉ huy đi đầu trong bộ giáp, từng bước thép nện rìa cỏ nặng và đều. Tám bóng người xếp hàng theo sau: bộ ba POL-03 gồm Papasha, Mosin-Nagant và Tiền bối Nagant lần đầu được dẫn về căn cứ chính, mắt quét kỹ từng khúc cua đêm; kế tiếp là Cheeta, Balthilde và Klukai—Klukai bước nhanh hơn thường lệ một chút như người sắp nhận lại món đồ quý nhất; Lenna ôm bộ thiết bị chứa tệp nhật ký trạm lặp về cho Mayling; Asteria vác khẩu <em>5.56mm</em> khóa đuôi."},{"type":"prose","html":"Chốt cuối cả đoàn dưới ánh trăng nhạt là sáu cỗ máy cửa hàng tàn tạ."},{"type":"prose","html":"Hai con <em>Protectron</em> lạch bạch bế khung ngủ đông của Ada và hai sọt linh kiện quý, bước đều không đổi nhịp. Con <em>Gutsy</em> cụt tay laser bay lệch lạc, lầm bầm chửi đổng khe khẽ vào khoảng không với loa vặn nhỏ, vẫn chưa biết mình thiếu mất gì. Con <em>Mr. Handy</em> cầm cưa đĩa giữ sườn giữa, con còn một càng kẹp bám sát. Khóa sổ sau chót là quả cầu <em>Mr. Handy</em> mất sạch ba tay lơ lửng chòng chành, buông tiếng thở dài Anh-Anh chán đời dưới ánh trăng:"},{"type":"dialogue_p","html":"&quot;Tuyệt vời. Thật sự tuyệt vời.&quot;"},{"type":"prose","html":"Trên tháp giàn giáo vươn tới đỉnh màn chiếu sắt xanh, Groza đứng một mình dõi theo. Đoàn bóng thép và dàn máy lạch bạch thu nhỏ dần, hòa vào con đường nhựa phía Bắc dẫn về Đồi Vault 111 cho tới khi tiếng bước chân cuối cùng tan hẳn vào bóng đêm."},{"type":"prose","html":"Dưới chân tháp, đèn dây bóng tròn của Suomi vẫn sáng dịu—ấm và nhỏ—giữa pháo đài tôn thép đã ngủ."}]}
+{
+  "id": "ch4_04a",
+  "chapter_num": 4,
+  "chapter_code": "CHƯƠNG 4",
+  "chapter_title": "Di Sản Minutemen (Phần 1 · Đang cập nhật)",
+  "code": "Hồi 4.4A",
+  "title": "CHỢ SẮT VỤN VỀ BÃI, NGÒI NỔ DƯỚI TRANH HẢI ĐĂNG & CHUYẾN RÚT QUÂN TRONG ĐÊM",
+  "location": "Pháo Đài Starlight · Chợ Sắt Vụn & Đêm Rút Quân",
+  "map_node": "starlight_drivein",
+  "accent": "#fb923c",
+  "scene": {
+    "file": "assets/ln/scenes/ch4/ch4_starlight_fort.webp",
+    "label": "Công Trường Pháo Đài Starlight",
+    "desc": "Sân rạp chiếu Starlight dựng tường tôn thép, chợ sắt vụn và bệ pháo phòng thủ (Hồi 4.4A)",
+    "gradient": "linear-gradient(135deg, #1d1a14 0%, #524024 50%, #0f0d0a 100%)",
+    "accent": "#fb923c",
+    "id": "ch4_starlight_fort",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/gfl2_elmo_night.mp3",
+    "label": "Revealing Sincerity — Đêm Trên Boong Elmo (GFL2)",
+    "desc": "Nhạc sinh hoạt đêm yên tĩnh trên boong tàu Elmo & Đồi Vault 111",
+    "id": "gfl2_elmo_night",
+    "exists": true
+  },
+  "video": null,
+  "cues": [
+    {
+      "file": "assets/ln/cues/doctor_patricia_voice.mp3",
+      "kind": "voice",
+      "speaker": "Doctor Patricia",
+      "label": "🔊 Giọng Doctor Patricia — Phòng y tế Covenant",
+      "quote": "\"Let me take a look if you're hurt. We keep everyone in Covenant healthy.\"",
+      "id": "doctor_patricia_voice",
+      "exists": true
+    }
+  ],
+  "excerpt": "Chiều muộn, nắng trên Starlight Drive-In ngả màu mật ong cũ.",
+  "word_count": 3100,
+  "read_minutes": 13,
+  "has_video": false,
+  "has_holotape": false,
+  "has_voice": true,
+  "cast_keys": [
+    "groza",
+    "vepley",
+    "mayling shen",
+    "mechty",
+    "balthilde",
+    "suomi",
+    "cheeta",
+    "asteria",
+    "klukai",
+    "leva",
+    "lenna",
+    "vector",
+    "welrod",
+    "faelynn",
+    "lind",
+    "nagant",
+    "papasha",
+    "mosin-nagant",
+    "basti",
+    "preston",
+    "sturges",
+    "mama_murphy",
+    "jun_long",
+    "marcy_long",
+    "sentry_bot",
+    "swanson",
+    "penny_fitzgerald",
+    "doctor_patricia",
+    "jacob_orden",
+    "deezer",
+    "roslyn_chambers",
+    "nora",
+    "ada",
+    "talia_mcgovern",
+    "brian_fitzgerald",
+    "ted_huntley"
+  ],
+  "companions": [
+    {
+      "key": "groza",
+      "name": "Groza",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_groza",
+      "chibi_url": "assets/chibis/gfl2_groza.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "vepley",
+      "name": "Vepley",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_vepley",
+      "chibi_url": "assets/chibis/gfl2_vepley.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mayling shen",
+      "name": "Mayling Shen",
+      "role": "Kỹ sư tàu MBV Elmo",
+      "kind": "elmo_npc",
+      "doll_id": "",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mechty",
+      "name": "Mechty",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_mechty",
+      "chibi_url": "assets/chibis/gfl2_mechty.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "balthilde",
+      "name": "Balthilde",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_balthilde",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "suomi",
+      "name": "Suomi",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_suomi",
+      "chibi_url": "assets/chibis/gfl2_suomi.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "cheeta",
+      "name": "Cheeta",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_cheeta",
+      "chibi_url": "assets/chibis/gfl2_cheeta.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "asteria",
+      "name": "Asteria",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_asteria",
+      "chibi_url": "assets/chibis/gfl2_asteria.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "klukai",
+      "name": "Klukai",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_klukai",
+      "chibi_url": "assets/chibis/gfl2_klukai.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "leva",
+      "name": "Leva",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_leva",
+      "chibi_url": "assets/chibis/gfl2_leva.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "lenna",
+      "name": "Lenna",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_lenna",
+      "chibi_url": "assets/chibis/doll_lenna.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "vector",
+      "name": "Vector",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_vector",
+      "chibi_url": "assets/chibis/gfl2_vector.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "welrod",
+      "name": "Welrod",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_welrod",
+      "chibi_url": "assets/chibis/gfl2_welrod.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "faelynn",
+      "name": "Faelynn",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_faelynn",
+      "chibi_url": "assets/chibis/doll_faelynn.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "lind",
+      "name": "Lind",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_lind",
+      "chibi_url": "assets/chibis/gfl2_lind.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "nagant",
+      "name": "Nagant",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_nagant",
+      "chibi_url": "assets/chibis/gfl2_nagant.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "papasha",
+      "name": "Papasha",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_papasha",
+      "chibi_url": "assets/chibis/gfl2_papasha.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mosin-nagant",
+      "name": "Mosin-Nagant",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_mosin_nagant",
+      "chibi_url": "assets/chibis/gfl2_mosin_nagant.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "basti",
+      "name": "Basti",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_basti",
+      "chibi_url": "assets/chibis/gfl2_basti.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "preston",
+      "name": "Preston Garvey",
+      "role": "Dân quân Minutemen",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/preston.webp",
+      "cue_id": "preston_concord",
+      "cue_file": "assets/ln/cues/preston_concord.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "sturges",
+      "name": "Sturges",
+      "role": "Kỹ sư & Thợ máy dân dụng",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/sturges.jpg",
+      "cue_id": "sturges_greet",
+      "cue_file": "assets/ln/cues/sturges_greet.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "mama_murphy",
+      "name": "Mama Murphy",
+      "role": "Nhà tiên tri Thị Kiến",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/mama_murphy.webp",
+      "cue_id": "mama_murphy_sight",
+      "cue_file": "assets/ln/cues/mama_murphy_sight.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "jun_long",
+      "name": "Jun Long",
+      "role": "Cư dân Sanctuary Hills",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/jun_long.jpg",
+      "cue_id": "jun_long_voice",
+      "cue_file": "assets/ln/cues/jun_long_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "marcy_long",
+      "name": "Marcy Long",
+      "role": "Cư dân Sanctuary Hills",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/marcy_long.jpg",
+      "cue_id": "marcy_long_voice",
+      "cue_file": "assets/ln/cues/marcy_long_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "sentry_bot",
+      "name": "Prototype Sentry Bot",
+      "role": "Xe tăng tự hành ba chân Mk. IV",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/sentry_bot.jpg",
+      "cue_id": "sentry_bot_voice",
+      "cue_file": "assets/sfx/robots/sentry_bot_1.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "swanson",
+      "name": "Swanson",
+      "role": "Người gác cổng & giám khảo bài kiểm tra SAFE",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/swanson.webp",
+      "cue_id": "swanson_safe_test",
+      "cue_file": "assets/ln/cues/swanson_safe_test.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "penny_fitzgerald",
+      "name": "Penny Fitzgerald",
+      "role": "Chủ tiệm tạp hóa thị trấn Covenant",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/penny_fitzgerald.webp",
+      "cue_id": "penny_fitzgerald_voice",
+      "cue_file": "assets/ln/cues/penny_fitzgerald_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "doctor_patricia",
+      "name": "Doctor Patricia",
+      "role": "Bác sĩ phòng y tế Covenant",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/doctor_patricia.webp",
+      "cue_id": "doctor_patricia_voice",
+      "cue_file": "assets/ln/cues/doctor_patricia_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "jacob_orden",
+      "name": "Jacob Orden",
+      "role": "Thị trưởng thị trấn Covenant",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/jacob_orden.webp",
+      "cue_id": "jacob_orden_voice",
+      "cue_file": "assets/ln/cues/jacob_orden_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "deezer",
+      "name": "Deezer",
+      "role": "Mister Handy bán nước chanh Covenant",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/deezer.webp",
+      "cue_id": "deezer_lemonade",
+      "cue_file": "assets/ln/cues/deezer_lemonade.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "roslyn_chambers",
+      "name": "Roslyn Chambers",
+      "role": "Nhà nghiên cứu trưởng khu phức hợp ngầm",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/roslyn_chambers.webp",
+      "cue_id": "roslyn_chambers_voice",
+      "cue_file": "assets/ln/cues/roslyn_chambers_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "nora",
+      "name": "Nora",
+      "role": "Chủ nhân tiền chiến căn nhà xanh & cuộn băng \"Hi Honey!\"",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/nora.webp",
+      "cue_id": "holotape_hihoney",
+      "cue_file": "assets/ln/cues/holotape_hihoney.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "ada",
+      "name": "Ada",
+      "role": "Chiến binh Automatron sống sót đoàn buôn Jackson",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/ada.webp",
+      "cue_id": "ada_voice",
+      "cue_file": "assets/sfx/robots/ada_1.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "talia_mcgovern",
+      "name": "Talia McGovern",
+      "role": "Thợ cơ khí & bảo trì thiết bị Covenant",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/talia_mcgovern.webp",
+      "cue_id": "talia_mcgovern_voice",
+      "cue_file": "assets/ln/cues/talia_mcgovern_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "brian_fitzgerald",
+      "name": "Brian Fitzgerald",
+      "role": "Cư dân thị trấn Covenant & chồng Penny Fitzgerald",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/brian_fitzgerald.webp",
+      "cue_id": "brian_fitzgerald_voice",
+      "cue_file": "assets/ln/cues/brian_fitzgerald_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "ted_huntley",
+      "name": "Ted Huntley",
+      "role": "Thợ săn & lính gác tháp Covenant",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/ted_huntley.webp",
+      "cue_id": "ted_huntley_voice",
+      "cue_file": "assets/ln/cues/ted_huntley_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "html": "Chiều muộn, nắng trên Starlight Drive-In ngả màu mật ong cũ."
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde vừa từ gara Đồi Vault 111 đi bộ xuống sau khi tiện xong trục chính cho chiếc <em>Speed Star</em>, bụi thép còn vương trên tạp dề. Cô đứng cùng Lind và Suomi gần cửa trượt thép của gian nhà kho bê-tông dưới chân màn chiếu xanh, chờ lô linh kiện lớn Cheeta báo trước qua <em>Zener</em>. Trên chòi giàn giáo, Vector ngồi vắt chân, ngón cái mở rồi đóng nắp chiếc bật lửa. Trên mái hiên tôn quầy đồ ăn, Mechty nằm im trong lô cốt ván gỗ xộc xệch, ngay phía trên bức tranh con mèo béo treo nghiêng ba độ bên hông vách tôn. Dưới mái che tôn rỉ bảo vệ bức tranh ngọn hải đăng giữa sân, Basti mặc áo khoác kín cổ che đường sẹo keo polyme trên vai, ngồi xổm kiểm lại dây kíp hàng mìn <em>Cuties</em>, từng sợi một như người đếm hạt tràng."
+    },
+    {
+      "type": "prose",
+      "html": "Từ hướng Đông, một đám rước lạch bạch kéo tới."
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta đi đầu, cầm que kẹo mút như gậy chỉ huy. Papasha khoác khẩu <em>PPSh-41</em> lùa ở sườn sau. Sáu cỗ máy cửa hàng tàn tạ chui qua chốt cổng chữ S kẹp xác xe buýt vàng dưới biển nước ngọt—lần lượt, rè rè và lệch nhịp như một đoàn đưa tang đã quên mất ai nằm trong quan tài."
+    },
+    {
+      "type": "prose",
+      "html": "Hai con <em>Protectron</em> lành lặn nhất bước trước. Con đầu dùng đôi tay tải nặng bế gọn khung xác ngủ đông của Ada; con sau ôm hai sọt sắt xếp chồng đầy phế liệu mô-đun, lớp sơn tróc từng mảng. Chúng bước đều, vô cảm, mỗi bước một tiếng <em>cạch</em>."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đang thi hành nhiệm vụ,&quot; con bên trái nói, giọng phẳng như tờ giấy. &quot;Xin hãy giữ bình tĩnh.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chẳng ai đang hoảng cả."
+    },
+    {
+      "type": "prose",
+      "html": "Sau chúng là con biến thể <em>Gutsy</em>—Trợ lý Quản lý. Nó mất sạch tay laser lẫn một càng phụ, chỉ còn hai càng lơ lửng phụt khói đen, thân cầu nghiêng lệch nhưng vẫn tiến vào sân như dẫn đầu đại đội. Loa rè gầm vang giọng sĩ quan quân đội khàn gắt:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tao mới chỉ khởi động thôi! Hoo-ah! Đau đớn chỉ là sự yếu đuối đang thoát khỏi cơ thể thôi!&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nó chưa biết mình bị cụt đâu,&quot; Cheeta thì thầm với Balthilde. &quot;Đừng báo.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cuối đoàn là ba con <em>Mr. Handy</em>. Một con mất sạch ba tay, chỉ còn quả cầu thân trơ trụi bay chòng chành như bong bóng xì hơi. Con thứ hai còn đúng một càng kẹp vung vẩy. Con thứ ba cầm cưa đĩa, lành lặn nhất và chán đời nhất. Quả cầu không tay lắc lư qua ngưỡng kho, cất giọng quản gia Anh-Anh mỉa mai:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Một con robot không thể có lấy một phút yên thân sao?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde chẳng nghe lọt câu nào. Con <em>Protectron</em> vừa hạ hai sọt xuống nền kho khô ráo, tấm bạt hé ra, và mắt cô dính chặt vào đó: cụm đầu phát tia laser vỏ còn nguyên, tay cưa đĩa răng thô cùng cuộn dây đồng phóng điện từ Covenant lẫn tòa nhà điện tử xếp lớp gọn gàng."
+    },
+    {
+      "type": "prose",
+      "html": "Papasha bước vào sau cùng, nhìn khắp bãi bằng ánh mắt người mới rơi xuống thế giới này hồi sáng chưa đọc xong tờ hướng dẫn. Cheeta chỉ vào gian kho dưới chân màn chiếu:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cất Ada vào kho trước. Khô, mát, khuất mắt.&quot; Cô quay sang Balthilde, giọng vẫn vui. &quot;Bên Covenant xong rồi chị ơi. Bức tường trắng sập luôn. Chỉ huy đang dẫn người về sau.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Dưới chân bức tranh hải đăng, bàn tay Basti ngừng trên sợi dây kíp."
+    },
+    {
+      "type": "prose",
+      "html": "Cô đứng dậy, bước chậm lại gần cửa kho. Giọng cô thấp và lạnh như lưỡi dao vừa rút vỏ:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thế đám người trong cái làng sơn trắng đó chết hết rồi chứ?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cheeta quay phắt sang định cản, nhưng Papasha nhanh hơn. Không biết nửa chữ về căn hầm mổ dưới đáy hồ, cô đáp thật thà như nói chuyện thời tiết:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Mấy kẻ cầm đầu chết hết rồi chị ạ. Còn sáu bảy người sống sót, Chỉ huy với một người tên Preston đang dẫn về đây ở tạm.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mắt Basti tối sầm."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ có thế. Không tiếng thét, không đổi sắc mặt. Cô quay phắt về hòm đạn, vơ túi mìn <em>Cuties</em> vẽ mặt mèo kẹp cuộn kíp nổ rồi sải bước thẳng ra chốt cổng chữ S Lối 1. Đón đầu. Thổi sạch trước khi chúng kịp đặt chân vào sân."
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde đã sải bước chặn trước, hai tay khóa cứng cả hai cổ tay Basti bằng sức cơ khí không chừa khe giằng co. Lind gác khẩu <em>AA-12</em> cùng Suomi trượt ra chắn ngang cửa trượt thép. Trên giàn giáo, chiếc bật lửa của Vector đóng sập lại đánh <em>tách</em>."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nghe em,&quot; Cheeta nói rất nhanh. &quot;Bọn đầu sỏ năm xưa—mụ tiến sĩ, lão trưởng làng, bà bác sĩ, gã gác cổng—chết sạch rồi! Đám đang tới chỉ là bà thợ máy với vợ chồng chủ tiệm mất hết nhà cửa. Chỉ huy dẫn họ về thì chắc chắn có lý do.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Papasha đứng khựng lại nửa bước. Cô vừa chạm trúng vết sẹo cũ mình không hề hay biết, và lần đầu tiên từ sáng, cô thôi nhìn quanh như khách tham quan."
+    },
+    {
+      "type": "prose",
+      "html": "Basti gồng cổ tay trong gọng kìm của Balthilde thêm hai nhịp thở, rồi buông lỏng. Túi mìn bay qua vai Suomi đập xuống bê-tông; mấy quả <em>Cuties</em> chưa lắp kíp lăn lóc dưới chân Lind, mặt mèo cười toe toét nhìn trời."
+    },
+    {
+      "type": "prose",
+      "html": "Cơn giận không tắt—nó chỉ chìm xuống, cháy lạnh dưới lớp áo khoác kín cổ che vết sẹo vai. Cô quay lưng về bóng tối dưới chân bức tranh ngọn hải đăng, ngồi xuống ghim mắt ra chốt cổng xe buýt Lối 1, chờ Chỉ huy về nói cho ra lẽ."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Đoàn di tản vượt đỉnh dốc cuối khi nắng phía Tây chuyển tím thẫm."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy đi đầu trong bộ <em>Power Armor T-51</em> xanh ô-liu, mỗi bước thép nện xuống mặt đường nặng và đều. Qua lớp kính cong liền khối, ngài đếm đủ tám bóng người bọc hai sườn: Groza, Klukai, Asteria, Welrod, Leva, Lenna, Mosin-Nagant và Tiền bối Nagant. Ở giữa, Preston Garvey dẫn đám dân Covenant lê bước: Talia McGovern ôm hòm đồ nghề cùng con mèo mướp thò đầu khỏi cổ áo khoác, vợ chồng Penny và Brian Fitzgerald kéo xe chở két sắt nặng bên cạnh con <em>Deezer</em> xanh dương cụt một càng bay rè rè, Ted Huntley lầm lũi đẩy càng xe trái, còn hai cư dân ôm hòm quỹ nắp chai của Orden, túi hạt giống cùng bộ dụng cụ phẫu thuật và thuốc men."
+    },
+    {
+      "type": "prose",
+      "html": "Starlight Drive-In hiện ra sừng sững trước mắt họ."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ sau một đêm, bãi chiếu phim mục nát đã mọc thành pháo đài tôn thép rỉ sét, lỳ lợm như vốn đứng đó từ trước chiến tranh. Xác xe buýt vàng kẹp chặt làm cổng chữ S dưới biển nước ngọt. Tháp bắn tỉa giàn giáo vươn lên đỉnh tấm màn chiếu sắt xanh. Dãy đèn dây bóng tròn của Suomi vừa bật sáng ánh vàng ấm, còn giữa bãi, <em>Máy Lọc Nước Công Nghiệp</em> rền trầm ổn—tiếng của thứ đang chạy đúng thiết kế."
+    },
+    {
+      "type": "prose",
+      "html": "Dân Covenant đứng thở. Brian chớp mắt hai lần như sợ cảnh tượng tan biến mất."
+    },
+    {
+      "type": "prose",
+      "html": "Cửa trượt thép mở ra. Gót người cuối vừa lách qua cổng xe buýt vào sân thì từ trục nhựa phía Bắc vọng tới tiếng thép nện rền đất."
+    },
+    {
+      "type": "sfx",
+      "html": "Rầm… rầm… rầm…"
+    },
+    {
+      "type": "prose",
+      "html": "<em>Prototype Sentry Bot MK IV</em> vừa kết thúc vòng chạy tuyến tiếp tế từ hướng Sanctuary. Gã khổng lồ ba chân dừng ngang rìa cổng Bắc, phụt hai luồng hơi trắng tản nhiệt rít <em>xìiiii!</em> chói tai."
+    },
+    {
+      "type": "prose",
+      "html": "Cả nhóm dân Covenant cứng đờ."
+    },
+    {
+      "type": "prose",
+      "html": "Mới vài tiếng trước, một cỗ máy ba chân sơn vàng vừa tự hủy thổi tan xác thị trưởng Jacob Orden trước mắt họ. Brian kéo Penny lùi sát thành xe. Ted buông tuột càng xe, mặt cắt không còn giọt máu. Con mèo mướp của Talia rụt hẳn đầu vào áo."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy vừa nhấc tay trong lớp giáp thì Preston đã nhanh hơn. Anh bước chắn lên trước, hai tay xòe ra bình thản:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Không sao đâu. Bình tĩnh. Nó là của bên mình.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Balthilde từ cạnh nhà kho sải bước ra, chùi dầu vào tạp dề rồi đứng sát thân thép vỗ <em>bốp!</em> lên đùi sắt nó, hất cằm chỉ con mắt cảm biến sáng xanh lục đều đặn—không sơn vàng công nghiệp, không mũi khoan đỏ:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thấy màu mắt chưa? Xanh. Đơn vị tuần tra hạng nặng của phe ta giữ sạch trục phía Bắc. Đường các người vừa đi không có cướp hay quái vật bén mảng là nhờ đứa này.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Nó xoay đầu cảm biến một vòng như đang nghe mình bị đem làm ví dụ, rồi phát một tiếng <em>bíp</em> lịch sự."
+    },
+    {
+      "type": "prose",
+      "html": "Nỗi khiếp đảm trên mặt dân Covenant lỏng ra từng chút. Brian thở hắt dài. Ted nhặt lại càng xe. Penny nhìn gã khổng lồ thêm một nhịp rồi mới nhẹ nhõm thật sự."
+    },
+    {
+      "type": "prose",
+      "html": "Đội nhà giữ nghiêm <em>Luật Đeo Mặt Nạ</em>. Nước sạch từ hồ lọc được phát bằng gáo, lán tạm bằng ván và bạt chia gọn quanh quầy đồ ăn. Gian nhà kho bê-tông giấu sáu con máy cửa hàng và khung Ada đóng chặt cửa thép, Cheeta cùng Papasha đứng canh ngoài như hai bà gác cổng."
+    },
+    {
+      "type": "prose",
+      "html": "Bên hiên quầy, Penny và Brian kê két sắt sát tường như đặt đứa trẻ ngủ. Talia thả con mèo mướp trên túi vải, mở hòm đồ nghề cúi xuống con <em>Deezer</em> cụt càng. Cô không thay cánh tay mới hay độ vũ khí—chỉ gò vết móp cháy xém trên lớp vỏ xanh dương, bọc cách điện kín bó dây ở khớp cụt và lọc sạch bụi cháy trong loa, rồi gõ nhẹ thân nó lùi lại."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nước chanh miễn phí… sẵn sàng phục vụ quý khách,&quot; giọng Deezer vang trong trẻo, hết hẳn tiếng rè. Vết cụt vẫn ở đó—dấu tích sống của một nơi không còn nữa."
+    },
+    {
+      "type": "prose",
+      "html": "Chờ dân tị nạn vào hết lán nghỉ, Chỉ huy ra khoảng sân tối phía sau gian nhà kho—khuất hẳn tầm mắt và tầm nghe của Preston lẫn dân thường—xả chốt bước ra khỏi bộ <em>T-51</em> dựng gọn bên tường. Vừa xoay người, Basti đã đứng chắn ngay lối đi."
+    },
+    {
+      "type": "prose",
+      "html": "Không còn vỏ bọc lính đánh thuê, giọng cô nén chặt vừa giận vừa uất nghẹn:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Darling.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy dừng lại."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nụ cười ngọt giả tạo của đám đó đã dụ Faelynn chui vào bẫy Mìn Xung Điện,&quot; cô nói, tay siết vạt áo kín vai. &quot;Lưỡi cưa nhiệt quay sát thái dương con bé dưới căn hầm đáy hồ. Giờ anh để chính người làng đó ngủ cạnh bức tranh em vẽ bằng cả mạng sống để gọi anh về. Tại sao?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Ngài không lùi, không bảo cô bình tĩnh."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Em không phải tha thứ cho ai,&quot; ngài đáp thẳng. &quot;Cũng không ai đòi em rộng lượng.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Ngài điểm rõ từng sự thật: toàn bộ đầu sỏ gây tội—Chambers, Orden, Patricia, Swanson—đều đã trả giá bằng mạng sống. Những người ngoài lán kia mất sạch tường trắng lẫn ảo tưởng, đổi lại họ mang tới tay nghề thợ máy, vốn buôn, bộ dụng cụ phẫu thuật sạch—và là nền móng dân sự để Preston dựng lại <em>Minutemen</em> làm lá chắn tuyến Bắc."
+    },
+    {
+      "type": "cue",
+      "file": "assets/ln/cues/doctor_patricia_voice.mp3",
+      "kind": "voice",
+      "speaker": "Doctor Patricia",
+      "label": "🔊 Giọng Doctor Patricia — Phòng y tế Covenant",
+      "quote": "\"Let me take a look if you're hurt. We keep everyone in Covenant healthy.\"",
+      "id": "doctor_patricia_voice",
+      "exists": true
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Còn đây là ranh giới,&quot; ngài nói, giọng đều và cứng như thép. &quot;Em không bao giờ phải mỉm cười với họ. Không một ai trong số họ được bén mảng lên Đồi 111, hay lại gần Faelynn.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Basti cắn môi im lặng thật lâu. Ánh đèn hắt mờ từ góc mái tôn quệt lên nửa gương mặt cô, nơi cơn thịnh nộ lắng xuống thành một thỏa thuận lạnh lẽo:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nếu chỉ cần một đứa trong số chúng dám trưng lại cái mặt cười giả tạo đó trước mặt em—em không nương tay đâu.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Biết rồi.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cô quay lưng bước ngược về bóng tối cạnh bức tranh ngọn hải đăng."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Sân chiếu phim lắng xuống trong tiếng <em>Máy Lọc Nước Công Nghiệp</em> rền đều. Dưới mái hiên quầy đồ ăn, Chỉ huy ngồi cùng Groza và Leva đối diện Preston Garvey. Chiếc mũ rộng vành đặt trên gối anh; dưới ánh đèn dây vàng ấm, đôi mắt Preston đã rũ sạch vẻ rệu rã từ những ngày ở Concord, chỉ còn ánh nhìn của người sắp có việc để làm."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy xác nhận thẳng: Starlight Drive-In giao cho Preston đứng tên, phát triển thành tổng hành dinh tiền phương, trung tâm tị nạn và ngã tư giao thương của <em>Minutemen</em>."
+    },
+    {
+      "type": "prose",
+      "html": "Preston im lặng một nhịp."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tôi nghe nhiều lời hứa về chỗ đứng rồi,&quot; anh nói. &quot;Đây là lần đầu có người đưa tận tay tôi một cái cổng bằng xe buýt.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Anh vuốt vành mũ rồi vào việc ngay: sáng mai định về Sanctuary đón luôn Sturges, Mama Murphy cùng vợ chồng Jun và Marcy Long xuống phụ một tay."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy liếc Groza. Giọng cô mềm nhưng rành mạch:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chia hai nhịp hợp lý hơn, anh Garvey. Sáng mai chỉ gọi Sturges sang trước, kèm Vepley đi cùng phụ hậu cần. Cần tay nghề ông ấy phối hợp công khai với cô McGovern đóng nhà gỗ dân sự và dựng Tháp Đài Phát Thanh Chiêu Mộ lên đỉnh màn chiếu xanh.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Còn Mama Murphy với nhà Long thì khoan vội,&quot; Leva tiếp, ngón tay gõ khẽ mặt bàn. &quot;Sân mới chỉ có lán tạm. Kéo một cụ bà và người đa nghi như cô Marcy xuống bãi công trường chỉ thêm rối. Đợi đài phát sóng, khu nhà ở, trạm y tế với sạp chợ thành hình rồi hẵng đón cả nhóm Sanctuary chuyển hẳn xuống.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Vừa hợp tâm lý dân thường, vừa khớp một tính toán ngài không nói ra trước mặt Preston: Sanctuary Hills phải yên tĩnh tuyệt đối, ngôi nhà xanh của Nora được giữ nguyên vẹn, và về sau chân Đồi Vault 111 sạch bóng tai mắt dân sự."
+    },
+    {
+      "type": "prose",
+      "html": "Preston gật chậm, tâm phục khẩu phục: &quot;Tôi không thấy chỗ nào cần sửa.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Anh đứng dậy đội lại mũ, chủ động đề nghị:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tối nay tôi ở lại trực chốt. Họ vừa trải qua chuyện không ai nên trải qua—có gương mặt quen bên ngoài, họ ngủ dễ hơn. Cho tôi nhận ca gác cổng Bắc. Một nơi nữa cần giúp, như tôi vẫn quen nói.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Khóe miệng anh nhích lên một phân—với Preston, đó đã là nụ cười. Ngoài cổng Bắc, <em>Prototype Sentry Bot MK IV</em> vẫn giữ chế độ tuần tra tuyến liên vùng, đều đặn lượn một vòng trục Bắc rồi quay về dừng nạp nhiệt trước chốt anh—vừa là tấm khiên thép gác chung, vừa giữ đường liên kết kho tổng trên <em>Bàn Đỏ</em> sáng xanh không đứt. Preston bảo trong tất cả những người từng gác cùng, nó là kẻ ít than phiền nhất."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tổ chốt giữ qua đêm,&quot; Groza đếm gọn. &quot;Tôi, Leva, Suomi, Welrod, Lind, Basti, Vector và Mechty.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Mechty ngủ cũng tính là gác à?&quot; Leva nhướng mày."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Trên mái nhà thì tính là gác trên cao,&quot; Groza đáp rất nghiêm túc."
+    },
+    {
+      "type": "prose",
+      "html": "Preston xách súng bước ra cổng Bắc. Tiếng xả hơi <em>xìiiii</em> ngắn ngủi của gã khổng lồ ba chân vọng lại như lời chào giữa hai kẻ gác đêm lâu năm."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Quá nửa đêm, dân tị nạn Covenant đã thiếp ngủ trong khu lán quanh quầy đồ ăn. Ngoài cổng Bắc, bóng lưng Preston Garvey ngồi tựa thùng đạn cạnh tiếng thở hơi trầm đục của con <em>Sentry Bot</em>."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy đứng một mình cạnh <em>Bàn Đỏ</em>. Lưới xanh lục bung lên dưới lòng bàn tay, hiện kho vật tư liên thông từ Sanctuary. Đường truyền vẫn xanh nhờ các vòng chạy tuyến của cỗ máy ba chân. Ngài lướt qua gỗ ván, thép tấm và dây đồng, nhẩm tính lượng cần dựng khu nhà ở cho dân mới: đủ cho hai dãy, thiếu cho ba. Ngài không đụng vào nhánh chia sẻ quyền bản vẽ—còn những việc khác đang chờ trên đỉnh đồi."
+    },
+    {
+      "type": "prose",
+      "html": "Chắc chắn không còn mắt người ngoài, ngài lặng lẽ kéo cửa trượt thép gian nhà kho dưới màn chiếu, bước vào khoang lái bộ <em>Power Armor T-51</em> xanh ô-liu. Khớp lưng khép kín kêu <em>tách</em>."
+    },
+    {
+      "type": "prose",
+      "html": "Ngài phát lệnh câm lặng qua kênh <em>Zener</em>:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đội hình rút đêm tập hợp. Xuất phát về Đồi 111. Giữ im lặng.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Rõ,&quot; Klukai, Cheeta và Papasha nối nhau đáp gọn."
+    },
+    {
+      "type": "prose",
+      "html": "Đoàn rút quân lách êm qua cửa trượt thép Lối 3 sát hông tòa rạp, khuất sau gò đất tránh trọn tầm mắt Preston bên cổng Bắc. Chỉ huy đi đầu trong bộ giáp, từng bước thép nện rìa cỏ nặng và đều. Tám bóng người xếp hàng theo sau: bộ ba POL-03 gồm Papasha, Mosin-Nagant và Tiền bối Nagant lần đầu được dẫn về căn cứ chính, mắt quét kỹ từng khúc cua đêm; kế tiếp là Cheeta, Balthilde và Klukai—Klukai bước nhanh hơn thường lệ một chút như người sắp nhận lại món đồ quý nhất; Lenna ôm bộ thiết bị chứa tệp nhật ký trạm lặp về cho Mayling; Asteria vác khẩu <em>5.56mm</em> khóa đuôi."
+    },
+    {
+      "type": "prose",
+      "html": "Chốt cuối cả đoàn dưới ánh trăng nhạt là sáu cỗ máy cửa hàng tàn tạ."
+    },
+    {
+      "type": "prose",
+      "html": "Hai con <em>Protectron</em> lạch bạch bế khung ngủ đông của Ada và hai sọt linh kiện quý, bước đều không đổi nhịp. Con <em>Gutsy</em> cụt tay laser bay lệch lạc, lầm bầm chửi đổng khe khẽ vào khoảng không với loa vặn nhỏ, vẫn chưa biết mình thiếu mất gì. Con <em>Mr. Handy</em> cầm cưa đĩa giữ sườn giữa, con còn một càng kẹp bám sát. Khóa sổ sau chót là quả cầu <em>Mr. Handy</em> mất sạch ba tay lơ lửng chòng chành, buông tiếng thở dài Anh-Anh chán đời dưới ánh trăng:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tuyệt vời. Thật sự tuyệt vời.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Trên tháp giàn giáo vươn tới đỉnh màn chiếu sắt xanh, Groza đứng một mình dõi theo. Đoàn bóng thép và dàn máy lạch bạch thu nhỏ dần, hòa vào con đường nhựa phía Bắc dẫn về Đồi Vault 111 cho tới khi tiếng bước chân cuối cùng tan hẳn vào bóng đêm."
+    },
+    {
+      "type": "prose",
+      "html": "Dưới chân tháp, đèn dây bóng tròn của Suomi vẫn sáng dịu—ấm và nhỏ—giữa pháo đài tôn thép đã ngủ."
+    }
+  ]
+}

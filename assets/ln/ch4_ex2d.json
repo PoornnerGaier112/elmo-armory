@@ -1,1 +1,443 @@
-{"id":"ch4_ex2d","chapter_num":4,"chapter_code":"VIỄN CHINH EX-2 · CHƯƠNG 4","chapter_title":"🏍️ Mũi Phía Nam (EX-2 · Klukai T-51 & Đội Cơ Giới)","code":"Hồi EX-2D","title":"Tháp Gạch Bờ Nam, Vệt Lửa Xanh Xé Trời & Vết Cháy Trên Vai Thép","is_side_ops":false,"is_ex_branch":true,"ex_branch":"ex2","ex_branch_code":"EX-2","ex_branch_label":"🏍️ Mũi Phía Nam (EX-2 · Klukai T-51 & Đội Cơ Giới)","unlock_after":"ch4_ex2c","location":"Tháp Gạch Oberland Station · Vệt Lửa Xanh Bờ Nam","map_node":"oberland_station","accent":"#f59e0b","scene":{"file":"assets/ln/scenes/ch4_ex/ex2_ufo_crash.webp","label":"Vệt Lửa Xanh & Hố Đáp Bờ Nam","desc":"Vệt sáng xanh kỳ lạ xé ngang bầu trời phía Nam Oberland và khu rừng cháy sém (Hồi EX-2D & 2F)","gradient":"linear-gradient(135deg, #1b2410 0%, #4d5e19 50%, #0e1308 100%)","accent":"#eab308","id":"ex2_ufo_crash","exists":true},"bgm":{"file":"assets/ln/bgm/fo4_olivia_stealth.mp3","label":"Darkness Falls — Hầm Ngầm USAF Olivia (FO4 OST)","desc":"Nhạc đột kích hầm tối & Phòng Intel 2077 tại Trạm vệ tinh USAF Olivia","id":"fo4_olivia_stealth","exists":true},"video":null,"cues":[{"file":"assets/ln/cues/power_armor_stomp.mp3","kind":"sfx","speaker":"Power Armor T-45","label":"🔊 SFX Bộ Giáp Power Armor T-45 Cất Bước","quote":"Tiếng thủy lực rền vang & bước chân thép nặng hàng tạ chấn động mặt đất","id":"power_armor_stomp","exists":false}],"excerpt":"Ngón trỏ người em gái run bần bật trên vòng cò khiến mũi súng ống nước lắc nhẹ trong gió chiều. Cô lùi sát sau vai chị, mắt mở lớn trước khối thép nửa tấn cao hơn hai mét và chiếc mô-tô…","word_count":3051,"read_minutes":13,"has_video":false,"has_holotape":false,"has_voice":false,"cast_keys":["mayling shen","balthilde","cheeta","asteria","klukai","vector","nagant","mosin-nagant","supervisor_white","supervisor_greene","supervisor_brown","tower_tom"],"companions":[{"key":"mayling shen","name":"Mayling Shen","role":"Kỹ sư tàu MBV Elmo","kind":"elmo_npc","doll_id":"","chibi_url":"assets/chibis/speaker_mayling.webp","cue_id":""},{"key":"balthilde","name":"Balthilde","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_balthilde","chibi_url":"assets/chibis/doll_balthilde.webp","cue_id":""},{"key":"cheeta","name":"Cheeta","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_cheeta","chibi_url":"assets/chibis/gfl2_cheeta.webp","cue_id":""},{"key":"asteria","name":"Asteria","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_asteria","chibi_url":"assets/chibis/gfl2_asteria.webp","cue_id":""},{"key":"klukai","name":"Klukai","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_klukai","chibi_url":"assets/chibis/gfl2_klukai.webp","cue_id":""},{"key":"vector","name":"Vector","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_vector","chibi_url":"assets/chibis/gfl2_vector.webp","cue_id":""},{"key":"nagant","name":"Nagant","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_nagant","chibi_url":"assets/chibis/gfl2_nagant.webp","cue_id":""},{"key":"mosin-nagant","name":"Mosin-Nagant","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_mosin_nagant","chibi_url":"assets/chibis/gfl2_mosin_nagant.webp","cue_id":""},{"key":"supervisor_white","name":"Supervisor White","role":"Quản lý trưởng nhà kính Graygarden","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/supervisor_white.webp","cue_id":"supervisor_white_voice","cue_file":"assets/ln/cues/supervisor_white_voice.mp3","cue_exists":true},{"key":"supervisor_greene","name":"Supervisor Greene","role":"Quản lý thương mại Graygarden","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/supervisor_greene.webp","cue_id":"supervisor_greene_voice","cue_file":"assets/ln/cues/supervisor_greene_voice.mp3","cue_exists":true},{"key":"supervisor_brown","name":"Supervisor Brown","role":"Quản lý bảo trì nông trại Graygarden","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/supervisor_brown.webp","cue_id":"supervisor_brown_voice","cue_file":"assets/ln/cues/supervisor_brown_voice.mp3","cue_exists":true},{"key":"tower_tom","name":"Tower Tom","role":"Thủ lĩnh băng Raider Beantown Brewery","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/tower_tom.webp","cue_id":"","cue_file":"","cue_exists":false}],"blocks":[{"type":"prose","html":"Ngón trỏ người em gái run bần bật trên vòng cò khiến mũi súng ống nước lắc nhẹ trong gió chiều. Cô lùi sát sau vai chị, mắt mở lớn trước khối thép nửa tấn cao hơn hai mét và chiếc mô-tô đen nhám gắn tám ống phóng tên lửa. Tiếng máy Speed Star hạ xuống tua cầm chừng, hòa với tiếng rền trầm của hệ thống thủy lực trong bộ Power Armor T-51 trong lúc cả năm người đứng yên không nhúc nhích."},{"type":"cue","file":"assets/ln/cues/power_armor_stomp.mp3","kind":"sfx","speaker":"Power Armor T-45","label":"🔊 SFX Bộ Giáp Power Armor T-45 Cất Bước","quote":"Tiếng thủy lực rền vang & bước chân thép nặng hàng tạ chấn động mặt đất","id":"power_armor_stomp","exists":false},{"type":"prose","html":"Klukai không động tới khẩu HK416 đeo sau lưng. Cô vặn khóa tắt máy Speed Star, trả lại tiếng gió khô lùa qua kẽ gạch, rồi đặt cả hai bàn tay mở rộng lên ghi-đông."},{"type":"prose","html":"Cách hàng rào mười thước, Balthilde giơ hai bàn tay bọc thép lên ngang vai. Chốt cổ mũ bật ra kêu <em>xì!</em> nhẹ, rồi cô nhấc hẳn chiếc mũ T-51 kẹp bên hông để lộ gương mặt phụ nữ rám nắng dính vệt dầu nhớt ngang gò má cùng nụ cười hào sảng:"},{"type":"dialogue_p","html":"&quot;Thấy chưa, người sống đàng hoàng, không phải quái vật sắt đâu. Hạ hai cái ống nước đó xuống, kẻo run tay cướp cò nổ ngược vào mặt đấy.&quot;"},{"type":"prose","html":"Hai chị em liếc nhau nhưng nòng súng vẫn giữ nguyên. Mosin-Nagant chúc mũi súng trường nạp tay xuống đất, chậm rãi bước lên trước hàng một mình bằng dáng vẻ điềm đạm của người chị cả. Dừng trước hàng rào gỗ thấp, cô không thề thốt dài dòng mà chỉ nhắc hai cái tên rồi chỉ ngược qua cây cầu sắt sông Charles:"},{"type":"dialogue_p","html":"&quot;Supervisor Brown. Supervisor White. Hai người biết họ chứ?&quot;"},{"type":"prose","html":"Người chị chớp mắt. Tay phải cô vẫn bám vòng cò, nhưng tay trái đã nâng chiếc ống nhòm cũ nứt kính đeo cổ lên, xoay người soi ngược về triền đồi bờ Bắc. Qua thấu kính mờ, cô thấy rõ khu nhà kính Graygarden dưới bóng cầu vượt xanh; ngay góc sườn dốc phía Nam có một chòi canh tôn mới dựng, trên đỉnh treo lá cờ xanh lam thêu hai khẩu súng hỏa mai bắt chéo của Minutemen đang bay phần phật."},{"type":"prose","html":"Vai người chị hạ xuống từng chút một, vai cô em hạ theo, và hai họng súng ống nước chầm chậm chúc xuống đất."},{"type":"dialogue_p","html":"&quot;Mời mọi người ngồi nghỉ tạm quanh đây,&quot; người chị nói, giọng bớt gắt hơn. &quot;Trong tháp chật lắm.&quot;"},{"type":"prose","html":"Cả đội tản ra bên hàng rào gỗ thấp vá víu bằng dây thép. Asteria và Vector vẫn đứng giữ hai góc quan sát hướng bờ sông cùng tuyến đường ray phía Nam, còn Balthilde đặt mũ giáp T-51 lên đầu cọc gỗ rồi ngồi bệt xuống nền cỏ khô cho khỏi đè sập hàng rào. Người chị mang từ trong tháp ra chiếc bình thiếc cũ cùng mấy cái ca méo, vừa rót nước vừa kể cách họ bám trụ ở khúc đường ray hẻo lánh này suốt mấy năm qua. Đất quanh tháp gạch quá cằn sỏi, chỉ trồng nổi vài luống Tato còi cọc chẳng đủ ăn. Hằng tuần, hai chị em men dọc thanh ray nhặt dây đồng, bóng đèn và dầu máy còn sót mang qua cầu sắt đổi lấy Mutfruit tươi của Brown, nước sạch từ White và ít đạn lẻ của Greene."},{"type":"dialogue_p","html":"&quot;Lũ robot bên Graygarden kỳ quặc lắm,&quot; cô nói. &quot;Nhưng chúng công bằng. Chưa con nào ức hiếp người sống.&quot;"},{"type":"prose","html":"Mosin-Nagant gật đầu rồi hất cằm về phía Đông Bắc, nơi những ống khói gạch của Beantown Brewery thấp thoáng sau rặng cây. &quot;Còn đám cướp bên nhà máy bia kia?&quot;"},{"type":"prose","html":"Mặt người chị tối sầm lại. Lâu nay, trùm Tower Tom bận kèn cựa tranh lương thực với đám cướp phía Tây nên chỉ giữ kiểu nuôi gà lấy trứng, thỉnh thoảng cho đàn em sang thu ít nông sản với nước sạch rồi thôi. Nhưng hai hôm nay chúng bỗng trở chứng, đòi nâng gấp đôi tiền bảo kê."},{"type":"dialogue_p","html":"&quot;Hạn chót là chập tối nay,&quot; người em cất tiếng. Đó là câu đầu tiên cô nói từ lúc gặp, giọng nhỏ và khô. &quot;Nếu không nộp đủ, chúng đốt tháp ga. Và chúng bắt em về nhà máy bia.&quot;"},{"type":"prose","html":"Không ai lên tiếng ngay. Từ góc hàng rào phía Nam, Vector buông một câu phẳng lì, mắt nhìn lên phần mái ngói sụp của ngọn tháp: &quot;Tháp gạch không cháy nổi đâu. Thứ cháy là mấy tấm ván mái với người kẹt bên trong.&quot; Mấy cái đầu cùng liếc sang cô. Asteria thu ánh nhìn về phía đầu cầu sắt bờ Bắc, nơi năm cái xác mới nằm lại trên sỏi, rất có thể chính là lính tuần đường của Tower Tom."},{"type":"divider","html":""},{"type":"prose","html":"Mosin-Nagant đặt chiếc ca thiếc xuống đầu cọc gỗ. Trước khi mở lời, cô liếc nhanh sang Klukai đang tựa bên yên xe; Klukai khẽ gật đầu một cái xác nhận tuyến bao cát sơ sài ngoài sân nhà máy mà cô vừa quét qua lúc chạy vòng cầu nhựa."},{"type":"dialogue_p","html":"&quot;Dọn sạch bờ Nam vốn đã nằm trong lịch trình mở tuyến của chúng tôi,&quot; Mosin-Nagant nhìn thẳng mắt người chị, giọng chắc nịch. &quot;Chúng tôi sẽ sang nhà máy bia xử lý băng của Tower Tom trước khi trời tối. Hai cô không cần nộp thêm thứ gì nữa.&quot;"},{"type":"prose","html":"Người em ngước lên, mắt mở lớn, còn người chị chỉ nhấp một ngụm nước rồi gật đầu chậm rãi."},{"type":"dialogue_p","html":"&quot;Còn một việc,&quot; Mosin-Nagant hạ giọng. &quot;Chúng tôi hỏi thăm đường xuống phía Nam. Mấy hôm nay có khách lạ nào ngang qua đây không?&quot; Cô nhắc thoáng chuyện hai người dân vừa bị cửa Vault 81 đòi ba lõi năng lượng đuổi về."},{"type":"prose","html":"Bàn tay đang rót nước của người chị dừng hẳn lại, chiếc bình nghiêng giữa không trung. Cô ngẩng lên như vừa sực nhớ."},{"type":"dialogue_p","html":"&quot;Có. Mới hôm trước thôi.&quot;"},{"type":"prose","html":"Cả năm người im lặng."},{"type":"dialogue_p","html":"&quot;Một phụ nữ tóc nâu, mặc bộ đồ liền thân màu xanh bạc cũ kỹ, đúng kiểu cư dân hầm trú ẩn,&quot; cô nhíu mày tìm cách tả rõ. &quot;Bên hông đeo khẩu súng lục, đi cùng một con robot quản gia hình cầu vỏ bạc tróc sơn và một con chó chăn cừu Đức rất khôn. Cô ấy ghé xin đổ đầy mấy cái bi-đông nước, trả nắp chai lịch sự lắm, chẳng thèm rẽ vào cái hầm trú ẩn đòi phí kia mà chỉ hỏi đường vòng an toàn nhất xuống thành phố sân bóng chày.&quot;"},{"type":"dialogue_p","html":"&quot;Diamond City,&quot; Asteria nói."},{"type":"dialogue_p","html":"&quot;Hình như thế.&quot;"},{"type":"prose","html":"Mosin-Nagant thở ra một hơi dài và chậm, như vừa đặt xuống chiếc ba lô nặng mang nhiều ngày. Cạnh Speed Star, hàng lông mày sắc bén của Klukai cũng giãn ra một chút. Cả năm đều biết ở trên đồi, Chỉ huy vẫn thấp thỏm chờ tin người phụ nữ ấy."},{"type":"dialogue_p","html":"&quot;Cô ấy đi lối nào?&quot; Mosin-Nagant hỏi."},{"type":"dialogue_p","html":"&quot;Theo lối rặng đồi phía này đây,&quot; người chị đặt bình nước xuống, chỉ tay dọc triền cỏ cháy hướng Đông Nam. &quot;Cắt vòng qua rừng thông để né bọn cướp ven sông rồi men theo đường mòn xuống cầu.&quot;"},{"type":"prose","html":"Mosin-Nagant gật đầu cảm ơn, vừa đứng dậy chuẩn bị bàn hướng đánh sang nhà máy bia thì vòm trời phía trên bỗng nứt toác. Một tiếng rít kim loại chói gắt xé ngang bầu trời chiều trong vắt, nghe chói buốt như ai đó kéo móng tay dọc một tấm kính khổng lồ, nuốt chửng mọi tiếng nói dưới sân."},{"type":"prose","html":"Mọi ánh mắt cùng ngẩng phắt lên. Cắt ngang nền trời ngả cam là một vệt lửa xanh lục rực cháy chói tới nhức mắt, kéo theo dải khói ion lấp lánh như bụi sao rơi, lao sầm ở độ cao thấp qua sống đồi rồi đâm thẳng xuống vạt rừng Đông Nam Oberland Station."},{"type":"sfx","html":"ẦM!!"},{"type":"prose","html":"Cột lửa xanh pha khói đen bốc cao sau rặng đồi. Sóng xung kích đẩy luồng gió nóng tạt qua mặt tháp ga làm mấy viên gạch lỏng trên góc mái sụp lăn <em>lạch cạch</em> xuống đất vỡ tan cạnh hàng rào; cô em gái hét khẽ, ôm đầu ngồi thụp sát chân tường. Cả năm cùng giương súng vào thế trực chiến. Balthilde bật dậy bước lên che bóng thép đồ sộ của bộ T-51 trước hai chị em, Mosin-Nagant kê báng súng trường, còn Asteria và Vector quét hai cánh nhìn khắp bầu trời trống."},{"type":"prose","html":"Asteria nheo mắt nhìn cột khói pha ánh xanh bốc lên ngay trục đường người phụ nữ mặc đồ xanh vừa đi qua hôm trước. &quot;Vệ tinh tiền chiến rơi? Hay tên lửa lạc?&quot;"},{"type":"prose","html":"Klukai vặn chìa khóa bật công tắc Speed Star cho tiếng máy gầm nhẹ dưới yên, mắt khóa chặt rặng đồi cháy. Không nói thành tiếng trước mặt hai người dân, cô mở kênh Zener báo ngắn: &quot;<em>Tên lửa tiền chiến không cháy màu xanh lè. Đám máy trắng dưới ArcJet cũng không có thứ này. Đi xem trước khi kẻ khác tới.</em>&quot;"},{"type":"divider","html":""},{"type":"prose","html":"Mosin-Nagant dặn hai chị em vào tháp gạch, chốt chặt cửa gỗ và ở yên chờ họ quay lại trước khi trời tối. Người chị gật nhanh, kéo em gái chạy vào bóng tháp; cánh cửa gỗ đóng sập, tiếng then cài kêu <em>cạch</em> vang lên phía sau. Balthilde nhấc mũ T-51 chụp lên đầu xoay chốt kêu <em>cạch!</em> chắc nịch, rồi cả bốn chạy đều theo sau chiếc Speed Star của Klukai băng qua triền cỏ cháy hướng về phía cột khói đen."},{"type":"prose","html":"Chưa đầy mười phút cắt qua rặng đồi hướng Đông Nam, mùi lưu huỳnh, gỗ thông cháy và thứ mùi điện trường nồng gắt hơn cả ozon đã ập vào mũi, khiến lông tay dựng lên dưới lớp áo. Cây thông đổ rạp thành một vệt cày sâu dài mấy chục thước trên sườn đất, thân cây gãy ngang phơi ruột gỗ trắng giữa lớp vỏ cháy đen. Cuối vệt cày là hố đất lớn sém đen với cát và đá vỡ văng tung tóe quanh miệng hố, nơi cắm nghiêng sâu nửa thân một vật thể hình đĩa dẹt màu bạc xám."},{"type":"prose","html":"Cả năm dừng trên miệng hố, im lặng nhìn xuống. Trên vỏ đĩa hoàn toàn trơn nhẵn, chẳng có lấy một chữ cái, con số hay phù hiệu nào của nước Mỹ năm 2077; mặt ngoài cong mượt và bóng loáng như giọt thủy ngân hóa đá."},{"type":"prose","html":"Mosin-Nagant ra hiệu đội giữ cảnh giới trên miệng hố, quét mắt dọc sườn đồi và bầu trời phía Bắc dò xem có ai khác lần theo cột khói hay không. Xác nhận vòng ngoài sạch bóng người, cô gật đầu cho Balthilde xuống kiểm tra. Nửa tấn thép của bộ T-51 bước xuống mép hố; Balthilde cúi sát nhìn lớp vỏ bạc tỏa hơi nóng cùng tiếng <em>vo ve</em> điện từ đều đều như đàn ong khổng lồ nhốt trong hộp kín. Giọng cô thợ máy qua loa lọc âm lần đầu mất sạch vẻ cợt nhả thường ngày:"},{"type":"dialogue_p","html":"&quot;Không đinh tán. Không đường hàn. Không ốc vít.&quot; Cô đưa bàn tay thép lướt cách mặt vỏ hai phân mà không dám chạm. &quot;Cả vỏ này như đúc liền thành một khối duy nhất. Công nghệ năm 2077, và cả công nghệ thời chúng ta, không làm nổi mặt cong này.&quot;"},{"type":"prose","html":"Klukai tắt máy, dắt Speed Star giấu kỹ sau gốc thông lớn rồi nâng HK416 quét vòng ngoài rặng cây, trong khi Mosin-Nagant giữ góc cao trên miệng hố chĩa nòng chéo xuống cửa sập nứt toác bên hông đĩa bạc."},{"type":"prose","html":"Vector là người phát hiện đầu tiên. Nhạy với mùi cháy và dấu vết trên đất, cô ngồi xổm bên rìa Đông miệng hố nhìn xuống đám lá khô cháy sém. &quot;Qua đây,&quot; cô nói khẽ."},{"type":"prose","html":"Vương vãi trên tro bụi là những giọt chất lỏng sệt màu xanh lục vẫn phát sáng mờ ảo giữa ánh nắng chiều. Asteria bước tới soi theo dấu vết: những giọt sáng xanh kéo thành đường nhỏ giọt loạng choạng, xen lẫn vài vết lõm hẹp hơn bàn chân người trên đất mềm, rời cửa sập bên hông đĩa bạc rồi cắt qua bụi gai dẫn thẳng tới một khe hang đá tối om nằm khuất dưới triền đá cách đó chưa đầy năm chục bước."},{"type":"prose","html":"Asteria nâng khẩu 5.56mm hướng về cửa hang, nhắn ngắn trên kênh Zener: &quot;<em>Thứ lái con tàu này vẫn còn sống. Và nó vừa chui vào cái hang kia.</em>&quot;"},{"type":"divider","html":""},{"type":"prose","html":"Cửa hang hẹp, ẩm và tối đặc, hơi gió từ trong phả ra nặng mùi đá ướt lẫn thứ mùi ngọt gắt giống kim loại bị đốt trong nước. Vài vệt chất lỏng xanh mờ quệt dọc vách đá hắt thứ ánh sáng rợn người. Balthilde bật đèn pha mũ giáp T-51 đi đầu làm lá chắn sống che gần trọn lối hẹp; sát sau hai bên vai giáp là Klukai và Asteria, còn Mosin-Nagant và Vector khóa hậu với bước chân nhẹ như đi trên băng. Chỉ có tiếng nước nhỏ giọt từ trần hang và tiếng thủy lực rít khẽ mỗi bước Balthilde đặt chân."},{"type":"prose","html":"Sâu ba chục thước, lối hẹp mở ra một khoang đá nhỏ. Chùm đèn pha T-51 vừa quét tới góc đá ngầm trong cùng, một họng súng lục bạc gắn vòng sáng xanh dương chói lòa đã chĩa sẵn ngay ở đó; phía sau họng súng là hai con mắt đen đặc khổng lồ không có tròng trắng phản chiếu ánh đèn thành hai chấm trắng nhỏ xíu."},{"type":"sfx","html":"Xẹt!"},{"type":"prose","html":"Vật lạ bóp cò trước khi ai kịp hô lên. Một tia năng lượng xanh lam nhỏ xíu nhưng đặc quánh như thép nóng chảy vạch ngang lòng hang, đánh thẳng vào cầu vai thép đúc bo tròn bên trái của bộ Power Armor T-51."},{"type":"prose","html":"Lớp thép dày vốn coi đạn súng trường như muỗi đốt bỗng phát tiếng <em>XÈÈÈ!</em> rợn người. Tia năng lượng bé tí đốt chảy lớp thép, khoét lõm một vệt cháy sâu hoắm còn rực đỏ viền kim loại, đẩy Balthilde giật lùi nửa bước kèm tiếng chửi thề khàn đặc qua loa lọc âm."},{"type":"prose","html":"Asteria và Klukai phản xạ cùng lúc, không cần mở kênh Zener. Đúng lúc Balthilde lùi vai mở khe hở bên phải, Asteria xả hai phát 5.56mm cắm sâu vào mép đá ngay sát đầu mục tiêu khiến bụi đá tung tóe ép cánh tay cầm súng hất lệch sang bên. Chỉ cần khe sáng ngắn ngủi ấy, Klukai lách sát hông thép T-51 nâng khẩu HK416 cắt góc điểm xạ loạt ba viên khô sắc. <em>Tạch-tạch-tạch!</em>"},{"type":"prose","html":"Một tràng âm thanh ríu rít chói tai tắt ngấm giữa chừng. Thân hình sau tảng đá đổ sập xuống; khẩu súng lục bạc văng ra rơi xuống nền đá kêu <em>keng</em> một tiếng nhỏ."},{"type":"prose","html":"Khoang hang chìm vào tĩnh lặng rợn gáy. Lúc này, dưới luồng đèn pha ổn định của Balthilde, cả đội mới nhìn rõ thứ vừa gục xuống giữa vũng chất lỏng xanh phát quang đang loang chậm. Nó chỉ cao hơn nửa người thường, thân hình khẳng khiu bó trong bộ đồ liền thân xám bạc, làn da xanh xám nhăn nheo như lá úa, hộp sọ lớn trần trụi không một sợi tóc và bàn tay nhỏ xíu chỉ có ba ngón dài."},{"type":"prose","html":"Không ai buông lời đùa nào. Balthilde đưa bàn tay thép sờ lên vệt lõm còn nóng rẫy trên vai trái, đầu ngón thép lướt qua mép kim loại đỏ sẫm."},{"type":"dialogue_p","html":"&quot;Một khẩu súng lục bé bằng bàn tay,&quot; giọng cô khàn đi qua loa lọc âm. &quot;Xuyên sém thẳng thép đúc T-51. Nếu ban nãy không có giáp này mà ăn thẳng vào khung của chúng ta, nó xuyên ngọt tới lõi rồi.&quot;"},{"type":"prose","html":"Mosin-Nagant rút tấm vải bạt dày từ ba lô, quỳ xuống cẩn thận bọc kín khẩu súng lục bạc dáng cong như bọc quả trứng mà không chạm tay trần vào nòng súng nóng, rồi nhặt thêm mấy viên pin năng lượng hình trụ nhỏ phát sáng xanh cất riêng vào túi chống sốc. Lúc rút khỏi hang đi ngang miệng hố va chạm, Balthilde dừng bên cửa sập nứt toác của chiếc đĩa bạc, dùng chính mấy ngón tay thép của bộ T-51 kẹp chặt mép vết nứt bên vỏ hợp kim không mối hàn rồi gồng khớp thủy lực bẻ <em>rắc!</em> một mảnh nhỏ. Mảnh kim loại nhẹ bất thường và còn ấm, được niêm phong kín nhét sâu vào ngăn trong ba lô hành quân để mang về tàu Elmo cho Mayling và Cheeta."},{"type":"prose","html":"Trên miệng hố, Asteria liếc Klukai rồi gật đầu rất nhỏ. Klukai không cười, chỉ nhướng cằm đáp lại rồi đi tới gốc thông lớn dắt chiếc Speed Star ra khỏi chỗ giấu."},{"type":"prose","html":"Khi cả năm rời vạt rừng cháy leo ngược lên sống đồi cỏ khô, mặt trời đã sà sát đường chân trời phía Tây, nhuộm dòng sông Charles thành một dải máu loang. Còn cách đỉnh dốc vài chục bước, tiếng hò hét lẫn tiếng loa sắt rè rè đã vọng dọc triền cây ven sông. Vừa bước lên sống đồi, họ thấy một vệt khói đỏ đã loang cao trên nền trời phía cụm ống khói gạch của Beantown Brewery, và quả pháo sáng thứ hai tiếp tục rít gió phóng vút lên. <em>VÙ! BỤP!</em>"},{"type":"prose","html":"Hai đốm lửa đỏ thẫm rọi xuống nền trời hoàng hôn. Băng cướp Tower Tom đã tập hợp xong quân, chuẩn bị kéo dọc bờ sông sang thu tô Oberland Station đúng hạn chập tối. Đứng ngược nắng đỏ trên đỉnh dốc, vai trái bộ Power Armor T-51 của Balthilde vẫn vương sợi khói mỏng từ vết cháy xanh, bên cạnh là Klukai đã ngồi vững trên yên Speed Star đen nhám với ngón tay bọc găng lướt qua công tắc kích hoạt tám ống phóng tên lửa tự chế chưa xả phát nào. Mosin-Nagant kéo khóa nòng súng trường nạp tay kêu <em>cạch!</em> dứt khoát, Asteria đóng chốt băng đạn mới, còn bên sườn phải Vector vỗ nhẹ kiểm tra hàng bom cháy bên hông rồi kéo khóa nòng khẩu tiểu liên giảm thanh."},{"type":"prose","html":"Cả năm xoay mũi khỏi hướng hang đá, thẳng tiến về phía cụm ống khói đen của Beantown Brewery."}]}
+{
+  "id": "ch4_ex2d",
+  "chapter_num": 4,
+  "chapter_code": "VIỄN CHINH EX-2 · CHƯƠNG 4",
+  "chapter_title": "🏍️ Mũi Phía Nam (EX-2 · Klukai T-51 & Đội Cơ Giới)",
+  "code": "Hồi EX-2D",
+  "title": "Tháp Gạch Bờ Nam, Vệt Lửa Xanh Xé Trời & Vết Cháy Trên Vai Thép",
+  "is_side_ops": false,
+  "is_ex_branch": true,
+  "ex_branch": "ex2",
+  "ex_branch_code": "EX-2",
+  "ex_branch_label": "🏍️ Mũi Phía Nam (EX-2 · Klukai T-51 & Đội Cơ Giới)",
+  "unlock_after": "ch4_ex2c",
+  "location": "Tháp Gạch Oberland Station · Vệt Lửa Xanh Bờ Nam",
+  "map_node": "oberland_station",
+  "accent": "#f59e0b",
+  "scene": {
+    "file": "assets/ln/scenes/ch4_ex/ex2_ufo_crash.webp",
+    "label": "Vệt Lửa Xanh & Hố Đáp Bờ Nam",
+    "desc": "Vệt sáng xanh kỳ lạ xé ngang bầu trời phía Nam Oberland và khu rừng cháy sém (Hồi EX-2D & 2F)",
+    "gradient": "linear-gradient(135deg, #1b2410 0%, #4d5e19 50%, #0e1308 100%)",
+    "accent": "#eab308",
+    "id": "ex2_ufo_crash",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/fo4_olivia_stealth.mp3",
+    "label": "Darkness Falls — Hầm Ngầm USAF Olivia (FO4 OST)",
+    "desc": "Nhạc đột kích hầm tối & Phòng Intel 2077 tại Trạm vệ tinh USAF Olivia",
+    "id": "fo4_olivia_stealth",
+    "exists": true
+  },
+  "video": null,
+  "cues": [
+    {
+      "file": "assets/ln/cues/power_armor_stomp.mp3",
+      "kind": "sfx",
+      "speaker": "Power Armor T-45",
+      "label": "🔊 SFX Bộ Giáp Power Armor T-45 Cất Bước",
+      "quote": "Tiếng thủy lực rền vang & bước chân thép nặng hàng tạ chấn động mặt đất",
+      "id": "power_armor_stomp",
+      "exists": false
+    }
+  ],
+  "excerpt": "Ngón trỏ người em gái run bần bật trên vòng cò khiến mũi súng ống nước lắc nhẹ trong gió chiều. Cô lùi sát sau vai chị, mắt mở lớn trước khối thép nửa tấn cao hơn hai mét và chiếc mô-tô…",
+  "word_count": 3051,
+  "read_minutes": 13,
+  "has_video": false,
+  "has_holotape": false,
+  "has_voice": false,
+  "cast_keys": [
+    "mayling shen",
+    "balthilde",
+    "cheeta",
+    "asteria",
+    "klukai",
+    "vector",
+    "nagant",
+    "mosin-nagant",
+    "supervisor_white",
+    "supervisor_greene",
+    "supervisor_brown",
+    "tower_tom"
+  ],
+  "companions": [
+    {
+      "key": "mayling shen",
+      "name": "Mayling Shen",
+      "role": "Kỹ sư tàu MBV Elmo",
+      "kind": "elmo_npc",
+      "doll_id": "",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "balthilde",
+      "name": "Balthilde",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_balthilde",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "cheeta",
+      "name": "Cheeta",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_cheeta",
+      "chibi_url": "assets/chibis/gfl2_cheeta.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "asteria",
+      "name": "Asteria",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_asteria",
+      "chibi_url": "assets/chibis/gfl2_asteria.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "klukai",
+      "name": "Klukai",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_klukai",
+      "chibi_url": "assets/chibis/gfl2_klukai.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "vector",
+      "name": "Vector",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_vector",
+      "chibi_url": "assets/chibis/gfl2_vector.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "nagant",
+      "name": "Nagant",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_nagant",
+      "chibi_url": "assets/chibis/gfl2_nagant.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mosin-nagant",
+      "name": "Mosin-Nagant",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_mosin_nagant",
+      "chibi_url": "assets/chibis/gfl2_mosin_nagant.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "supervisor_white",
+      "name": "Supervisor White",
+      "role": "Quản lý trưởng nhà kính Graygarden",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/supervisor_white.webp",
+      "cue_id": "supervisor_white_voice",
+      "cue_file": "assets/ln/cues/supervisor_white_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "supervisor_greene",
+      "name": "Supervisor Greene",
+      "role": "Quản lý thương mại Graygarden",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/supervisor_greene.webp",
+      "cue_id": "supervisor_greene_voice",
+      "cue_file": "assets/ln/cues/supervisor_greene_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "supervisor_brown",
+      "name": "Supervisor Brown",
+      "role": "Quản lý bảo trì nông trại Graygarden",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/supervisor_brown.webp",
+      "cue_id": "supervisor_brown_voice",
+      "cue_file": "assets/ln/cues/supervisor_brown_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "tower_tom",
+      "name": "Tower Tom",
+      "role": "Thủ lĩnh băng Raider Beantown Brewery",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/tower_tom.webp",
+      "cue_id": "",
+      "cue_file": "",
+      "cue_exists": false,
+      "voice_mode": "terminal_only"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "html": "Ngón trỏ người em gái run bần bật trên vòng cò khiến mũi súng ống nước lắc nhẹ trong gió chiều. Cô lùi sát sau vai chị, mắt mở lớn trước khối thép nửa tấn cao hơn hai mét và chiếc mô-tô đen nhám gắn tám ống phóng tên lửa. Tiếng máy Speed Star hạ xuống tua cầm chừng, hòa với tiếng rền trầm của hệ thống thủy lực trong bộ Power Armor T-51 trong lúc cả năm người đứng yên không nhúc nhích."
+    },
+    {
+      "type": "cue",
+      "file": "assets/ln/cues/power_armor_stomp.mp3",
+      "kind": "sfx",
+      "speaker": "Power Armor T-45",
+      "label": "🔊 SFX Bộ Giáp Power Armor T-45 Cất Bước",
+      "quote": "Tiếng thủy lực rền vang & bước chân thép nặng hàng tạ chấn động mặt đất",
+      "id": "power_armor_stomp",
+      "exists": false
+    },
+    {
+      "type": "prose",
+      "html": "Klukai không động tới khẩu HK416 đeo sau lưng. Cô vặn khóa tắt máy Speed Star, trả lại tiếng gió khô lùa qua kẽ gạch, rồi đặt cả hai bàn tay mở rộng lên ghi-đông."
+    },
+    {
+      "type": "prose",
+      "html": "Cách hàng rào mười thước, Balthilde giơ hai bàn tay bọc thép lên ngang vai. Chốt cổ mũ bật ra kêu <em>xì!</em> nhẹ, rồi cô nhấc hẳn chiếc mũ T-51 kẹp bên hông để lộ gương mặt phụ nữ rám nắng dính vệt dầu nhớt ngang gò má cùng nụ cười hào sảng:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thấy chưa, người sống đàng hoàng, không phải quái vật sắt đâu. Hạ hai cái ống nước đó xuống, kẻo run tay cướp cò nổ ngược vào mặt đấy.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Hai chị em liếc nhau nhưng nòng súng vẫn giữ nguyên. Mosin-Nagant chúc mũi súng trường nạp tay xuống đất, chậm rãi bước lên trước hàng một mình bằng dáng vẻ điềm đạm của người chị cả. Dừng trước hàng rào gỗ thấp, cô không thề thốt dài dòng mà chỉ nhắc hai cái tên rồi chỉ ngược qua cây cầu sắt sông Charles:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Supervisor Brown. Supervisor White. Hai người biết họ chứ?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Người chị chớp mắt. Tay phải cô vẫn bám vòng cò, nhưng tay trái đã nâng chiếc ống nhòm cũ nứt kính đeo cổ lên, xoay người soi ngược về triền đồi bờ Bắc. Qua thấu kính mờ, cô thấy rõ khu nhà kính Graygarden dưới bóng cầu vượt xanh; ngay góc sườn dốc phía Nam có một chòi canh tôn mới dựng, trên đỉnh treo lá cờ xanh lam thêu hai khẩu súng hỏa mai bắt chéo của Minutemen đang bay phần phật."
+    },
+    {
+      "type": "prose",
+      "html": "Vai người chị hạ xuống từng chút một, vai cô em hạ theo, và hai họng súng ống nước chầm chậm chúc xuống đất."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Mời mọi người ngồi nghỉ tạm quanh đây,&quot; người chị nói, giọng bớt gắt hơn. &quot;Trong tháp chật lắm.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cả đội tản ra bên hàng rào gỗ thấp vá víu bằng dây thép. Asteria và Vector vẫn đứng giữ hai góc quan sát hướng bờ sông cùng tuyến đường ray phía Nam, còn Balthilde đặt mũ giáp T-51 lên đầu cọc gỗ rồi ngồi bệt xuống nền cỏ khô cho khỏi đè sập hàng rào. Người chị mang từ trong tháp ra chiếc bình thiếc cũ cùng mấy cái ca méo, vừa rót nước vừa kể cách họ bám trụ ở khúc đường ray hẻo lánh này suốt mấy năm qua. Đất quanh tháp gạch quá cằn sỏi, chỉ trồng nổi vài luống Tato còi cọc chẳng đủ ăn. Hằng tuần, hai chị em men dọc thanh ray nhặt dây đồng, bóng đèn và dầu máy còn sót mang qua cầu sắt đổi lấy Mutfruit tươi của Brown, nước sạch từ White và ít đạn lẻ của Greene."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Lũ robot bên Graygarden kỳ quặc lắm,&quot; cô nói. &quot;Nhưng chúng công bằng. Chưa con nào ức hiếp người sống.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant gật đầu rồi hất cằm về phía Đông Bắc, nơi những ống khói gạch của Beantown Brewery thấp thoáng sau rặng cây. &quot;Còn đám cướp bên nhà máy bia kia?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mặt người chị tối sầm lại. Lâu nay, trùm Tower Tom bận kèn cựa tranh lương thực với đám cướp phía Tây nên chỉ giữ kiểu nuôi gà lấy trứng, thỉnh thoảng cho đàn em sang thu ít nông sản với nước sạch rồi thôi. Nhưng hai hôm nay chúng bỗng trở chứng, đòi nâng gấp đôi tiền bảo kê."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hạn chót là chập tối nay,&quot; người em cất tiếng. Đó là câu đầu tiên cô nói từ lúc gặp, giọng nhỏ và khô. &quot;Nếu không nộp đủ, chúng đốt tháp ga. Và chúng bắt em về nhà máy bia.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Không ai lên tiếng ngay. Từ góc hàng rào phía Nam, Vector buông một câu phẳng lì, mắt nhìn lên phần mái ngói sụp của ngọn tháp: &quot;Tháp gạch không cháy nổi đâu. Thứ cháy là mấy tấm ván mái với người kẹt bên trong.&quot; Mấy cái đầu cùng liếc sang cô. Asteria thu ánh nhìn về phía đầu cầu sắt bờ Bắc, nơi năm cái xác mới nằm lại trên sỏi, rất có thể chính là lính tuần đường của Tower Tom."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant đặt chiếc ca thiếc xuống đầu cọc gỗ. Trước khi mở lời, cô liếc nhanh sang Klukai đang tựa bên yên xe; Klukai khẽ gật đầu một cái xác nhận tuyến bao cát sơ sài ngoài sân nhà máy mà cô vừa quét qua lúc chạy vòng cầu nhựa."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Dọn sạch bờ Nam vốn đã nằm trong lịch trình mở tuyến của chúng tôi,&quot; Mosin-Nagant nhìn thẳng mắt người chị, giọng chắc nịch. &quot;Chúng tôi sẽ sang nhà máy bia xử lý băng của Tower Tom trước khi trời tối. Hai cô không cần nộp thêm thứ gì nữa.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Người em ngước lên, mắt mở lớn, còn người chị chỉ nhấp một ngụm nước rồi gật đầu chậm rãi."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Còn một việc,&quot; Mosin-Nagant hạ giọng. &quot;Chúng tôi hỏi thăm đường xuống phía Nam. Mấy hôm nay có khách lạ nào ngang qua đây không?&quot; Cô nhắc thoáng chuyện hai người dân vừa bị cửa Vault 81 đòi ba lõi năng lượng đuổi về."
+    },
+    {
+      "type": "prose",
+      "html": "Bàn tay đang rót nước của người chị dừng hẳn lại, chiếc bình nghiêng giữa không trung. Cô ngẩng lên như vừa sực nhớ."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Có. Mới hôm trước thôi.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cả năm người im lặng."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Một phụ nữ tóc nâu, mặc bộ đồ liền thân màu xanh bạc cũ kỹ, đúng kiểu cư dân hầm trú ẩn,&quot; cô nhíu mày tìm cách tả rõ. &quot;Bên hông đeo khẩu súng lục, đi cùng một con robot quản gia hình cầu vỏ bạc tróc sơn và một con chó chăn cừu Đức rất khôn. Cô ấy ghé xin đổ đầy mấy cái bi-đông nước, trả nắp chai lịch sự lắm, chẳng thèm rẽ vào cái hầm trú ẩn đòi phí kia mà chỉ hỏi đường vòng an toàn nhất xuống thành phố sân bóng chày.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Diamond City,&quot; Asteria nói."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hình như thế.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant thở ra một hơi dài và chậm, như vừa đặt xuống chiếc ba lô nặng mang nhiều ngày. Cạnh Speed Star, hàng lông mày sắc bén của Klukai cũng giãn ra một chút. Cả năm đều biết ở trên đồi, Chỉ huy vẫn thấp thỏm chờ tin người phụ nữ ấy."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cô ấy đi lối nào?&quot; Mosin-Nagant hỏi."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Theo lối rặng đồi phía này đây,&quot; người chị đặt bình nước xuống, chỉ tay dọc triền cỏ cháy hướng Đông Nam. &quot;Cắt vòng qua rừng thông để né bọn cướp ven sông rồi men theo đường mòn xuống cầu.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant gật đầu cảm ơn, vừa đứng dậy chuẩn bị bàn hướng đánh sang nhà máy bia thì vòm trời phía trên bỗng nứt toác. Một tiếng rít kim loại chói gắt xé ngang bầu trời chiều trong vắt, nghe chói buốt như ai đó kéo móng tay dọc một tấm kính khổng lồ, nuốt chửng mọi tiếng nói dưới sân."
+    },
+    {
+      "type": "prose",
+      "html": "Mọi ánh mắt cùng ngẩng phắt lên. Cắt ngang nền trời ngả cam là một vệt lửa xanh lục rực cháy chói tới nhức mắt, kéo theo dải khói ion lấp lánh như bụi sao rơi, lao sầm ở độ cao thấp qua sống đồi rồi đâm thẳng xuống vạt rừng Đông Nam Oberland Station."
+    },
+    {
+      "type": "sfx",
+      "html": "ẦM!!"
+    },
+    {
+      "type": "prose",
+      "html": "Cột lửa xanh pha khói đen bốc cao sau rặng đồi. Sóng xung kích đẩy luồng gió nóng tạt qua mặt tháp ga làm mấy viên gạch lỏng trên góc mái sụp lăn <em>lạch cạch</em> xuống đất vỡ tan cạnh hàng rào; cô em gái hét khẽ, ôm đầu ngồi thụp sát chân tường. Cả năm cùng giương súng vào thế trực chiến. Balthilde bật dậy bước lên che bóng thép đồ sộ của bộ T-51 trước hai chị em, Mosin-Nagant kê báng súng trường, còn Asteria và Vector quét hai cánh nhìn khắp bầu trời trống."
+    },
+    {
+      "type": "prose",
+      "html": "Asteria nheo mắt nhìn cột khói pha ánh xanh bốc lên ngay trục đường người phụ nữ mặc đồ xanh vừa đi qua hôm trước. &quot;Vệ tinh tiền chiến rơi? Hay tên lửa lạc?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Klukai vặn chìa khóa bật công tắc Speed Star cho tiếng máy gầm nhẹ dưới yên, mắt khóa chặt rặng đồi cháy. Không nói thành tiếng trước mặt hai người dân, cô mở kênh Zener báo ngắn: &quot;<em>Tên lửa tiền chiến không cháy màu xanh lè. Đám máy trắng dưới ArcJet cũng không có thứ này. Đi xem trước khi kẻ khác tới.</em>&quot;"
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant dặn hai chị em vào tháp gạch, chốt chặt cửa gỗ và ở yên chờ họ quay lại trước khi trời tối. Người chị gật nhanh, kéo em gái chạy vào bóng tháp; cánh cửa gỗ đóng sập, tiếng then cài kêu <em>cạch</em> vang lên phía sau. Balthilde nhấc mũ T-51 chụp lên đầu xoay chốt kêu <em>cạch!</em> chắc nịch, rồi cả bốn chạy đều theo sau chiếc Speed Star của Klukai băng qua triền cỏ cháy hướng về phía cột khói đen."
+    },
+    {
+      "type": "prose",
+      "html": "Chưa đầy mười phút cắt qua rặng đồi hướng Đông Nam, mùi lưu huỳnh, gỗ thông cháy và thứ mùi điện trường nồng gắt hơn cả ozon đã ập vào mũi, khiến lông tay dựng lên dưới lớp áo. Cây thông đổ rạp thành một vệt cày sâu dài mấy chục thước trên sườn đất, thân cây gãy ngang phơi ruột gỗ trắng giữa lớp vỏ cháy đen. Cuối vệt cày là hố đất lớn sém đen với cát và đá vỡ văng tung tóe quanh miệng hố, nơi cắm nghiêng sâu nửa thân một vật thể hình đĩa dẹt màu bạc xám."
+    },
+    {
+      "type": "prose",
+      "html": "Cả năm dừng trên miệng hố, im lặng nhìn xuống. Trên vỏ đĩa hoàn toàn trơn nhẵn, chẳng có lấy một chữ cái, con số hay phù hiệu nào của nước Mỹ năm 2077; mặt ngoài cong mượt và bóng loáng như giọt thủy ngân hóa đá."
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant ra hiệu đội giữ cảnh giới trên miệng hố, quét mắt dọc sườn đồi và bầu trời phía Bắc dò xem có ai khác lần theo cột khói hay không. Xác nhận vòng ngoài sạch bóng người, cô gật đầu cho Balthilde xuống kiểm tra. Nửa tấn thép của bộ T-51 bước xuống mép hố; Balthilde cúi sát nhìn lớp vỏ bạc tỏa hơi nóng cùng tiếng <em>vo ve</em> điện từ đều đều như đàn ong khổng lồ nhốt trong hộp kín. Giọng cô thợ máy qua loa lọc âm lần đầu mất sạch vẻ cợt nhả thường ngày:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Không đinh tán. Không đường hàn. Không ốc vít.&quot; Cô đưa bàn tay thép lướt cách mặt vỏ hai phân mà không dám chạm. &quot;Cả vỏ này như đúc liền thành một khối duy nhất. Công nghệ năm 2077, và cả công nghệ thời chúng ta, không làm nổi mặt cong này.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Klukai tắt máy, dắt Speed Star giấu kỹ sau gốc thông lớn rồi nâng HK416 quét vòng ngoài rặng cây, trong khi Mosin-Nagant giữ góc cao trên miệng hố chĩa nòng chéo xuống cửa sập nứt toác bên hông đĩa bạc."
+    },
+    {
+      "type": "prose",
+      "html": "Vector là người phát hiện đầu tiên. Nhạy với mùi cháy và dấu vết trên đất, cô ngồi xổm bên rìa Đông miệng hố nhìn xuống đám lá khô cháy sém. &quot;Qua đây,&quot; cô nói khẽ."
+    },
+    {
+      "type": "prose",
+      "html": "Vương vãi trên tro bụi là những giọt chất lỏng sệt màu xanh lục vẫn phát sáng mờ ảo giữa ánh nắng chiều. Asteria bước tới soi theo dấu vết: những giọt sáng xanh kéo thành đường nhỏ giọt loạng choạng, xen lẫn vài vết lõm hẹp hơn bàn chân người trên đất mềm, rời cửa sập bên hông đĩa bạc rồi cắt qua bụi gai dẫn thẳng tới một khe hang đá tối om nằm khuất dưới triền đá cách đó chưa đầy năm chục bước."
+    },
+    {
+      "type": "prose",
+      "html": "Asteria nâng khẩu 5.56mm hướng về cửa hang, nhắn ngắn trên kênh Zener: &quot;<em>Thứ lái con tàu này vẫn còn sống. Và nó vừa chui vào cái hang kia.</em>&quot;"
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Cửa hang hẹp, ẩm và tối đặc, hơi gió từ trong phả ra nặng mùi đá ướt lẫn thứ mùi ngọt gắt giống kim loại bị đốt trong nước. Vài vệt chất lỏng xanh mờ quệt dọc vách đá hắt thứ ánh sáng rợn người. Balthilde bật đèn pha mũ giáp T-51 đi đầu làm lá chắn sống che gần trọn lối hẹp; sát sau hai bên vai giáp là Klukai và Asteria, còn Mosin-Nagant và Vector khóa hậu với bước chân nhẹ như đi trên băng. Chỉ có tiếng nước nhỏ giọt từ trần hang và tiếng thủy lực rít khẽ mỗi bước Balthilde đặt chân."
+    },
+    {
+      "type": "prose",
+      "html": "Sâu ba chục thước, lối hẹp mở ra một khoang đá nhỏ. Chùm đèn pha T-51 vừa quét tới góc đá ngầm trong cùng, một họng súng lục bạc gắn vòng sáng xanh dương chói lòa đã chĩa sẵn ngay ở đó; phía sau họng súng là hai con mắt đen đặc khổng lồ không có tròng trắng phản chiếu ánh đèn thành hai chấm trắng nhỏ xíu."
+    },
+    {
+      "type": "sfx",
+      "html": "Xẹt!"
+    },
+    {
+      "type": "prose",
+      "html": "Vật lạ bóp cò trước khi ai kịp hô lên. Một tia năng lượng xanh lam nhỏ xíu nhưng đặc quánh như thép nóng chảy vạch ngang lòng hang, đánh thẳng vào cầu vai thép đúc bo tròn bên trái của bộ Power Armor T-51."
+    },
+    {
+      "type": "prose",
+      "html": "Lớp thép dày vốn coi đạn súng trường như muỗi đốt bỗng phát tiếng <em>XÈÈÈ!</em> rợn người. Tia năng lượng bé tí đốt chảy lớp thép, khoét lõm một vệt cháy sâu hoắm còn rực đỏ viền kim loại, đẩy Balthilde giật lùi nửa bước kèm tiếng chửi thề khàn đặc qua loa lọc âm."
+    },
+    {
+      "type": "prose",
+      "html": "Asteria và Klukai phản xạ cùng lúc, không cần mở kênh Zener. Đúng lúc Balthilde lùi vai mở khe hở bên phải, Asteria xả hai phát 5.56mm cắm sâu vào mép đá ngay sát đầu mục tiêu khiến bụi đá tung tóe ép cánh tay cầm súng hất lệch sang bên. Chỉ cần khe sáng ngắn ngủi ấy, Klukai lách sát hông thép T-51 nâng khẩu HK416 cắt góc điểm xạ loạt ba viên khô sắc. <em>Tạch-tạch-tạch!</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Một tràng âm thanh ríu rít chói tai tắt ngấm giữa chừng. Thân hình sau tảng đá đổ sập xuống; khẩu súng lục bạc văng ra rơi xuống nền đá kêu <em>keng</em> một tiếng nhỏ."
+    },
+    {
+      "type": "prose",
+      "html": "Khoang hang chìm vào tĩnh lặng rợn gáy. Lúc này, dưới luồng đèn pha ổn định của Balthilde, cả đội mới nhìn rõ thứ vừa gục xuống giữa vũng chất lỏng xanh phát quang đang loang chậm. Nó chỉ cao hơn nửa người thường, thân hình khẳng khiu bó trong bộ đồ liền thân xám bạc, làn da xanh xám nhăn nheo như lá úa, hộp sọ lớn trần trụi không một sợi tóc và bàn tay nhỏ xíu chỉ có ba ngón dài."
+    },
+    {
+      "type": "prose",
+      "html": "Không ai buông lời đùa nào. Balthilde đưa bàn tay thép sờ lên vệt lõm còn nóng rẫy trên vai trái, đầu ngón thép lướt qua mép kim loại đỏ sẫm."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Một khẩu súng lục bé bằng bàn tay,&quot; giọng cô khàn đi qua loa lọc âm. &quot;Xuyên sém thẳng thép đúc T-51. Nếu ban nãy không có giáp này mà ăn thẳng vào khung của chúng ta, nó xuyên ngọt tới lõi rồi.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Mosin-Nagant rút tấm vải bạt dày từ ba lô, quỳ xuống cẩn thận bọc kín khẩu súng lục bạc dáng cong như bọc quả trứng mà không chạm tay trần vào nòng súng nóng, rồi nhặt thêm mấy viên pin năng lượng hình trụ nhỏ phát sáng xanh cất riêng vào túi chống sốc. Lúc rút khỏi hang đi ngang miệng hố va chạm, Balthilde dừng bên cửa sập nứt toác của chiếc đĩa bạc, dùng chính mấy ngón tay thép của bộ T-51 kẹp chặt mép vết nứt bên vỏ hợp kim không mối hàn rồi gồng khớp thủy lực bẻ <em>rắc!</em> một mảnh nhỏ. Mảnh kim loại nhẹ bất thường và còn ấm, được niêm phong kín nhét sâu vào ngăn trong ba lô hành quân để mang về tàu Elmo cho Mayling và Cheeta."
+    },
+    {
+      "type": "prose",
+      "html": "Trên miệng hố, Asteria liếc Klukai rồi gật đầu rất nhỏ. Klukai không cười, chỉ nhướng cằm đáp lại rồi đi tới gốc thông lớn dắt chiếc Speed Star ra khỏi chỗ giấu."
+    },
+    {
+      "type": "prose",
+      "html": "Khi cả năm rời vạt rừng cháy leo ngược lên sống đồi cỏ khô, mặt trời đã sà sát đường chân trời phía Tây, nhuộm dòng sông Charles thành một dải máu loang. Còn cách đỉnh dốc vài chục bước, tiếng hò hét lẫn tiếng loa sắt rè rè đã vọng dọc triền cây ven sông. Vừa bước lên sống đồi, họ thấy một vệt khói đỏ đã loang cao trên nền trời phía cụm ống khói gạch của Beantown Brewery, và quả pháo sáng thứ hai tiếp tục rít gió phóng vút lên. <em>VÙ! BỤP!</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Hai đốm lửa đỏ thẫm rọi xuống nền trời hoàng hôn. Băng cướp Tower Tom đã tập hợp xong quân, chuẩn bị kéo dọc bờ sông sang thu tô Oberland Station đúng hạn chập tối. Đứng ngược nắng đỏ trên đỉnh dốc, vai trái bộ Power Armor T-51 của Balthilde vẫn vương sợi khói mỏng từ vết cháy xanh, bên cạnh là Klukai đã ngồi vững trên yên Speed Star đen nhám với ngón tay bọc găng lướt qua công tắc kích hoạt tám ống phóng tên lửa tự chế chưa xả phát nào. Mosin-Nagant kéo khóa nòng súng trường nạp tay kêu <em>cạch!</em> dứt khoát, Asteria đóng chốt băng đạn mới, còn bên sườn phải Vector vỗ nhẹ kiểm tra hàng bom cháy bên hông rồi kéo khóa nòng khẩu tiểu liên giảm thanh."
+    },
+    {
+      "type": "prose",
+      "html": "Cả năm xoay mũi khỏi hướng hang đá, thẳng tiến về phía cụm ống khói đen của Beantown Brewery."
+    }
+  ]
+}

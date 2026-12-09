@@ -1,1 +1,577 @@
-{"id":"ch25_07","chapter_num":"2.5","chapter_code":"NGOẠI CHƯƠNG 2.5","chapter_title":"Thị Trấn Không Vết Xước (Covenant)","code":"Hồi 2.5G","title":"Phẫu Thuật Trong Bóng Tối, Quy Tắc Đeo Mặt Nạ & Hai Bóng Tối Chung Một Chợ","location":"Pháo Đài Chợ Bunker Hill","map_node":"bunker_hill","accent":"#f59e0b","scene":{"file":"assets/ln/scenes/bunker_hill.webp","label":"Pháo Đài Chợ Bunker Hill","desc":"Đài tưởng niệm & khu chợ giao thương pháo đài trọng yếu phương Đông (Hồi 2.5G)","gradient":"linear-gradient(135deg, #2a1d14 0%, #613d22 50%, #140e0a 100%)","accent":"#f59e0b","id":"bunker_hill","exists":true},"bgm":{"file":"assets/ln/bgm/fo4_wasteland_explore.mp3","label":"The Commonwealth — Tuần Tra Đất Hoang (FO4 OST)","desc":"Nhạc tuần tra khám phá Commonwealth: Red Rocket, Robotics Disposal, Drumlin, Starlight","id":"fo4_wasteland_explore","exists":true},"video":null,"cues":[{"file":"assets/ln/cues/old_man_stockton_voice.mp3","kind":"voice","speaker":"Old Man Stockton","label":"🔊 Giọng Old Man Stockton — Chủ đoàn buôn Bunker Hill","quote":"\"You brought Amelia back safe. That earns my respect — and every cap I promised.\"","id":"old_man_stockton_voice","exists":true}],"excerpt":"Tiếng đế ủng chiến thuật của Asteria và Welrod gõ dứt khoát trên nền gạch men trắng, hai nhịp song song không một chút chần chừ, tiến thẳng từ buồng cách ly ra dàn thiết bị phòng mổ. Kh…","word_count":3545,"read_minutes":15,"has_video":false,"has_holotape":false,"has_voice":true,"cast_keys":["groza","mayling shen","mechty","balthilde","asteria","klukai","welrod","faelynn","basti","jared","swanson","jacob_orden","deezer","honest_dan","lucas_miller","manny","roslyn_chambers","amelia_stockton","old_man_stockton"],"companions":[{"key":"groza","name":"Groza","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_groza","chibi_url":"assets/chibis/gfl2_groza.webp","cue_id":""},{"key":"mayling shen","name":"Mayling Shen","role":"Kỹ sư tàu MBV Elmo","kind":"elmo_npc","doll_id":"","chibi_url":"assets/chibis/speaker_mayling.webp","cue_id":""},{"key":"mechty","name":"Mechty","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_mechty","chibi_url":"assets/chibis/gfl2_mechty.webp","cue_id":""},{"key":"balthilde","name":"Balthilde","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_balthilde","chibi_url":"assets/chibis/doll_balthilde.webp","cue_id":""},{"key":"asteria","name":"Asteria","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_asteria","chibi_url":"assets/chibis/gfl2_asteria.webp","cue_id":""},{"key":"klukai","name":"Klukai","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_klukai","chibi_url":"assets/chibis/gfl2_klukai.webp","cue_id":""},{"key":"welrod","name":"Welrod","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_welrod","chibi_url":"assets/chibis/gfl2_welrod.webp","cue_id":""},{"key":"faelynn","name":"Faelynn","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_faelynn","chibi_url":"assets/chibis/doll_faelynn.webp","cue_id":""},{"key":"basti","name":"Basti","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_basti","chibi_url":"assets/chibis/gfl2_basti.webp","cue_id":""},{"key":"jared","name":"Jared","role":"Thủ lĩnh Raider Corvega","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/jared.webp","cue_id":"jared_voice","cue_file":"assets/ln/cues/jared_voice.mp3","cue_exists":false},{"key":"swanson","name":"Swanson","role":"Người gác cổng & giám khảo bài kiểm tra SAFE","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/swanson.webp","cue_id":"swanson_safe_test","cue_file":"assets/ln/cues/swanson_safe_test.mp3","cue_exists":true},{"key":"jacob_orden","name":"Jacob Orden","role":"Thị trưởng thị trấn Covenant","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/jacob_orden.webp","cue_id":"jacob_orden_voice","cue_file":"assets/ln/cues/jacob_orden_voice.mp3","cue_exists":true},{"key":"deezer","name":"Deezer","role":"Mister Handy bán nước chanh Covenant","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/deezer.webp","cue_id":"deezer_lemonade","cue_file":"assets/ln/cues/deezer_lemonade.mp3","cue_exists":true},{"key":"honest_dan","name":"Honest Dan","role":"Lính đánh thuê điều tra đoàn buôn mất tích","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/honest_dan.webp","cue_id":"honest_dan_voice","cue_file":"assets/ln/cues/honest_dan_voice.mp3","cue_exists":true},{"key":"lucas_miller","name":"Lucas Miller","role":"Thương nhân bán giáp lưu động tuyến Bunker Hill","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/lucas_miller.webp","cue_id":"lucas_miller_voice","cue_file":"assets/ln/cues/lucas_miller_voice.mp3","cue_exists":true},{"key":"manny","name":"Manny","role":"Lính gác cánh cửa ngầm khu phức hợp bên hồ","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/manny.webp","cue_id":"manny_voice","cue_file":"assets/ln/cues/manny_voice.mp3","cue_exists":true},{"key":"roslyn_chambers","name":"Roslyn Chambers","role":"Nhà nghiên cứu trưởng khu phức hợp ngầm","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/roslyn_chambers.webp","cue_id":"roslyn_chambers_voice","cue_file":"assets/ln/cues/roslyn_chambers_voice.mp3","cue_exists":true},{"key":"amelia_stockton","name":"Amelia Stockton","role":"Nạn nhân mất tích của đoàn buôn phương Đông","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/amelia_stockton.webp","cue_id":"amelia_stockton_voice","cue_file":"assets/ln/cues/amelia_stockton_voice.mp3","cue_exists":true},{"key":"old_man_stockton","name":"Old Man Stockton","role":"Chủ chuỗi đoàn buôn Bunker Hill","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/old_man_stockton.webp","cue_id":"old_man_stockton_voice","cue_file":"assets/ln/cues/old_man_stockton_voice.mp3","cue_exists":true}],"blocks":[{"type":"prose","html":"Tiếng đế ủng chiến thuật của <strong>Asteria</strong> và <strong>Welrod</strong> gõ dứt khoát trên nền gạch men trắng, hai nhịp song song không một chút chần chừ, tiến thẳng từ buồng cách ly ra dàn thiết bị phòng mổ. Không ai cần phân công. Với hai người ấy, xóa dấu vết là một công đoạn kỹ thuật, gọn và lạnh như thao tác nạp đạn."},{"type":"prose","html":"Asteria đi vòng qua vũng máu sẫm đang loang dưới vạt áo blouse của <strong>Roslyn Chambers</strong>, giật phăng tấm vỏ thép bảo vệ bên hông hai thùng máy tính đầu cuối. Bàn tay thon dài rút từng ổ đĩa khỏi khung, tháo từng cuộn băng từ khỏi giá, xếp chúng thành một hàng ngay ngắn trên mặt gạch như người xếp bài trước khi lật. Xong phần rút lõi, cô xoay ngược khẩu súng trường <strong>5.56mm</strong>, giáng mạnh báng thép xuống."},{"type":"sfx","html":"RẮC! XẸT!"},{"type":"prose","html":"Ổ đĩa vỡ nát, băng từ rách toạc, bo mạch chủ nứt đôi dưới những cú nện đều và lạnh. Mấy tia lửa xanh yếu ớt phụt lên rồi tắt ngấm, để lại vệt khói khét lẹt cuộn mỏng trong luồng gió điều hòa. Toàn bộ hồ sơ &quot;Synth Thế Hệ 4&quot; hóa thành bụi nhựa và mảnh silicon. Cuối cùng, cô quay sang <strong>tấm bảng đèn X-quang</strong> vẫn đang hắt thứ ánh sáng trắng gắt xuống sàn, vung báng súng đập thẳng vào chính giữa mặt kính."},{"type":"sfx","html":"XOẢNG!!"},{"type":"prose","html":"Tấm kính vỡ vụn thành hàng trăm mảnh răng cưa, rơi rào rào như một cơn mưa nhỏ xuống khay dụng cụ inox. Thứ ánh sáng trắng lạnh lẽo đã soi xuyên qua khung xương hợp kim của <strong>Basti</strong> và <strong>Faelynn</strong> tắt hẳn, chỉ còn dàn đèn phẫu thuật trên trần chiếu xuống. Asteria dùng lưỡi dao găm rạch nát hai tấm phim chụp thành từng dải nhựa mảnh, vo nhàu ném vào sọt thép rồi phủi bụi kính khỏi báng súng:"},{"type":"dialogue_p","html":"&quot;Không còn bản sao nào. Tôi đã kiểm hai lần.&quot;"},{"type":"prose","html":"Ở bức tường đối diện, <strong>Welrod</strong> đã nhón chân bước lên một chiếc ghế xoay thép, lần theo máng cáp chạy dọc sát trần. Cô tìm đúng bó dây bọc nhựa màu vàng nối ngầm dưới đáy hồ chạy ngược lên văn phòng <strong>Jacob Orden</strong> ngoài thị trấn, rút con dao găm mảnh lưỡi đen từ cổ tay áo khoác rồi cắt phăng một nhát ngọt lịm."},{"type":"thought","html":"<em>Phựt.</em>"},{"type":"prose","html":"Sợi dây giật nhẹ một cái rồi buông thõng. Đường liên lạc nối căn hầm với cái làng sơn trắng trên bờ đã đứt hẳn. Nhảy xuống sàn êm không tiếng động, Welrod sải bước tới chiếc tủ sắt khóa gài ở góc phòng, dùng mũi dao cạy bật chốt rồi lấy ra hai món đồ bị tịch thu từ đêm qua: khẩu súng ngắn <strong>Mk23</strong> rỗng đạn và khẩu súng trường trầy xước sơn của Faelynn. Cô quay vào buồng kính, trao từng khẩu bằng hai tay như trao lại một thứ thiêng hơn kim loại."},{"type":"prose","html":"<strong>Chỉ huy</strong> cũng vừa tháo dây quai <strong>chiếc mũ giáp chiến đấu màu xám đen</strong>, kẹp gọn lại vào móc thắt lưng bên hông rồi đỡ lấy khuỷu tay Faelynn đang tập giữ thăng bằng trên đôi chân mới nạp được mười lăm phần trăm điện năng."},{"type":"prose","html":"Basti đón lấy khẩu <strong>Mk23</strong>, siết chặt báng súng trong lòng bàn tay như vừa chạm lại một phần cơ thể mình. Nhưng cô không nhìn khẩu súng. Ánh mắt cô trượt qua góc phòng mổ—nơi đám lính canh vứt mở toang một chiếc hòm gỗ đựng <strong>Mìn Xung Điện</strong> và thuốc nổ phá đá. Lẫn giữa đống thiết bị xám xịt ấy là hai quả mìn tự chế vẽ mặt mèo nguệch ngoạc, những khuôn mặt nhăn nhó chưa kịp phai nét sơn."},{"type":"prose","html":"Cơn giận trong mắt Basti bùng lên như que diêm rơi vào thùng thuốc súng. Bất chấp khớp gối còn hơi cứng và bước đi còn tập tễnh vì cạn nguồn, cô giằng tay khỏi cánh tay đỡ của Klukai, bước nhanh tới góc phòng chộp lấy hai quả mìn ôm chặt vào ngực rồi quay phắt về phía cánh cửa đôi, giọng nghẹn mà vẫn gầm:"},{"type":"dialogue_p","html":"&quot;Darling, cho em mười phút! Lên bờ, gài cả hai vào chân tường trắng! Em sẽ thổi bay cái làng giả tạo đó—cái làng đã cười nói ngọt xớt lừa <strong>Faelynn</strong> chui vào bẫy, rồi trói hai đứa em kéo xuống đây chờ mổ sống!&quot;"},{"type":"prose","html":"Một bàn tay vươn ra giữ chặt cổ tay cô lại. Không bạo lực, nhưng vững như một chiếc kẹp sắt không chịu buông. <strong>Chỉ huy</strong> đứng chắn ngay trước lối ra, cảm nhận rõ khớp cổ tay cơ khí dưới lớp da tổng hợp của Basti đang gồng cứng và rung lên bần bật vì cơn thịnh nộ."},{"type":"dialogue_p","html":"&quot;Phần lớn người ngoài kia chỉ là những kẻ hoang tưởng bị <strong>Chambers</strong> dắt mũi,&quot; ngài nói, giọng thấp, lạnh và tỉnh táo. &quot;Đạp cổng tàn sát cả một ngôi làng dân thường ngay lúc này chẳng giúp ích gì, ngoài việc biến đội <strong>Elmo</strong> thành một băng cướp khát máu mới thay thế băng Jared trong mắt mọi tuyến thương nhân từ <strong>Bunker Hill</strong> tới phương Nam. Khi đó sẽ chẳng còn cánh cổng nào mở cho chúng ta nữa.&quot;"},{"type":"prose","html":"Basti cắn chặt hàm, hơi thở dồn dập nhưng bước chân đã khựng lại."},{"type":"dialogue_p","html":"&quot;Cắt đứt trái tim dưới đáy hồ trong im lặng, xóa sạch dấu vết rồi biến mất mới là nhát dao sâu nhất,&quot; Chỉ huy hạ nhẹ lực tay, giữ ánh mắt ghim thẳng vào mắt cô. &quot;Vài ngày nữa, khi <strong>Orden</strong> gọi xuống không thấy <strong>Chambers</strong> trả lời, khi lính gác ngoài cửa cống mất hút mà chẳng có lấy một tiếng súng nổ, chính nỗi hoang tưởng bệnh hoạn của bọn chúng sẽ tự gặm nát cái thị trấn đó từ bên trong. Không cần tới thuốc nổ của em đâu.&quot;"},{"type":"prose","html":"Trong căn phòng mổ nồng mùi thuốc súng trộn cồn sát trùng, không một ai chen lời. Basti cắn môi dưới im lặng suốt mấy nhịp thở trước ánh nhìn kiên định của Darling. Độ rung nơi cổ tay cô dịu dần. Cuối cùng, cô hừ một tiếng đầy ấm ức, nới lỏng ngón tay thả hai quả mìn xuống sàn. Chúng lăn nửa vòng trên mặt gạch men, để lộ hai khuôn mặt mèo nhăn nhó nhìn thẳng lên trần nhà. Bên cạnh, <strong>Faelynn</strong> lặng lẽ khom người xuống, nhặt từng quả lên cất gọn vào túi hông, cẩn thận như nhặt hai quả trứng."},{"type":"prose","html":"Họ không chỉ xóa dữ liệu. Trước khi rời đi, <strong>Klukai</strong> và <strong>Groza</strong> kéo gọn xác <strong>Manny</strong> cùng tên lính canh chốt ngoài khoang đệm giấu khuất vào căn buồng giam trống gần nhất, khóa sập cửa sắt lại để không để lại vệt máu nào ngoài cửa cống. Trong phòng an ninh phụ, <strong>Asteria</strong> gõ vài phím trả hai trụ súng máy gắn trần ngoài hành lang về chế độ quét cảm biến đỏ như cũ. Bất kỳ ai từ Covenant mở cánh cửa thép bước vào sau họ sẽ chỉ thấy một khoang đệm trống không, một hành lang yên tĩnh với hai con mắt đỏ quay đều—và sẽ phải mất rất lâu mới nhận ra điều gì đang chờ mình sau cánh cửa đôi ở cuối hầm."},{"type":"prose","html":"Chỉ huy đưa mắt nhìn quanh phòng mổ một lần cuối: ba cái xác nằm yên, mớ kính vỡ lấp lánh dưới ánh đèn phẫu thuật trắng gắt, không còn thứ gì có thể nói thay họ. Bảy bóng người lặng lẽ rút ra theo đúng lối đã tới. Khi cánh cửa thép công nghiệp khép lại sau lưng người cuối cùng, ổ khóa tự gài bằng một tiếng <em>cạch</em> nặng nề—và dưới đáy hồ không còn ai biết trái tim của nó vừa ngừng đập."},{"type":"divider","html":""},{"type":"prose","html":"Hoàng hôn nhuộm thẫm mặt nước phẳng lặng khi bảy người thoát khỏi miệng ống cống tối om, men theo triền đất bùn leo lên gò đồi lau sậy bên này bờ hồ. Lên tới đỉnh dốc khuất gió, không ai ra hiệu, nhưng cả bảy cùng dừng bước, cùng quay đầu nhìn ngược qua làn nước tối màu."},{"type":"prose","html":"Ở bờ đối diện, những bức tường bê-tông sơn trắng tinh tươm của <strong>Covenant</strong> vẫn hắt ánh đèn vàng ấm áp từ các bậc hiên gỗ. Mấy mái nhà màu pastel vẫn thẳng tắp, phẳng phiu và yên bình như một tấm bưu thiếp bị bỏ quên. Sau cánh cổng thép sơn xanh nhạt kia, con robot hình cầu <strong>Deezer</strong> hẳn vẫn đang lơ lửng rót từng ly nước chanh miễn phí không một dấu vân tay, và <strong>Swanson</strong> hẳn vẫn đang căng cơ mặt giữ nụ cười hoàn hảo đón vị khách tiếp theo—không hề hay biết căn hầm đẫm máu bên dưới mặt hồ vừa bị cắt bỏ sạch sẽ."},{"type":"dialogue_p","html":"&quot;Từ giờ,&quot; <strong>Welrod</strong> cất tiếng, ánh mắt vẫn đặt trên mặt nước, &quot;tôi đi cùng các vị.&quot;"},{"type":"prose","html":"Cô không hỏi xin. Cũng chẳng ai phản đối."},{"type":"dialogue_p","html":"&quot;Thật tiếc,&quot; nữ quân sư nói thêm, giọng khô như giấy. &quot;Tôi vẫn chưa kịp thử ly nước chanh nào.&quot;"},{"type":"dialogue_p","html":"&quot;Cô ngồi ngay cạnh bàn trà cả buổi,&quot; <strong>Klukai</strong> đáp."},{"type":"dialogue_p","html":"&quot;Trà không phải chanh.&quot;"},{"type":"prose","html":"Đứng bên cạnh Chỉ huy, <strong>Groza</strong> hạ giọng, gọi tên điều cả đội đều đã ngầm hiểu kể từ giây nhìn thấy tấm phim X-quang dưới hầm:"},{"type":"dialogue_p","html":"&quot;Thế giới năm 2287 không coi người máy hình người là đồng minh. Chỉ hai chữ <strong>Synth</strong> thôi cũng đủ biến bất kỳ khu định cư hay thế lực vũ trang lớn nào thành kẻ thù tử chiến. Trưa nay trong phòng khám, bà bác sĩ áo trắng suýt chút nữa đã áp cái ống nghe lên ngực <strong>416</strong> ngay giữa ban ngày.&quot;"},{"type":"prose","html":"Chỉ huy thu ánh nhìn khỏi những đốm đèn vàng bên kia hồ, nhìn lần lượt qua sáu gương mặt đứng quanh mình giữa ánh chiều đang sẫm lại. Ngài đặt luật, từng điều một, ngắn như mệnh lệnh tác chiến:"},{"type":"dialogue_p","html":"&quot;Trước mặt mọi phe phái và cư dân phương Nam, tất cả đeo mặt nạ. Sống như lính đánh thuê con người, tuyệt đối. Che kín mọi vết nứt cơ khí và khớp kim loại—kể cả cánh tay thép của <strong>Mechty</strong> khi vào vùng đông người cũng phải quấn vải che lại. Tránh xa bác sĩ bản địa, máy quét y tế và mọi bàn kiểm tra kiểu <strong>Covenant</strong>. Không một thuật ngữ công nghệ cũ nào được phép lọt ra khỏi miệng.&quot;"},{"type":"prose","html":"Ngài biết một chiếc mặt nạ không bao giờ chỉ che khuôn mặt. Nó đòi người đeo phải thôi làm chính mình, từng chút một, mỗi lần có ánh mắt người lạ lia tới. Ngài đặt gánh nặng đó lên vai họ bằng cái giá mà ngài hiểu rõ—và chợt nhận ra chính bản thân ngài cũng đã đeo một chiếc mặt nạ như thế suốt mười năm qua."},{"type":"dialogue_p","html":"&quot;Đeo mặt nạ thì tôi có nghề,&quot; Welrod khẽ gật đầu. &quot;Ba ngày nay tôi đóng vai một lính hộ tống mê <strong>Nắp chai</strong>.&quot;"},{"type":"dialogue_p","html":"&quot;Cả em nữa hả Darling?&quot; <strong>Basti</strong> hỏi, mặt hơi xịu xuống."},{"type":"dialogue_p","html":"&quot;Cả em.&quot;"},{"type":"dialogue_p","html":"&quot;Thế em đóng vai gì?&quot;"},{"type":"dialogue_p","html":"&quot;Một người ít nói.&quot;"},{"type":"prose","html":"Basti nhìn ngài như vừa nghe tuyên án tử. &quot;…Khó quá.&quot;"},{"type":"prose","html":"Cả nhóm quay lưng rời khỏi sườn đồi lau sậy, chậm rãi dìu nhau men theo dải cỏ chiều cắt ngược về hướng <strong>Starlight Drive-In</strong> để đưa Basti và Faelynn về tàu <strong>Elmo</strong> cho <strong>Mayling</strong> và <strong>Balthilde</strong> đại tu khung xác. <strong>Klukai</strong> bước sát bên cạnh Basti, một bàn tay luôn đặt hờ cách khuỷu tay cô nửa gang, sẵn sàng đỡ lấy nếu khớp chân kia chao đảo nhưng giữ vẻ lạnh nhạt như không hề có ý định đỡ. Ở cánh phải, <strong>Asteria</strong> giữ đúng nhịp bước chậm rãi ấy."},{"type":"dialogue_p","html":"&quot;Mayling sẽ gào lên khi thấy mấy vết nứt này,&quot; Chỉ huy nói khẽ với Groza."},{"type":"dialogue_p","html":"&quot;Balthilde sẽ gào to hơn,&quot; Groza đáp. &quot;Rồi cô ấy sẽ hàn chúng lại bằng đúng thứ tay nghề cục súc mà ai cũng sợ.&quot;"},{"type":"prose","html":"Trên con đường cỏ khô lạo xạo dưới đế ủng, <strong>Faelynn</strong> gần như bám chặt lấy cánh tay áo tác chiến của Chỉ huy không chịu rời nửa bước, thỉnh thoảng lại khẽ ngước đôi mắt to đã bớt mờ nhiễu lên nhìn ngài. Chỉ huy thuận tay hạ lòng bàn tay xuống đỉnh đầu cô, xoa nhẹ hai cái qua mái tóc rối. Đôi vai nhỏ thả lỏng xuống đầy mãn nguyện—rồi đi thêm một quãng, cô lại ngước lên chờ thêm lần nữa."},{"type":"prose","html":"Bước tập tễnh bên trái ngài, <strong>Basti</strong> kể nốt phần ký ức còn dang dở bằng chất giọng cố làm ra vẻ nhẹ tênh: cảm giác tỉnh dậy tơi tả với đồng hồ lõi pin nhấp nháy đỏ lòm giữa bãi rạp chiếu phim hoang vắng, phải lục kho gom mấy bình sơn xịt còn thừa để vẽ bức tranh khổng lồ giữa sân làm ngọn hải đăng gọi Darling."},{"type":"dialogue_p","html":"&quot;Hết sạch mìn <strong>Cuties</strong>, bắn tới viên đạn cuối cùng,&quot; Basti đá văng một hòn sỏi nhỏ dọc lối mòn, &quot;mà bầy chuột đất khổng lồ cứ ào ra mãi. Bọn em phải mở đường máu lần sang bờ hồ tìm máy phát điện sạc nhờ, rồi tin vào cái nụ cười tử tế của mấy người mặc áo sạch trong làng đó…&quot; Cô im bặt. Bên kia, Faelynn siết chặt tay áo Chỉ huy hơn một chút."},{"type":"dialogue_p","html":"&quot;Lần sau có ai cười với em đẹp quá,&quot; Basti lầm bầm, &quot;em đá trước.&quot;"},{"type":"dialogue_p","html":"&quot;Nguyên tắc tốt nhất cô nói từ đầu tới giờ,&quot; Klukai đáp, không quay đầu."},{"type":"prose","html":"Đi chếch phía sau, <strong>Groza</strong> và <strong>Welrod</strong> trao nhau một ánh nhìn trầm ngâm. Cả hai cô gái ở pháo đài <strong>Lentine</strong> lẫn Đội B của Welrod trong nội đô <strong>Mokosh</strong> đều kích hoạt tự bộc phá <strong>Mô Thức Tái Định Hình</strong> vào đúng khoảnh khắc tia <strong>Pháo Jupiter</strong> đánh trúng chiến xa <strong>Elmo</strong>. Chính sóng tiếp ứng <strong>Zener</strong> phát ra từ lõi tàu khi xé rách lỗ đen đã trùm lên đúng dải tần quá tải ấy, giật ngược khung xác họ sang thế giới này."},{"type":"dialogue_p","html":"&quot;<strong>Vector</strong>. <strong>Harpsy</strong>. <strong>Ruchey</strong>,&quot; Welrod nói rất khẽ, như đang đọc ba địa chỉ giữa màn đêm đang kéo xuống. &quot;Còn ở đâu đó.&quot;"},{"type":"prose","html":"Phía trước, nơi đường chân trời phía Tây đã sẫm đen, khung thép đồ sộ của màn chiếu <strong>Starlight Drive-In</strong> dần hiện hình—và từ khe tường căn nhà kho bên dưới, hai chấm đèn canh phòng nhỏ xíu lóe sáng đón đường họ trở về."},{"type":"divider","html":""},{"type":"prose","html":"Chạng vạng buông xuống khu chợ thương mại nằm nép dưới chân ngọn tháp đài tưởng niệm bằng đá cao vút của <strong>Bunker Hill</strong>. Đèn dầu được thắp lên từng quầy gỗ, khói củi và tiếng mặc cả ồn ã quấn vào nhau thành một tấm màn dày đặc."},{"type":"prose","html":"Ở đây mọi thứ bẩn, ồn và thật. Mùi dầu cháy, mùi da thuộc, mùi mồ hôi của những kẻ vừa cuốc bộ cả ngày dưới bụi đất hoang. Không có bức tường nào sơn trắng tinh tươm, chẳng có nụ cười nào xếp đúng giờ. Giữa chốn hỗn tạp ấy, những kẻ cần giấu một bí mật phải giấu nó kỹ hơn bất cứ ai."},{"type":"prose","html":"Trong căn kho sau quầy hàng chất kín thùng gỗ đóng kiện, ánh đèn dầu vàng vọt hắt lên gương mặt râu ria xồm xoàm của <strong>Honest Dan</strong> khi hắn hoàn tất cuộc bàn giao. <strong>Amelia Stockton</strong> đã trở về nguyên vẹn, ngồi thu mình trên chiếc hòm lớn cạnh cha, tấm chăn len quấn chặt quanh vai, đôi mắt vẫn chưa dám nhìn thẳng vào ai. Lão thương nhân tóc bạc da mồi <strong>Stockton</strong> đếm đủ túi <strong>Nắp chai</strong>, buộc chặt miệng vải rồi ném gọn qua bàn. Dan bắt gọn bằng một tay, không đếm lại, nhét sâu vào túi áo khoác da."},{"type":"dialogue_p","html":"&quot;Cảm ơn,&quot; Dan lầm bầm. Tay chạm nắm cửa gỗ, hắn khựng lại nửa giây, ngoái đầu qua vai buông một câu như tiện miệng: &quot;Nói thật nhé lão già—lần này tôi chỉ làm chân câu giờ thôi. Đám lôi con bé ra là một tiểu đội lính đánh thuê lạ hoắc từ phía Bắc xuống, súng ống đen bóng sạch tinh không một vết gỉ. Cứu người xong chẳng thèm đòi thêm xu nào, mà cũng nhất quyết chặn cửa không cho tôi liếc mắt vào sâu bên trong hành lang. Lão làm ăn rộng, có biết đám đó từ xó nào chui ra không?&quot;"},{"type":"prose","html":"Gương mặt đầy nếp nhăn khắc khổ của Stockton không đổi sắc. Lão chỉ nhún vai chậm rãi: &quot;Đất Commonwealth rộng lắm, Dan. Kẻ nào biết giữ miệng chuyện người khác mới sống đủ lâu để tiêu hết tiền công.&quot;"},{"type":"cue","file":"assets/ln/cues/old_man_stockton_voice.mp3","kind":"voice","speaker":"Old Man Stockton","label":"🔊 Giọng Old Man Stockton — Chủ đoàn buôn Bunker Hill","quote":"\"You brought Amelia back safe. That earns my respect — and every cap I promised.\"","id":"old_man_stockton_voice","exists":true},{"type":"prose","html":"Honest Dan cười khẩy một tiếng khô khốc, đẩy cửa bước ra khoảng sân ồn ã."},{"type":"sfx","html":"Cạch."},{"type":"prose","html":"Ngay giây thanh then gỗ sau cánh cửa sập xuống khóa kín căn kho, toàn bộ dáng vẻ mệt mỏi khắc khổ của một lão chủ thương đoàn trên mặt <strong>Stockton</strong> tan biến. Đôi mắt đục ngầu thường ngày của lão chợt sắc lạnh và tỉnh táo đến lạ lùng. Lão bước nhanh tới góc tối sau chồng bao tải, kéo bật một tấm ván sàn ngụy trang lộ ra bậc thang dẫn xuống căn hầm ngầm chật hẹp dưới quầy hàng, lấy ra một bộ quần áo thường dân mới cùng xấp giấy tờ đi đường mới tinh đặt vào lòng Amelia."},{"type":"prose","html":"Giọng lão hạ thấp xuống trong ánh đèn dầu chập chờn:"},{"type":"dialogue_p","html":"&quot;Con bé này… may là đám lính đánh thuê lạ mặt kia tới kịp. Chậm thêm đúng một đêm nữa thôi, bọn điên ở <strong>Covenant</strong> mổ ra là thấy đúng thứ chúng vẫn điên cuồng săn lùng rồi. Nghỉ một lát đi—đêm nay người dẫn đường sẽ đưa cháu đi đổi tên, rời xa khỏi vùng này.&quot;"},{"type":"prose","html":"Amelia khẽ gật đầu. Cô ôm bộ quần áo mới trong đôi tay vẫn còn run nhẹ—và lần đầu tiên kể từ lúc được cứu khỏi đường cống, cô cúi xuống nhìn hai bàn tay mình thật lâu, như đang nhìn một vật xa lạ."},{"type":"prose","html":"Bên ngoài bức tường đá vây quanh cổng chợ <strong>Bunker Hill</strong>, ánh lửa từ mấy thùng phuy đốt củi nhảy múa chập chờn giữa tiếng cười nói của đám phu bốc hàng. <strong>Lucas Miller</strong> vừa kéo dây dắt con bò hai đầu lông xám <strong>Ol&#x27; Girl</strong> thồ đầy giáp sắt vào bãi nghỉ của thương đoàn."},{"type":"prose","html":"Dặn nhanh hai tên lính hộ tống đứng trông hàng, gã thương nhân bán giáp đẫy đà điềm nhiên tách khỏi vòng ánh lửa, rảo bước vào một hốc tường gạch tối om ép sát chân đài tưởng niệm đá. Liếc nhanh hai đầu con hẻm không một bóng người, bàn tay chai sần của Lucas trượt vào lớp lót trong áo khoác da, rút ra <strong>một cuộn băng dữ liệu nhỏ không dán nhãn</strong>. Gã đẩy lỏng một viên gạch vỡ sát chân tường, nhét gọn cuộn băng vào khe hộp thư chết tối đen bên trong rồi ấn viên gạch khít lại như cũ. Chưa đầy năm giây sau, gã đã xoay gót quay trở lại ánh lửa, giọng ồm ồm mặc cả giá hàng như chưa từng rời khỏi bãi nghỉ."},{"type":"divider","html":""},{"type":"prose","html":"Ánh lửa bập bùng sặc mùi khói bụi của vùng đất hoang bị cắt phăng, nhường chỗ cho một không gian đối lập đến tàn nhẫn."},{"type":"prose","html":"Một căn phòng ngầm trắng toát, vô trùng, không một hạt bụi rỉ sét, không một vết xước trên từng mối ghép tường mượt mà—ngập chìm trong thứ ánh sáng xanh lam lạnh lẽo. Không có tiếng quạt gió, không có tiếng thở. Chỉ có một nhịp gõ rất nhẹ, đều đặn, của thứ gì đó đang tính toán trong im lặng."},{"type":"prose","html":"Giữa căn phòng, trên tấm màn hình kính trong suốt phẳng lì không khung viền, hai luồng tệp tin mã hóa vừa truyền về từ mạng lưới tai mắt miền Bắc tự động giải mã, trượt khớp vào nhau thành một trang hồ sơ mới tinh tỏa sáng sắc lam nhạt:"},{"type":"prose","html":"<strong>— Nguồn C-04 (Tuyến Tây Bắc):</strong> <em>Pháo đài </em><strong>Corvega</strong><em> bị xóa sổ hoàn toàn trong một đêm. Đối tượng cầm đầu mặc giáp công nghiệp sơn họa tiết lửa đỏ, đi cùng tiểu đội nữ binh vũ khí không rõ xuất xứ.</em>"},{"type":"prose","html":"<strong>— Nguồn L-09 (Tuyến Đông Bắc):</strong> <em>Cùng tiểu đội nữ binh mang vũ khí sạch bất thường xuất hiện tại cổng </em><strong>Covenant</strong><em>. Hai giờ sau, toàn bộ trạm ngầm của </em><strong>Roslyn Chambers</strong><em> mất tín hiệu hoàn toàn.</em>"},{"type":"prose","html":"Một bàn tay đeo găng trắng muốt không một nếp nhăn khẽ chạm lên mặt kính lạnh, gán một chấm sáng đỏ rực khóa thẳng lên bản đồ ba chiều vùng Bắc Commonwealth. Giữa căn phòng trắng băng giá, một giọng nói điềm tĩnh, đều đều và sạch bóng cảm xúc cất lên:"},{"type":"dialogue_p","html":"&quot;Xếp loại: Dị thường vũ trang chưa đăng ký—Khu vực phía Bắc. Tăng cường giám sát toàn bộ các trục cầu sông dẫn xuống khu đô thị phía Nam. Theo dõi sát mọi di biến động của chúng.&quot;"},{"type":"prose","html":"— HẾT NGOẠI CHƯƠNG 2.5: THỊ TRẤN KHÔNG VẾT XƯỚC —"}]}
+{
+  "id": "ch25_07",
+  "chapter_num": "2.5",
+  "chapter_code": "NGOẠI CHƯƠNG 2.5",
+  "chapter_title": "Thị Trấn Không Vết Xước (Covenant)",
+  "code": "Hồi 2.5G",
+  "title": "Phẫu Thuật Trong Bóng Tối, Quy Tắc Đeo Mặt Nạ & Hai Bóng Tối Chung Một Chợ",
+  "location": "Pháo Đài Chợ Bunker Hill",
+  "map_node": "bunker_hill",
+  "accent": "#f59e0b",
+  "scene": {
+    "file": "assets/ln/scenes/bunker_hill.webp",
+    "label": "Pháo Đài Chợ Bunker Hill",
+    "desc": "Đài tưởng niệm & khu chợ giao thương pháo đài trọng yếu phương Đông (Hồi 2.5G)",
+    "gradient": "linear-gradient(135deg, #2a1d14 0%, #613d22 50%, #140e0a 100%)",
+    "accent": "#f59e0b",
+    "id": "bunker_hill",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/fo4_wasteland_explore.mp3",
+    "label": "The Commonwealth — Tuần Tra Đất Hoang (FO4 OST)",
+    "desc": "Nhạc tuần tra khám phá Commonwealth: Red Rocket, Robotics Disposal, Drumlin, Starlight",
+    "id": "fo4_wasteland_explore",
+    "exists": true
+  },
+  "video": null,
+  "cues": [
+    {
+      "file": "assets/ln/cues/old_man_stockton_voice.mp3",
+      "kind": "voice",
+      "speaker": "Old Man Stockton",
+      "label": "🔊 Giọng Old Man Stockton — Chủ đoàn buôn Bunker Hill",
+      "quote": "\"You brought Amelia back safe. That earns my respect — and every cap I promised.\"",
+      "id": "old_man_stockton_voice",
+      "exists": true
+    }
+  ],
+  "excerpt": "Tiếng đế ủng chiến thuật của Asteria và Welrod gõ dứt khoát trên nền gạch men trắng, hai nhịp song song không một chút chần chừ, tiến thẳng từ buồng cách ly ra dàn thiết bị phòng mổ. Kh…",
+  "word_count": 3545,
+  "read_minutes": 15,
+  "has_video": false,
+  "has_holotape": false,
+  "has_voice": true,
+  "cast_keys": [
+    "groza",
+    "mayling shen",
+    "mechty",
+    "balthilde",
+    "asteria",
+    "klukai",
+    "welrod",
+    "faelynn",
+    "basti",
+    "jared",
+    "swanson",
+    "jacob_orden",
+    "deezer",
+    "honest_dan",
+    "lucas_miller",
+    "manny",
+    "roslyn_chambers",
+    "amelia_stockton",
+    "old_man_stockton"
+  ],
+  "companions": [
+    {
+      "key": "groza",
+      "name": "Groza",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_groza",
+      "chibi_url": "assets/chibis/gfl2_groza.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mayling shen",
+      "name": "Mayling Shen",
+      "role": "Kỹ sư tàu MBV Elmo",
+      "kind": "elmo_npc",
+      "doll_id": "",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mechty",
+      "name": "Mechty",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_mechty",
+      "chibi_url": "assets/chibis/gfl2_mechty.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "balthilde",
+      "name": "Balthilde",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_balthilde",
+      "chibi_url": "assets/chibis/doll_balthilde.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "asteria",
+      "name": "Asteria",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_asteria",
+      "chibi_url": "assets/chibis/gfl2_asteria.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "klukai",
+      "name": "Klukai",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_klukai",
+      "chibi_url": "assets/chibis/gfl2_klukai.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "welrod",
+      "name": "Welrod",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_welrod",
+      "chibi_url": "assets/chibis/gfl2_welrod.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "faelynn",
+      "name": "Faelynn",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_faelynn",
+      "chibi_url": "assets/chibis/doll_faelynn.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "basti",
+      "name": "Basti",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_basti",
+      "chibi_url": "assets/chibis/gfl2_basti.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "jared",
+      "name": "Jared",
+      "role": "Thủ lĩnh Raider Corvega",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/jared.webp",
+      "cue_id": "jared_voice",
+      "cue_file": "",
+      "cue_exists": false,
+      "voice_mode": "terminal_only"
+    },
+    {
+      "key": "swanson",
+      "name": "Swanson",
+      "role": "Người gác cổng & giám khảo bài kiểm tra SAFE",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/swanson.webp",
+      "cue_id": "swanson_safe_test",
+      "cue_file": "assets/ln/cues/swanson_safe_test.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "jacob_orden",
+      "name": "Jacob Orden",
+      "role": "Thị trưởng thị trấn Covenant",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/jacob_orden.webp",
+      "cue_id": "jacob_orden_voice",
+      "cue_file": "assets/ln/cues/jacob_orden_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "deezer",
+      "name": "Deezer",
+      "role": "Mister Handy bán nước chanh Covenant",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/deezer.webp",
+      "cue_id": "deezer_lemonade",
+      "cue_file": "assets/ln/cues/deezer_lemonade.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "honest_dan",
+      "name": "Honest Dan",
+      "role": "Lính đánh thuê điều tra đoàn buôn mất tích",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/honest_dan.webp",
+      "cue_id": "honest_dan_voice",
+      "cue_file": "assets/ln/cues/honest_dan_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "lucas_miller",
+      "name": "Lucas Miller",
+      "role": "Thương nhân bán giáp lưu động tuyến Bunker Hill",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/lucas_miller.webp",
+      "cue_id": "lucas_miller_voice",
+      "cue_file": "assets/ln/cues/lucas_miller_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "manny",
+      "name": "Manny",
+      "role": "Lính gác cánh cửa ngầm khu phức hợp bên hồ",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/manny.webp",
+      "cue_id": "manny_voice",
+      "cue_file": "assets/ln/cues/manny_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "roslyn_chambers",
+      "name": "Roslyn Chambers",
+      "role": "Nhà nghiên cứu trưởng khu phức hợp ngầm",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/roslyn_chambers.webp",
+      "cue_id": "roslyn_chambers_voice",
+      "cue_file": "assets/ln/cues/roslyn_chambers_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "amelia_stockton",
+      "name": "Amelia Stockton",
+      "role": "Nạn nhân mất tích của đoàn buôn phương Đông",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/amelia_stockton.webp",
+      "cue_id": "amelia_stockton_voice",
+      "cue_file": "assets/ln/cues/amelia_stockton_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "old_man_stockton",
+      "name": "Old Man Stockton",
+      "role": "Chủ chuỗi đoàn buôn Bunker Hill",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/old_man_stockton.webp",
+      "cue_id": "old_man_stockton_voice",
+      "cue_file": "assets/ln/cues/old_man_stockton_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "html": "Tiếng đế ủng chiến thuật của <strong>Asteria</strong> và <strong>Welrod</strong> gõ dứt khoát trên nền gạch men trắng, hai nhịp song song không một chút chần chừ, tiến thẳng từ buồng cách ly ra dàn thiết bị phòng mổ. Không ai cần phân công. Với hai người ấy, xóa dấu vết là một công đoạn kỹ thuật, gọn và lạnh như thao tác nạp đạn."
+    },
+    {
+      "type": "prose",
+      "html": "Asteria đi vòng qua vũng máu sẫm đang loang dưới vạt áo blouse của <strong>Roslyn Chambers</strong>, giật phăng tấm vỏ thép bảo vệ bên hông hai thùng máy tính đầu cuối. Bàn tay thon dài rút từng ổ đĩa khỏi khung, tháo từng cuộn băng từ khỏi giá, xếp chúng thành một hàng ngay ngắn trên mặt gạch như người xếp bài trước khi lật. Xong phần rút lõi, cô xoay ngược khẩu súng trường <strong>5.56mm</strong>, giáng mạnh báng thép xuống."
+    },
+    {
+      "type": "sfx",
+      "html": "RẮC! XẸT!"
+    },
+    {
+      "type": "prose",
+      "html": "Ổ đĩa vỡ nát, băng từ rách toạc, bo mạch chủ nứt đôi dưới những cú nện đều và lạnh. Mấy tia lửa xanh yếu ớt phụt lên rồi tắt ngấm, để lại vệt khói khét lẹt cuộn mỏng trong luồng gió điều hòa. Toàn bộ hồ sơ &quot;Synth Thế Hệ 4&quot; hóa thành bụi nhựa và mảnh silicon. Cuối cùng, cô quay sang <strong>tấm bảng đèn X-quang</strong> vẫn đang hắt thứ ánh sáng trắng gắt xuống sàn, vung báng súng đập thẳng vào chính giữa mặt kính."
+    },
+    {
+      "type": "sfx",
+      "html": "XOẢNG!!"
+    },
+    {
+      "type": "prose",
+      "html": "Tấm kính vỡ vụn thành hàng trăm mảnh răng cưa, rơi rào rào như một cơn mưa nhỏ xuống khay dụng cụ inox. Thứ ánh sáng trắng lạnh lẽo đã soi xuyên qua khung xương hợp kim của <strong>Basti</strong> và <strong>Faelynn</strong> tắt hẳn, chỉ còn dàn đèn phẫu thuật trên trần chiếu xuống. Asteria dùng lưỡi dao găm rạch nát hai tấm phim chụp thành từng dải nhựa mảnh, vo nhàu ném vào sọt thép rồi phủi bụi kính khỏi báng súng:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Không còn bản sao nào. Tôi đã kiểm hai lần.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Ở bức tường đối diện, <strong>Welrod</strong> đã nhón chân bước lên một chiếc ghế xoay thép, lần theo máng cáp chạy dọc sát trần. Cô tìm đúng bó dây bọc nhựa màu vàng nối ngầm dưới đáy hồ chạy ngược lên văn phòng <strong>Jacob Orden</strong> ngoài thị trấn, rút con dao găm mảnh lưỡi đen từ cổ tay áo khoác rồi cắt phăng một nhát ngọt lịm."
+    },
+    {
+      "type": "thought",
+      "html": "<em>Phựt.</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Sợi dây giật nhẹ một cái rồi buông thõng. Đường liên lạc nối căn hầm với cái làng sơn trắng trên bờ đã đứt hẳn. Nhảy xuống sàn êm không tiếng động, Welrod sải bước tới chiếc tủ sắt khóa gài ở góc phòng, dùng mũi dao cạy bật chốt rồi lấy ra hai món đồ bị tịch thu từ đêm qua: khẩu súng ngắn <strong>Mk23</strong> rỗng đạn và khẩu súng trường trầy xước sơn của Faelynn. Cô quay vào buồng kính, trao từng khẩu bằng hai tay như trao lại một thứ thiêng hơn kim loại."
+    },
+    {
+      "type": "prose",
+      "html": "<strong>Chỉ huy</strong> cũng vừa tháo dây quai <strong>chiếc mũ giáp chiến đấu màu xám đen</strong>, kẹp gọn lại vào móc thắt lưng bên hông rồi đỡ lấy khuỷu tay Faelynn đang tập giữ thăng bằng trên đôi chân mới nạp được mười lăm phần trăm điện năng."
+    },
+    {
+      "type": "prose",
+      "html": "Basti đón lấy khẩu <strong>Mk23</strong>, siết chặt báng súng trong lòng bàn tay như vừa chạm lại một phần cơ thể mình. Nhưng cô không nhìn khẩu súng. Ánh mắt cô trượt qua góc phòng mổ—nơi đám lính canh vứt mở toang một chiếc hòm gỗ đựng <strong>Mìn Xung Điện</strong> và thuốc nổ phá đá. Lẫn giữa đống thiết bị xám xịt ấy là hai quả mìn tự chế vẽ mặt mèo nguệch ngoạc, những khuôn mặt nhăn nhó chưa kịp phai nét sơn."
+    },
+    {
+      "type": "prose",
+      "html": "Cơn giận trong mắt Basti bùng lên như que diêm rơi vào thùng thuốc súng. Bất chấp khớp gối còn hơi cứng và bước đi còn tập tễnh vì cạn nguồn, cô giằng tay khỏi cánh tay đỡ của Klukai, bước nhanh tới góc phòng chộp lấy hai quả mìn ôm chặt vào ngực rồi quay phắt về phía cánh cửa đôi, giọng nghẹn mà vẫn gầm:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Darling, cho em mười phút! Lên bờ, gài cả hai vào chân tường trắng! Em sẽ thổi bay cái làng giả tạo đó—cái làng đã cười nói ngọt xớt lừa <strong>Faelynn</strong> chui vào bẫy, rồi trói hai đứa em kéo xuống đây chờ mổ sống!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Một bàn tay vươn ra giữ chặt cổ tay cô lại. Không bạo lực, nhưng vững như một chiếc kẹp sắt không chịu buông. <strong>Chỉ huy</strong> đứng chắn ngay trước lối ra, cảm nhận rõ khớp cổ tay cơ khí dưới lớp da tổng hợp của Basti đang gồng cứng và rung lên bần bật vì cơn thịnh nộ."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Phần lớn người ngoài kia chỉ là những kẻ hoang tưởng bị <strong>Chambers</strong> dắt mũi,&quot; ngài nói, giọng thấp, lạnh và tỉnh táo. &quot;Đạp cổng tàn sát cả một ngôi làng dân thường ngay lúc này chẳng giúp ích gì, ngoài việc biến đội <strong>Elmo</strong> thành một băng cướp khát máu mới thay thế băng Jared trong mắt mọi tuyến thương nhân từ <strong>Bunker Hill</strong> tới phương Nam. Khi đó sẽ chẳng còn cánh cổng nào mở cho chúng ta nữa.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Basti cắn chặt hàm, hơi thở dồn dập nhưng bước chân đã khựng lại."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cắt đứt trái tim dưới đáy hồ trong im lặng, xóa sạch dấu vết rồi biến mất mới là nhát dao sâu nhất,&quot; Chỉ huy hạ nhẹ lực tay, giữ ánh mắt ghim thẳng vào mắt cô. &quot;Vài ngày nữa, khi <strong>Orden</strong> gọi xuống không thấy <strong>Chambers</strong> trả lời, khi lính gác ngoài cửa cống mất hút mà chẳng có lấy một tiếng súng nổ, chính nỗi hoang tưởng bệnh hoạn của bọn chúng sẽ tự gặm nát cái thị trấn đó từ bên trong. Không cần tới thuốc nổ của em đâu.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Trong căn phòng mổ nồng mùi thuốc súng trộn cồn sát trùng, không một ai chen lời. Basti cắn môi dưới im lặng suốt mấy nhịp thở trước ánh nhìn kiên định của Darling. Độ rung nơi cổ tay cô dịu dần. Cuối cùng, cô hừ một tiếng đầy ấm ức, nới lỏng ngón tay thả hai quả mìn xuống sàn. Chúng lăn nửa vòng trên mặt gạch men, để lộ hai khuôn mặt mèo nhăn nhó nhìn thẳng lên trần nhà. Bên cạnh, <strong>Faelynn</strong> lặng lẽ khom người xuống, nhặt từng quả lên cất gọn vào túi hông, cẩn thận như nhặt hai quả trứng."
+    },
+    {
+      "type": "prose",
+      "html": "Họ không chỉ xóa dữ liệu. Trước khi rời đi, <strong>Klukai</strong> và <strong>Groza</strong> kéo gọn xác <strong>Manny</strong> cùng tên lính canh chốt ngoài khoang đệm giấu khuất vào căn buồng giam trống gần nhất, khóa sập cửa sắt lại để không để lại vệt máu nào ngoài cửa cống. Trong phòng an ninh phụ, <strong>Asteria</strong> gõ vài phím trả hai trụ súng máy gắn trần ngoài hành lang về chế độ quét cảm biến đỏ như cũ. Bất kỳ ai từ Covenant mở cánh cửa thép bước vào sau họ sẽ chỉ thấy một khoang đệm trống không, một hành lang yên tĩnh với hai con mắt đỏ quay đều—và sẽ phải mất rất lâu mới nhận ra điều gì đang chờ mình sau cánh cửa đôi ở cuối hầm."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy đưa mắt nhìn quanh phòng mổ một lần cuối: ba cái xác nằm yên, mớ kính vỡ lấp lánh dưới ánh đèn phẫu thuật trắng gắt, không còn thứ gì có thể nói thay họ. Bảy bóng người lặng lẽ rút ra theo đúng lối đã tới. Khi cánh cửa thép công nghiệp khép lại sau lưng người cuối cùng, ổ khóa tự gài bằng một tiếng <em>cạch</em> nặng nề—và dưới đáy hồ không còn ai biết trái tim của nó vừa ngừng đập."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Hoàng hôn nhuộm thẫm mặt nước phẳng lặng khi bảy người thoát khỏi miệng ống cống tối om, men theo triền đất bùn leo lên gò đồi lau sậy bên này bờ hồ. Lên tới đỉnh dốc khuất gió, không ai ra hiệu, nhưng cả bảy cùng dừng bước, cùng quay đầu nhìn ngược qua làn nước tối màu."
+    },
+    {
+      "type": "prose",
+      "html": "Ở bờ đối diện, những bức tường bê-tông sơn trắng tinh tươm của <strong>Covenant</strong> vẫn hắt ánh đèn vàng ấm áp từ các bậc hiên gỗ. Mấy mái nhà màu pastel vẫn thẳng tắp, phẳng phiu và yên bình như một tấm bưu thiếp bị bỏ quên. Sau cánh cổng thép sơn xanh nhạt kia, con robot hình cầu <strong>Deezer</strong> hẳn vẫn đang lơ lửng rót từng ly nước chanh miễn phí không một dấu vân tay, và <strong>Swanson</strong> hẳn vẫn đang căng cơ mặt giữ nụ cười hoàn hảo đón vị khách tiếp theo—không hề hay biết căn hầm đẫm máu bên dưới mặt hồ vừa bị cắt bỏ sạch sẽ."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Từ giờ,&quot; <strong>Welrod</strong> cất tiếng, ánh mắt vẫn đặt trên mặt nước, &quot;tôi đi cùng các vị.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cô không hỏi xin. Cũng chẳng ai phản đối."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thật tiếc,&quot; nữ quân sư nói thêm, giọng khô như giấy. &quot;Tôi vẫn chưa kịp thử ly nước chanh nào.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cô ngồi ngay cạnh bàn trà cả buổi,&quot; <strong>Klukai</strong> đáp."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Trà không phải chanh.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Đứng bên cạnh Chỉ huy, <strong>Groza</strong> hạ giọng, gọi tên điều cả đội đều đã ngầm hiểu kể từ giây nhìn thấy tấm phim X-quang dưới hầm:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thế giới năm 2287 không coi người máy hình người là đồng minh. Chỉ hai chữ <strong>Synth</strong> thôi cũng đủ biến bất kỳ khu định cư hay thế lực vũ trang lớn nào thành kẻ thù tử chiến. Trưa nay trong phòng khám, bà bác sĩ áo trắng suýt chút nữa đã áp cái ống nghe lên ngực <strong>416</strong> ngay giữa ban ngày.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy thu ánh nhìn khỏi những đốm đèn vàng bên kia hồ, nhìn lần lượt qua sáu gương mặt đứng quanh mình giữa ánh chiều đang sẫm lại. Ngài đặt luật, từng điều một, ngắn như mệnh lệnh tác chiến:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Trước mặt mọi phe phái và cư dân phương Nam, tất cả đeo mặt nạ. Sống như lính đánh thuê con người, tuyệt đối. Che kín mọi vết nứt cơ khí và khớp kim loại—kể cả cánh tay thép của <strong>Mechty</strong> khi vào vùng đông người cũng phải quấn vải che lại. Tránh xa bác sĩ bản địa, máy quét y tế và mọi bàn kiểm tra kiểu <strong>Covenant</strong>. Không một thuật ngữ công nghệ cũ nào được phép lọt ra khỏi miệng.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Ngài biết một chiếc mặt nạ không bao giờ chỉ che khuôn mặt. Nó đòi người đeo phải thôi làm chính mình, từng chút một, mỗi lần có ánh mắt người lạ lia tới. Ngài đặt gánh nặng đó lên vai họ bằng cái giá mà ngài hiểu rõ—và chợt nhận ra chính bản thân ngài cũng đã đeo một chiếc mặt nạ như thế suốt mười năm qua."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đeo mặt nạ thì tôi có nghề,&quot; Welrod khẽ gật đầu. &quot;Ba ngày nay tôi đóng vai một lính hộ tống mê <strong>Nắp chai</strong>.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cả em nữa hả Darling?&quot; <strong>Basti</strong> hỏi, mặt hơi xịu xuống."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cả em.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thế em đóng vai gì?&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Một người ít nói.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Basti nhìn ngài như vừa nghe tuyên án tử. &quot;…Khó quá.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Cả nhóm quay lưng rời khỏi sườn đồi lau sậy, chậm rãi dìu nhau men theo dải cỏ chiều cắt ngược về hướng <strong>Starlight Drive-In</strong> để đưa Basti và Faelynn về tàu <strong>Elmo</strong> cho <strong>Mayling</strong> và <strong>Balthilde</strong> đại tu khung xác. <strong>Klukai</strong> bước sát bên cạnh Basti, một bàn tay luôn đặt hờ cách khuỷu tay cô nửa gang, sẵn sàng đỡ lấy nếu khớp chân kia chao đảo nhưng giữ vẻ lạnh nhạt như không hề có ý định đỡ. Ở cánh phải, <strong>Asteria</strong> giữ đúng nhịp bước chậm rãi ấy."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Mayling sẽ gào lên khi thấy mấy vết nứt này,&quot; Chỉ huy nói khẽ với Groza."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Balthilde sẽ gào to hơn,&quot; Groza đáp. &quot;Rồi cô ấy sẽ hàn chúng lại bằng đúng thứ tay nghề cục súc mà ai cũng sợ.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Trên con đường cỏ khô lạo xạo dưới đế ủng, <strong>Faelynn</strong> gần như bám chặt lấy cánh tay áo tác chiến của Chỉ huy không chịu rời nửa bước, thỉnh thoảng lại khẽ ngước đôi mắt to đã bớt mờ nhiễu lên nhìn ngài. Chỉ huy thuận tay hạ lòng bàn tay xuống đỉnh đầu cô, xoa nhẹ hai cái qua mái tóc rối. Đôi vai nhỏ thả lỏng xuống đầy mãn nguyện—rồi đi thêm một quãng, cô lại ngước lên chờ thêm lần nữa."
+    },
+    {
+      "type": "prose",
+      "html": "Bước tập tễnh bên trái ngài, <strong>Basti</strong> kể nốt phần ký ức còn dang dở bằng chất giọng cố làm ra vẻ nhẹ tênh: cảm giác tỉnh dậy tơi tả với đồng hồ lõi pin nhấp nháy đỏ lòm giữa bãi rạp chiếu phim hoang vắng, phải lục kho gom mấy bình sơn xịt còn thừa để vẽ bức tranh khổng lồ giữa sân làm ngọn hải đăng gọi Darling."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hết sạch mìn <strong>Cuties</strong>, bắn tới viên đạn cuối cùng,&quot; Basti đá văng một hòn sỏi nhỏ dọc lối mòn, &quot;mà bầy chuột đất khổng lồ cứ ào ra mãi. Bọn em phải mở đường máu lần sang bờ hồ tìm máy phát điện sạc nhờ, rồi tin vào cái nụ cười tử tế của mấy người mặc áo sạch trong làng đó…&quot; Cô im bặt. Bên kia, Faelynn siết chặt tay áo Chỉ huy hơn một chút."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Lần sau có ai cười với em đẹp quá,&quot; Basti lầm bầm, &quot;em đá trước.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nguyên tắc tốt nhất cô nói từ đầu tới giờ,&quot; Klukai đáp, không quay đầu."
+    },
+    {
+      "type": "prose",
+      "html": "Đi chếch phía sau, <strong>Groza</strong> và <strong>Welrod</strong> trao nhau một ánh nhìn trầm ngâm. Cả hai cô gái ở pháo đài <strong>Lentine</strong> lẫn Đội B của Welrod trong nội đô <strong>Mokosh</strong> đều kích hoạt tự bộc phá <strong>Mô Thức Tái Định Hình</strong> vào đúng khoảnh khắc tia <strong>Pháo Jupiter</strong> đánh trúng chiến xa <strong>Elmo</strong>. Chính sóng tiếp ứng <strong>Zener</strong> phát ra từ lõi tàu khi xé rách lỗ đen đã trùm lên đúng dải tần quá tải ấy, giật ngược khung xác họ sang thế giới này."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;<strong>Vector</strong>. <strong>Harpsy</strong>. <strong>Ruchey</strong>,&quot; Welrod nói rất khẽ, như đang đọc ba địa chỉ giữa màn đêm đang kéo xuống. &quot;Còn ở đâu đó.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Phía trước, nơi đường chân trời phía Tây đã sẫm đen, khung thép đồ sộ của màn chiếu <strong>Starlight Drive-In</strong> dần hiện hình—và từ khe tường căn nhà kho bên dưới, hai chấm đèn canh phòng nhỏ xíu lóe sáng đón đường họ trở về."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Chạng vạng buông xuống khu chợ thương mại nằm nép dưới chân ngọn tháp đài tưởng niệm bằng đá cao vút của <strong>Bunker Hill</strong>. Đèn dầu được thắp lên từng quầy gỗ, khói củi và tiếng mặc cả ồn ã quấn vào nhau thành một tấm màn dày đặc."
+    },
+    {
+      "type": "prose",
+      "html": "Ở đây mọi thứ bẩn, ồn và thật. Mùi dầu cháy, mùi da thuộc, mùi mồ hôi của những kẻ vừa cuốc bộ cả ngày dưới bụi đất hoang. Không có bức tường nào sơn trắng tinh tươm, chẳng có nụ cười nào xếp đúng giờ. Giữa chốn hỗn tạp ấy, những kẻ cần giấu một bí mật phải giấu nó kỹ hơn bất cứ ai."
+    },
+    {
+      "type": "prose",
+      "html": "Trong căn kho sau quầy hàng chất kín thùng gỗ đóng kiện, ánh đèn dầu vàng vọt hắt lên gương mặt râu ria xồm xoàm của <strong>Honest Dan</strong> khi hắn hoàn tất cuộc bàn giao. <strong>Amelia Stockton</strong> đã trở về nguyên vẹn, ngồi thu mình trên chiếc hòm lớn cạnh cha, tấm chăn len quấn chặt quanh vai, đôi mắt vẫn chưa dám nhìn thẳng vào ai. Lão thương nhân tóc bạc da mồi <strong>Stockton</strong> đếm đủ túi <strong>Nắp chai</strong>, buộc chặt miệng vải rồi ném gọn qua bàn. Dan bắt gọn bằng một tay, không đếm lại, nhét sâu vào túi áo khoác da."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cảm ơn,&quot; Dan lầm bầm. Tay chạm nắm cửa gỗ, hắn khựng lại nửa giây, ngoái đầu qua vai buông một câu như tiện miệng: &quot;Nói thật nhé lão già—lần này tôi chỉ làm chân câu giờ thôi. Đám lôi con bé ra là một tiểu đội lính đánh thuê lạ hoắc từ phía Bắc xuống, súng ống đen bóng sạch tinh không một vết gỉ. Cứu người xong chẳng thèm đòi thêm xu nào, mà cũng nhất quyết chặn cửa không cho tôi liếc mắt vào sâu bên trong hành lang. Lão làm ăn rộng, có biết đám đó từ xó nào chui ra không?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Gương mặt đầy nếp nhăn khắc khổ của Stockton không đổi sắc. Lão chỉ nhún vai chậm rãi: &quot;Đất Commonwealth rộng lắm, Dan. Kẻ nào biết giữ miệng chuyện người khác mới sống đủ lâu để tiêu hết tiền công.&quot;"
+    },
+    {
+      "type": "cue",
+      "file": "assets/ln/cues/old_man_stockton_voice.mp3",
+      "kind": "voice",
+      "speaker": "Old Man Stockton",
+      "label": "🔊 Giọng Old Man Stockton — Chủ đoàn buôn Bunker Hill",
+      "quote": "\"You brought Amelia back safe. That earns my respect — and every cap I promised.\"",
+      "id": "old_man_stockton_voice",
+      "exists": true
+    },
+    {
+      "type": "prose",
+      "html": "Honest Dan cười khẩy một tiếng khô khốc, đẩy cửa bước ra khoảng sân ồn ã."
+    },
+    {
+      "type": "sfx",
+      "html": "Cạch."
+    },
+    {
+      "type": "prose",
+      "html": "Ngay giây thanh then gỗ sau cánh cửa sập xuống khóa kín căn kho, toàn bộ dáng vẻ mệt mỏi khắc khổ của một lão chủ thương đoàn trên mặt <strong>Stockton</strong> tan biến. Đôi mắt đục ngầu thường ngày của lão chợt sắc lạnh và tỉnh táo đến lạ lùng. Lão bước nhanh tới góc tối sau chồng bao tải, kéo bật một tấm ván sàn ngụy trang lộ ra bậc thang dẫn xuống căn hầm ngầm chật hẹp dưới quầy hàng, lấy ra một bộ quần áo thường dân mới cùng xấp giấy tờ đi đường mới tinh đặt vào lòng Amelia."
+    },
+    {
+      "type": "prose",
+      "html": "Giọng lão hạ thấp xuống trong ánh đèn dầu chập chờn:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Con bé này… may là đám lính đánh thuê lạ mặt kia tới kịp. Chậm thêm đúng một đêm nữa thôi, bọn điên ở <strong>Covenant</strong> mổ ra là thấy đúng thứ chúng vẫn điên cuồng săn lùng rồi. Nghỉ một lát đi—đêm nay người dẫn đường sẽ đưa cháu đi đổi tên, rời xa khỏi vùng này.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Amelia khẽ gật đầu. Cô ôm bộ quần áo mới trong đôi tay vẫn còn run nhẹ—và lần đầu tiên kể từ lúc được cứu khỏi đường cống, cô cúi xuống nhìn hai bàn tay mình thật lâu, như đang nhìn một vật xa lạ."
+    },
+    {
+      "type": "prose",
+      "html": "Bên ngoài bức tường đá vây quanh cổng chợ <strong>Bunker Hill</strong>, ánh lửa từ mấy thùng phuy đốt củi nhảy múa chập chờn giữa tiếng cười nói của đám phu bốc hàng. <strong>Lucas Miller</strong> vừa kéo dây dắt con bò hai đầu lông xám <strong>Ol&#x27; Girl</strong> thồ đầy giáp sắt vào bãi nghỉ của thương đoàn."
+    },
+    {
+      "type": "prose",
+      "html": "Dặn nhanh hai tên lính hộ tống đứng trông hàng, gã thương nhân bán giáp đẫy đà điềm nhiên tách khỏi vòng ánh lửa, rảo bước vào một hốc tường gạch tối om ép sát chân đài tưởng niệm đá. Liếc nhanh hai đầu con hẻm không một bóng người, bàn tay chai sần của Lucas trượt vào lớp lót trong áo khoác da, rút ra <strong>một cuộn băng dữ liệu nhỏ không dán nhãn</strong>. Gã đẩy lỏng một viên gạch vỡ sát chân tường, nhét gọn cuộn băng vào khe hộp thư chết tối đen bên trong rồi ấn viên gạch khít lại như cũ. Chưa đầy năm giây sau, gã đã xoay gót quay trở lại ánh lửa, giọng ồm ồm mặc cả giá hàng như chưa từng rời khỏi bãi nghỉ."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Ánh lửa bập bùng sặc mùi khói bụi của vùng đất hoang bị cắt phăng, nhường chỗ cho một không gian đối lập đến tàn nhẫn."
+    },
+    {
+      "type": "prose",
+      "html": "Một căn phòng ngầm trắng toát, vô trùng, không một hạt bụi rỉ sét, không một vết xước trên từng mối ghép tường mượt mà—ngập chìm trong thứ ánh sáng xanh lam lạnh lẽo. Không có tiếng quạt gió, không có tiếng thở. Chỉ có một nhịp gõ rất nhẹ, đều đặn, của thứ gì đó đang tính toán trong im lặng."
+    },
+    {
+      "type": "prose",
+      "html": "Giữa căn phòng, trên tấm màn hình kính trong suốt phẳng lì không khung viền, hai luồng tệp tin mã hóa vừa truyền về từ mạng lưới tai mắt miền Bắc tự động giải mã, trượt khớp vào nhau thành một trang hồ sơ mới tinh tỏa sáng sắc lam nhạt:"
+    },
+    {
+      "type": "prose",
+      "html": "<strong>— Nguồn C-04 (Tuyến Tây Bắc):</strong> <em>Pháo đài </em><strong>Corvega</strong><em> bị xóa sổ hoàn toàn trong một đêm. Đối tượng cầm đầu mặc giáp công nghiệp sơn họa tiết lửa đỏ, đi cùng tiểu đội nữ binh vũ khí không rõ xuất xứ.</em>"
+    },
+    {
+      "type": "prose",
+      "html": "<strong>— Nguồn L-09 (Tuyến Đông Bắc):</strong> <em>Cùng tiểu đội nữ binh mang vũ khí sạch bất thường xuất hiện tại cổng </em><strong>Covenant</strong><em>. Hai giờ sau, toàn bộ trạm ngầm của </em><strong>Roslyn Chambers</strong><em> mất tín hiệu hoàn toàn.</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Một bàn tay đeo găng trắng muốt không một nếp nhăn khẽ chạm lên mặt kính lạnh, gán một chấm sáng đỏ rực khóa thẳng lên bản đồ ba chiều vùng Bắc Commonwealth. Giữa căn phòng trắng băng giá, một giọng nói điềm tĩnh, đều đều và sạch bóng cảm xúc cất lên:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Xếp loại: Dị thường vũ trang chưa đăng ký—Khu vực phía Bắc. Tăng cường giám sát toàn bộ các trục cầu sông dẫn xuống khu đô thị phía Nam. Theo dõi sát mọi di biến động của chúng.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "— HẾT NGOẠI CHƯƠNG 2.5: THỊ TRẤN KHÔNG VẾT XƯỚC —"
+    }
+  ]
+}

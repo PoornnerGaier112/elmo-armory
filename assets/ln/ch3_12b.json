@@ -1,1 +1,501 @@
-{"id":"ch3_12b","chapter_num":3,"chapter_code":"CHƯƠNG 3","chapter_title":"Bóng Ma Cambridge & Khối Thép Brotherhood","code":"Hồi 3.12B","title":"Hội Ý Dưới Vòm Kính, Mồi Nhử Trong Bụi Rậm & Cái Chớp Mắt Cuối Cùng","location":"Dưới Vòm Kính Graygarden","map_node":"graygarden","accent":"#4ade80","scene":{"file":"assets/ln/scenes/graygarden.webp","label":"Nhà Kính Graygarden","desc":"Trang trại thủy canh dưới vòm kính do ba vị quản gia Mister Handy vận hành (Hồi 3.10A, 3.12A–3.12B)","gradient":"linear-gradient(135deg, #14261c 0%, #2d593d 50%, #0a140e 100%)","accent":"#4ade80","id":"graygarden","exists":true},"bgm":{"file":"assets/ln/bgm/gfl2_elmo_command.mp3","label":"Sojourn — Khoang Chỉ Huy Elmo (GFL2)","desc":"Nhạc hội ý khoang chỉ huy, khoang y tế & tổng kết chiến dịch trên tàu Elmo","id":"gfl2_elmo_command","exists":true},"video":null,"cues":[],"excerpt":"Túi nắp chai rơi trở lại lòng bàn tay Leva, nặng trĩu. Cô không tung thêm lần nữa. Ánh mắt cáo già dưới vết sẹo mảnh nơi đuôi mày đã trượt xuống, dừng thẳng trên khẩu súng trường năng l…","word_count":2618,"read_minutes":11,"has_video":false,"has_holotape":false,"has_voice":false,"cast_keys":["groza","asteria","leva","lenna","vector","welrod","paladin_danse","supervisor_white","supervisor_greene","supervisor_brown"],"companions":[{"key":"groza","name":"Groza","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_groza","chibi_url":"assets/chibis/gfl2_groza.webp","cue_id":""},{"key":"asteria","name":"Asteria","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_asteria","chibi_url":"assets/chibis/gfl2_asteria.webp","cue_id":""},{"key":"leva","name":"Leva","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_leva","chibi_url":"assets/chibis/gfl2_leva.webp","cue_id":""},{"key":"lenna","name":"Lenna","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_lenna","chibi_url":"assets/chibis/doll_lenna.webp","cue_id":""},{"key":"vector","name":"Vector","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_vector","chibi_url":"assets/chibis/gfl2_vector.webp","cue_id":""},{"key":"welrod","name":"Welrod","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_welrod","chibi_url":"assets/chibis/gfl2_welrod.webp","cue_id":""},{"key":"paladin_danse","name":"Paladin Danse","role":"Chỉ huy Đội Trinh Sát Gladius","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/paladin_danse.webp","cue_id":"paladin_danse_voice","cue_file":"assets/ln/cues/paladin_danse_voice.mp3","cue_exists":true},{"key":"supervisor_white","name":"Supervisor White","role":"Quản lý trưởng nhà kính Graygarden","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/supervisor_white.webp","cue_id":"supervisor_white_voice","cue_file":"assets/ln/cues/supervisor_white_voice.mp3","cue_exists":true},{"key":"supervisor_greene","name":"Supervisor Greene","role":"Quản lý thương mại Graygarden","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/supervisor_greene.webp","cue_id":"supervisor_greene_voice","cue_file":"assets/ln/cues/supervisor_greene_voice.mp3","cue_exists":true},{"key":"supervisor_brown","name":"Supervisor Brown","role":"Quản lý bảo trì nông trại Graygarden","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/supervisor_brown.webp","cue_id":"supervisor_brown_voice","cue_file":"assets/ln/cues/supervisor_brown_voice.mp3","cue_exists":true}],"blocks":[{"type":"thought","html":"<em>Lách cách.</em>"},{"type":"prose","html":"Túi nắp chai rơi trở lại lòng bàn tay Leva, nặng trĩu. Cô không tung thêm lần nữa. Ánh mắt cáo già dưới vết sẹo mảnh nơi đuôi mày đã trượt xuống, dừng thẳng trên khẩu súng trường năng lượng đang nằm ngang hai tay Chỉ huy."},{"type":"prose","html":"Đó là một khẩu súng trường laser tiêu chuẩn quân đội, nhưng khác hẳn những khẩu rỉ sét họ từng gặp dọc đường. Khung vỏ đen xám sạch bóng không một vệt gỉ, cụm tụ điện cùng đường mạch dẫn dọc thân đã được tinh chỉnh tỉ mỉ tới từng con ốc, thân súng hãy còn giữ chút hơi ấm sau nửa ngày áp sát lưng giáp. Người ta không chỉ mang một khẩu súng như thế. Người ta gìn giữ nó như tín vật."},{"type":"dialogue_p","html":"&quot;Ồ, chia tay bịn rịn ghê nhỉ,&quot; Leva nhếch môi. &quot;Gã thùng sắt đó định dùng một khẩu súng tia đỏ cũ kỹ để mua đứt ngài vào cái hội cuồng tín của hắn đấy à, Chỉ huy?&quot;"},{"type":"prose","html":"Chỉ huy gạt chốt khóa. <em>Cạch.</em> Buồng pin bằng đồng bật mở, sạch bóng và trống rỗng—Paladin Danse vẫn giữ đúng phép lịch sự khi trao một khẩu súng chưa nạp nguồn cho kẻ ngoài tổ chức. Ngài nhìn vào khoang pin một giây rồi đóng nắp lại nghe <em>tách</em>."},{"type":"dialogue_p","html":"&quot;Tiền công sòng phẳng cho vụ dưới hầm thôi, không ai nợ ai.&quot; Giọng ngài phẳng như mặt bàn. &quot;Giữ khoảng cách đủ xa là được. Nhưng ít nhất qua hôm nay, ta biết chắc Brotherhood và đám Institute là kẻ thù không đội trời chung.&quot;"},{"type":"dialogue_p","html":"&quot;Một khẩu Righteous Authority đổi lấy một mẩu tin tình báo.&quot; Groza khoanh tay, tựa vai vào thân cây khô ven dốc. &quot;Ngài mặc cả còn giỏi hơn Leva.&quot;"},{"type":"dialogue_p","html":"&quot;Tôi nghe thấy đấy,&quot; Leva nói."},{"type":"dialogue_p","html":"&quot;Tôi cố ý mà.&quot;"},{"type":"prose","html":"Lenna cắn một miếng Mutfruit to, nước quả đỏ tím tứa ra khóe môi, nhai ngon lành nhìn hai người như xem kịch. Asteria đứng lùi sau một bước, tay thay gọn băng đạn 5.56mm mới, ánh mắt phẳng lạnh vẫn dõi về khúc cua đường sắt phía Đông nơi bóng lưng thép xám vừa khuất như để chắc chắn ông ta không quay lại."},{"type":"prose","html":"Welrod chậm rãi phủi một sợi cỏ cháy dính trên cổ tay áo măng-tô tối màu, rồi đưa mắt về hướng Tây Nam nơi dòng sông Charles đục ngầu uốn cong sau rặng cây."},{"type":"dialogue_p","html":"&quot;Sổ xác,&quot; cô báo cáo gọn như đọc biên bản thực địa. &quot;Sườn Tây, năm tên Super Mutant và hai con Mutant Hound. Trên đầu dốc này, hai tên và hai con. Tổng cộng bảy tên và bốn con chó. Bên mình không ai trầy xước.&quot;"},{"type":"dialogue_p","html":"&quot;Gọn,&quot; Groza nói."},{"type":"dialogue_p","html":"&quot;Gọn quá.&quot; Welrod hơi nheo mắt. &quot;Tôi đã kiểm qua trang bị trên cả năm cái xác trong rừng. Không tên nào mang bao tải thu gom lớn, không xe kéo, không lồng nhốt. Đây chỉ là một toán tuần tra cướp phá lẻ.&quot; Cô hất cằm về phía bờ bùn ven sông. &quot;Trong khi dấu chân to cỡ nắp cống dọc bờ kia vẫn còn mới và dày đặc lắm. Và chúng không đi về phía này.&quot;"},{"type":"prose","html":"Không ai nói gì trong một nhịp thở. Gió từ khúc cua sông thổi ngược lên dốc, mang theo mùi bùn tù và một thứ mùi ngai ngái khác, giống mùi thịt để quá lâu dưới nắng."},{"type":"thought","html":"<em>Cộc. Cộc.</em>"},{"type":"prose","html":"Vector đang gõ hai đốt ngón tay vào chiếc kẹp đai rỗng không bên hông—nơi chai bom cháy cuối cùng từng nằm trước khi bay thẳng xuống bãi cỏ trước cổng nhà kính để chặn đám quái vật. Mặt cô phẳng lì, khó ở hệt con mèo vừa bị giật mất món đồ chơi ưng tay nhất."},{"type":"dialogue_p","html":"&quot;Vẫn tiếc chai cuối à?&quot; Lenna hỏi, miệng còn vương vị Mutfruit."},{"type":"dialogue_p","html":"&quot;Nó là chai đẹp nhất,&quot; Vector đáp, không ngẩng lên."},{"type":"prose","html":"Leva liếc xéo về phía tảng đá lớn sau lưng gần bìa rừng sườn Tây, nơi bụi cỏ rạp xuống thành một vệt dài. Chỉ huy nhìn theo—ngoài đám cỏ cháy ra, ngài chẳng thấy thứ gì lộ diện."},{"type":"dialogue_p","html":"&quot;Hàng nặng bọn tôi gom đủ cả rồi,&quot; Leva nói, giọng lửng lơ đầy ẩn ý. &quot;Lát nữa thiếu gì cứ lấy ra dùng.&quot;"},{"type":"prose","html":"Chỉ huy khoác dây đeo khẩu <em>Righteous Authority</em> lên vai, không hỏi thêm. Với Leva, câu hỏi thứ hai bao giờ cũng tốn nhiều nắp chai hơn câu đầu."},{"type":"divider","html":""},{"type":"prose","html":"Mái vòm kính của Graygarden vỡ một mảng lớn ở góc Đông, nắng chiều rọi qua lỗ thủng thành một cột sáng vàng chéo xuống giữa các giàn thủy canh. Mảnh kính vụn lấp lánh trên lối đi lát gạch như ai đó rải đường."},{"type":"prose","html":"Bảy người vừa bước xuống bậc thềm cuối cùng thì một tiếng động cơ phản lực nhỏ rít lên từ phía các luống cây."},{"type":"thought","html":"<em>Vùùù.</em>"},{"type":"prose","html":"Supervisor White lao vọt tới, ba cụm thấu kính xoay tròn phấn khởi, chất giọng minh tinh màn bạc ngọt lịm và điệu đà vang lên khắp nhà kính:"},{"type":"dialogue_p","html":"&quot;Ôi, các vị cứu tinh anh hùng, dahling~! Bọn thô lỗ da xanh ấy suýt nữa thì… ôi, ta không dám nghĩ tiếp!&quot;"},{"type":"prose","html":"Ba con mắt quang học bỗng khựng lại. Một con nhìn Leva, một con nhìn Chỉ huy, con thứ ba đảo qua đảo lại giữa hai người."},{"type":"dialogue_p","html":"&quot;Khoan đã. Bốn vị tiểu thư thắng giải độc đắc hơn hai trăm nắp chai ban sáng… và ngài lính đánh thuê tốt bụng lúc nãy… hóa ra lại cùng một đội sao?&quot; Cả ba cuống mắt xoay tít đầy thích thú. &quot;Ôi trời, thế mà Greene với tôi cứ tưởng mình vừa gặp hai nhóm anh hùng khác nhau! Thật là một gia đình đáng yêu!&quot;"},{"type":"prose","html":"Leva khẽ lắc túi nắp chai bên hông, cười rất ngọt. Nhưng Supervisor White chẳng để ý; nó đã quay ngoắt cả ba con mắt ngước lên mảng hở trên trần, giọng rầu rĩ đầy kịch nghệ:"},{"type":"dialogue_p","html":"&quot;Nhưng mà mái vòm thủy tinh của Tiến sĩ Edward! Nhìn xem! Ta thà để bọn chúng bắn móp cả thân vỏ còn hơn mất mảng kính ấy. Hai trăm năm nay ta lau nó mỗi sáng đấy, dahling, hai trăm năm!&quot;"},{"type":"prose","html":"Một cỗ máy sơn nâu sẫm lướt tới từ phía giàn Mutfruit, lớp vỏ trầy xước nhiều hơn, giọng trầm và khô như giấy ráp:"},{"type":"dialogue_p","html":"&quot;Kính thì thay được,&quot; Supervisor Brown nói. &quot;Ống nước thì không.&quot;"},{"type":"prose","html":"Chỉ huy quay sang cỗ máy nâu, hỏi thẳng: &quot;Tại sao lũ Super Mutant cứ kéo từ bờ sông sang quấy phá chỗ này?&quot;"},{"type":"prose","html":"Supervisor Brown xoay cụm thấu kính chính về hướng Tây Nam: &quot;Nhà máy Xử lý Nước Weston, ngay bên kia khúc cua sông. Đàn Super Mutant chiếm đóng cả khu đó mấy tuần nay. Từ lúc ấy, nước bơm sang đây đục ngầu và nhiễm bẩn mùi lạ, đường ống bị chúng đập phá tắc nghẽn từng đoạn, áp suất tụt hơn một nửa.&quot; Nó chỉ chiếc càng sắt về rìa luống thủy canh nơi lá cây bắt đầu ngả vàng. &quot;Chúng không cần kéo sang đánh. Cứ để thế thêm vài tuần, cả khu vườn sẽ tự chết khát.&quot;"},{"type":"dialogue_p","html":"&quot;Còn nếu đường ống thông lại?&quot; Groza hỏi."},{"type":"dialogue_p","html":"&quot;Dọn sạch ổ quái vật và khơi thông lại hệ thống máy bơm ở Weston, Graygarden sẽ trả công hậu hĩnh bằng toàn bộ quỹ nắp chai dự trữ,&quot; Supervisor Brown đáp rạch ròi. &quot;Ngoài ra, chúng tôi mở quyền cung cấp nông sản tươi Mutfruit dài hạn cho đoàn của các vị, cùng triền đồi kín đáo phía sau nhà kính làm điểm trú ẩn an toàn không ai lui tới.&quot;"},{"type":"prose","html":"Lenna ngừng nhai. &quot;Dài hạn,&quot; cô nhắc lại, đôi mắt cong lên sáng rực. &quot;Tức là bao lâu cũng được hả?&quot;"},{"type":"dialogue_p","html":"&quot;Chừng nào máy bơm còn chạy.&quot;"},{"type":"prose","html":"Chỉ huy gật đầu với hai cỗ máy, rồi ra hiệu cho cả đội rút về góc khuất gần rìa giàn thủy canh nơi bóng một bồn nước lớn che kín họ khỏi cột nắng."},{"type":"prose","html":"Welrod lên tiếng trước, giọng lạnh và sắc: &quot;Bỏ mặc ổ đó mà rút đi, hoặc nằm chờ đêm xuống trên đồi, chỉ vài tiếng nữa bọn trong nhà máy sẽ phát hiện bảy tên kia mất tích. Lần tới chúng sẽ không cử một toán tuần tra lẻ.&quot;"},{"type":"dialogue_p","html":"&quot;Chúng sẽ kéo cả đàn sang san phẳng chỗ này,&quot; Leva tung túi nắp chai lên một lần rồi bắt gọn. &quot;Nhưng nhìn theo chiều ngược lại: chúng vừa mất đứt bảy tên gác vòng ngoài với bốn con chó. Hàng phòng thủ lúc này đang mềm nhất. Đợi tới mai là chúng kịp vá lại.&quot;"},{"type":"dialogue_p","html":"&quot;Còn về đường dài,&quot; Chỉ huy nói, mắt hướng ra cửa ngõ bờ sông, &quot;Weston chắn ngay yết hầu phía Tây Nam. Quét sạch chỗ đó, tuyến tiếp tế nối từ Starlight Drive-In và tàu Elmo xuống vùng này sau này sẽ thông thoáng hoàn toàn.&quot;"},{"type":"dialogue_p","html":"&quot;Và chúng ta nắm trọn một vựa rau tươi tự vận hành mà không tốn lấy một bóng người ở lại trông coi,&quot; Groza liếc qua vai về phía hai cỗ robot vẫn đang cãi nhau chuyện mảng kính. &quot;Chỉ tốn chút kiên nhẫn nghe một trong hai đứa than thở.&quot;"},{"type":"prose","html":"Asteria giữ im lặng từ đầu tới lúc đó. Giọng cô nhỏ, nhưng kéo cả sáu ánh mắt quay lại:"},{"type":"dialogue_p","html":"&quot;Còn ArcJet.&quot; Cô nhìn thẳng Chỉ huy. &quot;Danse đã nói ông ta đánh dấu tọa độ cho đội thu hồi của Brotherhood tới quét dọn. Nếu đêm nay chúng ta không lẻn ngược vào hành lang tầng trên lấy hai khung xác Synth còn nguyên đầu, sáng mai sẽ chẳng còn gì để lấy.&quot;"},{"type":"prose","html":"Hai chiếc đồng hồ, hai hướng ngược nhau, cùng chạy về mốc nửa đêm."},{"type":"prose","html":"Chỉ huy im lặng ba giây. Ngài nhìn cột nắng đang nghiêng dần qua lỗ thủng trên mái vòm, ước lượng thời gian còn lại trước khi mặt trời khuất sau bờ Tây. Ba tiếng, có lẽ ít hơn."},{"type":"dialogue_p","html":"&quot;Đạn bên Mũi Hai hao bao nhiêu? Còn đủ làm thêm một mẻ lớn trước khi trời sập tối không?&quot;"},{"type":"prose","html":"Leva gật đầu, không cần nghĩ. Groza gật theo. Asteria gật sau cùng—chậm hơn, nhưng chắc nịch."},{"type":"dialogue_p","html":"&quot;Chốt phương án.&quot; Giọng ngài ngắn như một nhát dao. &quot;Dọn sạch Nhà máy Xử lý Nước Weston ngay chiều nay, tối về đồi lấy sức cho chuyến ArcJet lúc nửa đêm. Kiểm tra lại trang bị, cần đổi thêm thứ gì cứ ghé quầy con robot xanh kia. Mười phút nữa xuất phát.&quot;"},{"type":"divider","html":""},{"type":"prose","html":"Nắng xế chiều đổ xuống sân Nhà máy Xử lý Nước Weston một màu vàng đục, nặng như mỡ đông. Bê-tông nứt toác, sắt rỉ vàng khè, và mùi bùn tù từ các bể lắng bốc lên đặc quánh, bám dính lấy cổ họng."},{"type":"prose","html":"Từ trong nhà xưởng vọng ra tiếng kim loại đập vào kim loại, tiếng cãi nhau ồm ồm, rồi một tràng cười khục khặc như đá lăn trong thùng phuy. Trên nóc bể lắng, một chiếc lồng sắt treo lủng lẳng đung đưa theo gió. Thứ trong lồng đã thôi kêu từ hôm qua."},{"type":"prose","html":"Hắn đi dọc đoạn hàng rào thép đổ nghiêng ở rìa sân ngoài, nơi vạt cỏ bụi rậm mọc lấn vào nền bê-tông. Hắn đi chậm. Hắn luôn đi chậm khi tới phiên gác. Khẩu súng trường thô bạo vắt hờ trên vai, nặng như một khúc ống nước mà với thân hình cao gần ba thước của hắn chỉ nhẹ tựa cành củi."},{"type":"prose","html":"Con Mutant Hound lũn cũn theo sát gót đôi ủng rách nát của hắn, cơ bắp vằn vện cuộn dưới lớp da trơ, cái mõm rộng ngoác lè lưỡi thở khò khè."},{"type":"prose","html":"Hắn ngáp."},{"type":"prose","html":"Cái miệng đầy răng lởm chởm há rộng tới mức mấy sợi xích sắt vắt ngang vai rung lên lanh canh. Bàn tay xanh lè to bè thò xuống gãi sồn sột bên sườn, chỗ tấm giáp biển báo giao thông cọ vào da ngứa ngáy suốt từ sáng."},{"type":"prose","html":"Đôi mắt đỏ đục của hắn nheo lại nhìn về phía khúc cua sông xa xa."},{"type":"thought","html":"<em>Giết. Cướp. Mang về.</em>"},{"type":"prose","html":"Đơn giản thế thôi. Cả bảy đứa kéo sang chỗ cái nhà kính đầy hộp thiếc bay, đập vài cái, lấy thịt với sắt vụn rồi mang về. Vậy mà nắng đã đổ quá nửa sân bê-tông, vẫn chưa thấy bóng đứa nào vác xác quay lại."},{"type":"thought","html":"Lại tranh nhau gặm xương dọc đường rồi. Ngu. Cả bảy đứa đều ngu."},{"type":"prose","html":"Hắn khịt mũi, hài lòng với kết luận ấy. Nghĩ nhiều thế là đủ cho một buổi chiều. Nghĩ nữa thì đau đầu, mà đau đầu thì hắn sẽ muốn đập thứ gì đó—và quanh đây lúc này chẳng còn gì để đập ngoài con chó."},{"type":"prose","html":"Như đọc được ý nghĩ ấy, con Mutant Hound lảng ra xa gót ủng hắn nửa bước—rồi cả thân hình cơ bắp của nó bỗng khựng phắt lại."},{"type":"prose","html":"Hai tai nó dựng đứng. Lông gáy gồ lên thành một đường gai. Từ sâu trong lồng ngực nó trào ra tiếng gầm gừ trầm đục, <em>gừừừ…</em>, rồi nó sủa vang từng tràng hung hăng, mõm chĩa thẳng về phía một bụi cây khô rậm rạp trên triền đất rìa sân."},{"type":"prose","html":"Mấy cành lá gai ở đó vẫn còn đang rung."},{"type":"prose","html":"Hắn kịp thấy, chỉ trong một khoảnh khắc ngắn ngủi, một cái bóng mảnh khảnh vừa lướt ngang sau tán lá. Rồi biến mất tăm."},{"type":"prose","html":"Cơn buồn ngủ trên mặt hắn bay sạch. Hắn giật phắt khẩu súng trường xuống kẹp ngang bụng:"},{"type":"dialogue_p","html":"&quot;CÁI GÌ?! Tiếng gì thế?!&quot;"},{"type":"sfx","html":"Rầm. Rầm."},{"type":"prose","html":"Hắn bước những bước nặng chịch tiến thẳng về phía bụi cây rậm, vụn bê-tông bắn tung dưới đế ủng rách. Nòng súng chĩa sẵn ra trước, con Mutant Hound gầm gừ áp sát ngay bên đầu gối hắn. Rồi giọng khản đặc của hắn đổi tông—nhừa nhựa, lè nhè, cợt nhả rợn người như một đứa trẻ khổng lồ đang chơi trốn tìm:"},{"type":"dialogue_p","html":"&quot;Ra đây nào, con người ơi, người ơi… Ta có quà cho mi này!&quot;"},{"type":"prose","html":"Hắn sải thêm một bước dài:"},{"type":"dialogue_p","html":"&quot;Chui ra đi, chui ra đi, dù mi trốn ở đâu!&quot;"},{"type":"prose","html":"Tới sát mép bụi cây khô, gã khổng lồ vung bàn tay xanh lè thô kệch gạt phăng đám cành gai ra hai bên, cúi gập người trừng mắt dò xét."},{"type":"prose","html":"Không có gì cả."},{"type":"prose","html":"Chỉ có đất khô, cỏ cháy và luồng gió chiều luồn qua đám cành trơ trụi thổi xào xạc. Con Mutant Hound chúi mõm khịt quanh gốc cây, lượn một vòng rồi thêm một vòng nữa, cuối cùng cụp tai ngước lên nhìn chủ ngơ ngác."},{"type":"prose","html":"Hắn hừ mạnh một hơi bực dọc qua lỗ mũi to bè."},{"type":"dialogue_p","html":"&quot;Chó ngu.&quot; Hắn đá một cái vào khoảng không ngay cạnh mõm con thú. &quot;Bị gió lừa. Chó ngu.&quot;"},{"type":"prose","html":"Hắn lười biếng xoay cái đầu to tướng, quay ngược mặt lại phía sân nhà máy."},{"type":"prose","html":"Rồi hắn chớp mắt. Đôi mí dày cộp sụp xuống nặng nề đúng một cái."},{"type":"prose","html":"Khi đôi mắt đỏ đục ấy vừa mở ra trở lại, toàn bộ tầm nhìn trước mặt hắn đã bị lấp kín."},{"type":"prose","html":"Một mũi thép tù màu xanh xám. Sau lưng nó kéo theo vệt khói trắng rực lửa, rít gió lao thẳng tới sát cách sống mũi hắn chưa đầy hai sải tay."},{"type":"prose","html":"Gã Super Mutant thậm chí không kịp há miệng gầm lên nổi nửa chữ."},{"type":"sfx","html":"VÙÙÙ—ẦM!!"},{"type":"prose","html":"Một vầng lửa trắng cam chói lòa nổ tung, nuốt trọn cả gã lính gác khổng lồ, con Mutant Hound và toàn bộ vạt bụi rậm bên rìa Nhà máy Xử lý Nước Weston."}]}
+{
+  "id": "ch3_12b",
+  "chapter_num": 3,
+  "chapter_code": "CHƯƠNG 3",
+  "chapter_title": "Bóng Ma Cambridge & Khối Thép Brotherhood",
+  "code": "Hồi 3.12B",
+  "title": "Hội Ý Dưới Vòm Kính, Mồi Nhử Trong Bụi Rậm & Cái Chớp Mắt Cuối Cùng",
+  "location": "Dưới Vòm Kính Graygarden",
+  "map_node": "graygarden",
+  "accent": "#4ade80",
+  "scene": {
+    "file": "assets/ln/scenes/graygarden.webp",
+    "label": "Nhà Kính Graygarden",
+    "desc": "Trang trại thủy canh dưới vòm kính do ba vị quản gia Mister Handy vận hành (Hồi 3.10A, 3.12A–3.12B)",
+    "gradient": "linear-gradient(135deg, #14261c 0%, #2d593d 50%, #0a140e 100%)",
+    "accent": "#4ade80",
+    "id": "graygarden",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/gfl2_elmo_command.mp3",
+    "label": "Sojourn — Khoang Chỉ Huy Elmo (GFL2)",
+    "desc": "Nhạc hội ý khoang chỉ huy, khoang y tế & tổng kết chiến dịch trên tàu Elmo",
+    "id": "gfl2_elmo_command",
+    "exists": true
+  },
+  "video": null,
+  "cues": [],
+  "excerpt": "Túi nắp chai rơi trở lại lòng bàn tay Leva, nặng trĩu. Cô không tung thêm lần nữa. Ánh mắt cáo già dưới vết sẹo mảnh nơi đuôi mày đã trượt xuống, dừng thẳng trên khẩu súng trường năng l…",
+  "word_count": 2618,
+  "read_minutes": 11,
+  "has_video": false,
+  "has_holotape": false,
+  "has_voice": false,
+  "cast_keys": [
+    "groza",
+    "asteria",
+    "leva",
+    "lenna",
+    "vector",
+    "welrod",
+    "paladin_danse",
+    "supervisor_white",
+    "supervisor_greene",
+    "supervisor_brown"
+  ],
+  "companions": [
+    {
+      "key": "groza",
+      "name": "Groza",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_groza",
+      "chibi_url": "assets/chibis/gfl2_groza.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "asteria",
+      "name": "Asteria",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_asteria",
+      "chibi_url": "assets/chibis/gfl2_asteria.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "leva",
+      "name": "Leva",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_leva",
+      "chibi_url": "assets/chibis/gfl2_leva.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "lenna",
+      "name": "Lenna",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_lenna",
+      "chibi_url": "assets/chibis/doll_lenna.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "vector",
+      "name": "Vector",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_vector",
+      "chibi_url": "assets/chibis/gfl2_vector.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "welrod",
+      "name": "Welrod",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_welrod",
+      "chibi_url": "assets/chibis/gfl2_welrod.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "paladin_danse",
+      "name": "Paladin Danse",
+      "role": "Chỉ huy Đội Trinh Sát Gladius",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/paladin_danse.webp",
+      "cue_id": "paladin_danse_voice",
+      "cue_file": "assets/ln/cues/paladin_danse_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "supervisor_white",
+      "name": "Supervisor White",
+      "role": "Quản lý trưởng nhà kính Graygarden",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/supervisor_white.webp",
+      "cue_id": "supervisor_white_voice",
+      "cue_file": "assets/ln/cues/supervisor_white_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "supervisor_greene",
+      "name": "Supervisor Greene",
+      "role": "Quản lý thương mại Graygarden",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/supervisor_greene.webp",
+      "cue_id": "supervisor_greene_voice",
+      "cue_file": "assets/ln/cues/supervisor_greene_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "supervisor_brown",
+      "name": "Supervisor Brown",
+      "role": "Quản lý bảo trì nông trại Graygarden",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/supervisor_brown.webp",
+      "cue_id": "supervisor_brown_voice",
+      "cue_file": "assets/ln/cues/supervisor_brown_voice.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "thought",
+      "html": "<em>Lách cách.</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Túi nắp chai rơi trở lại lòng bàn tay Leva, nặng trĩu. Cô không tung thêm lần nữa. Ánh mắt cáo già dưới vết sẹo mảnh nơi đuôi mày đã trượt xuống, dừng thẳng trên khẩu súng trường năng lượng đang nằm ngang hai tay Chỉ huy."
+    },
+    {
+      "type": "prose",
+      "html": "Đó là một khẩu súng trường laser tiêu chuẩn quân đội, nhưng khác hẳn những khẩu rỉ sét họ từng gặp dọc đường. Khung vỏ đen xám sạch bóng không một vệt gỉ, cụm tụ điện cùng đường mạch dẫn dọc thân đã được tinh chỉnh tỉ mỉ tới từng con ốc, thân súng hãy còn giữ chút hơi ấm sau nửa ngày áp sát lưng giáp. Người ta không chỉ mang một khẩu súng như thế. Người ta gìn giữ nó như tín vật."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ồ, chia tay bịn rịn ghê nhỉ,&quot; Leva nhếch môi. &quot;Gã thùng sắt đó định dùng một khẩu súng tia đỏ cũ kỹ để mua đứt ngài vào cái hội cuồng tín của hắn đấy à, Chỉ huy?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy gạt chốt khóa. <em>Cạch.</em> Buồng pin bằng đồng bật mở, sạch bóng và trống rỗng—Paladin Danse vẫn giữ đúng phép lịch sự khi trao một khẩu súng chưa nạp nguồn cho kẻ ngoài tổ chức. Ngài nhìn vào khoang pin một giây rồi đóng nắp lại nghe <em>tách</em>."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tiền công sòng phẳng cho vụ dưới hầm thôi, không ai nợ ai.&quot; Giọng ngài phẳng như mặt bàn. &quot;Giữ khoảng cách đủ xa là được. Nhưng ít nhất qua hôm nay, ta biết chắc Brotherhood và đám Institute là kẻ thù không đội trời chung.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Một khẩu Righteous Authority đổi lấy một mẩu tin tình báo.&quot; Groza khoanh tay, tựa vai vào thân cây khô ven dốc. &quot;Ngài mặc cả còn giỏi hơn Leva.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tôi nghe thấy đấy,&quot; Leva nói."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tôi cố ý mà.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Lenna cắn một miếng Mutfruit to, nước quả đỏ tím tứa ra khóe môi, nhai ngon lành nhìn hai người như xem kịch. Asteria đứng lùi sau một bước, tay thay gọn băng đạn 5.56mm mới, ánh mắt phẳng lạnh vẫn dõi về khúc cua đường sắt phía Đông nơi bóng lưng thép xám vừa khuất như để chắc chắn ông ta không quay lại."
+    },
+    {
+      "type": "prose",
+      "html": "Welrod chậm rãi phủi một sợi cỏ cháy dính trên cổ tay áo măng-tô tối màu, rồi đưa mắt về hướng Tây Nam nơi dòng sông Charles đục ngầu uốn cong sau rặng cây."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Sổ xác,&quot; cô báo cáo gọn như đọc biên bản thực địa. &quot;Sườn Tây, năm tên Super Mutant và hai con Mutant Hound. Trên đầu dốc này, hai tên và hai con. Tổng cộng bảy tên và bốn con chó. Bên mình không ai trầy xước.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Gọn,&quot; Groza nói."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Gọn quá.&quot; Welrod hơi nheo mắt. &quot;Tôi đã kiểm qua trang bị trên cả năm cái xác trong rừng. Không tên nào mang bao tải thu gom lớn, không xe kéo, không lồng nhốt. Đây chỉ là một toán tuần tra cướp phá lẻ.&quot; Cô hất cằm về phía bờ bùn ven sông. &quot;Trong khi dấu chân to cỡ nắp cống dọc bờ kia vẫn còn mới và dày đặc lắm. Và chúng không đi về phía này.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Không ai nói gì trong một nhịp thở. Gió từ khúc cua sông thổi ngược lên dốc, mang theo mùi bùn tù và một thứ mùi ngai ngái khác, giống mùi thịt để quá lâu dưới nắng."
+    },
+    {
+      "type": "thought",
+      "html": "<em>Cộc. Cộc.</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Vector đang gõ hai đốt ngón tay vào chiếc kẹp đai rỗng không bên hông—nơi chai bom cháy cuối cùng từng nằm trước khi bay thẳng xuống bãi cỏ trước cổng nhà kính để chặn đám quái vật. Mặt cô phẳng lì, khó ở hệt con mèo vừa bị giật mất món đồ chơi ưng tay nhất."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Vẫn tiếc chai cuối à?&quot; Lenna hỏi, miệng còn vương vị Mutfruit."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nó là chai đẹp nhất,&quot; Vector đáp, không ngẩng lên."
+    },
+    {
+      "type": "prose",
+      "html": "Leva liếc xéo về phía tảng đá lớn sau lưng gần bìa rừng sườn Tây, nơi bụi cỏ rạp xuống thành một vệt dài. Chỉ huy nhìn theo—ngoài đám cỏ cháy ra, ngài chẳng thấy thứ gì lộ diện."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hàng nặng bọn tôi gom đủ cả rồi,&quot; Leva nói, giọng lửng lơ đầy ẩn ý. &quot;Lát nữa thiếu gì cứ lấy ra dùng.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy khoác dây đeo khẩu <em>Righteous Authority</em> lên vai, không hỏi thêm. Với Leva, câu hỏi thứ hai bao giờ cũng tốn nhiều nắp chai hơn câu đầu."
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Mái vòm kính của Graygarden vỡ một mảng lớn ở góc Đông, nắng chiều rọi qua lỗ thủng thành một cột sáng vàng chéo xuống giữa các giàn thủy canh. Mảnh kính vụn lấp lánh trên lối đi lát gạch như ai đó rải đường."
+    },
+    {
+      "type": "prose",
+      "html": "Bảy người vừa bước xuống bậc thềm cuối cùng thì một tiếng động cơ phản lực nhỏ rít lên từ phía các luống cây."
+    },
+    {
+      "type": "thought",
+      "html": "<em>Vùùù.</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Supervisor White lao vọt tới, ba cụm thấu kính xoay tròn phấn khởi, chất giọng minh tinh màn bạc ngọt lịm và điệu đà vang lên khắp nhà kính:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ôi, các vị cứu tinh anh hùng, dahling~! Bọn thô lỗ da xanh ấy suýt nữa thì… ôi, ta không dám nghĩ tiếp!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Ba con mắt quang học bỗng khựng lại. Một con nhìn Leva, một con nhìn Chỉ huy, con thứ ba đảo qua đảo lại giữa hai người."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Khoan đã. Bốn vị tiểu thư thắng giải độc đắc hơn hai trăm nắp chai ban sáng… và ngài lính đánh thuê tốt bụng lúc nãy… hóa ra lại cùng một đội sao?&quot; Cả ba cuống mắt xoay tít đầy thích thú. &quot;Ôi trời, thế mà Greene với tôi cứ tưởng mình vừa gặp hai nhóm anh hùng khác nhau! Thật là một gia đình đáng yêu!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Leva khẽ lắc túi nắp chai bên hông, cười rất ngọt. Nhưng Supervisor White chẳng để ý; nó đã quay ngoắt cả ba con mắt ngước lên mảng hở trên trần, giọng rầu rĩ đầy kịch nghệ:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nhưng mà mái vòm thủy tinh của Tiến sĩ Edward! Nhìn xem! Ta thà để bọn chúng bắn móp cả thân vỏ còn hơn mất mảng kính ấy. Hai trăm năm nay ta lau nó mỗi sáng đấy, dahling, hai trăm năm!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Một cỗ máy sơn nâu sẫm lướt tới từ phía giàn Mutfruit, lớp vỏ trầy xước nhiều hơn, giọng trầm và khô như giấy ráp:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Kính thì thay được,&quot; Supervisor Brown nói. &quot;Ống nước thì không.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy quay sang cỗ máy nâu, hỏi thẳng: &quot;Tại sao lũ Super Mutant cứ kéo từ bờ sông sang quấy phá chỗ này?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Supervisor Brown xoay cụm thấu kính chính về hướng Tây Nam: &quot;Nhà máy Xử lý Nước Weston, ngay bên kia khúc cua sông. Đàn Super Mutant chiếm đóng cả khu đó mấy tuần nay. Từ lúc ấy, nước bơm sang đây đục ngầu và nhiễm bẩn mùi lạ, đường ống bị chúng đập phá tắc nghẽn từng đoạn, áp suất tụt hơn một nửa.&quot; Nó chỉ chiếc càng sắt về rìa luống thủy canh nơi lá cây bắt đầu ngả vàng. &quot;Chúng không cần kéo sang đánh. Cứ để thế thêm vài tuần, cả khu vườn sẽ tự chết khát.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Còn nếu đường ống thông lại?&quot; Groza hỏi."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Dọn sạch ổ quái vật và khơi thông lại hệ thống máy bơm ở Weston, Graygarden sẽ trả công hậu hĩnh bằng toàn bộ quỹ nắp chai dự trữ,&quot; Supervisor Brown đáp rạch ròi. &quot;Ngoài ra, chúng tôi mở quyền cung cấp nông sản tươi Mutfruit dài hạn cho đoàn của các vị, cùng triền đồi kín đáo phía sau nhà kính làm điểm trú ẩn an toàn không ai lui tới.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Lenna ngừng nhai. &quot;Dài hạn,&quot; cô nhắc lại, đôi mắt cong lên sáng rực. &quot;Tức là bao lâu cũng được hả?&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chừng nào máy bơm còn chạy.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy gật đầu với hai cỗ máy, rồi ra hiệu cho cả đội rút về góc khuất gần rìa giàn thủy canh nơi bóng một bồn nước lớn che kín họ khỏi cột nắng."
+    },
+    {
+      "type": "prose",
+      "html": "Welrod lên tiếng trước, giọng lạnh và sắc: &quot;Bỏ mặc ổ đó mà rút đi, hoặc nằm chờ đêm xuống trên đồi, chỉ vài tiếng nữa bọn trong nhà máy sẽ phát hiện bảy tên kia mất tích. Lần tới chúng sẽ không cử một toán tuần tra lẻ.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chúng sẽ kéo cả đàn sang san phẳng chỗ này,&quot; Leva tung túi nắp chai lên một lần rồi bắt gọn. &quot;Nhưng nhìn theo chiều ngược lại: chúng vừa mất đứt bảy tên gác vòng ngoài với bốn con chó. Hàng phòng thủ lúc này đang mềm nhất. Đợi tới mai là chúng kịp vá lại.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Còn về đường dài,&quot; Chỉ huy nói, mắt hướng ra cửa ngõ bờ sông, &quot;Weston chắn ngay yết hầu phía Tây Nam. Quét sạch chỗ đó, tuyến tiếp tế nối từ Starlight Drive-In và tàu Elmo xuống vùng này sau này sẽ thông thoáng hoàn toàn.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Và chúng ta nắm trọn một vựa rau tươi tự vận hành mà không tốn lấy một bóng người ở lại trông coi,&quot; Groza liếc qua vai về phía hai cỗ robot vẫn đang cãi nhau chuyện mảng kính. &quot;Chỉ tốn chút kiên nhẫn nghe một trong hai đứa than thở.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Asteria giữ im lặng từ đầu tới lúc đó. Giọng cô nhỏ, nhưng kéo cả sáu ánh mắt quay lại:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Còn ArcJet.&quot; Cô nhìn thẳng Chỉ huy. &quot;Danse đã nói ông ta đánh dấu tọa độ cho đội thu hồi của Brotherhood tới quét dọn. Nếu đêm nay chúng ta không lẻn ngược vào hành lang tầng trên lấy hai khung xác Synth còn nguyên đầu, sáng mai sẽ chẳng còn gì để lấy.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Hai chiếc đồng hồ, hai hướng ngược nhau, cùng chạy về mốc nửa đêm."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy im lặng ba giây. Ngài nhìn cột nắng đang nghiêng dần qua lỗ thủng trên mái vòm, ước lượng thời gian còn lại trước khi mặt trời khuất sau bờ Tây. Ba tiếng, có lẽ ít hơn."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đạn bên Mũi Hai hao bao nhiêu? Còn đủ làm thêm một mẻ lớn trước khi trời sập tối không?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Leva gật đầu, không cần nghĩ. Groza gật theo. Asteria gật sau cùng—chậm hơn, nhưng chắc nịch."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chốt phương án.&quot; Giọng ngài ngắn như một nhát dao. &quot;Dọn sạch Nhà máy Xử lý Nước Weston ngay chiều nay, tối về đồi lấy sức cho chuyến ArcJet lúc nửa đêm. Kiểm tra lại trang bị, cần đổi thêm thứ gì cứ ghé quầy con robot xanh kia. Mười phút nữa xuất phát.&quot;"
+    },
+    {
+      "type": "divider",
+      "html": ""
+    },
+    {
+      "type": "prose",
+      "html": "Nắng xế chiều đổ xuống sân Nhà máy Xử lý Nước Weston một màu vàng đục, nặng như mỡ đông. Bê-tông nứt toác, sắt rỉ vàng khè, và mùi bùn tù từ các bể lắng bốc lên đặc quánh, bám dính lấy cổ họng."
+    },
+    {
+      "type": "prose",
+      "html": "Từ trong nhà xưởng vọng ra tiếng kim loại đập vào kim loại, tiếng cãi nhau ồm ồm, rồi một tràng cười khục khặc như đá lăn trong thùng phuy. Trên nóc bể lắng, một chiếc lồng sắt treo lủng lẳng đung đưa theo gió. Thứ trong lồng đã thôi kêu từ hôm qua."
+    },
+    {
+      "type": "prose",
+      "html": "Hắn đi dọc đoạn hàng rào thép đổ nghiêng ở rìa sân ngoài, nơi vạt cỏ bụi rậm mọc lấn vào nền bê-tông. Hắn đi chậm. Hắn luôn đi chậm khi tới phiên gác. Khẩu súng trường thô bạo vắt hờ trên vai, nặng như một khúc ống nước mà với thân hình cao gần ba thước của hắn chỉ nhẹ tựa cành củi."
+    },
+    {
+      "type": "prose",
+      "html": "Con Mutant Hound lũn cũn theo sát gót đôi ủng rách nát của hắn, cơ bắp vằn vện cuộn dưới lớp da trơ, cái mõm rộng ngoác lè lưỡi thở khò khè."
+    },
+    {
+      "type": "prose",
+      "html": "Hắn ngáp."
+    },
+    {
+      "type": "prose",
+      "html": "Cái miệng đầy răng lởm chởm há rộng tới mức mấy sợi xích sắt vắt ngang vai rung lên lanh canh. Bàn tay xanh lè to bè thò xuống gãi sồn sột bên sườn, chỗ tấm giáp biển báo giao thông cọ vào da ngứa ngáy suốt từ sáng."
+    },
+    {
+      "type": "prose",
+      "html": "Đôi mắt đỏ đục của hắn nheo lại nhìn về phía khúc cua sông xa xa."
+    },
+    {
+      "type": "thought",
+      "html": "<em>Giết. Cướp. Mang về.</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Đơn giản thế thôi. Cả bảy đứa kéo sang chỗ cái nhà kính đầy hộp thiếc bay, đập vài cái, lấy thịt với sắt vụn rồi mang về. Vậy mà nắng đã đổ quá nửa sân bê-tông, vẫn chưa thấy bóng đứa nào vác xác quay lại."
+    },
+    {
+      "type": "thought",
+      "html": "Lại tranh nhau gặm xương dọc đường rồi. Ngu. Cả bảy đứa đều ngu."
+    },
+    {
+      "type": "prose",
+      "html": "Hắn khịt mũi, hài lòng với kết luận ấy. Nghĩ nhiều thế là đủ cho một buổi chiều. Nghĩ nữa thì đau đầu, mà đau đầu thì hắn sẽ muốn đập thứ gì đó—và quanh đây lúc này chẳng còn gì để đập ngoài con chó."
+    },
+    {
+      "type": "prose",
+      "html": "Như đọc được ý nghĩ ấy, con Mutant Hound lảng ra xa gót ủng hắn nửa bước—rồi cả thân hình cơ bắp của nó bỗng khựng phắt lại."
+    },
+    {
+      "type": "prose",
+      "html": "Hai tai nó dựng đứng. Lông gáy gồ lên thành một đường gai. Từ sâu trong lồng ngực nó trào ra tiếng gầm gừ trầm đục, <em>gừừừ…</em>, rồi nó sủa vang từng tràng hung hăng, mõm chĩa thẳng về phía một bụi cây khô rậm rạp trên triền đất rìa sân."
+    },
+    {
+      "type": "prose",
+      "html": "Mấy cành lá gai ở đó vẫn còn đang rung."
+    },
+    {
+      "type": "prose",
+      "html": "Hắn kịp thấy, chỉ trong một khoảnh khắc ngắn ngủi, một cái bóng mảnh khảnh vừa lướt ngang sau tán lá. Rồi biến mất tăm."
+    },
+    {
+      "type": "prose",
+      "html": "Cơn buồn ngủ trên mặt hắn bay sạch. Hắn giật phắt khẩu súng trường xuống kẹp ngang bụng:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;CÁI GÌ?! Tiếng gì thế?!&quot;"
+    },
+    {
+      "type": "sfx",
+      "html": "Rầm. Rầm."
+    },
+    {
+      "type": "prose",
+      "html": "Hắn bước những bước nặng chịch tiến thẳng về phía bụi cây rậm, vụn bê-tông bắn tung dưới đế ủng rách. Nòng súng chĩa sẵn ra trước, con Mutant Hound gầm gừ áp sát ngay bên đầu gối hắn. Rồi giọng khản đặc của hắn đổi tông—nhừa nhựa, lè nhè, cợt nhả rợn người như một đứa trẻ khổng lồ đang chơi trốn tìm:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ra đây nào, con người ơi, người ơi… Ta có quà cho mi này!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Hắn sải thêm một bước dài:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chui ra đi, chui ra đi, dù mi trốn ở đâu!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Tới sát mép bụi cây khô, gã khổng lồ vung bàn tay xanh lè thô kệch gạt phăng đám cành gai ra hai bên, cúi gập người trừng mắt dò xét."
+    },
+    {
+      "type": "prose",
+      "html": "Không có gì cả."
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ có đất khô, cỏ cháy và luồng gió chiều luồn qua đám cành trơ trụi thổi xào xạc. Con Mutant Hound chúi mõm khịt quanh gốc cây, lượn một vòng rồi thêm một vòng nữa, cuối cùng cụp tai ngước lên nhìn chủ ngơ ngác."
+    },
+    {
+      "type": "prose",
+      "html": "Hắn hừ mạnh một hơi bực dọc qua lỗ mũi to bè."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chó ngu.&quot; Hắn đá một cái vào khoảng không ngay cạnh mõm con thú. &quot;Bị gió lừa. Chó ngu.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Hắn lười biếng xoay cái đầu to tướng, quay ngược mặt lại phía sân nhà máy."
+    },
+    {
+      "type": "prose",
+      "html": "Rồi hắn chớp mắt. Đôi mí dày cộp sụp xuống nặng nề đúng một cái."
+    },
+    {
+      "type": "prose",
+      "html": "Khi đôi mắt đỏ đục ấy vừa mở ra trở lại, toàn bộ tầm nhìn trước mặt hắn đã bị lấp kín."
+    },
+    {
+      "type": "prose",
+      "html": "Một mũi thép tù màu xanh xám. Sau lưng nó kéo theo vệt khói trắng rực lửa, rít gió lao thẳng tới sát cách sống mũi hắn chưa đầy hai sải tay."
+    },
+    {
+      "type": "prose",
+      "html": "Gã Super Mutant thậm chí không kịp há miệng gầm lên nổi nửa chữ."
+    },
+    {
+      "type": "sfx",
+      "html": "VÙÙÙ—ẦM!!"
+    },
+    {
+      "type": "prose",
+      "html": "Một vầng lửa trắng cam chói lòa nổ tung, nuốt trọn cả gã lính gác khổng lồ, con Mutant Hound và toàn bộ vạt bụi rậm bên rìa Nhà máy Xử lý Nước Weston."
+    }
+  ]
+}

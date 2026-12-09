@@ -1,1 +1,421 @@
-{"id":"ch0_05","chapter_num":0,"chapter_code":"CHƯƠNG 0","chapter_title":"Cú Bắt Trật Định Mệnh","code":"Hồi 0.5","title":"Xác Thối Bên Cầu, Ba Thỏi Vàng & Thần Tượng Đập Chuột Dưới Trạm Red Rocket","location":"Trạm Red Rocket","map_node":"red_rocket","accent":"#f97316","scene":{"file":"assets/ln/scenes/red_rocket.webp","label":"Trạm Red Rocket","desc":"Trạm xăng Red Rocket cổ điển & hang chuột ngầm (Hồi 0.5, 2.13)","gradient":"linear-gradient(135deg, #331914 0%, #7a2d1b 50%, #150e0d 100%)","accent":"#f97316","id":"red_rocket","exists":true},"bgm":{"file":"assets/ln/bgm/fo4_wasteland_explore.mp3","label":"The Commonwealth — Tuần Tra Đất Hoang (FO4 OST)","desc":"Nhạc tuần tra khám phá Commonwealth: Red Rocket, Robotics Disposal, Drumlin, Starlight","id":"fo4_wasteland_explore","exists":true},"video":null,"cues":[],"excerpt":"Rắc. Tấm ván cuối cùng oằn mình dưới đế giày khi cả đội đặt chân sang bờ Nam con lạch cạn. Chưa kịp đi thêm ba bước, một mùi tanh lợm giọng của thịt phân hủy quyện trong bụi khô lập tức…","word_count":4772,"read_minutes":20,"has_video":false,"has_holotape":false,"has_voice":false,"cast_keys":["groza","krolik","colphne","vepley","mayling shen","doro","mole_rat"],"companions":[{"key":"groza","name":"Groza","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_groza","chibi_url":"assets/chibis/gfl2_groza.webp","cue_id":""},{"key":"krolik","name":"Krolik","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_krolik","chibi_url":"assets/chibis/doll_krolik.webp","cue_id":""},{"key":"colphne","name":"Colphne","role":"T-Doll (GFL2)","kind":"doll","doll_id":"doll_colphne","chibi_url":"assets/chibis/doll_colphne.webp","cue_id":""},{"key":"vepley","name":"Vepley","role":"T-Doll (GFL2)","kind":"doll","doll_id":"gfl2_vepley","chibi_url":"assets/chibis/gfl2_vepley.webp","cue_id":""},{"key":"mayling shen","name":"Mayling Shen","role":"Kỹ sư tàu MBV Elmo","kind":"elmo_npc","doll_id":"","chibi_url":"assets/chibis/speaker_mayling.webp","cue_id":""},{"key":"doro","name":"Doro","role":"Sinh vật hồng bí ẩn","kind":"fo4_npc","doll_id":"","chibi_url":"assets/chibis/doll_doro.webp","cue_id":"doro_chirp","cue_file":"assets/ln/cues/doro_chirp.mp3","cue_exists":true},{"key":"mole_rat","name":"Mole Rat","role":"Chuột chũi đột biến đào hang","kind":"fo4_npc","doll_id":"","chibi_url":"assets/ln/npcs/mole_rat.jpg","cue_id":"","cue_file":"","cue_exists":false}],"blocks":[{"type":"prose","html":"Rắc. Tấm ván cuối cùng oằn mình dưới đế giày khi cả đội đặt chân sang bờ Nam con lạch cạn. Chưa kịp đi thêm ba bước, một mùi tanh lợm giọng của thịt phân hủy quyện trong bụi khô lập tức xộc thẳng vào sống mũi, khiến đôi tai dài của Krolik giật mạnh đầy cảnh giác."},{"type":"prose","html":"Nằm vắt ngang ngay bên vệ đường sát đầu cầu là tàn tích của một cuộc vật lộn đã ngã ngũ từ trước: một người đàn ông trung niên mặc bộ quần áo vải thô rách rưới, bết đầy máu khô nằm úp mặt bất động bên vũng bụi đỏ; cách đó chưa đầy hai bước chân là xác một con chó hoang to xác nhưng gầy trơ xương sườn, lớp da loang lổ rụng sạch lông, nổi đầy những mảng u cục sần sùi và hàm răng lởm chởm gớm ghiếc."},{"type":"prose","html":"<strong>Groza</strong> lập tức giơ súng quét nhanh một vòng quanh những lùm cây khô bên đường để bảo đảm không có phục kích, trong khi <strong>Colphne</strong> thu ngắn khoảng cách, đeo găng tay y tế rồi ngồi xổm xuống bên hai cái xác. Riêng <strong>Doro</strong> tò mò tiến lại gần, khịt mũi một cái rồi lập tức nhăn tít mặt, giật lùi ra sau chân Chỉ huy kêu nhỏ một tiếng <em>&quot;Doro...&quot;</em> đầy ghê tởm."},{"type":"dialogue_p","html":"&quot;Cả hai đều đã &#x27;thăng thiên&#x27; từ khá lâu rồi, không còn chút sinh hiệu nào nữa.&quot; Colphne thở nhẹ ra, ánh mắt lướt nhanh qua vết cắn xé sâu hoắm trên cổ người đàn ông trước khi xoay sang quan sát kỹ cái xác con <strong>Mongrel</strong> kỳ dị bên cạnh. Càng soi kỹ mô da và cấu trúc hàm của nó, hàng lông mày cô quân y càng nhíu chặt lại đầy khó hiểu. &quot;Kỳ lạ thật đấy Chỉ huy... Ngoại hình con chó này hoàn toàn chẳng khớp với bất kỳ giống chó hoang nào ở thế giới của chúng ta cả. Cơ thể nó bị biến dị đến mức cực độ, nhưng em quét kỹ rồi—<strong>hoàn toàn không có một dấu vết nào của bức xạ Collapse hay kết tinh ELID</strong>. Trông cấu trúc tế bào tổn thương này giống hệ quả của <strong>phóng xạ hạt nhân thuần túy kết hợp với lai tạo đột biến gen</strong> qua rất nhiều thế hệ hơn.&quot;"},{"type":"prose","html":"Bỏ lại hiện trường im lìm bên đầu cầu, cả đội tiếp tục sải bước dọc con đường nhựa lở loét dẫn lên sườn đồi thoai thoải về phía trạm xăng. Giữa tiếng gió khô lạo xạo thổi qua hàng cây chết, lời phân tích vừa rồi của Colphne lại vô tình khuấy lên một nỗi hoài nghi lơ lửng trong tâm trí tất cả mọi người."},{"type":"dialogue_p","html":"&quot;Này...&quot; <strong>Krolik</strong> khẽ lên tiếng, giọng nhỏ đi hẳn vẻ gắt gỏng thường ngày khi mắt cô dõi theo đường chân trời xám nhạt phía trước. &quot;Lúc nãy ở Sanctuary, con bé Mayling bảo lịch sử ở đây lệch hẳn với thế giới của mình... Nhưng nghĩ kỹ lại đi: <strong>hai trăm năm</strong> là một quãng thời gian quá dài. Biết đâu sau tận hai thế kỷ, bức xạ Collapse thực sự đã phân rã rồi phai nhạt đi, nhường chỗ cho một loại phóng xạ mới thì sao?&quot;"},{"type":"prose","html":"Groza im lặng đi bên cạnh vài nhịp, rồi khẽ gật đầu bằng một vẻ trầm ngâm nặng nề: <em>&quot;Cũng không thể loại trừ hoàn toàn giả thuyết đó. Trong suốt thế kỷ hai mươi mốt, cách các thế lực cầm quyền bưng bít sự thật, viết lại sử sách hay đặt lại hệ thống lịch mới đâu phải chuyện hiếm. Biết đâu nhân loại đã dựng lại một nền văn minh công nghệ khác từ đống tro tàn, lặp lại đúng vòng xoáy phân chia như các Vùng Xanh, Vùng Vàng, Vùng Đỏ năm xưa... rồi cuối cùng vẫn không tránh khỏi kết cục tự nhấn nút bom nguyên tử kéo cả đám xuống mồ.&quot;</em>"},{"type":"dialogue_p","html":"&quot;Nhất là...&quot; Colphne khẽ liếc nhìn sang Chỉ huy, nụ cười nhạt trên môi thoáng chút chùng xuống hiếm thấy. &quot;...trong một tương lai mà chẳng còn sự hiện diện của Chỉ huy để kéo bánh xe lịch sử lệch khỏi vực thẳm nữa.&quot;"},{"type":"prose","html":"Một khoảng lặng ngắn trôi qua trên mặt đường nứt nẻ, chỉ còn tiếng giày chiến thuật gõ đều đều và tiếng chân lạch bạch của Doro. <strong>Chỉ huy</strong> hít một hơi không khí khô nóng, ngước nhìn những tấm biển báo giao thông gỉ sét mang phong cách Bắc Mỹ ven đường rồi chậm rãi cất tiếng phá vỡ bầu không khí nặng trĩu:"},{"type":"dialogue_p","html":"&quot;Nếu đây thật sự là một nhánh khác của Trái Đất, thì việc nó nằm ở bên này đại dương cũng đủ khiến chúng ta mù mờ rồi. Ở thế giới của chúng ta, nước Mỹ vốn đã là một vùng đất tách biệt hẳn so với lục địa Âu-Á. Sau biến cố Đảo Bắc Lan và cuộc Thế chiến thứ Ba, nhờ khoảng cách địa lý cách hai bờ đại dương nên bờ Tây lẫn bờ Đông của họ ít bị sóng bức xạ Collapse quét trực diện hơn hẳn khu vực của URNC hay Liên Xô mới. Bề ngoài họ vẫn duy trì cấu trúc chính trị riêng, đóng kín cửa tự phát triển các tập đoàn quân sự và công nghệ nội địa, ít dính líu trực tiếp vào vũng lầy chiến sự ở Đông Âu.&quot;"},{"type":"prose","html":"Chỉ huy khẽ nhếch môi cười tự trào, ánh mắt quét qua những mái nhà đổ nát khuất dần sau lưng:"},{"type":"dialogue_p","html":"&quot;Đọc hồ sơ tình báo và báo cáo khu vực về nước Mỹ thì nhiều đến mức thuộc lòng, nhưng nói ra thì buồn cười—cả đời tôi còn <strong>chưa từng đặt chân tới nước Mỹ lấy nửa bước</strong>. Chẳng ai ngờ lần đầu tiên tôi chính thức &#x27;sang Mỹ&#x27; lại là trong bộ dạng lết ra từ tàu Elmo bị rơi, đi bộ giữa một bãi tha ma hai trăm năm tuổi thế này.&quot;"},{"type":"dialogue_p","html":"&quot;Ít ra thì quà lưu niệm của &#x27;chuyến du lịch Mỹ&#x27; này cũng kỳ quặc không kém gì phong cảnh ở đây đâu Chỉ huy ạ.&quot; Krolik bĩu môi, vỗ nhẹ vào khẩu súng tự chế mà cả đội vừa thu gom được lúc lục soát quanh Sanctuary Hills và bên cạnh xác người đàn ông đầu cầu."},{"type":"prose","html":"Nhắc tới mớ chiến lợi phẩm mới nhặt được dọc đường, sắc mặt căng thẳng của cả nhóm dịu xuống hẳn, thậm chí còn bật ra vẻ cạn lời thực sự khi <strong>Groza</strong> giơ lên món đồ kỳ dị nhất trong số đó: <strong>một khẩu súng lắp ráp thô sơ từ một mẩu gỗ tạp đẽo vội, vài đoạn ống nước đồng han gỉ, dây thép buộc chằng chịt và một cụm kim hỏa lộ thiên (Pipe Gun)</strong> nhìn chẳng khác nào đồ phế liệu sắp nổ tung ngay trên tay người bắn."},{"type":"dialogue_p","html":"&quot;Tôi đã từng thấy không ít súng tự chế của đám thổ phỉ Varjagers ngoài Vùng Đỏ, nhưng thứ này thực sự vượt ngoài sức tưởng tượng...&quot; Groza xoay nhẹ khẩu súng ống nước trên tay, hàng lông mày thanh tú giật nhẹ. &quot;Thiết kế đơn giản và cẩu thả đến mức đúng kiểu mấy tờ tạp chí quảng cáo súng bình dân ngày xưa hay châm biếm—<strong>đến một bà mẹ mù chữ cũng có thể nhìn hình vẽ rồi tự ra sau vườn ghép mấy đoạn ống nước lại thành khẩu súng được</strong>.&quot;"},{"type":"dialogue_p","html":"&quot;Còn hai món này thì khá khẩm hơn một chút, ít ra còn nhìn ra dáng vũ khí đàng hoàng.&quot; Chỉ huy vừa đi vừa kiểm tra sơ bộ <strong>khẩu súng lục cỡ đạn 10mm</strong> mới nhặt được trong làng cùng <strong>khẩu Shotgun hai nòng (Double-Barrel Shotgun)</strong> vừa gỡ từ tay xác người đàn ông bên cầu. Khẩu súng lục 10mm mang thiết kế vuông vức, to bản và nặng trịch một cách kỳ quặc so với bất kỳ mẫu súng ngắn hiện đại nào ngài từng dùng, nhưng cơ cấu trượt kim loại vẫn còn cực kỳ chắc chắn; còn khẩu Shotgun hai nòng tuy báng gỗ đã nứt nẻ và lớp thép hơi rỉ nhưng vẫn đủ sức thổi bay đầu bất kỳ con thú đột biến nào ở cự ly gần."},{"type":"dialogue_p","html":"&quot;Khoan đã, mấy khẩu sắt vụn đó chưa phải thứ giá trị nhất tụi mình lụm được đâu nha~&quot; <strong>Colphne</strong> đột ngột bước lên ngang hàng Chỉ huy, gương mặt ranh mãnh thường ngày rốt cuộc cũng quay trở lại. Cô quân y vỗ bộp bộp lên chiếc ba lô y tế trông nặng trĩu một cách bất thường rồi kéo nhẹ khóa kéo, để lộ ánh kim vàng rực lấp ló dưới nắng chiều. &quot;Lúc nãy tản ra kiểm tra sau mấy ngôi nhà ở Sanctuary, em tình cờ đạp trúng cửa hầm trú ẩn ngầm (<strong>Root Cellar</strong>) giấu dưới tán cây khô. Ngoài cái két sắt cũ mèm ra, đoán xem chủ cũ căn hầm đó giấu cái gì để phòng ngày tận thế nào? <strong>Tận ba thỏi vàng ròng nguyên khối</strong> nặng trịch luôn đấy!&quot;"},{"type":"prose","html":"Đôi mắt Krolik lập tức mở lớn liếc vào trong ba lô: <em>&quot;Ba thỏi vàng thật luôn sao?! Đủ tiêu xài ở Vùng Vàng cả nửa năm chứ chẳng đùa!&quot;</em>"},{"type":"dialogue_p","html":"&quot;Vấn đề là không rõ con người thời đại này có còn dùng vàng làm đơn vị trao đổi hay không.&quot; Groza lập tức tính toán theo đúng tác phong quản lý hậu cần của tàu Elmo. &quot;Nếu dân địa phương ở thị trấn phía trước vẫn coi trọng vàng ròng, đây sẽ là nguồn vốn giao dịch cực lớn giúp chúng ta mua lương thực, đạn dược và thông tin. Còn nếu ở đây vàng mất giá không mua nổi một chai nước sạch...&quot;"},{"type":"dialogue_p","html":"&quot;...thì mang thẳng về ném vào phòng máy cho <strong>Mayling</strong>!&quot; Chỉ huy tiếp lời đầy thực tế. &quot;Vàng nguyên chất là vật liệu dẫn điện chống ăn mòn hạng nhất để chế tạo lại vi mạch và bảng điều khiển thay thế cho Lõi Điều Hướng đã cháy đen của tàu Elmo. Đằng nào cũng không lỗ một đồng nào.&quot;"},{"type":"dialogue_p","html":"&quot;Dorororo~!&quot; Cục bông hồng nghe chữ Mayling liền vểnh tai kêu lên một tiếng hớn hở, chạy vọt lên trước như thể đang dẫn đường."},{"type":"prose","html":"Chưa đầy mười phút sau, hình dáng kỳ dị của trạm xăng <strong>Red Rocket Truck Stop</strong> đã hiện ra trọn vẹn ngay khúc cua đầu đường. Mái vòm uốn cong bằng kim loại sơn màu đỏ-trắng đã bạc màu tróc lở, điểm nhấn là mô hình một quả tên lửa khổng lồ dựng sừng sững trên nóc trạm hướng thẳng lên bầu trời nhạt nắng. Xung quanh các cột bơm nhiên liệu cổ điển phủ đầy rỉ sét và những cánh cửa gara mở toang chỉ có vài chiếc lốp xe mục nát lăn lóc."},{"type":"prose","html":"Cả trạm xăng hoàn toàn vắng tanh. Không một bóng người sống sót, không cả tiếng sủa của bất kỳ con chó hoang nào quanh sân."},{"type":"prose","html":"Tín hiệu định vị yếu ớt của T-Doll trên chiếc <strong>Pip-Boy</strong> cổ tay Chỉ huy lúc này đã vang lên rõ rệt hơn nhiều, nhịp <em>tít... tít...</em> phát ra dồn dập ngay quanh khu vực này nhưng lại có cảm giác bị cản sóng bởi một lớp đá hoặc đất dày."},{"type":"dialogue_p","html":"&quot;Cả đội tản ra lục soát bên trong nhà trạm lẫn vòng ngoài, giữ khoảng cách hỗ trợ nhau.&quot; Chỉ huy ra lệnh, tay vẫn giữ chắc khẩu súng ngắn. &quot;Tín hiệu định vị đang ở ngay sát đây—không được chủ quan.&quot;"},{"type":"prose","html":"Groza và Colphne đẩy cửa bước vào khu vực gara chính cùng văn phòng nhỏ bên trong, còn Krolik vòng ra kiểm tra dãy hành lang phía hông."},{"type":"dialogue_p","html":"&quot;Chỉ huy, trong này có thêm mấy cái bàn cơ khí giống hệt chiếc bàn đỏ ở Sanctuary Hills!&quot; Giọng Groza vọng ra từ phía mái hiên gara. Đúng như lời cô nói, nằm dọc theo vách tường loang lổ dầu nhớt là đủ loại <strong>bàn chế tác (Workbench)</strong> chuyên dụng cho vũ khí và giáp sắt, cùng một chiếc <strong>bàn đỏ Workshop</strong> quen thuộc y hệt chiếc bàn vừa kích hoạt dị năng quái đản trong tầm mắt Chỉ huy lúc nãy."},{"type":"prose","html":"Ngay sát bên cạnh, Colphne đang tò mò ngó nghiêng một <strong>trạm pha chế hóa chất cổ điển (Chemistry Station)</strong> với giá đỡ sắt, đèn cồn và hàng loạt bình thủy tinh hình cầu, ống nghiệm xoắn ốc bám đầy bụi trắng. <em>&quot;Ồ, trông cổ lỗ sĩ như phòng thí nghiệm thời thế kỷ mười chín vậy, nhưng mấy ống dẫn thủy tinh này vẫn còn nguyên vẹn lắm—khéo em tận dụng để tự chưng cất thuốc sát trùng hay thuốc giảm đau cơ bản cho Chỉ huy được đấy.&quot;</em>"},{"type":"prose","html":"Đúng lúc đó, bước chân của <strong>Groza</strong> đột ngột khựng lại ngay gần ngưỡng cửa kính vỡ của gian văn phòng trạm xăng. Cô cúi xuống nhặt lên một vật nhỏ xíu mềm mại đang nằm lăn lóc giữa đám mảnh kính vụn, trên lớp vải bông còn hằn rõ mấy vết răng nhỏ xíu vừa bị cắn rách toạc một góc."},{"type":"dialogue_p","html":"&quot;...Khoan đã. Mọi người lại xem cái này đi.&quot;"},{"type":"prose","html":"Chỉ huy, Krolik và Colphne lập tức bước tới. Trên lòng bàn tay bọc găng da của Groza là <strong>một con gấu bông (thú nhồi bông) nhỏ nhắn</strong> đã dính bụi đất nhưng hoàn toàn không hề có dấu hiệu bị mục nát qua hai trăm năm."},{"type":"prose","html":"Cả bốn người nhìn chằm chằm vào con gấu bông ấy, đồng loạt hiện lên một biểu cảm kỳ lạ khó tả."},{"type":"dialogue_p","html":"&quot;Ơ... sao nhìn con gấu bông này quen mắt thế nhỉ?&quot; Colphne nghiêng đầu, ngón tay gõ nhẹ lên cằm. &quot;Không phải đồ thời tiền chiến ở thế giới này đâu—đường chỉ may với kiểu mắt cúc này rõ ràng là món phụ kiện của một người cực kỳ quen trên tàu Elmo... nhưng tự dưng đầu em lại không nhớ nổi là của ai mới chết chứ!&quot;"},{"type":"dialogue_p","html":"&quot;Chắc chắn là tôi từng thấy nó lúc lắc ở đâu đó trong khoang sinh hoạt rồi...&quot; Krolik cau mày cố lục lọi bộ nhớ, nhưng cơn căng thẳng từ đầu ngày khiến cái tên cứ lơ lửng ngay đầu lưỡi mà không sao bật ra nổi."},{"type":"prose","html":"Thấy cả nhóm đứng xúm lại nhìn một cục bông, <strong>Doro</strong> lập tức chạy bốn chân lon ton tiến lại gần, rướn chiếc mũi nhỏ lên khịt khịt mấy cái vào lớp vải bông dính bụi rồi nghiêng hẳn cái đầu tròn sang một bên, đôi mắt tím chớp chớp đầy ngơ ngác:"},{"type":"dialogue_p","html":"&quot;Doro?&quot;"},{"type":"dialogue_p","html":"&quot;Bên này có thứ gì đó!&quot;"},{"type":"prose","html":"Tiếng gọi sắc bén của <strong>Krolik</strong> vang lên ngay sau đó từ phía vách đá lởm chởm mọc đầy bụi gai nằm khuất sau lưng trạm xăng. Cả đội lập tức chạy vòng ra phía sau. Dưới chân sườn đất đỏ lộ ra <strong>miệng một cái hang ngầm tối om</strong> vừa được đào mở rộng nham nhở, xung quanh cửa hang vương vãi đất mới xới cùng dấu móng vuốt kéo dài xuống lòng đất."},{"type":"prose","html":"Không cần tới cảm biến, ngay cả tai thường của Chỉ huy cũng nghe rõ mồn một những tiếng <em>chít chít</em> the thé hỗn loạn, tiếng đất đá lở rào rào, và chen lẫn vào đó là những tiếng <em>BỐP! BỊCH!</em> khô khốc vang dội từ sâu bên trong lòng hang!"},{"type":"prose","html":"Tín hiệu định vị T-Doll trên Pip-Boy lập tức nhảy vọt lên mức cực đại, chỉ thẳng xuống miệng hố tối đen trước mặt."},{"type":"dialogue_p","html":"&quot;Có giao tranh bên dưới! Lên đạn—đội hình đột kích!&quot; Groza hạ giọng ra lệnh, lập tức bật đèn pin chiến thuật gắn dưới nòng súng dẫn đầu cùng Krolik, Chỉ huy và Colphne bám sát phía sau tiến thẳng vào đường hầm ẩm thấp nồng mùi đất mốc."},{"type":"prose","html":"Thế nhưng, cả đội còn chưa kịp bóp cò lấy một phát đạn nào thì toàn bộ cảnh tượng diễn ra ngay khúc cua đầu tiên của hang động đã khiến cả bốn họng súng cùng lúc khựng lại giữa không trung."},{"type":"prose","html":"Một đàn <strong>chuột chũi đột biến khổng lồ (Mole Rat)</strong> trụi lông, da nhăn nheo màu hồng xám với hàm răng cửa dài ngoằng đang... <strong>kêu lên chí chóe thảm thiết, dẫm đạp lên nhau chạy thục mạng về phía cửa hang</strong>! Vài con quá hoảng loạn thậm chí còn điên cuồng cào cấu mặt đất, cố đào hố chui tọt xuống lòng đất để thoát thân nhanh nhất có thể—chẳng thèm liếc mắt tới sự hiện diện của nhóm Chỉ huy đang đứng chắn lối."},{"type":"prose","html":"Và lao sầm tới ngay sát phía sau đuôi bầy quái vật đang vỡ trận kia là một bóng dáng rực rỡ không thể nào lẫn đi đâu được giữa lòng hang tối mù!"},{"type":"sfx","html":"Vepley!"},{"type":"prose","html":"Cô nàng thần tượng tóc xanh hồng quen thuộc của tàu Elmo lúc này chẳng còn giữ dáng vẻ dịu dàng trên sân khấu nữa: đôi mắt mở to sáng rực pha lẫn nỗi hậm hực đến đỏ cả mặt, hai tay <strong>cầm ngược nòng khẩu Shotgun</strong>, vung mạnh phần báng súng đập <em>BỐP! BỐP!</em> tới tấp xuống đầu hai con chuột chũi xui xẻo chạy chậm nhất như đang chơi trò đập chuột ngoài trung tâm thương mại!"},{"type":"dialogue_p","html":"&quot;Đứng lại cho Vepley!! Lũ chuột xấu xí không có phép lịch sự này!!&quot; Vepley vừa vung báng súng nện nốt một cú trời giáng hạ gục con chuột cuối cùng ngã lăn quay ra đất vừa gào lên đầy uất ức: &quot;Dám lén lút từ dưới đất chui lên cắn rách <strong>con gấu bông Mr. Pizza đeo sau lưng của Vepley</strong> hả?! Có biết đó là vật may mắn biểu diễn của Vepley không hả?! Chừa cái tật cắn bậy này!!&quot;"},{"type":"prose","html":"<em>BỊCH!</em> Con chuột cuối cùng bất tỉnh nhân sự, nằm giãy nhẹ hai cái rồi im bặt."},{"type":"prose","html":"Cả hang động rơi vào ba giây tĩnh lặng đến mức chỉ còn nghe tiếng Doro khẽ kêu <em>&quot;Doro...&quot;</em> đầy ngưỡng mộ trước màn trình diễn đập chuột vừa rồi. Krolik đưa một tay lên ôm trán thở dài ngao ngán—hóa ra con gấu bông quen mắt ngoài sân trạm xăng chính là đồ của cô nàng này chứ còn ai vào đây nữa!"},{"type":"prose","html":"Thở phào một hơi hài lòng sau khi &quot;giáo dục&quot; xong bầy chuột, Vepley xoay người định đi ra cửa hang thì ánh đèn pin chiến thuật rọi thẳng vào mặt cô. Cô nàng khựng lại một tích tắc, rồi ngay khoảnh khắc nhận ra gương mặt quen thuộc đằng sau luồng sáng, cả đôi mắt Vepley bừng sáng lên như pháo hoa đêm giao thừa."},{"type":"dialogue_p","html":"&quot;Á—ÁÁÁ!! <strong>CHỈ HUY!! ĐỘI TRƯỞNG GROZA!! KROLIK!! COLPHNE!!</strong>&quot;"},{"type":"prose","html":"Vepley hét vang dội đến mức đất bụi trên trần hang rụng lả tả xuống sàn. Chẳng màng súng ống còn đang vác trên vai, cô nàng phóng như bay tới lao sầm vào ôm chầm lấy từng người một với sức mạnh kinh hoàng của một T-Doll đang tràn đầy năng lượng tích cực:"},{"type":"dialogue_p","html":"&quot;Oa oa oa, tìm thấy mọi người rồi!! Vepley cứ tưởng cả tàu Elmo bị dịch chuyển đi chỗ nào xa lắm rồi chứ—Ủa, mà bé cục bông màu hồng đáng yêu này là fan mới gia nhập đoàn của chúng ta à?! Chào em nhé, chị là thần tượng Vepley đây~!&quot;"},{"type":"dialogue_p","html":"&quot;Chào... chào mừng cô trở lại, Vepley.&quot; Chỉ huy vỗ nhẹ lên vai cô nàng thần tượng, cuối cùng cũng thở phào nhẹ nhõm được một chút giữa chuỗi biến cố căng thẳng từ sáng tới giờ."},{"type":"prose","html":"Ngay bên cạnh, nụ cười dịu dàng chuẩn mực gắn trên gương mặt <strong>Colphne</strong> lập tức <strong>giật giật liên hồi ở khóe mắt</strong> khi Vepley quay sang ôm chầm lấy cô mà lắc qua lắc lại rối rít khen <em>&quot;Bác sĩ Colphne vẫn khỏe mạnh dễ thương quá trời luôn!&quot;</em>. Giống hệt như mọi lần trên tàu Elmo, cái lớp mặt nạ ngọt ngào đầy toan tính của Colphne hoàn toàn đầu hàng vô điều kiện trước thứ năng lượng ngây thơ, tích cực quá liều của cô nàng thần tượng đầu rỗng này."},{"type":"dialogue_p","html":"&quot;Th-Thả ra nào Vepley... nghẹt thở đấy...&quot; Colphne cố gượng cười, gân xanh gần như nổi mờ trên thái dương khi nhẹ nhàng đẩy mặt Vepley ra xa nửa mét. &quot;Và trước khi cô định tổ chức buổi hòa nhạc giữa cái ổ chuột này thì làm ơn báo cáo tình hình cho Chỉ huy nghe trước giùm cái!&quot;"},{"type":"dialogue_p","html":"&quot;Vâng ạ! Để Vepley báo cáo ngay!&quot; Vepley đứng nghiêm lại, giơ tay chào kiểu quân đội rất oai—dù khẩu Shotgun vẫn đang cầm ngược—rồi líu lo kể lại toàn bộ sự việc: &quot;Sau cái luồng sáng trắng xóa chói mắt đó, Vepley mở mắt ra đã thấy mình nằm một mình ngay bên trong gian nhà của trạm xăng đỏ đằng kia rồi! Sóng liên lạc với tàu Elmo bị nhiễu sạch, Vepley vừa chạy ra ngoài định tìm đường về tàu thì nguyên một bầy chuột xấu xí này bất ngờ chui lên từ mặt đất định cắn lén! Đã thế có một con còn dám ngoạm giật luôn con gấu bông đeo sau lưng Vepley làm rơi văng ra sân! Thế là Vepley xử gọn cả bầy ở ngoài xong nổi máu rượt thẳng xuống tận hang này để tính sổ nốt cho chừa thói cắn bậy luôn!&quot;"},{"type":"dialogue_p","html":"&quot;Thảo nào chúng tôi vừa thấy con gấu bông của cô nằm ngoài cửa trạm...&quot; Groza bật cười nhẹ một tiếng hiếm hoi, rút con gấu bông bị cắn sứt một góc đưa trả lại cho Vepley khiến cô nàng mừng quýnh quáng ôm chặt vào lòng, miệng không ngừng xin lỗi con thú nhồi bông."},{"type":"prose","html":"Giữ nguyên sự thận trọng, cả đội tiến sâu hơn vào khoang chính của hang động để kiểm tra đám xác chuột chũi mà Vepley vừa đánh gục nhằm bảo đảm hang đã hoàn toàn sạch sẽ. Nằm chình ình giữa những cái xác chuột bình thường là một cá thể to lớn gấp rưỡi đồng loại—lớp da sần sùi của con <strong>Glowing Mole Rat</strong> này đang phát ra thứ <strong>ánh sáng xanh lục nhức mắt</strong> kỳ dị, mờ ảo như bị ngâm trong chất lỏng huỳnh quang."},{"type":"prose","html":"Tò mò trước cấu trúc sinh học dị thường đó, Chỉ huy vô thức bước lên một bước định cúi xuống quan sát kỹ hơn—"},{"type":"sfx","html":"TẠCH-TẠCH-TẠCH-TẠCH-TẠCH!!"},{"type":"prose","html":"Ngay lập tức, chiếc <strong>máy đo Geiger</strong> tích hợp bên trong chiếc Pip-Boy trên cổ tay trái Chỉ huy gào rú lên từng tràng lách tách chát chúa, kim chỉ số phóng xạ trên màn hình xanh lục nhảy vọt lên mức báo động nguy hiểm!"},{"type":"prose","html":"Không còn chút nào vẻ bực dọc hay đùa cợt vừa nãy, <strong>Colphne</strong> lập tức bật phắt sang chế độ quân y nghiêm túc tuyệt đối. Cô lao tới nắm chặt lấy vạt áo khoác sau lưng Chỉ huy, dùng hết lực kéo giật ngài lùi hẳn lại phía sau ba bước, ánh mắt sắc lạnh hiếm thấy:"},{"type":"dialogue_p","html":"&quot;Đứng yên đó, Chỉ huy! Tuyệt đối không được lại gần cái xác đó thêm một centimet nào nữa!&quot; Giọng Colphne đanh lại, tay nhanh chóng kiểm tra chỉ số nhiễm xạ vừa nhảy trên màn hình Pip-Boy của ngài. &quot;Bọn em là T-Doll nên khung cơ khí có thể chịu được mức xạ này, nhưng cơ thể con người của ngài thì không! Hàm lượng <strong>phóng xạ hạt nhân</strong> phát ra từ cái xác con chuột phát sáng kia cực kỳ đậm đặc—chỉ cần đứng hít thở sát bên nó vài phút là tế bào tủy xương của ngài sẽ bị phá hủy nghiêm trọng đấy! Từ giờ hễ cái máy trên cổ tay ngài kêu lách tách là phải lùi ra ngay lập tức, nghe rõ chưa?!&quot;"},{"type":"dialogue_p","html":"&quot;Hiểu rồi, xin lỗi đã làm em giật mình, Colphne.&quot; Chỉ huy gật đầu nghiêm túc, chủ động đứng lùi hẳn ra rìa hang có chỉ số phóng xạ an toàn, còn cục bông Doro thì cũng ngoan ngoãn chạy lùi theo đứng sát ống quần ngài."},{"type":"prose","html":"Trong khi Chỉ huy và Colphne đứng giữ khoảng cách, <strong>Groza, Krolik và Vepley</strong>—những cỗ máy miễn nhiễm hoàn toàn với phóng xạ sinh học—tiến sâu vào ngóc ngách cuối cùng của cái hang, nơi ánh sáng mờ ảo từ những cụm nấm phát sáng hắt lên đống thùng phuy sắt hoen gỉ mang ký hiệu cảnh báo chất thải phóng xạ vàng-đen."},{"type":"dialogue_p","html":"&quot;Chỉ huy! Mọi người nhìn thấy gì ở đây này!&quot; Tiếng Groza vang lên đầy phấn khích giữa lòng hang ẩm ướt."},{"type":"prose","html":"Nằm gọn gàng bên dưới một khung giá đỡ kim loại bị đổ sập ở góc cuối hang là hai vật thể phát ra thứ năng lượng mạnh mẽ đến mức cảm biến nhiệt của các T-Doll đều bắt được rõ mồn một: một <strong>lõi năng lượng hình trụ màu vàng còn nguyên vẹn (Fusion Core)</strong> tỏa ra ánh sáng mờ nhẹ từ khe chỉ báo năng lượng, nằm ngay cạnh <strong>một cụm lõi phát điện hạt nhân mini đã bị nứt lớp vỏ chì bảo vệ</strong>, đang rỉ ra từng vệt khói xạ mỏng nhưng bên trong vẫn còn chứa nguồn nhiệt hạch cực lớn."},{"type":"dialogue_p","html":"&quot;Là nguồn năng lượng hạt nhân cô đặc!&quot; Đôi mắt Krolik sáng bừng lên tia hy vọng. &quot;Trông cấu tạo khớp nối của lõi hình trụ màu vàng này cực kỳ chuẩn mực, hệt như một viên pin hạt nhân di động công suất cao vậy!&quot;"},{"type":"dialogue_p","html":"&quot;Để tụi tôi xử lý.&quot; Groza lập tức hành động cực kỳ chuyên nghiệp. Cô cùng Vepley tìm hai chiếc hộp sắt dày và tấm bạt chì cách ly nằm cạnh đống thùng phuy cũ, cẩn thận bọc kín cả <strong>cục Fusion Core nguyên vẹn</strong> lẫn <strong>cụm lõi phát điện mini bị rò rỉ phóng xạ</strong> vào hai gói cách ly riêng biệt, cột chặt dây rồi tự mình vác lên vai—cố ý giữ khoảng cách an toàn tối đa với Chỉ huy để chiếc máy đo Geiger trên tay ngài không còn kêu thêm một tiếng nào nữa."},{"type":"prose","html":"Nhìn hai khối năng lượng hạt nhân quý giá nằm gọn trên vai hai nữ T-Doll, một luồng sinh khí mới lập tức tràn ngập trong tâm trí Chỉ huy. Chiếc lò phản ứng chính của tàu Elmo đang hấp hối ở mức mười hai phần trăm, và toàn bộ hy vọng duy trì máy chủ Đám Mây Thần Kinh lẫn khởi động lại hệ thống dò tìm <strong>Nemesis</strong> đều đang phụ thuộc vào nguồn điện."},{"type":"dialogue_p","html":"&quot;Thay đổi kế hoạch một chút.&quot; Chỉ huy hạ quyết tâm dứt khoát khi cả đội tập hợp lại gần lối ra. &quot;Chúng ta sẽ <strong>tạm hoãn việc tiến vào thị trấn Concord lại một nhịp</strong>. Trước hết, đưa <strong>Vepley</strong> cùng cục <strong>Fusion Core</strong> và cụm lõi phát điện này quay ngược về đồi <strong>111</strong> ngay lập tức giao cho <strong>Mayling</strong> kiểm định. Nếu em ấy tích hợp được nguồn năng lượng này để cứu nguy cho lò phản ứng tàu Elmo, chúng ta mới có đủ hậu phương vững chắc và sóng liên lạc mạnh để xuống Concord tìm đoàn người sống sót lẫn quét tung tích các đồng đội còn lại.&quot;"},{"type":"dialogue_p","html":"&quot;Nhất trí hoàn toàn, Chỉ huy!&quot; Groza gật đầu chắc nịch."},{"type":"dialogue_p","html":"&quot;Hoan hô!! Về thăm bé Mayling thôi mọi người ơi~!&quot; Vepley reo lên đầy hào hứng, một tay ôm chặt con gấu bông vừa tìm lại được, tay kia vác gọn kiện lõi năng lượng nặng hàng chục ký nhẹ tênh như bưng giỏ hoa quả. &quot;Mayling mà thấy Vepley mang quà xịn thế này về chắc sẽ hết khóc nhè ngay cho xem! À mà bé cục bông hồng này tên là <strong>Doro</strong> đúng không? Đi về tàu cùng chị Vepley nha, về đó chị hát tặng em một bài biểu diễn đặc biệt luôn!&quot;"},{"type":"dialogue_p","html":"&quot;Dorororo~!!&quot; Cục bông hồng hớn hở chạy lon ton bốn chân bên cạnh gót giày của cô nàng thần tượng, tạo thành một cặp đôi ồn ào và lạc quan đến mức khiến Colphne đằng sau chỉ biết day nhẹ thái dương còn Krolik thì lắc đầu cười bất lực."},{"type":"prose","html":"Từng người một lần lượt bước ra khỏi miệng hang Mole Rat tối tăm trở lại dưới ánh nắng chiều vàng vọt phía sau trạm xăng Red Rocket—mang theo người đồng đội đầu tiên vừa tìm lại được cùng tia hy vọng đầu tiên để cứu lấy trái tim đang thoi thóp của chiến xa Elmo đang chờ trên đỉnh đồi."}]}
+{
+  "id": "ch0_05",
+  "chapter_num": 0,
+  "chapter_code": "CHƯƠNG 0",
+  "chapter_title": "Cú Bắt Trật Định Mệnh",
+  "code": "Hồi 0.5",
+  "title": "Xác Thối Bên Cầu, Ba Thỏi Vàng & Thần Tượng Đập Chuột Dưới Trạm Red Rocket",
+  "location": "Trạm Red Rocket",
+  "map_node": "red_rocket",
+  "accent": "#f97316",
+  "scene": {
+    "file": "assets/ln/scenes/red_rocket.webp",
+    "label": "Trạm Red Rocket",
+    "desc": "Trạm xăng Red Rocket cổ điển & hang chuột ngầm (Hồi 0.5, 2.13)",
+    "gradient": "linear-gradient(135deg, #331914 0%, #7a2d1b 50%, #150e0d 100%)",
+    "accent": "#f97316",
+    "id": "red_rocket",
+    "exists": true
+  },
+  "bgm": {
+    "file": "assets/ln/bgm/fo4_wasteland_explore.mp3",
+    "label": "The Commonwealth — Tuần Tra Đất Hoang (FO4 OST)",
+    "desc": "Nhạc tuần tra khám phá Commonwealth: Red Rocket, Robotics Disposal, Drumlin, Starlight",
+    "id": "fo4_wasteland_explore",
+    "exists": true
+  },
+  "video": null,
+  "cues": [],
+  "excerpt": "Rắc. Tấm ván cuối cùng oằn mình dưới đế giày khi cả đội đặt chân sang bờ Nam con lạch cạn. Chưa kịp đi thêm ba bước, một mùi tanh lợm giọng của thịt phân hủy quyện trong bụi khô lập tức…",
+  "word_count": 4772,
+  "read_minutes": 20,
+  "has_video": false,
+  "has_holotape": false,
+  "has_voice": false,
+  "cast_keys": [
+    "groza",
+    "krolik",
+    "colphne",
+    "vepley",
+    "mayling shen",
+    "doro",
+    "mole_rat"
+  ],
+  "companions": [
+    {
+      "key": "groza",
+      "name": "Groza",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_groza",
+      "chibi_url": "assets/chibis/gfl2_groza.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "krolik",
+      "name": "Krolik",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_krolik",
+      "chibi_url": "assets/chibis/doll_krolik.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "colphne",
+      "name": "Colphne",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "doll_colphne",
+      "chibi_url": "assets/chibis/doll_colphne.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "vepley",
+      "name": "Vepley",
+      "role": "T-Doll (GFL2)",
+      "kind": "doll",
+      "doll_id": "gfl2_vepley",
+      "chibi_url": "assets/chibis/gfl2_vepley.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "mayling shen",
+      "name": "Mayling Shen",
+      "role": "Kỹ sư tàu MBV Elmo",
+      "kind": "elmo_npc",
+      "doll_id": "",
+      "chibi_url": "assets/chibis/speaker_mayling.webp",
+      "cue_id": ""
+    },
+    {
+      "key": "doro",
+      "name": "Doro",
+      "role": "Sinh vật hồng bí ẩn",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/chibis/doll_doro.webp",
+      "cue_id": "doro_chirp",
+      "cue_file": "assets/ln/cues/doro_chirp.mp3",
+      "cue_exists": true,
+      "voice_mode": "audio"
+    },
+    {
+      "key": "mole_rat",
+      "name": "Mole Rat",
+      "role": "Chuột chũi đột biến đào hang",
+      "kind": "fo4_npc",
+      "doll_id": "",
+      "chibi_url": "assets/ln/npcs/mole_rat.jpg",
+      "cue_id": "",
+      "cue_file": "",
+      "cue_exists": false,
+      "voice_mode": "terminal_only"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prose",
+      "html": "Rắc. Tấm ván cuối cùng oằn mình dưới đế giày khi cả đội đặt chân sang bờ Nam con lạch cạn. Chưa kịp đi thêm ba bước, một mùi tanh lợm giọng của thịt phân hủy quyện trong bụi khô lập tức xộc thẳng vào sống mũi, khiến đôi tai dài của Krolik giật mạnh đầy cảnh giác."
+    },
+    {
+      "type": "prose",
+      "html": "Nằm vắt ngang ngay bên vệ đường sát đầu cầu là tàn tích của một cuộc vật lộn đã ngã ngũ từ trước: một người đàn ông trung niên mặc bộ quần áo vải thô rách rưới, bết đầy máu khô nằm úp mặt bất động bên vũng bụi đỏ; cách đó chưa đầy hai bước chân là xác một con chó hoang to xác nhưng gầy trơ xương sườn, lớp da loang lổ rụng sạch lông, nổi đầy những mảng u cục sần sùi và hàm răng lởm chởm gớm ghiếc."
+    },
+    {
+      "type": "prose",
+      "html": "<strong>Groza</strong> lập tức giơ súng quét nhanh một vòng quanh những lùm cây khô bên đường để bảo đảm không có phục kích, trong khi <strong>Colphne</strong> thu ngắn khoảng cách, đeo găng tay y tế rồi ngồi xổm xuống bên hai cái xác. Riêng <strong>Doro</strong> tò mò tiến lại gần, khịt mũi một cái rồi lập tức nhăn tít mặt, giật lùi ra sau chân Chỉ huy kêu nhỏ một tiếng <em>&quot;Doro...&quot;</em> đầy ghê tởm."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cả hai đều đã &#x27;thăng thiên&#x27; từ khá lâu rồi, không còn chút sinh hiệu nào nữa.&quot; Colphne thở nhẹ ra, ánh mắt lướt nhanh qua vết cắn xé sâu hoắm trên cổ người đàn ông trước khi xoay sang quan sát kỹ cái xác con <strong>Mongrel</strong> kỳ dị bên cạnh. Càng soi kỹ mô da và cấu trúc hàm của nó, hàng lông mày cô quân y càng nhíu chặt lại đầy khó hiểu. &quot;Kỳ lạ thật đấy Chỉ huy... Ngoại hình con chó này hoàn toàn chẳng khớp với bất kỳ giống chó hoang nào ở thế giới của chúng ta cả. Cơ thể nó bị biến dị đến mức cực độ, nhưng em quét kỹ rồi—<strong>hoàn toàn không có một dấu vết nào của bức xạ Collapse hay kết tinh ELID</strong>. Trông cấu trúc tế bào tổn thương này giống hệ quả của <strong>phóng xạ hạt nhân thuần túy kết hợp với lai tạo đột biến gen</strong> qua rất nhiều thế hệ hơn.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Bỏ lại hiện trường im lìm bên đầu cầu, cả đội tiếp tục sải bước dọc con đường nhựa lở loét dẫn lên sườn đồi thoai thoải về phía trạm xăng. Giữa tiếng gió khô lạo xạo thổi qua hàng cây chết, lời phân tích vừa rồi của Colphne lại vô tình khuấy lên một nỗi hoài nghi lơ lửng trong tâm trí tất cả mọi người."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Này...&quot; <strong>Krolik</strong> khẽ lên tiếng, giọng nhỏ đi hẳn vẻ gắt gỏng thường ngày khi mắt cô dõi theo đường chân trời xám nhạt phía trước. &quot;Lúc nãy ở Sanctuary, con bé Mayling bảo lịch sử ở đây lệch hẳn với thế giới của mình... Nhưng nghĩ kỹ lại đi: <strong>hai trăm năm</strong> là một quãng thời gian quá dài. Biết đâu sau tận hai thế kỷ, bức xạ Collapse thực sự đã phân rã rồi phai nhạt đi, nhường chỗ cho một loại phóng xạ mới thì sao?&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Groza im lặng đi bên cạnh vài nhịp, rồi khẽ gật đầu bằng một vẻ trầm ngâm nặng nề: <em>&quot;Cũng không thể loại trừ hoàn toàn giả thuyết đó. Trong suốt thế kỷ hai mươi mốt, cách các thế lực cầm quyền bưng bít sự thật, viết lại sử sách hay đặt lại hệ thống lịch mới đâu phải chuyện hiếm. Biết đâu nhân loại đã dựng lại một nền văn minh công nghệ khác từ đống tro tàn, lặp lại đúng vòng xoáy phân chia như các Vùng Xanh, Vùng Vàng, Vùng Đỏ năm xưa... rồi cuối cùng vẫn không tránh khỏi kết cục tự nhấn nút bom nguyên tử kéo cả đám xuống mồ.&quot;</em>"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nhất là...&quot; Colphne khẽ liếc nhìn sang Chỉ huy, nụ cười nhạt trên môi thoáng chút chùng xuống hiếm thấy. &quot;...trong một tương lai mà chẳng còn sự hiện diện của Chỉ huy để kéo bánh xe lịch sử lệch khỏi vực thẳm nữa.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Một khoảng lặng ngắn trôi qua trên mặt đường nứt nẻ, chỉ còn tiếng giày chiến thuật gõ đều đều và tiếng chân lạch bạch của Doro. <strong>Chỉ huy</strong> hít một hơi không khí khô nóng, ngước nhìn những tấm biển báo giao thông gỉ sét mang phong cách Bắc Mỹ ven đường rồi chậm rãi cất tiếng phá vỡ bầu không khí nặng trĩu:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nếu đây thật sự là một nhánh khác của Trái Đất, thì việc nó nằm ở bên này đại dương cũng đủ khiến chúng ta mù mờ rồi. Ở thế giới của chúng ta, nước Mỹ vốn đã là một vùng đất tách biệt hẳn so với lục địa Âu-Á. Sau biến cố Đảo Bắc Lan và cuộc Thế chiến thứ Ba, nhờ khoảng cách địa lý cách hai bờ đại dương nên bờ Tây lẫn bờ Đông của họ ít bị sóng bức xạ Collapse quét trực diện hơn hẳn khu vực của URNC hay Liên Xô mới. Bề ngoài họ vẫn duy trì cấu trúc chính trị riêng, đóng kín cửa tự phát triển các tập đoàn quân sự và công nghệ nội địa, ít dính líu trực tiếp vào vũng lầy chiến sự ở Đông Âu.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy khẽ nhếch môi cười tự trào, ánh mắt quét qua những mái nhà đổ nát khuất dần sau lưng:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đọc hồ sơ tình báo và báo cáo khu vực về nước Mỹ thì nhiều đến mức thuộc lòng, nhưng nói ra thì buồn cười—cả đời tôi còn <strong>chưa từng đặt chân tới nước Mỹ lấy nửa bước</strong>. Chẳng ai ngờ lần đầu tiên tôi chính thức &#x27;sang Mỹ&#x27; lại là trong bộ dạng lết ra từ tàu Elmo bị rơi, đi bộ giữa một bãi tha ma hai trăm năm tuổi thế này.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ít ra thì quà lưu niệm của &#x27;chuyến du lịch Mỹ&#x27; này cũng kỳ quặc không kém gì phong cảnh ở đây đâu Chỉ huy ạ.&quot; Krolik bĩu môi, vỗ nhẹ vào khẩu súng tự chế mà cả đội vừa thu gom được lúc lục soát quanh Sanctuary Hills và bên cạnh xác người đàn ông đầu cầu."
+    },
+    {
+      "type": "prose",
+      "html": "Nhắc tới mớ chiến lợi phẩm mới nhặt được dọc đường, sắc mặt căng thẳng của cả nhóm dịu xuống hẳn, thậm chí còn bật ra vẻ cạn lời thực sự khi <strong>Groza</strong> giơ lên món đồ kỳ dị nhất trong số đó: <strong>một khẩu súng lắp ráp thô sơ từ một mẩu gỗ tạp đẽo vội, vài đoạn ống nước đồng han gỉ, dây thép buộc chằng chịt và một cụm kim hỏa lộ thiên (Pipe Gun)</strong> nhìn chẳng khác nào đồ phế liệu sắp nổ tung ngay trên tay người bắn."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Tôi đã từng thấy không ít súng tự chế của đám thổ phỉ Varjagers ngoài Vùng Đỏ, nhưng thứ này thực sự vượt ngoài sức tưởng tượng...&quot; Groza xoay nhẹ khẩu súng ống nước trên tay, hàng lông mày thanh tú giật nhẹ. &quot;Thiết kế đơn giản và cẩu thả đến mức đúng kiểu mấy tờ tạp chí quảng cáo súng bình dân ngày xưa hay châm biếm—<strong>đến một bà mẹ mù chữ cũng có thể nhìn hình vẽ rồi tự ra sau vườn ghép mấy đoạn ống nước lại thành khẩu súng được</strong>.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Còn hai món này thì khá khẩm hơn một chút, ít ra còn nhìn ra dáng vũ khí đàng hoàng.&quot; Chỉ huy vừa đi vừa kiểm tra sơ bộ <strong>khẩu súng lục cỡ đạn 10mm</strong> mới nhặt được trong làng cùng <strong>khẩu Shotgun hai nòng (Double-Barrel Shotgun)</strong> vừa gỡ từ tay xác người đàn ông bên cầu. Khẩu súng lục 10mm mang thiết kế vuông vức, to bản và nặng trịch một cách kỳ quặc so với bất kỳ mẫu súng ngắn hiện đại nào ngài từng dùng, nhưng cơ cấu trượt kim loại vẫn còn cực kỳ chắc chắn; còn khẩu Shotgun hai nòng tuy báng gỗ đã nứt nẻ và lớp thép hơi rỉ nhưng vẫn đủ sức thổi bay đầu bất kỳ con thú đột biến nào ở cự ly gần."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Khoan đã, mấy khẩu sắt vụn đó chưa phải thứ giá trị nhất tụi mình lụm được đâu nha~&quot; <strong>Colphne</strong> đột ngột bước lên ngang hàng Chỉ huy, gương mặt ranh mãnh thường ngày rốt cuộc cũng quay trở lại. Cô quân y vỗ bộp bộp lên chiếc ba lô y tế trông nặng trĩu một cách bất thường rồi kéo nhẹ khóa kéo, để lộ ánh kim vàng rực lấp ló dưới nắng chiều. &quot;Lúc nãy tản ra kiểm tra sau mấy ngôi nhà ở Sanctuary, em tình cờ đạp trúng cửa hầm trú ẩn ngầm (<strong>Root Cellar</strong>) giấu dưới tán cây khô. Ngoài cái két sắt cũ mèm ra, đoán xem chủ cũ căn hầm đó giấu cái gì để phòng ngày tận thế nào? <strong>Tận ba thỏi vàng ròng nguyên khối</strong> nặng trịch luôn đấy!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Đôi mắt Krolik lập tức mở lớn liếc vào trong ba lô: <em>&quot;Ba thỏi vàng thật luôn sao?! Đủ tiêu xài ở Vùng Vàng cả nửa năm chứ chẳng đùa!&quot;</em>"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Vấn đề là không rõ con người thời đại này có còn dùng vàng làm đơn vị trao đổi hay không.&quot; Groza lập tức tính toán theo đúng tác phong quản lý hậu cần của tàu Elmo. &quot;Nếu dân địa phương ở thị trấn phía trước vẫn coi trọng vàng ròng, đây sẽ là nguồn vốn giao dịch cực lớn giúp chúng ta mua lương thực, đạn dược và thông tin. Còn nếu ở đây vàng mất giá không mua nổi một chai nước sạch...&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;...thì mang thẳng về ném vào phòng máy cho <strong>Mayling</strong>!&quot; Chỉ huy tiếp lời đầy thực tế. &quot;Vàng nguyên chất là vật liệu dẫn điện chống ăn mòn hạng nhất để chế tạo lại vi mạch và bảng điều khiển thay thế cho Lõi Điều Hướng đã cháy đen của tàu Elmo. Đằng nào cũng không lỗ một đồng nào.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Dorororo~!&quot; Cục bông hồng nghe chữ Mayling liền vểnh tai kêu lên một tiếng hớn hở, chạy vọt lên trước như thể đang dẫn đường."
+    },
+    {
+      "type": "prose",
+      "html": "Chưa đầy mười phút sau, hình dáng kỳ dị của trạm xăng <strong>Red Rocket Truck Stop</strong> đã hiện ra trọn vẹn ngay khúc cua đầu đường. Mái vòm uốn cong bằng kim loại sơn màu đỏ-trắng đã bạc màu tróc lở, điểm nhấn là mô hình một quả tên lửa khổng lồ dựng sừng sững trên nóc trạm hướng thẳng lên bầu trời nhạt nắng. Xung quanh các cột bơm nhiên liệu cổ điển phủ đầy rỉ sét và những cánh cửa gara mở toang chỉ có vài chiếc lốp xe mục nát lăn lóc."
+    },
+    {
+      "type": "prose",
+      "html": "Cả trạm xăng hoàn toàn vắng tanh. Không một bóng người sống sót, không cả tiếng sủa của bất kỳ con chó hoang nào quanh sân."
+    },
+    {
+      "type": "prose",
+      "html": "Tín hiệu định vị yếu ớt của T-Doll trên chiếc <strong>Pip-Boy</strong> cổ tay Chỉ huy lúc này đã vang lên rõ rệt hơn nhiều, nhịp <em>tít... tít...</em> phát ra dồn dập ngay quanh khu vực này nhưng lại có cảm giác bị cản sóng bởi một lớp đá hoặc đất dày."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Cả đội tản ra lục soát bên trong nhà trạm lẫn vòng ngoài, giữ khoảng cách hỗ trợ nhau.&quot; Chỉ huy ra lệnh, tay vẫn giữ chắc khẩu súng ngắn. &quot;Tín hiệu định vị đang ở ngay sát đây—không được chủ quan.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Groza và Colphne đẩy cửa bước vào khu vực gara chính cùng văn phòng nhỏ bên trong, còn Krolik vòng ra kiểm tra dãy hành lang phía hông."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chỉ huy, trong này có thêm mấy cái bàn cơ khí giống hệt chiếc bàn đỏ ở Sanctuary Hills!&quot; Giọng Groza vọng ra từ phía mái hiên gara. Đúng như lời cô nói, nằm dọc theo vách tường loang lổ dầu nhớt là đủ loại <strong>bàn chế tác (Workbench)</strong> chuyên dụng cho vũ khí và giáp sắt, cùng một chiếc <strong>bàn đỏ Workshop</strong> quen thuộc y hệt chiếc bàn vừa kích hoạt dị năng quái đản trong tầm mắt Chỉ huy lúc nãy."
+    },
+    {
+      "type": "prose",
+      "html": "Ngay sát bên cạnh, Colphne đang tò mò ngó nghiêng một <strong>trạm pha chế hóa chất cổ điển (Chemistry Station)</strong> với giá đỡ sắt, đèn cồn và hàng loạt bình thủy tinh hình cầu, ống nghiệm xoắn ốc bám đầy bụi trắng. <em>&quot;Ồ, trông cổ lỗ sĩ như phòng thí nghiệm thời thế kỷ mười chín vậy, nhưng mấy ống dẫn thủy tinh này vẫn còn nguyên vẹn lắm—khéo em tận dụng để tự chưng cất thuốc sát trùng hay thuốc giảm đau cơ bản cho Chỉ huy được đấy.&quot;</em>"
+    },
+    {
+      "type": "prose",
+      "html": "Đúng lúc đó, bước chân của <strong>Groza</strong> đột ngột khựng lại ngay gần ngưỡng cửa kính vỡ của gian văn phòng trạm xăng. Cô cúi xuống nhặt lên một vật nhỏ xíu mềm mại đang nằm lăn lóc giữa đám mảnh kính vụn, trên lớp vải bông còn hằn rõ mấy vết răng nhỏ xíu vừa bị cắn rách toạc một góc."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;...Khoan đã. Mọi người lại xem cái này đi.&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Chỉ huy, Krolik và Colphne lập tức bước tới. Trên lòng bàn tay bọc găng da của Groza là <strong>một con gấu bông (thú nhồi bông) nhỏ nhắn</strong> đã dính bụi đất nhưng hoàn toàn không hề có dấu hiệu bị mục nát qua hai trăm năm."
+    },
+    {
+      "type": "prose",
+      "html": "Cả bốn người nhìn chằm chằm vào con gấu bông ấy, đồng loạt hiện lên một biểu cảm kỳ lạ khó tả."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Ơ... sao nhìn con gấu bông này quen mắt thế nhỉ?&quot; Colphne nghiêng đầu, ngón tay gõ nhẹ lên cằm. &quot;Không phải đồ thời tiền chiến ở thế giới này đâu—đường chỉ may với kiểu mắt cúc này rõ ràng là món phụ kiện của một người cực kỳ quen trên tàu Elmo... nhưng tự dưng đầu em lại không nhớ nổi là của ai mới chết chứ!&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chắc chắn là tôi từng thấy nó lúc lắc ở đâu đó trong khoang sinh hoạt rồi...&quot; Krolik cau mày cố lục lọi bộ nhớ, nhưng cơn căng thẳng từ đầu ngày khiến cái tên cứ lơ lửng ngay đầu lưỡi mà không sao bật ra nổi."
+    },
+    {
+      "type": "prose",
+      "html": "Thấy cả nhóm đứng xúm lại nhìn một cục bông, <strong>Doro</strong> lập tức chạy bốn chân lon ton tiến lại gần, rướn chiếc mũi nhỏ lên khịt khịt mấy cái vào lớp vải bông dính bụi rồi nghiêng hẳn cái đầu tròn sang một bên, đôi mắt tím chớp chớp đầy ngơ ngác:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Doro?&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Bên này có thứ gì đó!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Tiếng gọi sắc bén của <strong>Krolik</strong> vang lên ngay sau đó từ phía vách đá lởm chởm mọc đầy bụi gai nằm khuất sau lưng trạm xăng. Cả đội lập tức chạy vòng ra phía sau. Dưới chân sườn đất đỏ lộ ra <strong>miệng một cái hang ngầm tối om</strong> vừa được đào mở rộng nham nhở, xung quanh cửa hang vương vãi đất mới xới cùng dấu móng vuốt kéo dài xuống lòng đất."
+    },
+    {
+      "type": "prose",
+      "html": "Không cần tới cảm biến, ngay cả tai thường của Chỉ huy cũng nghe rõ mồn một những tiếng <em>chít chít</em> the thé hỗn loạn, tiếng đất đá lở rào rào, và chen lẫn vào đó là những tiếng <em>BỐP! BỊCH!</em> khô khốc vang dội từ sâu bên trong lòng hang!"
+    },
+    {
+      "type": "prose",
+      "html": "Tín hiệu định vị T-Doll trên Pip-Boy lập tức nhảy vọt lên mức cực đại, chỉ thẳng xuống miệng hố tối đen trước mặt."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Có giao tranh bên dưới! Lên đạn—đội hình đột kích!&quot; Groza hạ giọng ra lệnh, lập tức bật đèn pin chiến thuật gắn dưới nòng súng dẫn đầu cùng Krolik, Chỉ huy và Colphne bám sát phía sau tiến thẳng vào đường hầm ẩm thấp nồng mùi đất mốc."
+    },
+    {
+      "type": "prose",
+      "html": "Thế nhưng, cả đội còn chưa kịp bóp cò lấy một phát đạn nào thì toàn bộ cảnh tượng diễn ra ngay khúc cua đầu tiên của hang động đã khiến cả bốn họng súng cùng lúc khựng lại giữa không trung."
+    },
+    {
+      "type": "prose",
+      "html": "Một đàn <strong>chuột chũi đột biến khổng lồ (Mole Rat)</strong> trụi lông, da nhăn nheo màu hồng xám với hàm răng cửa dài ngoằng đang... <strong>kêu lên chí chóe thảm thiết, dẫm đạp lên nhau chạy thục mạng về phía cửa hang</strong>! Vài con quá hoảng loạn thậm chí còn điên cuồng cào cấu mặt đất, cố đào hố chui tọt xuống lòng đất để thoát thân nhanh nhất có thể—chẳng thèm liếc mắt tới sự hiện diện của nhóm Chỉ huy đang đứng chắn lối."
+    },
+    {
+      "type": "prose",
+      "html": "Và lao sầm tới ngay sát phía sau đuôi bầy quái vật đang vỡ trận kia là một bóng dáng rực rỡ không thể nào lẫn đi đâu được giữa lòng hang tối mù!"
+    },
+    {
+      "type": "sfx",
+      "html": "Vepley!"
+    },
+    {
+      "type": "prose",
+      "html": "Cô nàng thần tượng tóc xanh hồng quen thuộc của tàu Elmo lúc này chẳng còn giữ dáng vẻ dịu dàng trên sân khấu nữa: đôi mắt mở to sáng rực pha lẫn nỗi hậm hực đến đỏ cả mặt, hai tay <strong>cầm ngược nòng khẩu Shotgun</strong>, vung mạnh phần báng súng đập <em>BỐP! BỐP!</em> tới tấp xuống đầu hai con chuột chũi xui xẻo chạy chậm nhất như đang chơi trò đập chuột ngoài trung tâm thương mại!"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đứng lại cho Vepley!! Lũ chuột xấu xí không có phép lịch sự này!!&quot; Vepley vừa vung báng súng nện nốt một cú trời giáng hạ gục con chuột cuối cùng ngã lăn quay ra đất vừa gào lên đầy uất ức: &quot;Dám lén lút từ dưới đất chui lên cắn rách <strong>con gấu bông Mr. Pizza đeo sau lưng của Vepley</strong> hả?! Có biết đó là vật may mắn biểu diễn của Vepley không hả?! Chừa cái tật cắn bậy này!!&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "<em>BỊCH!</em> Con chuột cuối cùng bất tỉnh nhân sự, nằm giãy nhẹ hai cái rồi im bặt."
+    },
+    {
+      "type": "prose",
+      "html": "Cả hang động rơi vào ba giây tĩnh lặng đến mức chỉ còn nghe tiếng Doro khẽ kêu <em>&quot;Doro...&quot;</em> đầy ngưỡng mộ trước màn trình diễn đập chuột vừa rồi. Krolik đưa một tay lên ôm trán thở dài ngao ngán—hóa ra con gấu bông quen mắt ngoài sân trạm xăng chính là đồ của cô nàng này chứ còn ai vào đây nữa!"
+    },
+    {
+      "type": "prose",
+      "html": "Thở phào một hơi hài lòng sau khi &quot;giáo dục&quot; xong bầy chuột, Vepley xoay người định đi ra cửa hang thì ánh đèn pin chiến thuật rọi thẳng vào mặt cô. Cô nàng khựng lại một tích tắc, rồi ngay khoảnh khắc nhận ra gương mặt quen thuộc đằng sau luồng sáng, cả đôi mắt Vepley bừng sáng lên như pháo hoa đêm giao thừa."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Á—ÁÁÁ!! <strong>CHỈ HUY!! ĐỘI TRƯỞNG GROZA!! KROLIK!! COLPHNE!!</strong>&quot;"
+    },
+    {
+      "type": "prose",
+      "html": "Vepley hét vang dội đến mức đất bụi trên trần hang rụng lả tả xuống sàn. Chẳng màng súng ống còn đang vác trên vai, cô nàng phóng như bay tới lao sầm vào ôm chầm lấy từng người một với sức mạnh kinh hoàng của một T-Doll đang tràn đầy năng lượng tích cực:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Oa oa oa, tìm thấy mọi người rồi!! Vepley cứ tưởng cả tàu Elmo bị dịch chuyển đi chỗ nào xa lắm rồi chứ—Ủa, mà bé cục bông màu hồng đáng yêu này là fan mới gia nhập đoàn của chúng ta à?! Chào em nhé, chị là thần tượng Vepley đây~!&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chào... chào mừng cô trở lại, Vepley.&quot; Chỉ huy vỗ nhẹ lên vai cô nàng thần tượng, cuối cùng cũng thở phào nhẹ nhõm được một chút giữa chuỗi biến cố căng thẳng từ sáng tới giờ."
+    },
+    {
+      "type": "prose",
+      "html": "Ngay bên cạnh, nụ cười dịu dàng chuẩn mực gắn trên gương mặt <strong>Colphne</strong> lập tức <strong>giật giật liên hồi ở khóe mắt</strong> khi Vepley quay sang ôm chầm lấy cô mà lắc qua lắc lại rối rít khen <em>&quot;Bác sĩ Colphne vẫn khỏe mạnh dễ thương quá trời luôn!&quot;</em>. Giống hệt như mọi lần trên tàu Elmo, cái lớp mặt nạ ngọt ngào đầy toan tính của Colphne hoàn toàn đầu hàng vô điều kiện trước thứ năng lượng ngây thơ, tích cực quá liều của cô nàng thần tượng đầu rỗng này."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Th-Thả ra nào Vepley... nghẹt thở đấy...&quot; Colphne cố gượng cười, gân xanh gần như nổi mờ trên thái dương khi nhẹ nhàng đẩy mặt Vepley ra xa nửa mét. &quot;Và trước khi cô định tổ chức buổi hòa nhạc giữa cái ổ chuột này thì làm ơn báo cáo tình hình cho Chỉ huy nghe trước giùm cái!&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Vâng ạ! Để Vepley báo cáo ngay!&quot; Vepley đứng nghiêm lại, giơ tay chào kiểu quân đội rất oai—dù khẩu Shotgun vẫn đang cầm ngược—rồi líu lo kể lại toàn bộ sự việc: &quot;Sau cái luồng sáng trắng xóa chói mắt đó, Vepley mở mắt ra đã thấy mình nằm một mình ngay bên trong gian nhà của trạm xăng đỏ đằng kia rồi! Sóng liên lạc với tàu Elmo bị nhiễu sạch, Vepley vừa chạy ra ngoài định tìm đường về tàu thì nguyên một bầy chuột xấu xí này bất ngờ chui lên từ mặt đất định cắn lén! Đã thế có một con còn dám ngoạm giật luôn con gấu bông đeo sau lưng Vepley làm rơi văng ra sân! Thế là Vepley xử gọn cả bầy ở ngoài xong nổi máu rượt thẳng xuống tận hang này để tính sổ nốt cho chừa thói cắn bậy luôn!&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thảo nào chúng tôi vừa thấy con gấu bông của cô nằm ngoài cửa trạm...&quot; Groza bật cười nhẹ một tiếng hiếm hoi, rút con gấu bông bị cắn sứt một góc đưa trả lại cho Vepley khiến cô nàng mừng quýnh quáng ôm chặt vào lòng, miệng không ngừng xin lỗi con thú nhồi bông."
+    },
+    {
+      "type": "prose",
+      "html": "Giữ nguyên sự thận trọng, cả đội tiến sâu hơn vào khoang chính của hang động để kiểm tra đám xác chuột chũi mà Vepley vừa đánh gục nhằm bảo đảm hang đã hoàn toàn sạch sẽ. Nằm chình ình giữa những cái xác chuột bình thường là một cá thể to lớn gấp rưỡi đồng loại—lớp da sần sùi của con <strong>Glowing Mole Rat</strong> này đang phát ra thứ <strong>ánh sáng xanh lục nhức mắt</strong> kỳ dị, mờ ảo như bị ngâm trong chất lỏng huỳnh quang."
+    },
+    {
+      "type": "prose",
+      "html": "Tò mò trước cấu trúc sinh học dị thường đó, Chỉ huy vô thức bước lên một bước định cúi xuống quan sát kỹ hơn—"
+    },
+    {
+      "type": "sfx",
+      "html": "TẠCH-TẠCH-TẠCH-TẠCH-TẠCH!!"
+    },
+    {
+      "type": "prose",
+      "html": "Ngay lập tức, chiếc <strong>máy đo Geiger</strong> tích hợp bên trong chiếc Pip-Boy trên cổ tay trái Chỉ huy gào rú lên từng tràng lách tách chát chúa, kim chỉ số phóng xạ trên màn hình xanh lục nhảy vọt lên mức báo động nguy hiểm!"
+    },
+    {
+      "type": "prose",
+      "html": "Không còn chút nào vẻ bực dọc hay đùa cợt vừa nãy, <strong>Colphne</strong> lập tức bật phắt sang chế độ quân y nghiêm túc tuyệt đối. Cô lao tới nắm chặt lấy vạt áo khoác sau lưng Chỉ huy, dùng hết lực kéo giật ngài lùi hẳn lại phía sau ba bước, ánh mắt sắc lạnh hiếm thấy:"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Đứng yên đó, Chỉ huy! Tuyệt đối không được lại gần cái xác đó thêm một centimet nào nữa!&quot; Giọng Colphne đanh lại, tay nhanh chóng kiểm tra chỉ số nhiễm xạ vừa nhảy trên màn hình Pip-Boy của ngài. &quot;Bọn em là T-Doll nên khung cơ khí có thể chịu được mức xạ này, nhưng cơ thể con người của ngài thì không! Hàm lượng <strong>phóng xạ hạt nhân</strong> phát ra từ cái xác con chuột phát sáng kia cực kỳ đậm đặc—chỉ cần đứng hít thở sát bên nó vài phút là tế bào tủy xương của ngài sẽ bị phá hủy nghiêm trọng đấy! Từ giờ hễ cái máy trên cổ tay ngài kêu lách tách là phải lùi ra ngay lập tức, nghe rõ chưa?!&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hiểu rồi, xin lỗi đã làm em giật mình, Colphne.&quot; Chỉ huy gật đầu nghiêm túc, chủ động đứng lùi hẳn ra rìa hang có chỉ số phóng xạ an toàn, còn cục bông Doro thì cũng ngoan ngoãn chạy lùi theo đứng sát ống quần ngài."
+    },
+    {
+      "type": "prose",
+      "html": "Trong khi Chỉ huy và Colphne đứng giữ khoảng cách, <strong>Groza, Krolik và Vepley</strong>—những cỗ máy miễn nhiễm hoàn toàn với phóng xạ sinh học—tiến sâu vào ngóc ngách cuối cùng của cái hang, nơi ánh sáng mờ ảo từ những cụm nấm phát sáng hắt lên đống thùng phuy sắt hoen gỉ mang ký hiệu cảnh báo chất thải phóng xạ vàng-đen."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Chỉ huy! Mọi người nhìn thấy gì ở đây này!&quot; Tiếng Groza vang lên đầy phấn khích giữa lòng hang ẩm ướt."
+    },
+    {
+      "type": "prose",
+      "html": "Nằm gọn gàng bên dưới một khung giá đỡ kim loại bị đổ sập ở góc cuối hang là hai vật thể phát ra thứ năng lượng mạnh mẽ đến mức cảm biến nhiệt của các T-Doll đều bắt được rõ mồn một: một <strong>lõi năng lượng hình trụ màu vàng còn nguyên vẹn (Fusion Core)</strong> tỏa ra ánh sáng mờ nhẹ từ khe chỉ báo năng lượng, nằm ngay cạnh <strong>một cụm lõi phát điện hạt nhân mini đã bị nứt lớp vỏ chì bảo vệ</strong>, đang rỉ ra từng vệt khói xạ mỏng nhưng bên trong vẫn còn chứa nguồn nhiệt hạch cực lớn."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Là nguồn năng lượng hạt nhân cô đặc!&quot; Đôi mắt Krolik sáng bừng lên tia hy vọng. &quot;Trông cấu tạo khớp nối của lõi hình trụ màu vàng này cực kỳ chuẩn mực, hệt như một viên pin hạt nhân di động công suất cao vậy!&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Để tụi tôi xử lý.&quot; Groza lập tức hành động cực kỳ chuyên nghiệp. Cô cùng Vepley tìm hai chiếc hộp sắt dày và tấm bạt chì cách ly nằm cạnh đống thùng phuy cũ, cẩn thận bọc kín cả <strong>cục Fusion Core nguyên vẹn</strong> lẫn <strong>cụm lõi phát điện mini bị rò rỉ phóng xạ</strong> vào hai gói cách ly riêng biệt, cột chặt dây rồi tự mình vác lên vai—cố ý giữ khoảng cách an toàn tối đa với Chỉ huy để chiếc máy đo Geiger trên tay ngài không còn kêu thêm một tiếng nào nữa."
+    },
+    {
+      "type": "prose",
+      "html": "Nhìn hai khối năng lượng hạt nhân quý giá nằm gọn trên vai hai nữ T-Doll, một luồng sinh khí mới lập tức tràn ngập trong tâm trí Chỉ huy. Chiếc lò phản ứng chính của tàu Elmo đang hấp hối ở mức mười hai phần trăm, và toàn bộ hy vọng duy trì máy chủ Đám Mây Thần Kinh lẫn khởi động lại hệ thống dò tìm <strong>Nemesis</strong> đều đang phụ thuộc vào nguồn điện."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Thay đổi kế hoạch một chút.&quot; Chỉ huy hạ quyết tâm dứt khoát khi cả đội tập hợp lại gần lối ra. &quot;Chúng ta sẽ <strong>tạm hoãn việc tiến vào thị trấn Concord lại một nhịp</strong>. Trước hết, đưa <strong>Vepley</strong> cùng cục <strong>Fusion Core</strong> và cụm lõi phát điện này quay ngược về đồi <strong>111</strong> ngay lập tức giao cho <strong>Mayling</strong> kiểm định. Nếu em ấy tích hợp được nguồn năng lượng này để cứu nguy cho lò phản ứng tàu Elmo, chúng ta mới có đủ hậu phương vững chắc và sóng liên lạc mạnh để xuống Concord tìm đoàn người sống sót lẫn quét tung tích các đồng đội còn lại.&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Nhất trí hoàn toàn, Chỉ huy!&quot; Groza gật đầu chắc nịch."
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Hoan hô!! Về thăm bé Mayling thôi mọi người ơi~!&quot; Vepley reo lên đầy hào hứng, một tay ôm chặt con gấu bông vừa tìm lại được, tay kia vác gọn kiện lõi năng lượng nặng hàng chục ký nhẹ tênh như bưng giỏ hoa quả. &quot;Mayling mà thấy Vepley mang quà xịn thế này về chắc sẽ hết khóc nhè ngay cho xem! À mà bé cục bông hồng này tên là <strong>Doro</strong> đúng không? Đi về tàu cùng chị Vepley nha, về đó chị hát tặng em một bài biểu diễn đặc biệt luôn!&quot;"
+    },
+    {
+      "type": "dialogue_p",
+      "html": "&quot;Dorororo~!!&quot; Cục bông hồng hớn hở chạy lon ton bốn chân bên cạnh gót giày của cô nàng thần tượng, tạo thành một cặp đôi ồn ào và lạc quan đến mức khiến Colphne đằng sau chỉ biết day nhẹ thái dương còn Krolik thì lắc đầu cười bất lực."
+    },
+    {
+      "type": "prose",
+      "html": "Từng người một lần lượt bước ra khỏi miệng hang Mole Rat tối tăm trở lại dưới ánh nắng chiều vàng vọt phía sau trạm xăng Red Rocket—mang theo người đồng đội đầu tiên vừa tìm lại được cùng tia hy vọng đầu tiên để cứu lấy trái tim đang thoi thóp của chiến xa Elmo đang chờ trên đỉnh đồi."
+    }
+  ]
+}

@@ -1,10 +1,11 @@
 /* ============================================================================
  * ELMO ARMORY — LIGHTWEIGHT OFFLINE PWA SERVICE WORKER (sw.js)
- * - Cache-First: CSS, Fonts (.woff/.woff2), Icons & lightweight WebP/PNG/JPG images
- * - Network-First: index.html, assets/data/*.js, and Story/LN JSON/JS files
+ * - Cache-First: CSS, Fonts (.woff/.woff2), Icons, lightweight images & lazy-loaded elmo_arcade.js
+ *   (KHÔNG precache assets/chibi_anim/ để nhẹ RAM & băng thông Safari iOS)
+ * - Network-First: index.html, assets/data/*.js (trừ elmo_arcade.js), and Story/LN JSON/JS files
  *   (always fetches latest updates when online; gracefully falls back to cache offline)
  * ============================================================================ */
-const CACHE_VER = "v3.8d";
+const CACHE_VER = "v3.9";
 const CACHE_NAME = `elmo-armory-${CACHE_VER}`;
 
 const PRECACHE_URLS = [
@@ -35,6 +36,8 @@ self.addEventListener("activate", (event) => {
 
 function isCacheFirstRequest(urlObj) {
     const p = urlObj.pathname.toLowerCase();
+    // Lazy-loaded Phòng Huấn Luyện Elmo (elmo_arcade.js) luôn Cache-First
+    if (/\/assets\/data\/elmo_arcade\.js$/.test(p)) return true;
     // CSS, Fonts, Icons & lightweight images
     if (/\.(?:css|woff2?|webp|png|jpe?g|gif|svg|ico)$/.test(p)) return true;
     return false;
@@ -43,6 +46,7 @@ function isCacheFirstRequest(urlObj) {
 function isNetworkFirstRequest(req, urlObj) {
     if (req.mode === "navigate") return true;
     const p = urlObj.pathname.toLowerCase();
+    if (/\/assets\/data\/elmo_arcade\.js$/.test(p)) return false;
     if (
         p.endsWith(".html") ||
         p.endsWith("/") ||

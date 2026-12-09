@@ -125,6 +125,7 @@
                     <button type="button" class="g-subtab-btn" data-gsub="prod">XƯỞNG CHẾ TẠO DOLL</button>
                     <button type="button" class="g-subtab-btn" data-gsub="dex">SỔ SƯU TẦM <span class="g-nav-pill" id="gDexBadge">0/576</span></button>
                     <button type="button" class="g-subtab-btn" data-gsub="squad">ĐỘI HÌNH <span class="g-nav-pill" id="gSquadBadge">0/4</span></button>
+                    <button type="button" class="g-arcade-nav-btn" id="gArcadeBtn" title="Mở Phòng Huấn Luyện Elmo — 4 Mini-Game chiến thuật (Lazy-Loaded)">🎯 Huấn Luyện</button>
                 </div>
 
                 <div class="g-topbar-right">
@@ -151,6 +152,7 @@
                         <strong id="gDummyCoreCount">0</strong>
                     </span>
 
+                    <button type="button" id="gOathHallBtn" class="g-btn g-oath-hall-btn" title="Mở Sảnh Thệ Ước &amp; Xuất Thẻ Căn Cước Chỉ Huy (.png)">💍 Sảnh Thệ Ước &amp; Thẻ Chỉ Huy <span class="g-nav-pill" id="gOathHallBadge">0</span></button>
                     <button type="button" id="gSaveCodeBtn" class="g-btn" title="Xuất / Nhập Save Code để đồng bộ tiến độ giữa PC và Điện thoại">💾 Save Code</button>
                     <button type="button" id="gTgmLockBtn" class="g-btn g-tgm-lock-btn tgm-cheat-only" title="Tắt God Mode (TGM) và ẩn lại toàn bộ nút Cheat">🛠️ TGM · 🔒 Khóa</button>
 
@@ -781,6 +783,36 @@
                 </div>
             </div>
             <div class="selector-scroll" id="squadPickerGrid"></div>
+        </div>
+    </div>
+
+    <!-- Modal Sảnh Thệ Ước & Thẻ Căn Cước Chỉ Huy MBV Elmo (.png) — V3.9 -->
+    <div id="oathHallModal" class="gacha-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="oathHallModalTitle">
+        <div class="oath-hall-dialog" id="oathHallDialog">
+            <div class="selector-head" style="border-bottom-color: rgba(244, 114, 182, 0.38);">
+                <div>
+                    <div style="font-family:var(--font-mono); font-size:11px; color:#f9a8d4; font-weight:700;">ELMO COVENANT SANCTUARY // COMMANDER CREDENTIAL V3.9</div>
+                    <h3 id="oathHallModalTitle" style="margin:2px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:19px; color:#fff;">💍 SẢNH THỆ ƯỚC &amp; THẺ CHỈ HUY MBV ELMO</h3>
+                </div>
+                <button type="button" class="icon-btn close-btn" id="closeOathHallBtn" title="Đóng (Esc)">&times;</button>
+            </div>
+            <div class="oath-hall-tabs" id="oathHallTabs" role="tablist">
+                <button type="button" class="oath-hall-tab-btn active" data-oath-tab="hall">💍 Phòng Kỷ Niệm Thệ Ước</button>
+                <button type="button" class="oath-hall-tab-btn" data-oath-tab="card">📸 Thẻ Căn Cước Chỉ Huy (.png)</button>
+            </div>
+            <div class="oath-hall-body" id="oathHallPane"></div>
+            <div class="oath-hall-body" id="oathCardPane" style="display:none;">
+                <div class="cmd-card-controls">
+                    <label for="cmdCardNameInput" style="font-family:var(--font-mono); font-size:11px; color:#7dd3fc; font-weight:700;">TÊN CHỈ HUY:</label>
+                    <input type="text" id="cmdCardNameInput" class="cmd-card-input" maxlength="32" placeholder="Chỉ Huy MBV Elmo">
+                    <button type="button" class="g-btn" id="btnRefreshCmdCard">🔄 Vẽ lại</button>
+                    <button type="button" class="g-btn accent" id="btnDownloadCmdCard">⬇️ Tải Ảnh Thẻ (.png)</button>
+                </div>
+                <div class="cmd-card-stage">
+                    <canvas id="cmdCardCanvas" width="1200" height="630"></canvas>
+                    <div id="cmdCardStatus" style="font-family:var(--font-mono); font-size:11px; color:#94a3b8;">1200×630px · 100% Ảnh Cục Bộ Chống Lỗi CORS (PC &amp; Safari iOS)</div>
+                </div>
+            </div>
         </div>
     </div>
 
