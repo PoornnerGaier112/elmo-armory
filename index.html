@@ -101,7 +101,7 @@
         </div>
 
         <div class="category-row" role="tablist" aria-label="Lọc theo 8 loại súng">
-            <button type="button" class="cat-btn active" data-category="all">Tất cả loại <span class="filter-count">375</span></button><button type="button" class="cat-btn" data-category="pistol" style="--cat-accent:#f59e0b"><span class="cat-dot"></span>Súng lục <span class="filter-count">72</span></button><button type="button" class="cat-btn" data-category="smg" style="--cat-accent:#38bdf8"><span class="cat-dot"></span>Tiểu liên / PDW <span class="filter-count">44</span></button><button type="button" class="cat-btn" data-category="shotgun" style="--cat-accent:#fb7185"><span class="cat-dot"></span>Shotgun <span class="filter-count">33</span></button><button type="button" class="cat-btn" data-category="rifle" style="--cat-accent:#34d399"><span class="cat-dot"></span>Súng trường <span class="filter-count">78</span></button><button type="button" class="cat-btn" data-category="sniper" style="--cat-accent:#a78bfa"><span class="cat-dot"></span>Bắn tỉa &amp; Bán tự động <span class="filter-count">52</span></button><button type="button" class="cat-btn" data-category="heavy" style="--cat-accent:#f97316"><span class="cat-dot"></span>Súng máy &amp; Hạng nặng <span class="filter-count">36</span></button><button type="button" class="cat-btn" data-category="energy" style="--cat-accent:#22d3ee"><span class="cat-dot"></span>Năng lượng &amp; Sci-Fi <span class="filter-count">14</span></button><button type="button" class="cat-btn" data-category="melee" style="--cat-accent:#ec4899"><span class="cat-dot"></span>⚔️ Cận Chiến <span class="filter-count">46</span></button>
+            <button type="button" class="cat-btn active" data-category="all">Tất cả loại <span class="filter-count">375</span></button><button type="button" class="cat-btn" data-category="pistol" style="--cat-accent:#f59e0b"><span class="cat-dot"></span>Súng lục <span class="filter-count">72</span></button><button type="button" class="cat-btn" data-category="smg" style="--cat-accent:#38bdf8"><span class="cat-dot"></span>Tiểu liên / PDW <span class="filter-count">44</span></button><button type="button" class="cat-btn" data-category="shotgun" style="--cat-accent:#fb7185"><span class="cat-dot"></span>Shotgun <span class="filter-count">33</span></button><button type="button" class="cat-btn" data-category="rifle" style="--cat-accent:#34d399"><span class="cat-dot"></span>Súng trường <span class="filter-count">67</span></button><button type="button" class="cat-btn" data-category="sniper" style="--cat-accent:#a78bfa"><span class="cat-dot"></span>Bắn tỉa &amp; Bán tự động <span class="filter-count">63</span></button><button type="button" class="cat-btn" data-category="heavy" style="--cat-accent:#f97316"><span class="cat-dot"></span>Súng máy &amp; Hạng nặng <span class="filter-count">36</span></button><button type="button" class="cat-btn" data-category="energy" style="--cat-accent:#22d3ee"><span class="cat-dot"></span>Năng lượng &amp; Sci-Fi <span class="filter-count">14</span></button><button type="button" class="cat-btn" data-category="melee" style="--cat-accent:#ec4899"><span class="cat-dot"></span>⚔️ Cận Chiến <span class="filter-count">46</span></button>
             <span class="result-meta" id="resultMeta" style="margin-left:auto;">Hiển thị 375 / 375</span>
         </div>
 
@@ -959,6 +959,11 @@
                     <button type="button" class="ln-map-mode-btn" data-map-ch="3">Ch.3</button>
                     <button type="button" class="ln-map-mode-btn" data-map-ch="4">Ch.4</button>
                 </div>
+                <div class="ln-map-btn-group" id="lnMapOriginGroup" aria-label="Điểm khởi nguồn xuyên không">
+                    <button type="button" class="ln-map-mode-btn ln-map-origin-card" id="lnMapOriginBtn" title="Xem điểm khởi nguồn cú xuyên không Vùng Đỏ ➔ Đồi Vault 111">
+                        🌀 Điểm Khởi Nguồn: Vùng Đỏ ➔ Đồi 111
+                    </button>
+                </div>
                 <div class="ln-map-btn-group" aria-label="Thu phóng bản đồ">
                     <button type="button" class="ln-map-mode-btn" id="lnMapZoomOutBtn" title="Thu nhỏ bản đồ">&minus;</button>
                     <span id="lnMapZoomVal" style="font-family:var(--font-mono); font-size:11px; color:#a7f3d0; min-width:38px; text-align:center;">100%</span>
@@ -968,9 +973,6 @@
             <div class="ln-map-body">
                 <div class="ln-real-map-col">
                     <div class="ln-real-map-frame" id="lnMapFrame">
-                        <button type="button" class="ln-map-origin-card" id="lnMapOriginBtn" title="Xem điểm khởi nguồn cú xuyên không Vùng Đỏ ➔ Đồi Vault 111">
-                            🌀 Điểm Khởi Nguồn: Vùng Đỏ ➔ Đồi 111
-                        </button>
                         <div class="ln-real-map-viewport" id="lnMapViewport">
                             <div class="ln-real-map-stage mode-pipboy" id="lnMapStage"></div>
                         </div>

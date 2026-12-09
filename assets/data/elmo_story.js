@@ -1834,8 +1834,37 @@
     const LN_TGM_KEY = "elmo_ln_tgm_v1";
     const LN_SCENE_BGM_KEY = "elmo_ln_scene_bgm_v1";
     const LN_MAP_MODE_KEY = "elmo_ln_map_mode_v1";
-    const LN_MAP_COORDS_KEY = "elmo_ln_map_coords_v1";
+    const LN_MAP_COORDS_KEY = "elmo_ln_map_coords_v37";
     const LN_SORT_KEY = "elmo_ln_sort_v1";
+
+    // Bảng manifest 19 địa danh chuẩn hóa V3.7a (nạp trực tiếp từ tools/v37a_map_manifest.json)
+    const V37A_MAP_MANIFEST = {"vault111_hill":{"id":"vault111_hill","order":1,"name":"Đồi Vault 111","x":20.5,"y":16.0,"icon_type":"vault","thumb":"assets/ln/map_thumbs/01_vault111_hill.webp","labelPos":"left"},"sanctuary_hills":{"id":"sanctuary_hills","order":2,"name":"Sanctuary Hills","x":30.5,"y":20.0,"icon_type":"settlement","thumb":"assets/ln/map_thumbs/02_sanctuary_hills.webp","labelPos":"right"},"red_rocket":{"id":"red_rocket","order":3,"name":"Red Rocket","x":36.8,"y":29.5,"icon_type":"filling_station","thumb":"assets/ln/map_thumbs/03_red_rocket.webp","labelPos":"left"},"concord":{"id":"concord","order":4,"name":"Concord","x":45.5,"y":40.0,"icon_type":"city","thumb":"assets/ln/map_thumbs/04_concord.webp","labelPos":"right"},"robotics_disposal":{"id":"robotics_disposal","order":5,"name":"Robotics Disposal Ground","x":52.0,"y":10.0,"icon_type":"junkyard","thumb":"assets/ln/map_thumbs/05_robotics_disposal.webp","labelPos":"top"},"usaf_olivia":{"id":"usaf_olivia","order":6,"name":"USAF Olivia","x":60.5,"y":16.5,"icon_type":"satellite","thumb":"assets/ln/map_thumbs/06_usaf_olivia.webp","labelPos":"right"},"abernathy_farm":{"id":"abernathy_farm","order":7,"name":"Abernathy Farm","x":33.0,"y":44.5,"icon_type":"farm","thumb":"assets/ln/map_thumbs/07_abernathy_farm.webp","labelPos":"left"},"drumlin_diner":{"id":"drumlin_diner","order":8,"name":"Drumlin Diner","x":52.5,"y":57.5,"icon_type":"diner","thumb":"assets/ln/map_thumbs/08_drumlin_diner.webp","labelPos":"left"},"starlight_drivein":{"id":"starlight_drivein","order":9,"name":"Starlight Drive-In","x":61.0,"y":56.5,"icon_type":"drive_in","thumb":"assets/ln/map_thumbs/09_starlight_drivein.webp","labelPos":"top"},"lexington_corvega":{"id":"lexington_corvega","order":10,"name":"Lexington & Corvega","x":65.5,"y":74.0,"icon_type":"factory","thumb":"assets/ln/map_thumbs/10_lexington_corvega.webp","labelPos":"left"},"covenant":{"id":"covenant","order":11,"name":"Covenant & The Compound","x":82.5,"y":64.0,"icon_type":"settlement","thumb":"assets/ln/map_thumbs/11_covenant.webp","labelPos":"top"},"bunker_hill":{"id":"bunker_hill","order":12,"name":"Bunker Hill","x":91.5,"y":94.5,"icon_type":"monument","thumb":"assets/ln/map_thumbs/12_bunker_hill.webp","labelPos":"left"},"cambridge_pd":{"id":"cambridge_pd","order":13,"name":"Cambridge & College Square","x":75.5,"y":93.5,"icon_type":"police","thumb":"assets/ln/map_thumbs/13_cambridge_pd.webp","labelPos":"left"},"graygarden":{"id":"graygarden","order":14,"name":"Nhà Kính Graygarden","x":55.5,"y":88.5,"icon_type":"farm","thumb":"assets/ln/map_thumbs/14_graygarden.webp","labelPos":"top"},"arcjet_systems":{"id":"arcjet_systems","order":15,"name":"ArcJet Systems","x":41.5,"y":83.0,"icon_type":"office","thumb":"assets/ln/map_thumbs/15_arcjet_systems.webp","labelPos":"left"},"weston_water":{"id":"weston_water","order":16,"name":"Nhà Máy Nước Weston","x":44.5,"y":93.5,"icon_type":"factory","thumb":"assets/ln/map_thumbs/16_weston_water.webp","labelPos":"left"},"covenant_mine_bridge":{"id":"covenant_mine_bridge","order":17,"name":"Tucker Memorial Bridge (Cầu Mìn Nam Covenant)","x":89.5,"y":82.0,"icon_type":"bridge","thumb":"assets/ln/map_thumbs/17_tucker_bridge.webp","labelPos":"top"},"wattz_electronics":{"id":"wattz_electronics","order":18,"name":"Tòa Nhà Điện Tử Wattz","x":86.0,"y":88.0,"icon_type":"office","thumb":"assets/ln/wattz_dossier/wattz_06_showroom_hero.webp","labelPos":"left"},"t51_checkpoint":{"id":"t51_checkpoint","order":19,"name":"Chốt Quân Sự T-51","x":81.5,"y":79.5,"icon_type":"military","thumb":"assets/ln/map_thumbs/19_t51_checkpoint.webp","labelPos":"left"}};
+
+    // Bộ biểu tượng Pip-Boy Fallout 4 chuẩn theo từng icon_type (đơn sắc currentColor, sắc nét ở cả chế độ Pip-Boy & Màu Gốc)
+    const PIPBOY_SVG_ICONS = {
+        vault: `<path fill="currentColor" fill-rule="evenodd" d="M10.4 2.2h3.2l.5 2.1c.6.2 1.2.4 1.7.8l1.9-1.1 2.3 2.3-1.1 1.9c.3.5.6 1.1.8 1.7l2.1.5v3.2l-2.1.5c-.2.6-.4 1.2-.8 1.7l1.1 1.9-2.3 2.3-1.9-1.1c-.5.3-1.1.6-1.7.8l-.5 2.1h-3.2l-.5-2.1c-.6-.2-1.2-.4-1.7-.8l-1.9 1.1-2.3-2.3 1.1-1.9c-.3-.5-.6-1.1-.8-1.7l-2.1-.5v-3.2l2.1-.5c.2-.6.4-1.2.8-1.7L4 6.3 6.3 4l1.9 1.1c.5-.3 1.1-.6 1.7-.8l.5-2.1zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 2.3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4z"/>`,
+        settlement: `<path fill="currentColor" d="M12 3.2 6.8 7.6v2.1l-3.6 2.8v7.3h5.1v-3.2h2.2v3.2h3v-3.2h2.2v3.2h5.1v-7.3l-3.6-2.8V7.6L12 3.2zm0 2.7 3.1 2.6v1.4H8.9V8.5L12 5.9zm-5.4 7.7h1.8v1.8H6.6v-1.8zm4.5-1.2h1.8v1.8h-1.8v-1.8zm4.5 1.2h1.8v1.8h-1.8v-1.8z"/>`,
+        filling_station: `<path fill="currentColor" d="M19.8 3.2c-3.8.3-7.2 2-9.6 4.7L6.7 8.4l-2.9 3 3.3 1.2 4.3 4.3 1.2 3.3 3-2.9.5-3.5c2.7-2.4 4.4-5.8 4.7-9.6l-.1-1-.9-.1zm-4.1 6.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zM5.6 15.6c-1.4 1.1-2 2.8-2.2 4.9 2.1-.2 3.8-.8 4.9-2.2l-2.7-2.7z"/>`,
+        city: `<path fill="currentColor" d="M12 3 2.8 8.4V10h18.4V8.4L12 3zm-7.4 8.4v6.8h2.2v-6.8H4.6zm4.1 0v6.8h2.2v-6.8H8.7zm4.4 0v6.8h2.2v-6.8h-2.2zm4.1 0v6.8h2.2v-6.8h-2.2zM2.5 19.4V21h19v-1.6h-19z"/>`,
+        junkyard: `<path fill="currentColor" d="M6.5 4.2 5 6.8H3.4v2.7h1.4a1.4 1.4 0 0 0 2.7 0h9a1.4 1.4 0 0 0 2.7 0h1.4V6.8H19l-1.5-2.6h-11zm1.3 1.4h8.4l.7 1.2H7.1l.7-1.2zM4.8 11.4l-1.3 2.4H2.4v2.6h1.3a1.4 1.4 0 0 0 2.6 0h11.4a1.4 1.4 0 0 0 2.6 0h1.3v-2.6h-1.1l-1.3-2.4H4.8zm-1.4 7.4V21h17.2v-2.2H3.4z"/>`,
+        satellite: `<path fill="currentColor" d="M16.6 3.1a7.4 7.4 0 0 0-8.9 10.6l9.9-9.9c-.3-.3-.6-.5-1-.7zm2.2 2.1-9.9 9.9a7.4 7.4 0 0 0 9.9-9.9zM17.3 7.8l2.5-2.5 1.1 1.1-2.5 2.5-1.1-1.1zM10.5 16.7 7 21h2.4l2.2-2.7 2.2 2.7h2.4l-3.5-4.3h-2.2z"/>`,
+        farm: `<path fill="currentColor" d="M12 3.4 3.5 8.5v7.2h5.2v-4.2h6.6v4.2h5.2V8.5L12 3.4zm-2 4.3h4v2h-4v-2zM2.5 17.4v1.4h19v-1.4h-19zm2 2.4v1.4h15v-1.4h-15z"/>`,
+        diner: `<path fill="currentColor" d="M4 5.2h16v2.2H4V5.2zm-1.4 3.4h18.8l-.9 3.2c-.3 1-1.1 1.6-2.1 1.6-.9 0-1.6-.5-2-1.2-.4.7-1.1 1.2-2 1.2s-1.6-.5-2-1.2c-.4.7-1.1 1.2-2 1.2s-1.6-.5-2-1.2c-.4.7-1.1 1.2-2 1.2-1 0-1.8-.6-2.1-1.6l-.7-3.2zM4.6 14.6h14.8v4.6h1.4V21H3.2v-1.8h1.4v-4.6zm3.2 1.8v2.8h3.2v-2.8H7.8zm5.2 0v2.8h3.2v-2.8H13z"/>`,
+        drive_in: `<path fill="currentColor" d="M3.2 3.6h17.6v7.6H3.2V3.6zm1.8 1.8v4h14v-4H5zM7 13.6l-1.6 2.6H3.8v3.2h1.6v1.2h2.2v-1.2h8.8v1.2h2.2v-1.2h1.6v-3.2h-1.6L17 13.6H7zm1 1.6h8l.9 1.4H7.1l.9-1.4z"/>`,
+        factory: `<path fill="currentColor" d="M16.4 3h2.8v8.4h1.6V21H3.2v-9.6l4.6-3v3l4.6-3v3l4-2.6V3zM6.4 14.6v2.2h2.4v-2.2H6.4zm4.4 0v2.2h2.4v-2.2h-2.4zm4.4 0v2.2h2.4v-2.2h-2.4z"/>`,
+        monument: `<path fill="currentColor" d="M12 2.2 9.4 6.1 8.3 18.2H6.4V21h11.2v-2.8h-1.9L14.6 6.1 12 2.2zm0 3.2 1 1.5h-2l1-1.5z"/>`,
+        police: `<path fill="currentColor" d="M12 2.4 4.2 5.2v5.9c0 5 3.3 9.3 7.8 10.7 4.5-1.4 7.8-5.7 7.8-10.7V5.2L12 2.4zm0 4.3 1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4L12 6.7z"/>`,
+        office: `<path fill="currentColor" d="M4.6 3h14.8v16.4H21V21H3v-1.6h1.6V3zm2.6 2.4v2.1h2.4V5.4H7.2zm3.6 0v2.1h2.4V5.4h-2.4zm3.6 0v2.1h2.4V5.4h-2.4zm-7.2 3.7v2.1h2.4V9.1H7.2zm3.6 0v2.1h2.4V9.1h-2.4zm3.6 0v2.1h2.4V9.1h-2.4zm-7.2 3.7v2.1h2.4v-2.1H7.2zm3.6 0v2.1h2.4v-2.1h-2.4zm3.6 0v2.1h2.4v-2.1h-2.4zm-4.2 3.7v2.9h3.6v-2.9h-3.6z"/>`,
+        bridge: `<path fill="currentColor" d="M2.4 7.8h19.2v2.4H20v6.2h-2.4v-2.1c-.9-2.2-3.1-3.6-5.6-3.6s-4.7 1.4-5.6 3.6v2.1H4v-6.2H2.4V7.8zm3.2-2.4h2.2v2H5.6v-2zm10.6 0h2.2v2h-2.2v-2zM2.5 18.2c1.4 0 2.1.8 3.2.8s1.8-.8 3.2-.8 2.1.8 3.1.8 1.8-.8 3.1-.8 2.1.8 3.2.8 1.8-.8 3.2-.8V20c-1.4 0-2.1.8-3.2.8s-1.8-.8-3.2-.8-2.1.8-3.1.8-1.8-.8-3.1-.8-2.1.8-3.2.8-1.8-.8-3.2-.8v-1.8z"/>`,
+        military: `<path fill="currentColor" d="M12 2.4 4.4 5.4v5.7c0 4.9 3.2 9.1 7.6 10.6 4.4-1.5 7.6-5.7 7.6-10.6V5.4L12 2.4zm0 2.2 5.4 2.1v4.4c0 3.7-2.3 7-5.4 8.3-3.1-1.3-5.4-4.6-5.4-8.3V6.7L12 4.6zm0 2.2-1.2 2.5-2.8.4 2 2-.5 2.8 2.5-1.3 2.5 1.3-.5-2.8 2-2-2.8-.4L12 6.8z"/>`,
+        alert: `<path fill="currentColor" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm0 1.8a7.7 7.7 0 1 1 0 15.4 7.7 7.7 0 0 1 0-15.4zm-3.2 2.1a6.4 6.4 0 0 0-3.2 5.5h3.7a2.7 2.7 0 0 1 1.4-2.3L8.8 6.4zm6.4 0-1.9 3.2a2.7 2.7 0 0 1 1.4 2.3h3.7a6.4 6.4 0 0 0-3.2-5.5zM12 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-1.4 4-1.9 3.2a6.4 6.4 0 0 0 6.6 0l-1.9-3.2a2.7 2.7 0 0 1-2.8 0z"/>`,
+    };
+
+    function renderPipboyMapIcon(iconType, cls) {
+        const key = String(iconType || "").toLowerCase();
+        const body = PIPBOY_SVG_ICONS[key] || PIPBOY_SVG_ICONS.office;
+        return `<svg class="${cls || "ln-pip-icon"}" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
+    }
     const FONT_KEY = "elmo_story_fontsize_v1";
     let lnSortMode = "asc"; // "asc" (Ch.0 -> Ch.4) | "desc" (Chương mới nhất lên đầu)
     try {
@@ -1991,8 +2020,31 @@
 
     function applySavedMapCoords(idx) {
         if (!idx || !Array.isArray(idx.map_nodes)) return;
+        // 1. Nạp chuẩn hóa 19 địa danh từ manifest V3.7a (tên, tọa độ, icon_type, thumb, labelPos)
+        idx.map_nodes.forEach((n) => {
+            const m = V37A_MAP_MANIFEST && V37A_MAP_MANIFEST[n.id];
+            if (m) {
+                if (m.name) n.name = m.name;
+                if (typeof m.x === "number") n.xp = m.x;
+                if (typeof m.y === "number") n.yp = m.y;
+                if (m.icon_type) {
+                    n.icon_type = m.icon_type;
+                    n.icon_exists = true;
+                }
+                if (m.thumb) {
+                    n.thumb = m.thumb;
+                    n.image = m.thumb;
+                    n.image_exists = true;
+                }
+                if (m.labelPos) {
+                    n.labelPos = m.labelPos;
+                    n.label_pos = m.labelPos;
+                }
+            }
+        });
         defaultMapCoords = {};
         idx.map_nodes.forEach((n) => { defaultMapCoords[n.id] = { xp: n.xp, yp: n.yp }; });
+        // 2. Chỉ áp dụng tọa độ kéo-thả thủ công từ phiên bản v3.7 trở đi (bỏ qua key v1 cũ bị lệch)
         try {
             const saved = JSON.parse(localStorage.getItem(LN_MAP_COORDS_KEY) || "null");
             if (saved && typeof saved === "object") {
@@ -3109,19 +3161,28 @@
             const isSel = n.id === selectedMapNodeId;
             const isUnl = isMapNodeUnlocked(n);
             const isDim = mapChapFilter !== "all" && !routeSet.has(n.id);
-            const lpos = n.label_pos || (n.yp > 72 ? "top" : "bottom");
+            const lpos = n.labelPos || n.label_pos || (n.yp > 72 ? "top" : "bottom");
+            const edgeCls = (lpos === "top" || lpos === "bottom")
+                ? (n.xp >= 78 ? "lpos-edge-right" : (n.xp <= 16 ? "lpos-edge-left" : ""))
+                : "";
             const icHtml = !isUnl
                 ? `<span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#94a3b8;">🔒</span>`
-                : ((n.icon_exists && n.icon)
-                    ? `<img src="${esc(n.icon)}" alt="${esc(n.name)}" loading="lazy" decoding="async">`
-                    : `<span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#34d399;">${n.order}</span>`);
-            const pinLbl = isUnl ? n.name : "[Vùng chưa tới]";
+                : (n.icon_type
+                    ? renderPipboyMapIcon(n.icon_type, "ln-pip-icon")
+                    : ((n.icon_exists && n.icon)
+                        ? `<img src="${esc(n.icon)}" alt="${esc(n.name)}" loading="lazy" decoding="async">`
+                        : `<span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#34d399;">${n.order}</span>`));
+            // Rút gọn chú thích trong ngoặc đơn trên ghim nhỏ cho thoáng, giữ tên đầy đủ trong tooltip & khung chi tiết
+            const pinLbl = isUnl
+                ? String(n.name || "").replace(/\s*\([^)]*\)\s*$/, "").trim()
+                : "[Vùng chưa tới]";
             const pinTip = isUnl
                 ? `${n.order}. ${n.name} (${n.xp}%, ${n.yp}%)`
                 : `Mốc #${n.order} — Chưa khám phá (đọc Chính Truyện để mở sáng)`;
             return `
-                <button type="button" class="ln-map-pin ${isSel ? "selected" : ""} ${isDim ? "dimmed" : ""} ${isUnl ? "" : "is-locked-node"} lpos-${esc(lpos)}"
+                <button type="button" class="ln-map-pin ${isSel ? "selected" : ""} ${isDim ? "dimmed" : ""} ${isUnl ? "" : "is-locked-node"} lpos-${esc(lpos)} ${edgeCls}"
                         data-map-node="${esc(n.id)}"
+                        data-label-pos="${esc(lpos)}"
                         style="left:${n.xp}%; top:${n.yp}%;"
                         title="${esc(pinTip)}">
                     ${isSel && isUnl ? `<span class="ln-pin-radar"></span>` : ""}
@@ -3196,15 +3257,19 @@
             `;
         }).join("");
 
-        const detIcon = (activeNode.icon_exists && activeNode.icon)
-            ? `<img class="ln-map-detail-icon" src="${esc(activeNode.icon)}" alt="" style="filter:${mapVisualMode === "pipboy" ? "brightness(0) saturate(100%) invert(78%) sepia(44%) saturate(560%) hue-rotate(92deg)" : "brightness(0) saturate(100%) invert(86%) sepia(38%) saturate(750%) hue-rotate(350deg)"}" decoding="async">`
-            : "📍";
+        const detIconType = activeNode.icon_type || (activeNode.id === "red_zone" ? "alert" : "");
+        const detIcon = detIconType
+            ? renderPipboyMapIcon(detIconType, "ln-map-detail-icon-svg")
+            : ((activeNode.icon_exists && activeNode.icon)
+                ? `<img class="ln-map-detail-icon" src="${esc(activeNode.icon)}" alt="" style="filter:${mapVisualMode === "pipboy" ? "brightness(0) saturate(100%) invert(78%) sepia(44%) saturate(560%) hue-rotate(92deg)" : "brightness(0) saturate(100%) invert(86%) sepia(38%) saturate(750%) hue-rotate(350deg)"}" decoding="async">`
+                : "📍");
 
         const orderTag = activeNode.order === 0
             ? `KHỞI NGUỒN // ${activeNode.tag}`
             : `MỐC #${String(activeNode.order).padStart(2, "0")} // ${activeNode.tag}`;
-        const photoHtml = (activeNode.image_exists && activeNode.image)
-            ? `<div class="ln-map-detail-photo"><img src="${esc(activeNode.image)}" alt="${esc(activeNode.name)}" loading="lazy" decoding="async"></div>`
+        const detailImgSrc = activeNode.thumb || activeNode.image || "";
+        const photoHtml = detailImgSrc
+            ? `<div class="ln-map-detail-photo"><img src="${esc(detailImgSrc)}" alt="${esc(activeNode.name)}" loading="lazy" decoding="async"></div>`
             : "";
 
         lnMapDetail.innerHTML = `
