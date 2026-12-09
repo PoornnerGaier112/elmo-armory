@@ -2039,7 +2039,7 @@
     let core5ClaimMode = "cores_doll";
 
     // === TÍNH XOAY TUA TUẦN (THEO TẬP + BÙ TRỪ TỰ ĐỘNG) & TGM CUSTOM BANNER ===
-    const EP_ROT_EPOCH_UTC_MS = Date.UTC(2026, 10, 30); // Thứ Hai 30/11/2026 -> Tuần 0 = Mùa Loreley (Tập 40)
+    const EP_ROT_EPOCH_UTC_MS = Date.UTC(2026, 11, 7); // Thứ Hai 07/12/2026 -> Tuần 0 = Mùa 6 · Tập 43 (Café Zucchero)
     function getAutoEpisodeBaseWeek() {
         const diffMs = Date.now() - EP_ROT_EPOCH_UTC_MS;
         if (!Number.isFinite(diffMs) || diffMs < 0) return 0;
@@ -2050,10 +2050,10 @@
             const cfgD = SEASON_BANNERS.season5_doll || {};
             const cfgW = SEASON_BANNERS.season5_weapon || {};
             return {
-                weekIndex: 0, epId: "ep_40", tag: "Mùa Loreley · Tập 40",
-                title: "Mùa Loreley — DSR-50", isLoreleySeason: true, isOverflowSlot: false,
-                dolls5: cfgD.dolls5 || ["gfl2_loreley"], dolls4: cfgD.dolls4 || [],
-                weapons5: cfgW.weapons5 || [315], weapons4: cfgW.weapons4 || [],
+                weekIndex: 0, epId: "ep_43", tag: "Mùa 6 · Tập 43: Café Zucchero & Tam Chị Em G36",
+                title: "Mùa 6 · Tập 43 — Café Zucchero", isSeason6Current: true, isLoreleySeason: false, isOverflowSlot: false,
+                dolls5: cfgD.dolls5 || ["gfl2_yoohee", "gfl2_cecilia"], dolls4: cfgD.dolls4 || ["gfl1_m1014", "gfl1_mg3"],
+                weapons5: cfgW.weapons5 || [376, 380, 377], weapons4: cfgW.weapons4 || [378, 379, 381],
                 rebalancedDolls: 0, rebalancedWeapons: 0,
             };
         }
@@ -2707,7 +2707,8 @@
                     sub = `[CUSTOM TGM] ${cn.join(" + ")}`;
                 } else {
                     const lead = (epRot.dolls5 || []).map((id) => dollById[id]?.name).filter(Boolean).slice(0, 2);
-                    sub = `${epRot.isLoreleySeason ? "🍷 " : ""}${lead.join(" + ") || "Loreley"} · ${epRot.tag}`;
+                    const iconPfx = epRot.isSeason6Current ? "☕ " : (epRot.isLoreleySeason ? "🍷 " : "");
+                    sub = `${iconPfx}${lead.join(" + ") || "Yoohee"} · ${epRot.tag}`;
                 }
             } else if (b.kind === "season_weapon") {
                 if (hasCustomWeap) {
@@ -2754,14 +2755,14 @@
         if (!gSeasonJumpSelect) return;
         const epOpts = EPISODE_ROTATIONS.map((ep, idx) => {
             const leadD = dollById[(ep.dolls5 || [])[0]]?.name || "";
-            const badge = ep.isLoreleySeason ? "★" : (ep.isOverflowSlot ? "♻" : "•");
+            const badge = ep.isSeason6Current ? "★" : (ep.isLoreleySeason ? "🍷" : (ep.isOverflowSlot ? "♻" : "•"));
             return `<option value="ep:${idx}">${badge} W${idx + 1} · ${esc(ep.tag)}${leadD ? ` (${esc(leadD)})` : ""}</option>`;
         }).join("");
         const rotOpts = ROTATIONS.map((r, idx) =>
             `<option value="rot:${idx}">${idx === 0 ? "★ Global 2nd Anni (W0)" : `G${idx} · ${esc(r.label.replace(/^TUẦN XOAY TUA · /, ""))}`}</option>`
         ).join("");
         gSeasonJumpSelect.innerHTML = `
-            <optgroup label="🗓️ Xoay Tua Theo Tập (${EPISODE_ROTATIONS.length} Tuần · Mùa Loreley)">
+            <optgroup label="🗓️ Xoay Tua Theo Tập (${EPISODE_ROTATIONS.length} Tuần · Mùa 6: Tập 42–44)">
                 ${epOpts}
             </optgroup>
             <optgroup label="📅 Đợt Xoay Tua Global (Targeted)">
@@ -4434,13 +4435,13 @@
                                 <img class="doll-chibi-img ${chibiModalCls}" id="dollModalChibiImg" src="${esc(chibiUrl)}" ${chibiAnimIdle ? `data-chibi-auto="1" data-static-src="${esc(chibiStaticUrl)}" data-anim-src="${esc(chibiAnimIdle)}" data-victory-src="${esc(chibiAnimVictory)}" data-had-idle="${(!isDorothyForm && d.chibi_portrait_mode) ? "0" : "1"}"` : ""} alt="${esc(isDorothyForm ? "Dorothy Chibi" : d.name + " Chibi")}" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${esc(d.portrait_url || d.full_image_url || "")}';this.classList.remove('is-webp-anim');this.classList.add('portrait-mode');">
                             </div>
                             <div class="doll-chibi-hint">${isDorothyForm ? "✨ Chạm Dorothy" : (greetVoice ? "🔊 Chạm Chibi" : "✨ Chạm Chibi")}</div>
-                            <div class="doll-chibi-bubble" id="dollModalChibiBubble">
+                            <div class="doll-chibi-bubble ${greetVi ? "open" : ""}" id="dollModalChibiBubble">
                                 <button type="button" class="g-lang-toggle chibi-lang-corner" id="dollChibiLangToggle" data-lang="vi" title="Đổi phụ đề Tiếng Việt / Tiếng Anh">[VI/EN]</button>
                                 <span id="dollChibiBubbleText">"${esc(greetVi)}"</span>
                             </div>
                         </div>
                     </div>
-                    <div style="display:flex; flex-direction:column; gap:11px;">
+                    <div class="doll-right-col">
                         <div class="modal-meta-strip">
                             <span class="meta-chip"><strong>Hạng:</strong> ${isDorothyForm ? "★★★★★ PILGRIM" : starsText(d.rarity)}</span>
                             <span class="meta-chip"><strong>Lớp:</strong> ${isDorothyForm ? "AR · Burst I" : esc(d.wclass)}</span>

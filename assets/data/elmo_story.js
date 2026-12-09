@@ -580,12 +580,12 @@
     const pendingEpisodeResolvers = {};
     const pendingIndexResolvers = [];
     const STORY_SORT_KEY = "elmo_story_sort_v1";
-    let storySortMode = "newest"; // Mặc định Mới nhất -> Tập 42 Mùa 6 lên ngay đầu!
+    let storySortMode = "newest"; // Mặc định Mới nhất -> Mùa 6 (Tập 44 mới nhất) lên ngay đầu!
     try {
         const sv = localStorage.getItem(STORY_SORT_KEY);
         if (sv === "oldest" || sv === "newest") storySortMode = sv;
     } catch (_) {}
-    let activeSeason = 0; // Mặc định xem Tất cả để Tập 42 Mùa 6 hiện ngay đầu danh sách
+    let activeSeason = 0; // Mặc định xem Tất cả để Mùa 6 (Tập 44 mới nhất) hiện ngay đầu danh sách
     let filterCastKey = "";
     let searchQuery = "";
     let activeEpisodeId = "";
@@ -597,7 +597,7 @@
         if (!storySortToggleBtn) return;
         storySortToggleBtn.textContent = storySortMode === "newest" ? "↓ Mới nhất" : "↑ Cũ nhất";
         storySortToggleBtn.title = storySortMode === "newest"
-            ? "Đang xếp Tập mới nhất lên đầu (Tập 42 Mùa 6 đầu bảng) — bấm để đổi sang Cũ nhất"
+            ? "Đang xếp Tập mới nhất lên đầu (Mùa 6 · Tập 44 đầu bảng) — bấm để đổi sang Cũ nhất"
             : "Đang xếp từ Tập 1 ➔ Tập mới nhất — bấm để đưa Tập mới nhất lên đầu";
     }
     syncStorySortBtn();
@@ -1850,16 +1850,17 @@
     const LN_TGM_KEY = "elmo_ln_tgm_v1";
     const LN_SCENE_BGM_KEY = "elmo_ln_scene_bgm_v1";
     const LN_MAP_MODE_KEY = "elmo_ln_map_mode_v1";
-    const LN_MAP_COORDS_KEY = "elmo_ln_map_coords_v37b";
+    const LN_MAP_COORDS_KEY = "elmo_ln_map_coords_v37c";
     const LN_SORT_KEY = "elmo_ln_sort_v1";
 
-    // Bảng manifest 29 địa danh chuẩn hóa V3.7b (19 mốc V3.7a + 10 mốc EX-1/2/3 V3.7b)
-    const V37A_MAP_MANIFEST = {"vault111_hill":{"id":"vault111_hill","order":1,"name":"Đồi Vault 111","x":20.5,"y":16.0,"icon_type":"vault","thumb":"assets/ln/map_thumbs/01_vault111_hill.webp","labelPos":"left","is_ex_node":false,"branch":""},"sanctuary_hills":{"id":"sanctuary_hills","order":2,"name":"Sanctuary Hills","x":30.5,"y":20.0,"icon_type":"settlement","thumb":"assets/ln/map_thumbs/02_sanctuary_hills.webp","labelPos":"right","is_ex_node":false,"branch":""},"red_rocket":{"id":"red_rocket","order":3,"name":"Red Rocket","x":36.8,"y":29.5,"icon_type":"filling_station","thumb":"assets/ln/map_thumbs/03_red_rocket.webp","labelPos":"left","is_ex_node":false,"branch":""},"concord":{"id":"concord","order":4,"name":"Concord","x":45.5,"y":40.0,"icon_type":"city","thumb":"assets/ln/map_thumbs/04_concord.webp","labelPos":"right","is_ex_node":false,"branch":""},"robotics_disposal":{"id":"robotics_disposal","order":5,"name":"Robotics Disposal Ground","x":52.0,"y":10.0,"icon_type":"junkyard","thumb":"assets/ln/map_thumbs/05_robotics_disposal.webp","labelPos":"top","is_ex_node":false,"branch":""},"usaf_olivia":{"id":"usaf_olivia","order":6,"name":"USAF Olivia","x":60.5,"y":16.5,"icon_type":"satellite","thumb":"assets/ln/map_thumbs/06_usaf_olivia.webp","labelPos":"right","is_ex_node":false,"branch":""},"abernathy_farm":{"id":"abernathy_farm","order":7,"name":"Abernathy Farm","x":33.0,"y":44.5,"icon_type":"farm","thumb":"assets/ln/map_thumbs/07_abernathy_farm.webp","labelPos":"left","is_ex_node":false,"branch":""},"drumlin_diner":{"id":"drumlin_diner","order":8,"name":"Drumlin Diner","x":52.5,"y":57.5,"icon_type":"diner","thumb":"assets/ln/map_thumbs/08_drumlin_diner.webp","labelPos":"left","is_ex_node":false,"branch":""},"starlight_drivein":{"id":"starlight_drivein","order":9,"name":"Starlight Drive-In","x":61.0,"y":56.5,"icon_type":"drive_in","thumb":"assets/ln/map_thumbs/09_starlight_drivein.webp","labelPos":"top","is_ex_node":false,"branch":""},"lexington_corvega":{"id":"lexington_corvega","order":10,"name":"Lexington & Corvega","x":65.5,"y":74.0,"icon_type":"factory","thumb":"assets/ln/map_thumbs/10_lexington_corvega.webp","labelPos":"left","is_ex_node":false,"branch":""},"covenant":{"id":"covenant","order":11,"name":"Covenant & The Compound","x":82.5,"y":64.0,"icon_type":"settlement","thumb":"assets/ln/map_thumbs/11_covenant.webp","labelPos":"top","is_ex_node":false,"branch":""},"bunker_hill":{"id":"bunker_hill","order":12,"name":"Bunker Hill","x":91.5,"y":94.5,"icon_type":"monument","thumb":"assets/ln/map_thumbs/12_bunker_hill.webp","labelPos":"left","is_ex_node":false,"branch":""},"cambridge_pd":{"id":"cambridge_pd","order":13,"name":"Cambridge & College Square","x":75.5,"y":93.5,"icon_type":"police","thumb":"assets/ln/map_thumbs/13_cambridge_pd.webp","labelPos":"left","is_ex_node":false,"branch":""},"graygarden":{"id":"graygarden","order":14,"name":"Nhà Kính Graygarden","x":55.5,"y":88.5,"icon_type":"farm","thumb":"assets/ln/map_thumbs/14_graygarden.webp","labelPos":"top","is_ex_node":false,"branch":""},"arcjet_systems":{"id":"arcjet_systems","order":15,"name":"ArcJet Systems","x":41.5,"y":83.0,"icon_type":"office","thumb":"assets/ln/map_thumbs/15_arcjet_systems.webp","labelPos":"left","is_ex_node":false,"branch":""},"weston_water":{"id":"weston_water","order":16,"name":"Nhà Máy Nước Weston","x":44.5,"y":93.5,"icon_type":"factory","thumb":"assets/ln/map_thumbs/16_weston_water.webp","labelPos":"left","is_ex_node":false,"branch":""},"covenant_mine_bridge":{"id":"covenant_mine_bridge","order":17,"name":"Tucker Memorial Bridge (Cầu Mìn Nam Covenant)","x":89.5,"y":82.0,"icon_type":"bridge","thumb":"assets/ln/map_thumbs/17_tucker_bridge.webp","labelPos":"top","is_ex_node":false,"branch":""},"wattz_electronics":{"id":"wattz_electronics","order":18,"name":"Tòa Nhà Điện Tử Wattz","x":86.0,"y":88.0,"icon_type":"office","thumb":"assets/ln/wattz_dossier/wattz_06_showroom_hero.webp","labelPos":"left","is_ex_node":false,"branch":""},"t51_checkpoint":{"id":"t51_checkpoint","order":19,"name":"Chốt Quân Sự T-51","x":81.5,"y":79.5,"icon_type":"military","thumb":"assets/ln/map_thumbs/19_t51_checkpoint.webp","labelPos":"left","is_ex_node":false,"branch":""},"thicket_excavations":{"id":"thicket_excavations","order":20,"name":"Thicket Excavations","x":58.5,"y":28.5,"icon_type":"quarry","thumb":"assets/ln/map_thumbs/20_thicket_excavations.webp","labelPos":"right","is_ex_node":true,"branch":"EX-1"},"tenpines_bluff":{"id":"tenpines_bluff","order":21,"name":"Tenpines Bluff","x":73.0,"y":20.5,"icon_type":"farm","thumb":"assets/ln/map_thumbs/21_tenpines_bluff.webp","labelPos":"bottom","is_ex_node":true,"branch":"EX-1"},"skylanes_1981":{"id":"skylanes_1981","order":22,"name":"Skylanes Flight 1981","x":85.5,"y":30.5,"icon_type":"airfield","thumb":"assets/ln/map_thumbs/22_skylanes_1981.webp","labelPos":"bottom","is_ex_node":true,"branch":"EX-1"},"general_atomics_galleria":{"id":"general_atomics_galleria","order":23,"name":"General Atomics Galleria","x":93.5,"y":21.5,"icon_type":"office","thumb":"assets/ln/map_thumbs/23_ga_galleria.webp","labelPos":"left","is_ex_node":true,"branch":"EX-1"},"oberland_station":{"id":"oberland_station","order":24,"name":"Oberland Station","x":56.5,"y":95.5,"icon_type":"farm","thumb":"assets/ln/map_thumbs/24_oberland_station.webp","labelPos":"right","is_ex_node":true,"branch":"EX-2"},"beantown_brewery":{"id":"beantown_brewery","order":25,"name":"Beantown Brewery","x":66.5,"y":86.5,"icon_type":"factory","thumb":"assets/ln/map_thumbs/25_beantown_brewery.webp","labelPos":"top","is_ex_node":true,"branch":"EX-2"},"wicked_shipping":{"id":"wicked_shipping","order":26,"name":"Wicked Shipping Fleet Lockup","x":27.5,"y":50.5,"icon_type":"factory","thumb":"assets/ln/map_thumbs/26_wicked_shipping.webp","labelPos":"left","is_ex_node":true,"branch":"EX-3"},"sunshine_tidings":{"id":"sunshine_tidings","order":27,"name":"Sunshine Tidings Co-op","x":25.5,"y":76.5,"icon_type":"settlement","thumb":"assets/ln/map_thumbs/27_sunshine_tidings.webp","labelPos":"left","is_ex_node":true,"branch":"EX-3"},"lonely_chapel":{"id":"lonely_chapel","order":28,"name":"Lonely Chapel","x":21.5,"y":86.5,"icon_type":"church","thumb":"assets/ln/map_thumbs/28_lonely_chapel.webp","labelPos":"left","is_ex_node":true,"branch":"EX-3"},"federal_ration_stockpile":{"id":"federal_ration_stockpile","order":29,"name":"Federal Ration Stockpile","x":28.5,"y":94.0,"icon_type":"military","thumb":"assets/ln/map_thumbs/29_federal_ration.webp","labelPos":"left","is_ex_node":true,"branch":"EX-3"}};
+    // Bảng manifest 29 địa danh chuẩn hóa V3.7c (100% tọa độ khớp nền north_commonwealth.jpg 1000x800, 0 đè nhãn)
+    const V37A_MAP_MANIFEST = {"vault111_hill":{"id":"vault111_hill","order":1,"name":"Đồi Vault 111","x":16.7,"y":18.3,"icon_type":"vault","thumb":"assets/ln/map_thumbs/01_vault111_hill.webp","labelPos":"top","is_ex_node":false,"branch":""},"sanctuary_hills":{"id":"sanctuary_hills","order":2,"name":"Sanctuary Hills","x":21.9,"y":21.5,"icon_type":"settlement","thumb":"assets/ln/map_thumbs/02_sanctuary_hills.webp","labelPos":"right","is_ex_node":false,"branch":""},"red_rocket":{"id":"red_rocket","order":3,"name":"Red Rocket","x":28.6,"y":27.2,"icon_type":"filling_station","thumb":"assets/ln/map_thumbs/03_red_rocket.webp","labelPos":"right","is_ex_node":false,"branch":""},"concord":{"id":"concord","order":4,"name":"Concord","x":34.4,"y":33.1,"icon_type":"town","thumb":"assets/ln/map_thumbs/04_concord.webp","labelPos":"right","is_ex_node":false,"branch":""},"robotics_disposal":{"id":"robotics_disposal","order":5,"name":"Robotics Disposal Ground","x":38.3,"y":12.3,"icon_type":"junkyard","thumb":"assets/ln/map_thumbs/05_robotics_disposal.webp","labelPos":"right","is_ex_node":false,"branch":""},"usaf_olivia":{"id":"usaf_olivia","order":6,"name":"USAF Olivia","x":46.1,"y":17.6,"icon_type":"satellite","thumb":"assets/ln/map_thumbs/06_usaf_olivia.webp","labelPos":"left","is_ex_node":false,"branch":""},"abernathy_farm":{"id":"abernathy_farm","order":7,"name":"Abernathy Farm","x":24.3,"y":36.2,"icon_type":"farm","thumb":"assets/ln/map_thumbs/07_abernathy_farm.webp","labelPos":"top","is_ex_node":false,"branch":""},"drumlin_diner":{"id":"drumlin_diner","order":8,"name":"Drumlin Diner","x":40.2,"y":45.9,"icon_type":"diner","thumb":"assets/ln/map_thumbs/08_drumlin_diner.webp","labelPos":"left","is_ex_node":false,"branch":""},"starlight_drivein":{"id":"starlight_drivein","order":9,"name":"Starlight Drive-In","x":47.2,"y":44.5,"icon_type":"drive_in","thumb":"assets/ln/map_thumbs/09_starlight_drivein.webp","labelPos":"right","is_ex_node":false,"branch":""},"lexington_corvega":{"id":"lexington_corvega","order":10,"name":"Lexington & Corvega","x":49.5,"y":63.9,"icon_type":"factory","thumb":"assets/ln/map_thumbs/10_lexington_corvega.webp","labelPos":"left","is_ex_node":false,"branch":""},"covenant":{"id":"covenant","order":11,"name":"Covenant & The Compound","x":65.9,"y":52.3,"icon_type":"settlement","thumb":"assets/ln/map_thumbs/11_covenant.webp","labelPos":"top","is_ex_node":false,"branch":""},"bunker_hill":{"id":"bunker_hill","order":12,"name":"Bunker Hill","x":81.7,"y":77.3,"icon_type":"monument","thumb":"assets/ln/map_thumbs/12_bunker_hill.webp","labelPos":"right","is_ex_node":false,"branch":""},"cambridge_pd":{"id":"cambridge_pd","order":13,"name":"Cambridge & College Square","x":53.1,"y":79.9,"icon_type":"police","thumb":"assets/ln/map_thumbs/13_cambridge_pd.webp","labelPos":"right","is_ex_node":false,"branch":""},"graygarden":{"id":"graygarden","order":14,"name":"Nhà Kính Graygarden","x":41.7,"y":74.1,"icon_type":"farm","thumb":"assets/ln/map_thumbs/14_graygarden.webp","labelPos":"top","is_ex_node":false,"branch":""},"arcjet_systems":{"id":"arcjet_systems","order":15,"name":"ArcJet Systems","x":29.9,"y":72.8,"icon_type":"office","thumb":"assets/ln/map_thumbs/15_arcjet_systems.webp","labelPos":"top","is_ex_node":false,"branch":""},"weston_water":{"id":"weston_water","order":16,"name":"Nhà Máy Nước Weston","x":33.8,"y":89.6,"icon_type":"factory","thumb":"assets/ln/map_thumbs/16_weston_water.webp","labelPos":"left","is_ex_node":false,"branch":""},"covenant_mine_bridge":{"id":"covenant_mine_bridge","order":17,"name":"Tucker Memorial Bridge (Cầu Mìn Nam Covenant)","x":71.7,"y":63.6,"icon_type":"bridge","thumb":"assets/ln/map_thumbs/17_tucker_bridge.webp","labelPos":"right","is_ex_node":false,"branch":""},"wattz_electronics":{"id":"wattz_electronics","order":18,"name":"Tòa Nhà Điện Tử Wattz","x":67.0,"y":70.7,"icon_type":"office","thumb":"assets/ln/wattz_dossier/wattz_06_showroom_hero.webp","labelPos":"bottom","is_ex_node":false,"branch":""},"t51_checkpoint":{"id":"t51_checkpoint","order":19,"name":"Chốt Quân Sự T-51","x":63.2,"y":62.5,"icon_type":"military","thumb":"assets/ln/map_thumbs/19_t51_checkpoint.webp","labelPos":"top","is_ex_node":false,"branch":""},"thicket_excavations":{"id":"thicket_excavations","order":20,"name":"Thicket Excavations","x":43.5,"y":25.4,"icon_type":"quarry","thumb":"assets/ln/map_thumbs/20_thicket_excavations.webp","labelPos":"right","is_ex_node":true,"branch":"EX-1"},"tenpines_bluff":{"id":"tenpines_bluff","order":21,"name":"Tenpines Bluff","x":57.4,"y":20.8,"icon_type":"settlement","thumb":"assets/ln/map_thumbs/21_tenpines_bluff.webp","labelPos":"top","is_ex_node":true,"branch":"EX-1"},"skylanes_1981":{"id":"skylanes_1981","order":22,"name":"Skylanes Flight 1981","x":67.8,"y":27.5,"icon_type":"plane","thumb":"assets/ln/map_thumbs/22_skylanes_1981.webp","labelPos":"bottom","is_ex_node":true,"branch":"EX-1"},"general_atomics_galleria":{"id":"general_atomics_galleria","order":23,"name":"General Atomics Galleria","x":74.4,"y":25.9,"icon_type":"office","thumb":"assets/ln/map_thumbs/23_ga_galleria.webp","labelPos":"top","is_ex_node":true,"branch":"EX-1"},"oberland_station":{"id":"oberland_station","order":24,"name":"Oberland Station","x":42.8,"y":91.7,"icon_type":"settlement","thumb":"assets/ln/map_thumbs/24_oberland_station.webp","labelPos":"right","is_ex_node":true,"branch":"EX-2"},"beantown_brewery":{"id":"beantown_brewery","order":25,"name":"Beantown Brewery","x":45.2,"y":84.7,"icon_type":"factory","thumb":"assets/ln/map_thumbs/25_beantown_brewery.webp","labelPos":"right","is_ex_node":true,"branch":"EX-2"},"wicked_shipping":{"id":"wicked_shipping","order":26,"name":"Wicked Shipping Fleet Lockup","x":19.7,"y":41.0,"icon_type":"factory","thumb":"assets/ln/map_thumbs/26_wicked_shipping.webp","labelPos":"right","is_ex_node":true,"branch":"EX-3"},"sunshine_tidings":{"id":"sunshine_tidings","order":27,"name":"Sunshine Tidings Co-op","x":18.3,"y":59.0,"icon_type":"settlement","thumb":"assets/ln/map_thumbs/27_sunshine_tidings.webp","labelPos":"right","is_ex_node":true,"branch":"EX-3"},"lonely_chapel":{"id":"lonely_chapel","order":28,"name":"Lonely Chapel","x":15.7,"y":65.8,"icon_type":"church","thumb":"assets/ln/map_thumbs/28_lonely_chapel.webp","labelPos":"right","is_ex_node":true,"branch":"EX-3"},"federal_ration_stockpile":{"id":"federal_ration_stockpile","order":29,"name":"Federal Ration Stockpile","x":19.9,"y":70.3,"icon_type":"bunker","thumb":"assets/ln/map_thumbs/29_federal_ration.webp","labelPos":"bottom","is_ex_node":true,"branch":"EX-3"}};
 
     // Bộ biểu tượng Pip-Boy Fallout 4 chuẩn theo từng icon_type (đơn sắc currentColor, sắc nét ở cả chế độ Pip-Boy & Màu Gốc)
     const PIPBOY_SVG_ICONS = {
         vault: `<path fill="currentColor" fill-rule="evenodd" d="M10.4 2.2h3.2l.5 2.1c.6.2 1.2.4 1.7.8l1.9-1.1 2.3 2.3-1.1 1.9c.3.5.6 1.1.8 1.7l2.1.5v3.2l-2.1.5c-.2.6-.4 1.2-.8 1.7l1.1 1.9-2.3 2.3-1.9-1.1c-.5.3-1.1.6-1.7.8l-.5 2.1h-3.2l-.5-2.1c-.6-.2-1.2-.4-1.7-.8l-1.9 1.1-2.3-2.3 1.1-1.9c-.3-.5-.6-1.1-.8-1.7l-2.1-.5v-3.2l2.1-.5c.2-.6.4-1.2.8-1.7L4 6.3 6.3 4l1.9 1.1c.5-.3 1.1-.6 1.7-.8l.5-2.1zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 2.3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4z"/>`,
         settlement: `<path fill="currentColor" d="M12 3.2 6.8 7.6v2.1l-3.6 2.8v7.3h5.1v-3.2h2.2v3.2h3v-3.2h2.2v3.2h5.1v-7.3l-3.6-2.8V7.6L12 3.2zm0 2.7 3.1 2.6v1.4H8.9V8.5L12 5.9zm-5.4 7.7h1.8v1.8H6.6v-1.8zm4.5-1.2h1.8v1.8h-1.8v-1.8zm4.5 1.2h1.8v1.8h-1.8v-1.8z"/>`,
+        town: `<path fill="currentColor" d="M7.5 4.2 3 8.2v11.6h4.2v-3.4h2v3.4h5.6v-3.4h2v3.4H21V10.6l-3.8-3.4-2.4 2.1V6.6L12 4.2 9.6 6.2V6L7.5 4.2zM5.6 10h2.1v2.1H5.6V10zm0 3.3h2.1v2.1H5.6v-2.1zm5.3-4.7H13v2h-2.1v-2zm0 3.4H13v2.1h-2.1V12zm5.5 0h2.1v2.1h-2.1V12zm0 3.3h2.1v2.1h-2.1v-2.1zM2.2 19.4V21h19.6v-1.6H2.2z"/>`,
         filling_station: `<path fill="currentColor" d="M19.8 3.2c-3.8.3-7.2 2-9.6 4.7L6.7 8.4l-2.9 3 3.3 1.2 4.3 4.3 1.2 3.3 3-2.9.5-3.5c2.7-2.4 4.4-5.8 4.7-9.6l-.1-1-.9-.1zm-4.1 6.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zM5.6 15.6c-1.4 1.1-2 2.8-2.2 4.9 2.1-.2 3.8-.8 4.9-2.2l-2.7-2.7z"/>`,
         city: `<path fill="currentColor" d="M12 3 2.8 8.4V10h18.4V8.4L12 3zm-7.4 8.4v6.8h2.2v-6.8H4.6zm4.1 0v6.8h2.2v-6.8H8.7zm4.4 0v6.8h2.2v-6.8h-2.2zm4.1 0v6.8h2.2v-6.8h-2.2zM2.5 19.4V21h19v-1.6h-19z"/>`,
         junkyard: `<path fill="currentColor" d="M6.5 4.2 5 6.8H3.4v2.7h1.4a1.4 1.4 0 0 0 2.7 0h9a1.4 1.4 0 0 0 2.7 0h1.4V6.8H19l-1.5-2.6h-11zm1.3 1.4h8.4l.7 1.2H7.1l.7-1.2zM4.8 11.4l-1.3 2.4H2.4v2.6h1.3a1.4 1.4 0 0 0 2.6 0h11.4a1.4 1.4 0 0 0 2.6 0h1.3v-2.6h-1.1l-1.3-2.4H4.8zm-1.4 7.4V21h17.2v-2.2H3.4z"/>`,
@@ -1872,8 +1873,10 @@
         police: `<path fill="currentColor" d="M12 2.4 4.2 5.2v5.9c0 5 3.3 9.3 7.8 10.7 4.5-1.4 7.8-5.7 7.8-10.7V5.2L12 2.4zm0 4.3 1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4L12 6.7z"/>`,
         office: `<path fill="currentColor" d="M4.6 3h14.8v16.4H21V21H3v-1.6h1.6V3zm2.6 2.4v2.1h2.4V5.4H7.2zm3.6 0v2.1h2.4V5.4h-2.4zm3.6 0v2.1h2.4V5.4h-2.4zm-7.2 3.7v2.1h2.4V9.1H7.2zm3.6 0v2.1h2.4V9.1h-2.4zm3.6 0v2.1h2.4V9.1h-2.4zm-7.2 3.7v2.1h2.4v-2.1H7.2zm3.6 0v2.1h2.4v-2.1h-2.4zm3.6 0v2.1h2.4v-2.1h-2.4zm-4.2 3.7v2.9h3.6v-2.9h-3.6z"/>`,
         bridge: `<path fill="currentColor" d="M2.4 7.8h19.2v2.4H20v6.2h-2.4v-2.1c-.9-2.2-3.1-3.6-5.6-3.6s-4.7 1.4-5.6 3.6v2.1H4v-6.2H2.4V7.8zm3.2-2.4h2.2v2H5.6v-2zm10.6 0h2.2v2h-2.2v-2zM2.5 18.2c1.4 0 2.1.8 3.2.8s1.8-.8 3.2-.8 2.1.8 3.1.8 1.8-.8 3.1-.8 2.1.8 3.2.8 1.8-.8 3.2-.8V20c-1.4 0-2.1.8-3.2.8s-1.8-.8-3.2-.8-2.1.8-3.1.8-1.8-.8-3.1-.8-2.1.8-3.2.8-1.8-.8-3.2-.8v-1.8z"/>`,
-        military: `<path fill="currentColor" d="M12 2.4 4.4 5.4v5.7c0 4.9 3.2 9.1 7.6 10.6 4.4-1.5 7.6-5.7 7.6-10.6V5.4L12 2.4zm0 2.2 5.4 2.1v4.4c0 3.7-2.3 7-5.4 8.3-3.1-1.3-5.4-4.6-5.4-8.3V6.7L12 4.6zm0 2.2-1.2 2.5-2.8.4 2 2-.5 2.8 2.5-1.3 2.5 1.3-.5-2.8 2-2-2.8-.4L12 6.8z"/>`,
+        military: `<path fill="currentColor" fill-rule="evenodd" d="M12 2.2a9.8 9.8 0 1 0 0 19.6 9.8 9.8 0 0 0 0-19.6zm0 2.2a7.6 7.6 0 1 1 0 15.2 7.6 7.6 0 0 1 0-15.2zm0 1.4 1.6 3.7 4 .4-3 2.6.9 3.9L12 14.3l-3.5 2.1.9-3.9-3-2.6 4-.4L12 5.8z"/>`,
+        bunker: `<path fill="currentColor" d="M12 5.2c-5.2 0-9.2 3.4-9.8 8.3V19H2v2h20v-2h-.2v-5.5C21.2 8.6 17.2 5.2 12 5.2zm-4.8 4.4h3v1.6h-3V9.6zm6.6 0h3v1.6h-3V9.6zM9.2 13.4h5.6V19H9.2v-5.6zm1.6 1.5v4.1h2.4v-4.1h-2.4z"/>`,
         quarry: `<path fill="currentColor" d="M3 10.2h4.2l1.8 2.8h6l1.8-2.8H21v2.2h-2.9l-2 3.2H7.9l-2-3.2H3v-2.2zm2.2 5.8h13.6v2.2H5.2V16zm2.6 3.2h8.4V21H7.8v-1.8zM11 3.4l5.8 5.2-1.5 1.5-2.3-2.1-3.2 3.2-1.4-1.4 3.2-3.2-2.1-1.9L11 3.4z"/>`,
+        plane: `<path fill="currentColor" d="M21 15.8 13.8 11.4l.2-5.4c0-1-.8-1.8-1.8-1.8s-1.8.8-1.8 1.8l-.2 4.6-7.4 2.2.4 2 6.8-1.2-.2 4.1-2.2 1.4.2 1.7 3.8-.8 3.6 1.2.4-1.6-2-1.6.2-3.8 6.8 3.2.4-1.6z"/>`,
         airfield: `<path fill="currentColor" d="M20.8 15.2v-2l-7.2-4.4V4.2c0-.9-.7-1.7-1.6-1.7s-1.6.8-1.6 1.7v4.6l-7.2 4.4v2l7.2-2.2v4.6l-2 1.5v1.6l3.6-1 3.6 1v-1.6l-2-1.5V13l7.2 2.2z"/>`,
         church: `<path fill="currentColor" d="M11.1 2.2h1.8v2.2h2.1v1.7h-2.1v1.7l5.9 4.2V21H5.2v-9l5.9-4.2V6.1H9V4.4h2.1V2.2zm.9 7.8-4.5 3.2v5.8h2.9v-3.8c0-.9.7-1.6 1.6-1.6s1.6.7 1.6 1.6V19h2.9v-5.8L12 10z"/>`,
         alert: `<path fill="currentColor" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm0 1.8a7.7 7.7 0 1 1 0 15.4 7.7 7.7 0 0 1 0-15.4zm-3.2 2.1a6.4 6.4 0 0 0-3.2 5.5h3.7a2.7 2.7 0 0 1 1.4-2.3L8.8 6.4zm6.4 0-1.9 3.2a2.7 2.7 0 0 1 1.4 2.3h3.7a6.4 6.4 0 0 0-3.2-5.5zM12 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-1.4 4-1.9 3.2a6.4 6.4 0 0 0 6.6 0l-1.9-3.2a2.7 2.7 0 0 1-2.8 0z"/>`,
@@ -1910,7 +1913,7 @@
     let selectedMapNodeId = "vault111_hill";
     let mapVisualMode = "pipboy"; // "pipboy" | "original"
     let mapRegion = "commonwealth"; // "commonwealth" | "far_harbor" | "nuka_world"
-    let mapChapFilter = "all"; // "all" | "0" | "1" | "2" | "2.5" | "3" | "4"
+    let mapChapFilter = "all"; // "all" | "0" | "1" | "2" | "2.5" | "3" | "4" | "EX-1" | "EX-2" | "EX-3"
     let mapZoom = 1.0;
     let mapCalibActive = false;
     let activeStatusCh = "0";
@@ -3161,6 +3164,7 @@
             lnMapStage.classList.toggle("mode-pipboy", mapVisualMode === "pipboy");
             lnMapStage.classList.toggle("mode-original", mapVisualMode === "original");
             lnMapStage.classList.toggle("calib-cursor", mapCalibActive);
+            lnMapStage.classList.toggle("is-all-compact", mapChapFilter === "all");
         }
         if (lnMapModePipBtn) lnMapModePipBtn.classList.toggle("active-pip", mapVisualMode === "pipboy");
         if (lnMapModeOrigBtn) lnMapModeOrigBtn.classList.toggle("active-orig", mapVisualMode === "original");
@@ -3178,9 +3182,20 @@
         }
     }
 
+    const MAP_EX_BRANCH_DEFS = [
+        { code: "EX-1", anchor: "starlight_drivein", color: "#06b6d4", markerId: "lnRouteArrowEx1" },
+        { code: "EX-2", anchor: "graygarden", color: "#f59e0b", markerId: "lnRouteArrowEx2" },
+        { code: "EX-3", anchor: "abernathy_farm", color: "#a78bfa", markerId: "lnRouteArrowEx3" },
+    ];
+    const MAP_CH4_CORE_SEQ = ["covenant", "covenant_mine_bridge", "t51_checkpoint", "wattz_electronics"];
+
     function getFilteredRouteNodes(nodes) {
         if (mapChapFilter === "all") return nodes;
         const target = String(mapChapFilter);
+        const exDef = MAP_EX_BRANCH_DEFS.find((b) => b.code === target);
+        if (exDef) {
+            return nodes.filter((n) => n.id === exDef.anchor || (n.is_ex_node && n.branch === exDef.code));
+        }
         return nodes.filter((n) => Array.isArray(n.chapters) && n.chapters.map(String).includes(target));
     }
 
@@ -3189,54 +3204,84 @@
             return `<svg class="ln-route-svg" viewBox="0 0 1000 800" aria-hidden="true"></svg>`;
         }
         const toPt = (n) => ({ x: Math.round(n.xp * 10 * 10) / 10, y: Math.round(n.yp * 8 * 10) / 10 });
-        const mainNodes = routeNodes.filter((n) => !n.is_ex_node);
-        const pts = mainNodes.map(toPt);
-        const polyPts = pts.length >= 2 ? pts.map((p) => `${p.x},${p.y}`).join(" ") : "";
-        // Vẽ từng đoạn thẳng rút ngắn nhẹ ở điểm giữa để gắn mũi tên chỉ hướng sắc nét!
-        const arrows = [];
-        for (let i = 0; i < pts.length - 1; i++) {
-            const a = pts[i], b = pts[i + 1];
-            const mx = (a.x + b.x) / 2;
-            const my = (a.y + b.y) / 2;
-            const dx = b.x - a.x;
-            const dy = b.y - a.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 28) continue;
-            const ux = dx / dist, uy = dy / dist;
-            const x1 = mx - ux * 6, y1 = my - uy * 6;
-            const x2 = mx + ux * 6, y2 = my + uy * 6;
-            arrows.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#ef4444" stroke-width="2.6" marker-end="url(#lnRouteArrow)"/>`);
-        }
-        // Vẽ 3 tia nhánh viễn chinh tách biệt từ Starlight (EX-1), Graygarden (EX-2), Abernathy (EX-3) để không rối dây
         const byId = {};
         (allNodes || routeNodes).forEach((n) => { byId[n.id] = n; });
-        const exBranchDefs = [
-            { code: "EX-1", anchor: "starlight_drivein", color: "#06b6d4" },
-            { code: "EX-2", anchor: "graygarden", color: "#f59e0b" },
-            { code: "EX-3", anchor: "abernathy_farm", color: "#a78bfa" },
-        ];
+        const routeById = {};
+        routeNodes.forEach((n) => { routeById[n.id] = n; });
+
+        const makeArrows = (pts, strokeCol, markerId) => {
+            const out = [];
+            for (let i = 0; i < pts.length - 1; i++) {
+                const a = pts[i], b = pts[i + 1];
+                const mx = (a.x + b.x) / 2;
+                const my = (a.y + b.y) / 2;
+                const dx = b.x - a.x;
+                const dy = b.y - a.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 26) continue;
+                const ux = dx / dist, uy = dy / dist;
+                const x1 = mx - ux * 6, y1 = my - uy * 6;
+                const x2 = mx + ux * 6, y2 = my + uy * 6;
+                out.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${strokeCol}" stroke-width="2.5" marker-end="url(#${markerId})"/>`);
+            }
+            return out;
+        };
+
+        const isSingleEx = MAP_EX_BRANCH_DEFS.some((b) => b.code === mapChapFilter);
+        let mainNodes = [];
+        if (!isSingleEx) {
+            if (mapChapFilter === "4") {
+                // Ch.4: Chỉ nối trục hành quân cốt lõi Covenant -> Cầu Tucker -> Chốt T-51 -> Wattz (tránh mạng nhện nối chéo về Vault 111/Sanctuary!)
+                mainNodes = MAP_CH4_CORE_SEQ.map((id) => routeById[id]).filter(Boolean);
+            } else {
+                mainNodes = routeNodes.filter((n) => !n.is_ex_node);
+            }
+        }
+        const pts = mainNodes.map(toPt);
+        const polyPts = pts.length >= 2 ? pts.map((p) => `${p.x},${p.y}`).join(" ") : "";
+        const arrows = makeArrows(pts, "#ef4444", "lnRouteArrow");
+
+        // Vẽ 3 tia nhánh viễn chinh tách biệt bằng 3 màu riêng (EX-1 Cyan, EX-2 Amber, EX-3 Violet)
         const exPolys = [];
-        exBranchDefs.forEach((bd) => {
+        const exArrows = [];
+        MAP_EX_BRANCH_DEFS.forEach((bd) => {
+            if (isSingleEx && bd.code !== mapChapFilter) return;
             const brNodes = routeNodes.filter((n) => n.is_ex_node && n.branch === bd.code);
             if (!brNodes.length) return;
             const seq = [];
             if (byId[bd.anchor]) seq.push(byId[bd.anchor]);
             brNodes.forEach((n) => seq.push(n));
             if (seq.length >= 2) {
-                const pStr = seq.map(toPt).map((p) => `${p.x},${p.y}`).join(" ");
-                exPolys.push(`<polyline class="ln-ex-route-line" points="${pStr}" stroke="${bd.color}"/>`);
+                const sPts = seq.map(toPt);
+                const pStr = sPts.map((p) => `${p.x},${p.y}`).join(" ");
+                if (isSingleEx) {
+                    exPolys.push(`<polyline class="ln-ex-route-glow" points="${pStr}" stroke="${bd.color}"/>`);
+                }
+                exPolys.push(`<polyline class="ln-ex-route-line" points="${pStr}" stroke="${bd.color}"${isSingleEx ? ' style="stroke-width:3.2;opacity:1;"' : ""}/>`);
+                exArrows.push(...makeArrows(sPts, bd.color, bd.markerId));
             }
         });
+
         return `
             <svg class="ln-route-svg" viewBox="0 0 1000 800" aria-hidden="true">
                 <defs>
                     <marker id="lnRouteArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                         <path d="M 0 1 L 9 5 L 0 9 z" fill="#f87171"/>
                     </marker>
+                    <marker id="lnRouteArrowEx1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                        <path d="M 0 1 L 9 5 L 0 9 z" fill="#22d3ee"/>
+                    </marker>
+                    <marker id="lnRouteArrowEx2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                        <path d="M 0 1 L 9 5 L 0 9 z" fill="#fbbf24"/>
+                    </marker>
+                    <marker id="lnRouteArrowEx3" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                        <path d="M 0 1 L 9 5 L 0 9 z" fill="#c4b5fd"/>
+                    </marker>
                 </defs>
                 ${polyPts ? `<polyline class="ln-route-glow" points="${polyPts}"/><polyline class="ln-route-dash" points="${polyPts}"/>` : ""}
                 ${arrows.join("")}
                 ${exPolys.join("")}
+                ${exArrows.join("")}
             </svg>
         `;
     }
