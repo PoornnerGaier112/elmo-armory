@@ -121,6 +121,9 @@
                 btn.setAttribute("aria-pressed", calmMode ? "true" : "false");
                 btn.textContent = calmMode ? "☕ Đọc Tĩnh: BẬT" : "☕ Đọc Tĩnh";
             });
+            if (window.__elmoChibiAnim && typeof window.__elmoChibiAnim.syncAll === "function") {
+                window.__elmoChibiAnim.syncAll();
+            }
         }
 
         function syncLineHeightUi() {
@@ -806,11 +809,15 @@
             const tip = c.doll_id
                 ? `${c.name}${aliasHint} (${epCnt} tập) — Bấm mở thẳng Hồ Sơ Nhân Vật`
                 : `${c.name}${aliasHint} (${epCnt} tập) — Nhân sự hỗ trợ Tàu Elmo`;
+            const animIdle = (window.__elmoChibiAnim && typeof window.__elmoChibiAnim.getIdle === "function")
+                ? window.__elmoChibiAnim.getIdle(c.key, c.doll_id || "")
+                : "";
+            const hasHoverAnim = Boolean(animIdle && c.chibi_url);
             return `
-                <button type="button" class="story-chibi-pill ${isFilt ? "filtered" : ""}" data-cast-key="${esc(c.key)}" data-cast-doll-id="${esc(c.doll_id || "")}" title="${esc(tip)}">
+                <button type="button" class="story-chibi-pill ${isFilt ? "filtered" : ""}" ${hasHoverAnim ? 'data-chibi-hover-card="1"' : ""} data-cast-key="${esc(c.key)}" data-cast-doll-id="${esc(c.doll_id || "")}" title="${esc(tip)}">
                     <div class="story-chibi-ava">
                         ${c.chibi_url
-                            ? `<img class="idle-anim" style="animation-delay:${delay}s" src="${esc(c.chibi_url)}" alt="${esc(c.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
+                            ? `<img class="idle-anim" style="animation-delay:${delay}s" src="${esc(c.chibi_url)}" ${hasHoverAnim ? `data-static-src="${esc(c.chibi_url)}" data-anim-src="${esc(animIdle)}" data-had-idle="1"` : ""} alt="${esc(c.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
                             : `<span style="font-family:var(--font-mono); font-size:12px; color:#fbbf24;">${esc(c.name.slice(0, 2).toUpperCase())}</span>`}
                     </div>
                     <span class="story-chibi-name">${esc(c.name)}</span>
@@ -1225,8 +1232,12 @@
                 const gVi = b.greeting_quote_vi || `${b.speaker_label} chào Chỉ huy!`;
                 const gEn = b.greeting_quote_en || gVi;
                 const gVoice = b.greeting_voice_url || "";
+                const animIdle = (window.__elmoChibiAnim && typeof window.__elmoChibiAnim.getIdle === "function")
+                    ? window.__elmoChibiAnim.getIdle(b.speaker_key || "", "")
+                    : "";
+                const hasHoverAnim = Boolean(animIdle && b.chibi_url);
                 const avaHtml = b.chibi_url
-                    ? `<img class="chibi-img idle-anim" style="animation-delay:${delay}s" src="${esc(b.chibi_url)}" alt="${esc(b.speaker_label)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
+                    ? `<img class="chibi-img idle-anim" style="animation-delay:${delay}s" src="${esc(b.chibi_url)}" ${hasHoverAnim ? `data-static-src="${esc(b.chibi_url)}" data-anim-src="${esc(animIdle)}" data-had-idle="1"` : ""} alt="${esc(b.speaker_label)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
                     : `<span class="chibi-monogram">${esc(initials)}</span>`;
                 const linesArr = (b.lines_html && b.lines_html.length)
                     ? b.lines_html.map((ln) => `<p>${ln}</p>`).join("")
@@ -1234,6 +1245,7 @@
                 return `
                     <div class="chat-card story-chat-card" data-universe="${esc(uni)}" data-speaker-key="${esc(spKey)}">
                         <div class="chibi-avatar-box greetable-chibi"
+                             ${hasHoverAnim ? 'data-chibi-hover-card="1"' : ""}
                              data-greet-target="${greetId}"
                              data-greet-speaker="${esc(b.speaker_key || "")}"
                              data-greet-voice="${esc(gVoice)}"

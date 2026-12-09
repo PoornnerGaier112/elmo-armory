@@ -1990,6 +1990,7 @@
     const squadSummaryBar = document.getElementById("squadSummaryBar");
     const squadSlotsGrid = document.getElementById("squadSlotsGrid");
     const squadBgPicker = document.getElementById("squadBgPicker");
+    const squadChibiAnimToggleBtn = document.getElementById("squadChibiAnimToggleBtn");
     const squad3dBgImg = document.getElementById("squad3dBgImg");
     const squad3dBoard = document.getElementById("squad3dBoard");
     const btnSquadAutoFill = document.getElementById("btnSquadAutoFill");
@@ -2006,6 +2007,24 @@
     let selected3dSlotIdx = -1;
     let dragged3dSlotIdx = -1;
     let squad3dSpeechTimer = null;
+    let dollVictoryTimer = null;
+
+    function isChibiAnimActive() {
+        return Boolean(window.__elmoChibiAnim && typeof window.__elmoChibiAnim.isActive === "function" && window.__elmoChibiAnim.isActive());
+    }
+    if (squadChibiAnimToggleBtn) {
+        if (window.__elmoChibiAnim && typeof window.__elmoChibiAnim.syncAll === "function") {
+            window.__elmoChibiAnim.syncAll();
+        }
+        squadChibiAnimToggleBtn.addEventListener("click", () => {
+            if (!window.__elmoChibiAnim || typeof window.__elmoChibiAnim.toggle !== "function") return;
+            const nowOn = window.__elmoChibiAnim.toggle();
+            playUiSfx("filter");
+            notify(nowOn
+                ? "✨ Đã BẬT Chibi Động Animated .webp (Sân khấu 4×4, Hồ sơ Doll, Màn nổ Gacha & Cutscenes)!"
+                : "🖼️ Đã TẮT Chibi Động — toàn trang dùng Chibi tĩnh siêu nhẹ RAM!");
+        });
+    }
 
     let activeDexFilter = "dolls";
     let activeHistFilter = "all";
@@ -3218,7 +3237,7 @@
             `<span class="fr-star-item" style="animation-delay:${0.28 + si * 0.10}s;">★</span>`
         ).join("");
 
-        let visualUrl = "", nameTxt = "", subTxt = "", stampText = "", voiceUrl = "", sfxKey = "gfl2", extraCardHtml = "", quoteBoxHtml = "";
+        let visualUrl = "", nameTxt = "", subTxt = "", stampText = "", voiceUrl = "", sfxKey = "gfl2", extraCardHtml = "", quoteBoxHtml = "", victoryStageHtml = "";
         let qPair = { vi: "", en: "" };
         const isWeapon = res.kind === "weapon";
 
@@ -3237,6 +3256,26 @@
             voiceUrl = d.voice_url || "";
             sfxKey = d.universe || "gfl2";
             qPair = getQuotePair(d, "doll");
+
+            // Bảo toàn 100% clip Pull 3D (pull_video_url) của GFL2; với Doll GFL1 / không có clip 3D -> hiển thị Chibi Victory nổi bật!
+            const hasPullVideo = Boolean(d.pull_video_url);
+            const showcaseAnimUrl = !hasPullVideo
+                ? (d.chibi_anim_victory || d.chibi_anim_idle || "")
+                : "";
+            const showcaseStaticUrl = d.chibi_url || "";
+            if (showcaseAnimUrl && isChibiAnimActive()) {
+                victoryStageHtml = `
+                    <div class="fr-chibi-victory-stage" aria-hidden="true">
+                        <img class="fr-chibi-victory-img is-webp-anim"
+                             src="${esc(showcaseAnimUrl)}"
+                             data-chibi-auto="1"
+                             data-anim-src="${esc(showcaseAnimUrl)}"
+                             data-static-src="${esc(showcaseStaticUrl || showcaseAnimUrl)}"
+                             alt="${esc(d.name)} Victory Chibi" decoding="async" referrerpolicy="no-referrer">
+                        <span class="fr-chibi-victory-tag">${d.chibi_anim_victory ? "★ VICTORY SD" : "★ LIVE SD"}</span>
+                    </div>
+                `;
+            }
 
             const linkedW = (d.weapon_ids && d.weapon_ids.length) ? weaponById[d.weapon_ids[0]] : null;
             if (linkedW) {
@@ -3282,6 +3321,7 @@
         frStage.innerHTML = `
             <div class="fr-visual-col">
                 <img class="fr-portrait" src="${esc(visualUrl)}" alt="${esc(nameTxt)}" referrerpolicy="no-referrer" decoding="async">
+                ${victoryStageHtml}
             </div>
             <div class="fr-info-col">
                 <div class="fr-stamp">${stampText}</div>
@@ -4322,7 +4362,15 @@
         const mainArtUrl = isDorothyForm
             ? dorothyProf.fullImg
             : (isDoroStandard ? (d.chibi_url || d.full_image_url || d.portrait_url) : (d.full_image_url || d.portrait_url));
-        const chibiUrl = isDorothyForm ? dorothyProf.chibiImg : (d.chibi_url || d.portrait_url || d.full_image_url || "");
+        const chibiStaticUrl = isDorothyForm ? dorothyProf.chibiImg : (d.chibi_url || d.portrait_url || d.full_image_url || "");
+        const chibiAnimIdle = (!isDorothyForm && d.chibi_anim_idle) ? d.chibi_anim_idle : "";
+        const chibiAnimVictory = (!isDorothyForm && d.chibi_anim_victory) ? d.chibi_anim_victory : "";
+        const useModalAnim = Boolean(chibiAnimIdle && isChibiAnimActive());
+        const chibiUrl = useModalAnim ? chibiAnimIdle : chibiStaticUrl;
+        const chibiModalCls = useModalAnim
+            ? "is-webp-anim"
+            : `idle-anim ${(!isDorothyForm && d.chibi_portrait_mode) ? "portrait-mode" : ""}`;
+        if (dollVictoryTimer) { clearTimeout(dollVictoryTimer); dollVictoryTimer = null; }
         const qPair = isDorothyForm
             ? { vi: dorothyProf.quoteVi, en: dorothyProf.quoteEn }
             : getQuotePair(d, "doll");
@@ -4382,8 +4430,8 @@
                             <img src="${esc(mainArtUrl)}" alt="${esc(isDorothyForm ? "Dorothy (NIKKE)" : d.name)}" decoding="async" referrerpolicy="no-referrer">
                         </div>
                         <div class="doll-chibi-card">
-                            <div class="doll-chibi-stage" id="dollModalChibiStage" title="${isDoroStandard ? "🔊 Chạm bé Doro để nghe tiếng kêu Doro!" : "Chạm Chibi để tương tác"}">
-                                <img class="doll-chibi-img idle-anim ${(!isDorothyForm && d.chibi_portrait_mode) ? "portrait-mode" : ""}" id="dollModalChibiImg" src="${esc(chibiUrl)}" alt="${esc(isDorothyForm ? "Dorothy Chibi" : d.name + " Chibi")}" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${esc(d.portrait_url || d.full_image_url || "")}';this.classList.add('portrait-mode');">
+                            <div class="doll-chibi-stage" id="dollModalChibiStage" title="${isDoroStandard ? "🔊 Chạm bé Doro để nghe tiếng kêu Doro!" : (chibiAnimVictory ? "🔊 Chạm Chibi để nghe thoại & xem múa Victory!" : "Chạm Chibi để tương tác")}">
+                                <img class="doll-chibi-img ${chibiModalCls}" id="dollModalChibiImg" src="${esc(chibiUrl)}" ${chibiAnimIdle ? `data-chibi-auto="1" data-static-src="${esc(chibiStaticUrl)}" data-anim-src="${esc(chibiAnimIdle)}" data-victory-src="${esc(chibiAnimVictory)}" data-had-idle="${(!isDorothyForm && d.chibi_portrait_mode) ? "0" : "1"}"` : ""} alt="${esc(isDorothyForm ? "Dorothy Chibi" : d.name + " Chibi")}" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${esc(d.portrait_url || d.full_image_url || "")}';this.classList.remove('is-webp-anim');this.classList.add('portrait-mode');">
                             </div>
                             <div class="doll-chibi-hint">${isDorothyForm ? "✨ Chạm Dorothy" : (greetVoice ? "🔊 Chạm Chibi" : "✨ Chạm Chibi")}</div>
                             <div class="doll-chibi-bubble" id="dollModalChibiBubble">
@@ -4456,6 +4504,7 @@
 
         const closeBtn = document.getElementById("closeDollModalBtn");
         if (closeBtn) closeBtn.addEventListener("click", () => {
+            if (dollVictoryTimer) { clearTimeout(dollVictoryTimer); dollVictoryTimer = null; }
             if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio(true);
             dollModal.classList.remove("open");
             playUiSfx("modal_close");
@@ -4573,10 +4622,32 @@
                     notify("✨ 1% MIRACLE!! Chọc bé Doro và phép màu Nữ Thần DOROTHY đã giáng lâm!");
                     return;
                 }
-                chibiImgEl.classList.remove("chibi-bounce");
-                void chibiImgEl.offsetWidth;
-                chibiImgEl.classList.add("chibi-bounce");
-                setTimeout(() => chibiImgEl.classList.remove("chibi-bounce"), 580);
+                if (chibiAnimVictory && isChibiAnimActive()) {
+                    if (dollVictoryTimer) { clearTimeout(dollVictoryTimer); dollVictoryTimer = null; }
+                    chibiImgEl.classList.remove("idle-anim", "chibi-bounce");
+                    chibiImgEl.classList.add("is-webp-anim");
+                    chibiStageEl.classList.add("is-victory-dance");
+                    chibiImgEl.src = chibiAnimVictory;
+                    dollVictoryTimer = setTimeout(() => {
+                        dollVictoryTimer = null;
+                        chibiStageEl.classList.remove("is-victory-dance");
+                        if (!dollModal.classList.contains("open")) return;
+                        if (isChibiAnimActive() && chibiAnimIdle) {
+                            chibiImgEl.src = chibiAnimIdle;
+                            chibiImgEl.classList.add("is-webp-anim");
+                            chibiImgEl.classList.remove("idle-anim");
+                        } else {
+                            chibiImgEl.src = chibiStaticUrl;
+                            chibiImgEl.classList.remove("is-webp-anim");
+                            if (!isDorothyForm && !d.chibi_portrait_mode) chibiImgEl.classList.add("idle-anim");
+                        }
+                    }, 2600);
+                } else {
+                    chibiImgEl.classList.remove("chibi-bounce");
+                    void chibiImgEl.offsetWidth;
+                    chibiImgEl.classList.add("chibi-bounce");
+                    setTimeout(() => chibiImgEl.classList.remove("chibi-bounce"), 580);
+                }
                 if (chibiBubbleEl) {
                     chibiBubbleEl.classList.add("open");
                     requestAnimationFrame(() => {
@@ -4637,6 +4708,7 @@
     }
     dollModal.addEventListener("click", (e) => {
         if (e.target === dollModal) {
+            if (dollVictoryTimer) { clearTimeout(dollVictoryTimer); dollVictoryTimer = null; }
             if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio(true);
             dollModal.classList.remove("open");
             playUiSfx("modal_close");
@@ -4774,9 +4846,11 @@
             const spUni = (sp && sp.universe) ? sp.universe : (spKey === "doro" ? "nikke" : "gfl2");
             const tagCls = spUni === "nikke" ? "nikke" : (spUni === "gfl1" ? "gfl1" : "gfl2");
             const tagTxt = spUni === "nikke" ? "NIKKE · Doro" : (spUni === "gfl1" ? "GFL1 Chibi" : "GFL2 Chibi");
+            const animIdle = (sp && sp.chibi_anim_idle) ? sp.chibi_anim_idle : "";
+            const hasHoverAnim = Boolean(animIdle && avatarUrl);
             return `
                 <div class="chat-card" data-universe="${esc(spUni)}">
-                    <div class="chibi-avatar-box">${avatarUrl ? `<img class="chibi-img idle-anim" style="animation-delay:${(bIdx * 0.45).toFixed(2)}s" src="${esc(avatarUrl)}" alt="${esc(spName)}" referrerpolicy="no-referrer" decoding="async">` : `<span class="chibi-monogram">EL</span>`}</div>
+                    <div class="chibi-avatar-box" ${hasHoverAnim ? 'data-chibi-hover-card="1"' : ""}>${avatarUrl ? `<img class="chibi-img idle-anim" style="animation-delay:${(bIdx * 0.45).toFixed(2)}s" src="${esc(avatarUrl)}" ${hasHoverAnim ? `data-static-src="${esc(avatarUrl)}" data-anim-src="${esc(animIdle)}" data-had-idle="1"` : ""} alt="${esc(spName)}" referrerpolicy="no-referrer" decoding="async">` : `<span class="chibi-monogram">EL</span>`}</div>
                     <div class="chat-body">
                         <div class="chat-speaker-row">
                             <span class="chat-speaker-name">${esc(spName)}</span>
@@ -5842,9 +5916,13 @@
         const nameHtml = oathRec && oathRec.nickname
             ? `${oathRingSvg(12)}${esc(oathRec.nickname)} (${esc(e.name)})`
             : (oathRec ? `${oathRingSvg(12)}${esc(e.name)}` : esc(e.name));
+        const hasDexHoverAnim = Boolean(e.kind === "doll" && e.chibiAnimIdle && e.chibiStatic && !isDorDex);
+        const dexChibiPipHtml = hasDexHoverAnim
+            ? `<span class="dex-chibi-pip" aria-hidden="true"><img src="${esc(e.chibiStatic)}" data-static-src="${esc(e.chibiStatic)}" data-anim-src="${esc(e.chibiAnimIdle)}" data-had-idle="0" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`
+            : "";
         return `
-            <article class="dex-card ${e.owned ? "" : "locked"} ${oathRec ? "oathed" : ""}" style="--rarity-color:${oathRec ? "#f472b6" : rColor}" ${attr}>
-                <div class="${imgCls}"><img src="${esc(e.img)}" alt="${esc(e.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+            <article class="dex-card ${e.owned ? "" : "locked"} ${oathRec ? "oathed" : ""}" style="--rarity-color:${oathRec ? "#f472b6" : rColor}" ${attr} ${hasDexHoverAnim ? 'data-chibi-hover-card="1"' : ""}>
+                <div class="${imgCls}"><img src="${esc(e.img)}" alt="${esc(e.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">${dexChibiPipHtml}</div>
                 <div class="dex-card-body">
                     <div class="dex-card-name">${nameHtml}</div>
                     <div class="dex-card-meta">
@@ -5923,6 +6001,8 @@
                 kind: "doll", rarity: d.rarity, owned: cnt > 0, count: cnt, id: d.id,
                 name: d.name, sub: d.gfl1_name || d.wclass,
                 img: d.full_image_url || d.portrait_url || "", isDark: true,
+                chibiStatic: d.chibi_url || "",
+                chibiAnimIdle: d.chibi_anim_idle || "",
                 haystack: `${d.name} ${d.gfl1_name || ""} ${d.wclass} ${d.game_version}`.toLowerCase(),
             });
         });
@@ -6476,7 +6556,13 @@
                     const posEval = st.posEval || evaluateTacticalPosition(d, slotIdx, squad, posList);
                     isUnitOptimal = Boolean(posEval && posEval.optimal);
                     const isDor = Boolean(d.id === "doll_doro" && dorProf);
-                    const chibiSrc = isDor ? dorProf.chibiImg : (d.chibi_url || d.portrait_url || d.full_image_url || "");
+                    const staticChibiSrc = isDor ? dorProf.chibiImg : (d.chibi_url || d.portrait_url || d.full_image_url || "");
+                    const animChibiSrc = (!isDor && d.chibi_anim_idle) ? d.chibi_anim_idle : "";
+                    const useSquadAnim = Boolean(animChibiSrc && isChibiAnimActive());
+                    const chibiSrc = useSquadAnim ? animChibiSrc : staticChibiSrc;
+                    const squadImgCls = useSquadAnim
+                        ? "is-webp-anim"
+                        : `idle-anim ${(!isDor && d.chibi_portrait_mode) ? "portrait-mode" : ""}`;
                     const oathRec = (state.oaths && state.oaths[d.id]) || null;
                     const dispName = isDor ? "✨ Dorothy" : (oathRec && oathRec.nickname ? oathRec.nickname : d.name);
                     const tagCls = isDor ? "dorothy" : (st.sigSync ? "sync" : "");
@@ -6491,7 +6577,7 @@
                             <div class="squad-3d-shadow"></div>
                             <div class="squad-3d-standee">
                                 <div class="squad-3d-speech"></div>
-                                <img class="squad-3d-chibi-img idle-anim ${(!isDor && d.chibi_portrait_mode) ? "portrait-mode" : ""}" style="animation-delay:${delay}s" src="${esc(chibiSrc)}" alt="${esc(dispName)}" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${esc(d.portrait_url || d.full_image_url || "")}';this.classList.add('portrait-mode');">
+                                <img class="squad-3d-chibi-img ${squadImgCls}" style="animation-delay:${delay}s" src="${esc(chibiSrc)}" ${animChibiSrc ? `data-chibi-auto="1" data-static-src="${esc(staticChibiSrc)}" data-anim-src="${esc(animChibiSrc)}" data-had-idle="${(!isDor && d.chibi_portrait_mode) ? "0" : "1"}"` : ""} alt="${esc(dispName)}" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='${esc(d.portrait_url || d.full_image_url || "")}';this.classList.remove('is-webp-anim');this.classList.add('portrait-mode');">
                                 <div class="squad-3d-base-tag ${tagCls}">
                                     ${oathRec ? oathRingSvg(11) : ""}<span>${esc(shortName(dispName, 12))}</span>
                                     <span class="squad-3d-wcls">${st.sigSync ? "★" : ""}${esc(d.wclass || "UNIT")}</span>
@@ -7971,6 +8057,7 @@
         const achModEl = document.getElementById("achievementModal");
         if (achModEl && achModEl.classList.contains("open")) return;
         if (dollModal.classList.contains("open")) {
+            if (dollVictoryTimer) { clearTimeout(dollVictoryTimer); dollVictoryTimer = null; }
             if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
             dollModal.classList.remove("open");
             playUiSfx("modal_close");

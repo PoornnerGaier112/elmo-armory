@@ -422,7 +422,10 @@
                                 <span class="squad-3d-kicker">GFL2 TACTICAL GRID // 3D CHIBI FORMATION 4×4 (A1–D4)</span>
                                 <h4 class="squad-3d-title">🎮 SÂN KHẤU ĐỘI HÌNH CHIBI 3D 4×4</h4>
                             </div>
-                            <div class="squad-bg-picker" id="squadBgPicker" role="tablist" aria-label="Chọn hình nền chiến trường 4x4"></div>
+                            <div class="squad-3d-head-tools">
+                                <button type="button" class="squad-anim-toggle-btn active" id="squadChibiAnimToggleBtn" data-chibi-anim-toggle="1" aria-pressed="true" title="Bật/Tắt hoạt ảnh Chibi Spine WebP toàn trang (an toàn RAM Safari iOS)">✨ Chibi Động: BẬT</button>
+                                <div class="squad-bg-picker" id="squadBgPicker" role="tablist" aria-label="Chọn hình nền chiến trường 4x4"></div>
+                            </div>
                         </div>
                         <div class="squad-3d-viewport" id="squad3dViewport">
                             <img class="squad-3d-bg-img" id="squad3dBgImg" src="assets/bg/bg_gfl2.webp" alt="Hình nền chiến trường Elmo" decoding="async">
@@ -1117,9 +1120,126 @@
         ].join(" ").toLowerCase();
     });
 
-    // Tạm dừng mọi CSS animation infinite khi tab trình duyệt ẩn nền để tiết kiệm GPU/pin
+    // === V3.8: BỘ ĐIỀU KHIỂN CHIBI ĐỘNG ANIMATED .WEBP + KHÓA RAM SAFARI IOS ===
+    const CHIBI_ANIM_KEY = "elmo_chibi_anim_v1";
+    let chibiAnimPref = true;
+    try {
+        const rawPref = localStorage.getItem(CHIBI_ANIM_KEY);
+        if (rawPref === "0") chibiAnimPref = false;
+    } catch (_) {}
+
+    const _chibiAnimByDollId = Object.create(null);
+    const _chibiAnimBySpeaker = Object.create(null);
+    ((PAYLOAD.gacha && PAYLOAD.gacha.dollRoster) || []).forEach((d) => {
+        if (d && d.id && (d.chibi_anim_idle || d.chibi_anim_victory)) {
+            _chibiAnimByDollId[d.id] = {
+                idle: d.chibi_anim_idle || "",
+                victory: d.chibi_anim_victory || "",
+                staticUrl: d.chibi_url || "",
+            };
+        }
+    });
+    Object.keys(SPEAKERS).forEach((sk) => {
+        const sp = SPEAKERS[sk];
+        if (sp && (sp.chibi_anim_idle || sp.chibi_anim_victory)) {
+            _chibiAnimBySpeaker[sk.toLowerCase()] = {
+                idle: sp.chibi_anim_idle || "",
+                victory: sp.chibi_anim_victory || "",
+                staticUrl: sp.avatar_url || "",
+            };
+        }
+    });
+
+    function isCalmReaderActive() {
+        if (document.body && document.body.classList.contains("reader-calm-mode")) return true;
+        try { return localStorage.getItem("elmo_reader_calm_v1") === "1"; } catch (_) { return false; }
+    }
+    function isChibiAnimActiveNow() {
+        return Boolean(chibiAnimPref && !isCalmReaderActive() && !document.hidden);
+    }
+    function applyChibiImgState(img, wantAnim) {
+        if (!img || !img.dataset) return;
+        const animSrc = img.dataset.animSrc || "";
+        const staticSrc = img.dataset.staticSrc || "";
+        if (!animSrc || !staticSrc) return;
+        if (wantAnim) {
+            if (img.getAttribute("src") !== animSrc) img.setAttribute("src", animSrc);
+            img.classList.add("is-webp-anim");
+            img.classList.remove("idle-anim");
+        } else {
+            if (img.getAttribute("src") !== staticSrc) img.setAttribute("src", staticSrc);
+            img.classList.remove("is-webp-anim");
+            if (img.dataset.hadIdle === "1") img.classList.add("idle-anim");
+        }
+    }
+    function syncAllChibiAnims() {
+        const active = isChibiAnimActiveNow();
+        document.querySelectorAll('img[data-chibi-auto="1"][data-anim-src]').forEach((img) => {
+            applyChibiImgState(img, active);
+        });
+        if (!active) {
+            document.querySelectorAll('img[data-anim-src]:not([data-chibi-auto="1"])').forEach((img) => {
+                if (img.classList.contains("is-webp-anim")) applyChibiImgState(img, false);
+            });
+        }
+        document.querySelectorAll("[data-chibi-anim-toggle]").forEach((btn) => {
+            btn.classList.toggle("active", chibiAnimPref);
+            btn.setAttribute("aria-pressed", chibiAnimPref ? "true" : "false");
+            btn.textContent = chibiAnimPref ? "✨ Chibi Động: BẬT" : "✨ Chibi Động: TẮT";
+        });
+    }
+
+    // Hover-only cho danh sách đông người (#dexGrid, #storyCastStrip, thẻ thoại Banter) CHỈ trên máy có chuột thật
+    const HAS_HOVER_POINTER = Boolean(window.matchMedia && window.matchMedia("(hover: hover)").matches);
+    if (HAS_HOVER_POINTER) {
+        document.addEventListener("pointerenter", (ev) => {
+            if (ev.pointerType === "touch" || !isChibiAnimActiveNow()) return;
+            const t = ev.target;
+            if (!t || t.nodeType !== 1) return;
+            const host = t.matches("[data-chibi-hover-card]") ? t : null;
+            if (!host) return;
+            const img = host.querySelector('img[data-anim-src]:not([data-chibi-auto="1"])');
+            if (img) applyChibiImgState(img, true);
+        }, true);
+        document.addEventListener("pointerleave", (ev) => {
+            if (ev.pointerType === "touch") return;
+            const t = ev.target;
+            if (!t || t.nodeType !== 1) return;
+            const host = t.matches("[data-chibi-hover-card]") ? t : null;
+            if (!host) return;
+            const img = host.querySelector('img[data-anim-src]:not([data-chibi-auto="1"])');
+            if (img) applyChibiImgState(img, false);
+        }, true);
+    }
+
+    window.__elmoChibiAnim = {
+        STORAGE_KEY: CHIBI_ANIM_KEY,
+        isPrefOn: () => chibiAnimPref,
+        isActive: isChibiAnimActiveNow,
+        hasHoverPointer: () => HAS_HOVER_POINTER,
+        setPref: (on) => {
+            chibiAnimPref = Boolean(on);
+            try { localStorage.setItem(CHIBI_ANIM_KEY, chibiAnimPref ? "1" : "0"); } catch (_) {}
+            syncAllChibiAnims();
+            try { document.dispatchEvent(new CustomEvent("elmo:chibi-anim-change", { detail: { pref: chibiAnimPref, active: isChibiAnimActiveNow() } })); } catch (_) {}
+            return chibiAnimPref;
+        },
+        toggle: () => window.__elmoChibiAnim.setPref(!chibiAnimPref),
+        syncAll: syncAllChibiAnims,
+        getIdleByDollId: (dollId) => (_chibiAnimByDollId[dollId] && _chibiAnimByDollId[dollId].idle) || "",
+        getVictoryByDollId: (dollId) => (_chibiAnimByDollId[dollId] && _chibiAnimByDollId[dollId].victory) || "",
+        getIdle: (speakerKey, dollId) => {
+            if (dollId && _chibiAnimByDollId[dollId] && _chibiAnimByDollId[dollId].idle) return _chibiAnimByDollId[dollId].idle;
+            const sk = String(speakerKey || "").trim().toLowerCase();
+            if (sk && _chibiAnimBySpeaker[sk] && _chibiAnimBySpeaker[sk].idle) return _chibiAnimBySpeaker[sk].idle;
+            return "";
+        },
+    };
+
+    // Tạm dừng mọi CSS animation infinite & trả Chibi Động về tĩnh khi tab trình duyệt ẩn nền để tiết kiệm RAM/GPU/pin
     document.addEventListener("visibilitychange", () => {
         document.body.classList.toggle("elmo-tab-hidden", document.hidden);
+        syncAllChibiAnims();
     });
 
     const gridEl = document.getElementById("cardsGrid");
@@ -1778,11 +1898,13 @@
 
             const initials = (b.speaker_primary || b.speaker_label || "EL").slice(0, 2).toUpperCase();
             const delaySec = ((turnIdx++) * 0.42).toFixed(2);
+            const animIdleUrl = (spInfo && spInfo.chibi_anim_idle) ? spInfo.chibi_anim_idle : "";
+            const hasHoverAnim = Boolean(animIdleUrl && !isPortrait && avatarUrl);
             const animClass = (!isAnimated && !isPortrait && avatarUrl) ? "idle-anim" : "";
             const boxClass = isPortrait ? "chibi-avatar-box portrait-mode" : "chibi-avatar-box";
 
             const avatarHtml = avatarUrl
-                ? `<img class="chibi-img ${animClass}" style="animation-delay:${delaySec}s" src="${esc(avatarUrl)}" alt="${esc(b.speaker_label)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.__fallbackChibiToMonogram(this, '${esc(initials)}')">`
+                ? `<img class="chibi-img ${animClass}" style="animation-delay:${delaySec}s" src="${esc(avatarUrl)}" ${hasHoverAnim ? `data-static-src="${esc(avatarUrl)}" data-anim-src="${esc(animIdleUrl)}" data-had-idle="${animClass ? "1" : "0"}"` : ""} alt="${esc(b.speaker_label)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.__fallbackChibiToMonogram(this, '${esc(initials)}')">`
                 : `<span class="chibi-monogram">${esc(initials)}</span>`;
 
             const spVoice = spInfo ? (spInfo.greeting_voice_url || spInfo.voice_url || "") : "";
@@ -1793,7 +1915,7 @@
                 : "";
             return `
                 <div class="chat-card" data-universe="${esc(spUniverse)}">
-                    <div class="${boxClass}" style="cursor:pointer;" data-banter-speaker="${esc(b.speaker_key)}" data-banter-voice="${esc(spVoice)}" data-banter-quote="${esc(spQuoteVi)}" title="${spVoice ? "Bấm 1 lần nghe giọng · Bấm lần 2 (hoặc nút 👤) mở Hồ Sơ Nhân Vật!" : "Bấm mở Hồ Sơ Nhân Vật"}">${avatarHtml}${dossierBadgeHtml}</div>
+                    <div class="${boxClass}" style="cursor:pointer;" ${hasHoverAnim ? 'data-chibi-hover-card="1"' : ""} data-banter-speaker="${esc(b.speaker_key)}" data-banter-voice="${esc(spVoice)}" data-banter-quote="${esc(spQuoteVi)}" title="${spVoice ? "Bấm 1 lần nghe giọng · Bấm lần 2 (hoặc nút 👤) mở Hồ Sơ Nhân Vật!" : "Bấm mở Hồ Sơ Nhân Vật"}">${avatarHtml}${dossierBadgeHtml}</div>
                     <div class="chat-body">
                         <div class="chat-speaker-row">
                             <span class="chat-speaker-name">${esc(b.speaker_label)}</span>

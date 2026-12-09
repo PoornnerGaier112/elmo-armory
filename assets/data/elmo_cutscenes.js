@@ -54,6 +54,29 @@
         wattzMrGutsyGreen: "assets/cutscenes/robots/mr_gutsy_green.webp",
     };
 
+    // V3.8: Ánh xạ Chibi Cutscene -> doll_id để ưu tiên phát Animated .webp khi công tắc Chibi Động đang BẬT
+    const CHIBI_DOLL_ID_MAP = {
+        klukaiChibi: "gfl2_klukai",
+        mechtyChibi: "gfl2_mechty",
+        levaChibi: "gfl2_leva",
+        lennaChibi: "doll_lenna",
+        suomiChibi: "gfl2_suomi",
+        koledaChibi: "gfl2_koleda",
+        papashaChibi: "gfl2_papasha",
+        mosinChibi: "gfl2_mosin_nagant",
+        nagantChibi: "gfl2_nagant",
+    };
+    function resolveCutsceneChibi(assetKey) {
+        const staticSrc = ASSETS[assetKey] || "";
+        const dollId = CHIBI_DOLL_ID_MAP[assetKey] || "";
+        const api = window.__elmoChibiAnim;
+        if (dollId && api && typeof api.isActive === "function" && api.isActive()) {
+            const animSrc = typeof api.getIdleByDollId === "function" ? api.getIdleByDollId(dollId) : "";
+            if (animSrc) return { src: animSrc, isAnim: true };
+        }
+        return { src: staticSrc, isAnim: false };
+    }
+
     const WATTZ_ROBOT_VOICES = {
         protectron: [
             { file: "assets/sfx/robots/protectron_1.mp3", text: "Multiple hostile targets detected. Requesting backup." },
@@ -1802,7 +1825,7 @@
             <span class="ecs-zzz-item z2">z</span>
             <span class="ecs-zzz-item z3">z</span>
             <div class="ecs-mechty-ava">
-                <img src="${ASSETS.mechtyChibi}" alt="Mechty Chibi" decoding="async">
+                ${(() => { const r = resolveCutsceneChibi("mechtyChibi"); return `<img class="${r.isAnim ? "is-webp-anim" : ""}" src="${r.src}" alt="Mechty Chibi" decoding="async">`; })()}
                 <div class="ecs-mechty-blanket"></div>
             </div>
             <div style="min-width:0; flex:1;">
@@ -1886,9 +1909,9 @@
         crt.innerHTML = `
             <div class="ecs-zener-hex">${hexLines.join("\n")}</div>
             <div class="ecs-zener-stage">
-                <img class="ecs-zener-chibi" src="${ASSETS.levaChibi}" alt="Leva (UMP45)" decoding="async">
+                ${(() => { const r = resolveCutsceneChibi("levaChibi"); return `<img class="ecs-zener-chibi ${r.isAnim ? "is-webp-anim" : ""}" src="${r.src}" alt="Leva (UMP45)" decoding="async">`; })()}
                 <img class="ecs-zener-logo" src="${ASSETS.hide404Logo}" alt="H.I.D.E. 404 Official Logo" decoding="async">
-                <img class="ecs-zener-chibi" src="${ASSETS.lennaChibi}" alt="Lenna (UMP9)" decoding="async">
+                ${(() => { const r = resolveCutsceneChibi("lennaChibi"); return `<img class="ecs-zener-chibi ${r.isAnim ? "is-webp-anim" : ""}" src="${r.src}" alt="Lenna (UMP9)" decoding="async">`; })()}
             </div>
             <div style="position:relative; z-index:2; font-family:'JetBrains Mono',monospace; font-size:14.5px; font-weight:800; color:#6ee7b7; letter-spacing:0.12em; text-shadow:0 0 14px #10b981; text-align:center; padding:0 16px;">${pickQuote("zener_glitch")}</div>
         `;
@@ -2111,7 +2134,7 @@
         duo.innerHTML = `
             <div class="ecs-arctic-char" title="Suomi khoe Valmet Rk 62">
                 <span class="ecs-bubble" style="border-color:#38bdf8; color:#e0f2fe;">❄️ Valmet Rk 62!</span>
-                <img class="chibi" src="${ASSETS.suomiChibi}" alt="Suomi" decoding="async">
+                ${(() => { const r = resolveCutsceneChibi("suomiChibi"); return `<img class="chibi ${r.isAnim ? "is-webp-anim" : ""}" src="${r.src}" alt="Suomi" decoding="async">`; })()}
                 <img class="prop" src="${ASSETS.rk62Prop}" alt="Valmet Rk 62" decoding="async">
             </div>
             <div class="ecs-arctic-char" style="animation-delay:0.28s;" title="Balthilde khoe SAKO Rk 95 TP">
@@ -2125,7 +2148,7 @@
         koleda.className = "ecs-koleda-cameo";
         koleda.innerHTML = `
             <span class="ecs-bubble" style="border-color:#f59e0b; color:#fef08a;">🐺 Koleda: "Ruột vẫn nhà Kalashnikov nhé~"</span>
-            <img src="${ASSETS.koledaChibi}" alt="Koleda (AK-12)" decoding="async">
+            ${(() => { const r = resolveCutsceneChibi("koledaChibi"); return `<img class="${r.isAnim ? "is-webp-anim" : ""}" src="${r.src}" alt="Koleda (AK-12)" decoding="async">`; })()}
         `;
 
         const cap = document.createElement("div");
@@ -2171,16 +2194,16 @@
         squad.innerHTML = `
             <div class="ecs-pol-unit" style="animation-delay:0.0s;">
                 <span class="ecs-bubble" style="border-color:#34d399; color:#d1fae5;">⭐ Nagant!</span>
-                <img class="chibi" src="${ASSETS.nagantChibi}" alt="Nagant" decoding="async">
+                ${(() => { const r = resolveCutsceneChibi("nagantChibi"); return `<img class="chibi ${r.isAnim ? "is-webp-anim" : ""}" src="${r.src}" alt="Nagant" decoding="async">`; })()}
             </div>
             <div class="ecs-pol-unit" style="animation-delay:0.12s;">
                 <span class="ecs-bubble" style="border-color:#6ee7b7; color:#ecfdf5;">🎯 Mosin-Nagant!</span>
-                <img class="chibi" src="${ASSETS.mosinChibi}" alt="Mosin-Nagant" decoding="async">
+                ${(() => { const r = resolveCutsceneChibi("mosinChibi"); return `<img class="chibi ${r.isAnim ? "is-webp-anim" : ""}" src="${r.src}" alt="Mosin-Nagant" decoding="async">`; })()}
             </div>
             <div class="ecs-pol-unit ecs-pol-papasha" style="animation-delay:0.06s;">
                 <span class="ecs-bubble" style="border-color:#fbbf24; color:#fef08a;">🔥 Xả băng PPSh-41!!</span>
                 <div class="ecs-pol-chibi-stage">
-                    <img class="chibi" src="${ASSETS.papashaChibi}" alt="Papasha" decoding="async">
+                    ${(() => { const r = resolveCutsceneChibi("papashaChibi"); return `<img class="chibi ${r.isAnim ? "is-webp-anim" : ""}" src="${r.src}" alt="Papasha" decoding="async">`; })()}
                     <div class="ecs-pol-ppsh-wrap">
                         <img src="${ASSETS.ppsh41Prop}" alt="PPSh-41" decoding="async">
                         <span class="ecs-muzzle-flash"></span>
