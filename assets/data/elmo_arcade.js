@@ -1,10 +1,10 @@
 /* ============================================================================
- * ELMO ARMORY V3.9c — PHÒNG HUẤN LUYỆN CHIẾN THUẬT MBV ELMO (5 MINI-GAMES)
+ * ELMO ARMORY V3.9c2 — PHÒNG HUẤN LUYỆN CHIẾN THUẬT MBV ELMO (6 MINI-GAMES)
  * Module rời Lazy-Loaded: assets/data/elmo_arcade.js
  * - 100% tái sử dụng dữ liệu cục bộ từ window.__ELMO_PAYLOAD (387 vũ khí, 165 T-Doll)
- *   + ảnh chủ đề thật đã kiểm định trong assets/arcade/ (V3.9c Phần A)
- * - 5 Chế độ: Đoán Giọng | Soi Bóng Vũ Khí | Hack Terminal RobCo (4 cấp) | Lật Thẻ Chibi (3 cấp) | Elmo 2048
- * - ElmoAudienceEngine: Thanh Giám Khảo theo độ khó + 📣 Nhờ Khán Giả (~70 nhân vật Gun Fact chia 8 Nhóm Lore)
+ *   + ảnh chủ đề thật đã kiểm định trong assets/arcade/ (V3.9c Phần A & B2)
+ * - 6 Chế độ: Đoán Giọng | Soi Bóng Vũ Khí (Chống Bẫy) | Hack RobCo (4 cấp) | Lật Thẻ (3 cấp) | Elmo 2048 | ☕ Café Zucchero Rush
+ * - ElmoAudienceEngine: Thanh Giám Khảo theo độ khó + 📣 Nhờ Khán Giả (70 nhân vật Gun Fact chia 8 Nhóm Lore)
  * - Thưởng hằng ngày lành mạnh: tối đa 3 lần/ngày (+2 Vé Thường + 300×4 Tài nguyên Xưởng)
  * - Dọn sạch audio & timer qua window.__elmoStopAllAudio(true) mỗi khi chuyển tab / đóng modal
  * ============================================================================ */
@@ -30,13 +30,53 @@
     const DAILY_REWARD_STD = 2;
     const DAILY_REWARD_PROD = 300;
 
-    // 47 vũ khí cục bộ có nền trong suốt RGBA đã kiểm định
+    // 47 vũ khí cục bộ có nền trong suốt RGBA đã kiểm định (bao gồm #337 Vertiblade ảnh cánh quạt mới V3.9c2)
     const TRANSPARENT_LOCAL_WEAPON_IDS = new Set([
         291, 299, 300, 301, 302, 303, 304, 305, 306, 307, 311, 316, 324, 329,
         330, 331, 332, 333, 335, 336, 337, 338, 339, 340, 341, 343, 344, 345,
         346, 347, 348, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363,
         364, 365, 366, 368, 371,
     ]);
+
+    // V3.9c2: Loại khỏi Soi Bóng Súng các ảnh cảnh nền/nhiều vật thể/bản vẽ không phù hợp làm bóng vũ khí
+    const SILHOUETTE_EXCLUDED_IDS = new Set([
+        322, // M134D chụp giữa triển lãm có người đứng cạnh
+        328, // 2 con dao balisong trên nền gỗ
+        350, // Ảnh chụp in-game có nhân vật cầm Plasma Katana
+        351, // Ảnh chụp in-game Crucible Blade có lửa & tay cầm
+        367, // 7 con dao phóng xếp thành chùm
+        369, // Bản vẽ kỹ thuật nhiều góc chiếu Seiryuu
+        387, // Ảnh góc nhìn thứ nhất in-game có tay nhân vật
+    ]);
+
+    // V3.9c2: Nhóm vũ khí cùng phom dáng / anh em cùng họ — TUYỆT ĐỐI KHÔNG xuất hiện cùng lúc trong 1 câu Soi Bóng
+    const SILHOUETTE_CONFLICT_GROUPS = [
+        [347, 348],               // Shishkebab & Gehenna (cùng phom kiếm lửa)
+        [353, 354, 355],          // Power Fist / Greased Lightning / Fisto!
+        [356, 357],               // Ballistic Fist & Two-Step Goodbye
+        [359, 360],               // Saturnite Fist & Super-Heated Saturnite Fist
+        [361, 362],               // Mantis Gauntlet & Embrace of the Mantis King!
+        [87, 88, 89, 90, 91],     // Súng trường đòn bẩy Winchester 1873/1886/1892 & Marlin 1894/1895
+        [165, 166],               // FN SCAR-H & FN SCAR-L
+        [160, 221, 292, 293],     // Gia tộc SIG Sauer SG 550/551/552/553
+        [227, 228, 229, 246],     // Gia tộc QBZ-191 / QBZ-192 / QBU-191 / QBZ-19X
+        [44, 51, 320, 321],       // Gia tộc Mossberg 500/590/Maverick 88
+        [139, 140],               // AM-17 & AMB-17
+        [22, 298],                // Ruger Mk III & Mk V
+        [3, 18],                  // Desert Eagle & Akimbo Desert Eagle
+        [45, 226],                // Saiga-12 REDUX & Saiga-12
+        [114, 137],               // CZ 52 & Vz. 52
+        [117, 118],               // Minebea P9 & SIG P220
+        [141, 163],               // AEK-971 & AEK-973
+        [218, 285],               // PL-14 & PL-15 Lebedev
+        [370, 371],               // Valmet Rk 62 & SAKO Rk 95 TP
+        [324, 346],               // Katana công nghệ cao & Katana GRA
+        [325, 326],               // Paladin Sword & Claymore Sword
+    ];
+    const SILHOUETTE_CONFLICT_MAP = new Map();
+    SILHOUETTE_CONFLICT_GROUPS.forEach((grp, idx) => {
+        grp.forEach((wid) => SILHOUETTE_CONFLICT_MAP.set(Number(wid), idx));
+    });
 
     // Bộ từ vựng RobCo Termlink 4 cấp độ chuẩn Fallout 4 × Elmo (độ dài đồng nhất trong mỗi nhóm)
     const HACK_BANKS = {
@@ -237,7 +277,7 @@
             icon: "💻",
             name: "Hacker & Tình Báo",
             color: "#38bdf8",
-            skillDesc: "Quét dữ liệu chuẩn xác: xóa 2 từ giả + lộ 1 ký tự (RobCo), lọc 2 đáp án sai (Quiz), quét 1 cặp thẻ (Memory), dọn 2 ô rác nhỏ nhất (2048).",
+            skillDesc: "Quét dữ liệu chuẩn xác: xóa 2 từ giả + lộ 1 ký tự (RobCo), lọc 2 đáp án sai (Quiz), quét 1 cặp thẻ (Memory), dọn 2 ô rác (2048), giao ngay đơn gấp nhất (Café).",
             members: [
                 { id: "gfl2_leva", name: "Leva", line: "Tôi vừa chọc thẳng vào tường lửa hệ thống rồi~ Dữ liệu rác đã bị quét sạch, phần còn lại giao cho Chỉ huy đấy!" },
                 { id: "doll_lenna", name: "Lenna", line: "Mạng lưới tình báo Đội 404 tới chi viện :3 Em đã lọc sẵn nhiễu cho Chỉ huy rồi nè!" },
@@ -254,7 +294,7 @@
             icon: "🎯",
             name: "Xạ Thủ & Trinh Sát",
             color: "#a78bfa",
-            skillDesc: "Ghim mục tiêu sắc lẹm: đánh dấu 2 ứng viên mật khẩu (RobCo), lọc 2 đáp án + mở gợi ý (Quiz), ghim 1 cặp thẻ (Memory), bắn tỉa nâng cấp ×2 một ô chủ lực (2048).",
+            skillDesc: "Ghim mục tiêu sắc lẹm: đánh dấu 2 ứng viên mật khẩu (RobCo), lọc 2 đáp án + mở gợi ý (Quiz), ghim 1 cặp thẻ (Memory), nâng ×2 ô chủ lực (2048), giao ngay đơn gấp nhất (Café).",
             members: [
                 { id: "gfl2_makiatto", name: "Makiatto", line: "Đứng gọn ra để tôi ngắm! Đã khóa chết mục tiêu rồi — lần này mà bắn hụt nữa là tôi giận thật đấy!" },
                 { id: "gfl2_asteria", name: "Asteria", line: "Khoảng cách đã đo chuẩn, mục tiêu giả đã bị gạch khỏi ống ngắm. Ra đòn dứt khoát đi, Chỉ huy." },
@@ -275,7 +315,7 @@
             icon: "☕",
             name: "Quán Trà & Hậu Cần Y Tế",
             color: "#34d399",
-            skillDesc: "Hồi phục & tiếp tế: hồi đầy lượt thử + xóa 1 từ giả (RobCo), +6s / gỡ xoay + loại 1 đáp án (Quiz), giảm -2 lượt lật + hé thẻ (Memory), dọn rác & ghép hỗ trợ (2048).",
+            skillDesc: "Hồi phục & tiếp tế: hồi lượt + xóa từ giả (RobCo), +6s / gỡ xoay (Quiz), -2 lượt lật (Memory), hỗ trợ ghép (2048), hồi 100% kiên nhẫn toàn quán +5s (Café).",
             members: [
                 { id: "gfl2_springfield", name: "Springfield", line: "Uống một ngụm trà đen Café Zucchero lấy lại bình tĩnh nào~ Chị đã dọn bớt chướng ngại cho em rồi đấy." },
                 { id: "gfl2_centaureissi", name: "Centaureissi", line: "Khăn lạnh và trà nóng đã sẵn sàng. Tôi đã sắp xếp lại bàn đấu thật ngăn nắp cho Chỉ huy." },
@@ -292,7 +332,7 @@
             icon: "💥",
             name: "Đột Kích & Hỏa Lực Hạng Nặng",
             color: "#f97316",
-            skillDesc: "Phá hủy chướng ngại: nổ tung 3 từ giả (RobCo), thổi bay 2 đáp án sai (Quiz), ghép thẳng 1 cặp thẻ (Memory), ĐẬP VỠ 🔒 Hòm Đạn hoặc thổi bay các ô 2 (2048)!",
+            skillDesc: "Phá hủy chướng ngại: nổ 3 từ giả (RobCo), bay 2 đáp án sai (Quiz), ghép thẳng 1 cặp (Memory), ĐẬP VỠ 🔒 Hòm Đạn (2048), tốc hành giao liền 2 đơn cùng lúc (Café)!",
             members: [
                 { id: "doll_voymastina", name: "Voymastina", line: "Chướng ngại trước mặt chỉ cần một cú đấm là vỡ vụn. Đường đã sạch — tiến lên đi, Chỉ huy." },
                 { id: "gfl2_klukai", name: "Klukai", line: "Lựu đạn nổ sạch mấy thứ vướng víu rồi đấy. Thấy tôi giải quyết gọn gàng hơn hẳn chưa?" },
@@ -315,7 +355,7 @@
             icon: "🎤",
             name: "Thần Tượng & Truyền Cảm Hứng",
             color: "#f472b6",
-            skillDesc: "Buff sĩ khí toàn diện: +1 lượt thử & xóa 2 từ giả (RobCo), lọc 2 đáp án +5s/mở gợi ý (Quiz), sáng 4 thẻ có cặp (Memory), nâng cấp 1 ô + dọn ô rác (2048).",
+            skillDesc: "Buff sĩ khí toàn diện: +1 lượt & xóa 2 từ giả (RobCo), lọc 2 đáp án +5s (Quiz), sáng 4 thẻ (Memory), nâng 1 ô (2048), đóng băng kiên nhẫn 8s + ×2 điểm đơn tới (Café).",
             members: [
                 { id: "gfl2_yoohee", name: "Yoohee", line: "Sân khấu Elmo bừng sáng nào ★ Một bước nhảy khuấy động là xóa tan áp lực, tiếp thêm sĩ khí cho Chỉ huy liền!" },
                 { id: "gfl2_vepley", name: "Vepley", line: "Mr. Pizza cùng Vepley tới cổ vũ Chỉ huy đây!! Tỏa sáng lấp lánh giúp Chỉ huy thấy rõ đáp án ngay nào ★" },
@@ -334,7 +374,7 @@
             icon: "⚔️",
             name: "Kiếm Sĩ & Cận Chiến",
             color: "#fb7185",
-            skillDesc: "Nhát chém gọn gàng: chém 2 từ giả + kích ngoặc thưởng (RobCo), chém bỏ 2 đáp án sai (Quiz), chém ghép luôn 1 cặp (Memory), cắt gọn 2 ô yếu nhất & nâng 1 ô (2048).",
+            skillDesc: "Nhát chém gọn gàng: chém 2 từ giả + kích ngoặc (RobCo), bỏ 2 đáp án sai (Quiz), ghép 1 cặp (Memory), dọn 2 ô yếu (2048), tốc hành giao liền 2 đơn cùng lúc (Café)!",
             members: [
                 { id: "doll_krolik", name: "Krolik", line: "Tai thỏ nghe rõ hết rồi!! Một đường kiếm chém đứt đôi đám gây nhiễu — nhanh gọn lẹ chưa?!" },
                 { id: "gfl2_phaetusa", name: "Phaetusa", line: "Lưỡi hái Sweeper quét qua là sạch bóng mục tiêu thừa. Không gian đã mở, đến lượt ngài." },
@@ -351,7 +391,7 @@
             icon: "🔮",
             name: "Đặc Dị & Mèo Hoang",
             color: "#c084fc",
-            skillDesc: "Trực giác kỳ bí: lộ chữ đầu & cuối mật khẩu + xóa 1 từ giả (RobCo), lọc 2 đáp án + gợi ý 2 chữ cái đầu (Quiz), vờn lộ 1 cặp thẻ (Memory), hợp nhất 2 ô giống nhau từ xa (2048)!",
+            skillDesc: "Trực giác kỳ bí: lộ chữ đầu/cuối mật khẩu (RobCo), lộ 2 ký tự đầu (Quiz), vờn lộ 1 cặp thẻ (Memory), ghép từ xa (2048), đóng băng kiên nhẫn 8s + ×2 điểm đơn tới (Café)!",
             members: [
                 { id: "gfl2_andoris", name: "Andoris", line: "Hả? Ồ, ụ súng điện của tôi vừa tự động phát hiện ra manh mối bí ẩn luôn rồi nè~ Tiện ghê đó Chỉ huy!" },
                 { id: "doll_peritya", name: "Peritya", line: "*Meo~* Trực giác loài mèo cảm nhận được luồng dữ liệu đang rung động đúng chỗ này... Chạm thử xem." },
@@ -365,7 +405,7 @@
             icon: "🃏",
             name: "Tấu Hài & Hỗn Loạn Yêu Thương",
             color: "#fbbf24",
-            skillDesc: "Hỗn loạn nhưng 100% CÓ ÍCH: nhiễu máy xóa 2 từ giả +1 lượt (RobCo), trêu gạt 2 đáp án sai (Quiz), vồ trúng 1 cặp thẻ (Memory), biến đổi ô giúp ghép combo ngay (2048)!",
+            skillDesc: "Hỗn loạn nhưng 100% CÓ ÍCH: +1 lượt & xóa 2 từ giả (RobCo), gạt 2 đáp án sai (Quiz), vồ 1 cặp thẻ (Memory), đổi ô ghép combo (2048), mang bánh nịnh khách +10s (Café)!",
             members: [
                 { id: "doll_soppo", name: "Soppo", line: "Hí hí! Em thả RO Dinergate chạy ngang qua bàn phím... Ơ nó đá bay đúng mấy đáp án sai luôn nè Chỉ huy ơi!!" },
                 { id: "doll_faelynn", name: "Faelynn (G41)", line: "Gâu! Em ngậm mất mấy miếng giấy đáp án giả giấu xuống gầm bàn rồi! Homete! Xoa đầu em đi Chỉ huy~!" },
@@ -509,6 +549,7 @@
                     bestMem: Number(raw.bestMem || 0),
                     best2048: Number(raw.best2048 || 0),
                     best2048Tile: Number(raw.best2048Tile || 0),
+                    bestCafe: Number(raw.bestCafe || 0),
                 };
             }
             return {
@@ -517,9 +558,10 @@
                 bestMem: Number((raw && raw.bestMem) || 0),
                 best2048: Number((raw && raw.best2048) || 0),
                 best2048Tile: Number((raw && raw.best2048Tile) || 0),
+                bestCafe: Number((raw && raw.bestCafe) || 0),
             };
         } catch (_) {
-            return { date: today, claimed: 0, bestMem: 0, best2048: 0, best2048Tile: 0 };
+            return { date: today, claimed: 0, bestMem: 0, best2048: 0, best2048Tile: 0, bestCafe: 0 };
         }
     }
 
@@ -563,8 +605,8 @@
 
     const LOCAL_VOICE_DOLLS = DOLL_ROSTER.filter((d) => isLocalAsset(d.voice_url) || isLocalAsset(d.greeting_voice_url));
     const ALL_VOICE_DOLLS = DOLL_ROSTER.filter((d) => Boolean((d.voice_url && String(d.voice_url).trim()) || (d.greeting_voice_url && String(d.greeting_voice_url).trim())));
-    const SILHOUETTE_TRANSP_WEAPONS = WEAPONS.filter((w) => TRANSPARENT_LOCAL_WEAPON_IDS.has(Number(w.id)) && isLocalAsset(w.weapon_image_url));
-    const SILHOUETTE_ALL_LOCAL_WEAPONS = WEAPONS.filter((w) => isLocalAsset(w.weapon_image_url));
+    const SILHOUETTE_TRANSP_WEAPONS = WEAPONS.filter((w) => TRANSPARENT_LOCAL_WEAPON_IDS.has(Number(w.id)) && !SILHOUETTE_EXCLUDED_IDS.has(Number(w.id)) && isLocalAsset(w.weapon_image_url));
+    const SILHOUETTE_ALL_LOCAL_WEAPONS = WEAPONS.filter((w) => !SILHOUETTE_EXCLUDED_IDS.has(Number(w.id)) && isLocalAsset(w.weapon_image_url));
     const MEMORY_CHIBI_DOLLS = DOLL_ROSTER.filter((d) => Boolean(pickLocalChibi(d)));
 
     // === CSS RIÊNG CHO PHÒNG HUẤN LUYỆN (#arcadeModal — V3.9c) ===
@@ -996,10 +1038,157 @@
             .arc-2048-num { font-size: 12.5px; }
             .arc-2048-rank { font-size: 8px; }
         }
+
+        /* CHẾ ĐỘ 6: ☕ CAFÉ ZUCCHERO RUSH (V3.9c2) */
+        .arc-cafe-stage {
+            position: relative; border-radius: 12px; overflow: hidden;
+            border: 1.5px solid rgba(251, 191, 36, 0.42);
+            background: linear-gradient(180deg, rgba(16, 11, 18, 0.72), rgba(9, 13, 24, 0.94)),
+                        url("assets/arcade/bg_zucchero_cafe.webp") center / cover no-repeat;
+            padding: 12px; display: flex; flex-direction: column; gap: 10px;
+            box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.65);
+        }
+        .arc-cafe-top {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+            background: rgba(14, 11, 20, 0.84); border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 10px; padding: 8px 11px;
+        }
+        .arc-cafe-staff { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .arc-cafe-staff-avas { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+        .arc-cafe-staff-avas img {
+            width: 34px; height: 34px; border-radius: 8px; object-fit: contain;
+            background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.45); padding: 1px;
+        }
+        .arc-cafe-staff-note { font-size: 11.5px; color: #fde68a; line-height: 1.35; }
+        .arc-cafe-kpis { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .arc-cafe-kpi {
+            background: rgba(10, 17, 30, 0.9); border: 1px solid rgba(100, 130, 168, 0.42);
+            border-radius: 8px; padding: 4px 9px; font-family: var(--font-mono); font-size: 11.5px;
+            color: #e2e8f0; display: inline-flex; align-items: center; gap: 5px;
+        }
+        .arc-cafe-kpi strong { color: #fde047; font-size: 13px; }
+        .arc-cafe-kpi.freeze { border-color: #38bdf8; background: rgba(14, 65, 98, 0.85); color: #bae6fd; }
+        .arc-cafe-seats {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px;
+        }
+        .arc-cafe-seat {
+            background: rgba(12, 18, 32, 0.9); border: 1.5px solid rgba(100, 130, 168, 0.42);
+            border-radius: 11px; padding: 9px; display: flex; flex-direction: column; gap: 7px;
+            cursor: pointer; transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
+            text-align: left; color: #f8fafc;
+        }
+        .arc-cafe-seat:hover { border-color: rgba(251, 191, 36, 0.65); }
+        .arc-cafe-seat.active {
+            border-color: #fbbf24; background: rgba(34, 24, 16, 0.92);
+            box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45), 0 6px 18px rgba(251, 191, 36, 0.18);
+        }
+        .arc-cafe-seat.vip { border-color: rgba(244, 114, 182, 0.72); }
+        .arc-cafe-seat.vip.active { border-color: #fde047; box-shadow: 0 0 18px rgba(244, 114, 182, 0.35); }
+        .arc-cafe-guest-head { display: flex; align-items: center; gap: 8px; }
+        .arc-cafe-guest-ava {
+            width: 50px; height: 50px; border-radius: 9px; flex-shrink: 0;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.18), rgba(7, 11, 20, 0.92) 78%);
+            border: 1px solid rgba(251, 191, 36, 0.42); display: flex; align-items: center; justify-content: center;
+            overflow: hidden; padding: 2px;
+        }
+        .arc-cafe-guest-ava img { width: 100%; height: 100%; object-fit: contain; }
+        .arc-cafe-guest-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .arc-cafe-guest-name {
+            font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 13px; font-weight: 700;
+            color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .arc-cafe-vip-tag {
+            display: inline-block; width: fit-content; font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+            padding: 1px 6px; border-radius: 99px; background: rgba(244, 114, 182, 0.22);
+            border: 1px solid rgba(244, 114, 182, 0.6); color: #fbcfe8;
+        }
+        .arc-cafe-guest-say {
+            font-size: 11px; color: #cbd5e1; line-height: 1.35; font-style: italic;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+            min-height: 29px;
+        }
+        .arc-cafe-order-row {
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            background: rgba(6, 10, 19, 0.85); border: 1px solid rgba(100, 130, 168, 0.35);
+            border-radius: 8px; padding: 6px;
+        }
+        .arc-cafe-ord-slot {
+            width: 44px; height: 44px; border-radius: 8px; position: relative;
+            background: rgba(20, 29, 46, 0.9); border: 1.5px solid rgba(148, 163, 184, 0.35);
+            display: flex; align-items: center; justify-content: center; padding: 4px;
+        }
+        .arc-cafe-ord-slot img { width: 100%; height: 100%; object-fit: contain; }
+        .arc-cafe-ord-slot.matched { border-color: #34d399; background: rgba(6, 78, 59, 0.72); }
+        .arc-cafe-ord-slot.next { border-color: #fbbf24; box-shadow: 0 0 10px rgba(251, 191, 36, 0.35); }
+        .arc-cafe-ord-idx {
+            position: absolute; top: -5px; left: -5px; width: 16px; height: 16px; border-radius: 99px;
+            background: #0f172a; border: 1px solid rgba(251, 191, 36, 0.65); color: #fde68a;
+            font-family: var(--font-mono); font-size: 9px; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .arc-cafe-pat-track {
+            width: 100%; height: 7px; border-radius: 99px; background: rgba(30, 41, 59, 0.92); overflow: hidden;
+        }
+        .arc-cafe-pat-fill {
+            height: 100%; border-radius: 99px; background: linear-gradient(90deg, #34d399, #22c55e);
+            transition: width 0.1s linear;
+        }
+        .arc-cafe-pat-fill.warn { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+        .arc-cafe-pat-fill.low { background: linear-gradient(90deg, #ef4444, #f43f5e); }
+        .arc-cafe-pat-fill.frozen { background: linear-gradient(90deg, #38bdf8, #a5f3fc); }
+        .arc-cafe-tray-box {
+            background: rgba(11, 16, 28, 0.92); border: 1.5px solid rgba(251, 191, 36, 0.38);
+            border-radius: 11px; padding: 9px 11px; display: flex; flex-direction: column; gap: 8px;
+        }
+        .arc-cafe-tray-head {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+        }
+        .arc-cafe-tray-slots { display: flex; align-items: center; gap: 6px; min-height: 44px; flex-wrap: wrap; }
+        .arc-cafe-tray-chip {
+            display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 8px;
+            background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(251, 191, 36, 0.5);
+            font-size: 11.5px; color: #fef3c7; font-weight: 700;
+        }
+        .arc-cafe-tray-chip img { width: 24px; height: 24px; object-fit: contain; }
+        .arc-cafe-menu {
+            display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px;
+        }
+        .arc-cafe-item-btn {
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+            min-height: 68px; padding: 6px 4px; border-radius: 10px; cursor: pointer;
+            border: 1.5px solid rgba(100, 130, 168, 0.48); background: rgba(15, 24, 40, 0.92);
+            color: #f1f5f9; font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 11.5px; font-weight: 700;
+            transition: transform 0.1s ease, border-color 0.14s ease, background-color 0.14s ease;
+            touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+        }
+        .arc-cafe-item-btn:hover:not(:disabled) { border-color: #fbbf24; background: rgba(48, 32, 16, 0.88); transform: translateY(-1px); }
+        .arc-cafe-item-btn:active:not(:disabled) { transform: scale(0.96); }
+        .arc-cafe-item-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .arc-cafe-item-btn img { width: 34px; height: 34px; object-fit: contain; }
+        .arc-cafe-tray-acts { display: flex; gap: 7px; flex-wrap: wrap; }
+        .arc-cafe-tray-acts .g-btn, .arc-cafe-tray-acts .g-mini-btn { min-height: 40px; touch-action: manipulation; }
+        .arc-cafe-flash {
+            font-family: var(--font-mono); font-size: 11.5px; padding: 5px 10px; border-radius: 7px;
+            background: rgba(6, 78, 59, 0.65); border: 1px solid rgba(52, 211, 153, 0.55); color: #a7f3d0;
+        }
+        .arc-cafe-flash.err {
+            background: rgba(127, 29, 29, 0.72); border-color: rgba(248, 113, 113, 0.65); color: #fecaca;
+        }
+        @media (max-width: 768px), (pointer: coarse) {
+            .arc-cafe-stage { padding: 9px; gap: 8px; }
+            .arc-cafe-seats { grid-template-columns: 1fr; gap: 7px; }
+            .arc-cafe-seat { padding: 8px; gap: 5px; touch-action: manipulation; }
+            .arc-cafe-guest-ava { width: 44px; height: 44px; }
+            .arc-cafe-ord-slot { width: 40px; height: 40px; }
+            .arc-cafe-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+            .arc-cafe-item-btn { min-height: 58px; font-size: 11px; padding: 6px 4px; }
+            .arc-cafe-item-btn img { width: 30px; height: 30px; }
+            .arc-cafe-tray-acts .g-btn { flex: 1 1 auto; min-height: 44px; }
+        }
     `;
 
-    // === TRẠNG THÁI 5 MINI-GAME & KHÁN GIẢ ===
-    let activeMode = "voice"; // voice | silhouette | hack | memory | 2048
+    // === TRẠNG THÁI 6 MINI-GAME & KHÁN GIẢ ===
+    let activeMode = "voice"; // voice | silhouette | hack | memory | 2048 | cafe
     let showGroupsDrawer = false;
 
     // Mode 1: Voice
@@ -1031,10 +1220,18 @@
     let g2048 = null;
     let g2048Ref = null, g2048HelpUsed = false, g2048LastHelp = null;
 
+    // Mode 6: Café Zucchero Rush
+    let cafeDiff = "normal"; // easy | normal | hard
+    let cafeState = null;
+    let cafeTimer = null, cafeClearTrayTimer = null;
+    let cafeRef = null, cafeHelpUsed = false, cafeLastHelp = null;
+
     function clearAllArcadeTimers() {
         if (voiceSpeedTimer) { clearInterval(voiceSpeedTimer); voiceSpeedTimer = null; }
         if (memLockTimer) { clearTimeout(memLockTimer); memLockTimer = null; }
         if (memPeekTimer) { clearTimeout(memPeekTimer); memPeekTimer = null; }
+        if (cafeTimer) { clearInterval(cafeTimer); cafeTimer = null; }
+        if (cafeClearTrayTimer) { clearTimeout(cafeClearTrayTimer); cafeClearTrayTimer = null; }
     }
 
     function bindAudienceControls(onCallHelp) {
@@ -1088,6 +1285,7 @@
                             <button type="button" class="arc-tab-btn" data-arc-mode="hack">💻 Hack RobCo</button>
                             <button type="button" class="arc-tab-btn" data-arc-mode="memory">🃏 Lật Thẻ</button>
                             <button type="button" class="arc-tab-btn" data-arc-mode="2048">🔢 Elmo 2048</button>
+                            <button type="button" class="arc-tab-btn" data-arc-mode="cafe">☕ Café Zucchero</button>
                         </div>
                         <div class="arc-daily-pill" id="arcDailyPill">🎁 Thưởng hôm nay: 0/3</div>
                     </div>
@@ -1382,12 +1580,46 @@
     }
 
     // =========================================================================
-    // CHẾ ĐỘ 2: 🔫 SOI BÓNG VŨ KHÍ (DỄ / KHÓ — ẨN GỢI Ý + XOAY 12°)
+    // CHẾ ĐỘ 2: 🔫 SOI BÓNG VŨ KHÍ (DỄ / KHÓ — CHỐNG CÂU HỎI BẪY V3.9c2)
     // =========================================================================
     function shortWeaponTitle(w) {
         const raw = String(w.display_title || w.raw_heading || `Vũ khí #${w.id}`).trim();
         const part = raw.split("—")[0].trim();
         return part.length >= 4 ? part : raw;
+    }
+
+    function normalizeWeaponStem(w) {
+        return shortWeaponTitle(w)
+            .toLowerCase()
+            .replace(/^(?:cw|f4nv|mwii|mwiii|mw2019|mw2022|black ops 6|escape from boston|anotherone|select|capital wasteland|mojave|classic|the)\s+/g, "")
+            .replace(/[^a-z0-9]+/g, " ")
+            .trim();
+    }
+
+    function isSilhouetteTrapPair(a, b) {
+        if (!a || !b) return true;
+        const idA = Number(a.id), idB = Number(b.id);
+        if (idA === idB) return true;
+        // 1. Cấm trùng tuyệt đối đường dẫn ảnh
+        const urlA = String(a.weapon_image_url || "").trim().toLowerCase();
+        const urlB = String(b.weapon_image_url || "").trim().toLowerCase();
+        if (urlA && urlB && urlA === urlB) return true;
+        // 2. Cấm trùng nhóm phom dáng / anh em cùng họ đã kiểm toán
+        if (SILHOUETTE_CONFLICT_MAP.has(idA) && SILHOUETTE_CONFLICT_MAP.get(idA) === SILHOUETTE_CONFLICT_MAP.get(idB)) {
+            return true;
+        }
+        // 3. Cấm trùng tên gốc / biến thể cùng dòng súng (VD: Desert Eagle vs Twin Eagles, QBZ-191 vs QBZ-19X)
+        const sA = normalizeWeaponStem(a);
+        const sB = normalizeWeaponStem(b);
+        if (sA && sB && (sA === sB || (sA.length >= 6 && sB.includes(sA)) || (sB.length >= 6 && sA.includes(sB)))) {
+            return true;
+        }
+        const modelA = sA.match(/(?:qbz|qbu|sg\s*55|scar|mossberg|winchester|marlin|desert eagle|eagle|saiga|aek|pl\s*1[45]|shishkebab|saturnite|bumper sword|mantis|recharger|power fist|ballistic fist)/);
+        const modelB = sB.match(/(?:qbz|qbu|sg\s*55|scar|mossberg|winchester|marlin|desert eagle|eagle|saiga|aek|pl\s*1[45]|shishkebab|saturnite|bumper sword|mantis|recharger|power fist|ballistic fist)/);
+        if (modelA && modelB && modelA[0].replace(/\s+/g, "") === modelB[0].replace(/\s+/g, "")) {
+            return true;
+        }
+        return false;
     }
 
     function nextSilhouetteQuestion(repickRef = false) {
@@ -1414,10 +1646,23 @@
         silRecent.push(target.id);
         if (silRecent.length > Math.min(16, pool.length - 1)) silRecent.shift();
 
+        // Chọn 3 đáp án nhiễu đảm bảo KHÔNG có bất kỳ cặp nào dính bẫy trùng ảnh / trùng dòng súng
+        const chosen = [target];
+        const tryAdd = (list, limit) => {
+            const shuffled = shuffle(list);
+            for (let i = 0; i < shuffled.length && chosen.length < limit; i += 1) {
+                const cand = shuffled[i];
+                if (chosen.every((picked) => !isSilhouetteTrapPair(picked, cand))) {
+                    chosen.push(cand);
+                }
+            }
+        };
         const sameCat = pool.filter((w) => w.id !== target.id && w.category === target.category);
         const otherCat = pool.filter((w) => w.id !== target.id && w.category !== target.category);
-        const distractors = [...shuffle(sameCat).slice(0, 2), ...shuffle(otherCat)].slice(0, 3);
-        const options = shuffle([target, ...distractors]);
+        tryAdd(sameCat, 3);  // Tối đa 2 đáp án nhiễu cùng loại (an toàn không trùng dòng)
+        tryAdd(otherCat, 4); // Bù cho đủ 4 đáp án
+        if (chosen.length < 4) tryAdd(sameCat, 4);
+        const options = shuffle(chosen);
         silCurrent = {
             target,
             isTransparent: TRANSPARENT_LOCAL_WEAPON_IDS.has(Number(target.id)),
@@ -2451,18 +2696,587 @@
         }
     }
 
+    // =========================================================================
+    // CHẾ ĐỘ 6: ☕ CAFÉ ZUCCHERO RUSH (CẢM HỨNG ZUCCHERO CAT CAFÉ GFL2 — 3 ĐỘ KHÓ)
+    // =========================================================================
+    const CAFE_MENU = [
+        { id: "coffee",  label: "Cà Phê Đen", icon: "assets/arcade/items/item_coffee.webp" },
+        { id: "tea",     label: "Trà Đen",    icon: "assets/arcade/items/item_tea.webp" },
+        { id: "cake",    label: "Bánh Ngọt",  icon: "assets/arcade/items/item_cake.webp" },
+        { id: "dessert", label: "Kem Sundae", icon: "assets/arcade/items/item_dessert.webp" },
+        { id: "gift",    label: "Hộp Quà",    icon: "assets/arcade/items/item_gift_box.webp" },
+    ];
+    const CAFE_MENU_MAP = {};
+    CAFE_MENU.forEach((m) => { CAFE_MENU_MAP[m.id] = m; });
+
+    const CAFE_DIFFS = {
+        easy:   { label: "Dễ (6 đơn · 60s)",    goal: 6,  timeSec: 60, minLen: 2, maxLen: 2, drainPerSec: 2.7, tier: "easy" },
+        normal: { label: "Chuẩn (10 đơn · 65s)", goal: 10, timeSec: 65, minLen: 2, maxLen: 3, drainPerSec: 3.7, tier: "normal" },
+        hard:   { label: "🔥 Khó (14 đơn · 70s)", goal: 14, timeSec: 70, minLen: 2, maxLen: 3, drainPerSec: 5.2, tier: "hard" },
+    };
+
+    const CAFE_VIP_EGGS = [
+        {
+            id: "speaker:persica",
+            name: "Persica (VIP)",
+            badge: "☕ Combo 3 Cà Phê Đen",
+            order: ["coffee", "coffee", "coffee"],
+            say: "3 ly Cà Phê Đen đặc gấp nha Chỉ huy! Pha lẹ chị thưởng thêm +5s & +150đ liền!",
+            bonusTime: 5,
+            bonusScore: 150,
+            fastMsg: "☕ Persica tỉnh ngủ tức thì! Thưởng tốc độ: +5s & +150 điểm!",
+        },
+        {
+            id: "gfl2_makiatto",
+            name: "Makiatto (VIP)",
+            badge: "🍰 Đơn Bánh Tsundere",
+            order: ["coffee", "cake"],
+            say: "Đ-đừng hiểu lầm! Tôi chỉ ghé mua cà phê với bánh ngọt thử vị thôi, đồ ngốc!",
+            bonusTime: 2,
+            bonusScore: 100,
+            fastMsg: "🍰 Makiatto đỏ mặt cầm bánh đi: \"C-cũng tạm được...\" (+100đ, +2s)!",
+        },
+        {
+            id: "gfl2_sabrina",
+            name: "Sabrina (VIP)",
+            badge: "🍨 Tiệc Ngọt Đặc Biệt",
+            order: ["cake", "dessert", "gift"],
+            say: "Bánh ngọt, kem Sundae và hộp quà tráng miệng~ Ước gì ngày nào cũng ở Café Zucchero!",
+            bonusTime: 3,
+            bonusScore: 120,
+            fastMsg: "🍨 Sabrina mắt sáng rực khen ngon không ngớt! (+120đ, +3s)!",
+        },
+        {
+            id: "gfl2_papasha",
+            name: "Papasha (VIP)",
+            badge: "🍨 Nói Không Với Đồ Mạnh",
+            order: ["dessert", "cake"],
+            say: "Đừng pha đồ uống mạnh cho em nha, em chỉ ăn kem lạnh với bánh ngọt thôi~!",
+            bonusTime: 2,
+            bonusScore: 100,
+            fastMsg: "🍨 Papasha mừng rỡ ôm ly kem Sundae! (+100đ, +2s)!",
+        },
+    ];
+
+    const CAFE_STAFF_LINES = [
+        "Springfield: \"Giữ nhịp pha chế thật êm ái nhé Chỉ huy, trà bánh mới ra lò thơm lắm~\"",
+        "Centaureissi: \"Chú ý đúng thứ tự 1 → 2 → 3 trên đơn khách gọi, tôi đã xếp sẵn nguyên liệu rồi.\"",
+        "Cecilia: \"Khách VIP có thưởng thêm thời gian đó Chỉ huy ơi! Chạm chọn bàn để ưu tiên khách sắp hết kiên nhẫn nhé!\"",
+    ];
+
+    const CAFE_REGULAR_QUOTES = [
+        "Cho em đơn này đúng thứ tự nha Chỉ huy~",
+        "Quán Café Zucchero hôm nay thơm nức mũi luôn!",
+        "Đang nghỉ giữa ca tuần tra, làm giúp tôi phần này nhé!",
+        "Nghe đồn Chỉ huy trực quầy pha chế siêu chuẩn!",
+        "Pha nhanh giúp em chút nha, sắp tới giờ tập kết rồi!",
+    ];
+
+    function makeCafeGuest(cfg, existingIds, forceEgg) {
+        const usedSet = new Set(existingIds || []);
+        // 30% tỉ lệ gọi khách Lore Easter Egg (hoặc ép lần đầu để người chơi chắc chắn gặp!)
+        const availEggs = CAFE_VIP_EGGS.filter((e) => !usedSet.has(e.id));
+        if (availEggs.length && (forceEgg || Math.random() < 0.30)) {
+            const egg = pickOne(availEggs);
+            const vis = resolveCharacterMeta({ id: egg.id, name: egg.name });
+            // Ở chế độ Dễ, vẫn giữ nguyên combo 3 cà phê đặc trưng của Persica, còn Sabrina 2-3 món
+            const ord = (cfg.maxLen === 2 && egg.id !== "speaker:persica") ? egg.order.slice(0, 2) : egg.order.slice();
+            return {
+                uid: Math.random().toString(36).slice(2, 9),
+                id: egg.id,
+                name: egg.name,
+                chibi: vis.chibi,
+                say: egg.say,
+                badge: egg.badge,
+                isVip: true,
+                egg,
+                order: ord,
+                patience: 100,
+            };
+        }
+        const excludeStaff = new Set(["gfl2_springfield", "gfl2_centaureissi", "gfl2_cecilia"]);
+        const cands = MEMORY_CHIBI_DOLLS.filter((d) => !usedSet.has(d.id) && !excludeStaff.has(d.id));
+        const doll = pickOne(cands.length ? cands : MEMORY_CHIBI_DOLLS);
+        const len = cfg.minLen === cfg.maxLen ? cfg.minLen : (Math.random() < 0.45 ? cfg.minLen : cfg.maxLen);
+        const order = [];
+        for (let i = 0; i < len; i += 1) {
+            order.push(pickOne(CAFE_MENU).id);
+        }
+        return {
+            uid: Math.random().toString(36).slice(2, 9),
+            id: doll ? doll.id : "gfl2_groza",
+            name: doll ? doll.name : "Groza",
+            chibi: doll ? pickLocalChibi(doll, true) : "assets/chibis/gfl2_groza.webp",
+            say: pickOne(CAFE_REGULAR_QUOTES),
+            badge: "",
+            isVip: false,
+            egg: null,
+            order,
+            patience: 100,
+        };
+    }
+
+    function stopCafeTimers() {
+        if (cafeTimer) { clearInterval(cafeTimer); cafeTimer = null; }
+        if (cafeClearTrayTimer) { clearTimeout(cafeClearTrayTimer); cafeClearTrayTimer = null; }
+    }
+
+    function startCafeLoop() {
+        stopCafeTimers();
+        if (!cafeState || cafeState.status !== "playing") return;
+        const cfg = CAFE_DIFFS[cafeState.diffKey] || CAFE_DIFFS.normal;
+        cafeTimer = setInterval(() => {
+            if (activeMode !== "cafe" || !cafeState || cafeState.status !== "playing") {
+                stopCafeTimers();
+                return;
+            }
+            const cs = cafeState;
+            cs.timeLeft = Math.max(0, Math.round((cs.timeLeft - 0.1) * 10) / 10);
+            if (cs.freezeLeft > 0) {
+                cs.freezeLeft = Math.max(0, Math.round((cs.freezeLeft - 0.1) * 10) / 10);
+            }
+            const clk = document.getElementById("cafeClockTxt");
+            if (clk) clk.textContent = `${cs.timeLeft.toFixed(1)}s`;
+            const fz = document.getElementById("cafeFreezeBadge");
+            if (fz) {
+                if (cs.freezeLeft > 0) {
+                    fz.style.display = "inline-flex";
+                    fz.textContent = `❄️ Đóng băng ${cs.freezeLeft.toFixed(1)}s`;
+                } else {
+                    fz.style.display = "none";
+                }
+            }
+
+            let seatChanged = false;
+            if (cs.freezeLeft <= 0) {
+                cs.seats.forEach((seat, idx) => {
+                    if (!seat) return;
+                    const mult = seat.isVip ? 0.92 : 1.0;
+                    seat.patience = Math.max(0, seat.patience - cfg.drainPerSec * mult * 0.1);
+                    const fill = document.getElementById(`cafePatFill_${idx}`);
+                    if (fill) {
+                        fill.style.width = `${Math.round(seat.patience)}%`;
+                        fill.classList.remove("frozen", "warn", "low");
+                        if (seat.patience <= 28) fill.classList.add("low");
+                        else if (seat.patience <= 58) fill.classList.add("warn");
+                    }
+                    if (seat.patience <= 0) {
+                        cs.missed += 1;
+                        cs.combo = 0;
+                        cs.flashMsg = `😥 ${seat.name} chờ lâu quá đã rời quán! (-1 chuỗi)`;
+                        cs.flashErr = true;
+                        playMiniTone(false);
+                        const others = cs.seats.filter((x, i) => i !== idx && x).map((x) => x.id);
+                        cs.seats[idx] = makeCafeGuest(cfg, others, false);
+                        if (cs.activeSeat === idx) cs.tray = [];
+                        seatChanged = true;
+                    }
+                });
+            } else {
+                cs.seats.forEach((seat, idx) => {
+                    const fill = document.getElementById(`cafePatFill_${idx}`);
+                    if (fill) {
+                        fill.classList.remove("warn", "low");
+                        fill.classList.add("frozen");
+                    }
+                });
+            }
+
+            if (cs.timeLeft <= 0) {
+                finishCafeGame(false);
+                return;
+            }
+            if (seatChanged) renderCafeGame();
+        }, 100);
+    }
+
+    function finishCafeGame(won) {
+        if (!cafeState || cafeState.status !== "playing") return;
+        stopCafeTimers();
+        cafeState.status = won ? "won" : "lost";
+        recordAch("arcade_play", "cafe_zucchero");
+        if (cafeState.score > (dailyState.bestCafe || 0)) {
+            dailyState.bestCafe = cafeState.score;
+            saveDailyState(dailyState);
+        }
+        if (won) {
+            playMiniTone(true);
+            ElmoAudienceEngine.setRefereeMood(cafeRef, "win");
+            recordAch("arcade_total_correct", Math.max(1, cafeState.served));
+            claimDailyReward(`Café Zucchero Rush ${CAFE_DIFFS[cafeState.diffKey].label} (${cafeState.score}đ)`);
+        } else {
+            playMiniTone(false);
+            ElmoAudienceEngine.setRefereeMood(cafeRef, "lose");
+        }
+        renderCafeGame();
+    }
+
+    function initCafeGame() {
+        stopCafeTimers();
+        const cfg = CAFE_DIFFS[cafeDiff] || CAFE_DIFFS.normal;
+        cafeRef = ElmoAudienceEngine.pickReferee(cfg.tier);
+        cafeHelpUsed = false;
+        cafeLastHelp = null;
+        const seats = [];
+        for (let i = 0; i < 3; i += 1) {
+            seats.push(makeCafeGuest(cfg, seats.map((s) => s.id), i === 0));
+        }
+        cafeState = {
+            diffKey: cafeDiff,
+            goal: cfg.goal,
+            timeLeft: cfg.timeSec,
+            served: 0,
+            missed: 0,
+            score: 0,
+            combo: 0,
+            activeSeat: 0,
+            tray: [],
+            freezeLeft: 0,
+            nextDouble: false,
+            staffNote: pickOne(CAFE_STAFF_LINES),
+            flashMsg: "☕ Chạm chọn món theo đúng thứ tự 1 → 2 → 3 để tự động giao cho vị khách đang chọn!",
+            flashErr: false,
+            status: "playing",
+            seats,
+        };
+        renderCafeGame();
+        startCafeLoop();
+    }
+
+    function serveCafeSeat(seatIdx, viaHelpLabel = "") {
+        if (!cafeState || cafeState.status !== "playing") return false;
+        const cs = cafeState;
+        const seat = cs.seats[seatIdx];
+        if (!seat) return false;
+        const cfg = CAFE_DIFFS[cs.diffKey] || CAFE_DIFFS.normal;
+
+        cs.served += 1;
+        cs.combo += 1;
+        let pts = 100 + Math.round(seat.patience * 0.5) + Math.min(80, (cs.combo - 1) * 15);
+        let msg = viaHelpLabel
+            ? `✨ [${viaHelpLabel}] Giao thần tốc đơn cho ${seat.name}!`
+            : `✅ Phục vụ chuẩn xác cho ${seat.name}!`;
+
+        if (seat.isVip && seat.egg) {
+            const fastBonus = seat.patience >= 45 || Boolean(viaHelpLabel);
+            pts += seat.egg.bonusScore;
+            if (fastBonus && seat.egg.bonusTime) {
+                cs.timeLeft = Math.round((cs.timeLeft + seat.egg.bonusTime) * 10) / 10;
+            }
+            if (!viaHelpLabel) msg = seat.egg.fastMsg;
+        }
+        if (cs.nextDouble) {
+            pts *= 2;
+            cs.nextDouble = false;
+            msg += " (×2 Điểm Thần Tượng!)";
+        }
+        cs.score += pts;
+        cs.flashMsg = `${msg} (+${pts}đ · Combo ×${cs.combo})`;
+        cs.flashErr = false;
+        cs.tray = [];
+        cs.staffNote = pickOne(CAFE_STAFF_LINES);
+        playMiniTone(true);
+
+        if (cs.served >= cs.goal) {
+            finishCafeGame(true);
+            return true;
+        }
+        if (cs.served >= Math.ceil(cs.goal / 2)) {
+            ElmoAudienceEngine.setRefereeMood(cafeRef, "streak");
+        }
+        const others = cs.seats.filter((x, i) => i !== seatIdx && x).map((x) => x.id);
+        cs.seats[seatIdx] = makeCafeGuest(cfg, others, false);
+        // Tự chuyển trọng tâm sang vị khách đang có thanh kiên nhẫn thấp nhất
+        let lowestIdx = 0;
+        let lowestPat = 999;
+        cs.seats.forEach((s, idx) => {
+            if (s && s.patience < lowestPat) { lowestPat = s.patience; lowestIdx = idx; }
+        });
+        cs.activeSeat = lowestIdx;
+        return true;
+    }
+
+    function arraysEqual(a, b) {
+        if (!a || !b || a.length !== b.length) return false;
+        for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) return false;
+        return true;
+    }
+
+    function isPrefixOf(prefix, full) {
+        if (!prefix || !full || prefix.length > full.length) return false;
+        for (let i = 0; i < prefix.length; i += 1) if (prefix[i] !== full[i]) return false;
+        return true;
+    }
+
+    function pickCafeIngredient(itemId) {
+        if (!cafeState || cafeState.status !== "playing") return;
+        const cs = cafeState;
+        if (cafeClearTrayTimer) { clearTimeout(cafeClearTrayTimer); cafeClearTrayTimer = null; }
+        if (cs.tray.length >= 3) cs.tray = [];
+        cs.tray.push(itemId);
+
+        // 1) Kiểm tra khớp hoàn toàn khách đang chọn
+        const actSeat = cs.seats[cs.activeSeat];
+        if (actSeat && arraysEqual(cs.tray, actSeat.order)) {
+            serveCafeSeat(cs.activeSeat);
+            if (cs.status === "playing") renderCafeGame();
+            return;
+        }
+        // 2) Nếu trùng khớp hoàn toàn 1 vị khách khác trong quán, tự động giao luôn!
+        for (let i = 0; i < cs.seats.length; i += 1) {
+            if (i !== cs.activeSeat && cs.seats[i] && arraysEqual(cs.tray, cs.seats[i].order)) {
+                serveCafeSeat(i);
+                if (cs.status === "playing") renderCafeGame();
+                return;
+            }
+        }
+        // 3) Nếu vẫn là tiền tố hợp lệ của khách đang chọn (hoặc bất kỳ khách nào), giữ nguyên chờ món tiếp
+        const validForActive = actSeat && isPrefixOf(cs.tray, actSeat.order);
+        const validForAnyIdx = cs.seats.findIndex((s) => s && isPrefixOf(cs.tray, s.order));
+        if (validForActive) {
+            cs.flashMsg = `🍵 Đã đặt ${CAFE_MENU_MAP[itemId].label} lên khay (${cs.tray.length}/${actSeat.order.length})...`;
+            cs.flashErr = false;
+            renderCafeGame();
+            return;
+        }
+        if (validForAnyIdx >= 0) {
+            cs.activeSeat = validForAnyIdx;
+            cs.flashMsg = `↪ Khớp đơn của ${cs.seats[validForAnyIdx].name} (${cs.tray.length}/${cs.seats[validForAnyIdx].order.length})...`;
+            cs.flashErr = false;
+            renderCafeGame();
+            return;
+        }
+        // 4) Sai thứ tự không khớp vị khách nào -> báo nhẹ & dọn khay sau 380ms
+        cs.combo = 0;
+        cs.flashMsg = `✗ Sai thứ tự món rồi! Đang tự dọn khay để pha lại...`;
+        cs.flashErr = true;
+        playMiniTone(false);
+        renderCafeGame();
+        cafeClearTrayTimer = setTimeout(() => {
+            cafeClearTrayTimer = null;
+            if (cafeState && cafeState.status === "playing") {
+                cafeState.tray = [];
+                renderCafeGame();
+            }
+        }, 380);
+    }
+
+    function applyCafeAudienceHelp() {
+        if (cafeHelpUsed || !cafeState || cafeState.status !== "playing") return;
+        cafeHelpUsed = true;
+        const cs = cafeState;
+        const help = ElmoAudienceEngine.summonAudience();
+        const gid = help.group.id;
+        let note = "";
+
+        if (gid === "cafe") {
+            cs.seats.forEach((s) => { if (s) s.patience = 100; });
+            cs.timeLeft = Math.round((cs.timeLeft + 5) * 10) / 10;
+            cs.flashMsg = `☕ [${help.name}] Tiếp sức hồi 100% kiên nhẫn toàn quán & +5 giây!`;
+            cs.flashErr = false;
+            note = "Hồi đầy 100% thanh kiên nhẫn toàn quán + cộng thêm +5 giây";
+        } else if (gid === "hacker" || gid === "sniper") {
+            let urgentIdx = 0, minPat = 999;
+            cs.seats.forEach((s, idx) => {
+                if (s && s.patience < minPat) { minPat = s.patience; urgentIdx = idx; }
+            });
+            const guestName = cs.seats[urgentIdx] ? cs.seats[urgentIdx].name : "khách";
+            serveCafeSeat(urgentIdx, help.name);
+            note = `Hoàn thành & giao ngay đơn của khách gấp nhất (${guestName})`;
+        } else if (gid === "assault" || gid === "blade") {
+            const orderedIdxs = cs.seats
+                .map((s, idx) => ({ idx, pat: s ? s.patience : 999 }))
+                .sort((a, b) => a.pat - b.pat)
+                .slice(0, 2)
+                .map((x) => x.idx);
+            let doneCount = 0;
+            orderedIdxs.forEach((idx) => {
+                if (cs.status === "playing" && serveCafeSeat(idx, help.name)) doneCount += 1;
+            });
+            note = `Tốc hành giao liền ${doneCount} đơn cùng lúc!`;
+        } else if (gid === "idol" || gid === "eccentric") {
+            cs.freezeLeft = Math.max(cs.freezeLeft, 8);
+            cs.nextDouble = true;
+            cs.flashMsg = `❄️ [${help.name}] Đóng băng kiên nhẫn toàn quán 8 giây + ×2 điểm đơn tới!`;
+            cs.flashErr = false;
+            note = "Đóng băng toàn bộ thanh kiên nhẫn trong 8 giây + ×2 điểm đơn kế tiếp";
+        } else {
+            // comedy: mang bánh ngọt đi nịnh khách +10 giây
+            cs.timeLeft = Math.round((cs.timeLeft + 10) * 10) / 10;
+            cs.seats.forEach((s) => { if (s) s.patience = Math.min(100, s.patience + 25); });
+            cs.flashMsg = `🎂 [${help.name}] Mang bánh ngọt ra nịnh cả quán — cộng ngay +10 giây!`;
+            cs.flashErr = false;
+            note = "Mang bánh ngọt đi nịnh khách cộng ngay +10 giây (+25% kiên nhẫn)";
+        }
+        help.effectNote = note;
+        cafeLastHelp = help;
+        if (cs.status === "playing") renderCafeGame();
+    }
+
+    function renderCafeGame() {
+        const body = document.getElementById("arcadeBody");
+        if (!body) return;
+        if (!cafeState) { initCafeGame(); return; }
+        const cs = cafeState;
+        if (cs.status === "playing" && !cafeTimer) startCafeLoop();
+        const cfg = CAFE_DIFFS[cs.diffKey] || CAFE_DIFFS.normal;
+        const staffTrio = [
+            resolveCharacterMeta({ id: "gfl2_springfield", name: "Springfield" }),
+            resolveCharacterMeta({ id: "gfl2_centaureissi", name: "Centaureissi" }),
+            resolveCharacterMeta({ id: "gfl2_cecilia", name: "Cecilia" }),
+        ];
+
+        body.innerHTML = `
+            <div class="arc-stat-strip">
+                <span>☕ <strong>Café Zucchero Rush</strong> · Giao đủ <strong>${cs.goal} đơn</strong> nhận ngay thưởng hằng ngày!</span>
+                <div class="arc-diff-bar">
+                    <button type="button" class="arc-diff-btn ${cafeDiff === "easy" ? "active" : ""}" data-cdiff="easy">Dễ (6 đơn)</button>
+                    <button type="button" class="arc-diff-btn ${cafeDiff === "normal" ? "active" : ""}" data-cdiff="normal">Chuẩn (10 đơn)</button>
+                    <button type="button" class="arc-diff-btn ${cafeDiff === "hard" ? "active" : ""}" data-cdiff="hard">🔥 Khó (14 đơn)</button>
+                    <button type="button" class="g-mini-btn" id="arcCafeResetBtn">↻ Ván mới</button>
+                </div>
+            </div>
+            ${ElmoAudienceEngine.renderStripHtml(cafeRef, cafeHelpUsed, cafeLastHelp, showGroupsDrawer, cs.status === "playing")}
+            <div class="arc-cafe-stage">
+                <div class="arc-cafe-top">
+                    <div class="arc-cafe-staff">
+                        <div class="arc-cafe-staff-avas" title="Bộ ba bếp trưởng Café Zucchero: Springfield · Centaureissi · Cecilia">
+                            ${staffTrio.map((st) => `<img src="${esc(st.chibi)}" alt="${esc(st.name)}" decoding="async">`).join("")}
+                        </div>
+                        <div class="arc-cafe-staff-note">${esc(cs.staffNote)}</div>
+                    </div>
+                    <div class="arc-cafe-kpis">
+                        <div class="arc-cafe-kpi">⏱ <strong id="cafeClockTxt">${cs.timeLeft.toFixed(1)}s</strong></div>
+                        <div class="arc-cafe-kpi">🍽️ <strong style="color:#6ee7b7;">${cs.served}/${cs.goal}</strong></div>
+                        <div class="arc-cafe-kpi">⭐ <strong style="color:#7dd3fc;">${cs.score}</strong></div>
+                        <div class="arc-cafe-kpi freeze" id="cafeFreezeBadge" style="display:${cs.freezeLeft > 0 ? "inline-flex" : "none"};">❄️ Đóng băng ${cs.freezeLeft.toFixed(1)}s</div>
+                        ${cs.nextDouble ? `<div class="arc-cafe-kpi" style="border-color:#f472b6; color:#fbcfe8;">×2 ĐƠN TỚI</div>` : ""}
+                    </div>
+                </div>
+
+                ${cs.status !== "playing" ? `
+                    <div class="arc-reveal-card ${cs.status === "won" ? "" : "wrong"}" style="justify-content:space-between;">
+                        <div>
+                            <div style="font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:15.5px; font-weight:700; color:${cs.status === "won" ? "#6ee7b7" : "#fda4af"};">
+                                ${cs.status === "won"
+                                    ? `🏆 HOÀN THÀNH CA CAFÉ ZUCCHERO! Đã giao ${cs.served}/${cs.goal} đơn · ${cs.score} điểm (Kỷ lục: ${dailyState.bestCafe || cs.score}đ)`
+                                    : `⏱ HẾT GIỜ CA PHỤC VỤ! Đã giao ${cs.served}/${cs.goal} đơn · ${cs.score} điểm`}
+                            </div>
+                        </div>
+                        <button type="button" class="g-btn accent" id="arcCafeAgainBtn">▶ Mở ca mới</button>
+                    </div>
+                ` : ""}
+
+                <div class="arc-cafe-seats">
+                    ${cs.seats.map((seat, idx) => {
+                        const isAct = idx === cs.activeSeat;
+                        const patCls = cs.freezeLeft > 0 ? "frozen" : (seat.patience <= 28 ? "low" : (seat.patience <= 58 ? "warn" : ""));
+                        const prefixMatched = isAct && isPrefixOf(cs.tray, seat.order) ? cs.tray.length : 0;
+                        return `
+                            <button type="button" class="arc-cafe-seat ${isAct ? "active" : ""} ${seat.isVip ? "vip" : ""}" data-cafe-seat="${idx}">
+                                <div class="arc-cafe-guest-head">
+                                    <div class="arc-cafe-guest-ava"><img src="${esc(seat.chibi)}" alt="${esc(seat.name)}" decoding="async"></div>
+                                    <div class="arc-cafe-guest-meta">
+                                        <div class="arc-cafe-guest-name">${isAct ? "👉 " : ""}${esc(seat.name)}</div>
+                                        ${seat.badge ? `<span class="arc-cafe-vip-tag">${esc(seat.badge)}</span>` : `<span style="font-family:var(--font-mono); font-size:9.5px; color:#94a3b8;">Bàn #${idx + 1} · ${seat.order.length} món</span>`}
+                                    </div>
+                                </div>
+                                <div class="arc-cafe-guest-say">"${esc(seat.say)}"</div>
+                                <div class="arc-cafe-order-row" title="Chọn đúng thứ tự món 1 → ${seat.order.length}">
+                                    ${seat.order.map((mid, oi) => {
+                                        const item = CAFE_MENU_MAP[mid];
+                                        const stCls = oi < prefixMatched ? "matched" : (isAct && oi === prefixMatched ? "next" : "");
+                                        return `
+                                            <div class="arc-cafe-ord-slot ${stCls}" title="${esc(item.label)}">
+                                                <span class="arc-cafe-ord-idx">${oi + 1}</span>
+                                                <img src="${esc(item.icon)}" alt="${esc(item.label)}" decoding="async">
+                                            </div>
+                                        `;
+                                    }).join("")}
+                                </div>
+                                <div class="arc-cafe-pat-track">
+                                    <div class="arc-cafe-pat-fill ${patCls}" id="cafePatFill_${idx}" style="width:${Math.round(seat.patience)}%;"></div>
+                                </div>
+                            </button>
+                        `;
+                    }).join("")}
+                </div>
+
+                <div class="arc-cafe-tray-box">
+                    <div class="arc-cafe-flash ${cs.flashErr ? "err" : ""}">${esc(cs.flashMsg)}</div>
+                    <div class="arc-cafe-tray-head">
+                        <div class="arc-cafe-tray-slots">
+                            <span style="font-family:var(--font-mono); font-size:11px; color:#94a3b8;">KHAY PHA CHẾ:</span>
+                            ${cs.tray.length ? cs.tray.map((mid, ti) => {
+                                const it = CAFE_MENU_MAP[mid];
+                                return `<span class="arc-cafe-tray-chip">${ti + 1}. <img src="${esc(it.icon)}" alt="${esc(it.label)}" decoding="async">${esc(it.label)}</span>`;
+                            }).join("") : `<span style="font-size:11.5px; color:#64748b; font-style:italic;">Trống — chạm món bên dưới để pha chế...</span>`}
+                        </div>
+                        <div class="arc-cafe-tray-acts">
+                            <button type="button" class="g-mini-btn" id="arcCafeClearTrayBtn" ${(cs.status !== "playing" || !cs.tray.length) ? "disabled" : ""}>🗑️ Dọn khay</button>
+                        </div>
+                    </div>
+                    <div class="arc-cafe-menu">
+                        ${CAFE_MENU.map((it) => `
+                            <button type="button" class="arc-cafe-item-btn" data-cafe-item="${it.id}" ${cs.status !== "playing" ? "disabled" : ""}>
+                                <img src="${esc(it.icon)}" alt="${esc(it.label)}" decoding="async">
+                                <span>${esc(it.label)}</span>
+                            </button>
+                        `).join("")}
+                    </div>
+                </div>
+            </div>
+        `;
+
+        bindAudienceControls(applyCafeAudienceHelp);
+        body.querySelectorAll("[data-cdiff]").forEach((b) => {
+            b.addEventListener("click", () => {
+                cafeDiff = b.getAttribute("data-cdiff") || "normal";
+                initCafeGame();
+            });
+        });
+        document.getElementById("arcCafeResetBtn").addEventListener("click", initCafeGame);
+        const againBtn = document.getElementById("arcCafeAgainBtn");
+        if (againBtn) againBtn.addEventListener("click", initCafeGame);
+        const clrBtn = document.getElementById("arcCafeClearTrayBtn");
+        if (clrBtn) clrBtn.addEventListener("click", () => {
+            if (!cafeState || cafeState.status !== "playing") return;
+            cafeState.tray = [];
+            cafeState.flashMsg = "🧹 Đã dọn sạch khay pha chế!";
+            cafeState.flashErr = false;
+            renderCafeGame();
+        });
+        body.querySelectorAll("[data-cafe-seat]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                if (!cafeState || cafeState.status !== "playing") return;
+                const idx = Number(btn.getAttribute("data-cafe-seat"));
+                if (idx >= 0 && idx < cafeState.seats.length && idx !== cafeState.activeSeat) {
+                    cafeState.activeSeat = idx;
+                    cafeState.tray = [];
+                    renderCafeGame();
+                }
+            });
+        });
+        body.querySelectorAll("[data-cafe-item]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                pickCafeIngredient(btn.getAttribute("data-cafe-item"));
+            });
+        });
+    }
+
     function renderActiveMode() {
         syncDailyPill();
         if (activeMode === "voice") renderVoiceQuiz();
         else if (activeMode === "silhouette") renderSilhouetteQuiz();
         else if (activeMode === "hack") renderHackGame();
         else if (activeMode === "memory") renderMemoryGame();
+        else if (activeMode === "cafe") renderCafeGame();
         else render2048Game();
     }
 
     function openArcadeModal(mode) {
         ensureUiInjected();
-        if (mode && ["voice", "silhouette", "hack", "memory", "2048"].includes(mode)) activeMode = mode;
+        if (mode && ["voice", "silhouette", "hack", "memory", "2048", "cafe"].includes(mode)) activeMode = mode;
         showGroupsDrawer = false;
         syncModeTabs();
         renderActiveMode();
