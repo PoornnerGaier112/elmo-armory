@@ -265,6 +265,8 @@
         }
         return out;
     }
+    const MAX_HISTORY_LEN = 1000;
+    const HIST_PAGE_SIZE = 100;
     const defaultLuckStats = { star5Pities: [], wins5050: 0, losses5050: 0, wins7525: 0, losses7525: 0 };
     const defaultState = {
         targetedTickets: 0,
@@ -300,6 +302,7 @@
         seasonWeaponTargetId: 315,
         standardSubMode: "doll",
         pullHistory: [],
+        ssrHistory: [],
         ownedDolls: {},
         ownedWeapons: {},
         dollUpgrade: {},
@@ -336,6 +339,48 @@
         return 6;
     }
 
+    function inferSsrOutcome(note, offRate, luckMeta) {
+        if (luckMeta && typeof luckMeta === "object") {
+            if (luckMeta.guaranteed) return "Bảo hiểm";
+            if (luckMeta.rule === "5050") return luckMeta.won ? "Thắng 50/50" : "Lệch Rate";
+            if (luckMeta.rule === "7525") return luckMeta.won ? "Thắng 75/25" : "Lệch Rate";
+        }
+        const s = String(note || "");
+        if (/Bảo hiểm/i.test(s)) return "Bảo hiểm";
+        if (/50\/50/i.test(s)) return "Thắng 50/50";
+        if (/75\/25/i.test(s)) return "Thắng 75/25";
+        if (/Lệch/i.test(s) || offRate) return "Lệch Rate";
+        if (/Standard/i.test(s)) return "Standard 5★";
+        if (/Lunchbox/i.test(s)) return "Lunchbox 5★";
+        if (/Doro/i.test(s)) return "Doro 5★";
+        if (/Tự Chọn/i.test(s)) return "Tự Chọn 5★";
+        if (/Xưởng/i.test(s) || /Giờ\s+\d/i.test(s)) return "Xưởng 5★";
+        return "5★";
+    }
+    function parsePityFromEntry(h) {
+        const p = Number(h && h.pityAt ? h.pityAt : 0);
+        if (p > 0) return p;
+        const m = String((h && h.note) || "").match(/Pity\s+(\d+)/i);
+        return m ? Number(m[1]) : 0;
+    }
+    function normalizeSsrEntry(h) {
+        const pityAt = parsePityFromEntry(h);
+        const offRate = Boolean(h && h.offRate);
+        const note = String((h && h.note) || "");
+        const outcome = String((h && h.outcome) || "").trim() || inferSsrOutcome(note, offRate, null);
+        return {
+            ts: String((h && h.ts) || ""),
+            banner: String((h && h.banner) || ""),
+            name: String((h && h.name) || ""),
+            kind: String((h && h.kind) || "doll"),
+            rarity: 5,
+            pityAt,
+            outcome,
+            note,
+            offRate,
+        };
+    }
+
     function sanitizeState(raw) {
         const s = Object.assign({}, defaultState, raw || {});
         s.targetedTickets = Math.max(0, Number(s.targetedTickets || 0));
@@ -366,7 +411,16 @@
         s.targetedWeaponTargetId = Number(s.targetedWeaponTargetId || 0) || 0;
         s.eraWeaponTargetId = Number(s.eraWeaponTargetId || 0) || 0;
         s.seasonWeaponTargetId = Number(s.seasonWeaponTargetId || 286) || 286;
-        s.pullHistory = Array.isArray(s.pullHistory) ? s.pullHistory.slice(0, 100) : [];
+        s.pullHistory = Array.isArray(s.pullHistory) ? s.pullHistory.slice(0, MAX_HISTORY_LEN) : [];
+        if (raw && Array.isArray(raw.ssrHistory)) {
+            s.ssrHistory = raw.ssrHistory.filter((x) => x && typeof x === "object").map(normalizeSsrEntry);
+        } else {
+            s.ssrHistory = s.pullHistory.filter((h) => h && Number(h.rarity) === 5).map(normalizeSsrEntry);
+        }
+        if (!s.ssrHistory.length && s.pullHistory.length) {
+            const backfilled = s.pullHistory.filter((h) => h && Number(h.rarity) === 5).map(normalizeSsrEntry);
+            if (backfilled.length) s.ssrHistory = backfilled;
+        }
         s.ownedDolls = (s.ownedDolls && typeof s.ownedDolls === "object") ? s.ownedDolls : {};
         s.ownedWeapons = (s.ownedWeapons && typeof s.ownedWeapons === "object") ? s.ownedWeapons : {};
         s.dollUpgrade = (s.dollUpgrade && typeof s.dollUpgrade === "object") ? Object.assign({}, s.dollUpgrade) : {};
@@ -416,7 +470,7 @@
         s.squadStageBg = SQUAD_STAGE_BGS.some((b) => b.id === savedBg) ? savedBg : "elmo_deck";
         const rawLuck = (s.luckStats && typeof s.luckStats === "object") ? s.luckStats : {};
         s.luckStats = {
-            star5Pities: Array.isArray(rawLuck.star5Pities) ? rawLuck.star5Pities.map((x) => Number(x)).filter((x) => x > 0).slice(0, 200) : [],
+            star5Pities: Array.isArray(rawLuck.star5Pities) ? rawLuck.star5Pities.map((x) => Number(x)).filter((x) => x > 0) : [],
             wins5050: Math.max(0, Number(rawLuck.wins5050 || 0)),
             losses5050: Math.max(0, Number(rawLuck.losses5050 || 0)),
             wins7525: Math.max(0, Number(rawLuck.wins7525 || 0)),
@@ -2148,8 +2202,8 @@
             const cfgD = SEASON_BANNERS.season5_doll || {};
             const cfgW = SEASON_BANNERS.season5_weapon || {};
             return {
-                weekIndex: 0, epId: "ep_43", tag: "Mùa 6 · Tập 43: Café Zucchero & Tam Chị Em G36",
-                title: "Mùa 6 · Tập 43 — Café Zucchero", isSeason6Current: true, isLoreleySeason: false, isOverflowSlot: false,
+                weekIndex: 0, epId: "ep_43", tag: "Mùa 6 · Tập 43",
+                title: "Tam Chị Em Nhà G36, Huyền Thoại A.R.G.O. & Dàn Chiến Binh Sáu Quốc Gia", isSeason6Current: true, isLoreleySeason: false, isOverflowSlot: false,
                 dolls5: cfgD.dolls5 || ["gfl2_yoohee", "gfl2_cecilia"], dolls4: cfgD.dolls4 || ["gfl1_m1014", "gfl1_mg3"],
                 weapons5: cfgW.weapons5 || [376, 380, 377], weapons4: cfgW.weapons4 || [378, 379, 381],
                 rebalancedDolls: 0, rebalancedWeapons: 0,
@@ -2310,24 +2364,41 @@
         if (res.kind === "doll" && res.doll) name = res.doll.name;
         else if (res.kind === "weapon" && res.weapon) name = res.weapon.display_title || res.weapon.raw_heading;
         else if (res.kind === "trash" && res.trash) name = res.trash.name;
+        const ts = nowTimestampShort();
+        const pityAt = (luckMeta && luckMeta.pityAt) ? Number(luckMeta.pityAt) : 0;
+        const offRate = Boolean(res.offRate);
+        const noteStr = note || "";
         state.pullHistory.unshift({
-            ts: nowTimestampShort(),
+            ts,
             banner: bannerLabel,
             name,
             kind: res.kind,
             rarity: res.rarity,
-            note: note || "",
-            offRate: Boolean(res.offRate),
-            pityAt: (luckMeta && luckMeta.pityAt) ? Number(luckMeta.pityAt) : 0,
+            note: noteStr,
+            offRate,
+            pityAt,
         });
-        if (state.pullHistory.length > 100) state.pullHistory.length = 100;
+        if (state.pullHistory.length > MAX_HISTORY_LEN) state.pullHistory.length = MAX_HISTORY_LEN;
+        if (res.rarity === 5) {
+            if (!Array.isArray(state.ssrHistory)) state.ssrHistory = [];
+            state.ssrHistory.unshift({
+                ts,
+                banner: bannerLabel,
+                name,
+                kind: res.kind,
+                rarity: 5,
+                pityAt,
+                outcome: inferSsrOutcome(noteStr, offRate, luckMeta),
+                note: noteStr,
+                offRate,
+            });
+        }
         if (luckMeta && res.rarity === 5) {
             if (!state.luckStats || typeof state.luckStats !== "object") {
                 state.luckStats = { star5Pities: [], wins5050: 0, losses5050: 0, wins7525: 0, losses7525: 0 };
             }
-            if (luckMeta.pityAt > 0) {
-                state.luckStats.star5Pities.unshift(Number(luckMeta.pityAt));
-                if (state.luckStats.star5Pities.length > 200) state.luckStats.star5Pities.length = 200;
+            if (pityAt > 0) {
+                state.luckStats.star5Pities.unshift(pityAt);
             }
             if (luckMeta.rule === "5050") {
                 if (luckMeta.won) state.luckStats.wins5050 += 1;
@@ -2478,7 +2549,7 @@
                 if (hit && targetObj) {
                     state.gfl1GuaranteedRateUp = false;
                     const res = grantDoll(targetObj, true, false);
-                    recordPullHistory(banLogTitle, res, `Pity ${pityAt} · ${wasGuar ? "Bảo hiểm 100% GFL1" : "Trúng 50/50 GFL1"}`, { pityAt, rule: wasGuar ? null : "5050", won: true });
+                    recordPullHistory(banLogTitle, res, `Pity ${pityAt} · ${wasGuar ? "Bảo hiểm 100% GFL1" : "Trúng 50/50 GFL1"}`, { pityAt, rule: wasGuar ? null : "5050", won: true, guaranteed: Boolean(wasGuar) });
                     return res;
                 }
                 state.gfl1GuaranteedRateUp = true;
@@ -2532,7 +2603,7 @@
                 if (hit && targetObj) {
                     state.charGuaranteedRateUp = false;
                     const res = grantDoll(targetObj, true, false);
-                    recordPullHistory(banLogTitle, res, `Pity ${pityAt} · ${wasGuar ? "Bảo hiểm 100%" : "Trúng 50/50"}`, { pityAt, rule: wasGuar ? null : "5050", won: true });
+                    recordPullHistory(banLogTitle, res, `Pity ${pityAt} · ${wasGuar ? "Bảo hiểm 100%" : "Trúng 50/50"}`, { pityAt, rule: wasGuar ? null : "5050", won: true, guaranteed: Boolean(wasGuar) });
                     return res;
                 }
                 state.charGuaranteedRateUp = true;
@@ -2560,7 +2631,7 @@
             if (hit && targetW) {
                 state.weaponGuaranteedRateUp = false;
                 const res = grantWeapon(targetW, 5, true, false);
-                recordPullHistory(banLogTitle, res, `Pity ${pityAt} · ${wasGuar ? "Bảo hiểm 100%" : "Trúng 75/25"}`, { pityAt, rule: wasGuar ? null : "7525", won: true });
+                recordPullHistory(banLogTitle, res, `Pity ${pityAt} · ${wasGuar ? "Bảo hiểm 100%" : "Trúng 75/25"}`, { pityAt, rule: wasGuar ? null : "7525", won: true, guaranteed: Boolean(wasGuar) });
                 return res;
             }
             state.weaponGuaranteedRateUp = true;
@@ -5107,25 +5178,55 @@
     roastModal.addEventListener("click", (e) => { if (e.target === roastModal) { roastModal.classList.remove("open"); playUiSfx("modal_close"); } });
 
     // === MODAL LỊCH SỬ QUAY + BÁO CÁO NHÂN PHẨM CHỈ HUY (LUCK ANALYTICS) ===
+    function getMergedPermanentSsrList() {
+        const out = [];
+        const ssrCounts = new Map();
+        const makeSig = (norm) => `${norm.ts}|${norm.banner}|${norm.name}|${norm.pityAt}|${norm.note}`;
+        if (Array.isArray(state.ssrHistory)) {
+            state.ssrHistory.forEach((raw) => {
+                if (!raw || Number(raw.rarity) !== 5) return;
+                const norm = normalizeSsrEntry(raw);
+                const sig = makeSig(norm);
+                ssrCounts.set(sig, (ssrCounts.get(sig) || 0) + 1);
+                out.push(norm);
+            });
+        }
+        if (Array.isArray(state.pullHistory)) {
+            const pullSeen = new Map();
+            state.pullHistory.forEach((h) => {
+                if (!h || Number(h.rarity) !== 5) return;
+                const norm = normalizeSsrEntry(h);
+                const sig = makeSig(norm);
+                const seenSoFar = (pullSeen.get(sig) || 0) + 1;
+                pullSeen.set(sig, seenSoFar);
+                if (seenSoFar > (ssrCounts.get(sig) || 0)) {
+                    out.push(norm);
+                }
+            });
+        }
+        return out;
+    }
+
     function computeLuckAnalytics() {
         const ls = state.luckStats || { star5Pities: [], wins5050: 0, losses5050: 0, wins7525: 0, losses7525: 0 };
-        let pities = Array.isArray(ls.star5Pities) ? ls.star5Pities.slice() : [];
+        const ssrList = getMergedPermanentSsrList();
+        const ssrPities = ssrList.map((h) => Number(h.pityAt || 0)).filter((p) => p > 0);
+        const lsPities = Array.isArray(ls.star5Pities) ? ls.star5Pities.map((x) => Number(x)).filter((x) => x > 0) : [];
+        let pities = lsPities.length >= ssrPities.length ? lsPities.slice() : ssrPities.slice();
         let w50 = Number(ls.wins5050 || 0), l50 = Number(ls.losses5050 || 0);
         let w75 = Number(ls.wins7525 || 0), l75 = Number(ls.losses7525 || 0);
 
-        // Khôi phục từ pullHistory cho các Save Code đời cũ chưa có trường luckStats
-        if (!pities.length && Array.isArray(state.pullHistory) && state.pullHistory.length) {
-            state.pullHistory.forEach((h) => {
-                if (h.rarity !== 5) return;
-                const m = String(h.note || "").match(/Pity\s+(\d+)/i);
-                if (m) pities.push(Number(m[1]));
-                if (/Trúng 50\/50/i.test(h.note || "")) w50 += 1;
-                else if (/Lệch/i.test(h.note || "") && h.kind === "doll") l50 += 1;
-                else if (/Trúng 75\/25/i.test(h.note || "")) w75 += 1;
-                else if (/Lệch/i.test(h.note || "") && h.kind === "weapon") l75 += 1;
+        // Khôi phục từ ssrHistory / pullHistory cho các Save Code đời cũ chưa có trường luckStats
+        if (ssrList.length && (w50 + l50 + w75 + l75 === 0)) {
+            ssrList.forEach((h) => {
+                const txt = `${h.outcome || ""} ${h.note || ""}`;
+                if (/Thắng 50\/50|Trúng 50\/50/i.test(txt)) w50 += 1;
+                else if (/Lệch/i.test(txt) && h.kind === "doll") l50 += 1;
+                else if (/Thắng 75\/25|Trúng 75\/25/i.test(txt)) w75 += 1;
+                else if (/Lệch/i.test(txt) && h.kind === "weapon") l75 += 1;
             });
         }
-        const star5Count = Math.max(pities.length, (state.pullHistory || []).filter((x) => x.rarity === 5).length);
+        const star5Count = Math.max(ssrList.length, pities.length, (state.pullHistory || []).filter((x) => x.rarity === 5).length);
         const avgPity = pities.length ? (pities.reduce((a, b) => a + b, 0) / pities.length) : 0;
         const minPity = pities.length ? Math.min(...pities) : 0;
         const tot50 = w50 + l50;
@@ -5151,7 +5252,7 @@
                 perkDesc = "Chỉ huy vững tay chèo — tỷ lệ nổ 5★ ổn định đúng chuẩn kỹ sư chiến xa Elmo!";
             }
         }
-        return { totalPulls: state.totalPulls || 0, star5Count, avgPity, minPity, pities, w50, tot50, pct50, w75, tot75, pct75, perk, perkDesc };
+        return { totalPulls: state.totalPulls || 0, star5Count, avgPity, minPity, pities, ssrList, w50, tot50, pct50, w75, tot75, pct75, perk, perkDesc };
     }
 
     // === MỤC 2.12A: TAB ⚔️ ĐỌ NHÂN PHẨM (GAME THẬT VS. WEB) ===
@@ -5515,7 +5616,7 @@
                 <div class="clash-col-card web-side">
                     <div class="clash-col-head">
                         <strong style="color:#7dd3fc; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:15px;">🌐 WEB ELMO ARMORY</strong>
-                        <span style="font-family:var(--font-mono); font-size:10px; color:#94a3b8;">Giả lập cục bộ</span>
+                        <span style="font-family:var(--font-mono); font-size:10px; color:#94a3b8;">Sổ 5★ vĩnh viễn · ${MAX_HISTORY_LEN} lượt</span>
                     </div>
                     <div class="clash-stat-row"><span>Tổng lượt quay / 5★</span><span class="clash-stat-val">${webSt.totalPulls} · ${webSt.star5Count}★</span></div>
                     <div class="clash-stat-row ${webWinAvg ? "win" : ""}"><span>Pity 5★ trung bình</span><span class="clash-stat-val">${webSt.avgPity ? webSt.avgPity.toFixed(1) : "—"}</span></div>
@@ -5534,6 +5635,26 @@
                     </span>
                 </div>
                 <div class="clash-bars-grid">${barsHtml}</div>
+            </div>
+
+            <div class="clash-ssr-box">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                    <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#fde68a;">⭐ NHẬT KÝ NỔ 5★ VĨNH VIỄN — WEB (${webSt.ssrList.length} MỐC · KHÔNG BAO GIỜ XÓA)</span>
+                    <span style="font-family:var(--font-mono); font-size:10.5px; color:#94a3b8;">${webSt.avgPity ? `Pity TB: ${webSt.avgPity.toFixed(1)}` : "Chưa có 5★"}${webSt.minPity ? ` · Sớm nhất: Pity ${webSt.minPity}` : ""}</span>
+                </div>
+                ${webSt.ssrList.length ? `
+                    <div class="clash-ssr-list" id="clashWebSsrList">
+                        ${webSt.ssrList.slice(0, 100).map((s) => {
+                            const p = Number(s.pityAt || 0);
+                            const pCls = p > 0 && p <= 20 ? "early" : (p >= 58 ? "late" : "");
+                            const out = String(s.outcome || "5★");
+                            const oCls = /Thắng/i.test(out) ? "win" : (/Lệch/i.test(out) || s.offRate ? "lose" : (/Bảo hiểm/i.test(out) ? "guar" : ""));
+                            const icon = s.kind === "weapon" ? "🔫" : "👤";
+                            return `<span class="clash-ssr-chip ${s.offRate ? "off" : ""}" title="${esc(`${s.ts} · ${s.banner} · ${s.note || out}`)}"><span class="clash-ssr-name">${icon} ${esc(s.name)}</span>${p > 0 ? `<span class="clash-ssr-pity ${pCls}">Pity ${p}</span>` : ""}<span class="clash-ssr-out ${oCls}">${esc(out)}</span></span>`;
+                        }).join("")}
+                    </div>
+                    ${webSt.ssrList.length > 100 ? `<div style="display:flex; justify-content:center;"><button type="button" class="g-mini-btn" id="clashShowAllSsrBtn" style="border-color:rgba(251,191,36,0.5); color:#fde68a;">Xem toàn bộ ${webSt.ssrList.length} mốc 5★ (+${webSt.ssrList.length - 100})</button></div>` : ""}
+                ` : `<div style="font-size:12px; color:#94a3b8;">Chưa ghi nhận mốc nổ 5★ nào trên Web — mọi lần nổ 5★ sẽ được lưu vĩnh viễn tại đây!</div>`}
             </div>
 
             <div class="clash-import-box" id="clashDropZone">
@@ -5604,6 +5725,23 @@
         `;
 
         const dropZone = document.getElementById("clashDropZone");
+        const clashShowAllSsrBtn = document.getElementById("clashShowAllSsrBtn");
+        if (clashShowAllSsrBtn) {
+            clashShowAllSsrBtn.addEventListener("click", () => {
+                const listEl = document.getElementById("clashWebSsrList");
+                if (listEl) {
+                    listEl.innerHTML = webSt.ssrList.map((s) => {
+                        const p = Number(s.pityAt || 0);
+                        const pCls = p > 0 && p <= 20 ? "early" : (p >= 58 ? "late" : "");
+                        const out = String(s.outcome || "5★");
+                        const oCls = /Thắng/i.test(out) ? "win" : (/Lệch/i.test(out) || s.offRate ? "lose" : (/Bảo hiểm/i.test(out) ? "guar" : ""));
+                        const icon = s.kind === "weapon" ? "🔫" : "👤";
+                        return `<span class="clash-ssr-chip ${s.offRate ? "off" : ""}" title="${esc(`${s.ts} · ${s.banner} · ${s.note || out}`)}"><span class="clash-ssr-name">${icon} ${esc(s.name)}</span>${p > 0 ? `<span class="clash-ssr-pity ${pCls}">Pity ${p}</span>` : ""}<span class="clash-ssr-out ${oCls}">${esc(out)}</span></span>`;
+                    }).join("");
+                }
+                clashShowAllSsrBtn.remove();
+            });
+        }
         const fileIn = document.getElementById("clashFileInput");
         const txtArea = document.getElementById("clashJsonTextarea");
         const parseBtn = document.getElementById("clashParseBtn");
@@ -5950,9 +6088,72 @@
     }
     window.__elmoOpenPullPlanner = openPullPlannerModal;
 
+    let histFilteredCache = [];
+    let histRenderedCount = 0;
+
+    function buildHistoryRowHtml(h) {
+        const rColor = RARITY_COLOR[h.rarity] || "#94a3b8";
+        const rowCls = h.rarity === 5 ? "r5" : (h.rarity === 4 ? "r4" : "");
+        const badgeText = h.note || (h.rarity === 5 ? [h.pityAt ? `Pity ${h.pityAt}` : "", h.outcome || ""].filter(Boolean).join(" · ") : "");
+        const noteHtml = badgeText ? `<span class="hist-note ${h.offRate ? "off" : ""}">${esc(badgeText)}</span>` : "";
+        return `
+            <div class="hist-row ${rowCls}" style="--rarity-color:${rColor};">
+                <span class="hist-ts">${esc(h.ts)}</span>
+                <span class="hist-ban" title="${esc(h.banner)}">${esc(h.banner)}</span>
+                <span class="hist-item" title="${esc(h.name)}">${esc(h.name)}</span>
+                <span class="hist-meta">
+                    ${noteHtml}
+                    <span style="color:${rColor}; font-weight:700;">${starsText(h.rarity)}</span>
+                </span>
+            </div>
+        `;
+    }
+
+    function updateHistorySummaryMeta(perm5Count) {
+        const totalInFilter = histFilteredCache.length;
+        const shown = Math.min(histRenderedCount, totalInFilter);
+        if (activeHistFilter === "5") {
+            historySummaryMeta.textContent = `Hiển thị ${shown} / ${totalInFilter} mốc 5★ vĩnh viễn (không giới hạn)`;
+        } else {
+            historySummaryMeta.textContent = `Hiển thị ${shown} / ${totalInFilter} (tối đa ${MAX_HISTORY_LEN} lượt · ${perm5Count}× 5★ vĩnh viễn)`;
+        }
+    }
+
+    function appendHistoryBatch(reset = false, perm5Count = 0) {
+        if (reset) {
+            histRenderedCount = 0;
+            historyList.innerHTML = "";
+        } else {
+            const oldWrap = document.getElementById("histLoadMoreWrap");
+            if (oldWrap) oldWrap.remove();
+        }
+        if (!histFilteredCache.length) {
+            historyList.innerHTML = `<div class="empty-state"><h3>Chưa có dữ liệu trong bộ lọc này</h3><p>Hãy thực hiện lượt quay ở tab Procurement để ghi nhận lịch sử!</p></div>`;
+            updateHistorySummaryMeta(perm5Count);
+            return;
+        }
+        const nextEnd = Math.min(histFilteredCache.length, histRenderedCount + HIST_PAGE_SIZE);
+        const chunkHtml = histFilteredCache.slice(histRenderedCount, nextEnd).map(buildHistoryRowHtml).join("");
+        historyList.insertAdjacentHTML("beforeend", chunkHtml);
+        histRenderedCount = nextEnd;
+        const rem = histFilteredCache.length - histRenderedCount;
+        if (rem > 0) {
+            const step = Math.min(HIST_PAGE_SIZE, rem);
+            historyList.insertAdjacentHTML(
+                "beforeend",
+                `<div class="hist-load-more-wrap" id="histLoadMoreWrap"><button type="button" class="hist-load-more-btn" id="histLoadMoreBtn">Tải thêm +${step} (còn ${rem} lượt)</button></div>`
+            );
+            const moreBtn = document.getElementById("histLoadMoreBtn");
+            if (moreBtn) {
+                moreBtn.addEventListener("click", () => appendHistoryBatch(false, perm5Count));
+            }
+        }
+        updateHistorySummaryMeta(perm5Count);
+    }
+
     function renderHistoryModal() {
+        const st = computeLuckAnalytics();
         if (historyAnalyticsHost) {
-            const st = computeLuckAnalytics();
             const r50Txt = st.tot50 ? `${st.pct50}% (${st.w50}/${st.tot50})` : "—";
             const r75Txt = st.tot75 ? `${st.pct75}% (${st.w75}/${st.tot75})` : "—";
             historyAnalyticsHost.innerHTML = `
@@ -5970,34 +6171,15 @@
                 </div>
             `;
         }
-        const list = (state.pullHistory || []).filter((item) => {
-            if (activeHistFilter === "5") return item.rarity === 5;
-            if (activeHistFilter === "4plus") return item.rarity >= 4;
-            return true;
-        });
-        const total5 = (state.pullHistory || []).filter((x) => x.rarity === 5).length;
-        historySummaryMeta.textContent = `Hiển thị ${list.length} / ${state.pullHistory.length} lượt gần nhất (${total5}× 5★)`;
-
-        if (!list.length) {
-            historyList.innerHTML = `<div class="empty-state"><h3>Chưa có dữ liệu trong bộ lọc này</h3><p>Hãy thực hiện lượt quay ở tab Procurement để ghi nhận lịch sử!</p></div>`;
-            return;
+        const perm5List = st.ssrList || getMergedPermanentSsrList();
+        if (activeHistFilter === "5") {
+            histFilteredCache = perm5List;
+        } else if (activeHistFilter === "4plus") {
+            histFilteredCache = (state.pullHistory || []).filter((item) => item.rarity >= 4);
+        } else {
+            histFilteredCache = (state.pullHistory || []).slice();
         }
-        historyList.innerHTML = list.map((h) => {
-            const rColor = RARITY_COLOR[h.rarity] || "#94a3b8";
-            const rowCls = h.rarity === 5 ? "r5" : (h.rarity === 4 ? "r4" : "");
-            const noteHtml = h.note ? `<span class="hist-note ${h.offRate ? "off" : ""}">${esc(h.note)}</span>` : "";
-            return `
-                <div class="hist-row ${rowCls}" style="--rarity-color:${rColor};">
-                    <span class="hist-ts">${esc(h.ts)}</span>
-                    <span class="hist-ban" title="${esc(h.banner)}">${esc(h.banner)}</span>
-                    <span class="hist-item" title="${esc(h.name)}">${esc(h.name)}</span>
-                    <span class="hist-meta">
-                        ${noteHtml}
-                        <span style="color:${rColor}; font-weight:700;">${starsText(h.rarity)}</span>
-                    </span>
-                </div>
-            `;
-        }).join("");
+        appendHistoryBatch(true, perm5List.length);
     }
 
     function syncHistoryModeUi() {
@@ -6038,10 +6220,10 @@
         saveResetRescueCode.value = encodeSaveCode(state);
         if (mode === "soft") {
             saveResetConfirmTitle.textContent = "♻️ BƯỚC 2: XÁC NHẬN RESET VÉ, PITY & LỊCH SỬ (GIỮ SỔ SƯU TẦM)";
-            saveResetConfirmDesc.textContent = "Sẽ đặt lại toàn bộ Vé, Mảnh, Pity, Lịch sử quay và Xưởng Chế Tạo Doll (tặng lại gói điểm danh ngày +10/+10/+2). Toàn bộ Nhân vật, Vũ khí, Cấp nâng, Nhẫn Thệ Ước & Đội hình được GIỮ NGUYÊN 100%!";
+            saveResetConfirmDesc.textContent = "Sẽ đặt lại toàn bộ Vé, Mảnh, Pity, Lịch sử quay (1.000 lượt), Nhật ký 5★ vĩnh viễn và Xưởng Chế Tạo Doll (tặng lại gói điểm danh ngày +10/+10/+2). Toàn bộ Nhân vật, Vũ khí, Cấp nâng, Nhẫn Thệ Ước & Đội hình được GIỮ NGUYÊN 100%!";
         } else {
             saveResetConfirmTitle.textContent = "🔥 BƯỚC 2: XÁC NHẬN RESET SẠCH 100% (TẠO ACC MỚI TỪ CON SỐ 0)";
-            saveResetConfirmDesc.textContent = "Sẽ XÓA TOÀN BỘ Sổ Sưu Tầm, Nhân vật, Vũ khí, Nhẫn Thệ Ước, Đội hình, Vé, Pity và Lịch sử quay để bắt đầu tài khoản mới tinh! Hãy copy Chuỗi Save Code Cứu Hộ bên dưới trước khi bấm Xác nhận.";
+            saveResetConfirmDesc.textContent = "Sẽ XÓA TOÀN BỘ Sổ Sưu Tầm, Nhân vật, Vũ khí, Nhẫn Thệ Ước, Đội hình, Vé, Pity, Lịch sử quay và Nhật ký 5★ vĩnh viễn để bắt đầu tài khoản mới tinh! Hãy copy Chuỗi Save Code Cứu Hộ bên dưới trước khi bấm Xác nhận.";
         }
         saveResetConfirmBox.classList.add("open");
     }
@@ -8307,7 +8489,7 @@
         });
         const ls = state.luckStats || {};
         const pities = Array.isArray(ls.star5Pities) ? ls.star5Pities : [];
-        const star5Count = Math.max(pities.length, (state.pullHistory || []).filter((x) => x.rarity === 5).length);
+        const star5Count = Math.max(pities.length, (state.ssrHistory || []).length, (state.pullHistory || []).filter((x) => x.rarity === 5).length);
         const minPity = pities.length ? Math.min(...pities) : 0;
         const maxPity = pities.length ? Math.max(...pities) : 0;
         let maxGfl2Lvl = 0, maxGfl1Lvl = 1, maxWeaponLvl = 1;
