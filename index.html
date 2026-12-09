@@ -42,10 +42,11 @@
         </div>
     </header>
 
-    <nav class="main-nav-tabs" role="tablist" aria-label="Chuyển đổi giữa Kho Khí Tài, Túi Mù Gacha và Truyện Elmo">
+    <nav class="main-nav-tabs" role="tablist" aria-label="Chuyển đổi giữa Kho Khí Tài, Túi Mù Gacha, Truyện Elmo và Trạm Elmo">
         <button type="button" class="main-tab-btn active" data-tab="armory"><img class="ui-icon-img" src="assets/icons/ui/armory_target.webp" alt="" decoding="async"> Kho Khí Tài <span class="tab-pill">387 khẩu</span></button>
         <button type="button" class="main-tab-btn" data-tab="gacha"><img class="g-ico sm" src="assets/icons/icon_targeted.png" alt="" decoding="async"> Túi Mù Gacha <span class="tab-pill" id="tabGachaPill">CHIÊU MỘ</span></button>
         <button type="button" class="main-tab-btn" data-tab="story"><img class="ui-icon-img" src="assets/icons/ui/book.webp" alt="" decoding="async"> Truyện Elmo <span class="tab-pill" id="tabStoryPill">6 Mùa + Melee · 51 Tập + EX</span></button>
+        <button type="button" class="main-tab-btn" data-tab="hub"><img class="ui-icon-img" src="assets/icons/arcade/tab_command_hub.webp" alt="" decoding="async"> Trạm Elmo <span class="tab-pill" id="tabHubPill">Huấn Luyện · Thệ Ước</span></button>
     </nav>
 
     <div id="armoryView" class="tab-view">
@@ -125,7 +126,6 @@
                     <button type="button" class="g-subtab-btn" data-gsub="prod">XƯỞNG CHẾ TẠO DOLL</button>
                     <button type="button" class="g-subtab-btn" data-gsub="dex">SỔ SƯU TẦM <span class="g-nav-pill" id="gDexBadge">0/576</span></button>
                     <button type="button" class="g-subtab-btn" data-gsub="squad">ĐỘI HÌNH <span class="g-nav-pill" id="gSquadBadge">0/4</span></button>
-                    <button type="button" class="g-arcade-nav-btn" id="gArcadeBtn" title="Mở Phòng Huấn Luyện Elmo — 4 Mini-Game chiến thuật (Lazy-Loaded)">🎯 Huấn Luyện</button>
                 </div>
 
                 <div class="g-topbar-right">
@@ -155,8 +155,7 @@
                     </div>
 
                     <div class="g-util-row">
-                        <button type="button" id="gOathHallBtn" class="g-btn g-oath-hall-btn" title="Mở Sảnh Thệ Ước &amp; Xuất Thẻ Căn Cước Chỉ Huy (.png)">💍 <span class="g-oath-long">Sảnh Thệ Ước &amp; Thẻ Chỉ Huy</span><span class="g-oath-short">Thệ Ước</span> <span class="g-nav-pill" id="gOathHallBadge">0</span></button>
-                        <button type="button" id="gSaveCodeBtn" class="g-btn" title="Xuất / Nhập Save Code để đồng bộ tiến độ giữa PC và Điện thoại">💾 Save<span class="g-save-long"> Code</span></button>
+                        <button type="button" id="gSaveCodeBtn" class="g-btn" style="display:inline-flex; align-items:center; gap:5px;" title="Xuất / Nhập Save Code để đồng bộ tiến độ giữa PC và Điện thoại"><img class="ui-icon-img sm" src="assets/icons/arcade/icon_save_chip.webp" alt="" aria-hidden="true"> Save<span class="g-save-long"> Code</span></button>
                         <button type="button" id="gTgmLockBtn" class="g-btn g-tgm-lock-btn tgm-cheat-only" title="Tắt God Mode (TGM) và ẩn lại toàn bộ nút Cheat">🛠️ TGM · 🔒 Khóa</button>
 
                         <div class="g-bgm-bar" title="Elmo Pip-Radio &amp; Custom Playlist Player (GFL1/2 + Fallout 3/NV/4)">
@@ -620,6 +619,68 @@
         </div>
     </section>
 
+    <section id="hubView" class="tab-view hidden" aria-label="Trạm Elmo — Phòng Huấn Luyện &amp; Sảnh Thệ Ước">
+        <div class="hub-shell">
+            <div class="hub-topbar">
+                <div class="hub-nav-tabs" role="tablist" aria-label="Chuyển khu vực Trạm Elmo">
+                    <button type="button" class="hub-subtab-btn active" data-hub-sub="arcade">
+                        <img class="ui-icon-img" src="assets/icons/arcade/tab_command_hub.webp" alt="" decoding="async">
+                        <span>Phòng Huấn Luyện</span>
+                        <span class="g-nav-pill">6 Mini-Game</span>
+                    </button>
+                    <button type="button" class="hub-subtab-btn" data-hub-sub="oath">
+                        <img class="ui-icon-img" src="assets/icons/arcade/tab_oath_hall.webp" alt="" decoding="async">
+                        <span>Sảnh Thệ Ước &amp; Thẻ Chỉ Huy</span>
+                        <span class="g-nav-pill" id="gOathHallBadge">0</span>
+                    </button>
+                </div>
+                <div class="hub-topbar-meta">
+                    <span class="hub-kicker-pill">MBV ELMO COMMAND HUB // V4.0</span>
+                </div>
+            </div>
+
+            <div id="hubSubArcade" class="hub-subview">
+                <div id="arcadeStageHost" class="hub-arcade-host">
+                    <div class="hub-loading-box">Đang khởi tạo Phòng Huấn Luyện Chiến Thuật MBV Elmo...</div>
+                </div>
+            </div>
+
+            <div id="hubSubOath" class="hub-subview hidden">
+                <div class="oath-hall-embedded" id="oathHallEmbedded">
+                    <div class="oath-embedded-head">
+                        <div>
+                            <div style="font-family:var(--font-mono); font-size:11px; color:#f9a8d4; font-weight:700;">ELMO COVENANT SANCTUARY // COMMANDER CREDENTIAL V4.0</div>
+                            <h2 style="margin:3px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:20px; color:#fff; display:flex; align-items:center; gap:8px;">
+                                <img class="ui-icon-img" src="assets/icons/arcade/tab_oath_hall.webp" alt="" decoding="async">
+                                <span>SẢNH THỆ ƯỚC &amp; THẺ CĂN CƯỚC CHỈ HUY MBV ELMO</span>
+                            </h2>
+                        </div>
+                        <div class="oath-hall-tabs" id="oathHallTabs" role="tablist">
+                            <button type="button" class="oath-hall-tab-btn active" data-oath-tab="hall"><img class="ui-icon-img sm" src="assets/icons/arcade/tab_oath_hall.webp" alt="" decoding="async"> Phòng Kỷ Niệm Thệ Ước</button>
+                            <button type="button" class="oath-hall-tab-btn" data-oath-tab="card"><img class="ui-icon-img sm" src="assets/icons/arcade/icon_save_chip.webp" alt="" decoding="async"> Thẻ Căn Cước Chỉ Huy (.png)</button>
+                        </div>
+                    </div>
+                    <div class="oath-hall-body" id="oathHallPane"></div>
+                    <div class="oath-hall-body" id="oathCardPane" style="display:none;">
+                        <div class="cmd-card-controls">
+                            <label for="cmdCardNameInput" style="font-family:var(--font-mono); font-size:11px; color:#7dd3fc; font-weight:700;">TÊN CHỈ HUY:</label>
+                            <input type="text" id="cmdCardNameInput" class="cmd-card-input" maxlength="32" placeholder="Chỉ Huy MBV Elmo">
+                            <button type="button" class="g-btn" id="btnRefreshCmdCard"><img class="ui-icon-img sm" src="assets/icons/arcade/hud_retry.webp" alt="" decoding="async"> Vẽ lại</button>
+                            <button type="button" class="g-btn accent" id="btnDownloadCmdCard"><img class="ui-icon-img sm" src="assets/icons/arcade/icon_save_chip.webp" alt="" decoding="async"> Tải Ảnh Thẻ (.png)</button>
+                        </div>
+                        <div class="cmd-card-stage">
+                            <canvas id="cmdCardCanvas" width="1200" height="630"></canvas>
+                            <div id="cmdCardStatus" style="font-family:var(--font-mono); font-size:11px; color:#94a3b8; text-align:center;">1200×630px · 100% Ảnh Cục Bộ Chống Lỗi CORS (PC &amp; Safari iOS)</div>
+                            <div id="cmdCardIosFallback" class="cmd-card-ios-fallback" style="display:none;">
+                                <div class="cmd-card-ios-tip">Nhấn giữ trực tiếp vào ảnh bên dưới ➔ <strong>Lưu vào Ảnh (Save to Photos)</strong></div>
+                                <img id="cmdCardPreviewImg" alt="Thẻ Căn Cước Chỉ Huy MBV Elmo (.png)" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
 
 
@@ -797,39 +858,7 @@
         </div>
     </div>
 
-    <!-- Modal Sảnh Thệ Ước & Thẻ Căn Cước Chỉ Huy MBV Elmo (.png) — V3.9 -->
-    <div id="oathHallModal" class="gacha-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="oathHallModalTitle">
-        <div class="oath-hall-dialog" id="oathHallDialog">
-            <div class="selector-head" style="border-bottom-color: rgba(244, 114, 182, 0.38);">
-                <div>
-                    <div style="font-family:var(--font-mono); font-size:11px; color:#f9a8d4; font-weight:700;">ELMO COVENANT SANCTUARY // COMMANDER CREDENTIAL V3.9</div>
-                    <h3 id="oathHallModalTitle" style="margin:2px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:19px; color:#fff;">💍 SẢNH THỆ ƯỚC &amp; THẺ CHỈ HUY MBV ELMO</h3>
-                </div>
-                <button type="button" class="icon-btn close-btn" id="closeOathHallBtn" title="Đóng (Esc)">&times;</button>
-            </div>
-            <div class="oath-hall-tabs" id="oathHallTabs" role="tablist">
-                <button type="button" class="oath-hall-tab-btn active" data-oath-tab="hall">💍 Phòng Kỷ Niệm Thệ Ước</button>
-                <button type="button" class="oath-hall-tab-btn" data-oath-tab="card">📸 Thẻ Căn Cước Chỉ Huy (.png)</button>
-            </div>
-            <div class="oath-hall-body" id="oathHallPane"></div>
-            <div class="oath-hall-body" id="oathCardPane" style="display:none;">
-                <div class="cmd-card-controls">
-                    <label for="cmdCardNameInput" style="font-family:var(--font-mono); font-size:11px; color:#7dd3fc; font-weight:700;">TÊN CHỈ HUY:</label>
-                    <input type="text" id="cmdCardNameInput" class="cmd-card-input" maxlength="32" placeholder="Chỉ Huy MBV Elmo">
-                    <button type="button" class="g-btn" id="btnRefreshCmdCard">🔄 Vẽ lại</button>
-                    <button type="button" class="g-btn accent" id="btnDownloadCmdCard">⬇️ Tải Ảnh Thẻ (.png)</button>
-                </div>
-                <div class="cmd-card-stage">
-                    <canvas id="cmdCardCanvas" width="1200" height="630"></canvas>
-                    <div id="cmdCardStatus" style="font-family:var(--font-mono); font-size:11px; color:#94a3b8; text-align:center;">1200×630px · 100% Ảnh Cục Bộ Chống Lỗi CORS (PC &amp; Safari iOS)</div>
-                    <div id="cmdCardIosFallback" class="cmd-card-ios-fallback" style="display:none;">
-                        <div class="cmd-card-ios-tip">📱 Nhấn giữ trực tiếp vào ảnh bên dưới ➔ <strong>Lưu vào Ảnh (Save to Photos)</strong></div>
-                        <img id="cmdCardPreviewImg" alt="Thẻ Căn Cước Chỉ Huy MBV Elmo (.png)" decoding="async">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- Sảnh Thệ Ước & Thẻ Chỉ Huy đã được nhúng trực tiếp vào Tab 4 #hubView (#hubSubOath) từ V4.0 -->
 
     <!-- Modal Chi Tiết Luật Pity & Tỷ Lệ Banner (Bật khi bấm nút [?]) -->
     <div id="bannerInfoModal" class="gacha-modal-backdrop" role="dialog" aria-modal="true">

@@ -1895,6 +1895,11 @@
 
         syncPipRadioDeckUi();
 
+        if (arcadeBgmTakeover) {
+            if (bgmFadeTimer) { clearInterval(bgmFadeTimer); bgmFadeTimer = null; }
+            try { bgmAudio.pause(); } catch (_) {}
+            return;
+        }
         if (!bgmEnabled || bgmVolume <= 0 || !spec.src) {
             if (bgmFadeTimer) { clearInterval(bgmFadeTimer); bgmFadeTimer = null; }
             try { bgmAudio.pause(); } catch (_) {}
@@ -1928,7 +1933,36 @@
         }
     }
 
+    let arcadeBgmTakeover = false;
+    let bgmWasActiveBeforeArcade = false;
+    window.__elmoGlobalBgmBridge = {
+        suspendForArcade() {
+            if (!arcadeBgmTakeover) {
+                bgmWasActiveBeforeArcade = Boolean(bgmEnabled && bgmVolume > 0 && (!bgmAudio.paused || pendingAutoplayResume));
+                arcadeBgmTakeover = true;
+            }
+            if (bgmFadeTimer) { clearInterval(bgmFadeTimer); bgmFadeTimer = null; }
+            try { bgmAudio.pause(); } catch (_) {}
+            syncPipRadioDeckUi();
+        },
+        resumeFromArcade() {
+            if (!arcadeBgmTakeover) return;
+            arcadeBgmTakeover = false;
+            const shouldResume = bgmWasActiveBeforeArcade && bgmEnabled && bgmVolume > 0;
+            bgmWasActiveBeforeArcade = false;
+            if (shouldResume) {
+                syncBgmUiAndAudio(false);
+            } else {
+                syncPipRadioDeckUi();
+            }
+        },
+        isGlobalBgmEnabled() {
+            return Boolean(bgmEnabled && bgmVolume > 0);
+        },
+    };
+
     function unlockBgmOnGesture() {
+        if (arcadeBgmTakeover) return;
         if (!bgmEnabled || bgmVolume <= 0) return;
         if (pendingAutoplayResume || bgmAudio.paused) {
             syncBgmUiAndAudio(false);
@@ -1938,10 +1972,13 @@
     document.addEventListener("keydown", unlockBgmOnGesture, { passive: true });
 
     window.__elmoDuckBgm = function (mode) {
+        if (typeof window.__elmoDuckArcadeBgm === "function") {
+            try { window.__elmoDuckArcadeBgm(mode); } catch (_) {}
+        }
         const nextLevel = mode === "video" ? 0.0 : ((mode === "voice" || mode === true) ? 0.10 : 1.0);
         if (bgmDuckLevel === nextLevel) return;
         bgmDuckLevel = nextLevel;
-        if (!bgmEnabled || bgmAudio.paused) return;
+        if (arcadeBgmTakeover || !bgmEnabled || bgmAudio.paused) return;
         fadeBgmVolumeTo(bgmVolume * bgmDuckLevel, mode ? 150 : 500);
     };
 
@@ -1965,6 +2002,12 @@
     const armoryView = document.getElementById("armoryView");
     const gachaView = document.getElementById("gachaView");
     const storyView = document.getElementById("storyView");
+    const hubView = document.getElementById("hubView");
+    const hubSubBtns = Array.from(document.querySelectorAll(".hub-subtab-btn"));
+    const hubSubArcadeEl = document.getElementById("hubSubArcade");
+    const hubSubOathEl = document.getElementById("hubSubOath");
+    const arcadeStageHostEl = document.getElementById("arcadeStageHost");
+    let activeHubSub = "arcade";
     const tabGachaPill = document.getElementById("tabGachaPill");
 
     const armoryBgmToggleBtn = document.getElementById("armoryBgmToggleBtn");
@@ -6725,7 +6768,7 @@
 
         const goShop = document.getElementById("oathGoShopBtn");
         if (goShop) goShop.addEventListener("click", () => {
-            closeOathHallModal();
+            switchMainTab("gacha");
             const shopBtn = gSubtabBtns.find((b) => b.dataset.gsub === "shop");
             if (shopBtn) shopBtn.click();
         });
@@ -7201,23 +7244,15 @@
     }
 
     function openOathHallModal(defaultTab = "hall") {
-        if (!oathHallModalEl) return;
         activeOathHallTab = defaultTab === "card" ? "card" : "hall";
-        syncOathHallTabs();
-        oathHallModalEl.classList.add("open");
+        switchMainTab("hub", { hubSub: "oath", oathTab: activeOathHallTab });
         if (window.__elmoAch) window.__elmoAch.record("oath_hall_open", true);
-        playUiSfx("modal_open");
     }
 
     function closeOathHallModal() {
         if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio(true);
-        if (oathHallModalEl) oathHallModalEl.classList.remove("open");
-        playUiSfx("modal_close");
     }
 
-    if (gOathHallBtnEl) gOathHallBtnEl.addEventListener("click", () => openOathHallModal("hall"));
-    if (closeOathHallBtnEl) closeOathHallBtnEl.addEventListener("click", closeOathHallModal);
-    if (oathHallModalEl) oathHallModalEl.addEventListener("click", (e) => { if (e.target === oathHallModalEl) closeOathHallModal(); });
     if (oathHallTabsEl) {
         oathHallTabsEl.addEventListener("click", (e) => {
             const b = e.target.closest("[data-oath-tab]");
@@ -7252,17 +7287,16 @@
     }
     window.__elmoOpenOathHall = openOathHallModal;
 
-    // === V3.9 PART B2: LAZY-LOADER NÚT 🎯 HUẤN LUYỆN (assets/data/elmo_arcade.js) ===
-    const gArcadeBtnEl = document.getElementById("gArcadeBtn");
+    // === V4.0: LAZY-LOADER PHÒNG HUẤN LUYỆN TRONG TAB 4 TRẠM ELMO (assets/data/elmo_arcade.js) ===
     let arcadeLoadPromise = null;
-    function openArcadeLazy(defaultMode = "voice") {
-        if (typeof window.__elmoOpenArcade === "function") {
-            window.__elmoOpenArcade(defaultMode);
-            playUiSfx("modal_open");
+    function mountArcadeIntoHub(defaultMode = "") {
+        if (!arcadeStageHostEl) return;
+        if (typeof window.__elmoMountArcade === "function") {
+            window.__elmoMountArcade(arcadeStageHostEl, defaultMode || undefined);
             return;
         }
         if (!arcadeLoadPromise) {
-            if (gArcadeBtnEl) gArcadeBtnEl.textContent = "⏳ Đang nạp...";
+            arcadeStageHostEl.innerHTML = `<div class="hub-loading-box">Đang nạp mô-đun Phòng Huấn Luyện MBV Elmo (Lazy-Loaded)...</div>`;
             arcadeLoadPromise = new Promise((resolve, reject) => {
                 const sc = document.createElement("script");
                 sc.src = "assets/data/elmo_arcade.js";
@@ -7270,22 +7304,27 @@
                 sc.onload = () => resolve(true);
                 sc.onerror = () => reject(new Error("Không thể tải assets/data/elmo_arcade.js"));
                 document.head.appendChild(sc);
-            }).finally(() => {
-                if (gArcadeBtnEl) gArcadeBtnEl.textContent = "🎯 Huấn Luyện";
             });
         }
         arcadeLoadPromise.then(() => {
-            if (typeof window.__elmoOpenArcade === "function") {
-                window.__elmoOpenArcade(defaultMode);
-                playUiSfx("modal_open");
+            if (activeMainTab === "hub" && activeHubSub === "arcade" && typeof window.__elmoMountArcade === "function") {
+                window.__elmoMountArcade(arcadeStageHostEl, defaultMode || undefined);
             }
         }).catch((err) => {
             arcadeLoadPromise = null;
+            if (arcadeStageHostEl) {
+                arcadeStageHostEl.innerHTML = `<div class="hub-loading-box" style="color:#fda4af;">⚠️ ${esc(String(err && err.message ? err.message : err))}</div>`;
+            }
             notify("⚠️ " + String(err && err.message ? err.message : err));
         });
     }
-    if (gArcadeBtnEl) gArcadeBtnEl.addEventListener("click", () => openArcadeLazy("voice"));
+    function openArcadeLazy(defaultMode = "voice") {
+        switchMainTab("hub", { hubSub: "arcade", arcadeMode: defaultMode });
+    }
     window.__elmoLaunchArcade = openArcadeLazy;
+    window.__elmoGetOwnedDollIds = function () {
+        return Object.keys(state.ownedDolls || {}).filter((k) => Number(state.ownedDolls[k] || 0) > 0);
+    };
 
     // === SUB-TAB 4: SỔ SƯU TẦM (CHUNKED RENDERING CHỐNG OOM MOBILE: 18 MOBILE / 30 DESKTOP) ===
     let dexFilteredCache = [];
@@ -8217,37 +8256,73 @@
         playUiSfx("modal_open");
     }
 
-    // === EVENT LISTENERS ===
+    // === EVENT LISTENERS (4 TAB CHÍNH + SUB-TAB TRẠM ELMO V4.0) ===
+    function setHubSubTab(sub, opts = {}) {
+        const nextSub = sub === "oath" ? "oath" : "arcade";
+        activeHubSub = nextSub;
+        hubSubBtns.forEach((b) => b.classList.toggle("active", b.dataset.hubSub === nextSub));
+        if (hubSubArcadeEl) hubSubArcadeEl.classList.toggle("hidden", nextSub !== "arcade");
+        if (hubSubOathEl) hubSubOathEl.classList.toggle("hidden", nextSub !== "oath");
+        if (nextSub === "arcade") {
+            mountArcadeIntoHub(opts.arcadeMode || "");
+        } else {
+            if (typeof window.__elmoOnArcadeLeave === "function") window.__elmoOnArcadeLeave();
+            if (opts.oathTab) activeOathHallTab = opts.oathTab === "card" ? "card" : "hall";
+            syncOathHallTabs();
+            if (window.__elmoAch) window.__elmoAch.record("oath_hall_open", true);
+        }
+    }
+
+    function switchMainTab(tab, opts = {}) {
+        if (!tab) return;
+        const prevTab = activeMainTab;
+        if (tab !== prevTab) playUiSfx("tab");
+        activeMainTab = tab;
+        if (activeVideoDoneFn) activeVideoDoneFn();
+        if (typeof window.__elmoReleaseMediaBuffers === "function") window.__elmoReleaseMediaBuffers();
+        if (prevTab === "hub" && tab !== "hub" && typeof window.__elmoOnArcadeLeave === "function") {
+            window.__elmoOnArcadeLeave();
+        }
+        mainTabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+        if (armoryView) armoryView.classList.toggle("hidden", tab !== "armory");
+        if (gachaView) gachaView.classList.toggle("hidden", tab !== "gacha");
+        if (storyView) storyView.classList.toggle("hidden", tab !== "story");
+        if (hubView) hubView.classList.toggle("hidden", tab !== "hub");
+        if (tab !== "story") {
+            stopCueAudio(true);
+            if (sceneBgmOverride) sceneBgmOverride = null;
+        }
+        if (tab === "gacha") {
+            renderHud();
+            renderStageBanner();
+            if (activeGachaSub === "shop") renderTradingPost();
+            if (activeGachaSub === "prod") renderProduction();
+            if (activeGachaSub === "dex") renderDex();
+            if (activeGachaSub === "squad") renderSquad();
+            syncBgmUiAndAudio(true);
+        } else if (tab === "story") {
+            syncBgmUiAndAudio(true);
+            if (typeof window.__elmoOnStoryTabActivated === "function") window.__elmoOnStoryTabActivated();
+        } else if (tab === "hub") {
+            renderHud();
+            setHubSubTab(opts.hubSub || activeHubSub, opts);
+        } else {
+            syncBgmUiAndAudio(true);
+        }
+        try { document.dispatchEvent(new CustomEvent("elmo:tab-change", { detail: { tab, gachaSub: activeGachaSub, hubSub: activeHubSub } })); } catch (_) {}
+    }
+    window.__elmoSwitchMainTab = switchMainTab;
+
     mainTabBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-            const tab = btn.dataset.tab;
-            if (tab !== activeMainTab) playUiSfx("tab");
-            activeMainTab = tab;
-            if (activeVideoDoneFn) activeVideoDoneFn();
-            if (typeof window.__elmoReleaseMediaBuffers === "function") window.__elmoReleaseMediaBuffers();
-            mainTabBtns.forEach((b) => b.classList.toggle("active", b === btn));
-            if (armoryView) armoryView.classList.toggle("hidden", tab !== "armory");
-            if (gachaView) gachaView.classList.toggle("hidden", tab !== "gacha");
-            if (storyView) storyView.classList.toggle("hidden", tab !== "story");
-            if (tab !== "story") {
-                stopCueAudio(true);
-                if (sceneBgmOverride) sceneBgmOverride = null;
-            }
-            if (tab === "gacha") {
-                renderHud();
-                renderStageBanner();
-                if (activeGachaSub === "shop") renderTradingPost();
-                if (activeGachaSub === "prod") renderProduction();
-                if (activeGachaSub === "dex") renderDex();
-                if (activeGachaSub === "squad") renderSquad();
-                syncBgmUiAndAudio(true);
-            } else if (tab === "story") {
-                syncBgmUiAndAudio(true);
-                if (typeof window.__elmoOnStoryTabActivated === "function") window.__elmoOnStoryTabActivated();
-            } else {
-                syncBgmUiAndAudio(true);
-            }
-            try { document.dispatchEvent(new CustomEvent("elmo:tab-change", { detail: { tab, gachaSub: activeGachaSub } })); } catch (_) {}
+            switchMainTab(btn.dataset.tab);
+        });
+    });
+    hubSubBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const sub = btn.dataset.hubSub || "arcade";
+            if (sub !== activeHubSub) playUiSfx("tab");
+            setHubSubTab(sub);
         });
     });
 

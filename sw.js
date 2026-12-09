@@ -1,11 +1,11 @@
 /* ============================================================================
- * ELMO ARMORY — LIGHTWEIGHT OFFLINE PWA SERVICE WORKER (sw.js)
+ * ELMO ARMORY V4.0 — LIGHTWEIGHT OFFLINE PWA SERVICE WORKER (sw.js)
  * - Cache-First: CSS, Fonts (.woff/.woff2), Icons, lightweight images & lazy-loaded elmo_arcade.js
- *   (KHÔNG precache assets/chibi_anim/ để nhẹ RAM & băng thông Safari iOS)
+ *   (KHÔNG precache assets/chibi_anim/ hay assets/bgm/arcade/ lúc tải trang đầu)
  * - Network-First: index.html, assets/data/*.js (trừ elmo_arcade.js), and Story/LN JSON/JS files
  *   (always fetches latest updates when online; gracefully falls back to cache offline)
  * ============================================================================ */
-const CACHE_VER = "v3.9c2";
+const CACHE_VER = "v4.0";
 const CACHE_NAME = `elmo-armory-${CACHE_VER}`;
 
 const PRECACHE_URLS = [
