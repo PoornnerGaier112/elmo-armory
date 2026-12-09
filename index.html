@@ -1123,6 +1123,30 @@
         ].join(" ").toLowerCase();
     });
 
+    const SPEAKER_ALIASES = PAYLOAD.speakerAliases || {};
+    function resolveSpeakerInfo(rawKey, rawLabel) {
+        const cands = [];
+        const k0 = String(rawKey || "").trim();
+        const l0 = String(rawLabel || "").trim();
+        if (k0) {
+            cands.push(k0, k0.toLowerCase());
+            const kBase = k0.toLowerCase().replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
+            if (kBase) cands.push(kBase);
+        }
+        if (l0) {
+            const lLow = l0.toLowerCase();
+            cands.push(lLow);
+            const lBase = lLow.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
+            if (lBase) cands.push(lBase);
+        }
+        for (const c of cands) {
+            if (SPEAKERS[c]) return SPEAKERS[c];
+            const mapped = SPEAKER_ALIASES[c];
+            if (mapped && SPEAKERS[mapped]) return SPEAKERS[mapped];
+        }
+        return null;
+    }
+
     // === V3.8: BỘ ĐIỀU KHIỂN CHIBI ĐỘNG ANIMATED .WEBP + KHÓA RAM SAFARI IOS ===
     const CHIBI_ANIM_KEY = "elmo_chibi_anim_v1";
     let chibiAnimPref = true;
@@ -1235,6 +1259,8 @@
             if (dollId && _chibiAnimByDollId[dollId] && _chibiAnimByDollId[dollId].idle) return _chibiAnimByDollId[dollId].idle;
             const sk = String(speakerKey || "").trim().toLowerCase();
             if (sk && _chibiAnimBySpeaker[sk] && _chibiAnimBySpeaker[sk].idle) return _chibiAnimBySpeaker[sk].idle;
+            const aliased = sk && SPEAKER_ALIASES[sk];
+            if (aliased && _chibiAnimBySpeaker[aliased] && _chibiAnimBySpeaker[aliased].idle) return _chibiAnimBySpeaker[aliased].idle;
             return "";
         },
     };
@@ -1877,7 +1903,7 @@
             if (b.kind === "header") {
                 return `<div class="banter-scene-header">${b.html}</div>`;
             }
-            const spInfo = SPEAKERS[b.speaker_key] || null;
+            const spInfo = resolveSpeakerInfo(b.speaker_key, b.speaker_label);
             const avatarUrl = spInfo ? (spInfo.avatar_url || "") : "";
             const srcType = spInfo ? (spInfo.source_type || "monogram") : "monogram";
             const spUniverse = (spInfo && spInfo.universe) ? spInfo.universe : (b.speaker_key === "doro" ? "nikke" : "gfl2");
@@ -2064,7 +2090,7 @@
             const firstChat = (w.banter_blocks || []).find((b) => b && b.kind !== "header" && Array.isArray(b.lines_html) && b.lines_html.length);
             let quoteHtml = `<div class="cmp-quote-box"><span style="color:#94a3b8; font-style:italic;">Chưa có bình luận tiêu biểu trong hồ sơ này.</span></div>`;
             if (firstChat) {
-                const spInfo = SPEAKERS[firstChat.speaker_key] || null;
+                const spInfo = resolveSpeakerInfo(firstChat.speaker_key, firstChat.speaker_label);
                 const spAva = spInfo && spInfo.avatar_url
                     ? `<img src="${esc(spInfo.avatar_url)}" alt="${esc(firstChat.speaker_label)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
                     : `<span style="font-family:var(--font-mono); font-size:10px; color:#fbbf24;">${esc((firstChat.speaker_label || "EL").slice(0, 2).toUpperCase())}</span>`;
