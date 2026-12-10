@@ -7299,7 +7299,7 @@
             arcadeStageHostEl.innerHTML = `<div class="hub-loading-box">Đang nạp mô-đun Phòng Huấn Luyện MBV Elmo (Lazy-Loaded)...</div>`;
             arcadeLoadPromise = new Promise((resolve, reject) => {
                 const sc = document.createElement("script");
-                sc.src = "assets/data/elmo_arcade.js";
+                sc.src = "assets/data/elmo_arcade.js?v=4.0b";
                 sc.async = true;
                 sc.onload = () => resolve(true);
                 sc.onerror = () => reject(new Error("Không thể tải assets/data/elmo_arcade.js"));

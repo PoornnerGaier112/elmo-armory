@@ -11,7 +11,7 @@ const CACHE_NAME = `elmo-armory-${CACHE_VER}`;
 const PRECACHE_URLS = [
     "./",
     "./manifest.json",
-    "./assets/css/elmo_main.css",
+    "./assets/css/elmo_main.css?v=4.0b",
     "./assets/fonts/Monofonto.woff",
     "./assets/fonts/Overseer.woff",
     "./assets/logo_elmo.png",
@@ -36,19 +36,17 @@ self.addEventListener("activate", (event) => {
 
 function isCacheFirstRequest(urlObj) {
     const p = urlObj.pathname.toLowerCase();
-    // Lazy-loaded Phòng Huấn Luyện Elmo (elmo_arcade.js) luôn Cache-First
-    if (/\/assets\/data\/elmo_arcade\.js$/.test(p)) return true;
-    // CSS, Fonts, Icons & lightweight images
-    if (/\.(?:css|woff2?|webp|png|jpe?g|gif|svg|ico)$/.test(p)) return true;
+    // Fonts, Icons & lightweight images (CSS + elmo_arcade.js chuyển sang Network-First từ V4.0b)
+    if (/\.(?:woff2?|webp|png|jpe?g|gif|svg|ico)$/.test(p)) return true;
     return false;
 }
 
 function isNetworkFirstRequest(req, urlObj) {
     if (req.mode === "navigate") return true;
     const p = urlObj.pathname.toLowerCase();
-    if (/\/assets\/data\/elmo_arcade\.js$/.test(p)) return false;
     if (
         p.endsWith(".html") ||
+        p.endsWith(".css") ||
         p.endsWith("/") ||
         /\/assets\/data\/[^/]+\.js$/.test(p) ||
         /\/assets\/(?:ln|story)\/[^/]+\.(?:json|js)$/.test(p)
