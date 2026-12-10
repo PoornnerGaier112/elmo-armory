@@ -3720,6 +3720,8 @@
     }
 
     function initHackGame() {
+        arcadePaused = false;
+        modeScreen.hack = "play";
         const cfg = HACK_BANKS[hackDiff] || HACK_BANKS.advanced;
         hackRef = ElmoAudienceEngine.pickReferee(cfg.tier);
         hackHelpUsed = false;
@@ -3806,69 +3808,99 @@
     }
 
     function applyHackAudienceHelp() {
-        if (hackHelpUsed || !hackState || hackState.status !== "playing") return;
+        if (cutInActive || arcadePaused || hackHelpUsed || !hackState || hackState.status !== "playing") return;
         hackHelpUsed = true;
         const hs = hackState;
-        const help = ElmoAudienceEngine.summonAudience();
+        const help = ElmoAudienceEngine.summonAudience("", null, true);
         const gid = help.group.id;
-        let note = "";
 
+        const dudCount = () => {
+            let n = 0;
+            hs.rows.forEach((rw) => rw.tokens.forEach((x) => {
+                if (x.type === "word" && !x.used && x.text !== hs.answer) n += 1;
+            }));
+            return n;
+        };
+        const availDuds = dudCount();
+        let plannedPos = 0;
+        let note = "";
         if (gid === "hacker") {
-            const rm = removeHackDuds(hs, 2);
-            const pos = Math.floor(Math.random() * hs.answer.length);
-            hs.logs.push(`> [${help.name}] Quét xóa ${rm} từ giả · Ký tự #${pos + 1} = '${hs.answer[pos]}'`);
-            note = `Xóa ${rm} từ giả & lộ ký tự #${pos + 1} là "${hs.answer[pos]}"`;
+            plannedPos = Math.floor(Math.random() * hs.answer.length);
+            note = `Xóa ${Math.min(2, availDuds)} từ giả & lộ ký tự #${plannedPos + 1} là "${hs.answer[plannedPos]}"`;
         } else if (gid === "sniper") {
-            const liveWords = [];
-            hs.rows.forEach((rw) => rw.tokens.forEach((x) => { if (x.type === "word" && !x.used) liveWords.push(x); }));
-            const ansTok = liveWords.find((x) => x.text === hs.answer);
-            const decoy = pickOne(liveWords.filter((x) => x.text !== hs.answer));
-            if (ansTok) ansTok.marked = true;
-            if (decoy) decoy.marked = true;
-            hs.logs.push(`> [${help.name}] Đánh dấu vàng 2 ứng viên mật khẩu (chắc chắn có đáp án thật)!`);
             note = "Đánh dấu sáng 2 từ khóa (1 trong 2 là mật khẩu thật!)";
         } else if (gid === "cafe") {
-            hs.attempts = hs.attempts < 4 ? 4 : 5;
-            const rm = removeHackDuds(hs, 1);
-            hs.logs.push(`> [${help.name}] Tiếp sức hồi ${hs.attempts} lượt thử + xóa ${rm} từ giả!`);
-            note = `Hồi ${hs.attempts} lượt thử & xóa ${rm} từ giả`;
+            note = `Hồi ${hs.attempts < 4 ? 4 : 5} lượt thử & xóa ${Math.min(1, availDuds)} từ giả`;
         } else if (gid === "assault") {
-            const rm = removeHackDuds(hs, 3);
-            hs.logs.push(`> [${help.name}] Nổ tung ${rm} từ giả khỏi màn hình!`);
-            note = `Thổi bay ${rm} từ giả cùng lúc`;
+            note = `Thổi bay ${Math.min(3, availDuds)} từ giả cùng lúc`;
         } else if (gid === "idol" || gid === "comedy") {
-            hs.attempts = Math.min(5, hs.attempts + 1);
-            const rm = removeHackDuds(hs, 2);
-            hs.logs.push(`> [${help.name}] +1 lượt thử (${hs.attempts}) & xóa ${rm} từ giả!`);
-            note = `+1 lượt thử & xóa ${rm} từ giả`;
+            note = `+1 lượt thử & xóa ${Math.min(2, availDuds)} từ giả`;
         } else if (gid === "blade") {
-            const rm = removeHackDuds(hs, 2);
-            let brk = 0;
-            hs.rows.forEach((rw) => rw.tokens.forEach((x) => {
-                if (!brk && x.type === "bracket" && !x.used) {
-                    x.used = true; brk = 1;
-                    if (hs.attempts < 4) hs.attempts = 4; else removeHackDuds(hs, 1);
-                }
-            }));
-            hs.logs.push(`> [${help.name}] Chém gọn ${rm} từ giả${brk ? " + kích luôn 1 cụm ngoặc thưởng" : ""}!`);
-            note = `Chém ${rm} từ giả${brk ? " & kích hoạt cụm ngoặc thưởng" : ""}`;
+            note = `Chém ${Math.min(2, availDuds)} từ giả & kích hoạt cụm ngoặc thưởng`;
         } else {
-            const rm = removeHackDuds(hs, 1);
-            const firstCh = hs.answer[0], lastCh = hs.answer[hs.answer.length - 1];
-            hs.logs.push(`> [${help.name}] Mật khẩu bắt đầu '${firstCh}', kết thúc '${lastCh}' (+xóa ${rm} từ giả)!`);
-            note = `Lộ chữ đầu "${firstCh}" & chữ cuối "${lastCh}" + xóa ${rm} từ giả`;
+            note = `Lộ chữ đầu "${hs.answer[0]}" & chữ cuối "${hs.answer[hs.answer.length - 1]}" + xóa ${Math.min(1, availDuds)} từ giả`;
         }
         help.effectNote = note;
-        hackLastHelp = help;
-        renderHackGame();
+
+        showSkillCutIn(help, () => {
+            if (!hackState || hackState !== hs || hs.status !== "playing") return;
+            let finalNote = note;
+            if (gid === "hacker") {
+                const rm = removeHackDuds(hs, 2);
+                hs.logs.push(`> [${help.name}] Quét xóa ${rm} từ giả · Ký tự #${plannedPos + 1} = '${hs.answer[plannedPos]}'`);
+                finalNote = `Xóa ${rm} từ giả & lộ ký tự #${plannedPos + 1} là "${hs.answer[plannedPos]}"`;
+            } else if (gid === "sniper") {
+                const liveWords = [];
+                hs.rows.forEach((rw) => rw.tokens.forEach((x) => { if (x.type === "word" && !x.used) liveWords.push(x); }));
+                const ansTok = liveWords.find((x) => x.text === hs.answer);
+                const decoy = pickOne(liveWords.filter((x) => x.text !== hs.answer));
+                if (ansTok) ansTok.marked = true;
+                if (decoy) decoy.marked = true;
+                hs.logs.push(`> [${help.name}] Đánh dấu vàng 2 ứng viên mật khẩu (chắc chắn có đáp án thật)!`);
+            } else if (gid === "cafe") {
+                hs.attempts = hs.attempts < 4 ? 4 : 5;
+                const rm = removeHackDuds(hs, 1);
+                hs.logs.push(`> [${help.name}] Tiếp sức hồi ${hs.attempts} lượt thử + xóa ${rm} từ giả!`);
+                finalNote = `Hồi ${hs.attempts} lượt thử & xóa ${rm} từ giả`;
+            } else if (gid === "assault") {
+                const rm = removeHackDuds(hs, 3);
+                hs.logs.push(`> [${help.name}] Nổ tung ${rm} từ giả khỏi màn hình!`);
+                finalNote = `Thổi bay ${rm} từ giả cùng lúc`;
+            } else if (gid === "idol" || gid === "comedy") {
+                hs.attempts = Math.min(5, hs.attempts + 1);
+                const rm = removeHackDuds(hs, 2);
+                hs.logs.push(`> [${help.name}] +1 lượt thử (${hs.attempts}) & xóa ${rm} từ giả!`);
+                finalNote = `+1 lượt thử & xóa ${rm} từ giả`;
+            } else if (gid === "blade") {
+                const rm = removeHackDuds(hs, 2);
+                let brk = 0;
+                hs.rows.forEach((rw) => rw.tokens.forEach((x) => {
+                    if (!brk && x.type === "bracket" && !x.used) {
+                        x.used = true; brk = 1;
+                        if (hs.attempts < 4) hs.attempts = 4; else removeHackDuds(hs, 1);
+                    }
+                }));
+                hs.logs.push(`> [${help.name}] Chém gọn ${rm} từ giả${brk ? " + kích luôn 1 cụm ngoặc thưởng" : ""}!`);
+                finalNote = `Chém ${rm} từ giả${brk ? " & kích hoạt cụm ngoặc thưởng" : ""}`;
+            } else {
+                const rm = removeHackDuds(hs, 1);
+                const firstCh = hs.answer[0], lastCh = hs.answer[hs.answer.length - 1];
+                hs.logs.push(`> [${help.name}] Mật khẩu bắt đầu '${firstCh}', kết thúc '${lastCh}' (+xóa ${rm} từ giả)!`);
+                finalNote = `Lộ chữ đầu "${firstCh}" & chữ cuối "${lastCh}" + xóa ${rm} từ giả`;
+            }
+            help.effectNote = finalNote;
+            hackLastHelp = help;
+            if (activeMode === "hack" && modeScreen.hack === "play") renderHackGame();
+        });
     }
 
     function renderHackGame() {
+        if (modeScreen.hack === "menu") { renderModeMainMenu("hack"); return; }
         if (!hackState) { initHackGame(); return; }
         const hs = hackState;
         const blocks = "■ ".repeat(hs.attempts).trim() || "—";
 
-        const stageHtml = `
+        const ctrlHtml = `
             <div class="arc-ctrl-strip">
                 <div class="arc-mode-seg">
                     <button type="button" class="arc-diff-btn ${hackDiff === "novice" ? "active" : ""}" data-hdiff="novice">Novice</button>
@@ -3876,8 +3908,14 @@
                     <button type="button" class="arc-diff-btn ${hackDiff === "expert" ? "active" : ""}" data-hdiff="expert">Expert</button>
                     <button type="button" class="arc-diff-btn ${hackDiff === "master" ? "active" : ""}" data-hdiff="master">Master</button>
                 </div>
-                <button type="button" class="g-mini-btn" id="arcHackResetBtn" style="display:inline-flex; align-items:center; gap:5px;">${ico("hud_retry")} Máy mới</button>
+                <div class="arc-ctrl-actions">
+                    ${hs.status === "playing" ? `<button type="button" class="g-mini-btn" id="arcPauseToggleBtn">${arcadePaused ? "▶ Tiếp tục" : "⏸ Tạm dừng"}</button>` : ""}
+                    <button type="button" class="g-mini-btn" id="arcBackMenuBtn">↺ Main Menu</button>
+                    <button type="button" class="g-mini-btn" id="arcHackResetBtn" style="display:inline-flex; align-items:center; gap:5px;">${ico("hud_retry")} Máy mới</button>
+                </div>
             </div>
+        `;
+        const crtHtml = `
             <div class="arc-crt">
                 <div class="arc-crt-top">
                     <span class="arc-crt-brand">
@@ -3909,13 +3947,17 @@
                                 <strong style="color:${hs.status === "won" ? "#fde047" : "#fda4af"};">
                                     ${hs.status === "won" ? `ACCESS GRANTED (${hs.answer})` : `TERMINAL LOCKED — MẬT KHẨU: ${hs.answer}`}
                                 </strong>
-                                <button type="button" class="g-btn accent" id="arcHackAgainBtn" style="display:inline-flex; align-items:center; justify-content:center; gap:6px;">${ico("hud_retry")} Chơi ván mới</button>
+                                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                    <button type="button" class="g-btn accent" id="arcHackAgainBtn" style="flex:1; display:inline-flex; align-items:center; justify-content:center; gap:6px;">${ico("hud_retry")} Chơi mới</button>
+                                    <button type="button" class="g-btn" id="arcHackMenuBtn">↺ Main Menu</button>
+                                </div>
                             </div>
                         ` : ""}
                     </div>
                 </div>
             </div>
         `;
+        const stageHtml = ctrlHtml + `<div class="arc-stage-rel ${arcadePaused && hs.status === "playing" ? "is-paused" : ""}">${crtHtml}${hs.status === "playing" ? renderPauseOverlayHtml("HACK TERMINAL ROBCO") : ""}</div>`;
 
         const body = renderTwoColArcade({
             stageHtml,
@@ -3923,15 +3965,17 @@
             helpLeft: hackHelpUsed ? 0 : 1,
             helpTotal: 1,
             lastHelp: hackLastHelp,
-            canHelp: hs.status === "playing",
+            canHelp: hs.status === "playing" && !arcadePaused,
             kpiRows: [
                 ["Cấp độ khóa", hs.diffLabel],
                 ["Độ dài mật khẩu", `${hs.wordLen} ký tự`],
                 ["Lượt thử còn lại", `${hs.attempts}`],
+                ["Tổng máy đã hack", `${dailyState.bestHackWins || 0}`],
             ],
             onCallHelp: applyHackAudienceHelp,
         });
         if (!body) return;
+        bindInGamePauseMenuBtns("hack");
 
         body.querySelectorAll("[data-hdiff]").forEach((b) => {
             b.addEventListener("click", () => {
@@ -3942,10 +3986,12 @@
         document.getElementById("arcHackResetBtn").addEventListener("click", initHackGame);
         const againBtn = document.getElementById("arcHackAgainBtn");
         if (againBtn) againBtn.addEventListener("click", initHackGame);
+        const hkMenuBtn = document.getElementById("arcHackMenuBtn");
+        if (hkMenuBtn) hkMenuBtn.addEventListener("click", () => returnToMainMenu("hack"));
 
         body.querySelectorAll("[data-hk-r]").forEach((btn) => {
             btn.addEventListener("click", () => {
-                if (hs.status !== "playing") return;
+                if (arcadePaused || cutInActive || hs.status !== "playing") return;
                 const r = Number(btn.getAttribute("data-hk-r"));
                 const t = Number(btn.getAttribute("data-hk-t"));
                 const tk = hs.rows[r] && hs.rows[r].tokens[t];
@@ -3970,6 +4016,11 @@
                 if (guess === hs.answer) {
                     hs.status = "won";
                     hs.logs.push(`> ${guess}`, `> Exact match! Please wait while system is accessed.`);
+                    dailyState.bestHackWins = (dailyState.bestHackWins || 0) + 1;
+                    if (hackDiffOrd(hs.diffKey) > hackDiffOrd(dailyState.bestHackDiff)) {
+                        dailyState.bestHackDiff = hs.diffKey;
+                    }
+                    saveDailyState(dailyState);
                     playMiniTone(true);
                     ElmoAudienceEngine.setRefereeMood(hackRef, "win");
                     recordAch("robco_hack_win", 1);
@@ -3996,9 +4047,30 @@
     // =========================================================================
     // CHẾ ĐỘ 4: LẬT THẺ CHIBI 3D V4.0 (DỄ 3×4 / CHUẨN 4×4 / MASTER 6×4)
     // =========================================================================
+    function saveMemoryBestRecord(ms) {
+        if (!ms) return;
+        let dirty = false;
+        if (ms.diffKey === "easy") {
+            if (!dailyState.bestMemEasy || ms.moves < dailyState.bestMemEasy) {
+                dailyState.bestMemEasy = ms.moves; dirty = true;
+            }
+        } else if (ms.diffKey === "master") {
+            if (!dailyState.bestMemMaster || ms.moves < dailyState.bestMemMaster) {
+                dailyState.bestMemMaster = ms.moves; dirty = true;
+            }
+        } else {
+            if (!dailyState.bestMem || ms.moves < dailyState.bestMem) {
+                dailyState.bestMem = ms.moves; dirty = true;
+            }
+        }
+        if (dirty) saveDailyState(dailyState);
+    }
+
     function initMemoryGame() {
         if (memLockTimer) { clearTimeout(memLockTimer); memLockTimer = null; }
         if (memPeekTimer) { clearTimeout(memPeekTimer); memPeekTimer = null; }
+        arcadePaused = false;
+        modeScreen.memory = "play";
         const spec = memDiff === "easy"
             ? { pairs: 6, cols: 4, tier: "easy", label: "Dễ 3×4 (6 cặp)" }
             : (memDiff === "master"
@@ -4032,10 +4104,10 @@
     }
 
     function applyMemAudienceHelp() {
-        if (memHelpUsed || !memState || memState.done || memState.locked) return;
+        if (cutInActive || arcadePaused || memHelpUsed || !memState || memState.done || memState.locked) return;
         memHelpUsed = true;
         const ms = memState;
-        const help = ElmoAudienceEngine.summonAudience();
+        const help = ElmoAudienceEngine.summonAudience("", null, true);
         const gid = help.group.id;
 
         const byDoll = {};
@@ -4047,61 +4119,79 @@
         const pairs = Object.values(byDoll).filter((arr) => arr.length === 2);
         if (!pairs.length) {
             help.effectNote = "Đã mở gần hết bàn!";
-            memLastHelp = help;
-            renderMemoryGame();
+            showSkillCutIn(help, () => {
+                if (!memState || memState !== ms) return;
+                memLastHelp = help;
+                if (activeMode === "memory" && modeScreen.memory === "play") renderMemoryGame();
+            });
             return;
         }
         const pair1 = pickOne(pairs);
-        if (gid === "assault" || gid === "blade") {
-            pair1.forEach((c) => { c.flipped = true; c.matched = true; c.peeking = false; });
-            ms.matchedPairs += 1;
-            help.effectNote = `Phá cặp & ghép thẳng 1 cặp (${pair1[0].name}) không tốn lượt!`;
-            if (ms.matchedPairs >= ms.pairsTotal) {
-                ms.done = true;
-                ElmoAudienceEngine.setRefereeMood(memRef, "win");
-                claimDailyReward(`Lật Thẻ Chibi ${ms.label}`);
-            }
-            memLastHelp = help;
-            renderMemoryGame();
-            return;
-        }
+        const instantMatch = (gid === "assault" || gid === "blade");
         const toPeek = [...pair1];
-        if (gid === "idol" && pairs.length >= 2) {
+        if (instantMatch) {
+            help.effectNote = `Phá cặp & ghép thẳng 1 cặp (${pair1[0].name}) không tốn lượt!`;
+        } else if (gid === "idol" && pairs.length >= 2) {
             const pair2 = pairs.find((p) => p !== pair1);
             if (pair2) toPeek.push(...pair2);
             help.effectNote = "Chiếu sáng 4 thẻ (2 cặp hoàn chỉnh) trong 2.3 giây!";
         } else if (gid === "cafe") {
-            ms.moves = Math.max(0, ms.moves - 2);
             help.effectNote = `Giảm -2 lượt lật & hé lộ cặp (${pair1[0].name}) trong 2.3 giây!`;
         } else {
             help.effectNote = `Quét sáng vị trí cặp (${pair1[0].name}) trong 2.3 giây!`;
         }
-        toPeek.forEach((c) => { c.peeking = true; });
-        memLastHelp = help;
-        renderMemoryGame();
-        if (memPeekTimer) clearTimeout(memPeekTimer);
-        memPeekTimer = setTimeout(() => {
-            memPeekTimer = null;
-            if (!memState) return;
-            memState.deck.forEach((c) => { c.peeking = false; });
-            if (activeMode === "memory") renderMemoryGame();
-        }, 2300);
+
+        showSkillCutIn(help, () => {
+            if (!memState || memState !== ms || ms.done) return;
+            if (instantMatch) {
+                pair1.forEach((c) => { c.flipped = true; c.matched = true; c.peeking = false; });
+                ms.matchedPairs += 1;
+                if (ms.matchedPairs >= ms.pairsTotal) {
+                    ms.done = true;
+                    ElmoAudienceEngine.setRefereeMood(memRef, "win");
+                    saveMemoryBestRecord(ms);
+                    if (ms.diffKey === "normal") recordAch("memory_win", { moves: ms.moves });
+                    claimDailyReward(`Lật Thẻ Chibi ${ms.label}`);
+                }
+                memLastHelp = help;
+                if (activeMode === "memory" && modeScreen.memory === "play") renderMemoryGame();
+                return;
+            }
+            if (gid === "cafe") ms.moves = Math.max(0, ms.moves - 2);
+            toPeek.forEach((c) => { c.peeking = true; });
+            memLastHelp = help;
+            if (activeMode === "memory" && modeScreen.memory === "play") renderMemoryGame();
+            if (memPeekTimer) clearTimeout(memPeekTimer);
+            memPeekTimer = setTimeout(() => {
+                memPeekTimer = null;
+                if (!memState) return;
+                memState.deck.forEach((c) => { c.peeking = false; });
+                if (activeMode === "memory" && modeScreen.memory === "play") renderMemoryGame();
+            }, 2300);
+        });
     }
 
     function renderMemoryGame() {
+        if (modeScreen.memory === "menu") { renderModeMainMenu("memory"); return; }
         if (!memState) { initMemoryGame(); return; }
         const ms = memState;
         const bestTxt = dailyState.bestMem > 0 ? `${dailyState.bestMem} lượt` : "—";
 
-        const stageHtml = `
+        const ctrlHtml = `
             <div class="arc-ctrl-strip">
                 <div class="arc-mode-seg">
                     <button type="button" class="arc-diff-btn ${memDiff === "easy" ? "active" : ""}" data-mdiff="easy">Dễ 3×4</button>
                     <button type="button" class="arc-diff-btn ${memDiff === "normal" ? "active" : ""}" data-mdiff="normal">Chuẩn 4×4</button>
                     <button type="button" class="arc-diff-btn ${memDiff === "master" ? "active" : ""}" data-mdiff="master">Master 6×4</button>
                 </div>
-                <button type="button" class="g-mini-btn" id="arcMemResetBtn" style="display:inline-flex; align-items:center; gap:5px;">${ico("hud_retry")} Trộn bàn mới</button>
+                <div class="arc-ctrl-actions">
+                    ${!ms.done ? `<button type="button" class="g-mini-btn" id="arcPauseToggleBtn">${arcadePaused ? "▶ Tiếp tục" : "⏸ Tạm dừng"}</button>` : ""}
+                    <button type="button" class="g-mini-btn" id="arcBackMenuBtn">↺ Main Menu</button>
+                    <button type="button" class="g-mini-btn" id="arcMemResetBtn" style="display:inline-flex; align-items:center; gap:5px;">${ico("hud_retry")} Trộn bàn mới</button>
+                </div>
             </div>
+        `;
+        const boardHtml = `
             <div class="arc-stage-box">
                 ${ms.done ? `
                     <div class="arc-reveal-card" style="justify-content:space-between;">
@@ -4113,7 +4203,10 @@
                                 ${ms.diffKey === "normal" && ms.moves < 14 ? "Siêu trí nhớ dưới 14 lượt — Đã kích hoạt Thành Tựu #213!" : "Mẹo: Ghép xong bản Chuẩn 4×4 dưới 14 lượt để mở khóa Thành Tựu #213!"}
                             </div>
                         </div>
-                        <button type="button" class="g-btn accent" id="arcMemAgainBtn" style="display:inline-flex; align-items:center; gap:6px;">${ico("hud_retry")} Chơi bàn mới</button>
+                        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                            <button type="button" class="g-btn accent" id="arcMemAgainBtn" style="display:inline-flex; align-items:center; gap:6px;">${ico("hud_retry")} Chơi bàn mới</button>
+                            <button type="button" class="g-btn" id="arcMemMenuBtn">↺ Main Menu</button>
+                        </div>
                     </div>
                 ` : ""}
                 <div class="arc-mem-grid ${ms.cols === 6 ? "cols-6" : ""}">
@@ -4134,6 +4227,7 @@
                 </div>
             </div>
         `;
+        const stageHtml = ctrlHtml + `<div class="arc-stage-rel ${arcadePaused && !ms.done ? "is-paused" : ""}">${boardHtml}${!ms.done ? renderPauseOverlayHtml("LẬT THẺ CHIBI 3D") : ""}</div>`;
 
         const body = renderTwoColArcade({
             stageHtml,
@@ -4141,7 +4235,7 @@
             helpLeft: memHelpUsed ? 0 : 1,
             helpTotal: 1,
             lastHelp: memLastHelp,
-            canHelp: !ms.done && !ms.locked,
+            canHelp: !ms.done && !ms.locked && !arcadePaused,
             kpiRows: [
                 ["Chế độ", ms.label],
                 ["Số lượt lật", `${ms.moves}`],
@@ -4151,6 +4245,7 @@
             onCallHelp: applyMemAudienceHelp,
         });
         if (!body) return;
+        bindInGamePauseMenuBtns("memory");
 
         body.querySelectorAll("[data-mdiff]").forEach((b) => {
             b.addEventListener("click", () => {
@@ -4161,10 +4256,12 @@
         document.getElementById("arcMemResetBtn").addEventListener("click", initMemoryGame);
         const againBtn = document.getElementById("arcMemAgainBtn");
         if (againBtn) againBtn.addEventListener("click", initMemoryGame);
+        const memMenuBtn = document.getElementById("arcMemMenuBtn");
+        if (memMenuBtn) memMenuBtn.addEventListener("click", () => returnToMainMenu("memory"));
 
         body.querySelectorAll("[data-mem-uid]").forEach((btn) => {
             btn.addEventListener("click", () => {
-                if (ms.locked || ms.done) return;
+                if (arcadePaused || cutInActive || ms.locked || ms.done) return;
                 if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
                 const uid = Number(btn.getAttribute("data-mem-uid"));
                 const card = ms.deck.find((c) => c.uid === uid);
@@ -4190,13 +4287,8 @@
                         if (ms.matchedPairs >= ms.pairsTotal) {
                             ms.done = true;
                             ElmoAudienceEngine.setRefereeMood(memRef, "win");
-                            if (ms.diffKey === "normal") {
-                                if (!dailyState.bestMem || ms.moves < dailyState.bestMem) {
-                                    dailyState.bestMem = ms.moves;
-                                    saveDailyState(dailyState);
-                                }
-                                recordAch("memory_win", { moves: ms.moves });
-                            }
+                            saveMemoryBestRecord(ms);
+                            if (ms.diffKey === "normal") recordAch("memory_win", { moves: ms.moves });
                             claimDailyReward(`Lật Thẻ Chibi ${ms.label} (${ms.moves} lượt)`);
                         } else if (ms.matchedPairs >= Math.ceil(ms.pairsTotal / 2)) {
                             ElmoAudienceEngine.setRefereeMood(memRef, "streak");
@@ -4211,7 +4303,7 @@
                             if (c2) c2.flipped = false;
                             ms.openUids = [];
                             ms.locked = false;
-                            if (activeMode === "memory") renderMemoryGame();
+                            if (activeMode === "memory" && modeScreen.memory === "play") renderMemoryGame();
                         }, 680);
                     }
                 } else {
@@ -4297,6 +4389,8 @@
     }
 
     function init2048Game() {
+        arcadePaused = false;
+        modeScreen["2048"] = "play";
         const tier = g2048Diff === "easy" ? "easy" : (g2048Diff === "hard" ? "hard" : "normal");
         g2048Ref = ElmoAudienceEngine.pickReferee(tier);
         g2048HelpUsed = false;
@@ -4372,7 +4466,7 @@
     }
 
     function move2048(dir) {
-        if (!g2048 || g2048.over) return;
+        if (arcadePaused || cutInActive || !g2048 || g2048.over) return;
         const b = g2048.board;
         let anyMoved = false, totalGained = 0;
         for (let i = 0; i < 4; i += 1) {
@@ -4403,10 +4497,11 @@
     }
 
     function apply2048AudienceHelp() {
-        if (g2048HelpUsed || !g2048 || g2048.over) return;
+        if (cutInActive || arcadePaused || g2048HelpUsed || !g2048 || g2048.over) return;
         g2048HelpUsed = true;
-        const b = g2048.board;
-        const help = ElmoAudienceEngine.summonAudience();
+        const st = g2048;
+        const b = st.board;
+        const help = ElmoAudienceEngine.summonAudience("", null, true);
         const gid = help.group.id;
 
         const cells = [];
@@ -4418,17 +4513,23 @@
             }
         }
         cells.sort((x, y) => x.v - y.v);
+
         let note = "";
+        let applyFn = null;
         if ((gid === "assault" || gid === "comedy") && crateCell) {
-            b[crateCell[0]][crateCell[1]] = 32;
-            g2048.crateUnlocked = true;
             note = "ĐẬP VỠ Hòm Đạn Khóa thành ô thưởng 32 (5★)!";
+            applyFn = () => {
+                b[crateCell[0]][crateCell[1]] = 32;
+                st.crateUnlocked = true;
+            };
         } else if (gid === "sniper" || gid === "idol") {
             const mid = cells.filter((x) => x.v <= 256).pop() || cells[cells.length - 1];
             if (mid) {
-                b[mid.r][mid.c] = mid.v * 2;
-                g2048.score += mid.v * 2;
                 note = `Nâng cấp trực tiếp ô ${mid.v} ➔ ${mid.v * 2}!`;
+                applyFn = () => {
+                    b[mid.r][mid.c] = mid.v * 2;
+                    st.score += mid.v * 2;
+                };
             }
         } else if (gid === "eccentric") {
             const byV = {};
@@ -4437,58 +4538,70 @@
             if (pairVals.length) {
                 const pv = pairVals[0];
                 const [c1, c2] = byV[pv];
-                b[c1.r][c1.c] = pv * 2;
-                b[c2.r][c2.c] = 0;
-                g2048.score += pv * 2;
                 note = `Hợp nhất từ xa 2 ô ${pv} ➔ ${pv * 2}!`;
+                applyFn = () => {
+                    b[c1.r][c1.c] = pv * 2;
+                    b[c2.r][c2.c] = 0;
+                    st.score += pv * 2;
+                };
             } else if (cells.length) {
                 const t = cells[cells.length - 1];
-                b[t.r][t.c] = t.v * 2;
                 note = `Thăng cấp tức thì ô ${t.v} ➔ ${t.v * 2}!`;
+                applyFn = () => { b[t.r][t.c] = t.v * 2; };
             }
         } else if (gid === "cafe" || gid === "comedy") {
-            let upgraded = false;
-            for (let i = 0; i < cells.length && !upgraded; i += 1) {
+            let matchPair = null;
+            for (let i = 0; i < cells.length && !matchPair; i += 1) {
                 const cur = cells[i];
                 const nbs = [[cur.r - 1, cur.c], [cur.r + 1, cur.c], [cur.r, cur.c - 1], [cur.r, cur.c + 1]]
                     .filter(([rr, cc]) => rr >= 0 && rr < 4 && cc >= 0 && cc < 4 && b[rr][cc] > cur.v && b[rr][cc] <= 128);
-                if (nbs.length) {
-                    const [nr, nc] = nbs[0];
-                    b[cur.r][cur.c] = b[nr][nc];
-                    note = `Chuyển hóa ô ${cur.v} ➔ ${b[nr][nc]} để sẵn sàng ghép combo!`;
-                    upgraded = true;
-                }
+                if (nbs.length) matchPair = { cur, targetVal: b[nbs[0][0]][nbs[0][1]] };
             }
-            if (!upgraded && cells.length) {
+            if (matchPair) {
+                note = `Chuyển hóa ô ${matchPair.cur.v} ➔ ${matchPair.targetVal} để sẵn sàng ghép combo!`;
+                applyFn = () => { b[matchPair.cur.r][matchPair.cur.c] = matchPair.targetVal; };
+            } else if (cells.length) {
                 const rm = cells[0];
-                b[rm.r][rm.c] = 0;
                 note = `Dọn sạch ô nhỏ nhất (${rm.v}) giải phóng chỗ trống!`;
+                applyFn = () => { b[rm.r][rm.c] = 0; };
             }
         } else {
             const nDel = gid === "assault" ? Math.min(3, Math.max(1, cells.length - 2)) : Math.min(2, Math.max(1, cells.length - 2));
             const dropped = cells.slice(0, nDel);
-            dropped.forEach((x) => { b[x.r][x.c] = 0; });
             note = `Dọn sạch ${dropped.length} ô nhỏ nhất (${dropped.map((x) => x.v).join(", ")})!`;
+            applyFn = () => { dropped.forEach((x) => { b[x.r][x.c] = 0; }); };
         }
         help.effectNote = note || "Tiếp sức dọn lưới thành công!";
-        g2048LastHelp = help;
-        sync2048Milestones();
-        render2048Game();
+
+        showSkillCutIn(help, () => {
+            if (!g2048 || g2048 !== st || st.over) return;
+            if (typeof applyFn === "function") applyFn();
+            g2048LastHelp = help;
+            sync2048Milestones();
+            if (activeMode === "2048" && modeScreen["2048"] === "play") render2048Game();
+        });
     }
 
     function render2048Game() {
+        if (modeScreen["2048"] === "menu") { renderModeMainMenu("2048"); return; }
         if (!g2048) { init2048Game(); return; }
         const st = g2048;
 
-        const stageHtml = `
+        const ctrlHtml = `
             <div class="arc-ctrl-strip">
                 <div class="arc-mode-seg">
                     <button type="button" class="arc-diff-btn ${g2048Diff === "easy" ? "active" : ""}" data-2048diff="easy">Dễ (2×16)</button>
                     <button type="button" class="arc-diff-btn ${g2048Diff === "normal" ? "active" : ""}" data-2048diff="normal">Chuẩn</button>
                     <button type="button" class="arc-diff-btn ${g2048Diff === "hard" ? "active" : ""}" data-2048diff="hard">Khó (Hòm Đạn)</button>
                 </div>
-                <button type="button" class="g-mini-btn" id="arc2048ResetBtn" style="display:inline-flex; align-items:center; gap:5px;">${ico("hud_retry")} Ván mới</button>
+                <div class="arc-ctrl-actions">
+                    ${!st.over ? `<button type="button" class="g-mini-btn" id="arcPauseToggleBtn">${arcadePaused ? "▶ Tiếp tục" : "⏸ Tạm dừng"}</button>` : ""}
+                    <button type="button" class="g-mini-btn" id="arcBackMenuBtn">↺ Main Menu</button>
+                    <button type="button" class="g-mini-btn" id="arc2048ResetBtn" style="display:inline-flex; align-items:center; gap:5px;">${ico("hud_retry")} Ván mới</button>
+                </div>
             </div>
+        `;
+        const boardHtml = `
             <div class="arc-stage-box">
                 <div class="arc-2048-wrap">
                     <div class="arc-2048-scores">
@@ -4501,7 +4614,10 @@
                             <div style="font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:15px; font-weight:700; color:${st.maxTile >= 512 ? "#fde047" : "#fda4af"};">
                                 ${st.maxTile >= 512 ? `HẾT NƯỚC — ĐẠT MỐC ${st.maxTile} (${st.score} ĐIỂM)!` : `HẾT NƯỚC ĐI — MỐC CAO NHẤT: ${st.maxTile}`}
                             </div>
-                            <button type="button" class="g-btn accent" id="arc2048OverAgainBtn">${ico("hud_retry")} Chơi lại</button>
+                            <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                                <button type="button" class="g-btn accent" id="arc2048OverAgainBtn">${ico("hud_retry")} Chơi lại</button>
+                                <button type="button" class="g-btn" id="arc2048MenuBtn">↺ Main Menu</button>
+                            </div>
                         </div>
                     ` : ""}
                     <div class="arc-2048-board" id="arc2048Board" aria-label="Bàn cờ Elmo 2048">
@@ -4544,6 +4660,7 @@
                 </div>
             </div>
         `;
+        const stageHtml = ctrlHtml + `<div class="arc-stage-rel ${arcadePaused && !st.over ? "is-paused" : ""}">${boardHtml}${!st.over ? renderPauseOverlayHtml("ELMO 2048") : ""}</div>`;
 
         const body = renderTwoColArcade({
             stageHtml,
@@ -4551,7 +4668,7 @@
             helpLeft: g2048HelpUsed ? 0 : 1,
             helpTotal: 1,
             lastHelp: g2048LastHelp,
-            canHelp: !st.over,
+            canHelp: !st.over && !arcadePaused,
             kpiRows: [
                 ["Mục tiêu thưởng ngày", "Mốc 512 (x5)"],
                 ["Mốc cao nhất ván", `${st.maxTile}`],
@@ -4560,6 +4677,7 @@
             onCallHelp: apply2048AudienceHelp,
         });
         if (!body) return;
+        bindInGamePauseMenuBtns("2048");
 
         body.querySelectorAll("[data-2048diff]").forEach((b) => {
             b.addEventListener("click", () => {
@@ -4570,6 +4688,8 @@
         document.getElementById("arc2048ResetBtn").addEventListener("click", init2048Game);
         const overBtn = document.getElementById("arc2048OverAgainBtn");
         if (overBtn) overBtn.addEventListener("click", init2048Game);
+        const m2048Btn = document.getElementById("arc2048MenuBtn");
+        if (m2048Btn) m2048Btn.addEventListener("click", () => returnToMainMenu("2048"));
         body.querySelectorAll("[data-2048dir]").forEach((b) => {
             b.addEventListener("click", () => move2048(b.getAttribute("data-2048dir")));
         });
@@ -4708,13 +4828,14 @@
 
     function startCafeLoop() {
         stopCafeTimers();
-        if (!cafeState || cafeState.status !== "playing") return;
+        if (modeScreen.cafe !== "play" || !cafeState || cafeState.status !== "playing") return;
         const cfg = CAFE_DIFFS[cafeState.diffKey] || CAFE_DIFFS.normal;
         cafeTimer = setInterval(() => {
-            if (!arcadeActive || activeMode !== "cafe" || !cafeState || cafeState.status !== "playing") {
+            if (!arcadeActive || activeMode !== "cafe" || modeScreen.cafe !== "play" || !cafeState || cafeState.status !== "playing") {
                 stopCafeTimers();
                 return;
             }
+            if (arcadePaused || cutInActive) return;
             const cs = cafeState;
             cs.timeLeft = Math.max(0, Math.round((cs.timeLeft - 0.1) * 10) / 10);
             if (cs.freezeLeft > 0) cs.freezeLeft = Math.max(0, Math.round((cs.freezeLeft - 0.1) * 10) / 10);
@@ -4772,10 +4893,16 @@
         stopCafeTimers();
         cafeState.status = won ? "won" : "lost";
         recordAch("arcade_play", "cafe_zucchero");
+        let dirty = false;
         if (cafeState.score > (dailyState.bestCafe || 0)) {
             dailyState.bestCafe = cafeState.score;
-            saveDailyState(dailyState);
+            dirty = true;
         }
+        if (cafeState.served > (dailyState.bestCafeServed || 0)) {
+            dailyState.bestCafeServed = cafeState.served;
+            dirty = true;
+        }
+        if (dirty) saveDailyState(dailyState);
         if (won) {
             playMiniTone(true);
             ElmoAudienceEngine.setRefereeMood(cafeRef, "win");
@@ -4790,6 +4917,8 @@
 
     function initCafeGame() {
         stopCafeTimers();
+        arcadePaused = false;
+        modeScreen.cafe = "play";
         const cfg = CAFE_DIFFS[cafeDiff] || CAFE_DIFFS.normal;
         cafeRef = ElmoAudienceEngine.pickReferee(cfg.tier);
         cafeHelpUsed = false;
@@ -4871,7 +5000,7 @@
     }
 
     function pickCafeIngredient(itemId) {
-        if (!cafeState || cafeState.status !== "playing") return;
+        if (arcadePaused || cutInActive || !cafeState || cafeState.status !== "playing") return;
         const cs = cafeState;
         if (cafeClearTrayTimer) { clearTimeout(cafeClearTrayTimer); cafeClearTrayTimer = null; }
         if (cs.tray.length >= 3) cs.tray = [];
@@ -4920,67 +5049,86 @@
     }
 
     function applyCafeAudienceHelp() {
-        if (cafeHelpUsed || !cafeState || cafeState.status !== "playing") return;
+        if (cutInActive || arcadePaused || cafeHelpUsed || !cafeState || cafeState.status !== "playing") return;
         cafeHelpUsed = true;
         const cs = cafeState;
-        const help = ElmoAudienceEngine.summonAudience();
+        const help = ElmoAudienceEngine.summonAudience("", null, true);
         const gid = help.group.id;
-        let note = "";
 
+        let note = "";
+        let urgentIdx = 0;
         if (gid === "cafe") {
-            cs.seats.forEach((s) => { if (s) s.patience = 100; });
-            cs.timeLeft = Math.round((cs.timeLeft + 5) * 10) / 10;
-            cs.flashMsg = `[${help.name}] Hồi 100% kiên nhẫn toàn quán & +5 giây!`;
-            cs.flashErr = false;
             note = "Hồi đầy 100% thanh kiên nhẫn toàn quán + cộng thêm +5 giây";
         } else if (gid === "hacker" || gid === "sniper") {
-            let urgentIdx = 0, minPat = 999;
+            let minPat = 999;
             cs.seats.forEach((s, idx) => { if (s && s.patience < minPat) { minPat = s.patience; urgentIdx = idx; } });
             const guestName = cs.seats[urgentIdx] ? cs.seats[urgentIdx].name : "khách";
-            serveCafeSeat(urgentIdx, help.name);
             note = `Hoàn thành & giao ngay đơn của khách gấp nhất (${guestName})`;
         } else if (gid === "assault" || gid === "blade") {
-            const orderedIdxs = cs.seats.map((s, idx) => ({ idx, pat: s ? s.patience : 999 })).sort((a, b) => a.pat - b.pat).slice(0, 2).map((x) => x.idx);
-            let doneCount = 0;
-            orderedIdxs.forEach((idx) => { if (cs.status === "playing" && serveCafeSeat(idx, help.name)) doneCount += 1; });
-            note = `Tốc hành giao liền ${doneCount} đơn cùng lúc!`;
+            note = "Tốc hành giao liền 2 đơn cùng lúc!";
         } else if (gid === "idol" || gid === "eccentric") {
-            cs.freezeLeft = Math.max(cs.freezeLeft, 8);
-            cs.nextDouble = true;
-            cs.flashMsg = `[${help.name}] Đóng băng kiên nhẫn toàn quán 8 giây + ×2 điểm đơn tới!`;
-            cs.flashErr = false;
             note = "Đóng băng toàn bộ thanh kiên nhẫn trong 8 giây + ×2 điểm đơn kế tiếp";
         } else {
-            cs.timeLeft = Math.round((cs.timeLeft + 10) * 10) / 10;
-            cs.seats.forEach((s) => { if (s) s.patience = Math.min(100, s.patience + 25); });
-            cs.flashMsg = `[${help.name}] Mang bánh ngọt ra nịnh cả quán — cộng ngay +10 giây!`;
-            cs.flashErr = false;
             note = "Mang bánh ngọt đi nịnh khách cộng ngay +10 giây (+25% kiên nhẫn)";
         }
         help.effectNote = note;
-        cafeLastHelp = help;
-        if (cs.status === "playing") renderCafeGame();
+
+        showSkillCutIn(help, () => {
+            if (!cafeState || cafeState !== cs || cs.status !== "playing") return;
+            cafeLastHelp = help;
+            if (gid === "cafe") {
+                cs.seats.forEach((s) => { if (s) s.patience = 100; });
+                cs.timeLeft = Math.round((cs.timeLeft + 5) * 10) / 10;
+                cs.flashMsg = `[${help.name}] Hồi 100% kiên nhẫn toàn quán & +5 giây!`;
+                cs.flashErr = false;
+            } else if (gid === "hacker" || gid === "sniper") {
+                serveCafeSeat(urgentIdx, help.name);
+            } else if (gid === "assault" || gid === "blade") {
+                const orderedIdxs = cs.seats.map((s, idx) => ({ idx, pat: s ? s.patience : 999 })).sort((a, b) => a.pat - b.pat).slice(0, 2).map((x) => x.idx);
+                let doneCount = 0;
+                orderedIdxs.forEach((idx) => { if (cs.status === "playing" && serveCafeSeat(idx, help.name)) doneCount += 1; });
+                help.effectNote = `Tốc hành giao liền ${doneCount} đơn cùng lúc!`;
+            } else if (gid === "idol" || gid === "eccentric") {
+                cs.freezeLeft = Math.max(cs.freezeLeft, 8);
+                cs.nextDouble = true;
+                cs.flashMsg = `[${help.name}] Đóng băng kiên nhẫn toàn quán 8 giây + ×2 điểm đơn tới!`;
+                cs.flashErr = false;
+            } else {
+                cs.timeLeft = Math.round((cs.timeLeft + 10) * 10) / 10;
+                cs.seats.forEach((s) => { if (s) s.patience = Math.min(100, s.patience + 25); });
+                cs.flashMsg = `[${help.name}] Mang bánh ngọt ra nịnh cả quán — cộng ngay +10 giây!`;
+                cs.flashErr = false;
+            }
+            if (activeMode === "cafe" && modeScreen.cafe === "play") renderCafeGame();
+        });
     }
 
     function renderCafeGame() {
+        if (modeScreen.cafe === "menu") { renderModeMainMenu("cafe"); return; }
         if (!cafeState) { initCafeGame(); return; }
         const cs = cafeState;
-        if (cs.status === "playing" && !cafeTimer && arcadeActive) startCafeLoop();
+        if (cs.status === "playing" && !cafeTimer && arcadeActive && modeScreen.cafe === "play") startCafeLoop();
         const staffTrio = [
             resolveCharacterMeta({ id: "gfl2_springfield", name: "Springfield" }),
             resolveCharacterMeta({ id: "gfl2_centaureissi", name: "Centaureissi" }),
             resolveCharacterMeta({ id: "gfl2_cecilia", name: "Cecilia" }),
         ];
 
-        const stageHtml = `
+        const ctrlHtml = `
             <div class="arc-ctrl-strip">
                 <div class="arc-mode-seg">
                     <button type="button" class="arc-diff-btn ${cafeDiff === "easy" ? "active" : ""}" data-cdiff="easy">Dễ (6 đơn)</button>
                     <button type="button" class="arc-diff-btn ${cafeDiff === "normal" ? "active" : ""}" data-cdiff="normal">Chuẩn (10 đơn)</button>
                     <button type="button" class="arc-diff-btn ${cafeDiff === "hard" ? "active" : ""}" data-cdiff="hard">Khó (14 đơn)</button>
                 </div>
-                <button type="button" class="g-mini-btn" id="arcCafeResetBtn" style="display:inline-flex; align-items:center; gap:5px;">${ico("hud_retry")} Ca mới</button>
+                <div class="arc-ctrl-actions">
+                    ${cs.status === "playing" ? `<button type="button" class="g-mini-btn" id="arcPauseToggleBtn">${arcadePaused ? "▶ Tiếp tục" : "⏸ Tạm dừng"}</button>` : ""}
+                    <button type="button" class="g-mini-btn" id="arcBackMenuBtn">↺ Main Menu</button>
+                    <button type="button" class="g-mini-btn" id="arcCafeResetBtn" style="display:inline-flex; align-items:center; gap:5px;">${ico("hud_retry")} Ca mới</button>
+                </div>
             </div>
+        `;
+        const cafeBoardHtml = `
             <div class="arc-cafe-stage">
                 <div class="arc-cafe-top">
                     <div class="arc-cafe-staff">
@@ -5005,7 +5153,10 @@
                                 ? `HOÀN THÀNH CA CAFÉ ZUCCHERO! Đã giao ${cs.served}/${cs.goal} đơn · ${cs.score} điểm (Kỷ lục: ${dailyState.bestCafe || cs.score}đ)`
                                 : `HẾT GIỜ CA PHỤC VỤ! Đã giao ${cs.served}/${cs.goal} đơn · ${cs.score} điểm`}
                         </div>
-                        <button type="button" class="g-btn accent" id="arcCafeAgainBtn" style="display:inline-flex; align-items:center; gap:6px;">${ico("hud_retry")} Mở ca mới</button>
+                        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                            <button type="button" class="g-btn accent" id="arcCafeAgainBtn" style="display:inline-flex; align-items:center; gap:6px;">${ico("hud_retry")} Mở ca mới</button>
+                            <button type="button" class="g-btn" id="arcCafeMenuBtn">↺ Main Menu</button>
+                        </div>
                     </div>
                 ` : ""}
 
@@ -5068,13 +5219,14 @@
             </div>
         `;
 
+        const stageHtml = ctrlHtml + `<div class="arc-stage-rel ${arcadePaused && cs.status === "playing" ? "is-paused" : ""}">${cafeBoardHtml}${cs.status === "playing" ? renderPauseOverlayHtml("CAFÉ ZUCCHERO RUSH") : ""}</div>`;
         const body = renderTwoColArcade({
             stageHtml,
             ref: cafeRef,
             helpLeft: cafeHelpUsed ? 0 : 1,
             helpTotal: 1,
             lastHelp: cafeLastHelp,
-            canHelp: cs.status === "playing",
+            canHelp: cs.status === "playing" && !arcadePaused,
             kpiRows: [
                 ["Đơn đã giao", `${cs.served} / ${cs.goal}`],
                 ["Chuỗi phục vụ", `×${cs.combo}`],
@@ -5084,6 +5236,7 @@
             onCallHelp: applyCafeAudienceHelp,
         });
         if (!body) return;
+        bindInGamePauseMenuBtns("cafe");
 
         body.querySelectorAll("[data-cdiff]").forEach((b) => {
             b.addEventListener("click", () => {
@@ -5094,9 +5247,11 @@
         document.getElementById("arcCafeResetBtn").addEventListener("click", initCafeGame);
         const againBtn = document.getElementById("arcCafeAgainBtn");
         if (againBtn) againBtn.addEventListener("click", initCafeGame);
+        const cafeMenuBtn = document.getElementById("arcCafeMenuBtn");
+        if (cafeMenuBtn) cafeMenuBtn.addEventListener("click", () => returnToMainMenu("cafe"));
         const clrBtn = document.getElementById("arcCafeClearTrayBtn");
         if (clrBtn) clrBtn.addEventListener("click", () => {
-            if (!cafeState || cafeState.status !== "playing") return;
+            if (arcadePaused || cutInActive || !cafeState || cafeState.status !== "playing") return;
             cafeState.tray = [];
             cafeState.flashMsg = "Đã dọn sạch khay pha chế!";
             cafeState.flashErr = false;
@@ -5104,7 +5259,7 @@
         });
         body.querySelectorAll("[data-cafe-seat]").forEach((btn) => {
             btn.addEventListener("click", () => {
-                if (!cafeState || cafeState.status !== "playing") return;
+                if (arcadePaused || cutInActive || !cafeState || cafeState.status !== "playing") return;
                 const idx = Number(btn.getAttribute("data-cafe-seat"));
                 if (idx >= 0 && idx < cafeState.seats.length && idx !== cafeState.activeSeat) {
                     cafeState.activeSeat = idx;
@@ -5123,6 +5278,7 @@
     // =========================================================================
     function renderActiveMode() {
         syncArcadeBgmBarUi();
+        syncCutInBtnUi();
         if (activeMode === "voice") renderVoiceQuiz();
         else if (activeMode === "silhouette") renderSilhouetteQuiz();
         else if (activeMode === "hack") renderHackGame();
@@ -5133,16 +5289,24 @@
 
     function mountArcadeIntoHost(targetHost, mode) {
         if (!ensureHubFrameMounted(targetHost)) return;
+        closeCutInOverlay(false);
+        clearAllArcadeTimers();
+        stopAllAudioClean();
+        arcadePaused = false;
         if (mode && ["voice", "silhouette", "hack", "memory", "2048", "cafe"].includes(mode)) {
             activeMode = mode;
         }
+        modeScreen[activeMode] = "menu";
         arcadeActive = true;
         syncModeTabs();
+        syncCutInBtnUi();
         syncArcadeBgmPlayback();
         renderActiveMode();
     }
 
     function onArcadeLeave() {
+        closeCutInOverlay(false);
+        arcadePaused = false;
         arcadeActive = false;
         clearAllArcadeTimers();
         stopAllAudioClean();
