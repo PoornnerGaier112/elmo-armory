@@ -1,11 +1,11 @@
 /* ============================================================================
- * ELMO ARMORY V4.0 — PHÒNG HUẤN LUYỆN CHIẾN THUẬT MBV ELMO (6 MINI-GAMES)
+ * ELMO ARMORY V4.0b — PHÒNG HUẤN LUYỆN CHIẾN THUẬT MBV ELMO (6 MINI-GAMES)
  * Module rời Lazy-Loaded: assets/data/elmo_arcade.js
  * - Gắn inline toàn màn hình trong Tab 4 Trạm Elmo (#arcadeStageHost), bố cục 2 cột PC / 1 cột Mobile
- * - 16 Icon game thật (assets/icons/arcade/*.webp) + 4 Track nhạc nền không lời riêng (assets/bgm/arcade/*.mp3)
- * - 6 Chế độ: Đoán Giọng (Set Run + Modifiers) | Soi Bóng (Set Run + Modifiers + Chống Bẫy) |
- *             Hack RobCo (4 cấp CRT) | Lật Thẻ 3D (3 cấp) | Elmo 2048 (3 cấp) | Café Zucchero Rush (3 cấp)
- * - Kho 70 Khán Giả & 18 Giám Khảo chạy ngầm hoàn toàn (không spoil danh sách)
+ * - 16 Icon game thật + 6 Ảnh nền Main Menu riêng + 6 Track nhạc nền không lời riêng (0 trùng lặp)
+ * - 6 Chế độ có Main Menu riêng + Tạm dừng + Quay về Main Menu: Đoán Giọng | Soi Bóng | Hack RobCo |
+ *             Lật Thẻ 3D | Elmo 2048 | Café Zucchero Rush
+ * - Kho 70 Khán Giả EX Skill Cut-In (Main Sprite toàn thân + Tên Chiêu EX + Giọng Skill + 8 SFX thật) chạy ngầm
  * - Bàn giao nhạc nền mượt với Pip-Radio + Audio Ducking tự động khi phát giọng T-Doll (hỗ trợ Safari iOS)
  * ============================================================================ */
 (function () {
@@ -49,19 +49,112 @@
         return `<img class="${cls}" src="${src}" alt="" aria-hidden="true" decoding="async">`;
     }
 
+    // === V4.0b: 6 BACKDROP MAIN MENU, 6 NHẠC NỀN RIÊNG, 8 SFX & 70 DATA CHIÊU EX (từ tools/v40b_arcade_upgrade_manifest.json) ===
+    const ARC_MENU_BGS = {
+        voice       : "assets/arcade/menu_bg/menu_bg_voice.webp",
+        silhouette  : "assets/arcade/menu_bg/menu_bg_weapon.webp",
+        hack        : "assets/arcade/menu_bg/menu_bg_robco.webp",
+        memory      : "assets/arcade/menu_bg/menu_bg_memory.webp",
+        "2048"      : "assets/arcade/menu_bg/menu_bg_2048.webp",
+        cafe        : "assets/arcade/menu_bg/menu_bg_zucchero.webp",
+    };
     const ARC_BGM_TRACKS = {
-        bgm_quiz:     { path: "assets/bgm/arcade/bgm_quiz.mp3",     title: "Kalina's Shop",       artist: "Vanguard Sound · GFL1 OST" },
-        bgm_robco:    { path: "assets/bgm/arcade/bgm_robco.mp3",    title: "Science & Secrecy",   artist: "Inon Zur · Fallout 4 OST" },
-        bgm_puzzle:   { path: "assets/bgm/arcade/bgm_puzzle.mp3",   title: "Oasis",               artist: "Vanguard Sound · Neural Cloud" },
-        bgm_zucchero: { path: "assets/bgm/arcade/bgm_zucchero.mp3", title: "Café De Springfield", artist: "Vanguard Sound · GFL1 OST" },
+        bgm_quiz        : { path: "assets/bgm/arcade/bgm_quiz.mp3", title: "Kalina's Shop", artist: "Vanguard Sound · GFL1 OST" },
+        bgm_weapon_quiz : { path: "assets/bgm/arcade/bgm_weapon_quiz.mp3", title: "Synthesis Catalyst", artist: "Vanguard Sound · GFL1 OST II" },
+        bgm_robco       : { path: "assets/bgm/arcade/bgm_robco.mp3", title: "Science & Secrecy", artist: "Inon Zur · Fallout 4 OST" },
+        bgm_puzzle      : { path: "assets/bgm/arcade/bgm_puzzle.mp3", title: "Oasis", artist: "Vanguard Sound · Neural Cloud" },
+        bgm_2048        : { path: "assets/bgm/arcade/bgm_2048.mp3", title: "Reboot Complete", artist: "Vanguard Sound · Neural Cloud" },
+        bgm_zucchero    : { path: "assets/bgm/arcade/bgm_zucchero.mp3", title: "Café De Springfield", artist: "Vanguard Sound · GFL1 OST" },
     };
     const MODE_BGM_MAP = {
-        voice: "bgm_quiz",
-        silhouette: "bgm_quiz",
-        hack: "bgm_robco",
-        memory: "bgm_puzzle",
-        "2048": "bgm_puzzle",
-        cafe: "bgm_zucchero",
+        voice       : "bgm_quiz",
+        silhouette  : "bgm_weapon_quiz",
+        hack        : "bgm_robco",
+        memory      : "bgm_puzzle",
+        "2048"      : "bgm_2048",
+        cafe        : "bgm_zucchero",
+    };
+    const GROUP_SKILL_SFX = {
+        hacker    : "assets/sfx/arcade_skills/skill_hack.mp3",
+        sniper    : "assets/sfx/arcade_skills/skill_sniper.mp3",
+        cafe      : "assets/sfx/arcade_skills/skill_support.mp3",
+        assault   : "assets/sfx/arcade_skills/skill_heavy.mp3",
+        idol      : "assets/sfx/arcade_skills/skill_idol.mp3",
+        blade     : "assets/sfx/arcade_skills/skill_melee.mp3",
+        eccentric : "assets/sfx/arcade_skills/skill_anomaly.mp3",
+        comedy    : "assets/sfx/arcade_skills/skill_chaos.mp3",
+    };
+    const AUDIENCE_EX_DATA = {
+        "gfl2_leva": {"en": "Quantum Calculation", "vi": "Tính Toán Lượng Tử", "full": "assets/tdolls/gfl2_leva_full.webp", "voice": "assets/voices/skills/gfl2_leva_skill.mp3", "fbVoice": "https://iopwiki.com/images/c/c4/Leva_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_hack.mp3"},
+        "doll_lenna": {"en": "Hunting Strategy", "vi": "Chiến Lược Săn Đuổi", "full": "assets/tdolls/doll_lenna_full.webp", "voice": "assets/voices/skills/doll_lenna_skill.mp3", "fbVoice": "https://iopwiki.com/images/f/f6/Lenna_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_hack.mp3"},
+        "doll_lainie": {"en": "Simulated Partner", "vi": "Bóng Hình Mô Phỏng", "full": "assets/tdolls/doll_lainie_full.webp", "voice": "assets/voices/skills/doll_lainie_skill.mp3", "fbVoice": "https://iopwiki.com/images/8/80/Lainie_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_hack.mp3"},
+        "gfl2_koleda": {"en": "Spectre", "vi": "Ảo Ảnh Bóng Ma", "full": "assets/tdolls/gfl2_koleda_full.webp", "voice": "assets/voices/skills/gfl2_koleda_skill.mp3", "fbVoice": "https://iopwiki.com/images/0/03/Koleda_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_hack.mp3"},
+        "gfl2_robella": {"en": "Howling Cyclone", "vi": "Lốc Xoáy Gầm Thét", "full": "assets/tdolls/gfl2_robella_full.webp", "voice": "assets/voices/skills/gfl2_robella_skill.mp3", "fbVoice": "https://iopwiki.com/images/d/d4/Robella_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_hack.mp3"},
+        "speaker:persica": {"en": "16Lab System Override", "vi": "Ghi Đè Hệ Thống 16Lab", "full": "assets/tdolls/speaker_persica_full.webp", "voice": "", "fbVoice": "", "sfx": "assets/sfx/arcade_skills/skill_hack.mp3"},
+        "gfl2_cheeta": {"en": "Surprise Box", "vi": "Hộp Quà Bất Ngờ", "full": "assets/tdolls/gfl2_cheeta_full.webp", "voice": "assets/voices/skills/gfl2_cheeta_skill.mp3", "fbVoice": "https://iopwiki.com/images/1/14/Cheeta_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_hack.mp3"},
+        "doll_mayling": {"en": "Elmo Overclock Wrench", "vi": "Búa Cờ-lê Bảo Trì Elmo", "full": "assets/tdolls/doll_mayling_full.webp", "voice": "assets/voices/skills/doll_mayling_skill.mp3", "fbVoice": "assets/sfx/mayling_overtime.mp3", "sfx": "assets/sfx/arcade_skills/skill_hack.mp3"},
+        "gfl2_makiatto": {"en": "Absolute Mental Defense", "vi": "Phòng Tuyến Tâm Thức Tuyệt Đối", "full": "assets/tdolls/gfl2_makiatto_full.webp", "voice": "assets/voices/skills/gfl2_makiatto_skill.mp3", "fbVoice": "https://iopwiki.com/images/3/38/Makiatto_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_sniper.mp3"},
+        "gfl2_asteria": {"en": "Railgun Judgement", "vi": "Phán Quyết Pháo Từ Trường", "full": "assets/tdolls/gfl2_asteria_full.webp", "voice": "assets/voices/skills/gfl2_asteria_skill.mp3", "fbVoice": "https://iopwiki.com/images/9/9e/Asteria_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_sniper.mp3"},
+        "gfl2_cheyanne": {"en": "Heavenpierce", "vi": "Phát Bắn Xuyên Trời", "full": "assets/tdolls/gfl2_cheyanne_full.webp", "voice": "assets/voices/skills/gfl2_cheyanne_skill.mp3", "fbVoice": "https://iopwiki.com/images/b/b0/Cheyanne_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_sniper.mp3"},
+        "gfl1_ntw_20": {"en": "Interdiction Shot", "vi": "Phát Bắn Công Phá", "full": "assets/tdolls/gfl1_ntw_20_full.webp", "voice": "", "fbVoice": "https://iopwiki.com/images/4/4d/NTW20_new_GAIN_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_sniper.mp3"},
+        "gfl2_mosin_nagant": {"en": "Declaration of Victory", "vi": "Tuyên Ngôn Chiến Thắng", "full": "assets/tdolls/gfl2_mosin_nagant_full.webp", "voice": "assets/voices/skills/gfl2_mosin_nagant_skill.mp3", "fbVoice": "https://iopwiki.com/images/b/b6/Mosin-Nagant_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_sniper.mp3"},
+        "gfl1_lee_enfield": {"en": "Proof of Glory", "vi": "Minh Chứng Vinh Quang", "full": "assets/tdolls/gfl1_lee_enfield_full.webp", "voice": "assets/voices/skills/gfl1_lee_enfield_skill.mp3", "fbVoice": "https://iopwiki.com/images/2/23/MLEMK1_GAIN_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_sniper.mp3"},
+        "gfl1_m1_garand": {"en": "Locked Shot", "vi": "Phát Bắn Khóa Mục Tiêu", "full": "assets/tdolls/gfl1_m1_garand_full.webp", "voice": "assets/voices/skills/gfl1_m1_garand_skill.mp3", "fbVoice": "https://iopwiki.com/images/b/bf/M1_GAIN_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_sniper.mp3"},
+        "gfl2_loreley": {"en": "Dolorous Grace", "vi": "Vẻ Đẹp Bi Thương", "full": "assets/tdolls/gfl2_loreley_full.webp", "voice": "assets/voices/skills/gfl2_loreley_skill.mp3", "fbVoice": "https://iopwiki.com/images/f/fc/Loreley_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_sniper.mp3"},
+        "doll_nemesis": {"en": "Stellar Pursuit", "vi": "Truy Sát Tinh Tú", "full": "assets/tdolls/doll_nemesis_full.webp", "voice": "assets/voices/skills/doll_nemesis_skill.mp3", "fbVoice": "https://iopwiki.com/images/1/19/Krolik_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_sniper.mp3"},
+        "gfl2_belka": {"en": "Leaping Arc", "vi": "Hồ Quang Nhảy Vọt", "full": "assets/tdolls/gfl2_belka_full.webp", "voice": "assets/voices/skills/gfl2_belka_skill.mp3", "fbVoice": "https://iopwiki.com/images/2/2b/Belka_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_sniper.mp3"},
+        "gfl2_alva": {"en": "Nix Requiem", "vi": "Khúc Cầu Hồn Băng Giá", "full": "assets/tdolls/gfl2_alva_full.webp", "voice": "assets/voices/skills/gfl2_alva_skill.mp3", "fbVoice": "https://iopwiki.com/images/9/9c/Alva_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_sniper.mp3"},
+        "gfl1_kar98k": {"en": "Chain Shot", "vi": "Liên Hoàn Xạ Kích", "full": "assets/tdolls/gfl1_kar98k_full.webp", "voice": "", "fbVoice": "https://iopwiki.com/images/5/50/98K_new_GAIN_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_sniper.mp3"},
+        "gfl2_springfield": {"en": "Path of Protection", "vi": "Con Đường Hộ Vệ", "full": "assets/tdolls/gfl2_springfield_full.webp", "voice": "assets/voices/skills/gfl2_springfield_skill.mp3", "fbVoice": "https://iopwiki.com/images/4/48/Springfield_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_support.mp3"},
+        "gfl2_centaureissi": {"en": "Afternoon Tea Break", "vi": "Giờ Trà Chiều Thanh Nhã", "full": "assets/tdolls/gfl2_centaureissi_full.webp", "voice": "assets/voices/skills/gfl2_centaureissi_skill.mp3", "fbVoice": "https://iopwiki.com/images/5/5c/Centaureissi_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_support.mp3"},
+        "gfl2_cecilia": {"en": "Reconciliation", "vi": "Khúc Hòa Giải", "full": "assets/tdolls/gfl2_cecilia_full.webp", "voice": "assets/voices/skills/gfl2_cecilia_skill.mp3", "fbVoice": "assets/voices/gfl2_cecilia_obtain.ogg", "sfx": "assets/sfx/arcade_skills/skill_support.mp3"},
+        "doll_helen": {"en": "Bannerwatch", "vi": "Cờ Hiệu Canh Gác", "full": "assets/tdolls/doll_helen_full.webp", "voice": "assets/voices/skills/doll_helen_skill.mp3", "fbVoice": "https://iopwiki.com/images/c/cf/Helen_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_support.mp3"},
+        "doll_colphne": {"en": "Emergency Treatment", "vi": "Cấp Cứu Khẩn Cấp", "full": "assets/tdolls/doll_colphne_full.webp", "voice": "assets/voices/skills/doll_colphne_skill.mp3", "fbVoice": "https://iopwiki.com/images/9/92/Colphne_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_support.mp3"},
+        "gfl2_sabrina": {"en": "Gourmet Spirit", "vi": "Tinh Thần Ẩm Thực", "full": "assets/tdolls/gfl2_sabrina_full.webp", "voice": "assets/voices/skills/gfl2_sabrina_skill.mp3", "fbVoice": "https://iopwiki.com/images/b/b0/Sabrina_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_support.mp3"},
+        "doll_tololo": {"en": "Morte Lumina", "vi": "Ánh Sao Diệt Vong", "full": "assets/tdolls/doll_tololo_full.webp", "voice": "assets/voices/skills/doll_tololo_skill.mp3", "fbVoice": "https://iopwiki.com/images/d/d4/Tololo_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_support.mp3"},
+        "gfl2_ksenia": {"en": "The Secret to Making Money", "vi": "Bí Quyết Kiếm Tiền", "full": "assets/tdolls/gfl2_ksenia_full.webp", "voice": "assets/voices/skills/gfl2_ksenia_skill.mp3", "fbVoice": "https://iopwiki.com/images/1/14/ksenia_GAIN_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_support.mp3"},
+        "doll_voymastina": {"en": "Pile Bunker", "vi": "Cú Đấm Xuyên Giáp", "full": "assets/tdolls/doll_voymastina_full.webp", "voice": "assets/voices/skills/doll_voymastina_skill.mp3", "fbVoice": "https://iopwiki.com/images/b/b6/Voymastina_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_heavy.mp3"},
+        "gfl2_klukai": {"en": "Devastating Drift", "vi": "Cú Drift Hủy Diệt", "full": "assets/tdolls/gfl2_klukai_full.webp", "voice": "assets/voices/skills/gfl2_klukai_skill.mp3", "fbVoice": "https://iopwiki.com/images/8/82/Klukai_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_heavy.mp3"},
+        "gfl2_vector": {"en": "Searing Finale", "vi": "Hồi Kết Thiêu Đốt", "full": "assets/tdolls/gfl2_vector_full.webp", "voice": "assets/voices/skills/gfl2_vector_skill.mp3", "fbVoice": "https://iopwiki.com/images/9/9d/Vector_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_heavy.mp3"},
+        "gfl1_m26_mass": {"en": "Cheese Fermentation", "vi": "Lên Men Phô Mai", "full": "assets/tdolls/gfl1_m26_mass_full.webp", "voice": "assets/voices/skills/gfl1_m26_mass_skill.mp3", "fbVoice": "assets/voices/gfl1_m26_mass_obtain.ogg", "sfx": "assets/sfx/arcade_skills/skill_heavy.mp3"},
+        "gfl1_m1014": {"en": "Stress Allusion", "vi": "Ám Chỉ Áp Lực", "full": "assets/tdolls/gfl1_m1014_full.webp", "voice": "assets/voices/skills/gfl1_m1014_skill.mp3", "fbVoice": "assets/voices/gfl1_m1014_obtain.ogg", "sfx": "assets/sfx/arcade_skills/skill_heavy.mp3"},
+        "gfl1_m590": {"en": "Protection Focus", "vi": "Tập Trung Phòng Hộ", "full": "assets/tdolls/gfl1_m590_full.webp", "voice": "assets/voices/skills/gfl1_m590_skill.mp3", "fbVoice": "https://iopwiki.com/images/8/84/M590_GAIN_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_heavy.mp3"},
+        "gfl1_m870": {"en": "Highway to Hell", "vi": "Xa Lộ Địa Ngục", "full": "assets/tdolls/gfl1_m870_full.webp", "voice": "assets/voices/skills/gfl1_m870_skill.mp3", "fbVoice": "https://iopwiki.com/images/9/98/M870P_GAIN_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_heavy.mp3"},
+        "gfl1_mg3": {"en": "Supercompressed Bulletswarm", "vi": "Bão Đạn Siêu Nén", "full": "assets/tdolls/gfl1_mg3_full.webp", "voice": "assets/voices/skills/gfl1_mg3_skill.mp3", "fbVoice": "assets/voices/gfl1_mg3_obtain.ogg", "sfx": "assets/sfx/arcade_skills/skill_heavy.mp3"},
+        "doll_negev": {"en": "Manic Blood", "vi": "Huyết Chiến Cuồng Nộ", "full": "assets/tdolls/doll_negev_full.webp", "voice": "assets/voices/skills/doll_negev_skill.mp3", "fbVoice": "https://iopwiki.com/images/e/ea/NEGEV_GAIN_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_heavy.mp3"},
+        "gfl2_lind": {"en": "Glucose Overload", "vi": "Quá Tải Đường Huyết", "full": "assets/tdolls/gfl2_lind_full.webp", "voice": "assets/voices/skills/gfl2_lind_skill.mp3", "fbVoice": "https://iopwiki.com/images/7/73/Lind_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_heavy.mp3"},
+        "gfl2_papasha": {"en": "Heart of Protection", "vi": "Trái Tim Hộ Vệ", "full": "assets/tdolls/gfl2_papasha_full.webp", "voice": "assets/voices/skills/gfl2_papasha_skill.mp3", "fbVoice": "https://iopwiki.com/images/7/7f/Papasha_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_heavy.mp3"},
+        "gfl2_basti": {"en": "Candy-Coated Carnage", "vi": "Cơn Cuồng Sát Bọc Đường", "full": "assets/tdolls/gfl2_basti_full.webp", "voice": "assets/voices/skills/gfl2_basti_skill.mp3", "fbVoice": "https://iopwiki.com/images/a/a8/Basti_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_heavy.mp3"},
+        "doll_balthilde": {"en": "Raging Chainblast", "vi": "Liên Hoàn Bạo Kích", "full": "assets/tdolls/doll_balthilde_full.webp", "voice": "", "fbVoice": "https://iopwiki.com/images/b/b4/Balthilde_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_heavy.mp3"},
+        "gfl2_lewis": {"en": "Toy Carnival", "vi": "Lễ Hội Đồ Chơi", "full": "assets/tdolls/gfl2_lewis_full.webp", "voice": "assets/voices/skills/gfl2_lewis_skill.mp3", "fbVoice": "https://iopwiki.com/images/6/6c/Lewis_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_heavy.mp3"},
+        "gfl2_yoohee": {"en": "Sparkling Finale", "vi": "Hạ Màn Rực Rỡ", "full": "assets/tdolls/gfl2_yoohee_full.webp", "voice": "assets/voices/skills/gfl2_yoohee_skill.mp3", "fbVoice": "assets/voices/gfl2_yoohee_obtain.ogg", "sfx": "assets/sfx/arcade_skills/skill_idol.mp3"},
+        "gfl2_vepley": {"en": "Infectious Enthusiasm", "vi": "Nhiệt Huyết Lan Tỏa", "full": "assets/tdolls/gfl2_vepley_full.webp", "voice": "assets/voices/skills/gfl2_vepley_skill.mp3", "fbVoice": "https://iopwiki.com/images/d/d8/Vepley_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_idol.mp3"},
+        "doll_sharkry": {"en": "Highlight Moment", "vi": "Khoảnh Khắc Tỏa Sáng", "full": "assets/tdolls/doll_sharkry_full.webp", "voice": "assets/voices/skills/doll_sharkry_skill.mp3", "fbVoice": "https://iopwiki.com/images/f/ff/Sharkry_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_idol.mp3"},
+        "gfl2_suomi": {"en": "Snowfield's Radiance", "vi": "Hào Quang Tuyết Nguyên", "full": "assets/tdolls/gfl2_suomi_full.webp", "voice": "assets/voices/skills/gfl2_suomi_skill.mp3", "fbVoice": "https://iopwiki.com/images/7/79/Suomi_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_idol.mp3"},
+        "gfl2_jiangyu": {"en": "Rolling Thunder", "vi": "Sấm Rền Cuộn Sóng", "full": "assets/tdolls/gfl2_jiangyu_full.webp", "voice": "assets/voices/skills/gfl2_jiangyu_skill.mp3", "fbVoice": "https://iopwiki.com/images/f/fa/jiangyu_GAIN_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_idol.mp3"},
+        "gfl2_groza": {"en": "Explosive Bombardment", "vi": "Oanh Tạc Bùng Nổ", "full": "assets/tdolls/gfl2_groza_full.webp", "voice": "assets/voices/skills/gfl2_groza_skill.mp3", "fbVoice": "https://iopwiki.com/images/a/a3/Groza_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_idol.mp3"},
+        "gfl2_ots14s": {"en": "Sundering Demolition", "vi": "Phá Hủy Xé Toạc", "full": "assets/tdolls/gfl2_ots14s_full.webp", "voice": "assets/voices/skills/gfl2_ots14s_skill.mp3", "fbVoice": "https://iopwiki.com/images/f/f9/OTs-14_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_idol.mp3"},
+        "gfl2_qiongjiu": {"en": "Pressing the Momentum", "vi": "Thừa Thắng Xông Lên", "full": "assets/tdolls/gfl2_qiongjiu_full.webp", "voice": "assets/voices/skills/gfl2_qiongjiu_skill.mp3", "fbVoice": "https://iopwiki.com/images/6/6c/Qiongjiu_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_idol.mp3"},
+        "gfl1_m4a1": {"en": "Seal of the Avenger", "vi": "Ấn Ký Kẻ Phục Thù", "full": "assets/tdolls/gfl1_m4a1_full.webp", "voice": "assets/voices/skills/gfl1_m4a1_skill.mp3", "fbVoice": "https://iopwiki.com/images/3/39/M4A1_GAIN_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_idol.mp3"},
+        "gfl1_fiveseven": {"en": "Piercing Command", "vi": "Mệnh Lệnh Xuyên Phá", "full": "assets/tdolls/gfl1_fiveseven_full.webp", "voice": "assets/voices/skills/gfl1_fiveseven_skill.mp3", "fbVoice": "assets/voices/gfl1_fiveseven_obtain.ogg", "sfx": "assets/sfx/arcade_skills/skill_idol.mp3"},
+        "doll_krolik": {"en": "Slaughter Sequence", "vi": "Chuỗi Chém Tàn Sát", "full": "assets/tdolls/doll_krolik_full.webp", "voice": "assets/voices/skills/doll_krolik_skill.mp3", "fbVoice": "https://iopwiki.com/images/1/19/Krolik_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_melee.mp3"},
+        "gfl2_phaetusa": {"en": "Twofold Rapture", "vi": "Cuồng Hỷ Song Trùng", "full": "assets/tdolls/gfl2_phaetusa_full.webp", "voice": "assets/voices/skills/gfl2_phaetusa_skill.mp3", "fbVoice": "https://iopwiki.com/images/4/44/Phaetusa_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_melee.mp3"},
+        "doll_faye": {"en": "No Survivors", "vi": "Không Chừa Một Ai", "full": "assets/tdolls/doll_faye_full.webp", "voice": "assets/voices/skills/doll_faye_skill.mp3", "fbVoice": "https://iopwiki.com/images/5/5f/Faye_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_melee.mp3"},
+        "gfl2_welrod": {"en": "Judgement Blast", "vi": "Xung Kích Phán Quyết", "full": "assets/tdolls/gfl2_welrod_full.webp", "voice": "assets/voices/skills/gfl2_welrod_skill.mp3", "fbVoice": "https://iopwiki.com/images/f/f1/Welrod_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_melee.mp3"},
+        "gfl1_evo3": {"en": "Fatal Dignity", "vi": "Phẩm Giá Chí Mạng", "full": "assets/tdolls/gfl1_evo3_full.webp", "voice": "assets/voices/skills/gfl1_evo3_skill.mp3", "fbVoice": "assets/voices/gfl1_evo3_obtain.ogg", "sfx": "assets/sfx/arcade_skills/skill_melee.mp3"},
+        "gfl2_harpsy": {"en": "Keyboard Warrior", "vi": "Anh Hùng Bàn Phím", "full": "assets/tdolls/gfl2_harpsy_full.webp", "voice": "assets/voices/skills/gfl2_harpsy_skill.mp3", "fbVoice": "https://iopwiki.com/images/d/d1/Harpsy_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_melee.mp3"},
+        "gfl2_peri": {"en": "Final Bid", "vi": "Lần Ra Giá Cuối Cùng", "full": "assets/tdolls/gfl2_peri_full.webp", "voice": "assets/voices/skills/gfl2_peri_skill.mp3", "fbVoice": "https://iopwiki.com/images/8/8d/Peri_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_melee.mp3"},
+        "gfl1_as_val": {"en": "Faith", "vi": "Đức Tin Bất Diệt", "full": "assets/tdolls/gfl1_as_val_full.webp", "voice": "assets/voices/skills/gfl1_as_val_skill.mp3", "fbVoice": "https://iopwiki.com/images/d/d5/ASVAL_GAIN_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_melee.mp3"},
+        "gfl2_andoris": {"en": "Fortification Protocol", "vi": "Giao Thức Cố Thủ", "full": "assets/tdolls/gfl2_andoris_full.webp", "voice": "", "fbVoice": "https://iopwiki.com/images/e/e2/Andoris_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_anomaly.mp3"},
+        "doll_peritya": {"en": "Multi-Compilation", "vi": "Đa Biên Dịch", "full": "assets/tdolls/doll_peritya_full.webp", "voice": "assets/voices/skills/doll_peritya_skill.mp3", "fbVoice": "https://iopwiki.com/images/3/39/Peritya_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_anomaly.mp3"},
+        "gfl2_mityl": {"en": "Void Fitting", "vi": "Lắp Ráp Hư Không", "full": "assets/tdolls/gfl2_mityl_full.webp", "voice": "assets/voices/skills/gfl2_mityl_skill.mp3", "fbVoice": "https://iopwiki.com/images/d/d9/Mityl_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_anomaly.mp3"},
+        "gfl2_eagletta": {"en": "Featherstorm Feast", "vi": "Yến Tiệc Bão Lông Vũ", "full": "assets/tdolls/gfl2_eagletta_full.webp", "voice": "assets/voices/skills/gfl2_eagletta_skill.mp3", "fbVoice": "https://iopwiki.com/images/f/f9/Eagletta_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_anomaly.mp3"},
+        "gfl2_nagant": {"en": "Sanction Declaration", "vi": "Tuyên Bố Trừng Phạt", "full": "assets/tdolls/gfl2_nagant_full.webp", "voice": "assets/voices/skills/gfl2_nagant_skill.mp3", "fbVoice": "https://iopwiki.com/images/e/e5/Nagant_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_anomaly.mp3"},
+        "doll_soppo": {"en": "Fatal Pounce", "vi": "Cú Vồ Chí Mạng", "full": "assets/tdolls/doll_soppo_full.webp", "voice": "assets/voices/skills/doll_soppo_skill.mp3", "fbVoice": "https://iopwiki.com/images/e/e8/Soppo_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_chaos.mp3"},
+        "doll_faelynn": {"en": "Loyal Dash", "vi": "Xung Phong Trung Thành", "full": "assets/tdolls/doll_faelynn_full.webp", "voice": "assets/voices/skills/doll_faelynn_skill.mp3", "fbVoice": "https://iopwiki.com/images/3/3e/Faelynn_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_chaos.mp3"},
+        "doll_florence": {"en": "Masochistic Hallucination", "vi": "Ảo Giác Cuồng Mê", "full": "assets/tdolls/doll_florence_full.webp", "voice": "assets/voices/skills/doll_florence_skill.mp3", "fbVoice": "https://iopwiki.com/images/c/cc/Florence_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_chaos.mp3"},
+        "gfl2_mechty": {"en": "Dream Wonderland", "vi": "Xứ Sở Mộng Mơ", "full": "assets/tdolls/gfl2_mechty_full.webp", "voice": "assets/voices/skills/gfl2_mechty_skill.mp3", "fbVoice": "https://iopwiki.com/images/c/c6/Mechty_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_chaos.mp3"},
+        "doll_doro": {"en": "Doro Orange Barrage", "vi": "Oanh Tạc Cam Quýt Doro", "full": "assets/chibis/doll_doro.webp", "voice": "", "fbVoice": "assets/sfx/doro_chirp.mp3", "sfx": "assets/sfx/arcade_skills/skill_chaos.mp3"},
     };
 
 
@@ -275,6 +368,45 @@
             if (u) return u;
         }
         return "";
+    }
+
+    // V4.0b: Tra đúng nhãn Game/Phe (GFL1 / GFL2 / NIKKE / Elmo) thay vì gán nhầm "Elmo"
+    function getDollGameTag(d) {
+        if (!d) return "GFL2";
+        const gv = String(d.game_version || "").trim();
+        if (gv) return gv;
+        const u = String(d.universe || "").trim().toLowerCase();
+        if (u === "gfl2") return "GFL2";
+        if (u === "gfl1") return "GFL1";
+        if (u === "nikke") return "NIKKE";
+        if (d.faction && String(d.faction).trim()) return String(d.faction).trim();
+        return d.elmo ? "Elmo" : "GFL";
+    }
+
+    // V4.0b: Ánh xạ nhãn Vũ trụ chuẩn (default -> "Đời thực / Khác", không bao giờ lộ chữ thô "default")
+    function getUniverseDisplayLabel(u) {
+        const raw = String(u || "").trim().toLowerCase();
+        if (!raw || raw === "default") return "Đời thực / Khác";
+        const mapped = UNIVERSE_LABELS[raw] || UNIVERSE_LABELS[u];
+        if (mapped && String(mapped).trim()) return String(mapped).trim();
+        return String(u).toUpperCase();
+    }
+
+    function resolveAudienceEx(member, group) {
+        const mk = (member && member.aliasNemesis) ? "doll_nemesis" : (member ? member.id : "");
+        const ex = AUDIENCE_EX_DATA[mk] || null;
+        const gid = (group && group.id) || "hacker";
+        const d = (member && DOLL_BY_ID[member.id]) || null;
+        const fullImg = (ex && ex.full) || (d && d.full_image_url) || "";
+        return {
+            manifestKey: mk,
+            skillEn: (ex && ex.en) || "Tactical Assist",
+            skillVi: (ex && ex.vi) || "Chi Viện Chiến Thuật",
+            fullImg,
+            skillVoice: (ex && ex.voice) || "",
+            fallbackVoice: (ex && ex.fbVoice) || "",
+            sfx: (ex && ex.sfx) || GROUP_SKILL_SFX[gid] || "",
+        };
     }
 
     // =========================================================================
@@ -495,7 +627,7 @@
             refState.mood = mood || "start";
             refState.customMsg = customMsg || "";
         },
-        summonAudience(preferredGroupId = "", excludeMemberIds = null) {
+        summonAudience(preferredGroupId = "", excludeMemberIds = null, deferAudio = false) {
             const usedSet = excludeMemberIds instanceof Set ? excludeMemberIds : new Set();
             let grp = preferredGroupId ? AUDIENCE_GROUPS.find((g) => g.id === preferredGroupId) : null;
             let member = null;
@@ -511,19 +643,17 @@
             }
             if (usedSet && member && member.id) usedSet.add(member.id);
             const vis = resolveCharacterMeta(member);
-            if (isSfxEnabled()) {
-                if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
-                if (vis.voiceUrl && typeof window.__elmoPlayTdollVoice === "function") {
-                    window.__elmoPlayTdollVoice(vis.voiceUrl, null, null);
-                } else {
-                    playMiniTone(true);
-                }
+            const ex = resolveAudienceEx(member, grp);
+            if (!deferAudio && isSfxEnabled()) {
+                playSkillCutInAudio(ex, vis.voiceUrl);
             }
             return {
                 group: grp,
                 member,
                 name: vis.name,
                 chibi: vis.chibi,
+                voiceUrl: vis.voiceUrl,
+                ex,
                 line: member.line,
             };
         },
@@ -697,7 +827,132 @@
         }
     }
 
-    // === LƯU TRẠNG THÁI THƯỞNG HẰNG NGÀY (3 LẦN/NGÀY) ===
+    // =========================================================================
+    // HỆ THỐNG EX SKILL CUT-IN V4.0b (MAIN SPRITE TOÀN THÂN + GIỌNG SKILL + 8 SFX THẬT)
+    // =========================================================================
+    const ARC_CUTIN_KEY = "elmo_arcade_cutin_v1";
+    let arcadeCutInEnabled = true;
+    try {
+        const sCi = localStorage.getItem(ARC_CUTIN_KEY);
+        if (sCi !== null) arcadeCutInEnabled = sCi !== "0";
+    } catch (_) {}
+
+    let cutInActive = false;
+    let cutInTimer = null;
+    let cutInDuckTimer = null;
+    let cutInDoneCb = null;
+
+    function syncCutInBtnUi() {
+        const btn = document.getElementById("arcCutInToggleBtn");
+        if (!btn) return;
+        btn.classList.toggle("off", !arcadeCutInEnabled);
+        btn.setAttribute("aria-pressed", arcadeCutInEnabled ? "true" : "false");
+        btn.innerHTML = `⚡ <span>Cut-In: <strong>${arcadeCutInEnabled ? "BẬT" : "TẮT"}</strong></span>`;
+    }
+
+    function playSkillCutInAudio(ex, fallbackVisVoice) {
+        if (!isSfxEnabled()) return;
+        if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+        if (cutInDuckTimer) { clearTimeout(cutInDuckTimer); cutInDuckTimer = null; }
+        const voiceUrl = (ex && ex.skillVoice) || (ex && ex.fallbackVoice) || fallbackVisVoice || "";
+        const sfxUrl = (ex && ex.sfx) || "";
+
+        // Phát giọng tung chiêu TRƯỚC (playTdollVoice tự động duck nhạc nền Arcade), rồi phát đồng thời SFX nhóm SAU để không bị stopAllAudio cắt SFX!
+        if (voiceUrl && typeof window.__elmoPlayTdollVoice === "function") {
+            window.__elmoPlayTdollVoice(voiceUrl, null, null);
+        } else if (sfxUrl && typeof window.__elmoDuckArcadeBgm === "function") {
+            window.__elmoDuckArcadeBgm(true);
+            cutInDuckTimer = setTimeout(() => {
+                cutInDuckTimer = null;
+                if (typeof window.__elmoDuckArcadeBgm === "function") window.__elmoDuckArcadeBgm(false);
+            }, 1700);
+        }
+
+        if (sfxUrl) {
+            if (typeof window.__elmoPlayPooledSfx === "function") {
+                window.__elmoPlayPooledSfx(sfxUrl, 0.85);
+            } else {
+                try {
+                    const a = new Audio(sfxUrl);
+                    const cfg = typeof window.__elmoGetAudioConfig === "function" ? window.__elmoGetAudioConfig() : { volume: 0.5 };
+                    a.volume = Math.max(0.1, Math.min(1, Number(cfg.volume || 0.5) * 0.85));
+                    const p = a.play();
+                    if (p && typeof p.catch === "function") p.catch(() => {});
+                } catch (_) {}
+            }
+        } else if (!voiceUrl) {
+            playMiniTone(true);
+        }
+    }
+
+    function closeCutInOverlay(runCallback = true) {
+        if (cutInTimer) { clearTimeout(cutInTimer); cutInTimer = null; }
+        const ov = document.getElementById("arcCutInOverlay");
+        if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+        const cb = cutInDoneCb;
+        cutInDoneCb = null;
+        cutInActive = false;
+        if (!arcadePaused) resumeActiveQuestionClock();
+        if (runCallback && typeof cb === "function") cb();
+    }
+
+    function showSkillCutIn(help, onDone) {
+        if (!help) {
+            if (typeof onDone === "function") onDone();
+            return;
+        }
+        const ex = help.ex || resolveAudienceEx(help.member, help.group);
+        playSkillCutInAudio(ex, help.voiceUrl);
+        if (!arcadeCutInEnabled) {
+            if (typeof onDone === "function") onDone();
+            return;
+        }
+        closeCutInOverlay(false);
+        pauseActiveQuestionClock();
+        cutInActive = true;
+        cutInDoneCb = typeof onDone === "function" ? onDone : null;
+
+        const accent = (help.group && help.group.color) || "#fbbf24";
+        const spriteSrc = ex.fullImg || help.chibi || "assets/chibis/gfl2_groza.webp";
+        const ov = document.createElement("div");
+        ov.id = "arcCutInOverlay";
+        ov.className = "arc-cutin-overlay";
+        ov.style.setProperty("--ci-color", accent);
+        ov.setAttribute("role", "dialog");
+        ov.setAttribute("aria-label", `EX Skill Cut-In: ${help.name} — ${ex.skillVi}`);
+        ov.innerHTML = `
+            <div class="arc-cutin-backdrop"></div>
+            <div class="arc-cutin-slash" aria-hidden="true"></div>
+            <div class="arc-cutin-band">
+                <div class="arc-cutin-info">
+                    <div class="arc-cutin-kicker">⚡ EX SKILL ACTIVATED // ${esc((help.group && help.group.name) || "CHI VIỆN ELMO")}</div>
+                    <div class="arc-cutin-char">${esc(help.name)}</div>
+                    <div class="arc-cutin-skill-vi">${esc(ex.skillVi)}</div>
+                    <div class="arc-cutin-skill-en">${esc(ex.skillEn)}</div>
+                    <div class="arc-cutin-quote">"${esc(help.line)}"</div>
+                    ${help.effectNote ? `<div class="arc-cutin-eff">✦ ${esc(help.effectNote)}</div>` : ""}
+                </div>
+                <div class="arc-cutin-sprite-wrap">
+                    <img class="arc-cutin-sprite" src="${esc(spriteSrc)}" alt="${esc(help.name)}" decoding="async">
+                </div>
+            </div>
+            <div class="arc-cutin-skip-hint">Chạm bất kỳ đâu hoặc bấm ESC để bỏ qua ngay</div>
+        `;
+        ov.addEventListener("click", () => closeCutInOverlay(true));
+        document.body.appendChild(ov);
+        requestAnimationFrame(() => {
+            if (document.getElementById("arcCutInOverlay")) ov.classList.add("show");
+        });
+        cutInTimer = setTimeout(() => closeCutInOverlay(true), 2550);
+    }
+
+    // === LƯU TRẠNG THÁI THƯỞNG HẰNG NGÀY (3 LẦN/NGÀY) & KỶ LỤC CÁ NHÂN 6 MINI-GAMES ===
+    function rankScoreOrd(r) {
+        return r === "S" ? 4 : (r === "A" ? 3 : (r === "B" ? 2 : (r === "C" ? 1 : 0)));
+    }
+    function hackDiffOrd(d) {
+        return d === "master" ? 4 : (d === "expert" ? 3 : (d === "advanced" ? 2 : (d === "novice" ? 1 : 0)));
+    }
     function loadDailyState() {
         const today = todayYMD();
         try {
@@ -706,15 +961,32 @@
                 date: today,
                 claimed: (raw && raw.date === today) ? Math.max(0, Math.min(DAILY_MAX_CLAIMS, Number(raw.claimed || 0))) : 0,
                 bestMem: Number((raw && raw.bestMem) || 0),
+                bestMemEasy: Number((raw && raw.bestMemEasy) || 0),
+                bestMemMaster: Number((raw && raw.bestMemMaster) || 0),
                 best2048: Number((raw && raw.best2048) || 0),
                 best2048Tile: Number((raw && raw.best2048Tile) || 0),
                 bestCafe: Number((raw && raw.bestCafe) || 0),
+                bestCafeServed: Number((raw && raw.bestCafeServed) || 0),
                 bestVoiceStreak: Number((raw && raw.bestVoiceStreak) || 0),
+                bestVoiceScore: Number((raw && raw.bestVoiceScore) || 0),
+                bestVoiceRank: String((raw && raw.bestVoiceRank) || ""),
                 bestSilStreak: Number((raw && raw.bestSilStreak) || 0),
+                bestSilScore: Number((raw && raw.bestSilScore) || 0),
+                bestSilRank: String((raw && raw.bestSilRank) || ""),
+                bestHackWins: Number((raw && raw.bestHackWins) || 0),
+                bestHackDiff: String((raw && raw.bestHackDiff) || ""),
             };
             return base;
         } catch (_) {
-            return { date: today, claimed: 0, bestMem: 0, best2048: 0, best2048Tile: 0, bestCafe: 0, bestVoiceStreak: 0, bestSilStreak: 0 };
+            return {
+                date: today, claimed: 0,
+                bestMem: 0, bestMemEasy: 0, bestMemMaster: 0,
+                best2048: 0, best2048Tile: 0,
+                bestCafe: 0, bestCafeServed: 0,
+                bestVoiceStreak: 0, bestVoiceScore: 0, bestVoiceRank: "",
+                bestSilStreak: 0, bestSilScore: 0, bestSilRank: "",
+                bestHackWins: 0, bestHackDiff: "",
+            };
         }
     }
     function saveDailyState(ds) {
@@ -763,6 +1035,21 @@
         .arc-brand-ico { width: 34px; height: 34px; object-fit: contain; flex-shrink: 0; }
         .arc-kicker { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #38bdf8; }
         .arc-title { margin: 1px 0 0; font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 18px; font-weight: 700; color: #fff; }
+        .arc-header-actions {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+        }
+        .arc-cutin-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            border: 1px solid rgba(251, 191, 36, 0.65); background: rgba(120, 53, 15, 0.45);
+            color: #fef3c7; padding: 7px 11px; border-radius: 9px; cursor: pointer;
+            font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 12px; font-weight: 700;
+            transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+            touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+        }
+        .arc-cutin-btn:hover { border-color: #fde047; color: #fff; }
+        .arc-cutin-btn.off {
+            border-color: rgba(148, 163, 184, 0.45); background: rgba(30, 41, 59, 0.72); color: #94a3b8;
+        }
         .arc-bgm-strip {
             display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
             padding: 6px 10px; border-radius: 9px;
@@ -781,14 +1068,14 @@
             max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .arc-tabs-bar {
-            display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; align-items: stretch;
             padding: 8px 10px; border-radius: 11px;
             background: rgba(10, 17, 29, 0.92); border: 1px solid rgba(71, 96, 128, 0.38);
         }
         .arc-tab-btn {
-            display: inline-flex; align-items: center; gap: 7px;
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%;
             border: 1px solid rgba(100, 130, 168, 0.42); background: rgba(15, 24, 39, 0.88);
-            color: #cbd5e1; padding: 8px 13px; border-radius: 8px; cursor: pointer;
+            color: #cbd5e1; padding: 9px 12px; border-radius: 8px; cursor: pointer;
             font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 13px; font-weight: 700;
             transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
             touch-action: manipulation; -webkit-tap-highlight-color: transparent;
@@ -802,9 +1089,10 @@
         /* 2-COLUMN WORKSPACE (DESKTOP: STAGE 1fr + SIDEBAR 310px | MOBILE: 1 COL) */
         .arc-main-grid {
             display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 14px; align-items: start;
+            overflow: visible; padding-bottom: 16px;
         }
-        .arc-stage-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-        .arc-side-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+        .arc-stage-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; overflow: visible; }
+        .arc-side-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; overflow: visible; padding-bottom: 12px; }
 
         /* SIDEBAR CARDS */
         .arc-side-card {
@@ -857,6 +1145,13 @@
         .arc-aud-ava img { width: 100%; height: 100%; object-fit: contain; }
         .arc-aud-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
         .arc-aud-name { font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 13px; font-weight: 800; }
+        .arc-aud-ex-tag {
+            display: inline-flex; align-items: center; gap: 4px; width: fit-content; max-width: 100%;
+            font-family: var(--font-mono); font-size: 9.8px; font-weight: 700;
+            padding: 2px 7px; border-radius: 6px;
+            background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.48); color: #fde68a;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
         .arc-aud-quote { font-size: 11.5px; color: #f8fafc; line-height: 1.42; }
         .arc-aud-eff { font-family: var(--font-mono); font-size: 10.5px; color: #6ee7b7; font-weight: 700; margin-top: 2px; }
         .arc-kpi-list { display: flex; flex-direction: column; gap: 6px; }
@@ -931,9 +1226,13 @@
             padding: 7px 10px; border-radius: 9px; background: rgba(7, 12, 22, 0.86);
             border: 1px solid rgba(71, 96, 128, 0.4);
         }
-        .arc-lives-row { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 11.5px; color: #fda4af; }
-        .arc-life-ico { width: 18px; height: 18px; object-fit: contain; transition: opacity 0.2s ease, filter 0.2s ease; }
-        .arc-life-ico.lost { opacity: 0.22; filter: grayscale(1); }
+        .arc-lives-row { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px; color: #fef08a; }
+        .arc-life-ico {
+            width: 22px; height: 22px; object-fit: contain;
+            filter: brightness(1.22) saturate(1.3) drop-shadow(0 0 6px rgba(52, 211, 153, 0.78)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.55));
+            transition: opacity 0.2s ease, filter 0.2s ease, transform 0.2s ease;
+        }
+        .arc-life-ico.lost { opacity: 0.25; filter: grayscale(1) brightness(0.6); transform: scale(0.92); }
         .arc-prog-track { width: 100%; height: 6px; border-radius: 99px; background: rgba(30, 41, 59, 0.9); overflow: hidden; }
         .arc-prog-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #34d399); transition: width 0.25s ease; }
         .arc-timer-bar-wrap { width: 100%; display: flex; align-items: center; gap: 10px; }
@@ -1298,6 +1597,215 @@
         }
         .arc-cafe-flash.err { background: rgba(127, 29, 29, 0.72); border-color: rgba(248, 113, 113, 0.65); color: #fecaca; }
 
+        /* MAIN MENU 6 MINI-GAMES V4.0b */
+        .arc-menu-hero {
+            position: relative; width: 100%; border-radius: 13px; overflow: hidden;
+            border: 1.5px solid rgba(56, 189, 248, 0.48);
+            background-color: #070d19;
+            background-image:
+                linear-gradient(180deg, rgba(6, 11, 22, 0.52) 0%, rgba(8, 13, 24, 0.82) 44%, rgba(6, 10, 19, 0.96) 100%),
+                var(--menu-bg);
+            background-size: cover; background-position: center; background-repeat: no-repeat;
+            padding: 22px 20px; display: flex; flex-direction: column; gap: 14px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), inset 0 0 42px rgba(0, 0, 0, 0.5);
+        }
+        .arc-menu-hero.theme-robco { border-color: rgba(34, 197, 94, 0.6); }
+        .arc-menu-hero.theme-cafe { border-color: rgba(251, 191, 36, 0.58); }
+        .arc-menu-top {
+            display: flex; flex-direction: column; gap: 6px;
+        }
+        .arc-menu-kicker {
+            display: inline-flex; align-items: center; gap: 7px; width: fit-content;
+            font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em;
+            color: #7dd3fc; padding: 3px 10px; border-radius: 99px;
+            background: rgba(7, 15, 30, 0.82); border: 1px solid rgba(56, 189, 248, 0.45);
+        }
+        .arc-menu-title {
+            margin: 2px 0 0; font-family: "Chakra Petch", var(--font-ui), sans-serif;
+            font-size: 26px; font-weight: 800; color: #fff; line-height: 1.15;
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.85);
+        }
+        .arc-menu-desc {
+            font-size: 13.5px; color: #e2e8f0; line-height: 1.48; max-width: 680px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+        }
+        .arc-menu-bests {
+            display: flex; flex-wrap: wrap; gap: 8px;
+        }
+        .arc-menu-best-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 11px; border-radius: 8px;
+            background: rgba(8, 14, 26, 0.88); border: 1px solid rgba(251, 191, 36, 0.42);
+            font-family: var(--font-mono); font-size: 11.5px; color: #cbd5e1;
+        }
+        .arc-menu-best-chip strong { color: #fde047; font-size: 12.5px; }
+        .arc-menu-cfg-box {
+            background: rgba(7, 13, 25, 0.84); border: 1px solid rgba(100, 130, 168, 0.42);
+            border-radius: 11px; padding: 13px 14px; display: flex; flex-direction: column; gap: 11px;
+            backdrop-filter: blur(4px);
+        }
+        .arc-menu-diff-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px;
+        }
+        .arc-menu-diff-card {
+            border: 1.5px solid rgba(100, 130, 168, 0.46); background: rgba(12, 20, 36, 0.9);
+            border-radius: 10px; padding: 11px 12px; cursor: pointer; text-align: left; color: #cbd5e1;
+            display: flex; flex-direction: column; gap: 4px;
+            transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.12s ease;
+            touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+        }
+        .arc-menu-diff-card:hover { border-color: #38bdf8; color: #fff; transform: translateY(-1px); }
+        .arc-menu-diff-card.active {
+            border-color: #fbbf24; background: linear-gradient(145deg, rgba(245, 158, 11, 0.24), rgba(14, 116, 144, 0.22));
+            color: #fff; box-shadow: 0 0 16px rgba(251, 191, 36, 0.22);
+        }
+        .arc-menu-diff-card strong {
+            font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 14px; color: #fef3c7;
+        }
+        .arc-menu-diff-card span { font-family: var(--font-mono); font-size: 10.5px; color: #94a3b8; line-height: 1.35; }
+        .arc-menu-diff-card.active span { color: #e2e8f0; }
+        .arc-menu-cta-row {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+            padding-top: 4px;
+        }
+        .arc-menu-start-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+            padding: 13px 30px; border-radius: 11px; cursor: pointer;
+            border: 2px solid #fbbf24;
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            color: #fffbeb; font-family: "Chakra Petch", var(--font-ui), sans-serif;
+            font-size: 16.5px; font-weight: 800; letter-spacing: 0.05em;
+            box-shadow: 0 8px 24px rgba(234, 88, 12, 0.42);
+            transition: transform 0.14s ease, filter 0.14s ease;
+            touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+        }
+        .arc-menu-start-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+        .arc-menu-start-btn.robco {
+            border-color: #4ade80; background: linear-gradient(135deg, #16a34a, #047857);
+            box-shadow: 0 8px 24px rgba(22, 163, 74, 0.42);
+        }
+        .arc-menu-start-btn.cafe {
+            border-color: #fde047; background: linear-gradient(135deg, #d97706, #b45309);
+            box-shadow: 0 8px 24px rgba(217, 119, 6, 0.42);
+        }
+
+        /* IN-GAME PAUSE OVERLAY & CONTROLS */
+        .arc-ctrl-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .arc-stage-rel { position: relative; width: 100%; }
+        .arc-stage-rel.is-paused > :not(.arc-pause-overlay) {
+            filter: blur(7px) brightness(0.45); pointer-events: none; user-select: none;
+        }
+        .arc-pause-overlay {
+            position: absolute; inset: 0; z-index: 30; border-radius: 12px;
+            background: rgba(5, 10, 20, 0.78); backdrop-filter: blur(5px);
+            display: flex; align-items: center; justify-content: center; padding: 18px;
+        }
+        .arc-pause-card {
+            background: linear-gradient(155deg, rgba(16, 27, 45, 0.98), rgba(8, 13, 24, 0.98));
+            border: 1.5px solid rgba(56, 189, 248, 0.6); border-radius: 13px;
+            padding: 20px 22px; max-width: 380px; width: 100%; text-align: center;
+            display: flex; flex-direction: column; align-items: center; gap: 11px;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+        }
+        .arc-pause-title {
+            font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 20px; font-weight: 800; color: #fff;
+        }
+        .arc-pause-sub { font-size: 12.5px; color: #cbd5e1; line-height: 1.45; }
+        .arc-pause-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 4px; }
+
+        /* EX SKILL CUT-IN OVERLAY V4.0b (FULL-BODY MAIN SPRITE) */
+        .arc-cutin-overlay {
+            position: fixed; inset: 0; z-index: 2600; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+            opacity: 0; transition: opacity 0.2s ease;
+            touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+        }
+        .arc-cutin-overlay.show { opacity: 1; }
+        .arc-cutin-backdrop {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(circle at 72% 48%, color-mix(in srgb, var(--ci-color, #fbbf24) 36%, transparent), rgba(4, 8, 18, 0.9) 62%),
+                rgba(4, 8, 17, 0.86);
+            backdrop-filter: blur(6px);
+        }
+        .arc-cutin-slash {
+            position: absolute; left: -12%; right: -12%; top: 50%; height: 290px;
+            transform: translateY(-50%) skewY(-6deg) scaleX(0.2);
+            background: linear-gradient(90deg,
+                rgba(6, 11, 22, 0.94) 0%,
+                color-mix(in srgb, var(--ci-color, #fbbf24) 26%, rgba(8, 15, 30, 0.94)) 46%,
+                color-mix(in srgb, var(--ci-color, #fbbf24) 44%, rgba(10, 18, 34, 0.92)) 100%);
+            border-top: 3px solid var(--ci-color, #fbbf24);
+            border-bottom: 3px solid var(--ci-color, #fbbf24);
+            box-shadow: 0 0 42px color-mix(in srgb, var(--ci-color, #fbbf24) 55%, transparent);
+            transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .arc-cutin-overlay.show .arc-cutin-slash { transform: translateY(-50%) skewY(-6deg) scaleX(1); }
+        .arc-cutin-band {
+            position: relative; z-index: 2; width: min(1040px, 94vw);
+            display: flex; align-items: center; justify-content: space-between; gap: 18px;
+            padding: 14px 20px; pointer-events: none;
+        }
+        .arc-cutin-info {
+            flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px;
+            transform: translateX(-46px); opacity: 0;
+            transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.06s, opacity 0.28s ease 0.06s;
+        }
+        .arc-cutin-overlay.show .arc-cutin-info { transform: translateX(0); opacity: 1; }
+        .arc-cutin-kicker {
+            display: inline-block; width: fit-content;
+            font-family: var(--font-mono); font-size: 11px; font-weight: 800; letter-spacing: 0.12em;
+            color: var(--ci-color, #fbbf24); padding: 3px 10px; border-radius: 6px;
+            background: rgba(6, 11, 22, 0.85); border: 1px solid var(--ci-color, #fbbf24);
+        }
+        .arc-cutin-char {
+            font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 20px; font-weight: 700;
+            color: #e2e8f0; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+        }
+        .arc-cutin-skill-vi {
+            font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 36px; font-weight: 900;
+            color: #fff; line-height: 1.08; text-transform: uppercase;
+            text-shadow: 0 0 24px color-mix(in srgb, var(--ci-color, #fbbf24) 70%, transparent), 0 4px 16px rgba(0, 0, 0, 0.92);
+        }
+        .arc-cutin-skill-en {
+            font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em;
+            color: #fde68a; text-transform: uppercase;
+        }
+        .arc-cutin-quote {
+            margin-top: 4px; font-size: 14px; color: #f8fafc; line-height: 1.45; font-style: italic;
+            max-width: 520px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+        }
+        .arc-cutin-eff {
+            margin-top: 4px; display: inline-block; width: fit-content; max-width: 100%;
+            font-family: var(--font-mono); font-size: 12.5px; font-weight: 800; color: #6ee7b7;
+            padding: 6px 12px; border-radius: 8px;
+            background: rgba(6, 78, 59, 0.72); border: 1px solid rgba(52, 211, 153, 0.65);
+        }
+        .arc-cutin-sprite-wrap {
+            flex: 0 0 42%; max-width: 440px; height: min(76vh, 560px);
+            display: flex; align-items: center; justify-content: center;
+            transform: translateX(72px) scale(0.92); opacity: 0;
+            transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.04s, opacity 0.28s ease 0.04s;
+        }
+        .arc-cutin-overlay.show .arc-cutin-sprite-wrap { transform: translateX(0) scale(1); opacity: 1; }
+        .arc-cutin-sprite {
+            max-width: 100%; max-height: 100%; object-fit: contain;
+            filter: drop-shadow(0 0 24px color-mix(in srgb, var(--ci-color, #fbbf24) 52%, transparent)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.72));
+            user-select: none; -webkit-user-drag: none;
+        }
+        .arc-cutin-skip-hint {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 3;
+            font-family: var(--font-mono); font-size: 11.5px; color: rgba(226, 232, 240, 0.82);
+            padding: 5px 14px; border-radius: 99px;
+            background: rgba(6, 11, 22, 0.78); border: 1px solid rgba(148, 163, 184, 0.35);
+            pointer-events: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .arc-cutin-overlay, .arc-cutin-slash, .arc-cutin-info, .arc-cutin-sprite-wrap {
+                transition: none !important;
+            }
+        }
+
         /* RESPONSIVE <= 960px (TABLET & MOBILE 1 CỘT MƯỢT MÀ) */
         @media (max-width: 960px) {
             .arc-main-grid { grid-template-columns: 1fr; gap: 10px; }
@@ -1308,11 +1816,23 @@
         @media (max-width: 768px), (pointer: coarse) {
             .arc-header-bar { padding: 9px 11px; gap: 8px; }
             .arc-title { font-size: 15.5px; }
-            .arc-bgm-strip { width: 100%; justify-content: space-between; }
+            .arc-header-actions { width: 100%; justify-content: space-between; }
+            .arc-bgm-strip { flex: 1; justify-content: space-between; }
             .arc-bgm-strip .sfx-slider, .arc-bgm-strip .sfx-vol-pct { display: none !important; }
-            .arc-tabs-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 6px 8px; gap: 5px; }
-            .arc-tabs-bar::-webkit-scrollbar { display: none; }
-            .arc-tab-btn { flex-shrink: 0; white-space: nowrap; min-height: 40px; padding: 6px 11px; font-size: 12px; }
+            .arc-tabs-bar {
+                display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+                overflow-x: visible; padding: 7px; gap: 6px;
+            }
+            .arc-tab-btn { width: 100%; justify-content: center; white-space: nowrap; min-height: 40px; padding: 6px 8px; font-size: 12px; }
+            .arc-menu-hero { padding: 15px 13px; gap: 11px; }
+            .arc-menu-title { font-size: 21px; }
+            .arc-menu-start-btn { width: 100%; font-size: 15px; padding: 12px 18px; }
+            .arc-cutin-band { flex-direction: column-reverse; text-align: center; gap: 10px; padding: 10px 14px 46px; }
+            .arc-cutin-info { align-items: center; }
+            .arc-cutin-skill-vi { font-size: 24px; }
+            .arc-cutin-quote { font-size: 12.5px; }
+            .arc-cutin-sprite-wrap { flex: none; width: 100%; max-width: 280px; height: 38vh; }
+            .arc-cutin-slash { height: 220px; }
             .arc-stage-box { padding: 11px 9px; gap: 10px; }
             .arc-voice-btn { width: 100%; max-width: 320px; min-height: 48px; }
             .arc-sil-stage { height: 180px; }
@@ -1332,10 +1852,100 @@
     `;
 
     // =========================================================================
-    // TRẠNG THÁI CHUNG 6 MINI-GAMES
+    // TRẠNG THÁI CHUNG 6 MINI-GAMES (V4.0b: MAIN MENU + PAUSE + CUT-IN)
     // =========================================================================
     let hostContainer = null;
     let activeMode = "voice"; // voice | silhouette | hack | memory | 2048 | cafe
+    const modeScreen = {
+        voice: "menu",
+        silhouette: "menu",
+        hack: "menu",
+        memory: "menu",
+        "2048": "menu",
+        cafe: "menu",
+    };
+    let arcadePaused = false;
+    const menuPreviewRefs = {};
+
+    function getMenuPreviewRef(mode, tier) {
+        const key = `${mode}:${tier}`;
+        if (!menuPreviewRefs[key]) {
+            menuPreviewRefs[key] = ElmoAudienceEngine.pickReferee(tier);
+        }
+        return menuPreviewRefs[key];
+    }
+
+    function getActiveQuizQuestion() {
+        if (activeMode === "voice" && vRun && vRun.current && !vRun.answered && !vRun.finished) return vRun.current;
+        if (activeMode === "silhouette" && sRun && sRun.current && !sRun.answered && !sRun.finished) return sRun.current;
+        return null;
+    }
+
+    function pauseActiveQuestionClock() {
+        const q = getActiveQuizQuestion();
+        if (q && !q.pauseMark) q.pauseMark = Date.now();
+    }
+
+    function resumeActiveQuestionClock() {
+        const q = getActiveQuizQuestion();
+        if (q && q.pauseMark) {
+            q.pausedMs = (q.pausedMs || 0) + Math.max(0, Date.now() - q.pauseMark);
+            q.pauseMark = 0;
+        }
+    }
+
+    function getQuestionElapsedMs(q) {
+        if (!q || !q.startedAt) return 250;
+        const holdNow = q.pauseMark ? Math.max(0, Date.now() - q.pauseMark) : 0;
+        return Math.max(250, Date.now() - q.startedAt - (q.pausedMs || 0) - holdNow);
+    }
+
+    function returnToMainMenu(mode) {
+        const target = mode || activeMode;
+        closeCutInOverlay(false);
+        arcadePaused = false;
+        clearAllArcadeTimers();
+        stopAllAudioClean();
+        modeScreen[target] = "menu";
+        renderActiveMode();
+    }
+
+    function setArcadePaused(paused) {
+        const next = Boolean(paused);
+        if (arcadePaused === next) return;
+        arcadePaused = next;
+        if (arcadePaused) pauseActiveQuestionClock();
+        else if (!cutInActive) resumeActiveQuestionClock();
+        renderActiveMode();
+    }
+
+    function renderPauseOverlayHtml(modeLabel) {
+        if (!arcadePaused) return "";
+        return `
+            <div class="arc-pause-overlay" role="dialog" aria-label="Đã tạm dừng ${esc(modeLabel)}">
+                <div class="arc-pause-card">
+                    <div class="arc-kicker">TACTICAL PAUSE // ĐỒNG HỒ ĐÃ ĐÓNG BĂNG</div>
+                    <div class="arc-pause-title">⏸ TẠM DỪNG — ${esc(modeLabel)}</div>
+                    <div class="arc-pause-sub">Bộ đếm giờ và thanh kiên nhẫn đã được giữ nguyên. Bấm Tiếp tục khi bạn sẵn sàng quay lại bàn chơi!</div>
+                    <div class="arc-pause-btns">
+                        <button type="button" class="g-btn accent" id="arcPauseResumeBtn">▶ Tiếp tục trận đấu</button>
+                        <button type="button" class="g-btn" id="arcPauseMenuBtn">↺ Về Main Menu</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function bindInGamePauseMenuBtns(mode) {
+        const pBtn = document.getElementById("arcPauseToggleBtn");
+        if (pBtn) pBtn.addEventListener("click", () => setArcadePaused(!arcadePaused));
+        const mBtn = document.getElementById("arcBackMenuBtn");
+        if (mBtn) mBtn.addEventListener("click", () => returnToMainMenu(mode));
+        const resBtn = document.getElementById("arcPauseResumeBtn");
+        if (resBtn) resBtn.addEventListener("click", () => setArcadePaused(false));
+        const pmBtn = document.getElementById("arcPauseMenuBtn");
+        if (pmBtn) pmBtn.addEventListener("click", () => returnToMainMenu(mode));
+    }
 
     // --- Mode 1: Đoán Giọng (Set Run / Freeplay + Modifiers) ---
     const vCfg = {
@@ -1419,8 +2029,13 @@
         keyListenerBound = true;
         document.addEventListener("keydown", (e) => {
             if (!arcadeActive) return;
+            if (e.key === "Escape" && cutInActive) {
+                e.preventDefault();
+                closeCutInOverlay(true);
+                return;
+            }
             unlockArcadeBgmOnGesture();
-            if (activeMode === "2048" && g2048 && !g2048.over) {
+            if (activeMode === "2048" && modeScreen["2048"] === "play" && !arcadePaused && !cutInActive && g2048 && !g2048.over) {
                 const mapDir = {
                     ArrowUp: "up", w: "up", W: "up",
                     ArrowDown: "down", s: "down", S: "down",
@@ -1448,15 +2063,18 @@
                         <div class="arc-brand-box">
                             <img class="arc-brand-ico" src="${ARC_ICONS.tab_command_hub}" alt="" decoding="async">
                             <div>
-                                <div class="arc-kicker">MBV ELMO TACTICAL SIMULATOR // V4.0</div>
+                                <div class="arc-kicker">MBV ELMO TACTICAL SIMULATOR // V4.0b</div>
                                 <h2 class="arc-title">PHÒNG HUẤN LUYỆN CHIẾN THUẬT ELMO</h2>
                             </div>
                         </div>
-                        <div class="arc-bgm-strip" title="Nhạc nền không lời độc lập cho từng Mini-Game (tự bàn giao với Pip-Radio)">
-                            <button type="button" class="arc-bgm-btn" id="arcBgmToggleBtn" aria-pressed="true"></button>
-                            <span class="arc-bgm-now" id="arcBgmNowTxt"></span>
-                            <input type="range" class="sfx-slider" id="arcBgmVolSlider" min="0" max="100" value="32" aria-label="Âm lượng nhạc Mini-Game">
-                            <span class="sfx-vol-pct" id="arcBgmVolPct">32%</span>
+                        <div class="arc-header-actions">
+                            <button type="button" class="arc-cutin-btn" id="arcCutInToggleBtn" aria-pressed="true" title="Bật/Tắt hiệu ứng EX Skill Cut-In toàn thân khi Nhờ Khán Giả"></button>
+                            <div class="arc-bgm-strip" title="Nhạc nền không lời độc lập cho từng Mini-Game (6 bài riêng biệt, tự bàn giao với Pip-Radio)">
+                                <button type="button" class="arc-bgm-btn" id="arcBgmToggleBtn" aria-pressed="true"></button>
+                                <span class="arc-bgm-now" id="arcBgmNowTxt"></span>
+                                <input type="range" class="sfx-slider" id="arcBgmVolSlider" min="0" max="100" value="32" aria-label="Âm lượng nhạc Mini-Game">
+                                <span class="sfx-vol-pct" id="arcBgmVolPct">32%</span>
+                            </div>
                         </div>
                     </div>
                     <div class="arc-tabs-bar" id="arcModeTabs" role="tablist" aria-label="Chọn 6 Mini-Game">
@@ -1471,12 +2089,20 @@
                 </div>
             `;
             hostContainer.addEventListener("pointerdown", unlockArcadeBgmOnGesture, { passive: true });
+            document.getElementById("arcCutInToggleBtn").addEventListener("click", () => {
+                arcadeCutInEnabled = !arcadeCutInEnabled;
+                try { localStorage.setItem(ARC_CUTIN_KEY, arcadeCutInEnabled ? "1" : "0"); } catch (_) {}
+                syncCutInBtnUi();
+            });
             document.getElementById("arcModeTabs").addEventListener("click", (e) => {
                 const btn = e.target.closest("[data-arc-mode]");
                 if (!btn) return;
                 const next = btn.getAttribute("data-arc-mode") || "voice";
-                if (next === activeMode) return;
+                if (next === activeMode && modeScreen[next] === "menu") return;
+                closeCutInOverlay(false);
+                arcadePaused = false;
                 activeMode = next;
+                modeScreen[next] = "menu";
                 clearAllArcadeTimers();
                 stopAllAudioClean();
                 syncModeTabs();
@@ -1557,6 +2183,7 @@
                                 <div class="arc-aud-ava"><img src="${esc(lastHelp.chibi)}" alt="${esc(lastHelp.name)}" decoding="async"></div>
                                 <div class="arc-aud-content">
                                     <div class="arc-aud-name" style="color:${esc(lastHelp.group.color)};">${esc(lastHelp.name)}</div>
+                                    ${lastHelp.ex ? `<div class="arc-aud-ex-tag" title="${esc(lastHelp.ex.skillEn)}">⚡ ${esc(lastHelp.ex.skillVi)}</div>` : ""}
                                     <div class="arc-aud-quote">"${esc(lastHelp.line)}"</div>
                                     ${lastHelp.effectNote ? `<div class="arc-aud-eff">${esc(lastHelp.effectNote)}</div>` : ""}
                                 </div>
@@ -1594,6 +2221,338 @@
             callBtn.addEventListener("click", onCallHelp);
         }
         return body;
+    }
+
+    // =========================================================================
+    // MAIN MENU RIÊNG CÓ ẢNH NỀN CHỦ ĐỀ CHO CẢ 6 MINI-GAMES (V4.0b)
+    // =========================================================================
+    function renderModeMainMenu(mode) {
+        dailyState = loadDailyState();
+        const bgUrl = ARC_MENU_BGS[mode] || ARC_MENU_BGS.voice;
+        const trKey = MODE_BGM_MAP[mode] || "quiz";
+        const bgmInfo = ARC_BGM_TRACKS[trKey] || ARC_BGM_TRACKS.quiz;
+
+        let kicker = "";
+        let title = "";
+        let desc = "";
+        let themeCls = "";
+        let startLabel = "▶ BẮT ĐẦU";
+        let startCls = "";
+        let bestChips = [];
+        let cfgHtml = "";
+        let refTier = "normal";
+        let kpiRows = [];
+
+        if (mode === "voice") {
+            const mult = calcQuizMultiplier(vCfg, "voice");
+            refTier = mult >= 1.9 ? "hard" : (mult <= 1.2 ? "easy" : "normal");
+            kicker = `${ico("game_voice_quiz")} MINI-GAME 01 // VOICE RECOGNITION`;
+            title = "ĐOÁN GIỌNG T-DOLL";
+            desc = "Nghe đoạn thoại thật từ kho giọng T-Doll MBV Elmo và nhận diện đúng chiến binh trước khi hết giờ!";
+            bestChips = [
+                ["Điểm cao nhất", dailyState.bestVoiceScore ? dailyState.bestVoiceScore.toLocaleString("vi-VN") : "—"],
+                ["Chuỗi dài nhất", dailyState.bestVoiceStreak ? `${dailyState.bestVoiceStreak} câu` : "—"],
+                ["Hạng cao nhất", dailyState.bestVoiceRank || "—"],
+            ];
+            cfgHtml = `
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                    <div class="arc-mode-seg">
+                        <button type="button" class="arc-diff-btn ${vCfg.runMode === "set" ? "active" : ""}" data-m-vrunmode="set">Chiến Dịch (${vCfg.qCount} câu)</button>
+                        <button type="button" class="arc-diff-btn ${vCfg.runMode === "freeplay" ? "active" : ""}" data-m-vrunmode="freeplay">Tự Do (Freeplay)</button>
+                    </div>
+                    <span class="arc-mult-badge">Hệ số điểm: ×${mult.toFixed(2)}</span>
+                </div>
+                ${renderVoiceModifierPanel(true)}
+            `;
+            kpiRows = [
+                ["Chế độ chọn", vCfg.runMode === "set" ? `Chiến Dịch ${vCfg.qCount} câu` : "Tự Do (Freeplay)"],
+                ["Hệ số Modifier", `×${mult.toFixed(2)}`],
+                ["Bể giọng sẵn sàng", `${LOCAL_VOICE_DOLLS.length} cục bộ / ${ALL_VOICE_DOLLS.length} tổng`],
+                ["Nhạc nền riêng", bgmInfo.title],
+            ];
+        } else if (mode === "silhouette") {
+            const mult = calcQuizMultiplier(sCfg, "sil");
+            refTier = mult >= 1.9 ? "hard" : (mult <= 1.2 ? "easy" : "normal");
+            kicker = `${ico("game_weapon_quiz")} MINI-GAME 02 // ARMORY SILHOUETTE`;
+            title = "SOI BÓNG VŨ KHÍ";
+            desc = "Nhận diện chuẩn xác khí tài từ bản vẽ bóng đen kho vũ khí Elmo — chống bẫy đồng loại, đậm chất xạ thủ!";
+            bestChips = [
+                ["Điểm cao nhất", dailyState.bestSilScore ? dailyState.bestSilScore.toLocaleString("vi-VN") : "—"],
+                ["Chuỗi dài nhất", dailyState.bestSilStreak ? `${dailyState.bestSilStreak} câu` : "—"],
+                ["Hạng cao nhất", dailyState.bestSilRank || "—"],
+            ];
+            cfgHtml = `
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                    <div class="arc-mode-seg">
+                        <button type="button" class="arc-diff-btn ${sCfg.runMode === "set" ? "active" : ""}" data-m-srunmode="set">Chiến Dịch (${sCfg.qCount} câu)</button>
+                        <button type="button" class="arc-diff-btn ${sCfg.runMode === "freeplay" ? "active" : ""}" data-m-srunmode="freeplay">Tự Do (Freeplay)</button>
+                    </div>
+                    <span class="arc-mult-badge">Hệ số điểm: ×${mult.toFixed(2)}</span>
+                </div>
+                ${renderSilModifierPanel(true)}
+            `;
+            kpiRows = [
+                ["Chế độ chọn", sCfg.runMode === "set" ? `Chiến Dịch ${sCfg.qCount} câu` : "Tự Do (Freeplay)"],
+                ["Hệ số Modifier", `×${mult.toFixed(2)}`],
+                ["Kho khí tài", `${SILHOUETTE_TRANSP_WEAPONS.length} tách nền / ${SILHOUETTE_ALL_LOCAL_WEAPONS.length} tổng`],
+                ["Nhạc nền riêng", bgmInfo.title],
+            ];
+        } else if (mode === "hack") {
+            const cfg = HACK_BANKS[hackDiff] || HACK_BANKS.advanced;
+            refTier = cfg.tier;
+            kicker = `${ico("game_hack_robco")} MINI-GAME 03 // ROBCO TERMLINK`;
+            title = "HACK TERMINAL ROBCO";
+            desc = "Phá khóa mật mã 4 cấp độ Fallout 4: so khớp chỉ số Likeness và săn cụm ngoặc [], <>, {}, () để hồi lượt!";
+            themeCls = "theme-robco";
+            startLabel = "▶ KẾT NỐI TERMINAL";
+            startCls = "robco";
+            bestChips = [
+                ["Máy đã phá", `${dailyState.bestHackWins || 0} lần`],
+                ["Cấp cao nhất", dailyState.bestHackDiff ? dailyState.bestHackDiff.toUpperCase() : "—"],
+            ];
+            cfgHtml = `
+                <div class="arc-mod-lbl">CHỌN CẤP ĐỘ BẢO MẬT TERMINAL</div>
+                <div class="arc-menu-diff-grid">
+                    ${["novice", "advanced", "expert", "master"].map((dk) => {
+                        const hb = HACK_BANKS[dk];
+                        return `
+                            <button type="button" class="arc-menu-diff-card ${hackDiff === dk ? "active" : ""}" data-m-hdiff="${dk}">
+                                <strong>${dk.toUpperCase()}</strong>
+                                <span>${esc(hb.label)} · ${hb.wordCount} từ khóa</span>
+                            </button>
+                        `;
+                    }).join("")}
+                </div>
+            `;
+            kpiRows = [
+                ["Cấp độ khóa", cfg.label],
+                ["Tổng số máy đã hack", `${dailyState.bestHackWins || 0}`],
+                ["Nhạc nền riêng", bgmInfo.title],
+            ];
+        } else if (mode === "memory") {
+            refTier = memDiff === "easy" ? "easy" : (memDiff === "master" ? "hard" : "normal");
+            kicker = `${ico("game_memory")} MINI-GAME 04 // NEURAL DORM MEMORY`;
+            title = "LẬT THẺ CHIBI 3D";
+            desc = "Lật mở cặp thẻ Chibi T-Doll đáng yêu, nghe giọng mừng mỗi khi ghép đúng và săn kỷ lục dưới 14 lượt ở bàn 4×4!";
+            bestChips = [
+                ["Kỷ lục 3×4", dailyState.bestMemEasy ? `${dailyState.bestMemEasy} lượt` : "—"],
+                ["Kỷ lục 4×4", dailyState.bestMem ? `${dailyState.bestMem} lượt` : "—"],
+                ["Kỷ lục 6×4", dailyState.bestMemMaster ? `${dailyState.bestMemMaster} lượt` : "—"],
+            ];
+            cfgHtml = `
+                <div class="arc-mod-lbl">CHỌN KÍCH THƯỚC BÀN THẺ</div>
+                <div class="arc-menu-diff-grid">
+                    <button type="button" class="arc-menu-diff-card ${memDiff === "easy" ? "active" : ""}" data-m-mdiff="easy">
+                        <strong>Dễ · 3×4</strong>
+                        <span>6 cặp Chibi (12 thẻ) · Khởi động nhẹ nhàng</span>
+                    </button>
+                    <button type="button" class="arc-menu-diff-card ${memDiff === "normal" ? "active" : ""}" data-m-mdiff="normal">
+                        <strong>Chuẩn · 4×4</strong>
+                        <span>8 cặp Chibi (16 thẻ) · Dưới 14 lượt mở Thành Tựu #213</span>
+                    </button>
+                    <button type="button" class="arc-menu-diff-card ${memDiff === "master" ? "active" : ""}" data-m-mdiff="master">
+                        <strong>Master · 6×4</strong>
+                        <span>12 cặp Chibi (24 thẻ) · Thử thách trí nhớ toàn hạm đội</span>
+                    </button>
+                </div>
+            `;
+            kpiRows = [
+                ["Bàn đang chọn", memDiff === "easy" ? "Dễ 3×4" : (memDiff === "master" ? "Master 6×4" : "Chuẩn 4×4")],
+                ["Kỷ lục 4×4", dailyState.bestMem ? `${dailyState.bestMem} lượt` : "—"],
+                ["Nhạc nền riêng", bgmInfo.title],
+            ];
+        } else if (mode === "2048") {
+            refTier = g2048Diff === "easy" ? "easy" : (g2048Diff === "hard" ? "hard" : "normal");
+            kicker = `${ico("game_2048")} MINI-GAME 05 // TACTICAL MERGE 2048`;
+            title = "ELMO 2048";
+            desc = "Hợp nhất khí tài từ Đạn Cơ Bản đến Nhẫn Thệ Ước 2048 — chạm mốc 512 để nhận ngay Thưởng Hằng Ngày!";
+            bestChips = [
+                ["Kỷ lục điểm", dailyState.best2048 ? dailyState.best2048.toLocaleString("vi-VN") : "—"],
+                ["Mốc cao nhất", dailyState.best2048Tile ? `${dailyState.best2048Tile}` : "—"],
+            ];
+            cfgHtml = `
+                <div class="arc-mod-lbl">CHỌN CHẾ ĐỘ CHIẾN TRƯỜNG 2048</div>
+                <div class="arc-menu-diff-grid">
+                    <button type="button" class="arc-menu-diff-card ${g2048Diff === "easy" ? "active" : ""}" data-m-2048diff="easy">
+                        <strong>Dễ · Khởi đầu 2×16</strong>
+                        <span>Tặng sẵn 2 ô 16 (4★) giúp tăng tốc cực nhanh</span>
+                    </button>
+                    <button type="button" class="arc-menu-diff-card ${g2048Diff === "normal" ? "active" : ""}" data-m-2048diff="normal">
+                        <strong>Chuẩn · Classic 4×4</strong>
+                        <span>Trải nghiệm hợp nhất 2048 chiến thuật tiêu chuẩn</span>
+                    </button>
+                    <button type="button" class="arc-menu-diff-card ${g2048Diff === "hard" ? "active" : ""}" data-m-2048diff="hard">
+                        <strong>Khó · Hòm Đạn Khóa</strong>
+                        <span>1 ô giữa bị khóa cứng, mở thành ô 32 khi ghép tới 256!</span>
+                    </button>
+                </div>
+            `;
+            kpiRows = [
+                ["Chế độ chọn", g2048Diff === "easy" ? "Dễ (2×16)" : (g2048Diff === "hard" ? "Khó (Hòm Đạn)" : "Chuẩn")],
+                ["Mục tiêu thưởng ngày", "Đạt mốc 512"],
+                ["Nhạc nền riêng", bgmInfo.title],
+            ];
+        } else {
+            const cfg = CAFE_DIFFS[cafeDiff] || CAFE_DIFFS.normal;
+            refTier = cfg.tier;
+            kicker = `${ico("game_zucchero")} MINI-GAME 06 // ZUCCHERO BARISTA RUSH`;
+            title = "CAFÉ ZUCCHERO RUSH";
+            desc = "Đứng quầy cùng Springfield, Centaureissi & Cecilia pha chế đúng thứ tự 1 → 2 → 3 phục vụ T-Doll & khách VIP!";
+            themeCls = "theme-cafe";
+            startLabel = "▶ MỞ CỬA QUÁN";
+            startCls = "cafe";
+            bestChips = [
+                ["Kỷ lục điểm", dailyState.bestCafe ? `${dailyState.bestCafe.toLocaleString("vi-VN")}đ` : "—"],
+                ["Đơn nhiều nhất", dailyState.bestCafeServed ? `${dailyState.bestCafeServed} đơn` : "—"],
+            ];
+            cfgHtml = `
+                <div class="arc-mod-lbl">CHỌN CA PHỤC VỤ QUÁN CAFÉ ZUCCHERO</div>
+                <div class="arc-menu-diff-grid">
+                    <button type="button" class="arc-menu-diff-card ${cafeDiff === "easy" ? "active" : ""}" data-m-cdiff="easy">
+                        <strong>Ca Dễ · 6 đơn</strong>
+                        <span>60 giây · Đơn 2 món · Nhịp độ thư giãn</span>
+                    </button>
+                    <button type="button" class="arc-menu-diff-card ${cafeDiff === "normal" ? "active" : ""}" data-m-cdiff="normal">
+                        <strong>Ca Chuẩn · 10 đơn</strong>
+                        <span>65 giây · Đơn 2–3 món · Có khách VIP thưởng giờ</span>
+                    </button>
+                    <button type="button" class="arc-menu-diff-card ${cafeDiff === "hard" ? "active" : ""}" data-m-cdiff="hard">
+                        <strong>Ca Khó · 14 đơn</strong>
+                        <span>70 giây · Giờ cao điểm siêu tốc · Cần giữ combo</span>
+                    </button>
+                </div>
+            `;
+            kpiRows = [
+                ["Ca đang chọn", cfg.label],
+                ["Khách VIP đặc biệt", "Persica · Makiatto · Sabrina · Papasha"],
+                ["Nhạc nền riêng", bgmInfo.title],
+            ];
+        }
+
+        const stageHtml = `
+            <div class="arc-menu-hero ${themeCls}" style="--menu-bg: url('${esc(bgUrl)}');">
+                <div class="arc-menu-top">
+                    <div class="arc-menu-kicker">${kicker}</div>
+                    <h3 class="arc-menu-title">${esc(title)}</h3>
+                    <div class="arc-menu-desc">${esc(desc)}</div>
+                </div>
+                <div class="arc-menu-bests">
+                    ${bestChips.map(([lbl, val]) => `<div class="arc-menu-best-chip"><span>${esc(lbl)}:</span> <strong>${esc(val)}</strong></div>`).join("")}
+                </div>
+                <div class="arc-menu-cfg-box">
+                    ${cfgHtml}
+                </div>
+                <div class="arc-menu-cta-row">
+                    <span style="font-family:var(--font-mono); font-size:11px; color:#cbd5e1;">
+                        Đồng hồ chỉ bắt đầu chạy sau khi bạn bấm nút khởi động · Có thể Tạm dừng bất kỳ lúc nào!
+                    </span>
+                    <button type="button" class="arc-menu-start-btn ${startCls}" id="arcMenuStartBtn">${esc(startLabel)}</button>
+                </div>
+            </div>
+        `;
+
+        const body = renderTwoColArcade({
+            stageHtml,
+            ref: getMenuPreviewRef(mode, refTier),
+            helpLeft: (mode === "voice" ? vCfg.helpBudget : (mode === "silhouette" ? sCfg.helpBudget : 1)),
+            helpTotal: (mode === "voice" ? vCfg.helpBudget : (mode === "silhouette" ? sCfg.helpBudget : 1)),
+            lastHelp: null,
+            canHelp: false,
+            kpiRows,
+            onCallHelp: null,
+        });
+        if (!body) return;
+
+        // Bind settings controls right inside Main Menu
+        if (mode === "voice") {
+            body.querySelectorAll("[data-m-vrunmode]").forEach((b) => {
+                b.addEventListener("click", () => {
+                    vCfg.runMode = b.getAttribute("data-m-vrunmode") === "freeplay" ? "freeplay" : "set";
+                    renderModeMainMenu("voice");
+                });
+            });
+            body.querySelectorAll("[data-vmod]").forEach((b) => {
+                b.addEventListener("click", () => {
+                    const k = b.getAttribute("data-vmod");
+                    const v = b.getAttribute("data-val");
+                    vCfg[k] = (k === "poolFilter") ? v : Number(v);
+                    renderModeMainMenu("voice");
+                });
+            });
+            body.querySelectorAll("[data-vtog]").forEach((b) => {
+                b.addEventListener("click", () => {
+                    const k = b.getAttribute("data-vtog");
+                    vCfg[k] = !vCfg[k];
+                    renderModeMainMenu("voice");
+                });
+            });
+        } else if (mode === "silhouette") {
+            body.querySelectorAll("[data-m-srunmode]").forEach((b) => {
+                b.addEventListener("click", () => {
+                    sCfg.runMode = b.getAttribute("data-m-srunmode") === "freeplay" ? "freeplay" : "set";
+                    renderModeMainMenu("silhouette");
+                });
+            });
+            body.querySelectorAll("[data-smod]").forEach((b) => {
+                b.addEventListener("click", () => {
+                    const k = b.getAttribute("data-smod");
+                    const v = b.getAttribute("data-val");
+                    sCfg[k] = (k === "poolFilter") ? v : Number(v);
+                    renderModeMainMenu("silhouette");
+                });
+            });
+            body.querySelectorAll("[data-stog]").forEach((b) => {
+                b.addEventListener("click", () => {
+                    const k = b.getAttribute("data-stog");
+                    sCfg[k] = !sCfg[k];
+                    renderModeMainMenu("silhouette");
+                });
+            });
+        } else if (mode === "hack") {
+            body.querySelectorAll("[data-m-hdiff]").forEach((b) => {
+                b.addEventListener("click", () => {
+                    hackDiff = b.getAttribute("data-m-hdiff") || "advanced";
+                    renderModeMainMenu("hack");
+                });
+            });
+        } else if (mode === "memory") {
+            body.querySelectorAll("[data-m-mdiff]").forEach((b) => {
+                b.addEventListener("click", () => {
+                    memDiff = b.getAttribute("data-m-mdiff") || "normal";
+                    renderModeMainMenu("memory");
+                });
+            });
+        } else if (mode === "2048") {
+            body.querySelectorAll("[data-m-2048diff]").forEach((b) => {
+                b.addEventListener("click", () => {
+                    g2048Diff = b.getAttribute("data-m-2048diff") || "normal";
+                    renderModeMainMenu("2048");
+                });
+            });
+        } else if (mode === "cafe") {
+            body.querySelectorAll("[data-m-cdiff]").forEach((b) => {
+                b.addEventListener("click", () => {
+                    cafeDiff = b.getAttribute("data-m-cdiff") || "normal";
+                    renderModeMainMenu("cafe");
+                });
+            });
+        }
+
+        const startBtn = document.getElementById("arcMenuStartBtn");
+        if (startBtn) {
+            startBtn.addEventListener("click", () => {
+                unlockArcadeBgmOnGesture();
+                if (typeof window.__elmoUnlockVoiceAudio === "function") window.__elmoUnlockVoiceAudio();
+                arcadePaused = false;
+                modeScreen[mode] = "play";
+                if (mode === "voice") { vShowMod = false; startVoiceRun(); }
+                else if (mode === "silhouette") { sShowMod = false; startSilRun(); }
+                else if (mode === "hack") initHackGame();
+                else if (mode === "memory") initMemoryGame();
+                else if (mode === "2048") init2048Game();
+                else initCafeGame();
+            });
+        }
     }
 
     // =========================================================================
@@ -1673,6 +2632,7 @@
                 <div style="display:flex; gap:9px; flex-wrap:wrap; justify-content:center;">
                     <button type="button" class="g-btn accent" id="arcSumReplayBtn" style="display:inline-flex; align-items:center; gap:6px;">${ico("hud_retry")} Chơi lại chiến dịch</button>
                     <button type="button" class="g-btn" id="arcSumModBtn" style="display:inline-flex; align-items:center; gap:6px;">${ico("hud_modifier")} Đổi cấu hình Modifier</button>
+                    <button type="button" class="g-btn" id="arcSumMenuBtn">↺ Main Menu</button>
                 </div>
             </div>
         `;
@@ -1709,6 +2669,8 @@
     function startVoiceRun() {
         stopVoiceTimer();
         stopAllAudioClean();
+        arcadePaused = false;
+        modeScreen.voice = "play";
         vIsPlayingAudio = false;
         const mult = calcQuizMultiplier(vCfg, "voice");
         const refTier = mult >= 1.9 ? "hard" : (mult <= 1.2 ? "easy" : "normal");
@@ -1743,10 +2705,11 @@
         stopVoiceTimer();
         if (!vRun || vRun.answered || vRun.finished || !vCfg.timeLimit || !vRun.current) return;
         vTimer = setInterval(() => {
-            if (activeMode !== "voice" || !vRun || vRun.answered || vRun.finished || !vRun.current) {
+            if (activeMode !== "voice" || modeScreen.voice !== "play" || !vRun || vRun.answered || vRun.finished || !vRun.current) {
                 stopVoiceTimer();
                 return;
             }
+            if (arcadePaused || cutInActive) return;
             const cur = vRun.current;
             cur.timeLeft = Math.max(0, Math.round((cur.timeLeft - 0.1) * 10) / 10);
             const bar = document.getElementById("arcVoiceTimerFill");
@@ -1838,33 +2801,40 @@
             timeMax: vCfg.timeLimit || 0,
             timeLeft: vCfg.timeLimit || 0,
             startedAt: Date.now(),
+            pausedMs: 0,
+            pauseMark: 0,
         };
         renderVoiceQuiz();
         startVoiceCountdown();
     }
 
     function submitVoiceAnswer(chosenId) {
-        if (!vRun || !vRun.current || vRun.answered || vRun.finished) return;
+        if (arcadePaused || cutInActive || !vRun || !vRun.current || vRun.answered || vRun.finished) return;
         stopVoiceTimer();
         vRun.answered = true;
         const q = vRun.current;
         q.chosenId = chosenId;
         vRun.answeredCount += 1;
-        vRun.totalTimeMs += Math.max(250, Date.now() - q.startedAt);
+        vRun.totalTimeMs += getQuestionElapsedMs(q);
         recordAch("arcade_play", "voice_quiz");
 
         const mult = calcQuizMultiplier(vCfg, "voice");
         const isCorrect = (chosenId === q.target.id);
+        let bestDirty = false;
         if (isCorrect) {
             vRun.correct += 1;
             vRun.streak += 1;
             vRun.bestStreak = Math.max(vRun.bestStreak, vRun.streak);
             if (vRun.streak > (dailyState.bestVoiceStreak || 0)) {
                 dailyState.bestVoiceStreak = vRun.streak;
-                saveDailyState(dailyState);
+                bestDirty = true;
             }
             const timeBonus = vCfg.timeLimit ? Math.round((q.timeLeft / Math.max(1, q.timeMax)) * 40) : 0;
             vRun.score += Math.round((100 + timeBonus + Math.min(50, (vRun.streak - 1) * 10)) * mult);
+            if (vRun.score > (dailyState.bestVoiceScore || 0)) {
+                dailyState.bestVoiceScore = vRun.score;
+                bestDirty = true;
+            }
             playMiniTone(true);
             ElmoAudienceEngine.setRefereeMood(vRun.ref, vRun.streak >= 4 ? "win" : "streak");
             recordAch("quiz_voice_streak", vRun.streak);
@@ -1886,6 +2856,13 @@
             vRun.finished = true;
             vRun.failedLives = outOfLives;
             const acc = Math.round((vRun.correct / Math.max(1, vRun.answeredCount)) * 100);
+            if (vRun.mode === "set") {
+                const rank = calcRunRank(acc, outOfLives);
+                if (rankScoreOrd(rank) > rankScoreOrd(dailyState.bestVoiceRank)) {
+                    dailyState.bestVoiceRank = rank;
+                    bestDirty = true;
+                }
+            }
             if (vRun.mode === "set" && !outOfLives && vRun.answeredCount >= 5 && acc >= 70) {
                 ElmoAudienceEngine.setRefereeMood(vRun.ref, "win");
                 claimDailyReward(`Chiến Dịch Đoán Giọng ${vRun.correct}/${vRun.totalTarget} (${acc}%)`);
@@ -1893,43 +2870,54 @@
                 ElmoAudienceEngine.setRefereeMood(vRun.ref, "lose");
             }
         }
+        if (bestDirty) saveDailyState(dailyState);
         renderVoiceQuiz();
     }
 
     function applyVoiceAudienceHelp() {
-        if (!vRun || !vRun.current || vRun.answered || vRun.finished || vRun.helpLeft <= 0) return;
+        if (cutInActive || arcadePaused || !vRun || !vRun.current || vRun.answered || vRun.finished || vRun.helpLeft <= 0) return;
         vRun.helpLeft -= 1;
         const q = vRun.current;
-        const help = ElmoAudienceEngine.summonAudience("", vRun.usedAudienceIds);
+        const help = ElmoAudienceEngine.summonAudience("", vRun.usedAudienceIds, true);
         const wrongOpts = q.options.filter((o) => o.id !== q.target.id && !q.eliminatedIds.has(o.id));
         const elimN = help.group.id === "cafe"
             ? Math.min(1, Math.max(0, wrongOpts.length - 1))
             : Math.min(Math.max(1, Math.floor(wrongOpts.length / 2)), Math.max(1, wrongOpts.length - 1));
-        shuffle(wrongOpts).slice(0, Math.min(elimN, wrongOpts.length)).forEach((o) => q.eliminatedIds.add(o.id));
+        const toElim = shuffle(wrongOpts).slice(0, Math.min(elimN, wrongOpts.length));
 
-        const notes = [`Loại bỏ ${Math.min(elimN, wrongOpts.length)} đáp án sai`];
-        if (vCfg.timeLimit > 0 && (help.group.id === "cafe" || help.group.id === "idol")) {
-            const addS = help.group.id === "cafe" ? 6 : 5;
-            q.timeLeft = Math.min(q.timeMax + addS, Math.round((q.timeLeft + addS) * 10) / 10);
-            q.timeMax = Math.max(q.timeMax, q.timeLeft);
-            notes.push(`+${addS}s thời gian`);
-        }
+        const notes = [`Loại bỏ ${toElim.length} đáp án sai`];
+        const addS = (vCfg.timeLimit > 0 && (help.group.id === "cafe" || help.group.id === "idol"))
+            ? (help.group.id === "cafe" ? 6 : 5)
+            : 0;
+        if (addS > 0) notes.push(`+${addS}s thời gian`);
+
+        let hintStr = "";
         if (help.group.id === "eccentric") {
-            q.hintNote = `Tên bắt đầu bằng "${String(q.target.name || "").slice(0, 2).toUpperCase()}..."`;
-            notes.push(`Hé lộ 2 ký tự đầu`);
+            hintStr = `Tên bắt đầu bằng "${String(q.target.name || "").slice(0, 2).toUpperCase()}..."`;
+            notes.push("Hé lộ 2 ký tự đầu");
         } else if (help.group.id === "sniper" || help.group.id === "idol") {
-            q.hintNote = `Phe: ${q.target.faction || "MBV Elmo"} · ${q.target.rarity || 5}★`;
-            notes.push("Mở gợi ý phe & độ hiếm");
+            hintStr = `Hệ: ${getDollGameTag(q.target)} · ${q.target.rarity || 5}★`;
+            notes.push("Mở gợi ý hệ & độ hiếm");
         }
         help.effectNote = notes.join(" · ");
-        vRun.lastHelp = help;
-        renderVoiceQuiz();
+
+        showSkillCutIn(help, () => {
+            if (!vRun || vRun.current !== q || vRun.answered || vRun.finished) return;
+            toElim.forEach((o) => q.eliminatedIds.add(o.id));
+            if (addS > 0) {
+                q.timeLeft = Math.min(q.timeMax + addS, Math.round((q.timeLeft + addS) * 10) / 10);
+                q.timeMax = Math.max(q.timeMax, q.timeLeft);
+            }
+            if (hintStr) q.hintNote = hintStr;
+            vRun.lastHelp = help;
+            if (activeMode === "voice" && modeScreen.voice === "play") renderVoiceQuiz();
+        });
     }
 
-    function renderVoiceModifierPanel() {
+    function renderVoiceModifierPanel(inMenu = false) {
         const mult = calcQuizMultiplier(vCfg, "voice");
         return `
-            <div class="arc-mod-panel">
+            <div class="${inMenu ? "" : "arc-mod-panel"}">
                 <div class="arc-mod-grid">
                     ${vCfg.runMode === "set" ? `
                         <div class="arc-mod-group">
@@ -1975,20 +2963,23 @@
                         <span class="arc-mod-lbl">${ico("hud_modifier")} Biến thể thử thách</span>
                         <div class="arc-chip-row">
                             <button type="button" class="arc-chip chal ${vCfg.listenOnce ? "active" : ""}" data-vtog="listenOnce">Chỉ nghe 1 lần (+0.3×)</button>
-                            <button type="button" class="arc-chip chal ${vCfg.hideMeta ? "active" : ""}" data-vtog="hideMeta">Ẩn phe &amp; sao (+0.2×)</button>
+                            <button type="button" class="arc-chip chal ${vCfg.hideMeta ? "active" : ""}" data-vtog="hideMeta">Ẩn hệ &amp; sao (+0.2×)</button>
                             <button type="button" class="arc-chip ${vCfg.localOnly ? "active" : ""}" data-vtog="localOnly">Chỉ giọng cục bộ (${LOCAL_VOICE_DOLLS.length})</button>
                         </div>
                     </div>
                 </div>
-                <div class="arc-mod-foot">
-                    <span class="arc-mult-badge">Hệ số điểm hiện tại: ×${mult.toFixed(2)}</span>
-                    <button type="button" class="g-btn accent" id="arcVApplyModBtn">Áp dụng &amp; Bắt đầu ván mới</button>
-                </div>
+                ${inMenu ? "" : `
+                    <div class="arc-mod-foot">
+                        <span class="arc-mult-badge">Hệ số điểm hiện tại: ×${mult.toFixed(2)}</span>
+                        <button type="button" class="g-btn accent" id="arcVApplyModBtn">Áp dụng &amp; Bắt đầu ván mới</button>
+                    </div>
+                `}
             </div>
         `;
     }
 
     function renderVoiceQuiz() {
+        if (modeScreen.voice === "menu") { renderModeMainMenu("voice"); return; }
         if (!vRun) { startVoiceRun(); return; }
         const mult = calcQuizMultiplier(vCfg, "voice");
         const q = vRun.current;
@@ -2000,9 +2991,13 @@
                     <button type="button" class="arc-diff-btn ${vShowMod ? "active" : ""}" id="arcVToggleModBtn">${ico("hud_modifier")} Modifier</button>
                     <span class="arc-mult-badge">×${mult.toFixed(2)}</span>
                 </div>
-                <button type="button" class="g-mini-btn" id="arcVRestartBtn" style="display:inline-flex; align-items:center; gap:5px;">${ico("hud_retry")} Ván mới</button>
+                <div class="arc-ctrl-actions">
+                    ${!vRun.finished ? `<button type="button" class="g-mini-btn" id="arcPauseToggleBtn">${arcadePaused ? "▶ Tiếp tục" : "⏸ Tạm dừng"}</button>` : ""}
+                    <button type="button" class="g-mini-btn" id="arcBackMenuBtn">↺ Main Menu</button>
+                    <button type="button" class="g-mini-btn" id="arcVRestartBtn" style="display:inline-flex; align-items:center; gap:5px;">${ico("hud_retry")} Ván mới</button>
+                </div>
             </div>
-            ${vShowMod ? renderVoiceModifierPanel() : ""}
+            ${vShowMod ? renderVoiceModifierPanel(false) : ""}
         `;
 
         let mainStage = "";
@@ -2057,7 +3052,7 @@
                                 if (opt.id === q.target.id) cls = "correct";
                                 else if (opt.id === q.chosenId) cls = "wrong";
                             }
-                            const metaTxt = vCfg.hideMeta ? "" : `<span style="font-family:var(--font-mono); font-size:10px; color:#94a3b8;">${esc(opt.faction || "Elmo")} · ${opt.rarity || 5}★</span>`;
+                            const metaTxt = vCfg.hideMeta ? "" : `<span style="font-family:var(--font-mono); font-size:10px; color:#94a3b8;">${esc(getDollGameTag(opt))} · ${opt.rarity || 5}★</span>`;
                             return `
                                 <button type="button" class="arc-opt-btn ${cls}" data-arc-vopt="${esc(opt.id)}" ${(vRun.answered || isElim) ? "disabled" : ""}>
                                     <span>${esc(opt.name)}</span>
@@ -2093,17 +3088,19 @@
             ["Điểm ván (×" + mult.toFixed(2) + ")", vRun.score.toLocaleString("vi-VN")],
         ];
 
+        const wrappedStage = `<div class="arc-stage-rel ${arcadePaused && !vRun.finished ? "is-paused" : ""}">${mainStage}${!vRun.finished ? renderPauseOverlayHtml("ĐOÁN GIỌNG T-DOLL") : ""}</div>`;
         const body = renderTwoColArcade({
-            stageHtml: ctrlHtml + mainStage,
+            stageHtml: ctrlHtml + wrappedStage,
             ref: vRun.ref,
             helpLeft: vRun.helpLeft,
             helpTotal: vRun.helpBudget,
             lastHelp: vRun.lastHelp,
-            canHelp: Boolean(q && !vRun.answered && !vRun.finished),
+            canHelp: Boolean(q && !vRun.answered && !vRun.finished && !arcadePaused),
             kpiRows,
             onCallHelp: applyVoiceAudienceHelp,
         });
         if (!body) return;
+        bindInGamePauseMenuBtns("voice");
 
         body.querySelectorAll("[data-vrunmode]").forEach((b) => {
             b.addEventListener("click", () => {
@@ -2138,6 +3135,8 @@
         if (sumRep) sumRep.addEventListener("click", startVoiceRun);
         const sumMod = document.getElementById("arcSumModBtn");
         if (sumMod) sumMod.addEventListener("click", () => { vShowMod = true; renderVoiceQuiz(); });
+        const sumMenu = document.getElementById("arcSumMenuBtn");
+        if (sumMenu) sumMenu.addEventListener("click", () => returnToMainMenu("voice"));
 
         const playBtn = document.getElementById("arcVoicePlayBtn");
         if (playBtn) playBtn.addEventListener("click", playCurrentVoiceAudio);
@@ -2228,6 +3227,8 @@
 
     function startSilRun() {
         stopSilTimer();
+        arcadePaused = false;
+        modeScreen.silhouette = "play";
         const mult = calcQuizMultiplier(sCfg, "sil");
         const refTier = mult >= 1.9 ? "hard" : (mult <= 1.2 ? "easy" : "normal");
         sRun = {
@@ -2261,10 +3262,11 @@
         stopSilTimer();
         if (!sRun || sRun.answered || sRun.finished || !sCfg.timeLimit || !sRun.current) return;
         sTimer = setInterval(() => {
-            if (activeMode !== "silhouette" || !sRun || sRun.answered || sRun.finished || !sRun.current) {
+            if (activeMode !== "silhouette" || modeScreen.silhouette !== "play" || !sRun || sRun.answered || sRun.finished || !sRun.current) {
                 stopSilTimer();
                 return;
             }
+            if (arcadePaused || cutInActive) return;
             const cur = sRun.current;
             cur.timeLeft = Math.max(0, Math.round((cur.timeLeft - 0.1) * 10) / 10);
             const bar = document.getElementById("arcSilTimerFill");
@@ -2305,7 +3307,7 @@
         sRun.recentIds.push(target.id);
         if (sRun.recentIds.length > Math.min(24, pool.length - 1)) sRun.recentIds.shift();
 
-        // Chọn đáp án nhiễu 100% chống câu hỏi bẫy (hỗ trợ cả 2/4/6/8 đáp án)
+        // Chọn đáp án nhiễu 100% chống câu hỏi bẫy + ưu tiên 75%–100% cùng nhóm loại (không lộ đáp án!)
         const needTotal = Math.min(sCfg.optCount, SILHOUETTE_ALL_LOCAL_WEAPONS.length);
         const chosen = [target];
         const tryAdd = (list, limit) => {
@@ -2317,11 +3319,17 @@
                 }
             }
         };
-        const sameCat = pool.filter((w) => w.id !== target.id && w.category === target.category);
-        const otherCat = pool.filter((w) => w.id !== target.id && w.category !== target.category);
-        tryAdd(sameCat, Math.min(needTotal, Math.ceil(needTotal * 0.6)));
-        tryAdd(otherCat, needTotal);
-        if (chosen.length < needTotal) tryAdd(sameCat, needTotal);
+        const sameCatPool = pool.filter((w) => w.id !== target.id && w.category === target.category);
+        const sameCatAll = SILHOUETTE_ALL_LOCAL_WEAPONS.filter((w) => w.id !== target.id && w.category === target.category);
+        const otherCatPool = pool.filter((w) => w.id !== target.id && w.category !== target.category);
+        const distractorSlots = Math.max(1, needTotal - 1);
+        const sameTargetLimit = sCfg.noHints
+            ? Math.min(needTotal, 1 + Math.ceil(distractorSlots * 0.75))
+            : needTotal;
+        tryAdd(sameCatPool, sameTargetLimit);
+        if (chosen.length < sameTargetLimit) tryAdd(sameCatAll, sameTargetLimit);
+        if (chosen.length < needTotal) tryAdd(otherCatPool, needTotal);
+        if (chosen.length < needTotal) tryAdd(sameCatAll, needTotal);
         if (chosen.length < needTotal) tryAdd(SILHOUETTE_ALL_LOCAL_WEAPONS, needTotal);
 
         const deg = sCfg.rotFlip ? ((Math.random() < 0.5 ? 1 : -1) * (11 + Math.floor(Math.random() * 11))) : 0;
@@ -2344,33 +3352,40 @@
             timeMax: sCfg.timeLimit || 0,
             timeLeft: sCfg.timeLimit || 0,
             startedAt: Date.now(),
+            pausedMs: 0,
+            pauseMark: 0,
         };
         renderSilhouetteQuiz();
         startSilCountdown();
     }
 
     function submitSilAnswer(chosenId) {
-        if (!sRun || !sRun.current || sRun.answered || sRun.finished) return;
+        if (arcadePaused || cutInActive || !sRun || !sRun.current || sRun.answered || sRun.finished) return;
         stopSilTimer();
         sRun.answered = true;
         const q = sRun.current;
         q.chosenId = Number(chosenId);
         sRun.answeredCount += 1;
-        sRun.totalTimeMs += Math.max(250, Date.now() - q.startedAt);
+        sRun.totalTimeMs += getQuestionElapsedMs(q);
         recordAch("arcade_play", "weapon_silhouette");
 
         const mult = calcQuizMultiplier(sCfg, "sil");
         const isCorrect = (q.chosenId === Number(q.target.id));
+        let bestDirty = false;
         if (isCorrect) {
             sRun.correct += 1;
             sRun.streak += 1;
             sRun.bestStreak = Math.max(sRun.bestStreak, sRun.streak);
             if (sRun.streak > (dailyState.bestSilStreak || 0)) {
                 dailyState.bestSilStreak = sRun.streak;
-                saveDailyState(dailyState);
+                bestDirty = true;
             }
             const timeBonus = sCfg.timeLimit ? Math.round((q.timeLeft / Math.max(1, q.timeMax)) * 40) : 0;
             sRun.score += Math.round((100 + timeBonus + Math.min(50, (sRun.streak - 1) * 10)) * mult);
+            if (sRun.score > (dailyState.bestSilScore || 0)) {
+                dailyState.bestSilScore = sRun.score;
+                bestDirty = true;
+            }
             playMiniTone(true);
             ElmoAudienceEngine.setRefereeMood(sRun.ref, sRun.streak >= 4 ? "win" : "streak");
             recordAch("quiz_weapon_streak", sRun.streak);
@@ -2391,6 +3406,13 @@
             sRun.finished = true;
             sRun.failedLives = outOfLives;
             const acc = Math.round((sRun.correct / Math.max(1, sRun.answeredCount)) * 100);
+            if (sRun.mode === "set") {
+                const rank = calcRunRank(acc, outOfLives);
+                if (rankScoreOrd(rank) > rankScoreOrd(dailyState.bestSilRank)) {
+                    dailyState.bestSilRank = rank;
+                    bestDirty = true;
+                }
+            }
             if (sRun.mode === "set" && !outOfLives && sRun.answeredCount >= 5 && acc >= 70) {
                 ElmoAudienceEngine.setRefereeMood(sRun.ref, "win");
                 claimDailyReward(`Chiến Dịch Soi Bóng ${sRun.correct}/${sRun.totalTarget} (${acc}%)`);
@@ -2398,47 +3420,51 @@
                 ElmoAudienceEngine.setRefereeMood(sRun.ref, "lose");
             }
         }
+        if (bestDirty) saveDailyState(dailyState);
         renderSilhouetteQuiz();
     }
 
     function applySilAudienceHelp() {
-        if (!sRun || !sRun.current || sRun.answered || sRun.finished || sRun.helpLeft <= 0) return;
+        if (cutInActive || arcadePaused || !sRun || !sRun.current || sRun.answered || sRun.finished || sRun.helpLeft <= 0) return;
         sRun.helpLeft -= 1;
         const q = sRun.current;
-        const help = ElmoAudienceEngine.summonAudience("", sRun.usedAudienceIds);
+        const help = ElmoAudienceEngine.summonAudience("", sRun.usedAudienceIds, true);
         const wrongOpts = q.options.filter((o) => Number(o.id) !== Number(q.target.id) && !q.eliminatedIds.has(Number(o.id)));
         const elimN = help.group.id === "cafe"
             ? Math.min(1, Math.max(0, wrongOpts.length - 1))
             : Math.min(Math.max(1, Math.floor(wrongOpts.length / 2)), Math.max(1, wrongOpts.length - 1));
-        shuffle(wrongOpts).slice(0, Math.min(elimN, wrongOpts.length)).forEach((o) => q.eliminatedIds.add(Number(o.id)));
+        const toElim = shuffle(wrongOpts).slice(0, Math.min(elimN, wrongOpts.length));
 
-        const notes = [`Loại bỏ ${Math.min(elimN, wrongOpts.length)} đáp án sai`];
-        if (help.group.id === "sniper" || help.group.id === "idol") {
-            q.forceShowHint = true;
-            notes.push("Mở gợi ý Loại & Vũ trụ");
-        }
-        if (help.group.id === "cafe" && (q.rotateDeg !== 0 || q.flipX !== 1 || q.zoomCrop)) {
-            q.rotateDeg = 0; q.flipX = 1; q.zoomCrop = false;
-            notes.push("Cân thẳng góc & gỡ Zoom Crop");
-        }
-        if (sCfg.timeLimit > 0 && help.group.id === "cafe") {
-            q.timeLeft = Math.min(q.timeMax + 6, Math.round((q.timeLeft + 6) * 10) / 10);
-            q.timeMax = Math.max(q.timeMax, q.timeLeft);
-            notes.push("+6s thời gian");
-        }
-        if (help.group.id === "eccentric") {
-            q.prefixHint = shortWeaponTitle(q.target).slice(0, 2).toUpperCase();
-            notes.push(`Hé lộ 2 ký tự đầu: "${q.prefixHint}..."`);
-        }
+        const notes = [`Loại bỏ ${toElim.length} đáp án sai`];
+        const doShowHint = (help.group.id === "sniper" || help.group.id === "idol");
+        if (doShowHint) notes.push("Mở gợi ý Loại & Vũ trụ");
+        const doUnwarp = (help.group.id === "cafe" && (q.rotateDeg !== 0 || q.flipX !== 1 || q.zoomCrop));
+        if (doUnwarp) notes.push("Cân thẳng góc & gỡ Zoom Crop");
+        const addS = (sCfg.timeLimit > 0 && help.group.id === "cafe") ? 6 : 0;
+        if (addS > 0) notes.push("+6s thời gian");
+        const pfx = help.group.id === "eccentric" ? shortWeaponTitle(q.target).slice(0, 2).toUpperCase() : "";
+        if (pfx) notes.push(`Hé lộ 2 ký tự đầu: "${pfx}..."`);
         help.effectNote = notes.join(" · ");
-        sRun.lastHelp = help;
-        renderSilhouetteQuiz();
+
+        showSkillCutIn(help, () => {
+            if (!sRun || sRun.current !== q || sRun.answered || sRun.finished) return;
+            toElim.forEach((o) => q.eliminatedIds.add(Number(o.id)));
+            if (doShowHint) q.forceShowHint = true;
+            if (doUnwarp) { q.rotateDeg = 0; q.flipX = 1; q.zoomCrop = false; }
+            if (addS > 0) {
+                q.timeLeft = Math.min(q.timeMax + addS, Math.round((q.timeLeft + addS) * 10) / 10);
+                q.timeMax = Math.max(q.timeMax, q.timeLeft);
+            }
+            if (pfx) q.prefixHint = pfx;
+            sRun.lastHelp = help;
+            if (activeMode === "silhouette" && modeScreen.silhouette === "play") renderSilhouetteQuiz();
+        });
     }
 
-    function renderSilModifierPanel() {
+    function renderSilModifierPanel(inMenu = false) {
         const mult = calcQuizMultiplier(sCfg, "sil");
         return `
-            <div class="arc-mod-panel">
+            <div class="${inMenu ? "" : "arc-mod-panel"}">
                 <div class="arc-mod-grid">
                     ${sCfg.runMode === "set" ? `
                         <div class="arc-mod-group">
@@ -2490,15 +3516,18 @@
                         </div>
                     </div>
                 </div>
-                <div class="arc-mod-foot">
-                    <span class="arc-mult-badge">Hệ số điểm hiện tại: ×${mult.toFixed(2)}</span>
-                    <button type="button" class="g-btn accent" id="arcSApplyModBtn">Áp dụng &amp; Bắt đầu ván mới</button>
-                </div>
+                ${inMenu ? "" : `
+                    <div class="arc-mod-foot">
+                        <span class="arc-mult-badge">Hệ số điểm hiện tại: ×${mult.toFixed(2)}</span>
+                        <button type="button" class="g-btn accent" id="arcSApplyModBtn">Áp dụng &amp; Bắt đầu ván mới</button>
+                    </div>
+                `}
             </div>
         `;
     }
 
     function renderSilhouetteQuiz() {
+        if (modeScreen.silhouette === "menu") { renderModeMainMenu("silhouette"); return; }
         if (!sRun) { startSilRun(); return; }
         const mult = calcQuizMultiplier(sCfg, "sil");
         const q = sRun.current;
@@ -2510,9 +3539,13 @@
                     <button type="button" class="arc-diff-btn ${sShowMod ? "active" : ""}" id="arcSToggleModBtn">${ico("hud_modifier")} Modifier</button>
                     <span class="arc-mult-badge">×${mult.toFixed(2)}</span>
                 </div>
-                <button type="button" class="g-mini-btn" id="arcSRestartBtn" style="display:inline-flex; align-items:center; gap:5px;">${ico("hud_retry")} Ván mới</button>
+                <div class="arc-ctrl-actions">
+                    ${!sRun.finished ? `<button type="button" class="g-mini-btn" id="arcPauseToggleBtn">${arcadePaused ? "▶ Tiếp tục" : "⏸ Tạm dừng"}</button>` : ""}
+                    <button type="button" class="g-mini-btn" id="arcBackMenuBtn">↺ Main Menu</button>
+                    <button type="button" class="g-mini-btn" id="arcSRestartBtn" style="display:inline-flex; align-items:center; gap:5px;">${ico("hud_retry")} Ván mới</button>
+                </div>
             </div>
-            ${sShowMod ? renderSilModifierPanel() : ""}
+            ${sShowMod ? renderSilModifierPanel(false) : ""}
         `;
 
         let mainStage = "";
@@ -2525,7 +3558,7 @@
             const isCorrect = sRun.answered && Number(q.chosenId) === Number(w.id);
             const isTimeout = sRun.answered && Number(q.chosenId) === -1;
             const catTxt = CAT_LABELS[w.category] || w.category || "Khí tài";
-            const uniTxt = UNIVERSE_LABELS[w.universe] || w.universe || "Elmo Armory";
+            const uniTxt = getUniverseDisplayLabel(w.universe);
             const idPad = "#" + String(w.id).padStart(3, "0");
             const imgCls = sRun.answered ? "revealed" : (q.isTransparent ? "" : "opaque-sil");
             const stageCls = (sRun.answered && !q.isTransparent) ? "light-revealed" : "";
@@ -2567,7 +3600,7 @@
 
                     ${showHint ? `
                         <div style="font-family:var(--font-mono); font-size:11.5px; color:#fde68a; background:rgba(15,23,42,0.88); padding:5px 12px; border-radius:99px; border:1px solid rgba(251,191,36,0.4);">
-                            Gợi ý: <strong>${esc(catTxt)}</strong> · Vũ trụ <strong>${esc(uniTxt)}</strong>
+                            Gợi ý: <strong>${esc(catTxt)}</strong> · ${uniTxt === "Đời thực / Khác" ? `Nguồn: <strong>${esc(uniTxt)}</strong>` : `Vũ trụ <strong>${esc(uniTxt)}</strong>`}
                         </div>
                     ` : `<div style="font-family:var(--font-mono); font-size:11px; color:#fda4af;">Đã tắt gợi ý Loại &amp; Vũ trụ${q.zoomCrop ? " · Zoom Crop" : ""}${q.rotateDeg || q.flipX === -1 ? " · Xoay/Lật bóng" : ""}</div>`}
                     ${q.prefixHint ? `<div style="font-family:var(--font-mono); font-size:11.5px; color:#c084fc;">Trực giác chi viện: Tên vũ khí bắt đầu bằng <strong>"${esc(q.prefixHint)}..."</strong></div>` : ""}
@@ -2613,17 +3646,19 @@
             ["Điểm ván (×" + mult.toFixed(2) + ")", sRun.score.toLocaleString("vi-VN")],
         ];
 
+        const wrappedStage = `<div class="arc-stage-rel ${arcadePaused && !sRun.finished ? "is-paused" : ""}">${mainStage}${!sRun.finished ? renderPauseOverlayHtml("SOI BÓNG VŨ KHÍ") : ""}</div>`;
         const body = renderTwoColArcade({
-            stageHtml: ctrlHtml + mainStage,
+            stageHtml: ctrlHtml + wrappedStage,
             ref: sRun.ref,
             helpLeft: sRun.helpLeft,
             helpTotal: sRun.helpBudget,
             lastHelp: sRun.lastHelp,
-            canHelp: Boolean(q && !sRun.answered && !sRun.finished),
+            canHelp: Boolean(q && !sRun.answered && !sRun.finished && !arcadePaused),
             kpiRows,
             onCallHelp: applySilAudienceHelp,
         });
         if (!body) return;
+        bindInGamePauseMenuBtns("silhouette");
 
         body.querySelectorAll("[data-srunmode]").forEach((b) => {
             b.addEventListener("click", () => {
@@ -2658,6 +3693,8 @@
         if (sumRep) sumRep.addEventListener("click", startSilRun);
         const sumMod = document.getElementById("arcSumModBtn");
         if (sumMod) sumMod.addEventListener("click", () => { sShowMod = true; renderSilhouetteQuiz(); });
+        const sumMenu = document.getElementById("arcSumMenuBtn");
+        if (sumMenu) sumMenu.addEventListener("click", () => returnToMainMenu("silhouette"));
 
         const openBtn = document.getElementById("arcSilOpenDossierBtn");
         if (openBtn && q) openBtn.addEventListener("click", () => {
