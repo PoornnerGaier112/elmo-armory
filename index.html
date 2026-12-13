@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Roboto+Condensed:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Oswald:wght@600;700&family=Oxanium:wght@600;700&family=Phudu:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Russo+One&family=VT323&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Oswald:wght@600;700&family=Oxanium:wght@600;700&family=Phudu:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Russo+One&family=VT323&display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/elmo_main.css?v=4.1">
+<link rel="stylesheet" href="assets/css/elmo_main.css?v=4.1b">
 </head>
 <body>
 <div class="wiki-backdrop" aria-hidden="true">
@@ -649,7 +649,7 @@
                 <div class="oath-hall-embedded" id="oathHallEmbedded">
                     <div class="oath-embedded-head">
                         <div>
-                            <div style="font-family:var(--font-mono); font-size:11px; color:#f9a8d4; font-weight:700;">ELMO COVENANT SANCTUARY // COMMANDER CREDENTIAL V4.0</div>
+                            <div style="font-family:var(--font-mono); font-size:11px; color:#f9a8d4; font-weight:700;">ELMO COVENANT SANCTUARY // COMMANDER CREDENTIAL V4.1</div>
                             <h2 style="margin:3px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:20px; color:#fff; display:flex; align-items:center; gap:8px;">
                                 <img class="ui-icon-img" src="assets/icons/arcade/tab_oath_hall.webp" alt="" decoding="async">
                                 <span>SẢNH THỆ ƯỚC &amp; THẺ CĂN CƯỚC CHỈ HUY MBV ELMO</span>
@@ -2921,6 +2921,7 @@
         // Xử lý Escape hợp nhất theo thứ tự ưu tiên z-index (tránh đóng cùng lúc #compareModal và #detailModal!)
         const HIGHER_THAN_COMPARE = [
             "lnWattzLightbox",
+            "arcCutInOverlay", "arcLeaderboardModal", "arcVnModal",
             "pipRadioModal", "lnMapModal", "pullPlannerModal", "historyModal",
             "oathHallModal", "arcadeModal",
             "saveCodeModal", "achievementModal", "dollModal", "npcModal",
@@ -2980,7 +2981,7 @@
     applyFilterAndRender();
 })();
 </script>
-<script src="assets/data/elmo_gacha.js"></script>
+<script src="assets/data/elmo_gacha.js?v=4.1b"></script>
 <script>
 /* Lazy-load story_data_fallback.js & elmo_story.js khi mở Tab Truyện hoặc nhảy liên kết chéo Gun Fact */
 (function () {

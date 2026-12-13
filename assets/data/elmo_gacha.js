@@ -638,6 +638,40 @@
         getAll: () => Object.assign({}, dollChibiStyleMap),
     };
 
+    function readArcadeStateDirect() {
+        if (typeof window.__elmoExportArcadeState === "function") {
+            try { return window.__elmoExportArcadeState(); } catch (_) {}
+        }
+        try {
+            const dRaw = localStorage.getItem("elmo_arcade_daily_v1");
+            const cRaw = localStorage.getItem("elmo_arcade_campaign_v41");
+            const lRaw = localStorage.getItem("elmo_arcade_lb_hist_v1");
+            const mRaw = localStorage.getItem("elmo_arcade_mem_size_v1");
+            if (!dRaw && !cRaw && !lRaw && !mRaw) return null;
+            return {
+                v: "4.1b",
+                daily: dRaw ? JSON.parse(dRaw) : null,
+                campaign: cRaw ? JSON.parse(cRaw) : null,
+                lbHist: lRaw ? JSON.parse(lRaw) : null,
+                memScale: mRaw || "normal",
+            };
+        } catch (_) { return null; }
+    }
+    function writeArcadeStateDirect(obj) {
+        if (!obj || typeof obj !== "object") return;
+        if (typeof window.__elmoImportArcadeState === "function") {
+            try { window.__elmoImportArcadeState(obj); return; } catch (_) {}
+        }
+        try {
+            if (obj.daily && typeof obj.daily === "object") localStorage.setItem("elmo_arcade_daily_v1", JSON.stringify(obj.daily));
+            if (obj.campaign && typeof obj.campaign === "object") localStorage.setItem("elmo_arcade_campaign_v41", JSON.stringify(obj.campaign));
+            if (obj.lbHist && typeof obj.lbHist === "object") localStorage.setItem("elmo_arcade_lb_hist_v1", JSON.stringify(obj.lbHist));
+            if (obj.memScale === "compact" || obj.memScale === "normal" || obj.memScale === "large") {
+                localStorage.setItem("elmo_arcade_mem_size_v1", obj.memScale);
+            }
+        } catch (_) {}
+    }
+
     function encodeSaveCode(st) {
         const payload = Object.assign({}, st);
         if (window.__elmoAch && typeof window.__elmoAch.exportData === "function") {
@@ -648,6 +682,10 @@
         }
         if (typeof window.__elmoExportRadioState === "function") {
             payload.radio = window.__elmoExportRadioState();
+        }
+        const arcData = readArcadeStateDirect();
+        if (arcData) {
+            payload.arcade = arcData;
         }
         if (dollChibiStyleMap && Object.keys(dollChibiStyleMap).length > 0) {
             payload.chibiStyles = Object.assign({}, dollChibiStyleMap);
@@ -680,6 +718,9 @@
         }
         if (parsed.radio && typeof parsed.radio === "object") {
             res._radioImport = parsed.radio;
+        }
+        if (parsed.arcade && typeof parsed.arcade === "object") {
+            res._arcadeImport = parsed.arcade;
         }
         if (parsed.chibiStyles && typeof parsed.chibiStyles === "object") {
             res._chibiStylesImport = sanitizeDollChibiStyleMap(parsed.chibiStyles);
@@ -7287,7 +7328,7 @@
     }
     window.__elmoOpenOathHall = openOathHallModal;
 
-    // === V4.1: LAZY-LOADER PHÒNG HUẤN LUYỆN & CHIẾN DỊCH TRONG TAB 4 TRẠM ELMO ===
+    // === V4.1b: LAZY-LOADER PHÒNG HUẤN LUYỆN & CHIẾN DỊCH TRONG TAB 4 TRẠM ELMO ===
     let arcadeLoadPromise = null;
     let arcadeCampaignPromise = null;
 
@@ -7298,7 +7339,7 @@
                 return;
             }
             const sc = document.createElement("script");
-            sc.src = "assets/data/arcade_campaign_fallback.js?v=4.1";
+            sc.src = "assets/data/arcade_campaign_fallback.js?v=4.1b";
             sc.async = true;
             sc.onload = () => resolve(window.__ELMO_ARCADE_CAMPAIGN || null);
             sc.onerror = () => resolve(null);
@@ -7315,7 +7356,7 @@
             arcadeCampaignPromise = loadArcadeCampaignFallbackScript();
             return arcadeCampaignPromise;
         }
-        arcadeCampaignPromise = fetch("assets/data/arcade_campaign.json?v=4.1")
+        arcadeCampaignPromise = fetch("assets/data/arcade_campaign.json?v=4.1b")
             .then((resp) => {
                 if (!resp.ok) throw new Error("HTTP " + resp.status);
                 return resp.json();
@@ -7332,6 +7373,17 @@
     }
     window.__elmoEnsureArcadeCampaignLoaded = ensureArcadeCampaignLoaded;
 
+    function loadScriptSequential(src) {
+        return new Promise((resolve, reject) => {
+            const sc = document.createElement("script");
+            sc.src = src;
+            sc.async = false;
+            sc.onload = () => resolve(true);
+            sc.onerror = () => reject(new Error("Không thể tải " + src));
+            document.head.appendChild(sc);
+        });
+    }
+
     function mountArcadeIntoHub(defaultMode = "") {
         if (!arcadeStageHostEl) return;
         if (typeof window.__elmoMountArcade === "function") {
@@ -7343,15 +7395,11 @@
             return;
         }
         if (!arcadeLoadPromise) {
-            arcadeStageHostEl.innerHTML = `<div class="hub-loading-box">//// ĐANG NẠP TACTICAL ARCADE &amp; CHIẾN DỊCH 6 CHƯƠNG (LAZY-LOAD V4.1)...</div>`;
-            const scriptP = new Promise((resolve, reject) => {
-                const sc = document.createElement("script");
-                sc.src = "assets/data/elmo_arcade.js?v=4.1";
-                sc.async = true;
-                sc.onload = () => resolve(true);
-                sc.onerror = () => reject(new Error("Không thể tải assets/data/elmo_arcade.js"));
-                document.head.appendChild(sc);
-            });
+            arcadeStageHostEl.innerHTML = `<div class="hub-loading-box">//// ĐANG NẠP TACTICAL ARCADE V4.1b &amp; CHIẾN DỊCH 6 CHƯƠNG...</div>`;
+            const dataP = window.__ELMO_ARCADE_V41B
+                ? Promise.resolve(true)
+                : loadScriptSequential("assets/data/arcade_v41b_data.js?v=4.1b").catch(() => false);
+            const scriptP = dataP.then(() => loadScriptSequential("assets/data/elmo_arcade.js?v=4.1b"));
             arcadeLoadPromise = Promise.all([scriptP, ensureArcadeCampaignLoaded()]);
         }
         arcadeLoadPromise.then(() => {
@@ -7375,7 +7423,9 @@
     };
     window.__elmoIsTgmEnabled = function () {
         try {
-            return document.body.classList.contains("elmo-tgm-on") || localStorage.getItem("elmo_ln_tgm_v1") === "1";
+            return document.body.classList.contains("elmo-tgm-on")
+                || localStorage.getItem("elmo_tgm_enabled_v1") === "1"
+                || localStorage.getItem("elmo_ln_tgm_v1") === "1";
         } catch (_) {
             return document.body.classList.contains("elmo-tgm-on");
         }
@@ -8604,6 +8654,7 @@
         document.body.classList.toggle("elmo-tgm-on", tgmEnabled);
         try { localStorage.setItem(TGM_STORAGE_KEY, tgmEnabled ? "1" : "0"); } catch (_) {}
         if (typeof window.__elmoRefreshLnLobby === "function") window.__elmoRefreshLnLobby();
+        if (typeof window.__elmoRefreshArcadeHub === "function") window.__elmoRefreshArcadeHub();
         if (typeof renderStageBanner === "function") {
             renderStageBanner();
             renderHud();
@@ -9376,10 +9427,12 @@
             const achImp = loaded._achImport || null;
             const lnImp = loaded._lnImport || null;
             const radioImp = loaded._radioImport || null;
+            const arcadeImp = loaded._arcadeImport || null;
             const chibiStylesImp = loaded._chibiStylesImport || null;
             delete loaded._achImport;
             delete loaded._lnImport;
             delete loaded._radioImport;
+            delete loaded._arcadeImport;
             delete loaded._chibiStylesImport;
             state = loaded;
             if (chibiStylesImp && typeof chibiStylesImp === "object") {
@@ -9394,6 +9447,9 @@
             }
             if (radioImp && typeof window.__elmoImportRadioState === "function") {
                 window.__elmoImportRadioState(radioImp);
+            }
+            if (arcadeImp && typeof arcadeImp === "object") {
+                writeArcadeStateDirect(arcadeImp);
             }
             saveState();
             renderHud();

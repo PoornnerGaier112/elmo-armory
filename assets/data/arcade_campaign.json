@@ -17,14 +17,16 @@
       "stage_config": {
         "pool": "gfl2",
         "difficulty": "normal",
-        "questions": 6,
+        "questions": 5,
         "options": 4,
-        "time_per_q": 18,
+        "time_per_q": 25,
+        "lives": 3,
         "max_replays": 3,
-        "show_hints": false,
-        "twist_label": "Nhiễu Bão Phóng Xạ · 6 Câu GFL2 · 18s",
+        "show_hints": true,
+        "voice_source": "gacha_greeting",
+        "twist_label": "Nhiễu Bão Phóng Xạ · 5 Câu GFL2 · 25s · 3 Mạng",
         "easy_assist": {
-          "time_per_q": 28,
+          "time_per_q": 35,
           "max_replays": 99,
           "show_hints": true,
           "note": "Chế độ Cốt Truyện: +10s mỗi câu, hiện gợi ý lớp súng và nghe lại không giới hạn."
@@ -192,14 +194,16 @@
       "stage_config": {
         "pool": "all",
         "difficulty": "normal",
-        "questions": 8,
+        "questions": 6,
         "options": 4,
-        "time_per_q": 15,
+        "time_per_q": 22,
+        "lives": 3,
         "same_category_decoys": true,
         "show_hints": false,
-        "twist_label": "Quét X-Ray · 8 Khẩu · Đáp Án Nhiễu Cùng Loại · 15s",
+        "valid_silhouettes_only": true,
+        "twist_label": "Quét X-Ray · 6 Khẩu Bóng Chuẩn · Đáp Án Nhiễu Cùng Loại · 22s",
         "easy_assist": {
-          "time_per_q": 25,
+          "time_per_q": 32,
           "same_category_decoys": false,
           "show_hints": true,
           "note": "Chế độ Cốt Truyện: +10s mỗi câu, hiện gợi ý Vũ trụ & Chủng loại súng."
@@ -370,15 +374,18 @@
       "lead_characters": ["Leva (UMP45)"],
       "unlock_modifier_for": "robco_hack",
       "stage_config": {
-        "stages": ["advanced", "expert"],
-        "time_limit": 120,
+        "stages": ["advanced"],
+        "word_length": 6,
+        "attempts": 5,
+        "time_limit": 150,
         "int_assist": false,
-        "twist_label": "2 Lớp Khóa (Advanced ➔ Expert) · 120s",
+        "twist_label": "1 Lớp Khóa (Advanced 6 Ký Tự) · 5 Lượt · 150s",
         "easy_assist": {
-          "time_limit": 180,
+          "attempts": 7,
+          "time_limit": 210,
           "extra_attempts": 2,
           "int_assist": true,
-          "note": "Chế độ Cốt Truyện: 180 giây, +2 lượt đoán và Leva tô sáng sẵn ngoặc rác."
+          "note": "Chế độ Cốt Truyện: 210 giây, 7 lượt đoán và Leva tô sáng sẵn ngoặc rác."
         }
       },
       "intro_scenes": [
@@ -647,13 +654,13 @@
       "unlock_modifier_for": "elmo_2048",
       "stage_config": {
         "mode": "locked_crate",
-        "target_tile": 512,
+        "target_tile": 256,
         "locked_crates": 1,
-        "twist_label": "Mục Tiêu 512 · 1 Ô 🔒 Hòm Đạn Kẹt Trục",
+        "twist_label": "Mục Tiêu 256 · 1 Ô 🔒 Hòm Đạn Kẹt Trục",
         "easy_assist": {
-          "target_tile": 256,
+          "target_tile": 128,
           "locked_crates": 0,
-          "note": "Chế độ Cốt Truyện: Hạ mục tiêu xuống 256 và Balthilde đập nát ô Hòm Đạn kẹt."
+          "note": "Chế độ Cốt Truyện: Hạ mục tiêu xuống 128 và Balthilde đập nát ô Hòm Đạn kẹt."
         }
       },
       "intro_scenes": [
