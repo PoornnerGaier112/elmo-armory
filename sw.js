@@ -1,17 +1,17 @@
 /* ============================================================================
- * ELMO ARMORY V4.0b — LIGHTWEIGHT OFFLINE PWA SERVICE WORKER (sw.js)
- * - Cache-First: CSS, Fonts (.woff/.woff2), Icons, lightweight images & lazy-loaded elmo_arcade.js
- *   (KHÔNG precache assets/chibi_anim/, assets/bgm/arcade/ hay assets/voices/skills/ lúc tải trang đầu)
- * - Network-First: index.html, assets/data/*.js (trừ elmo_arcade.js), and Story/LN JSON/JS files
- *   (always fetches latest updates when online; gracefully falls back to cache offline)
+ * ELMO ARMORY V4.1 — LIGHTWEIGHT OFFLINE PWA SERVICE WORKER (sw.js)
+ * - Cache-First: CSS, Fonts (.woff/.woff2), lightweight UI icons & lazy-loaded elmo_arcade.js
+ *   (KHÔNG precache assets/bgm/arcade/, assets/voices/skills/, assets/chibi_anim/,
+ *    assets/arcade/vn_bg/ hay assets/arcade/vn_sprites/ để giữ tải trang đầu siêu nhẹ trên iOS)
+ * - Network-First: index.html, assets/data/*.js|json (trừ elmo_arcade.js), và Story/LN JSON/JS
  * ============================================================================ */
-const CACHE_VER = "v4.0b";
+const CACHE_VER = "v4.1";
 const CACHE_NAME = `elmo-armory-${CACHE_VER}`;
 
 const PRECACHE_URLS = [
     "./",
     "./manifest.json",
-    "./assets/css/elmo_main.css?v=4.0b",
+    "./assets/css/elmo_main.css",
     "./assets/fonts/Monofonto.woff",
     "./assets/fonts/Overseer.woff",
     "./assets/logo_elmo.png",
@@ -34,21 +34,32 @@ self.addEventListener("activate", (event) => {
     );
 });
 
+function isHeavySkipPath(p) {
+    return (
+        p.includes("/assets/bgm/arcade/") ||
+        p.includes("/assets/voices/skills/") ||
+        p.includes("/assets/chibi_anim/")
+    );
+}
+
 function isCacheFirstRequest(urlObj) {
     const p = urlObj.pathname.toLowerCase();
-    // Fonts, Icons & lightweight images (CSS + elmo_arcade.js chuyển sang Network-First từ V4.0b)
-    if (/\.(?:woff2?|webp|png|jpe?g|gif|svg|ico)$/.test(p)) return true;
+    if (isHeavySkipPath(p)) return false;
+    // Lazy-loaded Phòng Huấn Luyện Elmo (elmo_arcade.js) luôn Cache-First
+    if (/\/assets\/data\/elmo_arcade\.js$/.test(p)) return true;
+    // CSS, Fonts, Icons & lightweight images (bao gồm vn_bg / vn_sprites chỉ cache on-demand khi user mở Tab 4)
+    if (/\.(?:css|woff2?|webp|png|jpe?g|gif|svg|ico)$/.test(p)) return true;
     return false;
 }
 
 function isNetworkFirstRequest(req, urlObj) {
     if (req.mode === "navigate") return true;
     const p = urlObj.pathname.toLowerCase();
+    if (/\/assets\/data\/elmo_arcade\.js$/.test(p)) return false;
     if (
         p.endsWith(".html") ||
-        p.endsWith(".css") ||
         p.endsWith("/") ||
-        /\/assets\/data\/[^/]+\.js$/.test(p) ||
+        /\/assets\/data\/[^/]+\.(?:js|json)$/.test(p) ||
         /\/assets\/(?:ln|story)\/[^/]+\.(?:json|js)$/.test(p)
     ) {
         return true;

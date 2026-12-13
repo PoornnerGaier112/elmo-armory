@@ -7287,24 +7287,72 @@
     }
     window.__elmoOpenOathHall = openOathHallModal;
 
-    // === V4.0: LAZY-LOADER PHÒNG HUẤN LUYỆN TRONG TAB 4 TRẠM ELMO (assets/data/elmo_arcade.js) ===
+    // === V4.1: LAZY-LOADER PHÒNG HUẤN LUYỆN & CHIẾN DỊCH TRONG TAB 4 TRẠM ELMO ===
     let arcadeLoadPromise = null;
+    let arcadeCampaignPromise = null;
+
+    function loadArcadeCampaignFallbackScript() {
+        return new Promise((resolve) => {
+            if (window.__ELMO_ARCADE_CAMPAIGN && Array.isArray(window.__ELMO_ARCADE_CAMPAIGN.chapters)) {
+                resolve(window.__ELMO_ARCADE_CAMPAIGN);
+                return;
+            }
+            const sc = document.createElement("script");
+            sc.src = "assets/data/arcade_campaign_fallback.js?v=4.1";
+            sc.async = true;
+            sc.onload = () => resolve(window.__ELMO_ARCADE_CAMPAIGN || null);
+            sc.onerror = () => resolve(null);
+            document.head.appendChild(sc);
+        });
+    }
+
+    function ensureArcadeCampaignLoaded() {
+        if (window.__ELMO_ARCADE_CAMPAIGN && Array.isArray(window.__ELMO_ARCADE_CAMPAIGN.chapters)) {
+            return Promise.resolve(window.__ELMO_ARCADE_CAMPAIGN);
+        }
+        if (arcadeCampaignPromise) return arcadeCampaignPromise;
+        if (location.protocol === "file:") {
+            arcadeCampaignPromise = loadArcadeCampaignFallbackScript();
+            return arcadeCampaignPromise;
+        }
+        arcadeCampaignPromise = fetch("assets/data/arcade_campaign.json?v=4.1")
+            .then((resp) => {
+                if (!resp.ok) throw new Error("HTTP " + resp.status);
+                return resp.json();
+            })
+            .then((data) => {
+                if (data && Array.isArray(data.chapters)) {
+                    window.__ELMO_ARCADE_CAMPAIGN = data;
+                    return data;
+                }
+                return loadArcadeCampaignFallbackScript();
+            })
+            .catch(() => loadArcadeCampaignFallbackScript());
+        return arcadeCampaignPromise;
+    }
+    window.__elmoEnsureArcadeCampaignLoaded = ensureArcadeCampaignLoaded;
+
     function mountArcadeIntoHub(defaultMode = "") {
         if (!arcadeStageHostEl) return;
         if (typeof window.__elmoMountArcade === "function") {
-            window.__elmoMountArcade(arcadeStageHostEl, defaultMode || undefined);
+            ensureArcadeCampaignLoaded().finally(() => {
+                if (activeMainTab === "hub" && activeHubSub === "arcade" && typeof window.__elmoMountArcade === "function") {
+                    window.__elmoMountArcade(arcadeStageHostEl, defaultMode || undefined);
+                }
+            });
             return;
         }
         if (!arcadeLoadPromise) {
-            arcadeStageHostEl.innerHTML = `<div class="hub-loading-box">Đang nạp mô-đun Phòng Huấn Luyện MBV Elmo (Lazy-Loaded)...</div>`;
-            arcadeLoadPromise = new Promise((resolve, reject) => {
+            arcadeStageHostEl.innerHTML = `<div class="hub-loading-box">//// ĐANG NẠP TACTICAL ARCADE &amp; CHIẾN DỊCH 6 CHƯƠNG (LAZY-LOAD V4.1)...</div>`;
+            const scriptP = new Promise((resolve, reject) => {
                 const sc = document.createElement("script");
-                sc.src = "assets/data/elmo_arcade.js?v=4.0b";
+                sc.src = "assets/data/elmo_arcade.js?v=4.1";
                 sc.async = true;
                 sc.onload = () => resolve(true);
                 sc.onerror = () => reject(new Error("Không thể tải assets/data/elmo_arcade.js"));
                 document.head.appendChild(sc);
             });
+            arcadeLoadPromise = Promise.all([scriptP, ensureArcadeCampaignLoaded()]);
         }
         arcadeLoadPromise.then(() => {
             if (activeMainTab === "hub" && activeHubSub === "arcade" && typeof window.__elmoMountArcade === "function") {
@@ -7324,6 +7372,21 @@
     window.__elmoLaunchArcade = openArcadeLazy;
     window.__elmoGetOwnedDollIds = function () {
         return Object.keys(state.ownedDolls || {}).filter((k) => Number(state.ownedDolls[k] || 0) > 0);
+    };
+    window.__elmoIsTgmEnabled = function () {
+        try {
+            return document.body.classList.contains("elmo-tgm-on") || localStorage.getItem("elmo_ln_tgm_v1") === "1";
+        } catch (_) {
+            return document.body.classList.contains("elmo-tgm-on");
+        }
+    };
+    window.__elmoGetCommanderName = function () {
+        try {
+            const v = (cmdCardNameInputEl && cmdCardNameInputEl.value) || localStorage.getItem("elmo_commander_name_v1") || "";
+            return String(v).trim() || "Chỉ Huy MBV Elmo";
+        } catch (_) {
+            return "Chỉ Huy MBV Elmo";
+        }
     };
 
     // === SUB-TAB 4: SỔ SƯU TẦM (CHUNKED RENDERING CHỐNG OOM MOBILE: 18 MOBILE / 30 DESKTOP) ===
