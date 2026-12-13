@@ -129,9 +129,9 @@
         },
         "2048": {
             num: "05", label: "Elmo 2048", tag: "CARGO", chapterId: "ch05", chapterCode: "CH.05",
-            accent: "#f97316", accentInk: "#0b0e14", bgKey: "bg_armory", iconKey: "game_2048",
-            leadDollId: "gfl2_klukai", leadFull: "assets/tdolls/gfl2_klukai_full.webp",
-            desc: "Hợp nhất vật phẩm khí tài Elmo qua mốc 256 đến Nhẫn Thệ Ước 2048 — né hòm đạn kẹt trục.",
+            accent: "#f97316", accentInk: "#0b0e14", bgKey: "bg_cargo", iconKey: "game_2048",
+            leadDollId: "doll_balthilde", leadFull: "assets/tdolls/doll_balthilde_full.webp",
+            desc: "Hợp nhất vật phẩm khí tài Elmo né hòm đạn kẹt trục.",
             achKey: "elmo_2048",
         },
         cafe: {
@@ -687,6 +687,19 @@
         .arc41-hatch { font-family: var(--a-mono); font-size: 11px; font-weight: 800; color: rgba(248,250,252,0.78); letter-spacing: 0.06em; margin-right: 18px; white-space: nowrap; }
 
         .arc41-playmode-bar { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 8px; padding-right: 14px; }
+        .arc41-campaign-only-bar {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            min-height: 38px; padding: 6px 14px; margin-right: 14px;
+            background: var(--a-ivory); color: #0b0e14;
+            border: 2px solid var(--a-accent); box-shadow: 4px 4px 0 #000;
+            font-family: var(--a-disp); font-style: italic; font-size: 14px; font-weight: 900;
+            letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.15;
+            clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+        }
+        .arc41-campaign-only-bar .arc41-camp-prog {
+            font-family: var(--a-mono); font-style: normal; font-size: 11.5px; font-weight: 900;
+            padding: 2px 8px; background: #0b0e14; color: var(--a-accent);
+        }
         .arc41-pm-btn {
             min-height: 38px; padding: 6px 12px; background: #141925; color: #cbd5e1;
             border: 2px solid rgba(248,250,252,0.35); box-shadow: 4px 4px 0 #000;
@@ -774,26 +787,76 @@
         .arc41-cta-sec:hover:not(.locked), .arc41-cta-sec.open { background: var(--a-accent); color: #0b0e14; border-color: #f8fafc; }
         .arc41-cta-sec.locked { border-color: #64748b; color: #94a3b8; opacity: 0.72; }
 
-        /* Right Panel: 100% UNOBSTRUCTED T-Doll Art + Single Compact Bottom Dock ONLY! */
+        /* Right Panel: 100% UNOBSTRUCTED Champion / Briefing Art + Compact Bottom Dock */
         .arc41-hub-right {
             position: relative; z-index: 10; padding: 10px 16px 12px 10px;
             display: flex; flex-direction: column; justify-content: flex-end;
             overflow: hidden; min-height: 410px;
         }
         .arc41-hub-doll-art {
-            position: absolute; left: 50%; top: 2%; transform: translateX(-46%);
-            height: 92%; width: auto; max-width: 96%;
+            position: absolute; left: 50%; top: 2%; transform: translateX(-48%);
+            height: 90%; width: auto; max-width: 94%;
             object-fit: contain; object-position: top center;
             pointer-events: none; z-index: 2; opacity: 0.98;
             filter: drop-shadow(-3px 0 0 rgba(248,250,252,0.85)) drop-shadow(6px 6px 0 #0b0e14);
         }
+        .arc41-hub-doll-art.is-commander {
+            top: 1.5%; height: 92%; max-width: 92%; transform: translateX(-50%);
+            filter: drop-shadow(0 0 16px rgba(250,204,21,0.52)) drop-shadow(-2px 0 0 rgba(254,240,138,0.88)) drop-shadow(6px 6px 0 #0b0e14);
+        }
         .arc41-hub-bottom-dock {
             position: relative; z-index: 6;
-            background: rgba(11, 14, 20, 0.92);
+            background: rgba(11, 14, 20, 0.93);
             border: 2px solid #f8fafc; border-left: 5px solid var(--a-accent); box-shadow: 5px 5px 0 #000;
             padding: 8px 11px; display: flex; flex-direction: column; gap: 6px;
         }
-        .arc41-hub-brief-line { font-family: var(--a-body); font-size: 12px; color: #e2e8f0; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .arc41-hub-bottom-dock.is-commander-champ {
+            border-color: #facc15; border-left: 5px solid #facc15;
+            background: linear-gradient(135deg, rgba(17, 23, 38, 0.96), rgba(45, 31, 9, 0.92));
+            box-shadow: 0 0 18px rgba(250, 204, 21, 0.25), 5px 5px 0 #000;
+        }
+        .arc41-champ-head, .arc41-brief-head {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+        }
+        .arc41-champ-pill {
+            display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px;
+            background: linear-gradient(135deg, #facc15, #f59e0b); color: #0b0e14;
+            border: 1.5px solid #fffbeb; box-shadow: 2px 2px 0 #000;
+            font-family: var(--a-disp); font-style: italic; font-size: 12.5px; font-weight: 900;
+            letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;
+        }
+        .arc41-champ-pill.cmd {
+            background: linear-gradient(135deg, #fef08a, #f59e0b);
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.55), 2px 2px 0 #000;
+        }
+        .arc41-my-rank-pill {
+            padding: 2px 8px; background: #141b29; color: #e2e8f0;
+            border: 1px solid rgba(248, 250, 252, 0.35);
+            font-family: var(--a-mono); font-size: 10.5px; font-weight: 800;
+        }
+        .arc41-my-rank-pill.cmd {
+            background: rgba(250, 204, 21, 0.18); border-color: #facc15; color: #fde047;
+        }
+        .arc41-brief-host {
+            display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px;
+            background: var(--a-accent); color: #0b0e14; border: 1.5px solid #f8fafc; box-shadow: 2px 2px 0 #000;
+            font-family: var(--a-disp); font-style: italic; font-size: 12.5px; font-weight: 900;
+            letter-spacing: 0.04em; text-transform: uppercase;
+        }
+        .arc41-brief-status {
+            padding: 2px 9px; background: #141b29; color: #fde047;
+            border: 1.5px solid var(--a-accent);
+            font-family: var(--a-mono); font-size: 11px; font-weight: 900;
+        }
+        .arc41-brief-status.cleared {
+            background: #14532d; border-color: #4ade80; color: #bbf7d0;
+        }
+        .arc41-hub-taunt-line {
+            font-family: var(--a-body); font-size: 12.5px; color: #f1f5f9; line-height: 1.4;
+            font-style: italic;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .arc41-hub-brief-line { font-family: var(--a-body); font-size: 12px; color: #e2e8f0; line-height: 1.38; }
         .arc41-hub-dock-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; }
         .arc41-hub-stat-tags { display: flex; flex-wrap: wrap; gap: 6px; }
         .arc41-stag {
@@ -1021,10 +1084,15 @@
         .arc41-timer-fill.low  { background: #ef4444; }
         .arc41-opt-grid { width: min(760px, 100%); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
         .arc41-opt-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .arc41-opt-btn { min-height: 48px; padding: 8px 14px; background: #101520; color: #f8fafc; border: 2px solid #f8fafc; box-shadow: 4px 4px 0 #000; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); display: flex; align-items: center; gap: 9px; font-family: var(--a-ui); font-size: 13.5px; font-weight: 800; text-align: left; cursor: pointer; touch-action: manipulation; }
+        /* 02 & 01 High-contrast answer options */
+        .arc41-opt-btn { min-height: 48px; padding: 8px 14px; background: #101520; color: #f8fafc; border: 2px solid #f8fafc; box-shadow: 4px 4px 0 #000; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); display: flex; align-items: center; gap: 9px; font-family: var(--a-ui); font-size: 13.5px; font-weight: 800; line-height: 1.25; text-align: left; cursor: pointer; touch-action: manipulation; }
+        .arc41-opt-btn .arc41-opt-txt { color: #f8fafc; flex: 1; min-width: 0; word-break: break-word; }
         .arc41-opt-btn:hover:not(:disabled) { background: var(--a-accent); color: #0b0e14; transform: translate(-2px, -2px); }
+        .arc41-opt-btn:hover:not(:disabled) .arc41-opt-txt { color: #0b0e14; }
         .arc41-opt-btn.correct { background: #16a34a; color: #fff; border-color: #bbf7d0; }
+        .arc41-opt-btn.correct .arc41-opt-txt { color: #fff; }
         .arc41-opt-btn.wrong   { background: #dc2626; color: #fff; border-color: #fecaca; }
+        .arc41-opt-btn.wrong .arc41-opt-txt { color: #fff; }
         .arc41-opt-btn.elim    { opacity: 0.24; text-decoration: line-through; pointer-events: none; }
         .arc41-opt-idx { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; background: var(--a-accent); color: #0b0e14; font-family: var(--a-mono); font-weight: 900; font-size: 12px; flex-shrink: 0; }
         .arc41-opt-btn:hover:not(:disabled) .arc41-opt-idx { background: #0b0e14; color: var(--a-accent); }
@@ -1093,8 +1161,10 @@
         .arc41-2048-stage { position: relative; flex: 1; padding: 8px 14px 10px; background-size: cover; background-position: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
         .arc41-2048-stage::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: rgba(9,12,18,0.74); }
         .arc41-2048-stage > * { position: relative; z-index: 2; }
-        .arc41-2048-ladder { width: min(390px, calc(100dvh - 290px), 92vw); display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 5px 9px; background: rgba(11,14,20,0.94); border: 2px solid #f97316; box-shadow: 4px 4px 0 #000; font-family: var(--a-mono); font-size: 10.5px; font-weight: 800; }
-        .arc41-2048-step { padding: 1px 5px; color: #64748b; border: 1px solid #334155; }
+        .arc41-2048-ladder { width: min(390px, calc(100dvh - 290px), 92vw); display: flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 10px; background: rgba(11,14,20,0.94); border: 2px solid #f97316; box-shadow: 4px 4px 0 #000; font-family: var(--a-mono); font-size: 11px; font-weight: 800; }
+        .arc41-2048-sep { color: #475569; font-weight: 700; }
+        .arc41-2048-step { padding: 1px 7px; color: #94a3b8; border: 1px solid #334155; }
+        .arc41-2048-step.goal { color: #fde047; border-color: #facc15; background: rgba(250,204,21,0.14); }
         .arc41-2048-step.done { background: #f97316; color: #0b0e14; border-color: #f8fafc; }
         .arc41-2048-board { width: min(390px, calc(100dvh - 290px), 92vw); aspect-ratio: 1 / 1; padding: 8px; background: linear-gradient(145deg, #222938, #111620); border: 3px solid #94a3b8; box-shadow: 0 6px 0 #070a10, 6px 10px 0 #000, inset 0 2px 10px rgba(0,0,0,0.75); display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: 7px; touch-action: none; }
         .arc41-2048-board.hammer-mode { border-color: #ef4444; box-shadow: 0 0 20px rgba(239,68,68,0.75), 6px 10px 0 #000; }
@@ -1225,11 +1295,12 @@
             .arc41-hub { grid-template-columns: 1fr; }
             .arc41-hub-wedge { background: linear-gradient(180deg, rgba(11,14,20,0.92) 0%, rgba(11,14,20,0.82) 100%); }
             .arc41-hub-accent-stripe { display: none; }
-            .arc41-hub-right { min-height: 280px; padding: 12px; }
-            .arc41-hub-doll-art { height: 96%; left: 50%; transform: translateX(-50%); opacity: 0.92; }
+            .arc41-hub-right { min-height: 310px; padding: 12px; }
+            .arc41-hub-doll-art, .arc41-hub-doll-art.is-commander { height: 92%; top: 2%; left: 50%; transform: translateX(-50%); opacity: 0.96; }
             .arc41-crt-shell { grid-template-columns: 1fr; }
             .arc41-crt-side { border-left: none; border-top: 2px solid rgba(34,197,94,0.45); padding-left: 0; padding-top: 10px; }
             .arc41-ch-poster { margin-right: 0; }
+            .arc41-campaign-only-bar { margin-right: 0; }
             .arc41-game-list, .arc41-playmode-bar, .arc41-ch-strip, .arc41-hub-kicker-row { padding-right: 0; }
             .arc41-hatch { margin-right: 0; }
         }
@@ -1657,11 +1728,17 @@
     function getDollVoiceUrl(d, preferLocal = true) {
         if (!d) return "";
         const vq = d.id ? VOICE_QUIZ_MANIFEST[d.id] : null;
-        if (vq && vq.voice_url) return vq.voice_url;
-        const cands = [d.greeting_voice_url, d.voice_url];
+        const cands = [
+            vq && vq.url,
+            vq && vq.voice_url,
+            vq && vq.alt,
+            d.greeting_voice_url,
+            d.voice_url,
+        ];
         if (preferLocal) {
             for (let i = 0; i < cands.length; i += 1) {
-                if (isLocalAsset(cands[i])) return cands[i];
+                const u = String(cands[i] || "").trim();
+                if (u && isLocalAsset(u) && !/assets\/voices\/skills\//i.test(u)) return u;
             }
         }
         for (let i = 0; i < cands.length; i += 1) {
@@ -1669,6 +1746,39 @@
             if (u && !/assets\/voices\/skills\//i.test(u)) return u;
         }
         return "";
+    }
+    function getWeaponDisplayName(w) {
+        if (!w) return "Vũ khí không xác định";
+        const raw = String(w.display_title || w.weapon_search_name || w.raw_heading || w.name || "").trim();
+        return raw || `Vũ khí #${w.id || "?"}`;
+    }
+    function isDollGfl2(d) {
+        if (!d) return false;
+        const u = String(d.universe || "").trim().toLowerCase();
+        const gv = String(d.game_version || "").trim().toUpperCase();
+        return u === "gfl2" || gv === "GFL2" || Boolean(d.elmo);
+    }
+    function isDollGfl1(d) {
+        if (!d) return false;
+        const u = String(d.universe || "").trim().toLowerCase();
+        const gv = String(d.game_version || "").trim().toUpperCase();
+        return u === "gfl1" || gv === "GFL1";
+    }
+    function getOwnedDollIdSet() {
+        const ids = typeof window.__elmoGetOwnedDollIds === "function" ? window.__elmoGetOwnedDollIds() : [];
+        return new Set(Array.isArray(ids) ? ids : []);
+    }
+    function getOwnedWeaponIdSet() {
+        if (typeof window.__elmoGetOwnedWeaponIds === "function") {
+            const ids = window.__elmoGetOwnedWeaponIds();
+            return new Set((Array.isArray(ids) ? ids : []).map((x) => Number(x)).filter(Boolean));
+        }
+        const map = window.__elmoOwnedWeaponIds || {};
+        const out = new Set();
+        Object.keys(map).forEach((k) => {
+            if (Number(map[k] || 0) > 0) out.add(Number(k));
+        });
+        return out;
     }
     function getDollGameTag(d) {
         if (!d) return "GFL2";
@@ -2140,6 +2250,16 @@
         try { localStorage.setItem(DAILY_KEY, JSON.stringify(ds)); } catch (_) {}
     }
 
+    const ALL_CHAPTER_IDS = ["ch01", "ch02", "ch03", "ch04", "ch05", "ch06"];
+    function getCampaignClearedCount(cs = campaignState) {
+        const clr = (cs && cs.cleared && typeof cs.cleared === "object") ? cs.cleared : {};
+        return ALL_CHAPTER_IDS.filter((id) => Boolean(clr[id])).length;
+    }
+    function isCampaignCompleted(cs = campaignState) {
+        const clr = (cs && cs.cleared && typeof cs.cleared === "object") ? cs.cleared : {};
+        return ALL_CHAPTER_IDS.every((id) => Boolean(clr[id]));
+    }
+
     function loadCampaignState() {
         const def = { cleared: {}, fails: {}, epilogueSeen: false, crownUnlocked: false };
         try {
@@ -2147,11 +2267,13 @@
             if (!raw) return def;
             const p = JSON.parse(raw);
             if (!p || typeof p !== "object") return def;
+            const cleared = (p.cleared && typeof p.cleared === "object") ? p.cleared : {};
+            const all6 = isCampaignCompleted({ cleared });
             return {
-                cleared: (p.cleared && typeof p.cleared === "object") ? p.cleared : {},
+                cleared,
                 fails: (p.fails && typeof p.fails === "object") ? p.fails : {},
                 epilogueSeen: Boolean(p.epilogueSeen),
-                crownUnlocked: Boolean(p.crownUnlocked || (p.cleared && p.cleared.ch06)),
+                crownUnlocked: all6,
             };
         } catch (_) { return def; }
     }
@@ -2192,7 +2314,7 @@
         campaignState = loadCampaignState();
         lbHistory = loadLbHistory();
         return {
-            v: "4.1b",
+            v: "4.1d",
             daily: dailyState,
             campaign: campaignState,
             lbHist: lbHistory,
@@ -2206,11 +2328,12 @@
             saveDailyState(dailyState);
         }
         if (obj.campaign && typeof obj.campaign === "object") {
+            const cleared = (obj.campaign.cleared && typeof obj.campaign.cleared === "object") ? obj.campaign.cleared : {};
             campaignState = {
-                cleared: (obj.campaign.cleared && typeof obj.campaign.cleared === "object") ? obj.campaign.cleared : {},
+                cleared,
                 fails: (obj.campaign.fails && typeof obj.campaign.fails === "object") ? obj.campaign.fails : {},
                 epilogueSeen: Boolean(obj.campaign.epilogueSeen),
-                crownUnlocked: Boolean(obj.campaign.crownUnlocked || (obj.campaign.cleared && obj.campaign.cleared.ch06)),
+                crownUnlocked: isCampaignCompleted({ cleared }),
             };
             saveCampaignState(campaignState);
         }
@@ -2255,10 +2378,10 @@
         return Boolean(campaignState.cleared[`ch0${chNum - 1}`]);
     }
 
-    // V4.1b RULE: Lock BOTH Freeplay tab & Modifier until ALL 6 Campaign chapters cleared (unlocked instantly with TGM!)
+    // V4.1d RULE: Freeplay & Modifier require ALL 6/6 Campaign chapters cleared (TGM only grants temporary tab access without faking 6/6 or Crown!)
     function isFreeplayUnlocked() {
         if (isTgmOn()) return true;
-        return Boolean(campaignState.crownUnlocked || (campaignState.cleared && campaignState.cleared.ch06));
+        return isCampaignCompleted(campaignState);
     }
     function isModifierUnlocked() {
         return isFreeplayUnlocked();
@@ -2411,6 +2534,160 @@
         cafe:       [3600, 2850, 2250, 1750, 1350, 980, 720, 500, 320],
     };
 
+    // =========================================================================
+    // V4.1d SÂN KHẤU QUÁN QUÂN TOP #1 (CHAMPION_TAUNTS) & THẺ ĐIỀU PHỐI CHIẾN DỊCH
+    // =========================================================================
+    const CAMPAIGN_BRIEFINGS = {
+        ch01: {
+            dollId: "gfl2_groza",
+            name: "Groza",
+            full: "assets/tdolls/gfl2_groza_full.webp",
+            quote: "Bão phóng xạ vừa đánh cháy bảng mã vô tuyến rồi, Chỉ huy. Đeo tai nghe lên và xác nhận đúng chất giọng từng đồng đội trước khi cửa khoang khóa cứng!",
+        },
+        ch02: {
+            dollId: "gfl2_makiatto",
+            name: "Makiatto",
+            full: "assets/tdolls/gfl2_makiatto_full.webp",
+            quote: "Đồ ngốc, còn đứng ngây ra đó làm gì?! Con nhỏ Soppo sắp hàn cưa máy lên khẩu WA2000 của tôi rồi—nhìn màn X-Ray đọc đúng tên từng khẩu mau lên!",
+        },
+        ch03: {
+            dollId: "gfl2_leva",
+            name: "Leva (UMP45)",
+            full: "assets/tdolls/gfl2_leva_full.webp",
+            quote: "Siêu máy chủ tàu Elmo bị hệ điều hành đồ đá 2077 chiếm quyền rồi kìa~ Mời Chỉ huy vào gõ bàn phím bẻ khóa đi, chậm tay là tính phí 404 đấy nhé♪",
+        },
+        ch04: {
+            dollId: "gfl2_mechty",
+            name: "Mechty (G11)",
+            full: "assets/tdolls/gfl2_mechty_full.webp",
+            quote: "Ư... Chỉ huyyy... khóa thẻ phòng bị điên làm em quẹt nhầm cửa phòng tắm Klukai mất rồi... Ghép nhanh bảng thẻ Chibi giùm em đi, em buồn ngủ sắp xỉu rồi...",
+        },
+        ch05: {
+            dollId: "doll_balthilde",
+            name: "Balthilde",
+            full: "assets/tdolls/doll_balthilde_full.webp",
+            quote: "Hahaha! Trục băng chuyền kho hàng đang kẹt cứng với đống hòm đạn rồi Chỉ huy! Vào điều khiển cần gạt ghép gọn khối kiện hàng mở đường xuống tầng đi nào!",
+        },
+        ch06: {
+            dollId: "gfl2_springfield",
+            name: "Springfield",
+            full: "assets/tdolls/gfl2_springfield_full.webp",
+            quote: "Ara ara~ Cả tàu vừa có điện lại nên kéo xuống Café Zucchero đông nghịt rồi nè~ Cho chị mượn đôi tay khéo léo của ngài phụ quầy một ca ngắn nhé♪",
+        },
+    };
+
+    const CHAMPION_TAUNTS = {
+        __commander__:      "Ngôi vương Tàu Elmo vẫn nằm gọn trong tay tôi. Cả tàu cứ tự nhiên lên mà khiêu chiến!",
+        gfl2_groza:         "Tập trung hết tốc lực là ghi tên ngay lên bảng vàng! Ngài theo kịp không nào, Chỉ huy?",
+        gfl2_ots14s:        "Dù ở bản thể nào, vị trí dẫn đầu trên chiến xa Elmo vẫn thuộc về tôi. Chỉ huy sẵn sàng thử sức chưa?",
+        gfl2_makiatto:      "Hừ, hạng nhất là chuyện hiển nhiên! Đừng có nhìn bảng điểm như đồ ngốc nữa, vào mà vượt tôi đi!",
+        gfl2_leva:          "Muốn cướp ghế số một của Đội 404 à? Cố lên nhé Chỉ huy~ Nhớ chuẩn bị sẵn Caps đóng học phí đấy♪",
+        doll_lenna:         "Cả nhà Elmo nhìn xem ai đang ngồi hạng nhất nè :3 Chỉ huy vượt được em là em thưởng hẳn nụ cười đặc biệt luôn~",
+        gfl2_mechty:        "Ngáp... Bấm đại vài ván đã lên Top 1 rồi... Chỉ huy đừng phá kỷ lục nha, em lười cày lại lắm...",
+        gfl2_klukai:        "Đỉnh bảng chỉ dành cho kẻ hoàn hảo nhất. Tôi là cái tên duy nhất anh cần thấy ở vị trí này.",
+        gfl2_springfield:   "Ara ara~ Nếu Chỉ huy vượt được kỷ lục này của chị, chị sẽ pha riêng một tách đặc biệt thưởng công nhé~",
+        gfl2_centaureissi:  "Tác phong chuẩn mực mang lại kết quả hoàn hảo, thưa Chủ nhân. Xin mời ngài dùng trà rồi thử phá kỷ lục này ạ.",
+        doll_soppo:         "Hí hí! Ghế số một thuộc về Soppo rồi! Anh mà thua là em độ thêm cưa máy vô bàn phím đó nha!",
+        doll_balthilde:     "Hahaha!! Cơ bắp, nụ cười rạng rỡ và hạng nhất toàn tàu Elmo! Chỉ huy đủ sức đẩy tôi xuống bục không nào?!",
+        doll_voymastina:    "Đứng đỉnh bảng là tiêu chuẩn tối thiểu của Biệt đội DEFY. Hãy chứng minh bản lĩnh của ngài đi, Chỉ huy.",
+        gfl2_alva:          "Mọi thao tác đã được tối ưu hóa tuyệt đối. Nếu muốn chiếm vị trí số một này, Chỉ huy sẽ phải dốc toàn lực đấy.",
+        gfl2_koleda:        "Chưa cần mở mắt tôi vẫn ngồi chễm chệ ở hạng nhất cơ đấy~ Nào Chỉ huy, làm tôi hứng thú thêm chút nữa xem~",
+        gfl1_m4a1:          "Tôi sẽ giữ vững vị trí dẫn đầu này bằng tất cả quyết tâm. Đừng nương tay khi thách đấu nhé, Chỉ huy.",
+        gfl2_asteria:       "Không một nhịp bấm thừa. Bảng điểm phản ánh sự chính xác tuyệt đối — đến lượt anh đấy, Chỉ huy.",
+        doll_faelynn:       "Homete! Homete! Faelynn giữ hạng nhất rồi nè! Chỉ huy xoa đầu khen em rồi vào thi tiếp nha!",
+        doll_florence:      "Zako~ Zako~ 💢 Mới có bấy nhiêu điểm mà Chỉ huy đã hụt hơi rồi sao? Thử vượt em xem nào~♡",
+        doll_sharkry:       "Ánh đèn sân khấu chỉ chiếu thẳng vào hạng nhất thôi nhé★ Chỉ huy có dám bước lên tranh spotlight với Sharkry không nào~?",
+        doll_colphne:       "Top 1 gọi tên Colphne nhé! Chỉ huy cố mà vượt em đi, lỡ mỏi tay em băng bó miễn phí cho nè~",
+        doll_krolik:        "Chậm chạp quá đấy! Kiếm của tôi chém xong cả bảng điểm rồi mà ngài vẫn còn đứng đó nhìn à?!",
+        doll_nemesis:       "Tinh tú chiếu rọi ngôi vị cao nhất... Màn sương tan biến... Chỉ huy hãy chứng tỏ định mệnh của mình đi.",
+        gfl2_vepley:        "Ta-da!! Ngôi sao Vepley chiếm trọn hạng nhất luôn nè☆ Máy quay đâu rồi, quay cảnh Chỉ huy vào khiêu chiến đi!!",
+        gfl2_sabrina:       "Nạp đủ tiệc bánh ngọt là phá đảo dễ ợt luôn Chỉ huy~ Ngài vượt được em thì em mời nửa cái bánh nhé!",
+        "speaker:persica":  "Uống cạn ly cà phê thứ tư là mắt tôi đọc bảng điểm rõ mồn một. Cố vượt tôi đi, không thì pha thêm cà phê mang sang đây.",
+        doll_tololo:        "Giữa bầu trời đầy sao, vị trí số một tỏa sáng rực rỡ nhất. Chỉ huy có muốn cùng tôi vươn tới đỉnh cao hơn không?",
+        doll_doro:          "Doro~ Doro~ (Ánh mắt hồng vô tri đang nhìn chằm chằm xuống bảng xếp hạng từ ngôi vị số 1...)",
+        doll_mayling:       "Woa!! Em vừa sửa máy xong bấm thử một ván đã lên Top 1 luôn!! Chỉ huy cho em nghỉ phép bù tăng ca đi mà!!",
+        gfl2_suomi:         "Bật Heavy Metal Phần Lan hết cỡ là tay bấm nhanh như điện! Hạng nhất này là minh chứng tinh thần chiến binh đấy!",
+        gfl2_vector:        "...Đừng nhìn tôi. Tôi chỉ bấm cho xong việc thôi, ai ngờ đứng hạng nhất... Ngài giỏi thì cướp lấy đi.",
+        gfl2_yoohee:        "Vũ điệu hoàn hảo thì dĩ nhiên phải đứng đầu bảng vàng rồi★ Chỉ huy bước lên sàn đấu cùng em nhé!",
+        gfl2_robella:       "Loa phát thanh chiến thuật thông báo: RO635 đang thống trị vị trí số một! Mời Chỉ huy tiến lên khiêu chiến!",
+        gfl2_qiongjiu:      "Kỷ luật, ngăn nắp và dứt khoát — đó là cách tôi giữ vững hạng nhất. Chỉ huy hãy thử phá kỷ lục này xem.",
+        gfl2_cheeta:        "Thiên tài Cheeta đứng đầu bảng là định luật vật lý rồi! Chỉ huy muốn vượt thiên tài thì cứ mơ đi nhé~!",
+        gfl2_papasha:       "Hehe, đứng hạng nhất thích quá đi! Chỉ huy cứ thoải mái khiêu chiến nhé, em không nhường đâu!",
+        gfl2_andoris:       "Giao thức cố thủ ngôi vương đang hoạt động ở mức 100%. Mời Chỉ huy kiểm tra lớp phòng thủ này nhé~",
+        gfl2_belka:         "Chị lớn ơi nhìn kìa, em lên Top 1 rồi nè!! Chỉ huy mau vào chơi đi cho không khí sôi động hơn nào!",
+        gfl2_cheyanne:      "Báo cáo Chỉ huy, mục tiêu hạng nhất đã bị khóa chặt từ cự ly 1000 mét. Xin mời ngài ra chiêu ạ.",
+        gfl2_mosin_nagant:  "Vinh quang trên bảng điểm này là nhờ sự chỉ dẫn của Chỉ huy đấy! Nhưng tôi sẽ không dễ dàng nhường ghế đâu!",
+        gfl2_lind:          "Nhoàm... Ăn thêm viên kẹo đường là giữ luôn Top 1 cả ngày. Muốn vượt tôi thì nhanh tay lên, tôi sắp hết đường rồi.",
+        gfl2_peri:          "Thương vụ hạng nhất chốt sổ gọn gàng! Chỉ huy muốn mua lại vị trí này thì ra giá bằng điểm số đi nhé♪",
+        gfl2_harpsy:        "Ế?! Em... em đứng hạng nhất thật hả?! Đ-đừng nhìn chằm chằm thế mà Chỉ huy, ngài vào phá kỷ lục nhanh lên đi...",
+        gfl2_basti:         "Darling~♡ Top 1 nằm gọn trong tay em rồi nè! Anh vượt được em thì em tặng anh một bất ngờ siêu ngọt nhé~",
+        gfl2_lewis:         "Binh đoàn đồ chơi toàn thắng chiếm trọn hạng nhất! Chỉ huy sẵn sàng đối đầu đội quân của em chưa nào?",
+        gfl2_jiangyu:       "Chị lớn mà thấy em đứng Top 1 chắc tự hào lắm đây! Chỉ huy vào so tài với em một ván thật bùng nổ đi!",
+        gfl2_ksenia:        "Nghe nói giữ hạng nhất được thưởng thêm phụ cấp đúng không Chỉ huy? Vậy em quyết bám ghế này tới cùng nhé!",
+        gfl2_welrod:        "Một quý cô thực thụ luôn dẫn đầu bằng phẩm giá. Xin mời Chỉ huy thể hiện bản lĩnh công bằng trên bảng điểm.",
+        gfl2_nagant:        "Hừm, mấy đứa trẻ bây giờ bấm chậm quá! Để tiền bối giữ tạm cái ghế số một này cho ngài học hỏi nhé, Chỉ huy!",
+        gfl2_cecilia:       "Ngồi vị trí số một cũng thật thanh bình làm sao~ Chỉ huy cứ thong thả thử sức nhé, tôi chờ ngài ở đỉnh bảng.",
+        doll_helen:         "Ngôi đầu này tôi sẽ giữ vững như cách tôi bảo vệ tàu Elmo. Nếu Chỉ huy vượt qua được, tôi sẽ rất tự hào đấy.",
+        doll_peritya:       "Meo... Giữ hạng nhất xong được nằm ôm mèo ngủ nướng chưa Chỉ huy? Đừng có đánh thức tôi dậy cày lại đấy...",
+        doll_faye:          "Chậc, rìu chưa kịp vung mà bảng điểm đã sạch bóng đối thủ rồi! Chỉ huy có gan bước lên đây không?!",
+        doll_lainie:        "Bóng ma 404 đã ghi tên lên đỉnh bảng rồi nhé Chỉ huy~ Ngài có đuổi kịp ảo ảnh của em không nào♪",
+    };
+
+    // 6 nhóm tính cách rõ nét cho mọi T-Doll khác chưa có thoại riêng (cấm câu trung tính vô hồn!)
+    const CHAMPION_ARCHETYPE_TAUNTS = {
+        serious: [
+            "Nhiệm vụ giữ vững ngôi đầu đã hoàn tất 100%. Chỉ huy muốn kiểm tra phản xạ thì mời bước lên tuyến đầu.",
+            "Không sai số, không do dự — đó là lý do tên tôi nằm ở dòng số một. Ngài sẵn sàng phá kỷ lục này chưa?",
+            "Hiệu suất tác chiến đạt ngưỡng tối ưu. Đừng chỉ đứng ngắm bảng điểm, hãy cho tôi thấy bản lĩnh Chỉ huy đi.",
+        ],
+        tsundere: [
+            "Hừ! Đứng hạng nhất là tại ngài bấm quá chậm thôi, chứ đừng tưởng tôi cố tình khoe với Chỉ huy nhé!",
+            "Đ-đừng có nhìn chằm chằm vào tên tôi trên Top 1 nữa đồ ngốc! Giỏi thì vào mà đẩy tôi xuống xem nào!",
+            "Không phải tôi đợi Chỉ huy tới thách đấu đâu nhé! Chỉ là... hạng nhất một mình hơi chán một tẹo thôi!",
+        ],
+        bubbly: [
+            "Yay!! Hạng nhất rực rỡ luôn nè Chỉ huy★ Nhanh nhanh vào thi đấu với em đi, vui lắm luôn á!!",
+            "Ta-da! Em vừa lập kỷ lục siêu đỉnh trên tàu Elmo luôn! Chỉ huy vượt được em là em đãi nước ngọt nha♪",
+            "Ái chà, tên em sáng nhất bảng vàng rồi nè! Chỉ huy đừng chịu thua nhé, cố lên cố lên☆",
+        ],
+        elegant: [
+            "Một chiến thắng tao nhã vừa đủ để giữ ngôi đầu bảng. Khi nào sẵn sàng, xin mời Chỉ huy thưởng trà rồi ứng chiến nhé~",
+            "Fufu~ Ngồi trên đỉnh bảng ngắm cả tàu nỗ lực cũng thú vị lắm. Chỉ huy có muốn cùng tôi nâng ly mừng kỷ lục không?",
+            "Phong thái điềm tĩnh luôn dẫn tới kết quả hoàn hảo. Tôi rất mong chờ màn bứt phá tiếp theo của ngài đấy, Chỉ huy~",
+        ],
+        fierce: [
+            "Ha! Cả cái máy Arcade này chẳng có đối thủ nào trụ nổi quá ba hiệp! Chỉ huy đủ bản lĩnh leo lên đây không?!",
+            "Ngôi vương chỉ dành cho kẻ mạnh nhất! Bật hết công suất rồi bước lên đây cướp ghế từ tay tôi đi!",
+            "Mới khởi động nhẹ tay đã đè bẹp cả bảng xếp hạng rồi! Đừng làm tôi thất vọng đấy, Chỉ huy!",
+        ],
+        lazy: [
+            "Ngáp... Sao bấm chơi cho đỡ buồn ngủ mà cũng leo lên Top 1 thế này... Chỉ huy đừng phá kỷ lục kẻo em phải chơi lại nha...",
+            "Thôi em giữ ghế số một tới trưa rồi đi ngủ tiếp nhé... Ngài muốn cướp thì cứ tự nhiên, em lười tranh lắm...",
+            "Ơ... hạng nhất rồi à? Vậy em được xin nghỉ sớm một tiếng không Chỉ huy? Zzz...",
+        ],
+    };
+
+    function getChampionTaunt(id) {
+        if (id && CHAMPION_TAUNTS[id]) return CHAMPION_TAUNTS[id];
+        const d = DOLL_BY_ID[id] || null;
+        let group = "serious";
+        if (d) {
+            const desc = `${d.official_desc_vi || ""} ${d.official_desc_en || ""} ${d.role_note || ""}`.toLowerCase();
+            const wc = String(d.wclass || "").toUpperCase();
+            if (/ngủ|lười|sleep|lazy|mệt/.test(desc)) group = "lazy";
+            else if (/kiêu|tsundere|vụng về|ngại|khó tính|proud/.test(desc)) group = "tsundere";
+            else if (/thần tượng|sôi nổi|nhiệt huyết|vui vẻ|idol|cheer|năng lượng|đáng yêu/.test(desc)) group = "bubbly";
+            else if (/thanh lịch|quý tộc|trà|điềm đạm|dịu dàng|elegant|maid|gentle/.test(desc)) group = "elegant";
+            else if (/cuồng|bạo|hỏa lực|phá hủy|chiến đấu|rìu|shotgun|heavy/.test(desc) || wc === "SG" || wc === "MG") group = "fierce";
+            else {
+                const keys = ["serious", "tsundere", "bubbly", "elegant", "fierce", "lazy"];
+                group = keys[stableHash(String(id || "elmo")) % keys.length];
+            }
+        }
+        const pool = CHAMPION_ARCHETYPE_TAUNTS[group] || CHAMPION_ARCHETYPE_TAUNTS.serious;
+        return pool[stableHash(`champ:${id || "elmo"}`) % pool.length];
+    }
+
     function computeLeaderboardData(modeKey, commitHistory = true) {
         const today = todayYMD();
         const rawOwned = typeof window.__elmoGetOwnedDollIds === "function" ? window.__elmoGetOwnedDollIds() : [];
@@ -2439,25 +2716,41 @@
             const hDay = stableHash(`v41b:${modeKey}:${item.id}:${today}`);
             let rawScore = baseVal;
             let displayVal = "";
+            let bestLabel = "";
+            let subLabel = "";
             if (modeKey === "voice" || modeKey === "silhouette") {
                 const jitter = ((hDay % 17) - 8) * 10;
                 rawScore = Math.max(200, baseVal + jitter);
                 displayVal = `${rawScore.toLocaleString("vi-VN")} đ`;
+                const botStreak = Math.max(5, Math.min(26, Math.round(rawScore / 270) + (hDay % 4)));
+                bestLabel = `BEST ${rawScore.toLocaleString("vi-VN")}`;
+                subLabel = `STREAK ×${botStreak}`;
             } else if (modeKey === "hack") {
                 rawScore = baseVal;
                 displayVal = `${rawScore} máy`;
+                bestLabel = `ĐÃ PHÁ ${rawScore} MÁY`;
+                subLabel = `STREAK ×${rawScore}`;
             } else if (modeKey === "memory") {
                 const sec = Math.max(18, baseVal + ((hDay % 5) - 2));
                 rawScore = -sec * 1000;
                 displayVal = `${sec}s`;
+                const botCombo = Math.max(4, Math.min(12, 12 - Math.floor((sec - 18) / 6)));
+                bestLabel = `BEST ${sec}s`;
+                subLabel = `STREAK ×${botCombo}`;
             } else if (modeKey === "2048") {
                 const jitter = ((hDay % 15) - 7) * 20;
                 rawScore = Math.max(300, baseVal + jitter);
                 displayVal = `${rawScore.toLocaleString("vi-VN")} đ`;
+                const botTile = rawScore >= 7200 ? 1024 : (rawScore >= 3800 ? 512 : 256);
+                bestLabel = `BEST ${rawScore.toLocaleString("vi-VN")}`;
+                subLabel = `MỐC MAX ${botTile}`;
             } else {
                 const jitter = ((hDay % 13) - 6) * 15;
                 rawScore = Math.max(250, baseVal + jitter);
                 displayVal = `${rawScore.toLocaleString("vi-VN")} đ`;
+                const botOrders = Math.max(8, Math.min(24, Math.round(rawScore / 175) + (hDay % 3)));
+                bestLabel = `BEST ${rawScore.toLocaleString("vi-VN")}`;
+                subLabel = `ĐƠN MAX ${botOrders}`;
             }
             return {
                 id: item.id,
@@ -2465,30 +2758,46 @@
                 avatar: d ? pickLocalChibi(d, false) : "assets/chibis/gfl2_groza.webp",
                 sortVal: rawScore,
                 displayVal,
+                bestLabel,
+                subLabel,
                 isPlayer: false,
             };
         });
 
         let playerSort = 0;
         let playerDisp = "0 đ";
+        let playerBestLbl = "BEST 0";
+        let playerSubLbl = "STREAK ×0";
         if (modeKey === "voice") {
             playerSort = dailyState.bestVoiceScore || 0;
             playerDisp = `${playerSort.toLocaleString("vi-VN")} đ`;
+            playerBestLbl = `BEST ${playerSort.toLocaleString("vi-VN")}`;
+            playerSubLbl = `STREAK ×${dailyState.bestVoiceStreak || 0}`;
         } else if (modeKey === "silhouette") {
             playerSort = dailyState.bestSilScore || 0;
             playerDisp = `${playerSort.toLocaleString("vi-VN")} đ`;
+            playerBestLbl = `BEST ${playerSort.toLocaleString("vi-VN")}`;
+            playerSubLbl = `STREAK ×${dailyState.bestSilStreak || 0}`;
         } else if (modeKey === "hack") {
             playerSort = dailyState.bestHackWins || 0;
             playerDisp = `${playerSort} máy`;
+            playerBestLbl = `ĐÃ PHÁ ${playerSort} MÁY`;
+            playerSubLbl = `STREAK ×${playerSort}`;
         } else if (modeKey === "memory") {
             playerSort = dailyState.bestMemMs ? -dailyState.bestMemMs : -999999;
             playerDisp = dailyState.bestMemMs ? `${(dailyState.bestMemMs / 1000).toFixed(1)}s` : "Chưa có";
+            playerBestLbl = `BEST ${playerDisp}`;
+            playerSubLbl = `${mCfg.sizeKey.toUpperCase()} · KỶ LỤC`;
         } else if (modeKey === "2048") {
             playerSort = dailyState.best2048 || 0;
             playerDisp = `${playerSort.toLocaleString("vi-VN")} đ`;
+            playerBestLbl = `BEST ${playerSort.toLocaleString("vi-VN")}`;
+            playerSubLbl = `MỐC MAX ${dailyState.best2048Tile || 0}`;
         } else {
             playerSort = dailyState.bestCafe || 0;
             playerDisp = `${playerSort.toLocaleString("vi-VN")} đ`;
+            playerBestLbl = `BEST ${playerSort.toLocaleString("vi-VN")}`;
+            playerSubLbl = `ĐƠN MAX ${dailyState.bestCafeServed || 0}`;
         }
 
         const playerRow = {
@@ -2497,6 +2806,8 @@
             avatar: COMMANDER_AVATAR_URL,
             sortVal: playerSort,
             displayVal: playerDisp,
+            bestLabel: playerBestLbl,
+            subLabel: playerSubLbl,
             isPlayer: true,
         };
 
@@ -2653,7 +2964,7 @@
     };
 
     const vCfg = {
-        poolFilter: "gfl2",
+        poolFilter: "baseline_owned",
         diffPreset: "normal",
         qCount: 10,
         livesMax: 3,
@@ -2662,7 +2973,7 @@
         maxReplays: 3,
         autoHint: false,
         helpBudget: 2,
-        // V4.1b Modifiers
+        // V4.1d Modifiers
         modEndless: false,   // +50%
         modSpeed125: false,  // +30%
         modBlitz7s: false,   // +30%
@@ -2671,7 +2982,7 @@
     let vRun = null, vTimer = null;
 
     const sCfg = {
-        poolFilter: "all",
+        poolFilter: "baseline_owned",
         diffPreset: "normal",
         qCount: 10,
         livesMax: 3,
@@ -2680,7 +2991,7 @@
         noHints: true,
         sameCat: true,
         helpBudget: 2,
-        // V4.1b Modifiers
+        // V4.1d Modifiers
         modEndless: false,   // +50%
         modFlash3s: false,   // +40%
         modRotFlip: false,   // +20%
@@ -2776,13 +3087,49 @@
     }
 
     // =========================================================================
-    // V4.1b AUDITED POOLS (159 GACHA VOICES + 322 VALID SILHOUETTES — 0 BRICKS!)
+    // V4.1d AUDITED POOLS (159 GACHA VOICES + 322 VALID SILHOUETTES + CAMPAIGN BASELINE)
     // =========================================================================
+    const CAMPAIGN_BASELINE_DOLL_IDS = new Set([
+        "gfl2_groza", "gfl2_makiatto", "doll_soppo", "gfl2_leva", "doll_lenna",
+        "gfl2_mechty", "doll_balthilde", "gfl2_klukai", "gfl2_springfield",
+        "gfl2_centaureissi", "gfl2_sabrina", "doll_nemesis", "doll_krolik",
+        "doll_colphne", "gfl2_vepley", "doll_sharkry", "gfl2_andoris",
+        "gfl1_m4a1", "gfl2_asteria", "doll_tololo", "doll_doro",
+    ]);
+    // 27 khẩu súng cốt truyện & tàu MBV Elmo đã kiểm định bóng cắt nét sạch
+    const CAMPAIGN_BASELINE_WEAPON_IDS = new Set([
+        126, // OTs-14 Groza
+        77,  // Walther WA 2000 (Makiatto)
+        280, // HK UMP (Leva / Lenna)
+        58,  // HK G11 (Mechty)
+        279, // HK416 (Klukai)
+        78,  // Springfield M1903
+        277, // HK G36 (Centaureissi)
+        47,  // Franchi SPAS-12 (Sabrina)
+        238, // KV Broadside (Vepley)
+        286, // HK G36K (Andoris)
+        282, // M4A1
+        278, // RU556 (Asteria)
+        127, // ZENIT / AK-12 (Koleda)
+        227, // QBZ-191 (Qiongjiu)
+        80,  // Mosin-Nagant M91/30
+        169, // HK G28 (Belka)
+        171, // CheyTac M200 (Cheyanne)
+        27,  // KRISS Vector
+        130, // Suomi KP-31
+        109, // HK MP5 (Peri)
+        123, // HK MP7 (Cheeta)
+        28,  // FN P90 (Mityl)
+        43,  // Atchisson AA-12 (Lind)
+        1,   // HK Mark 23 (Basti)
+        3,   // Desert Eagle (Eagletta)
+        224, // Stechkin APS (Ksenia)
+        318, // PKP Pecheneg (Peritya)
+    ]);
+
     const VOICE_QUIZ_DOLLS = DOLL_ROSTER.filter((d) => {
         if (!d || !d.id) return false;
-        const m = VOICE_QUIZ_MANIFEST[d.id];
-        if (m && m.voice_url) return true;
-        return Boolean(Object.keys(VOICE_QUIZ_MANIFEST).length === 0 && getDollVoiceUrl(d, false));
+        return Boolean(getDollVoiceUrl(d, false));
     });
     const SILHOUETTE_VALID_WEAPONS = WEAPONS.filter((w) => {
         if (!w) return false;
@@ -3015,7 +3362,7 @@
             const camp = getCampaignData();
             if (camp && Array.isArray(camp.epilogue_scenes) && camp.epilogue_scenes.length) {
                 campaignState.epilogueSeen = true;
-                campaignState.crownUnlocked = true;
+                campaignState.crownUnlocked = isCampaignCompleted(campaignState);
                 saveCampaignState(campaignState);
                 syncCtrlBarUi();
                 startVnSequence({
@@ -3247,10 +3594,11 @@
                 bestScore: Math.max(Number(score) || 0, Number(prev && prev.bestScore) || 0),
                 at: todayYMD(),
             };
-            if (ch.id === "ch06") campaignState.crownUnlocked = true;
+            const all6Done = isCampaignCompleted(campaignState);
+            campaignState.crownUnlocked = all6Done;
             saveCampaignState(campaignState);
-            const clearedCount = ["ch01", "ch02", "ch03", "ch04", "ch05", "ch06"].filter((k) => Boolean(campaignState.cleared[k])).length;
-            recordAch("arcade_campaign_clear", { clearedCount, crownUnlocked: clearedCount >= 6 });
+            const clearedCount = getCampaignClearedCount(campaignState);
+            recordAch("arcade_campaign_clear", { clearedCount, crownUnlocked: all6Done });
             syncCtrlBarUi();
             claimDailyReward(`Chiến Dịch ${ch.code} (${bestRank})`);
             startVnSequence({
@@ -3303,8 +3651,9 @@
             btnCi.innerHTML = `⚡ <span>Cut-In Hỗ Trợ: <strong>${arcadeCutInEnabled ? "BẬT" : "TẮT"}</strong></span>`;
         }
         if (crownEl) {
-            crownEl.innerHTML = campaignState.crownUnlocked
-                ? `<span class="arc41-crown-badge" title="Đã hoàn tất Chiến Dịch 6 Chương MBV Elmo">👑 VƯƠNG MIỆN CHIẾN DỊCH</span>`
+            const realCrown = isCampaignCompleted(campaignState);
+            crownEl.innerHTML = realCrown
+                ? `<span class="arc41-crown-badge" title="Đã hoàn tất đủ 6/6 Chương Chiến Dịch MBV Elmo">👑 VƯƠNG MIỆN CHIẾN DỊCH</span>`
                 : "";
         }
         if (dailyEl) {
@@ -3371,14 +3720,22 @@
         let bodyHtml = "";
 
         if (activeMode === "voice") {
+            const vpBase = getFilteredVoicePool("baseline_owned", true).length;
+            const vpOwned = getFilteredVoicePool("owned", true).length;
+            const vpGfl2 = getFilteredVoicePool("gfl2", true).length;
+            const vpGfl1 = getFilteredVoicePool("gfl1", true).length;
+            const vpAll = VOICE_QUIZ_DOLLS.length;
+            const activePoolCnt = getFilteredVoicePool(vCfg.poolFilter).length;
+            if (vCfg.poolFilter === "owned" && vpOwned < 6) vCfg.poolFilter = "baseline_owned";
             bodyHtml = `
                 <div class="arc41-cfg-group">
-                    <span class="arc41-cfg-lbl">Bộ lọc bể giọng Gacha (${VOICE_QUIZ_DOLLS.length} T-Doll)</span>
+                    <span class="arc41-cfg-lbl">Bộ lọc bể giọng Gacha (Đang chọn: ${activePoolCnt} / ${vpAll} T-Doll)</span>
                     <div class="arc41-chip-row">
-                        <button type="button" class="arc41-chip ${vCfg.poolFilter === "gfl2" ? "active" : ""}" data-cfg="vpool" data-val="gfl2">GFL2 (Tàu Elmo)</button>
-                        <button type="button" class="arc41-chip ${vCfg.poolFilter === "gfl1" ? "active" : ""}" data-cfg="vpool" data-val="gfl1">GFL1</button>
-                        <button type="button" class="arc41-chip ${vCfg.poolFilter === "owned" ? "active" : ""}" data-cfg="vpool" data-val="owned" ${ownedCnt < 6 ? "disabled" : ""}>Đội Hình (${ownedCnt})</button>
-                        <button type="button" class="arc41-chip ${vCfg.poolFilter === "all165" ? "active" : ""}" data-cfg="vpool" data-val="all165">Tất Cả (×1.25đ)</button>
+                        <button type="button" class="arc41-chip ${vCfg.poolFilter === "baseline_owned" ? "active" : ""}" data-cfg="vpool" data-val="baseline_owned">Tàu Elmo + Đã Quay (${vpBase})</button>
+                        <button type="button" class="arc41-chip ${vCfg.poolFilter === "owned" ? "active" : ""}" data-cfg="vpool" data-val="owned" ${vpOwned < 6 ? 'disabled title="Cần quay ≥ 6 T-Doll có giọng trong Gacha"' : ""}>Chỉ Đã Quay (${vpOwned}${vpOwned < 6 ? " · Cần quay ≥ 6 món" : ""})</button>
+                        <button type="button" class="arc41-chip ${vCfg.poolFilter === "gfl2" ? "active" : ""}" data-cfg="vpool" data-val="gfl2">GFL2 (${vpGfl2})</button>
+                        <button type="button" class="arc41-chip ${vCfg.poolFilter === "gfl1" ? "active" : ""}" data-cfg="vpool" data-val="gfl1">GFL1 (${vpGfl1})</button>
+                        <button type="button" class="arc41-chip ${vCfg.poolFilter === "all165" ? "active" : ""}" data-cfg="vpool" data-val="all165">Toàn Bộ Kho (${vpAll} · ×1.25đ)</button>
                     </div>
                 </div>
                 <div class="arc41-cfg-group">
@@ -3399,16 +3756,30 @@
                         <button type="button" class="arc41-chip ${vCfg.modBlindHint ? "active" : ""}" data-cfg="vmod" data-val="modBlindHint">🙈 Mù Gợi Ý [+25%]</button>
                     </div>
                     ${!vCfg.modEndless ? `<div class="arc41-chip-row">${[5, 10, 15, 20].map((n) => `<button type="button" class="arc41-chip ${vCfg.qCount === n ? "active" : ""}" data-cfg="vq" data-val="${n}">${n} câu</button>`).join("")}</div>` : ""}
-                </div>` : `<div class="arc41-mod-locked-box">🔒 <strong>Hoàn thành Chiến Dịch 6 Chương để mở ⚙️ MODIFIER</strong> (hoặc bật God Mode <code>TGM</code>).</div>`}
+                </div>` : ""}
             `;
         } else if (activeMode === "silhouette") {
+            const spBase = getFilteredSilWeapons("baseline_owned", true).length;
+            const spOwned = getFilteredSilWeapons("owned", true).length;
+            const spGfl2 = getFilteredSilWeapons("gfl2", true).length;
+            const spGfl1 = getFilteredSilWeapons("gfl1", true).length;
+            const spAll = SILHOUETTE_VALID_WEAPONS.length;
+            const activeSilCnt = getFilteredSilWeapons(sCfg.poolFilter).length;
+            if (sCfg.poolFilter === "owned" && spOwned < 6) sCfg.poolFilter = "baseline_owned";
             bodyHtml = `
                 <div class="arc41-cfg-group">
-                    <span class="arc41-cfg-lbl">Bộ lọc Kho Khí Tài (${SILHOUETTE_VALID_WEAPONS.length} bóng sạch)</span>
+                    <span class="arc41-cfg-lbl">Bộ lọc Kho Khí Tài (Đang chọn: ${activeSilCnt} / ${spAll} bóng sạch)</span>
+                    <div class="arc41-chip-row">
+                        <button type="button" class="arc41-chip ${sCfg.poolFilter === "baseline_owned" ? "active" : ""}" data-cfg="spool" data-val="baseline_owned">Tàu Elmo + Đã Quay (${spBase})</button>
+                        <button type="button" class="arc41-chip ${sCfg.poolFilter === "owned" ? "active" : ""}" data-cfg="spool" data-val="owned" ${spOwned < 6 ? 'disabled title="Cần quay ≥ 6 vũ khí có bóng hợp lệ trong Gacha"' : ""}>Chỉ Đã Quay (${spOwned}${spOwned < 6 ? " · Cần quay ≥ 6 món" : ""})</button>
+                        <button type="button" class="arc41-chip ${sCfg.poolFilter === "gfl2" ? "active" : ""}" data-cfg="spool" data-val="gfl2">GFL2 (${spGfl2})</button>
+                        <button type="button" class="arc41-chip ${sCfg.poolFilter === "gfl1" ? "active" : ""}" data-cfg="spool" data-val="gfl1">GFL1 (${spGfl1})</button>
+                        <button type="button" class="arc41-chip ${sCfg.poolFilter === "all" ? "active" : ""}" data-cfg="spool" data-val="all">Toàn Bộ Kho (${spAll} · ×1.25đ)</button>
+                    </div>
                     <div class="arc41-chip-row">
                         ${[
-                            ["all", "Tất Cả Súng"], ["fallout", "Vũ Trụ Fallout"], ["gfl", "Quân Sự / GFL"],
-                            ["ar", "AR"], ["smg", "SMG"], ["sniper", "Sniper"], ["shotgun", "Shotgun"], ["pistol", "Pistol"],
+                            ["fallout", "Fallout"], ["ar", "AR"], ["smg", "SMG"],
+                            ["sniper", "Sniper"], ["shotgun", "Shotgun"], ["pistol", "Pistol"],
                         ].map(([k, l]) => `<button type="button" class="arc41-chip ${sCfg.poolFilter === k ? "active" : ""}" data-cfg="spool" data-val="${k}">${l}</button>`).join("")}
                     </div>
                 </div>
@@ -3430,7 +3801,7 @@
                         <button type="button" class="arc41-chip ${sCfg.modZoomCrop ? "active" : ""}" data-cfg="smod" data-val="modZoomCrop">🔍 Phóng Cận 1 Góc [+35%]</button>
                     </div>
                     ${!sCfg.modEndless ? `<div class="arc41-chip-row">${[5, 10, 15, 20].map((n) => `<button type="button" class="arc41-chip ${sCfg.qCount === n ? "active" : ""}" data-cfg="sq" data-val="${n}">${n} câu</button>`).join("")}</div>` : ""}
-                </div>` : `<div class="arc41-mod-locked-box">🔒 <strong>Hoàn thành Chiến Dịch 6 Chương để mở ⚙️ MODIFIER</strong> (hoặc bật <code>TGM</code>).</div>`}
+                </div>` : ""}
             `;
         } else if (activeMode === "hack") {
             bodyHtml = `
@@ -3452,7 +3823,7 @@
                         <button type="button" class="arc41-chip ${hCfg.modNoBrackets ? "active" : ""}" data-cfg="hmod" data-val="modNoBrackets">🚫 Cấm Ngoặc Rác [+40%]</button>
                         <button type="button" class="arc41-chip ${hCfg.modIntAssist ? "active" : ""}" data-cfg="hmod" data-val="modIntAssist">💡 INT Assist [-20%]</button>
                     </div>
-                </div>` : `<div class="arc41-mod-locked-box">🔒 Hoàn thành Chiến Dịch 6 Chương để mở ⚙️ MODIFIER (hoặc bật <code>TGM</code>).</div>`}
+                </div>` : ""}
             `;
         } else if (activeMode === "memory") {
             bodyHtml = `
@@ -3478,7 +3849,7 @@
                         <button type="button" class="arc41-chip ${mCfg.modGhostShuffle ? "active" : ""}" data-cfg="mmod" data-val="modGhostShuffle">🔀 Xáo Trộn Bóng Ma [+40%]</button>
                         <button type="button" class="arc41-chip ${mCfg.modThreeStrikes ? "active" : ""}" data-cfg="mmod" data-val="modThreeStrikes">💀 3 Mạng (3 Strikes) [+35%]</button>
                     </div>
-                </div>` : `<div class="arc41-mod-locked-box">🔒 Hoàn thành Chiến Dịch 6 Chương để mở ⚙️ MODIFIER (hoặc bật <code>TGM</code>).</div>`}
+                </div>` : ""}
             `;
         } else if (activeMode === "2048") {
             bodyHtml = `
@@ -3491,7 +3862,7 @@
                         <button type="button" class="arc41-chip ${g2048Cfg.modFastSpawn ? "active" : ""}" data-cfg="g2048mod" data-val="modFastSpawn">⚡ Siêu Tốc (Rơi 4 &amp; 8) [+15%]</button>
                         <button type="button" class="arc41-chip ${g2048Cfg.modRadTile ? "active" : ""}" data-cfg="g2048mod" data-val="modRadTile">☢️ Ô Phóng Xạ Hẹn Giờ 8 Nước [+45%]</button>
                     </div>
-                </div>` : `<div class="arc41-mod-locked-box">🔒 Hoàn thành Chiến Dịch 6 Chương để mở ⚙️ MODIFIER (hoặc bật <code>TGM</code>).</div>`}
+                </div>` : ""}
             `;
         } else {
             bodyHtml = `
@@ -3512,7 +3883,7 @@
                         <button type="button" class="arc41-chip ${cafeCfg.modInvisibleTicket ? "active" : ""}" data-cfg="cafemod" data-val="modInvisibleTicket">🤫 Phiếu Order Tàng Hình (3s) [+45%]</button>
                         <button type="button" class="arc41-chip ${cafeCfg.modFastDrain ? "active" : ""}" data-cfg="cafemod" data-val="modFastDrain">🔥 Kiên Nhẫn Tụt ×1.4 [+30%]</button>
                     </div>
-                </div>` : `<div class="arc41-mod-locked-box">🔒 Hoàn thành Chiến Dịch 6 Chương để mở ⚙️ MODIFIER (hoặc bật <code>TGM</code>).</div>`}
+                </div>` : ""}
             `;
         }
 
@@ -3562,10 +3933,10 @@
         const selBgUrl = (hubPlayStyle === "campaign" && selCh && VN_BG_MAP[selCh.bg])
             ? VN_BG_MAP[selCh.bg]
             : (VN_BG_MAP[meta.bgKey] || VN_BG_MAP.bg_comms);
+        const clearedCount = getCampaignClearedCount(campaignState);
+        const all6Done = isCampaignCompleted(campaignState);
 
-        const [statBest, statSub] = getPersonalStatsForMode(activeMode);
-
-        // CỘT TRÁI — CHẾ ĐỘ CHIẾN DỊCH: Dải CH.01->CH.06 + THẺ POSTER ẢNH NỀN (XÓA SẠCH danh sách 6 game lặp lại & ẨN nút MODIFIER!)
+        // CỘT TRÁI — CHẾ ĐỘ CHIẾN DỊCH: Dải CH.01->CH.06 + THẺ POSTER ẢNH NỀN
         let leftMainContentHtml = "";
         if (hubPlayStyle === "campaign") {
             const chNodes = chapters.map((c, idx) => {
@@ -3601,13 +3972,13 @@
                         <div class="arc41-poster-btns">
                             ${clearedInfo ? `<button type="button" class="arc41-hud-btn" id="btnHubReplayVn" style="border-color:#f8fafc;color:#fff;">📖 Xem lại VN</button>` : ""}
                             ${can404 ? `<button type="button" class="arc41-hud-btn" id="btnHubStart404" style="border-color:#38bdf8;color:#7dd3fc;">🛡️ 404 Hỗ Trợ</button>` : ""}
-                            ${campaignState.crownUnlocked ? `<button type="button" class="arc41-hud-btn" id="btnHubReplayEpilogue" style="border-color:#facc15;color:#fde047;">👑 Xem Lại Hồi Kết</button>` : ""}
+                            ${all6Done ? `<button type="button" class="arc41-hud-btn" id="btnHubReplayEpilogue" style="border-color:#facc15;color:#fde047;">👑 Xem Lại Hồi Kết</button>` : ""}
                         </div>
                     </div>
                 </div>` : ""}
             `;
         } else {
-            // CHẾ ĐỘ TỰ DO: Giữ danh sách 6 mini-game (đủ padding-right không cắt chữ I của 04 LẬT THẺ CHIBI)
+            // CHẾ ĐỘ TỰ DO: Danh sách 6 mini-game
             const gameBtnsHtml = MODE_ORDER.map((mk) => {
                 const m = MODE_META[mk];
                 const isAct = mk === activeMode;
@@ -3620,6 +3991,74 @@
                 </button>`;
             }).join("");
             leftMainContentHtml = `<nav class="arc41-game-list" aria-label="6 Mini-Game Elmo Tactical Arcade">${gameBtnsHtml}</nav>`;
+        }
+
+        // V4.1d: Khi CHƯA xong 6/6 và TGM đang TẮT -> ẨN HOÀN TOÀN Tab TỰ DO (không để dòng khóa "lạy ông tôi ở bụi này"!)
+        const playmodeBarHtml = freeUnlocked
+            ? `<div class="arc41-playmode-bar" role="tablist">
+                   <button type="button" class="arc41-pm-btn ${hubPlayStyle === "campaign" ? "active" : ""}" data-pm="campaign">📖 CHIẾN DỊCH (${clearedCount}/6)</button>
+                   <button type="button" class="arc41-pm-btn ${hubPlayStyle === "freeplay" ? "active" : ""}" data-pm="freeplay">⚡ TỰ DO</button>
+               </div>`
+            : `<div class="arc41-campaign-only-bar">
+                   <span>📖 CHIẾN DỊCH 404</span>
+                   <span class="arc41-camp-prog">TIẾN ĐỘ: ${clearedCount}/6 CHƯƠNG</span>
+               </div>`;
+
+        // V4.1d MẢNG PHẢI:
+        // - Tab CHIẾN DỊCH (cả trước lẫn sau khi phá đảo): ẨN SẠCH BEST/STREAK/BXH -> Thẻ Điều Phối Chương (Mission Briefing)
+        // - Tab TỰ DO: Sân Khấu Quán Quân Top #1 (T-Doll full_image_url hoặc commander_full.webp) + BEST/STREAK của #1 + Thoại Đỉnh Vinh Quang
+        let rightStageHtml = "";
+        if (hubPlayStyle === "campaign") {
+            const chKey = (selCh && selCh.id) || meta.chapterId || "ch01";
+            const brief = CAMPAIGN_BRIEFINGS[chKey] || CAMPAIGN_BRIEFINGS.ch01;
+            const clrInfo = selCh ? campaignState.cleared[selCh.id] : null;
+            const statusText = clrInfo ? `✓ HẠNG ${clrInfo.rank}` : (selCh ? selCh.code.replace(" FINALE", "") : "CH.01");
+            rightStageHtml = `
+                <img class="arc41-hub-doll-art" src="${esc(brief.full)}" alt="${esc(brief.name)}" decoding="async">
+                <div class="arc41-hub-bottom-dock is-briefing">
+                    <div class="arc41-brief-head">
+                        <span class="arc41-brief-host">★ ${esc(brief.name)}</span>
+                        <span class="arc41-brief-status ${clrInfo ? "cleared" : ""}">${esc(statusText)}</span>
+                    </div>
+                    <div class="arc41-hub-taunt-line">“${esc(brief.quote)}”</div>
+                </div>
+            `;
+        } else {
+            const lbData = computeLeaderboardData(activeMode, false);
+            const champ = (lbData.rows && lbData.rows[0]) || null;
+            const isCmdChamp = Boolean(champ && champ.isPlayer);
+            const cmdCleanName = getCommanderNameSafe();
+            const champDisplayName = isCmdChamp ? cmdCleanName : (champ ? champ.name : "Groza");
+            const champArtUrl = isCmdChamp
+                ? COMMANDER_FULL_URL
+                : (champ ? getDollFullImage(champ.id) : meta.leadFull);
+            const champBadgeTxt = isCmdChamp
+                ? `👑 TOP #1 · ${cmdCleanName.toUpperCase()}`
+                : `👑 QUÁN QUÂN #1 · ${champDisplayName.toUpperCase()}`;
+            const champTaunt = getChampionTaunt(isCmdChamp ? "__commander__" : (champ ? champ.id : meta.leadDollId));
+            const champBest = (champ && champ.bestLabel) || "BEST 0";
+            const champSub = (champ && champ.subLabel) || "STREAK ×0";
+            const rankBadgeHtml = isCmdChamp
+                ? `<span class="arc41-my-rank-pill cmd">★ ĐƯƠNG KIM VÔ ĐỊCH</span>`
+                : `<span class="arc41-my-rank-pill">Hạng bạn: #${lbData.playerRank}</span>`;
+
+            rightStageHtml = `
+                <img class="arc41-hub-doll-art ${isCmdChamp ? "is-commander" : ""}" src="${esc(champArtUrl)}" alt="${esc(champDisplayName)}" decoding="async">
+                <div class="arc41-hub-bottom-dock is-champion ${isCmdChamp ? "is-commander-champ" : ""}">
+                    <div class="arc41-champ-head">
+                        <span class="arc41-champ-pill ${isCmdChamp ? "cmd" : ""}" id="btnChampBadge" title="Mở Bảng Xếp Hạng">${esc(champBadgeTxt)}</span>
+                        ${rankBadgeHtml}
+                    </div>
+                    <div class="arc41-hub-taunt-line" title="${esc(champTaunt)}">“${esc(champTaunt)}”</div>
+                    <div class="arc41-hub-dock-row">
+                        <div class="arc41-hub-stat-tags">
+                            <span class="arc41-stag" id="btnDockBest" title="Thành tích Quán Quân #1 · Bấm xem BXH">${esc(champBest)}</span>
+                            <span class="arc41-stag acc" id="btnDockSub" title="Thành tích Quán Quân #1 · Bấm xem BXH">${esc(champSub)}</span>
+                        </div>
+                        <button type="button" class="arc41-lb-trigger" id="btnOpenLbModal">🏆 BẢNG XẾP HẠNG</button>
+                    </div>
+                </div>
+            `;
         }
 
         const modMultNow = getModifierScoreMult(activeMode);
@@ -3642,12 +4081,7 @@
                         <span class="arc41-hatch">//// ${hubPlayStyle === "campaign" ? "CHIẾN DỊCH 404" : "FREEPLAY MODE"}</span>
                     </div>
 
-                    <div class="arc41-playmode-bar" role="tablist">
-                        <button type="button" class="arc41-pm-btn ${hubPlayStyle === "campaign" ? "active" : ""}" data-pm="campaign">📖 CHIẾN DỊCH (6 CHƯƠNG)</button>
-                        <button type="button" class="arc41-pm-btn ${hubPlayStyle === "freeplay" ? "active" : ""} ${!freeUnlocked ? "locked" : ""}" data-pm="freeplay" title="${freeUnlocked ? "Chế độ Tự Do & Modifier" : "Hoàn thành Chiến Dịch 6 Chương để mở (hoặc bật TGM)"}">
-                            ${freeUnlocked ? "⚡ TỰ DO" : "🔒 Hoàn thành Chiến Dịch để mở"}
-                        </button>
-                    </div>
+                    ${playmodeBarHtml}
 
                     ${leftMainContentHtml}
 
@@ -3660,17 +4094,7 @@
                 </div>
 
                 <div class="arc41-hub-right">
-                    <img class="arc41-hub-doll-art" src="${esc(meta.leadFull)}" alt="" decoding="async">
-                    <div class="arc41-hub-bottom-dock">
-                        <div class="arc41-hub-brief-line" title="${esc(meta.desc)}">${esc(meta.desc)}</div>
-                        <div class="arc41-hub-dock-row">
-                            <div class="arc41-hub-stat-tags">
-                                <span class="arc41-stag" id="btnDockBest" title="Mở Bảng Xếp Hạng">${esc(statBest)}</span>
-                                <span class="arc41-stag acc" id="btnDockSub" title="Mở Bảng Xếp Hạng">${esc(statSub)}</span>
-                            </div>
-                            <button type="button" class="arc41-lb-trigger" id="btnOpenLbModal">🏆 BẢNG XẾP HẠNG</button>
-                        </div>
-                    </div>
+                    ${rightStageHtml}
                 </div>
 
                 ${hubPlayStyle === "freeplay" ? renderConfigDrawerHtml() : ""}
@@ -3751,6 +4175,8 @@
         const openLb = () => openLeaderboardModal(activeMode);
         const btnLb = document.getElementById("btnOpenLbModal");
         if (btnLb) btnLb.addEventListener("click", openLb);
+        const btnChampB = document.getElementById("btnChampBadge");
+        if (btnChampB) btnChampB.addEventListener("click", openLb);
         const btnDB = document.getElementById("btnDockBest");
         if (btnDB) btnDB.addEventListener("click", openLb);
         const btnDS = document.getElementById("btnDockSub");
@@ -3976,7 +4402,7 @@
         } else if (mKey === "2048") {
             const crates = ea ? (ea.locked_crates != null ? ea.locked_crates : 0) : (sc.locked_crates != null ? sc.locked_crates : 1);
             init2048Game({
-                targetTile: ea ? (ea.target_tile || 128) : (sc.target_tile || 256),
+                targetTile: ea ? (ea.target_tile || 32) : (sc.target_tile || 64),
                 lockedCrates: crates,
                 blitzSec: 0,
                 fastSpawn: false,
@@ -4022,22 +4448,30 @@
     }
 
     // =========================================================================
-    // GAME 01: ĐOÁN GIỌNG T-DOLL (159 GIỌNG GACHA + GỢI Ý THỰC CHIẾN + FEVER)
+    // GAME 01: ĐOÁN GIỌNG T-DOLL (159 GIỌNG GACHA + POOL BASELINE CỐT TRUYỆN ∪ GACHA)
     // =========================================================================
-    function getFilteredVoicePool(poolFilter) {
+    function getFilteredVoicePool(poolFilter, rawExact = false) {
         const base = VOICE_QUIZ_DOLLS;
-        if (poolFilter === "gfl2") {
-            const p = base.filter((d) => String(d.universe || "").toLowerCase() === "gfl2");
-            return p.length >= 6 ? p : base;
-        }
-        if (poolFilter === "gfl1") {
-            const p = base.filter((d) => String(d.universe || "").toLowerCase() === "gfl1");
-            return p.length >= 6 ? p : base;
+        if (!base.length) return [];
+        const owned = getOwnedDollIdSet();
+        if (poolFilter === "baseline_owned") {
+            const p = base.filter((d) => CAMPAIGN_BASELINE_DOLL_IDS.has(d.id) || owned.has(d.id));
+            return rawExact ? p : (p.length >= 6 ? p : base);
         }
         if (poolFilter === "owned") {
-            const owned = new Set(typeof window.__elmoGetOwnedDollIds === "function" ? window.__elmoGetOwnedDollIds() : []);
             const p = base.filter((d) => owned.has(d.id));
-            return p.length >= 6 ? p : base;
+            if (rawExact) return p;
+            if (p.length >= 6) return p;
+            const fb = base.filter((d) => CAMPAIGN_BASELINE_DOLL_IDS.has(d.id) || owned.has(d.id));
+            return fb.length >= 6 ? fb : base;
+        }
+        if (poolFilter === "gfl2") {
+            const p = base.filter((d) => isDollGfl2(d));
+            return rawExact ? p : (p.length >= 6 ? p : base);
+        }
+        if (poolFilter === "gfl1") {
+            const p = base.filter((d) => isDollGfl1(d));
+            return rawExact ? p : (p.length >= 6 ? p : base);
         }
         return base;
     }
@@ -4046,13 +4480,12 @@
         if (!doll) return { trait: "Đơn vị tác chiến MBV Elmo", quote: "" };
         const m = VOICE_QUIZ_MANIFEST[doll.id] || null;
         if (m) {
-            return {
-                trait: m.trait || `${getDollGameTag(doll)} · ${doll.weapon || "Khí tài đặc chủng"}`,
-                quote: m.quote_masked || "",
-            };
+            const trait = m.hint || m.trait || [m.w, m.f, m.t].filter(Boolean).join(" · ") || `${getDollGameTag(doll)} · ${doll.weapon_title || doll.weapon || "Khí tài đặc chủng"}`;
+            const quote = m.q || m.q2 || m.quote_masked || "";
+            return { trait, quote };
         }
         const parts = [];
-        if (doll.weapon) parts.push(`Vũ khí: ${doll.weapon}`);
+        if (doll.weapon_title || doll.weapon) parts.push(`Vũ khí: ${doll.weapon_title || doll.weapon}`);
         if (doll.faction) parts.push(doll.faction);
         parts.push(getDollGameTag(doll));
         return { trait: parts.join(" · "), quote: "" };
@@ -4383,7 +4816,7 @@
                         } else if (isElim) cls = "elim";
                         return `<button type="button" class="arc41-opt-btn ${cls}" data-vopt="${esc(d.id)}" ${cur.answered || isElim ? "disabled" : ""}>
                             <span class="arc41-opt-idx">${String.fromCharCode(65 + i)}</span>
-                            <span>${esc(d.name)}</span>
+                            <span class="arc41-opt-txt">${esc(d.name || d.id)}</span>
                         </button>`;
                     }).join("")}
                 </div>
@@ -4430,20 +4863,41 @@
     }
 
     // =========================================================================
-    // GAME 02: SOI BÓNG VŨ KHÍ (322 BÓNG CẮT VIỀN SẮC NÉT — 0 CỤC GẠCH ĐEN!)
+    // GAME 02: SOI BÓNG VŨ KHÍ (322 BÓNG CẮT VIỀN + POOL BASELINE CỐT TRUYỆN ∪ GACHA)
     // =========================================================================
-    function getFilteredSilWeapons(poolFilter) {
+    function getFilteredSilWeapons(poolFilter, rawExact = false) {
         const base = SILHOUETTE_VALID_WEAPONS;
+        if (!base.length) return [];
+        const ownedW = getOwnedWeaponIdSet();
+        if (poolFilter === "baseline_owned") {
+            const p = base.filter((w) => CAMPAIGN_BASELINE_WEAPON_IDS.has(Number(w.id)) || ownedW.has(Number(w.id)));
+            return rawExact ? p : (p.length >= 6 ? p : base);
+        }
+        if (poolFilter === "owned") {
+            const p = base.filter((w) => ownedW.has(Number(w.id)));
+            if (rawExact) return p;
+            if (p.length >= 6) return p;
+            const fb = base.filter((w) => CAMPAIGN_BASELINE_WEAPON_IDS.has(Number(w.id)) || ownedW.has(Number(w.id)));
+            return fb.length >= 6 ? fb : base;
+        }
+        if (poolFilter === "gfl2") {
+            const p = base.filter((w) => String(w.universe || "").toLowerCase() === "gfl2" || String(w.tdoll_game_version || "").toUpperCase() === "GFL2");
+            return rawExact ? p : (p.length >= 6 ? p : base);
+        }
+        if (poolFilter === "gfl1") {
+            const p = base.filter((w) => String(w.universe || "").toLowerCase() === "gfl1" || String(w.tdoll_game_version || "").toUpperCase() === "GFL1");
+            return rawExact ? p : (p.length >= 6 ? p : base);
+        }
         if (poolFilter === "fallout") {
-            const p = base.filter((w) => String(w.universe || "").toLowerCase().includes("fallout"));
-            return p.length >= 6 ? p : base;
+            const p = base.filter((w) => /^(?:fallout|fo\d|fnv)/i.test(String(w.universe || "").trim()));
+            return rawExact ? p : (p.length >= 6 ? p : base);
         }
         if (poolFilter === "gfl") {
             const p = base.filter((w) => {
                 const u = String(w.universe || "").toLowerCase();
                 return u === "default" || u === "gfl" || u === "gfl1" || u === "gfl2" || !u;
             });
-            return p.length >= 6 ? p : base;
+            return rawExact ? p : (p.length >= 6 ? p : base);
         }
         if (["ar", "smg", "sniper", "shotgun", "pistol"].includes(poolFilter)) {
             const kw = {
@@ -4453,8 +4907,8 @@
                 shotgun: /shotgun/i,
                 pistol: /pistol|revolver|handgun|sidearm/i,
             }[poolFilter];
-            const p = base.filter((w) => kw.test(`${w.category || ""} ${CAT_LABELS[w.category] || ""}`));
-            return p.length >= 6 ? p : base;
+            const p = base.filter((w) => kw.test(`${w.category || ""} ${w.category_label || ""} ${CAT_LABELS[w.category] || ""}`));
+            return rawExact ? p : (p.length >= 6 ? p : base);
         }
         return base;
     }
@@ -4530,6 +4984,7 @@
             answer, silUrl,
             options: shuffle([answer].concat(decoys)),
             eliminated: new Set(),
+            hintOpen: Boolean(!sRun.cfg.noHints),
             rotDeg, flipX, zoomOn: Boolean(sRun.cfg.modZoomCrop), zoomOrig,
             flashHidden: false,
             xrayPeekSec: 0,
@@ -4606,10 +5061,11 @@
             if (sRun.streak > sRun.bestStreak) sRun.bestStreak = sRun.streak;
             const nextFev = getFeverInfo(sRun.streak);
             if (nextFev.level > prevFev) playFeverTriggerSfx(nextFev.level);
+            const poolMult = (!activeCampaignCtx && sRun.cfg.poolFilter === "all") ? 1.25 : 1.0;
             const assistMult = sRun.feverBoostLeft > 0 ? 2.0 : 1.0;
             if (sRun.feverBoostLeft > 0) sRun.feverBoostLeft -= 1;
             const basePts = 120 + Math.round(cur.remainSec * 8) + Math.min(120, (sRun.streak - 1) * 20);
-            const pts = Math.round(basePts * nextFev.mult * assistMult * sRun.modMult);
+            const pts = Math.round(basePts * nextFev.mult * assistMult * poolMult * sRun.modMult);
             sRun.score += pts;
             playMiniTone(true);
             showScoreFloatPop(`+${pts}Đ${nextFev.level > 0 ? " 🔥" : ""}`, nextFev.level >= 2 ? "#ff6b2b" : "#38bdf8");
@@ -4741,9 +5197,18 @@
         const tf = showReal ? "" : `transform:scaleX(${cur.flipX}) rotate(${cur.rotDeg}deg) ${cur.zoomOn ? "scale(1.65)" : ""};transform-origin:${cur.zoomOrig};`;
         const livesStr = sRun.cfg.livesMax > 0 ? "❤️".repeat(Math.max(0, sRun.livesLeft)) || "💔" : "∞";
         const qStr = sRun.cfg.modEndless ? `#${sRun.qIndex + 1} ♾️` : `${sRun.qIndex + 1}/${sRun.cfg.qCount}`;
-        const hintLine = !sRun.cfg.noHints || cur.answered
-            ? `${CAT_LABELS[cur.answer.category] || cur.answer.category || "Khí tài"} · ${getUniverseDisplayLabel(cur.answer.universe)}`
-            : (sRun.cfg.modFlash3s ? "⚡ Chớp đèn 3 giây — Ghi nhớ viền khí tài!" : "Khóa thông tin X-Ray · Quan sát đường nét vũ khí");
+        const realHintText = `${getUniverseDisplayLabel(cur.answer.universe)} · ${CAT_LABELS[cur.answer.category] || cur.answer.category_label || cur.answer.category || "Khí tài"}`;
+        const showSilHint = Boolean(cur.hintOpen || cur.answered || !sRun.cfg.noHints);
+        const silBuffs = `${sRun.shieldCharges > 0 ? ` · 🛡️ Khiên ×${sRun.shieldCharges}` : ""}${sRun.feverBoostLeft > 0 ? ` · ⚡ ×2 (${sRun.feverBoostLeft})` : ""}`;
+        const silHintHtml = showSilHint
+            ? `<div style="font-family:var(--a-mono);font-size:12px;color:#7dd3fc;text-align:center;padding:4px 10px;background:rgba(14,165,233,0.14);border:1.5px solid rgba(56,189,248,0.55);">
+                   🔍 ${cur.answered ? `${cur.isRight ? "✓ CHÍNH XÁC!" : `✕ ĐÁP ÁN: ${esc(getWeaponDisplayName(cur.answer))}`} · ` : "GỢI Ý X-RAY: "}<strong>${esc(realHintText)}</strong>${silBuffs}
+               </div>`
+            : `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;">
+                   <button type="button" class="arc41-hud-btn" id="btnSilRevealHint" style="border-color:#38bdf8;color:#7dd3fc;">💡 Mở Gợi Ý (Vũ trụ · Chủng loại)</button>
+                   ${sRun.cfg.modFlash3s ? `<span style="font-family:var(--a-mono);font-size:11.5px;color:#fde047;">⚡ Chớp đèn 3 giây!</span>` : ""}
+                   ${silBuffs ? `<span style="font-family:var(--a-mono);font-size:11.5px;color:#7dd3fc;">${silBuffs}</span>` : ""}
+               </div>`;
 
         const stageHtml = `
             <div class="arc41-xray-stage">
@@ -4753,9 +5218,7 @@
                     ${cur.answered && cur.isRight ? `<div class="arc41-confirmed-stamp">CONFIRMED</div>` : ""}
                     ${cur.xrayPeekSec > 0 && !cur.answered ? `<div class="arc41-confirmed-stamp" style="border-color:#38bdf8;color:#38bdf8;font-size:14px;">👁️ X-RAY MÀU</div>` : ""}
                 </div>
-                <div style="font-family:var(--a-mono);font-size:12px;color:#7dd3fc;text-align:center;">
-                    ${esc(hintLine)}${sRun.shieldCharges > 0 ? ` · 🛡️ Khiên ×${sRun.shieldCharges}` : ""}${sRun.feverBoostLeft > 0 ? ` · ⚡ ×2 (${sRun.feverBoostLeft})` : ""}
-                </div>
+                ${silHintHtml}
                 <div class="arc41-timer-rail"><div class="arc41-timer-fill" id="arcSilTimerFill" style="width:${Math.round((cur.remainSec / sRun.cfg.timeLimit) * 100)}%;"></div></div>
                 <div class="arc41-opt-grid ${cur.options.length > 4 ? "cols-3" : ""}">
                     ${cur.options.map((w, i) => {
@@ -4767,7 +5230,7 @@
                         } else if (isElim) cls = "elim";
                         return `<button type="button" class="arc41-opt-btn ${cls}" data-sopt="${w.id}" ${cur.answered || isElim ? "disabled" : ""}>
                             <span class="arc41-opt-idx">${String.fromCharCode(65 + i)}</span>
-                            <span>${esc(w.name)}</span>
+                            <span class="arc41-opt-txt">${esc(getWeaponDisplayName(w))}</span>
                         </button>`;
                     }).join("")}
                 </div>
@@ -4793,6 +5256,13 @@
             onRestart: () => activeCampaignCtx ? launchCampaignStageGame(activeCampaignCtx.chapter, activeCampaignCtx.useEasyAssist) : startSilRun(),
         });
 
+        const bSilHint = document.getElementById("btnSilRevealHint");
+        if (bSilHint) bSilHint.addEventListener("click", () => {
+            if (sRun && sRun.current && !sRun.current.answered) {
+                sRun.current.hintOpen = true;
+                renderSilhouetteQuiz();
+            }
+        });
         document.querySelectorAll("[data-sopt]").forEach((btn) => {
             btn.addEventListener("click", () => submitSilAnswer(Number(btn.dataset.sopt)));
         });
@@ -5957,7 +6427,7 @@
             recordAch("arcade_total_correct", 4);
             ElmoAudienceEngine.setRefereeMood(g2048Ref, "win");
             if (activeCampaignCtx) {
-                const rank = g2048.moves <= 115 ? "S" : "A";
+                const rank = g2048.moves <= (g2048.targetTile <= 64 ? 55 : 115) ? "S" : "A";
                 setTimeout(() => finishCampaignStage(true, rank, g2048.score), 750);
                 render2048Game();
                 return;
@@ -6003,10 +6473,14 @@
             return;
         }
 
-        const milestones = st.targetTile <= 256 ? [32, 64, 128, 256] : [64, 128, 256, 512, 2048];
-        const ladderHtml = milestones.map((m) =>
-            `<span class="arc41-2048-step ${st.maxTile >= m ? "done" : ""}">${m === st.targetTile && activeCampaignCtx ? `🎯 ${m}` : m}</span>`
-        ).join("");
+        const milestones = st.targetTile <= 32
+            ? [4, 8, 16, 32]
+            : (st.targetTile <= 64 ? [8, 16, 32, 64] : (st.targetTile <= 256 ? [32, 64, 128, 256] : [64, 128, 256, 512, 2048]));
+        const ladderHtml = milestones.map((m, idx) => {
+            const isGoal = activeCampaignCtx && m === st.targetTile;
+            const sep = idx > 0 ? `<span class="arc41-2048-sep">|</span>` : "";
+            return `${sep}<span class="arc41-2048-step ${st.maxTile >= m ? "done" : ""} ${isGoal ? "goal" : ""}">${isGoal ? `${m} ★` : m}</span>`;
+        }).join("");
 
         let cellsHtml = "";
         for (let r = 0; r < 4; r += 1) {
@@ -6035,7 +6509,7 @@
         }
 
         const stageHtml = `
-            <div class="arc41-2048-stage" style="background-image:url('${esc(VN_BG_MAP.bg_armory)}');">
+            <div class="arc41-2048-stage" style="background-image:url('${esc(VN_BG_MAP.bg_cargo)}');">
                 <div class="arc41-2048-ladder">
                     <span style="color:#f97316;">MỐC:</span>
                     ${ladderHtml}
@@ -6739,6 +7213,7 @@
     window.__elmoMountArcade = mountArcadeIntoHost;
     window.__elmoOnArcadeLeave = onArcadeLeave;
     window.__elmoRefreshArcadeHub = function () {
+        syncCtrlBarUi();
         if (arcadeActive && currentView === "hub") renderTacticalHub();
     };
     window.__elmoOpenArcade = function (mode) {

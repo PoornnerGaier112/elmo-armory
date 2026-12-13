@@ -7358,7 +7358,7 @@
                 return;
             }
             const sc = document.createElement("script");
-            sc.src = "assets/data/arcade_campaign_fallback.js?v=4.1c";
+            sc.src = "assets/data/arcade_campaign_fallback.js?v=4.1d";
             sc.async = true;
             sc.onload = () => resolve(window.__ELMO_ARCADE_CAMPAIGN || null);
             sc.onerror = () => resolve(null);
@@ -7375,7 +7375,7 @@
             arcadeCampaignPromise = loadArcadeCampaignFallbackScript();
             return arcadeCampaignPromise;
         }
-        arcadeCampaignPromise = fetch("assets/data/arcade_campaign.json?v=4.1c")
+        arcadeCampaignPromise = fetch("assets/data/arcade_campaign.json?v=4.1d")
             .then((resp) => {
                 if (!resp.ok) throw new Error("HTTP " + resp.status);
                 return resp.json();
@@ -7414,11 +7414,11 @@
             return;
         }
         if (!arcadeLoadPromise) {
-            arcadeStageHostEl.innerHTML = `<div class="hub-loading-box">//// ĐANG NẠP TACTICAL ARCADE V4.1c &amp; CHIẾN DỊCH 6 CHƯƠNG...</div>`;
+            arcadeStageHostEl.innerHTML = `<div class="hub-loading-box">//// ĐANG NẠP TACTICAL ARCADE V4.1d &amp; CHIẾN DỊCH 6 CHƯƠNG...</div>`;
             const dataP = window.__ELMO_ARCADE_V41B
                 ? Promise.resolve(true)
-                : loadScriptSequential("assets/data/arcade_v41b_data.js?v=4.1c").catch(() => false);
-            const scriptP = dataP.then(() => loadScriptSequential("assets/data/elmo_arcade.js?v=4.1c"));
+                : loadScriptSequential("assets/data/arcade_v41b_data.js?v=4.1d").catch(() => false);
+            const scriptP = dataP.then(() => loadScriptSequential("assets/data/elmo_arcade.js?v=4.1d"));
             arcadeLoadPromise = Promise.all([scriptP, ensureArcadeCampaignLoaded()]);
         }
         arcadeLoadPromise.then(() => {
@@ -7439,6 +7439,9 @@
     window.__elmoLaunchArcade = openArcadeLazy;
     window.__elmoGetOwnedDollIds = function () {
         return Object.keys(state.ownedDolls || {}).filter((k) => Number(state.ownedDolls[k] || 0) > 0);
+    };
+    window.__elmoGetOwnedWeaponIds = function () {
+        return Object.keys(state.ownedWeapons || {}).filter((k) => Number(state.ownedWeapons[k] || 0) > 0).map(Number);
     };
     window.__elmoIsTgmEnabled = function () {
         try {

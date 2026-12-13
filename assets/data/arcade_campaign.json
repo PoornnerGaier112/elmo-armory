@@ -199,7 +199,7 @@
         "time_per_q": 22,
         "lives": 3,
         "same_category_decoys": true,
-        "show_hints": false,
+        "show_hints": true,
         "valid_silhouettes_only": true,
         "twist_label": "Quét X-Ray · 6 Khẩu Bóng Chuẩn · Đáp Án Nhiễu Cùng Loại · 22s",
         "easy_assist": {
@@ -654,13 +654,13 @@
       "unlock_modifier_for": "elmo_2048",
       "stage_config": {
         "mode": "locked_crate",
-        "target_tile": 256,
+        "target_tile": 64,
         "locked_crates": 1,
-        "twist_label": "Mục Tiêu 256 · 1 Ô 🔒 Hòm Đạn Kẹt Trục",
+        "twist_label": "Mục Tiêu 64 · 1 Ô 🔒 Hòm Đạn Kẹt Trục",
         "easy_assist": {
-          "target_tile": 128,
+          "target_tile": 32,
           "locked_crates": 0,
-          "note": "Chế độ Cốt Truyện: Hạ mục tiêu xuống 128 và Balthilde đập nát ô Hòm Đạn kẹt."
+          "note": "Chế độ Cốt Truyện: Hạ mục tiêu xuống 32 và Balthilde đập nát ô Hòm Đạn kẹt."
         }
       },
       "intro_scenes": [

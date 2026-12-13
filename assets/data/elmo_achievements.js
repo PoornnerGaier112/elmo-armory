@@ -1406,7 +1406,7 @@
                 const clr = (cRaw.cleared && typeof cRaw.cleared === "object") ? cRaw.cleared : {};
                 const cnt = ["ch01", "ch02", "ch03", "ch04", "ch05", "ch06"].filter((k) => Boolean(clr[k])).length;
                 tr.arcadeCampaignChapters = Math.max(tr.arcadeCampaignChapters || 0, cnt);
-                if (cnt >= 6 || Boolean(cRaw.crownUnlocked)) {
+                if (cnt >= 6) {
                     tr.arcadeCampaignCleared6 = true;
                     tr.arcadeCampaignChapters = 6;
                 }
@@ -2021,7 +2021,7 @@
             case "arcade_campaign_clear": {
                 const cnt = Number(typeof data === "object" && data ? (data.clearedCount ?? 0) : data) || 0;
                 tr.arcadeCampaignChapters = Math.max(tr.arcadeCampaignChapters || 0, cnt);
-                if (cnt >= 6 || (data && data.crownUnlocked)) {
+                if (cnt >= 6) {
                     tr.arcadeCampaignCleared6 = true;
                     tr.arcadeCampaignChapters = 6;
                 }
