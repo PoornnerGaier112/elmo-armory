@@ -854,7 +854,7 @@
         .arc41-hub-taunt-line {
             font-family: var(--a-body); font-size: 12.5px; color: #f1f5f9; line-height: 1.4;
             font-style: italic;
-            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
         }
         .arc41-hub-brief-line { font-family: var(--a-body); font-size: 12px; color: #e2e8f0; line-height: 1.38; }
         .arc41-hub-dock-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; }
