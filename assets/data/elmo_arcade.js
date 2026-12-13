@@ -18,6 +18,7 @@
     const PAYLOAD = window.__ELMO_PAYLOAD || {};
     const V41B = window.__ELMO_ARCADE_V41B || {};
     const COMMANDER_AVATAR_URL = V41B.commanderAvatar || "assets/icons/arcade/commander_avatar.webp";
+    const COMMANDER_FULL_URL = V41B.commanderFull || "assets/arcade/commander_full.webp";
     const SILHOUETTE_VALID_MAP = (V41B.silhouettes && typeof V41B.silhouettes === "object") ? V41B.silhouettes : {};
     const VOICE_QUIZ_MANIFEST = (V41B.voiceQuiz && typeof V41B.voiceQuiz === "object") ? V41B.voiceQuiz : {};
     const CUTIN_FOCUS_MAP = (V41B.cutinFocus && typeof V41B.cutinFocus === "object") ? V41B.cutinFocus : {};
@@ -177,6 +178,7 @@
     // === V4.0B VERBATIM LORE DATASETS INJECTED BELOW ===
     const ARC_ICONS = {
         commander_avatar: "assets/icons/arcade/commander_avatar.webp",
+        commander_full:   COMMANDER_FULL_URL,
         elmo_crest:       "assets/icons/ui/elmo_crest.webp",
         tab_command_hub:  "assets/icons/arcade/tab_command_hub.webp",
         tab_oath_hall:    "assets/icons/arcade/tab_oath_hall.webp",
@@ -249,7 +251,7 @@
         "doll_helen": {"en": "Bannerwatch", "vi": "Cờ Hiệu Canh Gác", "full": "assets/tdolls/doll_helen_full.webp", "voice": "assets/voices/skills/doll_helen_skill.mp3", "fbVoice": "https://iopwiki.com/images/c/cf/Helen_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_support.mp3"},
         "doll_colphne": {"en": "Emergency Treatment", "vi": "Cấp Cứu Khẩn Cấp", "full": "assets/tdolls/doll_colphne_full.webp", "voice": "assets/voices/skills/doll_colphne_skill.mp3", "fbVoice": "https://iopwiki.com/images/9/92/Colphne_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_support.mp3"},
         "gfl2_sabrina": {"en": "Gourmet Spirit", "vi": "Tinh Thần Ẩm Thực", "full": "assets/tdolls/gfl2_sabrina_full.webp", "voice": "assets/voices/skills/gfl2_sabrina_skill.mp3", "fbVoice": "https://iopwiki.com/images/b/b0/Sabrina_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_support.mp3"},
-        "doll_tololo": {"en": "Morte Lumina", "vi": "Ánh Sao Diệt Vong", "full": "assets/tdolls/doll_tololo_full.webp", "voice": "assets/voices/skills/doll_tololo_skill.mp3", "fbVoice": "https://iopwiki.com/images/d/d4/Tololo_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_support.mp3"},
+        "doll_tololo": {"en": "Morte Lumina", "vi": "Ánh Sao Diệt Vong", "full": "assets/tdolls/doll_tololo_full.webp", "voice": "assets/voices/skills/doll_tololo_skill.mp3", "fbVoice": "assets/voices/doll_tololo_obtain.ogg", "sfx": "assets/sfx/arcade_skills/skill_support.mp3"},
         "gfl2_ksenia": {"en": "The Secret to Making Money", "vi": "Bí Quyết Kiếm Tiền", "full": "assets/tdolls/gfl2_ksenia_full.webp", "voice": "assets/voices/skills/gfl2_ksenia_skill.mp3", "fbVoice": "https://iopwiki.com/images/1/14/ksenia_GAIN_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_support.mp3"},
         "doll_voymastina": {"en": "Pile Bunker", "vi": "Cú Đấm Xuyên Giáp", "full": "assets/tdolls/doll_voymastina_full.webp", "voice": "assets/voices/skills/doll_voymastina_skill.mp3", "fbVoice": "https://iopwiki.com/images/b/b6/Voymastina_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_heavy.mp3"},
         "gfl2_klukai": {"en": "Devastating Drift", "vi": "Cú Drift Hủy Diệt", "full": "assets/tdolls/gfl2_klukai_full.webp", "voice": "assets/voices/skills/gfl2_klukai_skill.mp3", "fbVoice": "https://iopwiki.com/images/8/82/Klukai_Obtain_JP.ogg", "sfx": "assets/sfx/arcade_skills/skill_heavy.mp3"},
@@ -3247,6 +3249,8 @@
             };
             if (ch.id === "ch06") campaignState.crownUnlocked = true;
             saveCampaignState(campaignState);
+            const clearedCount = ["ch01", "ch02", "ch03", "ch04", "ch05", "ch06"].filter((k) => Boolean(campaignState.cleared[k])).length;
+            recordAch("arcade_campaign_clear", { clearedCount, crownUnlocked: clearedCount >= 6 });
             syncCtrlBarUi();
             claimDailyReward(`Chiến Dịch ${ch.code} (${bestRank})`);
             startVnSequence({
@@ -3307,7 +3311,16 @@
             dailyState = loadDailyState();
             dailyEl.innerHTML = `${ico("hud_trophy")} Thưởng ngày: ${dailyState.claims}/${DAILY_MAX_CLAIMS}`;
         }
+        const maylingBtn = document.getElementById("arcMaylingAchBtn");
+        if (maylingBtn) {
+            const mp = (window.__elmoAch && typeof window.__elmoAch.getMaylingProgress === "function")
+                ? window.__elmoAch.getMaylingProgress()
+                : { unlocked: 0, claimed: 0, total: 7 };
+            maylingBtn.innerHTML = `🔧 <span>Mayling Thành Tựu: <strong>${mp.unlocked}/${mp.total}</strong></span>`;
+            maylingBtn.title = `Xem 7 Thành Tựu Trạm Elmo thưởng Kỹ Sư Mayling Shen (V0 ➔ V6 MAX) — Đã mở ${mp.unlocked}/${mp.total}`;
+        }
     }
+    window.__elmoSyncMaylingArcadePill = syncCtrlBarUi;
 
     function returnToHub() {
         stopAllGameTimers();
@@ -4056,6 +4069,7 @@
 
         const cfg = overrideCfg ? Object.assign({}, overrideCfg) : {
             poolFilter: vCfg.poolFilter,
+            diffPreset: vCfg.diffPreset || "normal",
             qCount: modEndless ? 999 : vCfg.qCount,
             optCount: vCfg.optCount,
             timeLimit: modBlitz7s ? 7 : vCfg.timeLimit,
@@ -4195,6 +4209,7 @@
             playMiniTone(true);
             showScoreFloatPop(`+${pts}Đ${nextFev.level > 0 ? " 🔥" : ""}`, nextFev.level >= 2 ? "#ff6b2b" : "#fde047");
             recordAch("arcade_total_correct", 1);
+            recordAch("quiz_voice_streak", vRun.bestStreak);
             if (vRun.streak >= 3) ElmoAudienceEngine.setRefereeMood(vRun.ref, "streak");
         } else {
             vRun.streak = 0;
@@ -4269,6 +4284,7 @@
             finishCampaignStage(won, rank, vRun.score);
             return;
         }
+        if (won && vRun.cfg.diffPreset !== "easy") recordAch("mayling_voice_free_win", 1);
         if (won) claimDailyReward(`Đoán Giọng T-Doll (${vRun.score}đ)`);
         renderVoiceQuiz();
     }
@@ -4453,6 +4469,7 @@
 
         const cfg = overrideCfg ? Object.assign({}, overrideCfg) : {
             poolFilter: sCfg.poolFilter,
+            diffPreset: sCfg.diffPreset || "normal",
             qCount: modEndless ? 999 : sCfg.qCount,
             optCount: sCfg.optCount,
             timeLimit: sCfg.timeLimit,
@@ -4597,6 +4614,7 @@
             playMiniTone(true);
             showScoreFloatPop(`+${pts}Đ${nextFev.level > 0 ? " 🔥" : ""}`, nextFev.level >= 2 ? "#ff6b2b" : "#38bdf8");
             recordAch("arcade_total_correct", 1);
+            recordAch("quiz_weapon_streak", sRun.bestStreak);
             if (sRun.streak >= 3) ElmoAudienceEngine.setRefereeMood(sRun.ref, "streak");
         } else {
             sRun.streak = 0;
@@ -4674,6 +4692,10 @@
             finishCampaignStage(won, rank, sRun.score);
             return;
         }
+        const livesLost = sRun.cfg.livesMax > 0
+            ? Math.max(0, sRun.cfg.livesMax - sRun.livesLeft)
+            : Math.max(0, sRun.qIndex - sRun.correct);
+        if (won && sRun.cfg.diffPreset !== "easy" && livesLost <= 1) recordAch("mayling_sil_free_win", 1);
         if (won) claimDailyReward(`Soi Bóng Vũ Khí (${sRun.score}đ)`);
         renderSilhouetteQuiz();
     }
@@ -5073,6 +5095,11 @@
             saveDailyState(dailyState);
             computeLeaderboardData("hack", true);
             recordAch("arcade_total_correct", 1);
+            recordAch("hack_win", {
+                diff: hackState.diffKey,
+                expertPlus: hackState.diffKey === "expert" || hackState.diffKey === "master",
+                master: hackState.diffKey === "master",
+            });
             showScoreFloatPop(`MÁY #${nextWins} PHÁ XONG! +30s`, "#4ade80");
             const nextDiff = nextWins >= 6 ? "master" : (nextWins >= 4 ? "expert" : (nextWins >= 2 ? "advanced" : "novice"));
             const carryTime = Math.min(180, hackState.timeLeft + 30);
@@ -5093,6 +5120,11 @@
             saveDailyState(dailyState);
             computeLeaderboardData("hack", true);
             recordAch("arcade_total_correct", 1);
+            recordAch("hack_win", {
+                diff: hackState.diffKey,
+                expertPlus: hackState.diffKey === "expert" || hackState.diffKey === "master",
+                master: hackState.diffKey === "master",
+            });
             ElmoAudienceEngine.setRefereeMood(hackRef, "win");
             hackState.logs.unshift({ txt: `> [${hackRef.name.toUpperCase()}]: ${hackRef.line}`, ref: true });
             if (activeCampaignCtx) {
@@ -5454,6 +5486,7 @@
             playMiniTone(true);
             showScoreFloatPop(`TẦNG ${memState.floor} XONG! +${bonus}Đ`, "#facc15");
             recordAch("arcade_total_correct", memState.pairs);
+            recordAch("memory_win", { moves: memState.moves, sizeKey: memState.sizeKey, isFreeplay: !activeCampaignCtx });
             setTimeout(() => initMemoryGame({
                 pool: memState.poolKey, sizeKey: memState.sizeKey,
                 floor: nextFloor, totalScore: nextScore,
@@ -5467,6 +5500,7 @@
         if (won) {
             playMiniTone(true);
             recordAch("arcade_total_correct", memState.pairs);
+            recordAch("memory_win", { moves: memState.moves, sizeKey: memState.sizeKey, isFreeplay: !activeCampaignCtx });
             if (!dailyState.bestMemMs || memState.elapsedMs < dailyState.bestMemMs) {
                 dailyState.bestMemMs = memState.elapsedMs;
                 saveDailyState(dailyState);
@@ -5798,6 +5832,10 @@
 
         spawnTile2048(b, g2048.fastSpawn);
         g2048.maxTile = getMaxTile2048(b);
+        if (!activeCampaignCtx && g2048.maxTile >= 256 && !g2048._mayling256Sent) {
+            g2048._mayling256Sent = true;
+            recordAch("mayling_2048_free_256", g2048.maxTile);
+        }
         if (g2048.maxTile >= 128) ElmoAudienceEngine.setRefereeMood(g2048Ref, "streak");
 
         if (activeCampaignCtx && g2048.maxTile >= g2048.targetTile) {
@@ -5886,6 +5924,10 @@
                 notify("🔨 Búa Tạ Balthilde đã sẵn sàng — bấm vào bất kỳ 1 ô nào trên bàn để đập vỡ!");
             }
             st.maxTile = getMaxTile2048(b);
+            if (!activeCampaignCtx && st.maxTile >= 256 && !st._mayling256Sent) {
+                st._mayling256Sent = true;
+                recordAch("mayling_2048_free_256", st.maxTile);
+            }
             if (activeCampaignCtx && st.maxTile >= st.targetTile) {
                 finish2048Game(true);
                 return;
@@ -5900,6 +5942,10 @@
         g2048.over = true;
         g2048.won = won;
         recordAch("arcade_play", "elmo_2048");
+        if (!activeCampaignCtx && g2048.maxTile >= 256 && !g2048._mayling256Sent) {
+            g2048._mayling256Sent = true;
+            recordAch("mayling_2048_free_256", g2048.maxTile);
+        }
         if (g2048.score > dailyState.best2048 || g2048.maxTile > dailyState.best2048Tile) {
             dailyState.best2048 = Math.max(dailyState.best2048, g2048.score);
             dailyState.best2048Tile = Math.max(dailyState.best2048Tile, g2048.maxTile);
@@ -6134,7 +6180,7 @@
         cafeState = {
             cfg, goal: cfg.goal, timeLeft: cfg.timeSec,
             modMult: getModifierScoreMult("cafe"),
-            served: 0, missed: 0, score: 0, combo: 0,
+            served: 0, missed: 0, score: 0, combo: 0, hadFever: false,
             activeSeat: 0, tray: [],
             freezeLeft: 0, oneTapLeft: 0, feverForceLeft: 0,
             flashMsg: "", flashErr: false, status: "playing", seats,
@@ -6224,6 +6270,7 @@
                 setTimeout(() => finishCampaignStage(true, rank, cafeState.score), 750);
                 return;
             }
+            if (cafeState.hadFever && cafeState.missed === 0) recordAch("mayling_cafe_fever_clean", 1);
             claimDailyReward(`Café Zucchero Rush (${cafeState.score}đ)`);
         } else {
             playMiniTone(false);
@@ -6256,6 +6303,7 @@
         cs.combo += 1;
         const nextFev = getFeverInfo(cs.combo);
         if (nextFev.level > prevFev) playFeverTriggerSfx(nextFev.level);
+        if (nextFev.level > 0 || cs.feverForceLeft > 0) cs.hadFever = true;
         const effFeverMult = Math.max(nextFev.mult, cs.feverForceLeft > 0 ? 2.0 : 1.0);
 
         let basePts = 100 + Math.round(seat.patience * 0.5) + Math.min(80, (cs.combo - 1) * 15);
@@ -6370,6 +6418,7 @@
                 cs.freezeLeft = Math.max(cs.freezeLeft, 10);
                 cs.feverForceLeft = Math.max(cs.feverForceLeft, 10);
                 cs.combo = Math.max(cs.combo, 3);
+                cs.hadFever = true;
                 playFeverTriggerSfx(1);
                 cs.flashMsg = "🔥 FEVER ×2 & Đóng băng kiên nhẫn 10s!";
                 cs.flashErr = false;
@@ -6619,6 +6668,7 @@
                         </label>
                     </div>
                     <div class="arc41-ctrl-right">
+                        <button type="button" class="arc41-tbtn" id="arcMaylingAchBtn" style="border-color:#fbbf24;color:#fde047;"></button>
                         <button type="button" class="arc41-tbtn" id="arcCutInToggleBtn"></button>
                         <span class="arc41-daily-pill" id="arcDailyPill"></span>
                     </div>
@@ -6638,6 +6688,14 @@
             arcadeBgmVolume = Math.max(0, Math.min(1, Number(sl.value || 0) / 100));
             try { localStorage.setItem(ARC_BGM_VOL_KEY, String(arcadeBgmVolume)); } catch (_) {}
             syncArcadeBgmPlayback();
+        });
+        const btnMayling = document.getElementById("arcMaylingAchBtn");
+        if (btnMayling) btnMayling.addEventListener("click", () => {
+            if (window.__elmoAch && typeof window.__elmoAch.openMaylingModal === "function") {
+                window.__elmoAch.openMaylingModal();
+            } else if (window.__elmoAch && typeof window.__elmoAch.openModal === "function") {
+                window.__elmoAch.openModal();
+            }
         });
         const btnCi = document.getElementById("arcCutInToggleBtn");
         if (btnCi) btnCi.addEventListener("click", () => {

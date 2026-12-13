@@ -107,21 +107,25 @@
         else weaponPool4.push(w);
     });
 
+    const isGachaAllowedDoll = (d) => Boolean(d && !d.gacha_excluded && !d.special_guest && d.universe !== "nikke");
+    const getUnitRoleLabel = (d) => (d && d.is_human) ? (d.unit_label || "KỸ SƯ ELMO") : "T-DOLL";
+
     const dollById = {};
     const dollPool5 = [];
     const dollPool4 = [];
     DOLL_ROSTER.forEach((d) => {
         dollById[d.id] = d;
+        if (d.gacha_excluded) return;
         if (d.rarity === 5) dollPool5.push(d);
         else dollPool4.push(d);
     });
 
-    const nonGuestDollPool4 = dollPool4.filter((d) => !d.special_guest && d.universe !== "nikke");
-    const militaryDollRoster = DOLL_ROSTER.filter((d) => !d.special_guest && d.universe !== "nikke");
-    const standardDolls5 = STANDARD_DOLL_5_IDS.map((id) => dollById[id]).filter((d) => d && !d.special_guest);
+    const nonGuestDollPool4 = dollPool4.filter((d) => isGachaAllowedDoll(d));
+    const militaryDollRoster = DOLL_ROSTER.filter((d) => isGachaAllowedDoll(d));
+    const standardDolls5 = STANDARD_DOLL_5_IDS.map((id) => dollById[id]).filter((d) => d && !d.special_guest && !d.gacha_excluded);
     const standardWeapons5 = STANDARD_WEAPON_5_IDS.map((id) => weaponById[id]).filter(Boolean);
-    const gfl1Dolls5 = DOLL_ROSTER.filter((d) => d.game_version === "GFL1" && d.rarity === 5 && !d.special_guest);
-    const gfl1Dolls4 = DOLL_ROSTER.filter((d) => d.game_version === "GFL1" && d.rarity === 4 && !d.special_guest);
+    const gfl1Dolls5 = DOLL_ROSTER.filter((d) => d.game_version === "GFL1" && d.rarity === 5 && isGachaAllowedDoll(d));
+    const gfl1Dolls4 = DOLL_ROSTER.filter((d) => d.game_version === "GFL1" && d.rarity === 4 && isGachaAllowedDoll(d));
 
     const fo4ByRarity = { 1: [], 2: [], 3: [] };
     const fo4ById = {};
@@ -833,11 +837,14 @@
 
         if (!owned) {
             const sysName = type === "gfl2" ? "Fortification V0 → V6" : (type === "gfl1" ? "Dummy Link x1 → x5" : "Limit Break & Core Enhancement");
+            const unownedNote = d.gacha_excluded
+                ? `<span class="upg-note" style="color:#fbbf24; font-weight:700;">🏆 ${esc(d.obtain_hint || "Thưởng Thành Tựu Arcade")}</span>`
+                : `<span class="upg-note">Chưa sở hữu</span>`;
             return `
                 <div class="upg-panel ${type}">
                     <div class="upg-head">
                         <span class="upg-title">${sysName}</span>
-                        <span class="upg-note">Chưa sở hữu</span>
+                        ${unownedNote}
                     </div>
                 </div>
             `;
@@ -848,6 +855,12 @@
                 const on = lvl >= (i + 1);
                 return `<div class="upg-seg ${on ? "on-gfl2" : ""}">S${i + 1}</div>`;
             }).join("");
+            const maxNote = d.gacha_excluded
+                ? "★ ĐẠT TỐI ĐA V6 — Bản sao dư từ Thành Tựu tự đổi +30 Mảnh!"
+                : "★ ĐẠT TỐI ĐA V6 — Quay trùng thưởng gấp đôi Mảnh (×2)!";
+            const upgHint = d.gacha_excluded
+                ? `🏆 ${esc(d.obtain_hint || "Mở khóa & nâng MAX V6 qua 7 Thành Tựu Trạm Elmo")}`
+                : "Chuẩn GFL2: chỉ nâng bằng bản sao trùng (Gacha / đổi 300 Mảnh)";
             return `
                 <div class="upg-panel gfl2">
                     <div class="upg-head">
@@ -857,9 +870,9 @@
                     <div class="upg-seg-bar cols-6">${segs}</div>
                     <div class="upg-actions">
                         ${maxed
-                            ? `<span class="upg-note" style="color:#fde047; font-weight:700;">★ ĐẠT TỐI ĐA V6 — Quay trùng thưởng gấp đôi Mảnh (×2)!</span>`
+                            ? `<span class="upg-note" style="color:#fde047; font-weight:700;">${maxNote}</span>`
                             : `<button type="button" class="upg-btn" data-upg-doll="${esc(d.id)}" data-upg-method="dupe" ${dupes >= 1 ? "" : "disabled"}>Nâng ${esc(cost.nextLabel)} (1 Bản sao)</button>
-                               <span class="upg-note">Chuẩn GFL2: chỉ nâng bằng bản sao trùng (Gacha / đổi 300 Mảnh)</span>`}
+                               <span class="upg-note">${upgHint}</span>`}
                     </div>
                 </div>
             `;
@@ -2308,7 +2321,7 @@
         const rawCustom = JSON.parse(localStorage.getItem(TGM_CUSTOM_BANNER_KEY) || "null");
         if (rawCustom && typeof rawCustom === "object") {
             if (Array.isArray(rawCustom.dollIds)) {
-                tgmCustomState.dollIds = rawCustom.dollIds.filter((id) => Boolean(dollById[id])).slice(0, 4);
+                tgmCustomState.dollIds = rawCustom.dollIds.filter((id) => Boolean(dollById[id] && !dollById[id].gacha_excluded)).slice(0, 4);
             }
             if (Array.isArray(rawCustom.weaponIds)) {
                 tgmCustomState.weaponIds = rawCustom.weaponIds.map(Number).filter((wid) => Boolean(weaponById[wid])).slice(0, 4);
@@ -2344,7 +2357,7 @@
         const customOn = isTgmActive() && canUseTgmCustomOnBanner(def);
 
         if (customOn && def.mode === "doll" && tgmCustomState.dollIds.length > 0) {
-            const feats = tgmCustomState.dollIds.map((id) => dollById[id]).filter(Boolean);
+            const feats = tgmCustomState.dollIds.map((id) => dollById[id]).filter((d) => d && !d.gacha_excluded);
             if (feats.length) {
                 return { def, rot, epRot, era: null, isCustomTgm: true, featuredDolls: feats, rateUp4Dolls: [], featuredWeapons: [], rateUp4Weapons: [] };
             }
@@ -2357,8 +2370,8 @@
         }
 
         if (def.kind === "season_doll") {
-            const feats = (epRot.dolls5 || []).map((id) => dollById[id]).filter(Boolean);
-            const ru4 = (epRot.dolls4 || []).map((id) => dollById[id]).filter(Boolean);
+            const feats = (epRot.dolls5 || []).map((id) => dollById[id]).filter((d) => d && !d.gacha_excluded);
+            const ru4 = (epRot.dolls4 || []).map((id) => dollById[id]).filter((d) => d && !d.gacha_excluded);
             return { def, rot, epRot, era: null, isCustomTgm: false, seasonCfg: epRot, featuredDolls: feats, rateUp4Dolls: ru4, featuredWeapons: [], rateUp4Weapons: [] };
         }
         if (def.kind === "season_weapon") {
@@ -2367,11 +2380,11 @@
             return { def, rot, epRot, era: null, isCustomTgm: false, seasonCfg: epRot, featuredDolls: [], rateUp4Dolls: [], featuredWeapons: feats, rateUp4Weapons: ru4 };
         }
         if (def.id === "targeted_doll") {
-            const feats = (rot.dolls || []).map((id) => dollById[id]).filter(Boolean);
+            const feats = (rot.dolls || []).map((id) => dollById[id]).filter((d) => d && !d.gacha_excluded);
             return { def, rot, epRot, era: null, isCustomTgm: false, featuredDolls: feats, featuredWeapons: [] };
         }
         if (def.id === "selective_doll") {
-            const feats = SELECTIVE_DOLL_IDS.map((id) => dollById[id]).filter(Boolean);
+            const feats = SELECTIVE_DOLL_IDS.map((id) => dollById[id]).filter((d) => d && !d.gacha_excluded);
             return { def, rot, epRot, era: null, isCustomTgm: false, featuredDolls: feats, featuredWeapons: [] };
         }
         if (def.id === "standard_doll") {
@@ -3507,11 +3520,14 @@
             const dupTag = res.bonusCores
                 ? ` · ${res.maxDupeBonus ? "MAX ×2" : "+1 Bản sao"} (+${res.bonusCores} Mảnh${res.bonusDummyCores ? ` · +${res.bonusDummyCores} Core` : ""})`
                 : "";
-            subTxt = `${d.game_version}${g1} · ${d.wclass} · ${formatDollLevel(d, true)}${dupTag}`;
-            stampText = res.isNew
-                ? (is5 ? "NEW 5★ T-DOLL ACQUISITION" : "NEW T-DOLL ACQUISITION")
-                : (res.isRateUp ? "5★ RATE-UP ACQUISITION" : "5★ ELITE T-DOLL");
-            voiceUrl = d.voice_url || "";
+            const unitTag = getUnitRoleLabel(d);
+            subTxt = `${d.is_human ? `${unitTag} · NHÂN SỰ` : d.game_version}${g1} · ${d.wclass} · ${formatDollLevel(d, true)}${dupTag}`;
+            stampText = d.is_human
+                ? (res.isNew ? `NEW ★ ${unitTag} · NHÂN SỰ` : `${unitTag} · NHÂN SỰ (+1 BẢN SAO)`)
+                : (res.isNew
+                    ? (is5 ? "NEW 5★ T-DOLL ACQUISITION" : "NEW T-DOLL ACQUISITION")
+                    : (res.isRateUp ? "5★ RATE-UP ACQUISITION" : "5★ ELITE T-DOLL"));
+            voiceUrl = d.voice_url || d.greeting_voice_url || "";
             sfxKey = d.universe || "gfl2";
             qPair = getQuotePair(d, "doll");
 
@@ -3672,7 +3688,8 @@
     function showDollVoiceSpotlight(d, autoPlay = true) {
         const host = document.getElementById("gVoiceSpotlightHost");
         if (!host || !d) return;
-        const hasVoice = Boolean(d.voice_url);
+        const spotVoiceUrl = d.voice_url || d.greeting_voice_url || "";
+        const hasVoice = Boolean(spotVoiceUrl);
         const qPair = getQuotePair(d, "doll");
         const linkedWid = (d.weapon_ids && d.weapon_ids.length) ? d.weapon_ids[0] : 0;
 
@@ -3683,7 +3700,7 @@
                 </div>
                 <div class="vs-info">
                     <div class="vs-kicker">
-                        <span>${starsText(d.rarity)} T-DOLL ACQUISITION SPOTLIGHT</span>
+                        <span>${starsText(d.rarity)} ${esc(getUnitRoleLabel(d))} ACQUISITION SPOTLIGHT</span>
                         <span class="chat-avatar-tag ${d.universe === "gfl2" ? "gfl2" : (d.universe === "nikke" ? "nikke" : "gfl1")}">${esc(d.voice_label || d.game_version)}</span>
                     </div>
                     <h3 class="vs-name">${esc(d.name)} ${d.gfl1_name ? `<span style="font-size:13px; color:var(--text-soft);">(${esc(d.gfl1_name)})</span>` : ""}</h3>
@@ -3717,7 +3734,7 @@
             if (!hasVoice || typeof window.__elmoPlayTdollVoice !== "function") return;
             const pEl = document.getElementById("gSpotPortrait");
             window.__elmoPlayTdollVoice(
-                d.voice_url,
+                spotVoiceUrl,
                 () => { if (pEl) pEl.classList.add("speaking"); },
                 () => { if (pEl) pEl.classList.remove("speaking"); }
             );
@@ -3759,7 +3776,7 @@
                     <div class="gacha-card-inner">
                         <div class="gcard-face gcard-back ${res.rarity === 5 ? "r5-back" : ""}">
                             <div class="gcard-back-emblem">★</div>
-                            <div class="gcard-back-txt">T-DOLL</div>
+                            <div class="gcard-back-txt">${esc(getUnitRoleLabel(d))}</div>
                             <div class="gcard-back-hint">Bấm lật thẻ</div>
                         </div>
                         <div class="gcard-face gcard-front doll-full r${res.rarity}">
@@ -4666,7 +4683,9 @@
 
         const headerKicker = isDorothyForm
             ? `✨ PILGRIM · ★★★★★ · ${esc(dorothyProf.subtitle)}`
-            : `HỒ SƠ NHÂN VẬT · ${starsText(d.rarity)} · ${esc(d.game_version)} · ${esc(d.wclass)} ${owned ? `· ${esc(formatDollLevel(d, true))}` : ""}`;
+            : (d.is_human
+                ? `${esc(d.unit_label || "KỸ SƯ ELMO")} · NHÂN SỰ · ${starsText(d.rarity)} · ${esc(d.game_version)} · ${esc(d.wclass)} ${owned ? `· ${esc(formatDollLevel(d, true))}` : ""}`
+                : `HỒ SƠ NHÂN VẬT · ${starsText(d.rarity)} · ${esc(d.game_version)} · ${esc(d.wclass)} ${owned ? `· ${esc(formatDollLevel(d, true))}` : ""}`);
         const showAlias = Boolean(d.gfl1_name && d.gfl1_name.trim().toLowerCase() !== String(d.name || "").trim().toLowerCase());
         const headerTitleHtml = isDorothyForm
             ? `${esc(dorothyProf.title)}${displayNick}`
@@ -7339,7 +7358,7 @@
                 return;
             }
             const sc = document.createElement("script");
-            sc.src = "assets/data/arcade_campaign_fallback.js?v=4.1b";
+            sc.src = "assets/data/arcade_campaign_fallback.js?v=4.1c";
             sc.async = true;
             sc.onload = () => resolve(window.__ELMO_ARCADE_CAMPAIGN || null);
             sc.onerror = () => resolve(null);
@@ -7356,7 +7375,7 @@
             arcadeCampaignPromise = loadArcadeCampaignFallbackScript();
             return arcadeCampaignPromise;
         }
-        arcadeCampaignPromise = fetch("assets/data/arcade_campaign.json?v=4.1b")
+        arcadeCampaignPromise = fetch("assets/data/arcade_campaign.json?v=4.1c")
             .then((resp) => {
                 if (!resp.ok) throw new Error("HTTP " + resp.status);
                 return resp.json();
@@ -7395,11 +7414,11 @@
             return;
         }
         if (!arcadeLoadPromise) {
-            arcadeStageHostEl.innerHTML = `<div class="hub-loading-box">//// ĐANG NẠP TACTICAL ARCADE V4.1b &amp; CHIẾN DỊCH 6 CHƯƠNG...</div>`;
+            arcadeStageHostEl.innerHTML = `<div class="hub-loading-box">//// ĐANG NẠP TACTICAL ARCADE V4.1c &amp; CHIẾN DỊCH 6 CHƯƠNG...</div>`;
             const dataP = window.__ELMO_ARCADE_V41B
                 ? Promise.resolve(true)
-                : loadScriptSequential("assets/data/arcade_v41b_data.js?v=4.1b").catch(() => false);
-            const scriptP = dataP.then(() => loadScriptSequential("assets/data/elmo_arcade.js?v=4.1b"));
+                : loadScriptSequential("assets/data/arcade_v41b_data.js?v=4.1c").catch(() => false);
+            const scriptP = dataP.then(() => loadScriptSequential("assets/data/elmo_arcade.js?v=4.1c"));
             arcadeLoadPromise = Promise.all([scriptP, ensureArcadeCampaignLoaded()]);
         }
         arcadeLoadPromise.then(() => {
@@ -7456,17 +7475,23 @@
         const imgCls = e.kind === "doll"
             ? ((e.id === "doll_doro" && !isDorDex) ? "dex-card-img doll-tall doro-contain" : "dex-card-img doll-tall")
             : (e.isDark ? "dex-card-img dark" : "dex-card-img");
+        const dObj = e.kind === "doll" ? dollById[e.id] : null;
         const oathRec = (e.kind === "doll" && state.oaths && state.oaths[e.id]) ? state.oaths[e.id] : null;
-        let rightTag = `<span style="color:#64748b;">Chưa có</span>`;
+        let rightTag = (dObj && dObj.gacha_excluded)
+            ? `<span style="color:#fbbf24; font-weight:800; font-size:10px;" title="${esc(dObj.obtain_hint || "Thưởng Thành Tựu Arcade")}">🏆 Thưởng Thành Tựu Arcade</span>`
+            : `<span style="color:#64748b;">Chưa có</span>`;
         if (e.owned) {
-            if (e.kind === "doll" && dollById[e.id]) {
-                rightTag = renderDollUpgradeBadgeHtml(dollById[e.id]);
+            if (e.kind === "doll" && dObj) {
+                rightTag = renderDollUpgradeBadgeHtml(dObj);
             } else if (e.kind === "weapon") {
                 rightTag = renderWeaponUpgradeBadgeHtml(e.id);
             } else {
                 rightTag = `<span class="dex-count">x${e.count}</span>`;
             }
         }
+        const humanBadge = (dObj && dObj.is_human)
+            ? `<span style="font-size:9.5px; color:#38bdf8; font-weight:800; margin-right:4px;">${esc(dObj.unit_label || "KỸ SƯ ELMO")} ·</span>`
+            : "";
         const nameHtml = oathRec && oathRec.nickname
             ? `${oathRingSvg(12)}${esc(oathRec.nickname)} (${esc(e.name)})`
             : (oathRec ? `${oathRingSvg(12)}${esc(e.name)}` : esc(e.name));
@@ -7481,7 +7506,7 @@
                 <div class="dex-card-body">
                     <div class="dex-card-name">${nameHtml}</div>
                     <div class="dex-card-meta">
-                        <span style="color:${rColor}; font-weight:700;">${starsText(e.rarity)}</span>
+                        <span style="color:${rColor}; font-weight:700;">${humanBadge}${starsText(e.rarity)}</span>
                         ${rightTag}
                     </div>
                 </div>
@@ -8769,6 +8794,7 @@
         const q = (tgmCustomSearch ? tgmCustomSearch.value : "").trim().toLowerCase();
         if (tgmCustomMode === "doll") {
             const list = DOLL_ROSTER.filter((d) => {
+                if (d.gacha_excluded) return false;
                 if (tgmCustomFilter === "gfl2" && d.game_version !== "GFL2") return false;
                 if (tgmCustomFilter === "gfl1" && d.game_version !== "GFL1") return false;
                 if (tgmCustomFilter === "guest" && !d.special_guest && !d.elmo) return false;
@@ -9795,7 +9821,70 @@
             fullSquadPresets,
         };
     };
-    window.__elmoGrantAchReward = function (rew) {
+    // V4.1c: Cơ chế trao thưởng nhân vật Thành Tựu an toàn (chống cộng trùng, mở First Reveal nhãn KỸ SƯ ELMO, tự quy đổi +30 Mảnh khi vượt V6 MAX!)
+    function grantAchievementDoll(dollId, sourceLabel = "Thành Tựu Trạm Elmo", showFirstReveal = true) {
+        const d = dollById[dollId];
+        if (!d) return null;
+        const prev = state.ownedDolls[d.id] || 0;
+        const unitLbl = getUnitRoleLabel(d);
+        let res = null;
+        if (prev === 0) {
+            state.ownedDolls[d.id] = 1;
+            state.dollUpgrade[d.id] = getDollBaseLevel(d);
+            res = {
+                kind: "doll", rarity: d.rarity, doll: d, isNew: true, count: 1,
+                isRateUp: true, offRate: false, bonusCores: 0, bonusDummyCores: 0, maxDupeBonus: false, dupeAdded: false,
+            };
+            recordPullHistory(sourceLabel, res, `🔧 ${unitLbl} · Gia Nhập!`);
+            saveState();
+            renderHud();
+            if (activeGachaSub === "dex") renderDex();
+            if (activeGachaSub === "squad") renderSquad();
+            notify(`🔧 CHÚC MỪNG! ${unitLbl} · NHÂN SỰ — ${d.name} (V0) đã chính thức gia nhập biên chế Tàu Elmo!`);
+            if (showFirstReveal) {
+                const achMod = document.getElementById("achievementModal");
+                if (achMod && achMod.classList.contains("open")) achMod.classList.remove("open");
+                openFirstRevealShowcase([res], () => {
+                    renderHud();
+                    if (activeGachaSub === "dex") renderDex();
+                });
+            }
+            return { isNew: true, overflow: false, coresAdded: 0, res };
+        }
+        const curLvl = getDollLevel(d);
+        const curDupes = Number(state.dollDupes[d.id] || 0);
+        const maxLvl = getDollMaxLevel(d);
+        const overflow = (curLvl + curDupes) >= maxLvl;
+        state.ownedDolls[d.id] = prev + 1;
+        let coresAdded = 0;
+        if (overflow) {
+            coresAdded = 30;
+            state.cores += 30;
+            res = {
+                kind: "doll", rarity: d.rarity, doll: d, isNew: false, count: prev + 1,
+                isRateUp: true, offRate: false, bonusCores: 30, bonusDummyCores: 0, maxDupeBonus: true, dupeAdded: false,
+            };
+            recordPullHistory(sourceLabel, res, `🔧 ${unitLbl} · Dư V6 MAX (+30 Mảnh)`);
+            notify(`🔧 ${unitLbl} · ${d.name} đã đủ bản sao V6 MAX! Bản sao dư từ "${sourceLabel}" tự quy đổi thành +30 Mảnh!`);
+        } else {
+            state.dollDupes[d.id] = curDupes + 1;
+            res = {
+                kind: "doll", rarity: d.rarity, doll: d, isNew: false, count: prev + 1,
+                isRateUp: true, offRate: false, bonusCores: 0, bonusDummyCores: 0, maxDupeBonus: false, dupeAdded: true,
+            };
+            recordPullHistory(sourceLabel, res, `🔧 ${unitLbl} · +1 Bản sao nâng V6`);
+            notify(`🔧 +1 Bản sao ${unitLbl} · ${d.name} (${sourceLabel}) — sẵn sàng nâng cấp V${curLvl} ➔ V${Math.min(maxLvl, curLvl + curDupes + 1)}!`);
+        }
+        saveState();
+        renderHud();
+        if (activeGachaSub === "shop") renderTradingPost();
+        if (activeGachaSub === "dex") renderDex();
+        if (activeGachaSub === "squad") renderSquad();
+        return { isNew: false, overflow, coresAdded, res };
+    }
+    window.__elmoGrantAchievementDoll = grantAchievementDoll;
+
+    window.__elmoGrantAchReward = function (rew, sourceLabel = "Thành Tựu Trạm Elmo") {
         if (!rew || typeof rew !== "object") return;
         if (rew.targeted) state.targetedTickets += Number(rew.targeted) || 0;
         if (rew.standard) state.standardTickets += Number(rew.standard) || 0;
@@ -9813,6 +9902,13 @@
             }
             if (lastRev) {
                 notify("🎀 CHÚC MỪNG! Doro (5★) đã chính thức gia nhập biên chế Tàu Elmo! (Mở Vault-Tec Lunchbox với tỷ lệ ẩn 1% 'Đi Lậu Vé' để nâng MLB / Core +7 & Thệ Ước!)");
+            }
+        }
+        // V4.1c: Trao Mayling Shen (KỸ SƯ ELMO — V0 -> V6 MAX) qua 7 Thành Tựu Trạm Elmo!
+        if (rew.mayling && dollById["doll_mayling"]) {
+            const cnt = Math.max(1, Number(rew.mayling) || 1);
+            for (let k = 0; k < cnt; k++) {
+                grantAchievementDoll("doll_mayling", sourceLabel, k === 0);
             }
         }
         // Thưởng thêm tài nguyên Xưởng Chế Tạo Doll khi nhận thưởng Thành Tựu!

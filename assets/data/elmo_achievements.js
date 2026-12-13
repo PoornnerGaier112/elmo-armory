@@ -147,6 +147,14 @@
         v36_ada_soul: "assets/ach_bg/ach_v36_188_ada_soul.webp",
         v36_minutemen_beacon: "assets/ach_bg/ach_v36_189_minutemen_beacon.webp",
         v36_elmo_cinema_director: "assets/ach_bg/ach_v36_190_elmo_cinema.webp",
+        // V4.1c — 7 Thành Tựu Mayling Shen (Kỹ Sư Elmo V0 -> V6 MAX)
+        ach_mayling_v0: "assets/ach_bg/ach_mayling.webp",
+        ach_mayling_v1: "assets/ach_bg/ach_elmo_cabin.webp",
+        ach_mayling_v2: "assets/ach_bg/ach_armory_workbench.webp",
+        ach_mayling_v3: "assets/ach_bg/ach_fo4_pipboy.webp",
+        ach_mayling_v4: "assets/ach_bg/ach_elmo_squad.webp",
+        ach_mayling_v5: "assets/ach_bg/ach_griffin_prod.webp",
+        ach_mayling_v6: "assets/ach_bg/ach_zucchero.webp",
     };
 
     const ACH_GROUP_BG_POOLS = {
@@ -484,6 +492,17 @@
         { num: 213, id: "v39_chibi_memory_14", group: "gfl", icon: "assets/icons/achievements/ach_213.webp", title: "Siêu Trí Nhớ Lật Thẻ Chibi", desc: "Hoàn thành bàn mini-game Lật Thẻ Chibi T-Doll trong dưới 14 lượt lật.", reward: { targeted: 5, cores: 25 }, check: (t) => (t.bestMemoryMoves || 0) > 0 && (t.bestMemoryMoves || 999) < 14 },
         { num: 214, id: "v39_quiz_50_correct", group: "armory", icon: "assets/icons/achievements/ach_214.webp", title: "Giáo Quan Trường Bắn Elmo (50 Câu)", desc: "Tích lũy tổng cộng 50 câu trả lời đúng trên tất cả các chế độ Phòng Huấn Luyện.", reward: { targeted: 8, cores: 40 }, check: (t) => (t.arcadeTotalCorrect || 0) >= 50, prog: (t) => [Math.min(50, t.arcadeTotalCorrect || 0), 50] },
         { num: 215, id: "v39_gacha_ticket_hunter", group: "gacha", icon: "assets/icons/achievements/ach_215.webp", title: "Thợ Săn Vé Procurement", desc: "Nhận phần thưởng Vé Gacha từ các thử thách Phòng Huấn Luyện Elmo.", reward: { targeted: 5, standard: 5 }, check: (t) => (t.arcadeRewardsClaimed || 0) >= 1, prog: (t) => [Math.min(1, t.arcadeRewardsClaimed || 0), 1] },
+
+        // =====================================================================
+        // --- V4.1c: 7 THÀNH TỰU TRẠM ELMO THƯỞNG MAYLING SHEN (KỸ SƯ ELMO · V0 -> V6 MAX) (#216 -> #222) ---
+        // =====================================================================
+        { num: 216, id: "ach_mayling_v0", group: "gfl", subgroup: "🔧 Mayling · Trạm Elmo", icon: "assets/chibis/speaker_mayling.webp", maylingMilestone: true, title: "Giải Cứu Tàu Elmo (Mayling V0)", desc: "Hoàn thành đủ 6/6 Chương Chiến Dịch \"Sự Cố Đồng Bộ 404\" tại Phòng Huấn Luyện Trạm Elmo để chiêu mộ Kỹ Sư Mayling Shen (V0).", reward: { mayling: 1 }, check: (t) => Boolean(t.arcadeCampaignCleared6) || (t.arcadeCampaignChapters || 0) >= 6, prog: (t) => [t.arcadeCampaignCleared6 ? 6 : Math.min(6, t.arcadeCampaignChapters || 0), 6] },
+        { num: 217, id: "ach_mayling_v1", group: "gfl", subgroup: "🔧 Mayling · Trạm Elmo", icon: "assets/chibis/speaker_mayling.webp", maylingMilestone: true, title: "Tai Nghe Tần Số Chuẩn (01 Đoán Giọng)", desc: "Đạt chuỗi 5 câu đúng liên tiếp hoặc thắng 1 ván Tự Do từ mức Chuẩn trở lên ở 01 Đoán Giọng T-Doll (+1 Bản sao Mayling).", reward: { mayling: 1 }, check: (t) => (t.bestVoiceStreak || 0) >= 5 || (t.maylingVoiceFreeWin || 0) >= 1, prog: (t) => [(t.maylingVoiceFreeWin || 0) >= 1 ? 5 : Math.min(5, t.bestVoiceStreak || 0), 5] },
+        { num: 218, id: "ach_mayling_v2", group: "gfl", subgroup: "🔧 Mayling · Trạm Elmo", icon: "assets/chibis/speaker_mayling.webp", maylingMilestone: true, title: "Mắt Thần X-Ray (02 Soi Bóng)", desc: "Thắng 1 ván Tự Do từ mức Chuẩn trở lên mất tối đa 1 mạng ở 02 Soi Bóng Vũ Khí (+1 Bản sao Mayling).", reward: { mayling: 1 }, check: (t) => (t.maylingSilFreeWin || 0) >= 1, prog: (t) => [Math.min(1, t.maylingSilFreeWin || 0), 1] },
+        { num: 219, id: "ach_mayling_v3", group: "gfl", subgroup: "🔧 Mayling · Trạm Elmo", icon: "assets/chibis/speaker_mayling.webp", maylingMilestone: true, title: "Thợ Phá Khóa 2077 (03 Hack RobCo)", desc: "Phá thành công Terminal RobCo từ cấp Expert trở lên hoặc tích lũy tổng 3 máy (+1 Bản sao Mayling).", reward: { mayling: 1 }, check: (t) => (t.hackExpertPlusWins || 0) >= 1 || (t.hackMasterWins || 0) >= 1 || (t.hackWins || 0) >= 3, prog: (t) => [((t.hackExpertPlusWins || 0) >= 1 || (t.hackMasterWins || 0) >= 1) ? 3 : Math.min(3, t.hackWins || 0), 3] },
+        { num: 220, id: "ach_mayling_v4", group: "gfl", subgroup: "🔧 Mayling · Trạm Elmo", icon: "assets/chibis/speaker_mayling.webp", maylingMilestone: true, title: "Trí Nhớ Neural Cloud (04 Lật Thẻ)", desc: "Hoàn thành 1 bàn cỡ 4×4 trở lên trong chế độ Tự Do ở 04 Lật Thẻ Chibi (+1 Bản sao Mayling).", reward: { mayling: 1 }, check: (t) => (t.maylingMem4x4FreeWin || 0) >= 1, prog: (t) => [Math.min(1, t.maylingMem4x4FreeWin || 0), 1] },
+        { num: 221, id: "ach_mayling_v5", group: "gfl", subgroup: "🔧 Mayling · Trạm Elmo", icon: "assets/chibis/speaker_mayling.webp", maylingMilestone: true, title: "Kiện Hàng Hậu Cần (05 Elmo 2048)", desc: "Ghép đạt ô mốc 256 trở lên trong chế độ Tự Do ở 05 Elmo 2048 (+1 Bản sao Mayling).", reward: { mayling: 1 }, check: (t) => (t.mayling2048Free256 || 0) >= 1, prog: (t) => [Math.min(1, t.mayling2048Free256 || 0), 1] },
+        { num: 222, id: "ach_mayling_v6", group: "gfl", subgroup: "🔧 Mayling · Trạm Elmo", icon: "assets/chibis/speaker_mayling.webp", maylingMilestone: true, title: "Barista Hoàng Kim (06 Café Zucchero)", desc: "Hoàn thành 1 ca Tự Do có kích hoạt 🔥 FEVER và không để khách bỏ đi ở 06 Café Zucchero Rush (+1 Bản sao Mayling).", reward: { mayling: 1 }, check: (t) => (t.maylingCafeFeverZeroMiss || 0) >= 1, prog: (t) => [Math.min(1, t.maylingCafeFeverZeroMiss || 0), 1] },
     ];
     // Phủ nền đồng đều 100% cho toàn bộ 175 thẻ Thành Tựu (ảnh riêng + xoay vòng danh mục chống trùng nền liền kề)
     (function assignAchievementBackgrounds() {
@@ -672,6 +691,15 @@
             bestMemoryMoves: 0,
             arcadeTotalCorrect: 0,
             arcadeRewardsClaimed: 0,
+            // V4.1c Tracker Fields (7 Thành Tựu Mayling Shen V0 -> V6 MAX)
+            arcadeCampaignCleared6: false,
+            arcadeCampaignChapters: 0,
+            maylingVoiceFreeWin: 0,
+            maylingSilFreeWin: 0,
+            hackExpertPlusWins: 0,
+            maylingMem4x4FreeWin: 0,
+            mayling2048Free256: 0,
+            maylingCafeFeverZeroMiss: 0,
         };
     }
 
@@ -1212,6 +1240,7 @@
                     <div class="ach-progress-strip" id="achProgressStrip">
                         <span style="font-family:'Chakra Petch',var(--font-mono),sans-serif; font-size:14px; font-weight:700; color:#fde047;" id="achProgressVal">0 / ${ACH_DEFS.length} (0%)</span>
                         <div class="ach-bar-track"><div class="ach-bar-fill" id="achProgressFill" style="width:0%"></div></div>
+                        <button type="button" class="ach-fbtn" id="achMaylingProgPill" title="Lọc 7 Thành Tựu thưởng Kỹ Sư Elmo Mayling Shen (V0 → V6 MAX)" style="border-color:rgba(251,191,36,0.65); color:#fde047; font-family:var(--font-mono); font-size:11px; font-weight:800;">🔧 Mayling Thành Tựu: 0/7</button>
                         <span style="font-family:var(--font-mono); font-size:11px; color:#6ee7b7;" id="achUnclaimedMeta">Chưa nhận: 0</span>
                     </div>
                     <div class="ach-filters-bar" id="achFiltersBar">
@@ -1238,6 +1267,18 @@
                 renderAchievementModal();
             });
             document.getElementById("achSearchInput").addEventListener("input", renderAchievementModal);
+            const mayPill = document.getElementById("achMaylingProgPill");
+            if (mayPill) {
+                mayPill.addEventListener("click", () => {
+                    achTheaterMode = false;
+                    activeAchGroup = "all";
+                    activeAchStatus = "all";
+                    document.querySelectorAll("#achStatusFilters [data-ach-status]").forEach((x) => x.classList.toggle("active", x.dataset.achStatus === "all"));
+                    const inp = document.getElementById("achSearchInput");
+                    if (inp) inp.value = inp.value.trim().toLowerCase() === "ach_mayling" ? "" : "ach_mayling";
+                    renderAchievementModal();
+                });
+            }
             document.getElementById("achStatusFilters").addEventListener("click", (e) => {
                 const b = e.target.closest("[data-ach-status]");
                 if (!b) return;
@@ -1287,6 +1328,7 @@
         if (rew.dummyCores) parts.push(`+${rew.dummyCores} Dummy Core`);
         if (rew.rings) parts.push(`+${rew.rings} 💍 Nhẫn Thệ Ước`);
         if (rew.doro) parts.push(`+${rew.doro} 🎀 Doro (5★)`);
+        if (rew.mayling) parts.push(`+${rew.mayling} 🔧 Mayling Shen (KỸ SƯ ELMO)`);
         return parts.join(" · ");
     }
 
@@ -1340,10 +1382,49 @@
         const dotEl = document.getElementById("achRedDot");
         if (cntEl) cntEl.textContent = `${unlockedCnt}/${total}`;
         if (dotEl) dotEl.classList.toggle("visible", unclaimedCnt > 0);
+        if (typeof window.__elmoSyncMaylingArcadePill === "function") {
+            try { window.__elmoSyncMaylingArcadePill(); } catch (_) {}
+        }
+    }
+
+    const MAYLING_ACH_IDS = [
+        "ach_mayling_v0", "ach_mayling_v1", "ach_mayling_v2",
+        "ach_mayling_v3", "ach_mayling_v4", "ach_mayling_v5", "ach_mayling_v6",
+    ];
+
+    function getMaylingProgress() {
+        const unlocked = MAYLING_ACH_IDS.filter((id) => Boolean(achState.unlocked[id])).length;
+        const claimed = MAYLING_ACH_IDS.filter((id) => Boolean(achState.claimed[id])).length;
+        return { unlocked, claimed, total: MAYLING_ACH_IDS.length };
+    }
+
+    function syncArcadeProgressFromStorage() {
+        const tr = achState.tracker;
+        try {
+            const cRaw = JSON.parse(localStorage.getItem("elmo_arcade_campaign_v41") || "null");
+            if (cRaw && typeof cRaw === "object") {
+                const clr = (cRaw.cleared && typeof cRaw.cleared === "object") ? cRaw.cleared : {};
+                const cnt = ["ch01", "ch02", "ch03", "ch04", "ch05", "ch06"].filter((k) => Boolean(clr[k])).length;
+                tr.arcadeCampaignChapters = Math.max(tr.arcadeCampaignChapters || 0, cnt);
+                if (cnt >= 6 || Boolean(cRaw.crownUnlocked)) {
+                    tr.arcadeCampaignCleared6 = true;
+                    tr.arcadeCampaignChapters = 6;
+                }
+            }
+        } catch (_) {}
+        try {
+            const dRaw = JSON.parse(localStorage.getItem("elmo_arcade_daily_v1") || "null");
+            if (dRaw && typeof dRaw === "object") {
+                if (Number(dRaw.bestVoiceStreak || 0) > (tr.bestVoiceStreak || 0)) tr.bestVoiceStreak = Number(dRaw.bestVoiceStreak);
+                if (Number(dRaw.bestSilStreak || 0) > (tr.bestWeaponStreak || 0)) tr.bestWeaponStreak = Number(dRaw.bestSilStreak);
+                if (Number(dRaw.bestHackWins || 0) > (tr.hackWins || 0)) tr.hackWins = Number(dRaw.bestHackWins);
+            }
+        } catch (_) {}
     }
 
     function syncLegacyStorageOnce() {
         const tr = achState.tracker;
+        syncArcadeProgressFromStorage();
         try {
             const favs = JSON.parse(localStorage.getItem("elmo_armory_loadout_v1") || "[]");
             if (Array.isArray(favs)) tr.favCount = Math.max(tr.favCount || 0, favs.length);
@@ -1364,6 +1445,7 @@
     }
 
     function evaluateAll(silent = false) {
+        syncArcadeProgressFromStorage();
         const gSnap = getGachaSnapshot();
         const tr = achState.tracker;
 
@@ -1394,6 +1476,9 @@
             if (m && m.classList.contains("open")) renderAchievementModal();
         }
         syncNavBadge();
+        if (typeof window.__elmoSyncMaylingArcadePill === "function") {
+            try { window.__elmoSyncMaylingArcadePill(); } catch (_) {}
+        }
     }
 
     function claimOneAchievement(achId) {
@@ -1402,12 +1487,15 @@
         achState.claimed[ach.id] = true;
         saveAchState();
         if (typeof window.__elmoGrantAchReward === "function") {
-            window.__elmoGrantAchReward(ach.reward);
+            window.__elmoGrantAchReward(ach.reward, ach.title);
         }
         playAchSfx("claim");
         syncNavBadge();
         renderAchievementModal();
-        if (typeof window.__elmoShowToast === "function") {
+        if (typeof window.__elmoSyncMaylingArcadePill === "function") {
+            try { window.__elmoSyncMaylingArcadePill(); } catch (_) {}
+        }
+        if (typeof window.__elmoShowToast === "function" && !(ach.reward && ach.reward.mayling)) {
             window.__elmoShowToast(`🎁 Đã nhận thưởng Thành Tựu #${String(ach.num).padStart(3, "0")} "${ach.title}": ${formatRewardText(ach.reward)}!`);
         }
     }
@@ -1415,7 +1503,7 @@
     function claimAllAchievements() {
         const list = ACH_DEFS.filter((a) => Boolean(achState.unlocked[a.id]) && !achState.claimed[a.id]);
         if (!list.length) return;
-        const agg = { targeted: 0, standard: 0, lunchbox: 0, cores: 0, dummyCores: 0, rings: 0, doro: 0 };
+        const agg = { targeted: 0, standard: 0, lunchbox: 0, cores: 0, dummyCores: 0, rings: 0, doro: 0, mayling: 0 };
         list.forEach((a) => {
             achState.claimed[a.id] = true;
             const r = a.reward || {};
@@ -1426,14 +1514,18 @@
             agg.dummyCores += r.dummyCores || 0;
             agg.rings += r.rings || 0;
             agg.doro += r.doro || 0;
+            agg.mayling += r.mayling || 0;
         });
         saveAchState();
         if (typeof window.__elmoGrantAchReward === "function") {
-            window.__elmoGrantAchReward(agg);
+            window.__elmoGrantAchReward(agg, "Nhận Tất Cả Thành Tựu");
         }
         playAchSfx("medal");
         syncNavBadge();
         renderAchievementModal();
+        if (typeof window.__elmoSyncMaylingArcadePill === "function") {
+            try { window.__elmoSyncMaylingArcadePill(); } catch (_) {}
+        }
         if (typeof window.__elmoShowToast === "function") {
             window.__elmoShowToast(`🎁 Đã nhận tất cả ${list.length} Thành Tựu: ${formatRewardText(agg)}!`);
         }
@@ -1452,6 +1544,13 @@
         const claimAllBtn = document.getElementById("btnClaimAllAch");
         if (valEl) valEl.textContent = `${unlockedCnt} / ${total} (${Math.round((unlockedCnt / total) * 100)}%)`;
         if (fillEl) fillEl.style.width = `${(unlockedCnt / total) * 100}%`;
+        const mayPill = document.getElementById("achMaylingProgPill");
+        if (mayPill) {
+            const mp = getMaylingProgress();
+            mayPill.textContent = `🔧 Mayling Thành Tựu: ${mp.unlocked}/${mp.total}`;
+            const curQ = (document.getElementById("achSearchInput")?.value || "").trim().toLowerCase();
+            mayPill.classList.toggle("active", curQ === "ach_mayling");
+        }
         if (uncEl) uncEl.textContent = `Chưa nhận thưởng: ${unclaimedCnt}`;
         if (claimAllBtn) {
             claimAllBtn.style.display = (!achTheaterMode && unclaimedCnt > 0) ? "inline-flex" : "none";
@@ -1899,8 +1998,13 @@
             }
             case "hack_win": {
                 tr.hackWins = (tr.hackWins || 0) + 1;
-                if (data && typeof data === "object" && (data.master || data.hard || Number(data.difficulty || 0) >= 2)) {
-                    tr.hackMasterWins = (tr.hackMasterWins || 0) + 1;
+                if (data && typeof data === "object") {
+                    if (data.master || data.hard || Number(data.difficulty || 0) >= 2) {
+                        tr.hackMasterWins = (tr.hackMasterWins || 0) + 1;
+                    }
+                    if (data.expertPlus || data.master || data.diff === "expert" || data.diff === "master") {
+                        tr.hackExpertPlusWins = (tr.hackExpertPlusWins || 0) + 1;
+                    }
                 }
                 break;
             }
@@ -1909,6 +2013,34 @@
                 if (mv > 0) {
                     tr.bestMemoryMoves = tr.bestMemoryMoves > 0 ? Math.min(tr.bestMemoryMoves, mv) : mv;
                 }
+                if (data && typeof data === "object" && data.isFreeplay && (data.sizeKey === "4x4" || data.sizeKey === "4x6")) {
+                    tr.maylingMem4x4FreeWin = (tr.maylingMem4x4FreeWin || 0) + 1;
+                }
+                break;
+            }
+            case "arcade_campaign_clear": {
+                const cnt = Number(typeof data === "object" && data ? (data.clearedCount ?? 0) : data) || 0;
+                tr.arcadeCampaignChapters = Math.max(tr.arcadeCampaignChapters || 0, cnt);
+                if (cnt >= 6 || (data && data.crownUnlocked)) {
+                    tr.arcadeCampaignCleared6 = true;
+                    tr.arcadeCampaignChapters = 6;
+                }
+                break;
+            }
+            case "mayling_voice_free_win": {
+                tr.maylingVoiceFreeWin = (tr.maylingVoiceFreeWin || 0) + 1;
+                break;
+            }
+            case "mayling_sil_free_win": {
+                tr.maylingSilFreeWin = (tr.maylingSilFreeWin || 0) + 1;
+                break;
+            }
+            case "mayling_2048_free_256": {
+                tr.mayling2048Free256 = (tr.mayling2048Free256 || 0) + 1;
+                break;
+            }
+            case "mayling_cafe_fever_clean": {
+                tr.maylingCafeFeverZeroMiss = (tr.maylingCafeFeverZeroMiss || 0) + 1;
                 break;
             }
             case "arcade_total_correct": {
@@ -2523,6 +2655,18 @@
         record: recordEvent,
         evaluate: evaluateAll,
         openModal: openAchievementModal,
+        openMaylingModal: () => {
+            achTheaterMode = false;
+            activeAchGroup = "all";
+            activeAchStatus = "all";
+            openAchievementModal();
+            const inp = document.getElementById("achSearchInput");
+            if (inp) {
+                inp.value = "ach_mayling";
+                renderAchievementModal();
+            }
+        },
+        getMaylingProgress,
         playSfx: playAchSfx,
         triggerDorothyFlash,
         isDorothyUnlocked: () => Boolean(achState.unlocked["sec_dorothy_1pct"] || achState.tracker.dorothyMiracle),
