@@ -2,50 +2,63 @@
   "id": "vn_m5",
   "episode": "M5",
   "series": "Elmo Melee Fact",
+  "short_tag": "M5 // QUYỀN GIÁP KHÍ NÉN",
   "title": "Elmo Melee Fact — Tập M5: Quyền Giáp Khí Nén & Cú Đấm Shotgun Nổ Xác",
-  "subtitle": "Nói chuyện lãn lơ · Khoang Khí Tài Tàu Elmo · Ngoại Truyện Binh Khí Lạnh — Director's Cut (5 bộ quyền giáp cận chiến, chờ cấp mã #ID)",
-  "background": "assets/bg/bg_elmo_armory_m5.webp",
-  "alt_backgrounds": [
-    {
-      "label": "Khoang Khí Tài Tàu Elmo (Xưởng)",
-      "path": "assets/bg/bg_elmo_armory_m5.webp"
+  "subtitle": "Nói chuyện lãn lơ · Khoang Khí Tài Tàu Elmo · Ngoại Truyện Binh Khí Lạnh — Director's Cut",
+  "backgrounds": {
+    "armory_main": {
+      "label": "Khoang Khí Tài Tàu Elmo",
+      "path": "assets/bg/vn/armory_main.webp",
+      "position": "50% 48%"
     },
-    {
-      "label": "Hành Lang Nội Bộ Elmo",
-      "path": "assets/ach_bg/ach_elmo_corridor.webp"
+    "armory_workbench": {
+      "label": "Bàn Cơ Khí — Xưởng Kiểm Kê",
+      "path": "assets/bg/vn/armory_workbench.webp",
+      "position": "50% 52%"
     },
-    {
-      "label": "Ngoại Cảnh Tàu Elmo",
-      "path": "assets/bg/bg_gfl2.webp"
+    "armory_ordnance": {
+      "label": "Kho Đạn & Hỏa Lực Cận Chiến",
+      "path": "assets/bg/vn/armory_ordnance.webp",
+      "position": "50% 50%"
     }
-  ],
-  "bgm": [
-    {
-      "title": "Refitting Room (Khoang Khí Tài Elmo)",
-      "src": "assets/bgm/refitting_room.mp3"
+  },
+  "sfx": {
+    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
+    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
+    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
+    "book_slam": "assets/sfx/vn/book_slam.mp3",
+    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
+    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3"
+  },
+  "bgm": {
+    "calm": {
+      "id": "calm",
+      "title": "Sojourn — Elmo Daily",
+      "src": "assets/bgm/vn/elmo_daily_calm.mp3"
     },
-    {
-      "title": "Elmo Lounge (GFL2 Story)",
-      "src": "assets/bgm/story/story_gfl2_lounge.mp3"
+    "banter": {
+      "id": "banter",
+      "title": "Zucchero Café — Light Banter",
+      "src": "assets/bgm/vn/elmo_banter_light.mp3"
     },
-    {
-      "title": "Sparking Dream (Armory)",
-      "src": "assets/bgm/armory_sparking_dream.mp3"
+    "tension": {
+      "id": "tension",
+      "title": "Central Computer Room — Ordnance Inspection",
+      "src": "assets/bgm/vn/elmo_tension_beat.mp3"
     }
-  ],
+  },
   "characters": {
     "mayling": {
       "id": "mayling",
       "name": "Mayling Shen",
       "short": "Mayling",
-      "icon": "🔧",
       "faction": "Elmo Core",
-      "faction_tag": "ELMO CORE",
-      "color": "#ff6b2b",
-      "color_secondary": "#ff9f5a",
-      "pitch": 620,
-      "voice_cue": "assets/sfx/mayling_bonus.mp3",
-      "voice_alt": "assets/voices/skills/doll_mayling_skill.mp3",
+      "faction_tag": "ELMO ENGINEERING",
+      "color": "#f07c24",
+      "scale": 0.90,
+      "offsetY": 28,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/mayling_daily01.mp3",
       "sprites": {
         "neutral": "assets/vn_sprites/mayling_neutral.webp",
         "shock": "assets/vn_sprites/mayling_shock.webp",
@@ -57,14 +70,13 @@
       "id": "voymastina",
       "name": "Voymastina (AK-15)",
       "short": "Voymastina",
-      "icon": "🐺",
       "faction": "DEFY",
       "faction_tag": "TASK FORCE DEFY",
-      "color": "#ef4444",
-      "color_secondary": "#f87171",
-      "pitch": 340,
-      "voice_cue": "assets/voices/skills/doll_voymastina_skill.mp3",
-      "voice_alt": "",
+      "color": "#d9534f",
+      "scale": 1.04,
+      "offsetY": 0,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/voymastina_daily01.ogg",
       "sprites": {
         "neutral": "assets/vn_sprites/voymastina_neutral.webp",
         "serious": "assets/vn_sprites/voymastina_serious.webp"
@@ -74,14 +86,13 @@
       "id": "balthilde",
       "name": "Balthilde (LS/26)",
       "short": "Balthilde",
-      "icon": "🔧",
       "faction": "Frostfall / Monsoon",
-      "faction_tag": "FROSTFALL / MONSOON",
-      "color": "#10b981",
-      "color_secondary": "#34d399",
-      "pitch": 460,
-      "voice_cue": "assets/voices/vn/balthilde_daily01.ogg",
-      "voice_alt": "",
+      "faction_tag": "FROSTFALL SQUAD",
+      "color": "#2fa87c",
+      "scale": 0.90,
+      "offsetY": 20,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/balthilde_daily01.ogg",
       "sprites": {
         "neutral": "assets/vn_sprites/balthilde_neutral.webp",
         "happy": "assets/vn_sprites/balthilde_happy.webp",
@@ -92,14 +103,13 @@
       "id": "jiangyu",
       "name": "Jiangyu (Type 97)",
       "short": "Jiangyu",
-      "icon": "🥋",
       "faction": "Frostfall / Monsoon",
-      "faction_tag": "FROSTFALL / MONSOON",
-      "color": "#10b981",
-      "color_secondary": "#34d399",
-      "pitch": 660,
-      "voice_cue": "assets/voices/skills/gfl2_jiangyu_skill.mp3",
-      "voice_alt": "",
+      "faction_tag": "MONSOON SQUAD",
+      "color": "#2fa87c",
+      "scale": 0.95,
+      "offsetY": 24,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/jiangyu_daily01.ogg",
       "sprites": {
         "neutral": "assets/vn_sprites/jiangyu_neutral.webp",
         "happy": "assets/vn_sprites/jiangyu_happy.webp"
@@ -109,14 +119,13 @@
       "id": "krolik",
       "name": "Krolik (Charolic)",
       "short": "Krolik",
-      "icon": "🐰",
       "faction": "Elmo Core",
-      "faction_tag": "ELMO CORE",
-      "color": "#ff6b2b",
-      "color_secondary": "#fb923c",
-      "pitch": 520,
-      "voice_cue": "assets/voices/skills/doll_krolik_skill.mp3",
-      "voice_alt": "",
+      "faction_tag": "ELMO VANGUARD",
+      "color": "#f07c24",
+      "scale": 1.15,
+      "offsetY": -4,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/krolik_daily01.ogg",
       "sprites": {
         "neutral": "assets/vn_sprites/krolik_neutral.webp",
         "angry": "assets/vn_sprites/krolik_angry.webp"
@@ -126,14 +135,13 @@
       "id": "colphne",
       "name": "Colphne",
       "short": "Colphne",
-      "icon": "💉",
       "faction": "Elmo Core",
-      "faction_tag": "ELMO CORE",
-      "color": "#ff6b2b",
-      "color_secondary": "#fda4af",
-      "pitch": 700,
-      "voice_cue": "assets/voices/skills/doll_colphne_skill.mp3",
-      "voice_alt": "",
+      "faction_tag": "ELMO MEDICAL",
+      "color": "#f07c24",
+      "scale": 0.90,
+      "offsetY": 42,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/colphne_daily01.ogg",
       "sprites": {
         "neutral": "assets/vn_sprites/colphne_neutral.webp",
         "smug": "assets/vn_sprites/colphne_smug.webp",
@@ -144,14 +152,13 @@
       "id": "leva",
       "name": "Leva (UMP45)",
       "short": "Leva",
-      "icon": "🦊",
       "faction": "H.I.D.E. 404",
       "faction_tag": "H.I.D.E. 404",
-      "color": "#38bdf8",
-      "color_secondary": "#7dd3fc",
-      "pitch": 490,
-      "voice_cue": "assets/voices/skills/gfl2_leva_skill.mp3",
-      "voice_alt": "",
+      "color": "#4ea8de",
+      "scale": 0.92,
+      "offsetY": 14,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/leva_daily01.ogg",
       "sprites": {
         "neutral": "assets/vn_sprites/leva_neutral.webp",
         "smug": "assets/vn_sprites/leva_smug.webp"
@@ -161,14 +168,13 @@
       "id": "soppo",
       "name": "Soppo (M4 SOPMOD II)",
       "short": "Soppo",
-      "icon": "🐾",
       "faction": "AR Team",
       "faction_tag": "AR TEAM",
-      "color": "#38bdf8",
-      "color_secondary": "#60a5fa",
-      "pitch": 680,
-      "voice_cue": "assets/voices/skills/doll_soppo_skill.mp3",
-      "voice_alt": "",
+      "color": "#4ea8de",
+      "scale": 0.92,
+      "offsetY": 4,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/soppo_daily01.ogg",
       "sprites": {
         "neutral": "assets/vn_sprites/soppo_neutral.webp",
         "happy": "assets/vn_sprites/soppo_happy.webp",
@@ -179,14 +185,13 @@
       "id": "koleda",
       "name": "Koleda (AK-12)",
       "short": "Koleda",
-      "icon": "🐺",
       "faction": "DEFY",
       "faction_tag": "TASK FORCE DEFY",
-      "color": "#ef4444",
-      "color_secondary": "#fca5a5",
-      "pitch": 470,
-      "voice_cue": "assets/voices/skills/gfl2_koleda_skill.mp3",
-      "voice_alt": "",
+      "color": "#d9534f",
+      "scale": 0.99,
+      "offsetY": 8,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/koleda_daily01.ogg",
       "sprites": {
         "neutral": "assets/vn_sprites/koleda_neutral.webp",
         "smug": "assets/vn_sprites/koleda_smug.webp"
@@ -196,15 +201,14 @@
       "id": "vector",
       "name": "Vector",
       "short": "Vector",
-      "icon": "🔥",
       "faction": "H.I.D.E. 404",
       "faction_tag": "H.I.D.E. 404 · INCENDIARY",
-      "color": "#38bdf8",
-      "color_secondary": "#f97316",
-      "flame_accent": "#f97316",
-      "pitch": 410,
-      "voice_cue": "assets/voices/skills/gfl2_vector_skill.mp3",
-      "voice_alt": "",
+      "color": "#4ea8de",
+      "color_secondary": "#e07a32",
+      "scale": 0.93,
+      "offsetY": 12,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/vector_daily01.ogg",
       "sprites": {
         "neutral": "assets/vn_sprites/vector_neutral.webp",
         "happy": "assets/vn_sprites/vector_happy.webp"
@@ -213,33 +217,33 @@
   },
   "chapters": [
     { "id": "intro", "label": "Mở màn — Khoang Khí Tài Elmo", "step_index": 0 },
-    { "id": "w1", "label": "01 · Power Fist (Classic vs FO4)", "step_index": 9 },
-    { "id": "w2", "label": "02 · Greased Lightning", "step_index": 13 },
-    { "id": "w3", "label": "03 · Fisto! (Trạm MDPL-13)", "step_index": 17 },
-    { "id": "w4", "label": "04 · Ballistic Fist (Shotgun 0 cm)", "step_index": 27 },
-    { "id": "w5", "label": "05 · Two-Step Goodbye (Bom Xác)", "step_index": 32 },
-    { "id": "outro", "label": "Kết màn & Bảng Tổng Hợp M5", "step_index": 36 }
+    { "id": "w1", "label": "01 · Power Fist (Classic vs FO4)", "step_index": 8 },
+    { "id": "w2", "label": "02 · Greased Lightning", "step_index": 12 },
+    { "id": "w3", "label": "03 · Fisto! (Trạm MDPL-13)", "step_index": 16 },
+    { "id": "w4", "label": "04 · Ballistic Fist (Shotgun 0 cm)", "step_index": 25 },
+    { "id": "w5", "label": "05 · Two-Step Goodbye (Bom Xác)", "step_index": 30 },
+    { "id": "outro", "label": "Kết màn & Bảng Tổng Hợp M5", "step_index": 34 }
   ],
   "steps": [
     {
       "type": "narration",
       "chapter": "intro",
-      "tag": "ELMO MELEE FACT · TẬP M5 // DIRECTOR'S CUT",
+      "bg": "armory_main",
+      "bg_zoom": 1.0,
+      "bgm_cmd": "switch:calm",
+      "tag": "ELMO MELEE FACT · TẬP M5",
       "title": "Elmo Melee Fact — Tập M5: Quyền Giáp Khí Nén & Cú Đấm Shotgun Nổ Xác",
       "text": "Nói chuyện lãn lơ · Khoang Khí Tài Tàu Elmo · Ngoại Truyện Binh Khí Lạnh — Director's Cut (5 bộ quyền giáp cận chiến, chờ cấp mã #ID)",
       "clear_stage": true
     },
     {
-      "type": "sfx_banner",
-      "chapter": "intro",
-      "text": "BOONG!!",
-      "subtext": "TIẾNG KIM LOẠI NGÂN VANG RUNG CHUYỂN BÀN XƯỞNG",
-      "screen_shake": true,
-      "sfx_type": "boong"
-    },
-    {
       "type": "narration",
       "chapter": "intro",
+      "bg": "armory_main",
+      "bg_zoom": 1.04,
+      "sfx": "metal_clang_heavy",
+      "screen_shake": true,
+      "flash": "subtle",
       "text": "Voymastina đeo thử đôi quyền giáp cổ điển, gõ hai nắm đấm thép vào nhau. Tiếng kim loại ngân vang làm rung bần bật cả bàn xưởng, mấy con ốc vít lăn lóc rơi xuống sàn.",
       "stage": [
         { "speaker": "voymastina", "expr": "neutral", "slot": "right" }
@@ -272,7 +276,9 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
+      "sfx": "metal_clang_heavy",
       "screen_shake": true,
+      "bgm_cmd": "silence",
       "action": "gõ nhẹ hai nắm đấm thêm một cái, mặt bàn xưởng lại rung lên bần bật",
       "text": "Ghi sau."
     },
@@ -283,6 +289,7 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
+      "bgm_cmd": "resume",
       "action": "vừa lau tay vào tạp dề vừa cười toe vỗ vai Mayling",
       "text": "Yên tâm đi cô bé, cái bàn này chị hàn bằng thép tấm dày cộp, sập sao được! Còn đống ốc vít thì chị nhặt lại sau. Mấy đợt trước toàn kiếm với cưa rồi, hôm nay tới tiết mục đấm thẳng mặt mới đúng gu 15 chứ!"
     },
@@ -299,14 +306,18 @@
     {
       "type": "narration",
       "chapter": "w1",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.0,
       "tag": "CỤM 1 // QUYỀN GIÁP KHÍ NÉN CỔ ĐIỂN",
       "title": "CỤM 1: QUYỀN GIÁP KHÍ NÉN CỔ ĐIỂN — ĐỐI CHIẾU TRỰC DIỆN POWER FIST FALLOUT 4",
-      "text": "Găng đấm trợ lực khí nén chuẩn quân sự tiền chiến Thủ đô Hoang tàn & Mojave đối đầu trực diện búa phá bê-tông công nghiệp vùng Commonwealth.",
+      "text": "Găng đấm trợ lực khí nén chuẩn quân sự tiền chiến Thủ đô Hoang tàn & Mojave đối chiếu trực diện với phiên bản công nghiệp vùng Commonwealth.",
       "clear_stage": true
     },
     {
       "type": "weapon_card",
       "chapter": "w1",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.03,
       "weapon_key": "power_fist_classic",
       "index": 1,
       "name": "Power Fist — Quyền Giáp Khí Nén Cổ Điển",
@@ -327,13 +338,13 @@
         }
       },
       "bullets": [
-        "Găng đấm trợ lực khí nén (Pneumatic Power Fist) chuẩn quân sự tiền chiến FO3 / FNV.",
-        "Khung ống thép bọc kín khớp ngón tay + cụm pít-tông nén đặt dọc mu bàn tay phóng xung lực cực mạnh khi chạm đích.",
-        "Đối chiếu trực diện FO4 Vanilla: dáng găng chiến thuật gọn gàng ôm sát cẳng tay ≠ cục búa phá bê-tông sơn vàng khè cồng kềnh vùng Commonwealth.",
-        "T-Doll gắn liền: 🐺 Voymastina (AK-15) & 🔧 Balthilde (LS/26) — cả hai đang có mặt trên tàu Elmo."
+        "Găng đấm trợ lực khí nén (Pneumatic Power Fist) chuẩn quân sự tiền chiến Fallout 3 / New Vegas.",
+        "Khung ống thép bọc kín khớp ngón tay kết hợp cụm pít-tông nén đặt dọc mu bàn tay phóng xung lực cực mạnh khi chạm đích.",
+        "Đối chiếu trực diện FO4 Vanilla: dáng găng chiến thuật gọn gàng ôm sát cẳng tay khác hẳn cục búa phá bê-tông sơn vàng khè cồng kềnh vùng Commonwealth.",
+        "Nhân sự gắn liền: Voymastina (AK-15) và Balthilde (LS/26) — cả hai đang có mặt trên tàu Elmo."
       ],
       "full_lore": "Phiên bản găng đấm trợ lực khí nén (Pneumatic Power Fist) kinh điển của Fallout 3 / New Vegas mang chuẩn thiết kế quân sự tiền chiến gọn gàng: khung ống thép bọc kín khớp ngón tay chắc chắn kết hợp cụm pít-tông nén đặt dọc mu bàn tay, tự động phóng xung lực cực mạnh ngay khoảnh khắc nắm đấm chạm mục tiêu. Đối chiếu trực diện với Power Fist bản Fallout 4: trong khi bản cổ điển của Thủ đô Hoang tàn và Mojave mang dáng găng chiến thuật gọn gàng, ôm sát cẳng tay, thì bản Power Fist gốc của vùng Commonwealth lại biến hóa thành một cục búa phá bê-tông công nghiệp sơn vàng khè to đùng, cồng kềnh và nặng nề buộc chặt vào cánh tay (tương tự cách vùng Commonwealth \"công nghiệp hóa\" hơi thô cả con dao Ripper lẫn thanh Shishkebab!).",
-      "tdoll_note": "Vũ khí biểu tượng vũ trụ Fallout — khớp hoàn hảo với chiến thần cận chiến 🐺 Voymastina (AK-15) và thợ máy 🔧 Balthilde (LS/26) (cả hai đều đang có mặt trên tàu Elmo)."
+      "tdoll_note": "Vũ khí biểu tượng vũ trụ Fallout — khớp hoàn hảo với chiến thần cận chiến Voymastina (AK-15) và thợ máy Balthilde (LS/26) (cả hai đều đang có mặt trên tàu Elmo)."
     },
     {
       "type": "dialogue",
@@ -352,6 +363,7 @@
       "expr": "serious",
       "slot": "right",
       "motion": "nod",
+      "sfx": "pneumatic_hiss",
       "action": "nắm chặt bàn tay đang đeo bản cổ điển cho pít-tông nén rít nhẹ xì—tách, gật đầu dứt khoát",
       "text": "Gọn hơn. Không cản góc rút súng phụ. Lực đấm đủ bẻ gãy khớp giáp Power Armor."
     },
@@ -368,21 +380,26 @@
     {
       "type": "weapon_card",
       "chapter": "w2",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.05,
+      "bgm_cmd": "switch:banter",
       "weapon_key": "greased_lightning",
       "index": 2,
       "name": "Greased Lightning — Quyền Giáp Tia Chớp",
       "subtitle": "Unique · Gun Runners' Arsenal",
       "source_mod": "Classic Unarmed Pack",
       "universe": "FNV",
+      "loc_bg": "assets/bg/vn/loc_hidden_valley.webp",
+      "loc_label": "Boong-ke Hidden Valley · Brotherhood of Steel",
       "image": "assets/vn_weapons/m5/greased_lightning.webp",
       "bullets": [
         "Phiên bản độc bản trứ danh của Power Fist trong Fallout: New Vegas (Gun Runners' Arsenal).",
         "Mua từ Hiệp sĩ Torres tại boong-ke Hidden Valley của Brotherhood of Steel.",
-        "Giảm nhẹ uy lực đấm đơn để đổi lấy tốc độ hồi pít-tông nhanh phi lý — cỗ máy xả liên hoàn quyền tia chớp.",
-        "T-Doll gắn liền: 🥋 Jiangyu (Type 97) — chạm đúng đam mê phim võ thuật Kung-fu (đang có mặt trên Elmo)."
+        "Giảm nhẹ uy lực từng cú đấm đơn lẻ để đổi lấy tốc độ hồi pít-tông nhanh phi lý — xả liên hoàn quyền tốc độ tia chớp.",
+        "Nhân sự gắn liền: Jiangyu (Type 97) — chạm đúng đam mê phim võ thuật Kung-fu (đang có mặt trên tàu Elmo)."
       ],
       "full_lore": "Phiên bản độc bản trứ danh của Power Fist trong Fallout: New Vegas (Gun Runners' Arsenal — mua từ Hiệp sĩ Torres tại boong-ke Hidden Valley của Brotherhood of Steel). Giảm bớt chút uy lực từng cú đấm đơn lẻ nhưng đánh đổi lấy tốc độ hồi pít-tông nhanh đến mức phi lý — biến người đeo thành cỗ máy xả liên hoàn quyền tốc độ tia chớp, không cho đối thủ kịp mở mắt phản đòn!",
-      "tdoll_note": "Vũ khí độc bản Fallout: New Vegas — chạm đúng đam mê phim võ thuật Kung-fu của 🥋 Jiangyu (Type 97) (đang có mặt trên tàu Elmo).",
+      "tdoll_note": "Vũ khí độc bản Fallout: New Vegas — chạm đúng đam mê phim võ thuật Kung-fu của Jiangyu (Type 97) (đang có mặt trên tàu Elmo).",
       "clear_stage": true
     },
     {
@@ -392,6 +409,7 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
+      "sfx": "pneumatic_hiss",
       "action": "hí hửng xỏ găng vào hạ tấn đấm gió liên thanh VÙ—VÙ—VÙ—VÙ hệt màn xả quyền Vịnh Xuân trong phim võ thuật Hồng Kông, mắt sáng rực",
       "text": "Quá đã tay luôn Chỉ huy ơi!! Tốc độ pít-tông hồi nhanh như chớp — cảnh này mà quay chậm trên màn ảnh rộng là khán giả phải đứng dậy vỗ tay rần rần!"
     },
@@ -418,21 +436,25 @@
     {
       "type": "weapon_card",
       "chapter": "w3",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.02,
       "weapon_key": "fisto",
       "index": 3,
       "name": "Fisto! — Quyền Giáp Độc Bản Trạm Điện MDPL-13",
       "subtitle": "Unique · Capital Wasteland",
       "source_mod": "Classic Unarmed Pack",
       "universe": "FO3",
+      "loc_bg": "assets/bg/vn/loc_mdpl13.webp",
+      "loc_label": "Trạm Điện MDPL-13 · Thủ Đô Hoang Tàn",
       "image": "assets/vn_weapons/m5/fisto.webp",
       "bullets": [
         "Phiên bản độc bản siêu nặng đô giấu trong Trạm điện MDPL-13 tại Thủ đô Hoang tàn (Fallout 3).",
-        "Vỏ thép mòn tróc sơn đậm chất chiến trận, cụm pít-tông ép áp suất cao cho lực đấm vượt trội bản thường.",
-        "Trùng tên y hệt con robot Protectron \"dịch vụ đặc biệt\" ở Freeside (FNV) với câu thoại bất hủ \"Please assume the position\".",
-        "T-Doll gắn liền: 💉 Colphne & 🦊 Leva — bộ đôi hài đen trêu Chỉ huy tới bến!"
+        "Bề ngoài mòn tróc sơn đậm chất chiến trận nhưng cụm pít-tông ép áp suất cao cho lực đấm vượt trội bản thường.",
+        "Trùng tên y hệt con robot Protectron \"dịch vụ đặc biệt\" khét tiếng ở Freeside (FNV) với câu thoại bất hủ \"Please assume the position\".",
+        "Nhân sự gắn liền: Colphne và Leva — đủ sức trêu Chỉ huy tới bến."
       ],
       "full_lore": "Phiên bản độc bản siêu nặng đô của Power Fist giấu trong Trạm điện MDPL-13 tại Thủ đô Hoang tàn (Fallout 3): bề ngoài mòn tróc sơn đậm chất chiến trận nhưng cụm pít-tông ép áp suất cao cho lực đấm nặng hơn bản thường rất nhiều. Đặc biệt cái tên \"Fisto!\" lại trùng khớp y hệt tên con robot Protectron \"dịch vụ đặc biệt\" khét tiếng ở khu Freeside (Fallout: New Vegas) với câu thoại bất hủ \"Please assume the position\"!",
-      "tdoll_note": "Vũ khí độc bản hài đen bậc nhất Fallout 3 (đủ sức để 💉 Colphne và 🦊 Leva trêu Chỉ huy tới bến!).",
+      "tdoll_note": "Vũ khí độc bản hài đen bậc nhất Fallout 3 (đủ sức để Colphne và Leva trêu Chỉ huy tới bến!).",
       "clear_stage": true
     },
     {
@@ -442,8 +464,9 @@
       "expr": "smug",
       "slot": "right",
       "motion": "bounce",
+      "bgm_cmd": "silence",
       "action": "vừa đọc cái tên sơn tróc khắc trên vỏ thép liền cười khúc khích đầy ranh mãnh, ghé sát chọc hông Chỉ huy",
-      "text": "Ôi trời ơi~♡ Cái tên Fisto! nghe quen ghê á ông chú~ Chú có định ra lệnh 'xin hãy vào tư thế chuẩn bị' không nào~ Zako~💢"
+      "text": "Ôi trời ơi~ Cái tên Fisto! nghe quen ghê á ông chú~ Chú có định ra lệnh 'xin hãy vào tư thế chuẩn bị' không nào~ Zako~"
     },
     {
       "type": "dialogue",
@@ -472,20 +495,17 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
+      "bgm_cmd": "resume",
       "action": "vỗ vai Mayling cười khanh khách",
-      "text": "Mayling còn nhỏ trong sáng lắm, đừng tra hồ sơ con robot đó kẻo hỏng mắt nha~♡"
-    },
-    {
-      "type": "sfx_banner",
-      "chapter": "w4",
-      "text": "CẠCH—XÌ!",
-      "subtext": "NẮP THÙNG ĐẠN THÉP HÉ MỞ · MÙI THUỐC SÚNG BỐC LÊN",
-      "screen_shake": false,
-      "sfx_type": "click_hiss"
+      "text": "Mayling còn nhỏ trong sáng lắm, đừng tra hồ sơ con robot đó kẻo hỏng mắt nha~"
     },
     {
       "type": "narration",
       "chapter": "w4",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.0,
+      "sfx": "crate_latch_open",
+      "bgm_cmd": "switch:tension",
       "text": "Mayling đẩy hộp quyền giáp khí nén sang một bên rồi kéo lê một thùng đạn thép dài lên giữa bàn. Mùi thuốc súng thoang thoảng lập tức bay ra ngay khi nắp thùng vừa hé.",
       "stage": [
         { "speaker": "mayling", "expr": "neutral", "slot": "left" }
@@ -514,6 +534,8 @@
     {
       "type": "narration",
       "chapter": "w4",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.03,
       "tag": "CỤM 2 // CÚ ĐẤM ĐẠN HOA CẢI & QUẢ BOM SỐNG",
       "title": "CỤM 2: CÚ ĐẤM ĐẠN HOA CẢI — BALLISTIC FIST & QUẢ BOM SỐNG TWO-STEP GOODBYE",
       "text": "Khi lực đấm cận chiến kết hợp thẳng hai họng nòng shotgun 12-gauge bắn ở cự ly 0 cm — và cơ chế biến xác địch thành bom hẹn giờ.",
@@ -522,6 +544,8 @@
     {
       "type": "weapon_card",
       "chapter": "w4",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.05,
       "weapon_key": "ballistic_fist",
       "index": 4,
       "name": "Ballistic Fist — Quyền Giáp Nòng Shotgun",
@@ -530,13 +554,13 @@
       "universe": "FNV",
       "image": "assets/vn_weapons/m5/ballistic_fist.webp",
       "bullets": [
-        "Vũ khí đặc trưng của Cận vệ Praetorian (Caesar's Legion) & đặc nhiệm BoS trong Fallout: New Vegas.",
+        "Vũ khí đặc trưng của lực lượng Cận vệ Praetorian (Caesar's Legion) & đặc nhiệm BoS trong Fallout: New Vegas.",
         "Gắn thẳng cụm hai nòng shotgun đạn 12-gauge kích nổ bằng tấm áp lực ngay trên lưng nắm đấm.",
-        "Chạm mục tiêu lập tức ép cò bắn phát đạn hoa cải ở cự ly 0 cm — biến cú đấm thành đại bác cận chiến.",
-        "T-Doll gắn liền: 🐺 Voymastina, 🐾 Soppo & 🔧 Balthilde — tất cả đang có mặt trên tàu Elmo."
+        "Khoảnh khắc chạm mục tiêu lập tức ép cò bắn phát đạn hoa cải ở cự ly 0 cm — biến cú đấm thành phát đại bác cận chiến.",
+        "Nhân sự gắn liền: Voymastina, Soppo và Balthilde — tất cả đang có mặt trên tàu Elmo."
       ],
       "full_lore": "Một trong những phát minh điên rồ và ngầu nhất vũ trụ Fallout: New Vegas (vũ khí đặc trưng của lực lượng Cận vệ Praetorian thuộc Caesar's Legion và đặc nhiệm BoS): gắn thẳng cụm hai nòng súng shotgun đạn 12-gauge kích nổ bằng tấm áp lực ngay trên lưng nắm đấm! Khoảnh khắc nắm đấm đập trúng mục tiêu, lực va chạm lập tức ép cò bắn thẳng phát đạn hoa cải ở cự ly 0 cm xé nát phần ngực địch — biến một cú đấm tay không thành phát đại bác cận chiến!",
-      "tdoll_note": "Vũ khí biểu tượng Fallout: New Vegas — làm cả 🐺 Voymastina, 🐾 Soppo lẫn 🔧 Balthilde phát cuồng (tất cả đều đang có mặt trên tàu Elmo)."
+      "tdoll_note": "Vũ khí biểu tượng Fallout: New Vegas — làm cả Voymastina, Soppo lẫn Balthilde phát cuồng (tất cả đều đang có mặt trên tàu Elmo)."
     },
     {
       "type": "dialogue",
@@ -569,6 +593,7 @@
       "expr": "serious",
       "slot": "right",
       "motion": "nod",
+      "sfx": "shotgun_rack",
       "action": "bẻ khóa nạp thử hai vỏ đạn rỗng vào lưng nắm đấm kêu CẠCH gọn lỏn, gật nhẹ",
       "text": "Đấm trực tiếp. Bắn trực tiếp. Hợp."
     },
@@ -585,21 +610,25 @@
     {
       "type": "weapon_card",
       "chapter": "w5",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.07,
       "weapon_key": "two_step_goodbye",
       "index": 5,
       "name": "Two-Step Goodbye — Độc Bản \"Hai Bước Tạm Biệt\"",
       "subtitle": "Unique · Gun Runners' Arsenal",
       "source_mod": "Classic Unarmed Pack",
       "universe": "FNV",
+      "loc_bg": "assets/bg/vn/loc_freeside.webp",
+      "loc_label": "Mojave Wasteland · Gun Runners' Arsenal",
       "image": "assets/vn_weapons/m5/two_step_goodbye.webp",
       "bullets": [
-        "Biến thể độc bản điên cuồng bậc nhất của Ballistic Fist trong Fallout: New Vegas (GRA).",
-        "Tỷ lệ chí mạng siêu cao; cú đấm chí mạng hạ gục địch biến chính xác chết thành quả bom hẹn giờ kêu bíp—bíp.",
-        "Đúng nghĩa \"Hai Bước Tạm Biệt\" — Bước 1: đấm gục nó; Bước 2: chạy lùi thật nhanh trước khi nó nổ banh xác cả đám đồng bọn!",
-        "T-Doll gắn liền: 🔥 Vector & 🐾 Soppo — và cơn ác mộng đích thực của 🔧 Mayling Shen."
+        "Biến thể độc bản điên cuồng bậc nhất của Ballistic Fist trong Fallout: New Vegas (Gun Runners' Arsenal).",
+        "Tỷ lệ chí mạng siêu cao; cú đấm chí mạng hạ gục kẻ địch biến chính xác chết thành quả bom hẹn giờ phát sáng đỏ rồi nổ tung.",
+        "Đúng nghĩa \"Hai Bước Tạm Biệt\" — Bước 1: đấm gục nó; Bước 2: chạy lùi thật nhanh trước khi nó nổ banh xác cả đám đồng bọn xung quanh.",
+        "Nhân sự gắn liền: Vector và Soppo — cùng cơn ác mộng đích thực của Mayling Shen."
       ],
       "full_lore": "Biến thể độc bản điên cuồng bậc nhất của Ballistic Fist trong Fallout: New Vegas (Gun Runners' Arsenal). Không chỉ mang tỷ lệ chí mạng siêu cao, cú đấm chí mạng hạ gục kẻ địch còn kích hoạt một cơ chế quái đản: biến chính xác kẻ địch vừa chết thành một quả bom hẹn giờ kêu bíp—bíp phát sáng đỏ rồi phát nổ tung tóe sau vài giây — đúng nghĩa cái tên \"Hai Bước Tạm Biệt\" (Bước 1: đấm gục nó; Bước 2: chạy lùi thật nhanh trước khi nó nổ banh xác cả đám đồng bọn xung quanh!).",
-      "tdoll_note": "Vũ khí độc bản Fallout: New Vegas — sự kết hợp hoàn hảo cho 🔥 Vector và 🐾 Soppo (và cơn ác mộng đích thực của 🔧 Mayling Shen — cả ba đều đang có mặt trên tàu Elmo).",
+      "tdoll_note": "Vũ khí độc bản Fallout: New Vegas — sự kết hợp hoàn hảo cho Vector và Soppo (và cơn ác mộng đích thực của Mayling Shen — cả ba đều đang có mặt trên tàu Elmo).",
       "clear_stage": true
     },
     {
@@ -629,20 +658,18 @@
       "expr": "shock",
       "slot": "left",
       "motion": "shake",
+      "bgm_cmd": "silence",
       "action": "mặt cắt không còn giọt máu, hoảng hốt ôm chặt bảng điều khiển quay sang Chỉ huy van xin",
       "text": "Chỉ huy làm ơn ký lệnh cấm ngay giùm em!! Tuyệt đối không cho thử nghiệm cái găng nổ xác đó trong bán kính một trăm mét quanh tàu Elmo đâu nha — lỡ con quái nó ngã lăn ngược về phía gầm tàu rồi phát nổ là tụi mình mất luôn cặp bánh xích đấy ạ!!"
     },
     {
-      "type": "sfx_banner",
-      "chapter": "outro",
-      "text": "BỘP—BOONG!!",
-      "subtext": "CHỐT SỔ KIỂM KÊ CẬN CHIẾN — TẬP M5",
-      "screen_shake": true,
-      "sfx_type": "boong"
-    },
-    {
       "type": "dialogue",
       "chapter": "outro",
+      "bg": "armory_main",
+      "bg_zoom": 1.0,
+      "sfx": "book_slam",
+      "screen_shake": true,
+      "bgm_cmd": "switch:calm",
       "speaker": "mayling",
       "expr": "happy",
       "slot": "left",
@@ -669,7 +696,7 @@
       "slot": "right",
       "motion": "bounce",
       "action": "ngồi vắt vẻo trên thùng gỗ, tiện tay đẩy chiếc Fisto! trượt tới ngay mép bàn chỗ Chỉ huy ngồi rồi cười ranh mãnh",
-      "text": "Mayling run thì ai cũng thấy rõ~♡ Còn ông chú Chỉ huy nhớ đừng ngủ gật trong buổi họp đêm nhé, không em mượn Two-Step Goodbye đấm ra pháo hoa đó~ Mà em để sẵn cây Fisto! ở đây cho chú tự nghiên cứu, nhớ vào tư thế chuẩn bị trước khi khui nốt nửa sau thùng quyền giáp lát nữa nha~ Zako~"
+      "text": "Mayling run thì ai cũng thấy rõ~ Còn ông chú Chỉ huy nhớ đừng ngủ gật trong buổi họp đêm nhé, không em mượn Two-Step Goodbye đấm ra pháo hoa đó~ Mà em để sẵn cây Fisto! ở đây cho chú tự nghiên cứu, nhớ vào tư thế chuẩn bị trước khi khui nốt nửa sau thùng quyền giáp lát nữa nha~ Zako~"
     },
     {
       "type": "dialogue",
@@ -688,7 +715,9 @@
       "expr": "serious",
       "slot": "right",
       "motion": "nod",
+      "sfx": "metal_clang_heavy",
       "screen_shake": true,
+      "flash": "subtle",
       "action": "gõ hai nắm đấm thép vào nhau vang tiếng BOONG dứt khoát rồi gài thêm bộ Ballistic Fist ngang hông",
       "text": "Tôi lấy Power Fist. Còn Ballistic Fist để làm súng phụ."
     }
@@ -705,7 +734,7 @@
         "feature": "Găng khí nén FO3/FNV (gọn nhẹ ≠ búa bê-tông sơn vàng FO4)",
         "personnel": "Voymastina; Balthilde",
         "on_elmo": "Có",
-        "jump_step": 9
+        "jump_step": 8
       },
       {
         "stt": "2",
@@ -715,7 +744,7 @@
         "feature": "Power Fist độc bản BoS (hồi pít-tông siêu tốc xả liên hoàn)",
         "personnel": "Jiangyu; Krolik",
         "on_elmo": "Có",
-        "jump_step": 13
+        "jump_step": 12
       },
       {
         "stt": "3",
@@ -725,7 +754,7 @@
         "feature": "Power Fist độc bản Trạm MDPL-13 (áp suất cực mạnh, tên hài đen)",
         "personnel": "Colphne; Leva; Mayling",
         "on_elmo": "Có",
-        "jump_step": 17
+        "jump_step": 16
       },
       {
         "stt": "4",
@@ -735,7 +764,7 @@
         "feature": "Quyền giáp gắn 2 nòng shotgun 12-gauge (tấm áp lực nổ ở 0 cm)",
         "personnel": "Soppo; Koleda; Voymastina; Balthilde",
         "on_elmo": "Có",
-        "jump_step": 27
+        "jump_step": 25
       },
       {
         "stt": "5",
@@ -745,7 +774,7 @@
         "feature": "Ballistic Fist độc bản (chí mạng biến xác địch thành bom hẹn giờ)",
         "personnel": "Vector; Soppo; Mayling",
         "on_elmo": "Có",
-        "jump_step": 32
+        "jump_step": 30
       }
     ]
   }

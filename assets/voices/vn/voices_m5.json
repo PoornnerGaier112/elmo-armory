@@ -1,0 +1,52 @@
+{
+  "mayling": {
+    "file": "assets/voices/vn/mayling_daily01.mp3",
+    "source": "mayling_bonus.mp3",
+    "size_kb": 116.8
+  },
+  "voymastina": {
+    "file": "assets/voices/vn/voymastina_daily01.ogg",
+    "source": "Voymastina_Daily01_JP.ogg",
+    "size_kb": 287.3
+  },
+  "balthilde": {
+    "file": "assets/voices/vn/balthilde_daily01.ogg",
+    "source": "Balthilde_Daily01_JP.ogg",
+    "size_kb": 189.8
+  },
+  "jiangyu": {
+    "file": "assets/voices/vn/jiangyu_daily01.ogg",
+    "source": "Jiangyu_Daily01_JP.ogg",
+    "size_kb": 104.0
+  },
+  "krolik": {
+    "file": "assets/voices/vn/krolik_daily01.ogg",
+    "source": "Krolik_Daily01_JP.ogg",
+    "size_kb": 123.7
+  },
+  "colphne": {
+    "file": "assets/voices/vn/colphne_daily01.ogg",
+    "source": "Colphne_Daily01_JP.ogg",
+    "size_kb": 144.4
+  },
+  "leva": {
+    "file": "assets/voices/vn/leva_daily01.ogg",
+    "source": "Leva_Daily01_JP.ogg",
+    "size_kb": 128.9
+  },
+  "soppo": {
+    "file": "assets/voices/vn/soppo_daily01.ogg",
+    "source": "Soppo_Daily01_JP.ogg",
+    "size_kb": 57.2
+  },
+  "koleda": {
+    "file": "assets/voices/vn/koleda_daily01.ogg",
+    "source": "Koleda_Daily01_JP.ogg",
+    "size_kb": 95.1
+  },
+  "vector": {
+    "file": "assets/voices/vn/vector_daily01.ogg",
+    "source": "Vector_Daily01_JP.ogg",
+    "size_kb": 105.4
+  }
+}

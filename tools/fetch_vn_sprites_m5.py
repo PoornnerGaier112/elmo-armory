@@ -78,13 +78,12 @@ CHARACTERS = [
         "name": "Balthilde (LS/26)",
         "doll_id": "doll_balthilde",
         "faction": "Frostfall / Monsoon",
+        "below_ratio": 1.68,
         "srpg_models": ["CHA_Bathilda_SSR_01", "CHA_Bathilda_NPC_01"],
         "backup_names": ["Bathilde SSR", "Bathilde"],
         "expressions": {
             "neutral": ["CHA_Bathilda_Idle_01.exp3.json", "EMO_Bathilda_Idle_01.exp3.json", "Idle"],
             "happy": ["CHA_Bathilda_Smile_01.exp3.json", "EMO_Bathilda_Smile_01.exp3.json", "Smile"],
-            # Bathilde's official Cubism model only ships 6 expressions (Idle/Smile/Annoyed/Angry/Sad/Worried).
-            # Annoyed gives her signature confident side-eye / teasing smirk; documented transparently in manifest.
             "smug": ["CHA_Bathilda_Annoyed_01.exp3.json", "EMO_Bathilda_Annoyed_01.exp3.json", "Annoyed", "Smile"],
         },
     },
@@ -93,8 +92,6 @@ CHARACTERS = [
         "name": "Jiangyu (Type 97)",
         "doll_id": "gfl2_jiangyu",
         "faction": "Frostfall / Monsoon",
-        # Prefer Jiangyu SSR (playable outfit) on backup if NPC is civilian, OR srpg CHA_Jiangyu_NPC_01
-        # Wait: let's check SRPG first per prompt order; we can also check SSR!
         "srpg_models": ["CHA_Jiangyu_SSR_01", "CHA_Jiangyu_NPC_01"],
         "backup_names": ["Jiangyu SSR"],
         "expressions": {
@@ -107,6 +104,8 @@ CHARACTERS = [
         "name": "Krolik (Charolic)",
         "doll_id": "doll_krolik",
         "faction": "Elmo Core",
+        "below_ratio": 1.12,
+        "face_ratio": 0.42,
         "srpg_models": ["CHA_Charolic_SR_01", "CHA_Charolic_SSR_01"],
         "backup_names": ["Krolik SR", "Krolik SSR"],
         "expressions": {
@@ -119,7 +118,8 @@ CHARACTERS = [
         "name": "Colphne",
         "doll_id": "doll_colphne",
         "faction": "Elmo Core",
-        "prefer_backup": True,  # srpg-kr CHA_Colphne_SR_01 has a Cubism UV/mesh glitch; 0x795e69d8 Colphne SR is spotless
+        "below_ratio": 1.78,
+        "prefer_backup": True,
         "srpg_models": ["CHA_Colphne_SSR_01", "CHA_Colphne_N_01"],
         "backup_names": ["Colphne SR", "Colphne N"],
         "expressions": {
@@ -145,6 +145,7 @@ CHARACTERS = [
         "name": "Soppo (M4 SOPMOD II)",
         "doll_id": "doll_soppo",
         "faction": "AR Team",
+        "below_ratio": 2.05,
         "srpg_models": ["CHA_Soppo_02", "CHA_Sop_NPC_01"],
         "backup_names": ["Soppo Playable", "Soppo NPC"],
         "expressions": {
@@ -283,6 +284,7 @@ def postprocess_waist_up(
     is_full_body: bool = False,
     target_height: int = TARGET_HEIGHT,
     face_ratio: float = FACE_TARGET_RATIO,
+    below_ratio: Optional[float] = None,
     locked_params: Optional[Dict[str, float]] = None,
 ) -> Tuple[Image.Image, Dict[str, float]]:
     """
@@ -334,12 +336,13 @@ def postprocess_waist_up(
         desired_below = max(face_h * 3.4, th * 0.34)
         crop_y1 = min(y1, int(round(face_y_abs + desired_below)))
     else:
-        # Live2D models in GFL2 are mostly waist-up, though some (like Soppo) extend to mid-thigh.
-        # Cap below-face height at ~2.25x above-face height so all characters share uniform waist-up scale!
         src_above_est = max(face_h * 0.9, face_y_abs - y0)
-        max_below = max(face_h * 3.1, src_above_est * 2.25)
+        ratio = below_ratio if below_ratio is not None else 2.25
+        max_below = src_above_est * ratio
+        if below_ratio is None:
+            max_below = max(face_h * 3.1, max_below)
         crop_y1 = min(y1, int(round(face_y_abs + max_below)))
-        if y1 - crop_y1 < th * 0.06:
+        if below_ratio is None and (y1 - crop_y1 < th * 0.06):
             crop_y1 = y1
 
     crop_y0 = y0
@@ -704,11 +707,9 @@ def build_preview_html(manifest: dict):
             badge_txt = (
                 f"Live2D · {ex.get('model_id', '')}"
                 if source_type.startswith("live2d")
-                else "IOP Wiki Fallback"
+                else "IOP Wiki"
             )
             exp_raw = html.escape(ex.get("raw_expression") or "-")
-            note = html.escape(ex.get("note") or "")
-            note_html = f'<div class="tile-note">{note}</div>' if note else ""
             expr_tiles.append(
                 f"""
                 <div class="sprite-tile">
@@ -725,7 +726,6 @@ def build_preview_html(manifest: dict):
                             {ex['width']}×{ex['height']}px · {ex['size_kb']} KB · Face@{ex['face_y_pct']}%
                         </div>
                         <div class="tile-raw" title="{exp_raw}">Exp: {exp_raw}</div>
-                        {note_html}
                     </div>
                 </div>
                 """
@@ -974,7 +974,7 @@ def build_preview_html(manifest: dict):
       <span class="pill warn">IOP Fallback: {fallback_cnt}</span>
       <button type="button" class="toggle-btn" onclick="document.body.classList.toggle('hide-guides')">Toggle 35% Face Line</button>
       <button type="button" class="toggle-btn" onclick="document.body.classList.toggle('dark-checker')">Toggle Dark/Light Caro</button>
-      <a href="vn_pilot_m5.html" class="toggle-btn" style="text-decoration:none;">▶ Mở Pilot Tập M5</a>
+      <a href="vn_pilot_m5.html" class="toggle-btn" style="text-decoration:none;">Mở Tập M5</a>
     </div>
   </div>
   {''.join(cards_html)}
@@ -1109,7 +1109,8 @@ def main():
                     raw_img,
                     is_full_body=is_fb,
                     target_height=TARGET_HEIGHT,
-                    face_ratio=FACE_TARGET_RATIO,
+                    face_ratio=char_cfg.get("face_ratio", FACE_TARGET_RATIO),
+                    below_ratio=char_cfg.get("below_ratio"),
                     locked_params=locked_by_model.get(lock_key),
                 )
                 if lock_key not in locked_by_model:
@@ -1118,14 +1119,6 @@ def main():
                 out_file = OUT_DIR / f"{cid}_{expr_key}.webp"
                 out_img.save(out_file, "WEBP", quality=WEBP_QUALITY, method=6)
                 size_kb = round(out_file.stat().st_size / 1024.0, 1)
-
-                note = ""
-                if cid == "balthilde" and expr_key == "smug" and "Annoyed" in raw_exp:
-                    note = "Live2D Bathilde không có file Smirk riêng; ánh xạ từ Annoyed (liếc tự tin/cà khịa)"
-                elif cid == "colphne" and src_type == "live2d_backup":
-                    note = "Lấy từ nguồn dự phòng 0x795e69d8 (bản srpg-kr CHA_Colphne_SR_01 bị lỗi mesh/UV)"
-                elif is_fb:
-                    note = f"Fallback toàn thân cắt waist-up từ {raw_exp}"
 
                 sprite_meta = {
                     "expr": expr_key,
@@ -1137,7 +1130,6 @@ def main():
                     "height": out_img.height,
                     "size_kb": size_kb,
                     "face_y_pct": used_params["face_y_pct"],
-                    "note": note,
                 }
                 char_entry["sprites"].append(sprite_meta)
 

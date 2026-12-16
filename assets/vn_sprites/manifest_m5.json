@@ -1,6 +1,6 @@
 {
   "episode": "M5",
-  "generated_at": "2026-12-16 10:56:08",
+  "generated_at": "2026-12-16 11:52:13",
   "target_height_px": 820,
   "target_face_ratio": 0.35,
   "webp_quality": 85,
@@ -29,8 +29,7 @@
           "width": 872,
           "height": 820,
           "size_kb": 70.5,
-          "face_y_pct": 35.0,
-          "note": ""
+          "face_y_pct": 35.0
         },
         {
           "expr": "happy",
@@ -41,8 +40,7 @@
           "width": 872,
           "height": 820,
           "size_kb": 70.5,
-          "face_y_pct": 35.0,
-          "note": ""
+          "face_y_pct": 35.0
         },
         {
           "expr": "shock",
@@ -53,8 +51,7 @@
           "width": 872,
           "height": 820,
           "size_kb": 70.4,
-          "face_y_pct": 35.0,
-          "note": ""
+          "face_y_pct": 35.0
         },
         {
           "expr": "shy",
@@ -65,8 +62,7 @@
           "width": 872,
           "height": 820,
           "size_kb": 70.6,
-          "face_y_pct": 35.0,
-          "note": ""
+          "face_y_pct": 35.0
         }
       ]
     },
@@ -85,8 +81,7 @@
           "width": 766,
           "height": 820,
           "size_kb": 70.6,
-          "face_y_pct": 35.0,
-          "note": ""
+          "face_y_pct": 35.0
         },
         {
           "expr": "serious",
@@ -97,8 +92,7 @@
           "width": 766,
           "height": 820,
           "size_kb": 70.5,
-          "face_y_pct": 35.0,
-          "note": ""
+          "face_y_pct": 35.0
         }
       ]
     },
@@ -114,11 +108,10 @@
           "source": "live2d_srpg",
           "model_id": "CHA_Bathilda_SSR_01",
           "raw_expression": "CHA_Bathilda_Idle_01.exp3.json",
-          "width": 493,
+          "width": 721,
           "height": 820,
-          "size_kb": 45.3,
-          "face_y_pct": 35.0,
-          "note": ""
+          "size_kb": 59.0,
+          "face_y_pct": 35.0
         },
         {
           "expr": "happy",
@@ -126,11 +119,10 @@
           "source": "live2d_srpg",
           "model_id": "CHA_Bathilda_SSR_01",
           "raw_expression": "CHA_Bathilda_Smile_01.exp3.json",
-          "width": 493,
+          "width": 721,
           "height": 820,
-          "size_kb": 45.3,
-          "face_y_pct": 35.0,
-          "note": ""
+          "size_kb": 59.1,
+          "face_y_pct": 35.0
         },
         {
           "expr": "smug",
@@ -138,11 +130,10 @@
           "source": "live2d_srpg",
           "model_id": "CHA_Bathilda_SSR_01",
           "raw_expression": "CHA_Bathilda_Annoyed_01.exp3.json",
-          "width": 493,
+          "width": 721,
           "height": 820,
-          "size_kb": 45.2,
-          "face_y_pct": 35.0,
-          "note": "Live2D Bathilde không có file Smirk riêng; ánh xạ từ Annoyed (liếc tự tin/cà khịa)"
+          "size_kb": 59.0,
+          "face_y_pct": 35.0
         }
       ]
     },
@@ -161,8 +152,7 @@
           "width": 765,
           "height": 820,
           "size_kb": 78.8,
-          "face_y_pct": 42.6,
-          "note": ""
+          "face_y_pct": 42.6
         },
         {
           "expr": "happy",
@@ -173,8 +163,7 @@
           "width": 765,
           "height": 820,
           "size_kb": 78.6,
-          "face_y_pct": 42.6,
-          "note": ""
+          "face_y_pct": 42.6
         }
       ]
     },
@@ -190,11 +179,10 @@
           "source": "live2d_srpg",
           "model_id": "CHA_Charolic_SR_01",
           "raw_expression": "EMO_Charolic_Rest_Idle_01.exp3.json",
-          "width": 392,
+          "width": 519,
           "height": 820,
-          "size_kb": 47.4,
-          "face_y_pct": 35.0,
-          "note": ""
+          "size_kb": 57.9,
+          "face_y_pct": 42.0
         },
         {
           "expr": "angry",
@@ -202,11 +190,10 @@
           "source": "live2d_srpg",
           "model_id": "CHA_Charolic_SR_01",
           "raw_expression": "EMO_Charolic_Rest_Angry_01.exp3.json",
-          "width": 392,
+          "width": 519,
           "height": 820,
-          "size_kb": 47.3,
-          "face_y_pct": 35.0,
-          "note": ""
+          "size_kb": 57.9,
+          "face_y_pct": 42.0
         }
       ]
     },
@@ -222,11 +209,10 @@
           "source": "live2d_backup",
           "model_id": "Colphne SR",
           "raw_expression": "EMO_Colphne_N_Idle_01",
-          "width": 396,
+          "width": 486,
           "height": 820,
-          "size_kb": 52.0,
-          "face_y_pct": 35.0,
-          "note": "Lấy từ nguồn dự phòng 0x795e69d8 (bản srpg-kr CHA_Colphne_SR_01 bị lỗi mesh/UV)"
+          "size_kb": 67.3,
+          "face_y_pct": 35.0
         },
         {
           "expr": "happy",
@@ -234,11 +220,10 @@
           "source": "live2d_backup",
           "model_id": "Colphne SR",
           "raw_expression": "EMO_Colphne_N_Smile_01",
-          "width": 396,
+          "width": 486,
           "height": 820,
-          "size_kb": 51.9,
-          "face_y_pct": 35.0,
-          "note": "Lấy từ nguồn dự phòng 0x795e69d8 (bản srpg-kr CHA_Colphne_SR_01 bị lỗi mesh/UV)"
+          "size_kb": 67.3,
+          "face_y_pct": 35.0
         },
         {
           "expr": "smug",
@@ -246,11 +231,10 @@
           "source": "live2d_backup",
           "model_id": "Colphne SR",
           "raw_expression": "EMO_Colphne_N_Ridicule_01",
-          "width": 396,
+          "width": 486,
           "height": 820,
-          "size_kb": 51.9,
-          "face_y_pct": 35.0,
-          "note": "Lấy từ nguồn dự phòng 0x795e69d8 (bản srpg-kr CHA_Colphne_SR_01 bị lỗi mesh/UV)"
+          "size_kb": 67.3,
+          "face_y_pct": 35.0
         }
       ]
     },
@@ -269,8 +253,7 @@
           "width": 735,
           "height": 820,
           "size_kb": 55.1,
-          "face_y_pct": 35.0,
-          "note": ""
+          "face_y_pct": 35.0
         },
         {
           "expr": "smug",
@@ -281,8 +264,7 @@
           "width": 735,
           "height": 820,
           "size_kb": 55.3,
-          "face_y_pct": 35.0,
-          "note": ""
+          "face_y_pct": 35.0
         }
       ]
     },
@@ -298,11 +280,10 @@
           "source": "live2d_srpg",
           "model_id": "CHA_Soppo_02",
           "raw_expression": "EMO_Soppo_02_Idle_01",
-          "width": 533,
+          "width": 879,
           "height": 820,
-          "size_kb": 43.6,
-          "face_y_pct": 34.9,
-          "note": ""
+          "size_kb": 63.6,
+          "face_y_pct": 35.0
         },
         {
           "expr": "happy",
@@ -310,11 +291,10 @@
           "source": "live2d_srpg",
           "model_id": "CHA_Soppo_02",
           "raw_expression": "EMO_Soppo_02_Happy_01",
-          "width": 533,
+          "width": 879,
           "height": 820,
-          "size_kb": 43.4,
-          "face_y_pct": 34.9,
-          "note": ""
+          "size_kb": 63.1,
+          "face_y_pct": 35.0
         },
         {
           "expr": "shock",
@@ -322,11 +302,10 @@
           "source": "live2d_srpg",
           "model_id": "CHA_Soppo_02",
           "raw_expression": "EMO_Soppo_02_Excited_01",
-          "width": 533,
+          "width": 879,
           "height": 820,
-          "size_kb": 43.8,
-          "face_y_pct": 34.9,
-          "note": ""
+          "size_kb": 63.7,
+          "face_y_pct": 35.0
         }
       ]
     },
@@ -345,8 +324,7 @@
           "width": 1023,
           "height": 820,
           "size_kb": 73.0,
-          "face_y_pct": 35.0,
-          "note": ""
+          "face_y_pct": 35.0
         },
         {
           "expr": "smug",
@@ -357,8 +335,7 @@
           "width": 1023,
           "height": 820,
           "size_kb": 73.0,
-          "face_y_pct": 35.0,
-          "note": ""
+          "face_y_pct": 35.0
         }
       ]
     },
@@ -377,8 +354,7 @@
           "width": 645,
           "height": 820,
           "size_kb": 57.8,
-          "face_y_pct": 35.0,
-          "note": ""
+          "face_y_pct": 35.0
         },
         {
           "expr": "happy",
@@ -389,8 +365,7 @@
           "width": 645,
           "height": 820,
           "size_kb": 57.8,
-          "face_y_pct": 35.0,
-          "note": ""
+          "face_y_pct": 35.0
         }
       ]
     }
