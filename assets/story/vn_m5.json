@@ -5,6 +5,14 @@
   "short_tag": "M5 // QUYỀN GIÁP KHÍ NÉN",
   "title": "Elmo Melee Fact — Tập M5: Quyền Giáp Khí Nén & Cú Đấm Shotgun Nổ Xác",
   "subtitle": "Nói chuyện lãn lơ · Khoang Khí Tài Tàu Elmo · Ngoại Truyện Binh Khí Lạnh — Director's Cut",
+  "prev_ep": {
+    "key": "m4",
+    "label": "Tập M4"
+  },
+  "next_ep": {
+    "key": "m6",
+    "label": "Tập M6"
+  },
   "backgrounds": {
     "armory_main": {
       "label": "Khoang Khí Tài Tàu Elmo",
@@ -28,23 +36,36 @@
     "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
     "book_slam": "assets/sfx/vn/book_slam.mp3",
     "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
-    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3"
+    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3",
+    "door_kick": "assets/sfx/vn/door_kick.mp3",
+    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
+    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
+    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
+    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
+    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
+    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
+    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
+    "record_cut": "assets/sfx/vn/record_cut.mp3",
+    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
+    "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
+    "table_slap": "assets/sfx/vn/table_slap.mp3",
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3"
   },
   "bgm": {
-    "calm": {
-      "id": "calm",
-      "title": "Rest Time — Elmo Crew Deck",
-      "src": "assets/bgm/vn/elmo_daily_calm.mp3"
+    "refitting": {
+      "id": "refitting",
+      "title": "Refitting Room — Elmo Armory",
+      "src": "assets/bgm/refitting_room.mp3"
     },
-    "banter": {
-      "id": "banter",
-      "title": "Lightleap Pickup — Elmo Lounge",
-      "src": "assets/bgm/vn/elmo_banter_light.mp3"
+    "cafe_springfield": {
+      "id": "cafe_springfield",
+      "title": "Café De Springfield — GFL1 OST",
+      "src": "assets/bgm/arcade/bgm_zucchero.mp3"
     },
-    "tension": {
-      "id": "tension",
-      "title": "Enemies at Hand — Tactical Tension",
-      "src": "assets/bgm/vn/elmo_tension_beat.mp3"
+    "sparking_dream": {
+      "id": "sparking_dream",
+      "title": "Sparking Dream",
+      "src": "assets/bgm/armory_sparking_dream.mp3"
     }
   },
   "characters": {
@@ -55,15 +76,27 @@
       "faction": "Elmo Core",
       "faction_tag": "ELMO ENGINEERING",
       "color": "#f07c24",
-      "scale": 0.90,
-      "offsetY": 28,
+      "scale": 0.91,
+      "offsetY": 26,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/mayling_daily01.mp3",
       "sprites": {
-        "neutral": "assets/vn_sprites/mayling_neutral.webp",
-        "shock": "assets/vn_sprites/mayling_shock.webp",
-        "shy": "assets/vn_sprites/mayling_shy.webp",
-        "happy": "assets/vn_sprites/mayling_happy.webp"
+        "idle": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Idle_01.webp",
+        "neutral": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Idle_01.webp",
+        "cry": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Cry_01.webp",
+        "sad": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Cry_01.webp",
+        "shy": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Shy_01.webp",
+        "angry": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Angry_01.webp",
+        "drunk": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Drunk_01.webp",
+        "smile": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Smile_01.webp",
+        "happy": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Smile_01.webp",
+        "scared": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Scared_01.webp",
+        "shock": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Scared_01.webp",
+        "serious": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Serious_01.webp",
+        "vigilant": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Vigilant_01.webp",
+        "exhausted": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Exhausted_01.webp",
+        "surprised": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Surprised_01.webp",
+        "tentative": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Tentative_01.webp"
       }
     },
     "voymastina": {
@@ -73,13 +106,23 @@
       "faction": "DEFY",
       "faction_tag": "TASK FORCE DEFY",
       "color": "#d9534f",
-      "scale": 1.04,
+      "scale": 1.03,
       "offsetY": 0,
       "origin": "bottom center",
-      "voice_daily": "assets/voices/vn/voymastina_daily01.ogg",
+      "voice_daily": "assets/voices/vn/voymastina_daily01.mp3",
       "sprites": {
-        "neutral": "assets/vn_sprites/voymastina_neutral.webp",
-        "serious": "assets/vn_sprites/voymastina_serious.webp"
+        "idle": "assets/vn_sprites/voymastina/EMO_Voymastina_Idle_01.webp",
+        "neutral": "assets/vn_sprites/voymastina/EMO_Voymastina_Idle_01.webp",
+        "eager": "assets/vn_sprites/voymastina/EMO_Voymastina_Eager_01.webp",
+        "think": "assets/vn_sprites/voymastina/EMO_Voymastina_Think_01.webp",
+        "serious": "assets/vn_sprites/voymastina/EMO_Voymastina_Think_01.webp",
+        "astonish": "assets/vn_sprites/voymastina/EMO_Voymastina_Astonish_01.webp",
+        "shock": "assets/vn_sprites/voymastina/EMO_Voymastina_Astonish_01.webp",
+        "disagree": "assets/vn_sprites/voymastina/EMO_Voymastina_Disagree_01.webp",
+        "supperss": "assets/vn_sprites/voymastina/EMO_Voymastina_Supperss_01.webp",
+        "satisfied": "assets/vn_sprites/voymastina/EMO_Voymastina_Satisfied_01.webp",
+        "surprised": "assets/vn_sprites/voymastina/EMO_Voymastina_Surprised_01.webp",
+        "happy": "assets/vn_sprites/voymastina/EMO_Voymastina_Satisfied_01.webp"
       }
     },
     "balthilde": {
@@ -89,14 +132,20 @@
       "faction": "Frostfall / Monsoon",
       "faction_tag": "FROSTFALL SQUAD",
       "color": "#2fa87c",
-      "scale": 0.90,
-      "offsetY": 20,
+      "scale": 0.94,
+      "offsetY": 6,
       "origin": "bottom center",
-      "voice_daily": "assets/voices/vn/balthilde_daily01.ogg",
+      "voice_daily": "assets/voices/vn/balthilde_daily01.mp3",
       "sprites": {
-        "neutral": "assets/vn_sprites/balthilde_neutral.webp",
-        "happy": "assets/vn_sprites/balthilde_happy.webp",
-        "smug": "assets/vn_sprites/balthilde_smug.webp"
+        "idle": "assets/vn_sprites/balthilde/CHA_Bathilda_Idle_01.webp",
+        "neutral": "assets/vn_sprites/balthilde/CHA_Bathilda_Idle_01.webp",
+        "sad": "assets/vn_sprites/balthilde/CHA_Bathilda_Sad_01.webp",
+        "angry": "assets/vn_sprites/balthilde/CHA_Bathilda_Angry_01.webp",
+        "smile": "assets/vn_sprites/balthilde/CHA_Bathilda_Smile_01.webp",
+        "happy": "assets/vn_sprites/balthilde/CHA_Bathilda_Smile_01.webp",
+        "annoyed": "assets/vn_sprites/balthilde/CHA_Bathilda_Annoyed_01.webp",
+        "worried": "assets/vn_sprites/balthilde/CHA_Bathilda_Worried_01.webp",
+        "smug": "assets/vn_sprites/balthilde/CHA_Bathilda_Annoyed_01.webp"
       }
     },
     "jiangyu": {
@@ -106,13 +155,25 @@
       "faction": "Frostfall / Monsoon",
       "faction_tag": "MONSOON SQUAD",
       "color": "#2fa87c",
-      "scale": 0.95,
-      "offsetY": 24,
+      "scale": 0.97,
+      "offsetY": 10,
       "origin": "bottom center",
-      "voice_daily": "assets/voices/vn/jiangyu_daily01.ogg",
+      "voice_daily": "assets/voices/vn/jiangyu_daily01.mp3",
       "sprites": {
-        "neutral": "assets/vn_sprites/jiangyu_neutral.webp",
-        "happy": "assets/vn_sprites/jiangyu_happy.webp"
+        "idle": "assets/vn_sprites/jiangyu/EMO_Jiangyu_Idle_01.webp",
+        "neutral": "assets/vn_sprites/jiangyu/EMO_Jiangyu_Idle_01.webp",
+        "cry": "assets/vn_sprites/jiangyu/EMO_Jiangyu_Cry_01.webp",
+        "sad": "assets/vn_sprites/jiangyu/EMO_Jiangyu_Cry_01.webp",
+        "mad": "assets/vn_sprites/jiangyu/EMO_Jiangyu_Mad_01.webp",
+        "angry": "assets/vn_sprites/jiangyu/EMO_Jiangyu_Mad_01.webp",
+        "eager": "assets/vn_sprites/jiangyu/EMO_Jiangyu_Eager_01.webp",
+        "smile": "assets/vn_sprites/jiangyu/EMO_Jiangyu_Smile_01.webp",
+        "happy": "assets/vn_sprites/jiangyu/EMO_Jiangyu_Smile_01.webp",
+        "awkward": "assets/vn_sprites/jiangyu/EMO_Jiangyu_Awkward_01.webp",
+        "shy": "assets/vn_sprites/jiangyu/EMO_Jiangyu_Awkward_01.webp",
+        "serious": "assets/vn_sprites/jiangyu/EMO_Jiangyu_Serious_01.webp",
+        "surprised": "assets/vn_sprites/jiangyu/EMO_Jiangyu_Surprised_01.webp",
+        "shock": "assets/vn_sprites/jiangyu/EMO_Jiangyu_Surprised_01.webp"
       }
     },
     "krolik": {
@@ -122,13 +183,31 @@
       "faction": "Elmo Core",
       "faction_tag": "ELMO VANGUARD",
       "color": "#f07c24",
-      "scale": 1.15,
+      "scale": 1.12,
       "offsetY": -4,
       "origin": "bottom center",
-      "voice_daily": "assets/voices/vn/krolik_daily01.ogg",
+      "voice_daily": "assets/voices/vn/krolik_daily01.mp3",
       "sprites": {
-        "neutral": "assets/vn_sprites/krolik_neutral.webp",
-        "angry": "assets/vn_sprites/krolik_angry.webp"
+        "idle": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Idle_01.webp",
+        "neutral": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Idle_01.webp",
+        "shy": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Shy_01.webp",
+        "fury": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Fury_01.webp",
+        "rage": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Rage_01.webp",
+        "angry": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Rage_01.webp",
+        "tear": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Tear_01.webp",
+        "sad": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Tear_01.webp",
+        "proud": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Proud_01.webp",
+        "smug": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Proud_01.webp",
+        "smile": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Smile_01.webp",
+        "happy": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Smile_01.webp",
+        "awkward": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Awkward_01.webp",
+        "disdain": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Disdain_01.webp",
+        "serious": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Serious_01.webp",
+        "ridicule": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Ridicule_01.webp",
+        "surprised": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Surprised_01.webp",
+        "shock": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Surprised_01.webp",
+        "forbearance": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Forbearance_01.webp",
+        "indifferent": "assets/vn_sprites/krolik/EMO_Charolic_Rest_Indifferent_01.webp"
       }
     },
     "colphne": {
@@ -138,14 +217,37 @@
       "faction": "Elmo Core",
       "faction_tag": "ELMO MEDICAL",
       "color": "#f07c24",
-      "scale": 0.90,
-      "offsetY": 42,
+      "scale": 0.9,
+      "offsetY": 36,
       "origin": "bottom center",
-      "voice_daily": "assets/voices/vn/colphne_daily01.ogg",
+      "voice_daily": "assets/voices/vn/colphne_daily01.mp3",
       "sprites": {
-        "neutral": "assets/vn_sprites/colphne_neutral.webp",
-        "smug": "assets/vn_sprites/colphne_smug.webp",
-        "happy": "assets/vn_sprites/colphne_happy.webp"
+        "idle": "assets/vn_sprites/colphne/EMO_Colphne_N_Idle_01.webp",
+        "neutral": "assets/vn_sprites/colphne/EMO_Colphne_N_Idle_01.webp",
+        "cry": "assets/vn_sprites/colphne/EMO_Colphne_N_Cry_01.webp",
+        "sad": "assets/vn_sprites/colphne/EMO_Colphne_N_Cry_01.webp",
+        "pain": "assets/vn_sprites/colphne/EMO_Colphne_N_Pain_01.webp",
+        "rage": "assets/vn_sprites/colphne/EMO_Colphne_N_Rage_01.webp",
+        "angry": "assets/vn_sprites/colphne/EMO_Colphne_N_Rage_01.webp",
+        "tear": "assets/vn_sprites/colphne/EMO_Colphne_N_Tear_01.webp",
+        "smile": "assets/vn_sprites/colphne/EMO_Colphne_N_Smile_01.webp",
+        "happy": "assets/vn_sprites/colphne/EMO_Colphne_N_Smile_01.webp",
+        "think": "assets/vn_sprites/colphne/EMO_Colphne_N_Think_01.webp",
+        "serious": "assets/vn_sprites/colphne/EMO_Colphne_N_Think_01.webp",
+        "upset": "assets/vn_sprites/colphne/EMO_Colphne_N_Upset_01.webp",
+        "pain02": "assets/vn_sprites/colphne/EMO_Colphne_N_Pain02_01.webp",
+        "silent": "assets/vn_sprites/colphne/EMO_Colphne_N_Silent_01.webp",
+        "tender": "assets/vn_sprites/colphne/EMO_Colphne_N_Tender_01.webp",
+        "uneasy": "assets/vn_sprites/colphne/EMO_Colphne_N_Uneasy_01.webp",
+        "dislike": "assets/vn_sprites/colphne/EMO_Colphne_N_Dislike_01.webp",
+        "excited": "assets/vn_sprites/colphne/EMO_Colphne_N_Excited_01.webp",
+        "complain": "assets/vn_sprites/colphne/EMO_Colphne_N_Complain_01.webp",
+        "pleasant": "assets/vn_sprites/colphne/EMO_Colphne_N_Pleasant_01.webp",
+        "ridicule": "assets/vn_sprites/colphne/EMO_Colphne_N_Ridicule_01.webp",
+        "smug": "assets/vn_sprites/colphne/EMO_Colphne_N_Ridicule_01.webp",
+        "surprised": "assets/vn_sprites/colphne/EMO_Colphne_N_Surprised_01.webp",
+        "shock": "assets/vn_sprites/colphne/EMO_Colphne_N_Surprised_01.webp",
+        "tentative": "assets/vn_sprites/colphne/EMO_Colphne_N_Tentative_01.webp"
       }
     },
     "leva": {
@@ -155,13 +257,28 @@
       "faction": "H.I.D.E. 404",
       "faction_tag": "H.I.D.E. 404",
       "color": "#4ea8de",
-      "scale": 0.92,
-      "offsetY": 14,
+      "scale": 0.95,
+      "offsetY": 10,
       "origin": "bottom center",
-      "voice_daily": "assets/voices/vn/leva_daily01.ogg",
+      "voice_daily": "assets/voices/vn/leva_daily01.mp3",
       "sprites": {
-        "neutral": "assets/vn_sprites/leva_neutral.webp",
-        "smug": "assets/vn_sprites/leva_smug.webp"
+        "idle": "assets/vn_sprites/leva/EMO_Levva_Idle_01.webp",
+        "neutral": "assets/vn_sprites/leva/EMO_Levva_Idle_01.webp",
+        "cry": "assets/vn_sprites/leva/EMO_Levva_Cry_01.webp",
+        "sad": "assets/vn_sprites/leva/EMO_Levva_Cry_01.webp",
+        "angry": "assets/vn_sprites/leva/EMO_Levva_Angry_01.webp",
+        "happy": "assets/vn_sprites/leva/EMO_Levva_Happy_01.webp",
+        "smirk": "assets/vn_sprites/leva/EMO_Levva_Smirk_01.webp",
+        "smug": "assets/vn_sprites/leva/EMO_Levva_Smirk_01.webp",
+        "solemn": "assets/vn_sprites/leva/EMO_Levva_Solemn_01.webp",
+        "serious": "assets/vn_sprites/leva/EMO_Levva_Solemn_01.webp",
+        "tender": "assets/vn_sprites/leva/EMO_Levva_Tender_01.webp",
+        "suspect": "assets/vn_sprites/leva/EMO_Levva_Suspect_01.webp",
+        "helpless": "assets/vn_sprites/leva/EMO_Levva_Helpless_01.webp",
+        "ridicule": "assets/vn_sprites/leva/EMO_Levva_Ridicule_01.webp",
+        "surprised": "assets/vn_sprites/leva/EMO_Levva_Surprised_01.webp",
+        "shock": "assets/vn_sprites/leva/EMO_Levva_Surprised_01.webp",
+        "determined": "assets/vn_sprites/leva/EMO_Levva_Determined_01.webp"
       }
     },
     "soppo": {
@@ -171,14 +288,25 @@
       "faction": "AR Team",
       "faction_tag": "AR TEAM",
       "color": "#4ea8de",
-      "scale": 0.92,
-      "offsetY": 4,
+      "scale": 0.97,
+      "offsetY": 8,
       "origin": "bottom center",
-      "voice_daily": "assets/voices/vn/soppo_daily01.ogg",
+      "voice_daily": "assets/voices/vn/soppo_daily01.mp3",
       "sprites": {
-        "neutral": "assets/vn_sprites/soppo_neutral.webp",
-        "happy": "assets/vn_sprites/soppo_happy.webp",
-        "shock": "assets/vn_sprites/soppo_shock.webp"
+        "idle": "assets/vn_sprites/soppo/EMO_Soppo_02_Idle_01.webp",
+        "neutral": "assets/vn_sprites/soppo/EMO_Soppo_02_Idle_01.webp",
+        "cry": "assets/vn_sprites/soppo/EMO_Soppo_02_Cry_01.webp",
+        "sad": "assets/vn_sprites/soppo/EMO_Soppo_02_Cry_01.webp",
+        "angry": "assets/vn_sprites/soppo/EMO_Soppo_02_Angry_01.webp",
+        "crazy": "assets/vn_sprites/soppo/EMO_Soppo_02_Crazy_01.webp",
+        "happy": "assets/vn_sprites/soppo/EMO_Soppo_02_Happy_01.webp",
+        "panic": "assets/vn_sprites/soppo/EMO_Soppo_02_Panic_01.webp",
+        "shock": "assets/vn_sprites/soppo/EMO_Soppo_02_Panic_01.webp",
+        "excited": "assets/vn_sprites/soppo/EMO_Soppo_02_Excited_01.webp",
+        "furious": "assets/vn_sprites/soppo/EMO_Soppo_02_Furious_01.webp",
+        "serious": "assets/vn_sprites/soppo/EMO_Soppo_02_Serious_01.webp",
+        "confused": "assets/vn_sprites/soppo/EMO_Soppo_02_Confused_01.webp",
+        "dissatisfied": "assets/vn_sprites/soppo/EMO_Soppo_02_Dissatisfied_01.webp"
       }
     },
     "koleda": {
@@ -189,12 +317,29 @@
       "faction_tag": "TASK FORCE DEFY",
       "color": "#d9534f",
       "scale": 0.99,
-      "offsetY": 8,
+      "offsetY": 4,
       "origin": "bottom center",
-      "voice_daily": "assets/voices/vn/koleda_daily01.ogg",
+      "voice_daily": "assets/voices/vn/koleda_daily01.mp3",
       "sprites": {
-        "neutral": "assets/vn_sprites/koleda_neutral.webp",
-        "smug": "assets/vn_sprites/koleda_smug.webp"
+        "idle": "assets/vn_sprites/koleda/EMO_Koleda_Idle_01.webp",
+        "neutral": "assets/vn_sprites/koleda/EMO_Koleda_Idle_01.webp",
+        "cry": "assets/vn_sprites/koleda/EMO_Koleda_Cry_01.webp",
+        "sad": "assets/vn_sprites/koleda/EMO_Koleda_Cry_01.webp",
+        "shy": "assets/vn_sprites/koleda/EMO_Koleda_Shy_01.webp",
+        "angry": "assets/vn_sprites/koleda/EMO_Koleda_Angry_01.webp",
+        "happy": "assets/vn_sprites/koleda/EMO_Koleda_Happy_01.webp",
+        "panic": "assets/vn_sprites/koleda/EMO_Koleda_Panic_01.webp",
+        "shock": "assets/vn_sprites/koleda/EMO_Koleda_Panic_01.webp",
+        "proud": "assets/vn_sprites/koleda/EMO_Koleda_Proud_01.webp",
+        "smug": "assets/vn_sprites/koleda/EMO_Koleda_Proud_01.webp",
+        "smile": "assets/vn_sprites/koleda/EMO_Koleda_Smile_01.webp",
+        "think": "assets/vn_sprites/koleda/EMO_Koleda_Think_01.webp",
+        "serious": "assets/vn_sprites/koleda/EMO_Koleda_Think_01.webp",
+        "worry": "assets/vn_sprites/koleda/EMO_Koleda_Worry_01.webp",
+        "injury": "assets/vn_sprites/koleda/EMO_Koleda_Injury_01.webp",
+        "laughing": "assets/vn_sprites/koleda/EMO_Koleda_laughing_01.webp",
+        "surprised": "assets/vn_sprites/koleda/EMO_Koleda_Surprised_01.webp",
+        "embarrassed": "assets/vn_sprites/koleda/EMO_Koleda_Embarrassed_01.webp"
       }
     },
     "vector": {
@@ -204,25 +349,63 @@
       "faction": "H.I.D.E. 404",
       "faction_tag": "H.I.D.E. 404 · INCENDIARY",
       "color": "#4ea8de",
-      "color_secondary": "#e07a32",
-      "scale": 0.93,
-      "offsetY": 12,
+      "scale": 0.99,
+      "offsetY": 10,
       "origin": "bottom center",
-      "voice_daily": "assets/voices/vn/vector_daily01.ogg",
+      "voice_daily": "assets/voices/vn/vector_daily01.mp3",
       "sprites": {
-        "neutral": "assets/vn_sprites/vector_neutral.webp",
-        "happy": "assets/vn_sprites/vector_happy.webp"
-      }
+        "idle": "assets/vn_sprites/vector/EMO_Vector_Idle_01.webp",
+        "neutral": "assets/vn_sprites/vector/EMO_Vector_Idle_01.webp",
+        "sad": "assets/vn_sprites/vector/EMO_Vector_Sad_01.webp",
+        "shy": "assets/vn_sprites/vector/EMO_Vector_Shy_01.webp",
+        "angry": "assets/vn_sprites/vector/EMO_Vector_Angry_01.webp",
+        "eager": "assets/vn_sprites/vector/EMO_Vector_Eager_01.webp",
+        "happy": "assets/vn_sprites/vector/EMO_Vector_Happy_01.webp",
+        "upset": "assets/vn_sprites/vector/EMO_Vector_Upset_01.webp",
+        "serious": "assets/vn_sprites/vector/EMO_Vector_Serious_01.webp",
+        "helpless": "assets/vn_sprites/vector/EMO_Vector_Helpless_01.webp",
+        "surprised": "assets/vn_sprites/vector/EMO_Vector_Surprised_01.webp",
+        "shock": "assets/vn_sprites/vector/EMO_Vector_Surprised_01.webp"
+      },
+      "color_secondary": "#e07a32"
     }
   },
   "chapters": [
-    { "id": "intro", "label": "Mở màn — Khoang Khí Tài Elmo", "step_index": 0 },
-    { "id": "w1", "label": "01 · Power Fist (Classic vs FO4)", "step_index": 8 },
-    { "id": "w2", "label": "02 · Greased Lightning", "step_index": 12 },
-    { "id": "w3", "label": "03 · Fisto! (Trạm MDPL-13)", "step_index": 16 },
-    { "id": "w4", "label": "04 · Ballistic Fist (Shotgun 0 cm)", "step_index": 25 },
-    { "id": "w5", "label": "05 · Two-Step Goodbye (Bom Xác)", "step_index": 30 },
-    { "id": "outro", "label": "Kết màn & Bảng Tổng Hợp M5", "step_index": 34 }
+    {
+      "id": "intro",
+      "label": "Mở màn — Khoang Khí Tài Elmo",
+      "step_index": 0
+    },
+    {
+      "id": "w1",
+      "label": "01 · Power Fist (Classic vs FO4)",
+      "step_index": 8
+    },
+    {
+      "id": "w2",
+      "label": "02 · Greased Lightning",
+      "step_index": 12
+    },
+    {
+      "id": "w3",
+      "label": "03 · Fisto! (Trạm MDPL-13)",
+      "step_index": 16
+    },
+    {
+      "id": "w4",
+      "label": "04 · Ballistic Fist (Shotgun 0 cm)",
+      "step_index": 25
+    },
+    {
+      "id": "w5",
+      "label": "05 · Two-Step Goodbye (Bom Xác)",
+      "step_index": 30
+    },
+    {
+      "id": "outro",
+      "label": "Kết màn & Bảng Tổng Hợp M5",
+      "step_index": 34
+    }
   ],
   "steps": [
     {
@@ -230,10 +413,10 @@
       "chapter": "intro",
       "bg": "armory_main",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:calm",
-      "tag": "ELMO MELEE · TẬP M5",
+      "bgm_cmd": "switch:refitting",
+      "tag": "ELMO MELEE FACT · TẬP M5",
       "title": "Elmo Melee Fact — Tập M5: Quyền Giáp Khí Nén & Cú Đấm Shotgun Nổ Xác",
-      "text": "Nói chuyện lãn lơ · Khoang Khí Tài Tàu Elmo · Ngoại Truyện Binh Khí Lạnh — Director's Cut (5 bộ quyền giáp cận chiến, chờ cấp mã #ID)",
+      "text": "Nói chuyện lãn lơ · Khoang Khí Tài Tàu Elmo · Ngoại Truyện Binh Khí Lạnh — Director's Cut (5 bộ quyền giáp cận chiến)",
       "clear_stage": true
     },
     {
@@ -246,7 +429,11 @@
       "flash": "subtle",
       "text": "Voymastina đeo thử đôi quyền giáp cổ điển, gõ hai nắm đấm thép vào nhau. Tiếng kim loại ngân vang làm rung bần bật cả bàn xưởng, mấy con ốc vít lăn lóc rơi xuống sàn.",
       "stage": [
-        { "speaker": "voymastina", "expr": "neutral", "slot": "right" }
+        {
+          "speaker": "voymastina",
+          "expr": "neutral",
+          "slot": "right"
+        }
       ]
     },
     {
@@ -266,6 +453,7 @@
       "expr": "shock",
       "slot": "left",
       "motion": "shake",
+      "sfx": "table_slap",
       "action": "vội đè hai tay lên mặt bàn giữ bộ dụng cụ khỏi trượt rơi",
       "text": "Chị Voymastina ơi!! Đó là hàng còn chưa kịp kiểm kê mà! Ít nhất cũng để em ghi biên bản trước khi chị đấm vào cái gì chứ!"
     },
@@ -278,7 +466,8 @@
       "motion": "nod",
       "sfx": "metal_clang_heavy",
       "screen_shake": true,
-      "bgm_cmd": "silence",
+      "bgm_cmd": "cut",
+      "fx": "deadpan",
       "action": "gõ nhẹ hai nắm đấm thêm một cái, mặt bàn xưởng lại rung lên bần bật",
       "text": "Ghi sau."
     },
@@ -297,9 +486,10 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "exhausted",
       "slot": "left",
-      "motion": "nod",
+      "motion": "recoil",
+      "sfx": "sweat_drop",
       "action": "ôm đầu thở hắt ra rồi lật sang trang sổ mới",
       "text": "…Ghi sổ! Hôm nay chuyển sang kiểm kê quyền giáp cận chiến với nửa đầu năm món trước — mở màn bằng màn đối chiếu hàng cổ điển nha!"
     },
@@ -308,7 +498,7 @@
       "chapter": "w1",
       "bg": "armory_workbench",
       "bg_zoom": 1.0,
-      "tag": "CỤM 1 // KHÍ NÉN CỔ ĐIỂN",
+      "tag": "CỤM 1 // QUYỀN GIÁP KHÍ NÉN CỔ ĐIỂN",
       "title": "CỤM 1: QUYỀN GIÁP KHÍ NÉN CỔ ĐIỂN — ĐỐI CHIẾU TRỰC DIỆN POWER FIST FALLOUT 4",
       "text": "Găng đấm trợ lực khí nén chuẩn quân sự tiền chiến Thủ đô Hoang tàn & Mojave đối chiếu trực diện với phiên bản công nghiệp vùng Commonwealth.",
       "clear_stage": true
@@ -353,6 +543,7 @@
       "expr": "smug",
       "slot": "left",
       "motion": "bounce",
+      "sfx": "table_slap",
       "action": "lôi phắt cục búa phá bê-tông sơn vàng của Commonwealth đặt đánh CỐP sát cạnh đôi găng cổ điển gọn lỏn, bật cười cà khịa",
       "text": "Chẳng hiểu dân vùng Boston này nghĩ gì mà từ con dao Ripper tới Power Fist cứ thích chế to bè ra như cái máy khoan công trường thế không biết!"
     },
@@ -382,7 +573,7 @@
       "chapter": "w2",
       "bg": "armory_workbench",
       "bg_zoom": 1.05,
-      "bgm_cmd": "switch:banter",
+      "bgm_cmd": "switch:cafe_springfield",
       "weapon_key": "greased_lightning",
       "index": 2,
       "name": "Greased Lightning — Quyền Giáp Tia Chớp",
@@ -406,7 +597,7 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "jiangyu",
-      "expr": "happy",
+      "expr": "eager",
       "slot": "left",
       "motion": "bounce",
       "sfx": "pneumatic_hiss",
@@ -417,7 +608,7 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "krolik",
-      "expr": "angry",
+      "expr": "disdain",
       "slot": "right",
       "motion": "nod",
       "action": "đứng bên khoanh tay, hừ mũi nhưng đôi mắt vẫn bám sát theo từng bóng quyền",
@@ -464,7 +655,8 @@
       "expr": "smug",
       "slot": "right",
       "motion": "bounce",
-      "bgm_cmd": "silence",
+      "bgm_cmd": "cut",
+      "sfx": "record_cut",
       "action": "vừa đọc cái tên sơn tróc khắc trên vỏ thép liền cười khúc khích đầy ranh mãnh, ghé sát chọc hông Chỉ huy",
       "text": "Ôi trời ơi~ Cái tên Fisto! nghe quen ghê á ông chú~ Chú có định ra lệnh 'xin hãy vào tư thế chuẩn bị' không nào~ Zako~"
     },
@@ -475,6 +667,7 @@
       "expr": "smug",
       "slot": "left",
       "motion": "nod",
+      "fx": "deadpan",
       "action": "chống cằm nhếch môi cười khẩy giải vây đầy thâm thúy",
       "text": "Fufu~ Con này là hàng đấm vỡ mặt ở trạm điện Thủ đô, không phải con robot lập trình lệch pha ngoài Freeside đâu. Đừng nhầm — mà ông chủ có muốn thử xem loại nào đau hơn không?"
     },
@@ -484,7 +677,8 @@
       "speaker": "mayling",
       "expr": "shy",
       "slot": "left",
-      "motion": "shake",
+      "motion": "recoil",
+      "sfx": "awkward_cricket",
       "action": "đứng ngay bên cạnh chớp mắt lia lịa, hai má bất giác đỏ lựng lên nhìn hết người này sang người kia",
       "text": "Khoan đã… hai chị đang nói con robot gì ngoài Freeside cơ ạ? Tư thế chuẩn bị gì mà mặt Chỉ huy tự dưng cứng đơ thế kia?!"
     },
@@ -505,17 +699,21 @@
       "bg": "armory_ordnance",
       "bg_zoom": 1.0,
       "sfx": "crate_latch_open",
-      "bgm_cmd": "switch:tension",
+      "bgm_cmd": "switch:sparking_dream",
       "text": "Mayling đẩy hộp quyền giáp khí nén sang một bên rồi kéo lê một thùng đạn thép dài lên giữa bàn. Mùi thuốc súng thoang thoảng lập tức bay ra ngay khi nắp thùng vừa hé.",
       "stage": [
-        { "speaker": "mayling", "expr": "neutral", "slot": "left" }
+        {
+          "speaker": "mayling",
+          "expr": "neutral",
+          "slot": "left"
+        }
       ]
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "soppo",
-      "expr": "happy",
+      "expr": "excited",
       "slot": "right",
       "motion": "bounce",
       "action": "hai đuôi tóc vẫy tít, dán chặt mắt vào khe thùng hít lấy hít để",
@@ -525,7 +723,7 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "exhausted",
       "slot": "left",
       "motion": "nod",
       "action": "bám chặt mép nắp thùng thở dài",
@@ -566,7 +764,7 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "soppo",
-      "expr": "shock",
+      "expr": "crazy",
       "slot": "left",
       "motion": "bounce",
       "action": "trố mắt dán sát vào hai họng nòng shotgun 12-gauge chĩa thẳng ngay trên đốt ngón tay, hét toáng lên",
@@ -580,8 +778,16 @@
       "slot": "left",
       "motion": "nod",
       "stage": [
-        { "speaker": "koleda", "expr": "smug", "slot": "left" },
-        { "speaker": "voymastina", "expr": "neutral", "slot": "right" }
+        {
+          "speaker": "koleda",
+          "expr": "smug",
+          "slot": "left"
+        },
+        {
+          "speaker": "voymastina",
+          "expr": "neutral",
+          "slot": "right"
+        }
       ],
       "action": "nhắm híp mắt liếc sang Voymastina cười tủm tỉm trêu",
       "text": "Fufu~ Đưa đôi này cho 15 đeo thì từ mai khỏi cần cầm AK-15 đi làm nhiệm vụ luôn nhé. Cứ chạy thẳng vào ổ địch đấm hai phát là sập nhà."
@@ -590,10 +796,11 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "voymastina",
-      "expr": "serious",
+      "expr": "satisfied",
       "slot": "right",
       "motion": "nod",
       "sfx": "shotgun_rack",
+      "fx": "deadpan",
       "action": "bẻ khóa nạp thử hai vỏ đạn rỗng vào lưng nắm đấm kêu CẠCH gọn lỏn, gật nhẹ",
       "text": "Đấm trực tiếp. Bắn trực tiếp. Hợp."
     },
@@ -635,7 +842,7 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "vector",
-      "expr": "happy",
+      "expr": "eager",
       "slot": "left",
       "motion": "nod",
       "action": "chậm rãi đọc xong nguyên lý biến xác địch thành lựu đạn nổ dây chuyền, khẽ gật đầu lạnh lùng",
@@ -645,7 +852,7 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "soppo",
-      "expr": "happy",
+      "expr": "excited",
       "slot": "right",
       "motion": "bounce",
       "action": "nhảy cẫng lên vỗ tay rần rần, giơ tay xin xỏ",
@@ -655,10 +862,12 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "mayling",
-      "expr": "shock",
+      "expr": "scared",
       "slot": "left",
-      "motion": "shake",
-      "bgm_cmd": "silence",
+      "motion": "recoil",
+      "bgm_cmd": "cut",
+      "sfx": "shock_boom",
+      "fx": "deadpan",
       "action": "mặt cắt không còn giọt máu, hoảng hốt ôm chặt bảng điều khiển quay sang Chỉ huy van xin",
       "text": "Chỉ huy làm ơn ký lệnh cấm ngay giùm em!! Tuyệt đối không cho thử nghiệm cái găng nổ xác đó trong bán kính một trăm mét quanh tàu Elmo đâu nha — lỡ con quái nó ngã lăn ngược về phía gầm tàu rồi phát nổ là tụi mình mất luôn cặp bánh xích đấy ạ!!"
     },
@@ -669,7 +878,7 @@
       "bg_zoom": 1.0,
       "sfx": "book_slam",
       "screen_shake": true,
-      "bgm_cmd": "switch:calm",
+      "bgm_cmd": "switch:refitting",
       "speaker": "mayling",
       "expr": "happy",
       "slot": "left",
@@ -718,13 +927,21 @@
       "sfx": "metal_clang_heavy",
       "screen_shake": true,
       "flash": "subtle",
+      "fx": "deadpan",
       "action": "gõ hai nắm đấm thép vào nhau vang tiếng BOONG dứt khoát rồi gài thêm bộ Ballistic Fist ngang hông",
       "text": "Tôi lấy Power Fist. Còn Ballistic Fist để làm súng phụ."
     }
   ],
   "summary_table": {
     "title": "BẢNG TỔNG HỢP KIỂM KÊ CẬN CHIẾN (ELMO MELEE FACT — TẬP M5)",
-    "columns": ["STT", "Binh khí", "Nguồn / Mod", "Chủng loại / Tính năng", "Nhân sự liên quan", "Có mặt trên Elmo?"],
+    "columns": [
+      "STT",
+      "Binh khí",
+      "Nguồn / Mod",
+      "Chủng loại / Tính năng",
+      "Nhân sự liên quan",
+      "Có mặt trên Elmo?"
+    ],
     "rows": [
       {
         "stt": "1",

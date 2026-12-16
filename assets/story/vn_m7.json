@@ -45,23 +45,34 @@
     "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
     "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
     "electric_zap": "assets/sfx/vn/electric_zap.mp3",
-    "bow_draw": "assets/sfx/vn/bow_draw.mp3"
+    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
+    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
+    "record_cut": "assets/sfx/vn/record_cut.mp3",
+    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
+    "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
+    "table_slap": "assets/sfx/vn/table_slap.mp3",
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3"
   },
   "bgm": {
-    "calm": {
-      "id": "calm",
-      "title": "Elmo Daily — Calm",
-      "src": "assets/bgm/vn/elmo_daily_calm.mp3"
+    "gfl2_lounge": {
+      "id": "gfl2_lounge",
+      "title": "GFL2 — Elmo Lounge / Café Piano",
+      "src": "assets/bgm/story/story_gfl2_lounge.mp3"
     },
-    "banter": {
-      "id": "banter",
-      "title": "Elmo Armory — Light Banter",
-      "src": "assets/bgm/vn/elmo_banter_light.mp3"
+    "kalina_shop": {
+      "id": "kalina_shop",
+      "title": "Kalina's Shop — GFL1 OST",
+      "src": "assets/bgm/arcade/bgm_quiz.mp3"
     },
-    "tension": {
-      "id": "tension",
-      "title": "Tactical Briefing — High Alert",
-      "src": "assets/bgm/vn/elmo_tension_beat.mp3"
+    "frontline": {
+      "id": "frontline",
+      "title": "Frontline Without Girls",
+      "src": "assets/bgm/armory_frontline_without_girls.mp3"
+    },
+    "moon_bright": {
+      "id": "moon_bright",
+      "title": "Moon is Bright Tonight (Orchestra Ver.)",
+      "src": "assets/bgm/armory_moon_bright.mp3"
     }
   },
   "characters": {
@@ -72,8 +83,8 @@
       "faction": "Elmo Core",
       "faction_tag": "ELMO ENGINEERING",
       "color": "#f07c24",
-      "scale": 0.9,
-      "offsetY": 28,
+      "scale": 0.91,
+      "offsetY": 26,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/mayling_daily01.mp3",
       "sprites": {
@@ -93,8 +104,8 @@
       "faction": "Elmo Squad",
       "faction_tag": "DUAL DSI-9 · PHAETUSA",
       "color": "#34d399",
-      "scale": 0.99,
-      "offsetY": 1,
+      "scale": 0.98,
+      "offsetY": 4,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/phaetusa_daily01.mp3",
       "sprites": {
@@ -113,8 +124,8 @@
       "faction": "Elmo Squad",
       "faction_tag": "DUAL DSI-9 · SWEEPER",
       "color": "#e11d48",
-      "scale": 0.88,
-      "offsetY": 17,
+      "scale": 1.01,
+      "offsetY": 2,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/sweeper_daily01.mp3",
       "sprites": {
@@ -134,7 +145,7 @@
       "faction": "Elmo Core",
       "faction_tag": "ELMO VANGUARD",
       "color": "#f07c24",
-      "scale": 1.15,
+      "scale": 1.12,
       "offsetY": -4,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/krolik_daily01.mp3",
@@ -155,8 +166,8 @@
       "faction": "Frostfall Squad",
       "faction_tag": "FROSTFALL SQUAD",
       "color": "#2fa87c",
-      "scale": 0.9,
-      "offsetY": 20,
+      "scale": 0.94,
+      "offsetY": 6,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/balthilde_daily01.mp3",
       "sprites": {
@@ -173,7 +184,7 @@
       "faction": "DEFY",
       "faction_tag": "TASK FORCE DEFY",
       "color": "#d9534f",
-      "scale": 1.04,
+      "scale": 1.03,
       "offsetY": 0,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/voymastina_daily01.mp3",
@@ -190,8 +201,8 @@
       "faction": "H.I.D.E. 404",
       "faction_tag": "H.I.D.E. 404 · INTELLIGENCE",
       "color": "#4ea8de",
-      "scale": 0.88,
-      "offsetY": 17,
+      "scale": 1.19,
+      "offsetY": 6,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/welrod_daily01.mp3",
       "sprites": {
@@ -209,8 +220,8 @@
       "faction_tag": "H.I.D.E. 404 · INCENDIARY",
       "color": "#4ea8de",
       "color_secondary": "#e07a32",
-      "scale": 0.93,
-      "offsetY": 12,
+      "scale": 0.99,
+      "offsetY": 10,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/vector_daily01.mp3",
       "sprites": {
@@ -227,8 +238,8 @@
       "faction": "AR Team",
       "faction_tag": "AR TEAM",
       "color": "#4ea8de",
-      "scale": 0.88,
-      "offsetY": 17,
+      "scale": 1.19,
+      "offsetY": 10,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/asteria_daily01.mp3",
       "sprites": {
@@ -244,8 +255,8 @@
       "faction": "Doll Community",
       "faction_tag": "DOLL COMMUNITY",
       "color": "#38bdf8",
-      "scale": 0.88,
-      "offsetY": 17,
+      "scale": 1.12,
+      "offsetY": 20,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/suomi_daily01.mp3",
       "sprites": {
@@ -263,8 +274,8 @@
       "faction": "H.I.D.E. 404",
       "faction_tag": "H.I.D.E. 404",
       "color": "#4ea8de",
-      "scale": 0.92,
-      "offsetY": 14,
+      "scale": 0.95,
+      "offsetY": 10,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/leva_daily01.mp3",
       "sprites": {
@@ -281,7 +292,7 @@
       "faction_tag": "ELMO MEDICAL",
       "color": "#f07c24",
       "scale": 0.9,
-      "offsetY": 42,
+      "offsetY": 36,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/colphne_daily01.mp3",
       "sprites": {
@@ -299,8 +310,8 @@
       "faction": "H.I.D.E. 404",
       "faction_tag": "H.I.D.E. 404",
       "color": "#4ea8de",
-      "scale": 1.0,
-      "offsetY": 0,
+      "scale": 0.99,
+      "offsetY": 2,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/klukai_daily01.mp3",
       "sprites": {
@@ -317,8 +328,8 @@
       "faction": "AR Team",
       "faction_tag": "AR TEAM",
       "color": "#4ea8de",
-      "scale": 0.92,
-      "offsetY": 4,
+      "scale": 0.97,
+      "offsetY": 8,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/soppo_daily01.mp3",
       "sprites": {
@@ -334,8 +345,8 @@
       "faction": "16LAB",
       "faction_tag": "16LAB · RESEARCH",
       "color": "#c084fc",
-      "scale": 0.88,
-      "offsetY": 17,
+      "scale": 1.18,
+      "offsetY": 12,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/persica_daily01.mp3",
       "sprites": {
@@ -352,8 +363,8 @@
       "faction": "Frostfall Squad",
       "faction_tag": "FROSTFALL SQUAD",
       "color": "#2fa87c",
-      "scale": 0.88,
-      "offsetY": 17,
+      "scale": 0.99,
+      "offsetY": 10,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/qiongjiu_daily01.mp3",
       "sprites": {
@@ -417,7 +428,7 @@
       "chapter": "intro",
       "bg": "armory_main",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:calm",
+      "bgm_cmd": "switch:gfl2_lounge",
       "tag": "ELMO MELEE FACT · TẬP M7",
       "title": "Elmo Melee Fact — Tập M7: Cung Khổng Lồ, Búa Động Năng & Đại Chiến Tam Đại Katana",
       "text": "Nói chuyện lãn lơ · Khoang Khí Tài Tàu Elmo · Director's Cut (7 món binh khí cận chiến & không tiếng động)",
@@ -547,7 +558,7 @@
       "chapter": "w2",
       "bg": "armory_workbench",
       "bg_zoom": 1.05,
-      "bgm_cmd": "switch:banter",
+      "bgm_cmd": "switch:kalina_shop",
       "weapon_key": "mojave_bumper_sword",
       "index": 2,
       "name": "Mojave Bumper Sword — Đại Kiếm Cản Xe Hơi",
@@ -584,7 +595,7 @@
       "expr": "rage",
       "slot": "left",
       "motion": "shake",
-      "sfx": "metal_clang_heavy",
+      "sfx": "table_slap",
       "screen_shake": true,
       "action": "bốc hỏa gõ bàn rầm một cái, chỉ thẳng vào miếng thép mạ crôm còn nguyên hốc biển số",
       "text": "Hết quạt trần giờ lại tới cản xe ô tô!! Lũ khổng lồ ngoài kia coi thường kiếm đạo vừa phải thôi chứ!!"
@@ -605,7 +616,7 @@
       "bg": "armory_ordnance",
       "bg_zoom": 1.0,
       "sfx": "crate_latch_open",
-      "bgm_cmd": "switch:calm",
+      "bgm_cmd": "switch:gfl2_lounge",
       "speaker": "mayling",
       "expr": "happy",
       "slot": "left",
@@ -747,16 +758,17 @@
       "motion": "nod",
       "sfx": "bow_draw",
       "screen_shake": true,
-      "bgm_cmd": "silence",
+      "bgm_cmd": "cut",
       "action": "thản nhiên đón lấy cây cung, dùng tay trần kéo căng dây cung trợ lực kêu KÉT—!! làm cả khoang nín thở rồi thả nhẹ về vị trí cũ",
-      "text": "Được."
+      "text": "Được.",
+      "fx": "deadpan"
     },
     {
       "type": "weapon_card",
       "chapter": "w5",
       "bg": "armory_ordnance",
       "bg_zoom": 1.02,
-      "bgm_cmd": "switch:banter",
+      "bgm_cmd": "switch:kalina_shop",
       "weapon_key": "select_throwing_knives",
       "index": 5,
       "name": "Select Throwing Knives — Bộ Phi Đao Phóng Tay Đa Năng",
@@ -801,9 +813,11 @@
       "expr": "angry",
       "slot": "left",
       "motion": "nod",
-      "bgm_cmd": "silence",
+      "bgm_cmd": "cut",
       "action": "liếc ngang qua với ánh mắt sắc như dao cạo, không nói nửa lời",
-      "text": "…"
+      "text": "…",
+      "fx": "deadpan",
+      "sfx": "glare_chill"
     },
     {
       "type": "dialogue",
@@ -811,10 +825,11 @@
       "speaker": "colphne",
       "expr": "uneasy",
       "slot": "right",
-      "motion": "shake",
+      "motion": "recoil",
       "bgm_cmd": "resume",
       "action": "rụt phắt tay lại lè lưỡi im re ngay lập tức",
-      "text": "D-Dạ em đùa thôi mà chị Klukai…"
+      "text": "D-Dạ em đùa thôi mà chị Klukai…",
+      "sfx": "sweat_drop"
     },
     {
       "type": "dialogue",
@@ -896,7 +911,7 @@
       "chapter": "w7",
       "bg": "armory_ordnance",
       "bg_zoom": 1.06,
-      "bgm_cmd": "switch:tension",
+      "bgm_cmd": "switch:frontline",
       "weapon_key": "seiryuu_beam_katana",
       "index": 7,
       "name": "AE-86 Seiryuu Beam Katana — Thanh Long Chùm Tia Năng Lượng",
@@ -945,9 +960,10 @@
       "slot": "right",
       "glitch": true,
       "motion": "bounce",
-      "bgm_cmd": "switch:banter",
+      "bgm_cmd": "switch:kalina_shop",
       "action": "đột ngột giành lại nửa khuôn mặt, mỉm cười hiền hậu nhìn thẳng sang Chỉ huy đầy ngây thơ",
-      "text": "Thực ra Tiểu Hắc thích ánh sáng xanh Thanh Long này lắm đấy ạ, Quản trị viên~ Tối nay chắc lại đòi gối đầu lên đùi ngài để ngắm nó cho xem~"
+      "text": "Thực ra Tiểu Hắc thích ánh sáng xanh Thanh Long này lắm đấy ạ, Quản trị viên~ Tối nay chắc lại đòi gối đầu lên đùi ngài để ngắm nó cho xem~",
+      "sfx": "record_cut"
     },
     {
       "type": "dialogue",
@@ -956,9 +972,10 @@
       "expr": "shy",
       "slot": "right",
       "glitch": true,
-      "motion": "shake",
+      "motion": "recoil",
       "action": "gầm nhẹ một tiếng, đôi tai ửng đỏ bừng",
-      "text": "Phaetusa!! Ta không… ta chỉ… Im ngay đi!!"
+      "text": "Phaetusa!! Ta không… ta chỉ… Im ngay đi!!",
+      "sfx": "sweat_drop"
     },
     {
       "type": "dialogue",
@@ -979,16 +996,17 @@
       "motion": "nod",
       "sfx": "book_slam",
       "screen_shake": true,
-      "bgm_cmd": "silence",
+      "bgm_cmd": "cut",
       "action": "gập cuốn sổ ngân sách đánh CẠCH một tiếng lạnh buốt, hỏi thẳng",
-      "text": "Tôi chỉ hỏi đúng một câu: thanh này đốt hết bao nhiêu pin mỗi phút?"
+      "text": "Tôi chỉ hỏi đúng một câu: thanh này đốt hết bao nhiêu pin mỗi phút?",
+      "fx": "deadpan"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "bg": "elmo_deck_outside",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:calm",
+      "bgm_cmd": "switch:moon_bright",
       "sfx": "sword_draw",
       "speaker": "krolik",
       "expr": "smug",
