@@ -148,6 +148,53 @@
     transition: opacity 0.22s ease, transform 0.22s ease;
   }
 
+  .hud-top-row {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .hud-home-btn {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px 5px 8px;
+    background: rgba(12, 15, 20, 0.52);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #b8c2d2;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .hud-home-btn svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  .hud-home-btn:hover {
+    background: rgba(30, 35, 45, 0.85);
+    border-color: rgba(240, 124, 36, 0.65);
+    color: #ffffff;
+  }
+
+  .vn-app.ui-hidden .hud-home-btn {
+    pointer-events: none;
+  }
+
   .hud-episode-tag {
     display: inline-flex;
     align-items: center;
@@ -495,6 +542,54 @@
     0% { transform: translateY(0); }
     42% { transform: translateY(9px); }
     100% { transform: translateY(0); }
+  }
+  .sprite-slot img.glitch-fx {
+    animation: vnSpriteGlitch 0.24s steps(2, end);
+  }
+  .speaker-ident.glitch-fx {
+    animation: vnNameGlitch 0.24s steps(2, end);
+  }
+  @keyframes vnSpriteGlitch {
+    0% {
+      transform: translate3d(-7px, 0, 0) skewX(-2.5deg);
+      filter: drop-shadow(-4px 0 0 rgba(255, 62, 108, 0.72)) drop-shadow(4px 0 0 rgba(56, 189, 248, 0.72)) contrast(1.24) brightness(1.16);
+    }
+    28% {
+      transform: translate3d(8px, 0, 0) skewX(3deg);
+      filter: drop-shadow(5px 0 0 rgba(255, 62, 108, 0.68)) drop-shadow(-5px 0 0 rgba(56, 189, 248, 0.68)) contrast(1.18) brightness(1.1);
+    }
+    56% {
+      transform: translate3d(-5px, 0, 0) skewX(-1.5deg);
+      filter: drop-shadow(-3px 0 0 rgba(240, 124, 36, 0.65)) drop-shadow(3px 0 0 rgba(56, 189, 248, 0.62)) brightness(1.08);
+    }
+    82% {
+      transform: translate3d(3px, 0, 0);
+      filter: drop-shadow(2px 0 0 rgba(255, 62, 108, 0.4)) drop-shadow(-2px 0 0 rgba(56, 189, 248, 0.4));
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+      filter: none;
+    }
+  }
+  @keyframes vnNameGlitch {
+    0% {
+      transform: translate3d(-5px, 0, 0) skewX(-5deg);
+      text-shadow: -2px 0 rgba(255, 62, 108, 0.85), 2px 0 rgba(56, 189, 248, 0.85);
+      filter: brightness(1.22);
+    }
+    33% {
+      transform: translate3d(5px, 0, 0) skewX(4deg);
+      text-shadow: 2px 0 rgba(255, 62, 108, 0.75), -2px 0 rgba(56, 189, 248, 0.75);
+    }
+    66% {
+      transform: translate3d(-3px, 0, 0);
+      text-shadow: -1.5px 0 rgba(240, 124, 36, 0.7), 1.5px 0 rgba(56, 189, 248, 0.65);
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+      text-shadow: none;
+      filter: none;
+    }
   }
   @keyframes gentleFadeIn {
     from { opacity: 0; transform: translateY(-4px); }
@@ -1290,9 +1385,51 @@
   .outro-actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
+    align-items: center;
+    justify-content: space-between;
     gap: 8px;
     margin-top: 8px;
+  }
+  .outro-actions-nav {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .outro-actions-nav:empty {
+    display: none;
+  }
+  .outro-actions-main {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .outro-ep-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+  }
+  .outro-ep-btn svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .outro-ep-btn.is-next {
+    border-color: rgba(240, 124, 36, 0.55);
+    color: #f6c391;
+  }
+  .outro-ep-btn.is-next:hover {
+    border-color: var(--accent-elmo);
+    background: rgba(240, 124, 36, 0.16);
+    color: #ffffff;
   }
 
   /* =========================================================
@@ -1314,6 +1451,15 @@
   .vn-app.is-mobile .hud-episode-tag {
     padding: 4px 8px;
     gap: 6px;
+  }
+  .vn-app.is-mobile .hud-top-row {
+    gap: 4px;
+  }
+  .vn-app.is-mobile .hud-home-btn {
+    padding: 4px 7px;
+  }
+  .vn-app.is-mobile .hud-home-lbl {
+    display: none;
   }
   .vn-app.is-mobile .hud-float-right {
     top: 10px;
@@ -1413,6 +1559,9 @@
     .hud-ep-code { font-size: 0.68rem; }
     .ep-sub-hide { display: none; }
     .hud-episode-tag { padding: 4px 8px; gap: 6px; }
+    .hud-top-row { gap: 4px; }
+    .hud-home-btn { padding: 4px 7px; }
+    .hud-home-lbl { display: none; }
     .hud-float-right { top: 10px; right: 10px; gap: 4px; }
     .gfl-pill-btn { width: 28px; height: 28px; padding: 0; }
     .gfl-pill-btn .btn-lbl { display: none; }
@@ -1477,10 +1626,16 @@
   <div class="vn-app" id="vnApp">
     <!-- FLOATING TOP-LEFT TAG -->
     <div class="hud-float-left">
-      <div class="hud-episode-tag">
-        <span class="hud-ep-code" id="hudEpCode">ELMO</span>
-        <span class="hud-ep-sep"></span>
-        <span class="hud-step-num" id="stepCounter">01 / --</span>
+      <div class="hud-top-row">
+        <a href="index.html" class="hud-home-btn" id="btnHome" title="Về Sảnh chính">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          <span class="hud-home-lbl">Sảnh chính</span>
+        </a>
+        <div class="hud-episode-tag">
+          <span class="hud-ep-code" id="hudEpCode">ELMO</span>
+          <span class="hud-ep-sep"></span>
+          <span class="hud-step-num" id="stepCounter">01 / --</span>
+        </div>
       </div>
       <div class="hud-scene-loc" id="hudSceneLoc"></div>
     </div>
@@ -1593,7 +1748,7 @@
       <section class="layer-textbox" id="layerTextbox">
         <div class="dialogue-container" id="dialogueContainer">
           <div class="speaker-header">
-            <div class="speaker-ident">
+            <div class="speaker-ident" id="speakerIdent">
               <span class="speaker-bar" id="speakerBar"></span>
               <span class="speaker-name" id="speakerName">Khoang Khí Tài Elmo</span>
               <span class="speaker-faction" id="speakerFaction">ELMO MELEE FACT</span>
@@ -1716,9 +1871,12 @@
               <tbody id="summaryTbody"></tbody>
             </table>
           </div>
-          <div class="outro-actions">
-            <a href="vn_sprites_preview.html" class="wc-ghost-btn" style="text-decoration:none; display:inline-flex; align-items:center;">Duyệt Sprites</a>
-            <button type="button" class="gfl-primary-btn" id="btnReplay">Chơi lại từ đầu</button>
+          <div class="outro-actions" id="outroActions">
+            <div class="outro-actions-nav" id="outroEpNav"></div>
+            <div class="outro-actions-main">
+              <a href="vn_sprites_preview.html" class="wc-ghost-btn outro-ep-btn">Duyệt Sprites</a>
+              <button type="button" class="gfl-primary-btn" id="btnReplay">Chơi lại từ đầu</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1749,6 +1907,7 @@
     imgRight: document.getElementById('imgRight'),
     dialogueContainer: document.getElementById('dialogueContainer'),
     dialogueBody: document.getElementById('dialogueBody'),
+    speakerIdent: document.getElementById('speakerIdent'),
     speakerName: document.getElementById('speakerName'),
     speakerFaction: document.getElementById('speakerFaction'),
     btnReplayVoice: document.getElementById('btnReplayVoice'),
@@ -1800,6 +1959,7 @@
     summaryTitle: document.getElementById('summaryTitle'),
     summaryLead: document.getElementById('summaryLead'),
     summaryTbody: document.getElementById('summaryTbody'),
+    outroEpNav: document.getElementById('outroEpNav'),
     btnReplay: document.getElementById('btnReplay'),
     bgmToggle: document.getElementById('bgmToggle'),
     bgmVol: document.getElementById('bgmVol'),
@@ -2098,6 +2258,27 @@
     wrapEl.classList.add('motion-' + motion);
   }
 
+  function clearGlitchEffects() {
+    els.imgLeft.classList.remove('glitch-fx');
+    els.imgRight.classList.remove('glitch-fx');
+    if (els.speakerIdent) els.speakerIdent.classList.remove('glitch-fx');
+  }
+
+  function triggerGlitchEffect(slot) {
+    clearGlitchEffects();
+    const targetImg = slot === 'left' ? els.imgLeft : (slot === 'right' ? els.imgRight : null);
+    if (targetImg) {
+      void targetImg.offsetWidth;
+      targetImg.classList.add('glitch-fx');
+      targetImg.addEventListener('animationend', () => targetImg.classList.remove('glitch-fx'), { once: true });
+    }
+    if (els.speakerIdent) {
+      void els.speakerIdent.offsetWidth;
+      els.speakerIdent.classList.add('glitch-fx');
+      els.speakerIdent.addEventListener('animationend', () => els.speakerIdent.classList.remove('glitch-fx'), { once: true });
+    }
+  }
+
   function updateStageSprites(activeSlot, motion) {
     const pairs = [
       { key: 'left', slotEl: els.slotLeft, wrapEl: els.wrapLeft, imgEl: els.imgLeft },
@@ -2359,6 +2540,7 @@
     }
 
     if (els.dialogueBody) els.dialogueBody.scrollTop = 0;
+    clearGlitchEffects();
 
     stepIdx = idx;
     if (stepIdx > maxReachedIdx) maxReachedIdx = stepIdx;
@@ -2421,6 +2603,9 @@
       const ch = STORY.characters[step.speaker];
       updateStageSprites(step.slot, step.motion);
       setSpeakerPresentation(ch);
+      if (step.glitch) {
+        triggerGlitchEffect(step.slot);
+      }
 
       if (step.action) {
         els.dialogueAction.textContent = `(${step.action})`;
@@ -2583,6 +2768,40 @@
     els.logList.scrollTop = els.logList.scrollHeight;
   }
 
+  function buildEpisodeNavLink(epRef, direction) {
+    if (!epRef) return null;
+    const rawKey = typeof epRef === 'string' ? epRef : (epRef.key || '');
+    const cleanedKey = String(rawKey).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    const customHref = (typeof epRef === 'object' && epRef.href) ? String(epRef.href) : '';
+    if (!cleanedKey && !customHref) return null;
+
+    const label = (typeof epRef === 'object' && epRef.label)
+      ? String(epRef.label)
+      : `Tập ${cleanedKey.toUpperCase()}`;
+    const href = customHref || `vn_player.html?ep=${encodeURIComponent(cleanedKey)}`;
+
+    const a = document.createElement('a');
+    a.href = href;
+    a.className = 'wc-ghost-btn outro-ep-btn' + (direction === 'next' ? ' is-next' : '');
+    if (direction === 'prev') {
+      a.innerHTML = `<svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg><span>${escapeHtml(label)}</span>`;
+      a.title = `Chuyển tới ${label}`;
+    } else {
+      a.innerHTML = `<span>${escapeHtml(label)}</span><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>`;
+      a.title = `Chuyển tới ${label}`;
+    }
+    return a;
+  }
+
+  function renderOutroEpisodeNav() {
+    if (!els.outroEpNav) return;
+    els.outroEpNav.innerHTML = '';
+    const prevLink = buildEpisodeNavLink(STORY && STORY.prev_ep, 'prev');
+    const nextLink = buildEpisodeNavLink(STORY && STORY.next_ep, 'next');
+    if (prevLink) els.outroEpNav.appendChild(prevLink);
+    if (nextLink) els.outroEpNav.appendChild(nextLink);
+  }
+
   function openSummaryModal() {
     if (autoMode) toggleAuto();
     stopVoice(true);
@@ -2594,6 +2813,7 @@
     els.summaryLead.innerHTML =
       `Hoàn tất kiểm kê trọn vẹn <strong>${rows.length} món khí tài</strong> của Tập ${escapeHtml(epLabel)}. Chọn bất kỳ món khí tài nào bên dưới để chuyển nhanh tới phân cảnh tương ứng.`;
     els.btnReplay.textContent = `Chơi lại từ đầu Tập ${epLabel}`;
+    renderOutroEpisodeNav();
     els.summaryTbody.innerHTML = '';
     rows.forEach(r => {
       const tr = document.createElement('tr');
