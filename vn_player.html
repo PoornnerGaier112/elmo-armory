@@ -445,6 +445,20 @@
     pointer-events: none;
   }
 
+  .bg-vignette::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 40%, rgba(4, 6, 10, 0) 24%, rgba(3, 5, 9, 0.56) 100%);
+    opacity: 0;
+    transition: opacity 0.24s ease;
+    pointer-events: none;
+  }
+
+  .vn-stage.deadpan-focus .bg-vignette::after {
+    opacity: 1;
+  }
+
   /* LAYER 2: CHARACTER SPRITES (CANON-SCALED & UNOBSTRUCTED FACES) */
   .layer-sprites {
     position: absolute;
@@ -476,10 +490,12 @@
 
   .sprite-slot.slot-left {
     left: 2%;
+    --recoil-x: -9px;
   }
 
   .sprite-slot.slot-right {
     right: 2%;
+    --recoil-x: 9px;
   }
 
   .sprite-slot.visible {
@@ -492,10 +508,19 @@
     transform: translate3d(0, var(--char-offset-y), 0) scale(calc(var(--char-scale) * 1.02));
   }
 
+  .vn-stage.deadpan-focus .sprite-slot.speaking {
+    transform: translate3d(0, var(--char-offset-y), 0) scale(calc(var(--char-scale) * 1.02 * 1.07));
+    filter: brightness(1.03) contrast(1.04) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.72));
+  }
+
   .sprite-slot.listening {
     z-index: 11;
     filter: brightness(0.5) saturate(0.82) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5));
     transform: translate3d(0, calc(var(--char-offset-y) + 8px), 0) scale(calc(var(--char-scale) * 0.98));
+  }
+
+  .vn-stage.deadpan-focus .sprite-slot.listening {
+    filter: brightness(0.38) saturate(0.72) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
   }
 
   .sprite-img-wrap {
@@ -524,6 +549,10 @@
   .sprite-img-wrap.motion-nod {
     animation: charNod 0.36s ease-out;
   }
+  .sprite-img-wrap.motion-recoil {
+    animation: charRecoil 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: bottom center;
+  }
 
   @keyframes charBounce {
     0% { transform: translateY(0); }
@@ -542,6 +571,12 @@
     0% { transform: translateY(0); }
     42% { transform: translateY(9px); }
     100% { transform: translateY(0); }
+  }
+  @keyframes charRecoil {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    30% { transform: translate3d(var(--recoil-x, 0px), 11px, 0) scale(0.96, 0.95); }
+    65% { transform: translate3d(calc(var(--recoil-x, 0px) * 0.4), 6px, 0) scale(0.98, 0.975); }
+    100% { transform: translate3d(0, 0, 0) scale(1); }
   }
   .sprite-slot img.glitch-fx {
     animation: vnSpriteGlitch 0.24s steps(2, end);
@@ -1229,6 +1264,53 @@
   }
 
   /* TOC */
+  .toc-ep-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--border-faint);
+    background: rgba(255, 255, 255, 0.018);
+    flex-shrink: 0;
+  }
+  .toc-ep-label {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #8b95a5;
+    margin-right: 4px;
+  }
+  .toc-ep-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 26px;
+    padding: 0 9px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #b8c2d2;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-hairline);
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  .toc-ep-chip:hover {
+    color: #ffffff;
+    border-color: rgba(240, 124, 36, 0.65);
+    background: rgba(240, 124, 36, 0.14);
+  }
+  .toc-ep-chip.current {
+    color: #0b0e14;
+    background: var(--accent-elmo);
+    border-color: var(--accent-elmo);
+    pointer-events: none;
+  }
   .toc-item {
     display: flex;
     align-items: center;
@@ -1496,6 +1578,7 @@
     right: auto !important;
     bottom: 8%;
     height: 82%;
+    --recoil-x: 0px;
   }
   .vn-app.is-mobile .sprite-slot.listening {
     opacity: 0 !important;
@@ -1581,6 +1664,7 @@
       right: auto !important;
       bottom: 8%;
       height: 82%;
+      --recoil-x: 0px;
     }
     .sprite-slot.listening { opacity: 0 !important; pointer-events: none; }
     .sprite-slot.speaking { opacity: 1 !important; }
@@ -1786,6 +1870,7 @@
           <h2 id="tocModalTitle">Mục lục — Phân cảnh &amp; Khí tài</h2>
           <button type="button" class="wc-ghost-btn" data-close-modal="modalToc">Đóng</button>
         </div>
+        <div class="toc-ep-bar" id="tocEpBar" aria-label="Chuyển nhanh tập Melee Fact"></div>
         <div class="vn-modal-body" id="tocList"></div>
       </div>
     </div>
@@ -1884,9 +1969,34 @@
   </div>
 </div>
 
+<script src="assets/story/vn_bgm_pool.js"></script>
 <script>
 (function () {
   'use strict';
+
+  const MELEE_EPISODES = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'];
+
+  const DEFAULT_SFX = {
+    awkward_cricket: 'assets/sfx/vn/awkward_cricket.mp3',
+    beam_ignite: 'assets/sfx/vn/beam_ignite.mp3',
+    book_slam: 'assets/sfx/vn/book_slam.mp3',
+    bow_draw: 'assets/sfx/vn/bow_draw.mp3',
+    chainsaw_rev: 'assets/sfx/vn/chainsaw_rev.mp3',
+    crate_latch_open: 'assets/sfx/vn/crate_latch_open.mp3',
+    door_kick: 'assets/sfx/vn/door_kick.mp3',
+    electric_zap: 'assets/sfx/vn/electric_zap.mp3',
+    glare_chill: 'assets/sfx/vn/glare_chill.mp3',
+    metal_clang_heavy: 'assets/sfx/vn/metal_clang_heavy.mp3',
+    pneumatic_hiss: 'assets/sfx/vn/pneumatic_hiss.mp3',
+    record_cut: 'assets/sfx/vn/record_cut.mp3',
+    shock_boom: 'assets/sfx/vn/shock_boom.mp3',
+    shotgun_rack: 'assets/sfx/vn/shotgun_rack.mp3',
+    sweat_drop: 'assets/sfx/vn/sweat_drop.mp3',
+    sword_draw: 'assets/sfx/vn/sword_draw.mp3',
+    sword_slash: 'assets/sfx/vn/sword_slash.mp3',
+    table_slap: 'assets/sfx/vn/table_slap.mp3',
+    ui_click_soft: 'assets/sfx/vn/ui_click_soft.mp3',
+  };
 
   const els = {
     viewportHost: document.getElementById('viewportHost'),
@@ -1954,6 +2064,7 @@
     modalAudio: document.getElementById('modalAudio'),
     modalSummary: document.getElementById('modalSummary'),
     tocModalTitle: document.getElementById('tocModalTitle'),
+    tocEpBar: document.getElementById('tocEpBar'),
     tocList: document.getElementById('tocList'),
     logList: document.getElementById('logList'),
     summaryTitle: document.getElementById('summaryTitle'),
@@ -1975,6 +2086,9 @@
 
   let EP_KEY = 'm5';
   let STORY = null;
+  let BGM_MAP = {};
+  let SFX_MAP = Object.assign({}, DEFAULT_SFX);
+  let bgmSelectIdBySrc = {};
   let TOTAL_WEAPONS = 0;
   let stepIdx = 0;
   let maxReachedIdx = 0;
@@ -2079,24 +2193,46 @@
     bgmFadeRaf = requestAnimationFrame(tick);
   }
 
-  function applyBgmState(trackId, silenced) {
-    const trackObj = STORY && STORY.bgm && STORY.bgm[trackId];
+  function resolveBgmTrack(trackId) {
+    if (!trackId) return null;
+    if (BGM_MAP[trackId]) return BGM_MAP[trackId];
+    return (STORY && STORY.bgm && STORY.bgm[trackId]) || null;
+  }
+
+  function applyBgmState(trackId, silenced, instantCut) {
+    const trackObj = resolveBgmTrack(trackId);
     if (!trackObj) return;
-    const trackChanged = currentBgmId !== trackId;
+    const prevObj = resolveBgmTrack(currentBgmId);
+    const srcChanged = !prevObj || prevObj.src !== trackObj.src;
     currentBgmId = trackId;
     bgmSilenced = !!silenced;
-    if (els.bgmSelect.value !== trackId) els.bgmSelect.value = trackId;
+
+    const selectVal = bgmSelectIdBySrc[trackObj.src] || trackId;
+    if (els.bgmSelect.value !== selectVal) {
+      els.bgmSelect.value = selectVal;
+    }
 
     if (!audioUnlocked || !bgmEnabled) {
-      if (trackChanged) {
+      if (srcChanged) {
         bgmAudio.src = trackObj.src;
       }
       return;
     }
 
     if (bgmSilenced) {
+      if (instantCut) {
+        if (bgmFadeRaf) { cancelAnimationFrame(bgmFadeRaf); bgmFadeRaf = null; }
+        try {
+          bgmAudio.volume = 0;
+          bgmAudio.pause();
+        } catch (_) {}
+        if (srcChanged) {
+          bgmAudio.src = trackObj.src;
+        }
+        return;
+      }
       rampBgmVolume(0, 250, () => {
-        if (trackChanged) {
+        if (srcChanged) {
           bgmAudio.pause();
           bgmAudio.src = trackObj.src;
         }
@@ -2104,7 +2240,7 @@
       return;
     }
 
-    if (trackChanged || !bgmAudio.src || !bgmAudio.src.endsWith(trackObj.src)) {
+    if (srcChanged || !bgmAudio.src || !bgmAudio.src.endsWith(trackObj.src)) {
       rampBgmVolume(0, 260, () => {
         bgmAudio.pause();
         bgmAudio.src = trackObj.src;
@@ -2128,7 +2264,7 @@
   function unlockAudio() {
     if (audioUnlocked) return;
     audioUnlocked = true;
-    const trackObj = STORY && STORY.bgm && STORY.bgm[currentBgmId];
+    const trackObj = resolveBgmTrack(currentBgmId);
     if (bgmEnabled && !bgmSilenced && trackObj) {
       if (!bgmAudio.src || !bgmAudio.src.endsWith(trackObj.src)) {
         bgmAudio.src = trackObj.src;
@@ -2141,8 +2277,8 @@
   }
 
   function playRealSfx(sfxKey, volumeMult) {
-    if (!sfxEnabled || !audioUnlocked || !STORY || !STORY.sfx) return;
-    const src = STORY.sfx[sfxKey];
+    if (!sfxEnabled || !audioUnlocked || !sfxKey) return;
+    const src = SFX_MAP[sfxKey] || (STORY && STORY.sfx && STORY.sfx[sfxKey]);
     if (!src) return;
     try {
       const audio = new Audio(src);
@@ -2252,7 +2388,7 @@
   }
 
   function applySpriteMotion(wrapEl, motion) {
-    wrapEl.classList.remove('motion-bounce', 'motion-shake', 'motion-nod');
+    wrapEl.classList.remove('motion-bounce', 'motion-shake', 'motion-nod', 'motion-recoil');
     if (!motion || motion === 'none') return;
     void wrapEl.offsetWidth;
     wrapEl.classList.add('motion-' + motion);
@@ -2314,15 +2450,24 @@
     });
   }
 
+  function getDefaultBgmId() {
+    if (STORY && STORY.default_bgm && BGM_MAP[STORY.default_bgm]) return STORY.default_bgm;
+    const storyKeys = Object.keys((STORY && STORY.bgm) || {});
+    if (storyKeys.length) return storyKeys[0];
+    if (BGM_MAP.vn_calm) return 'vn_calm';
+    return Object.keys(BGM_MAP)[0] || '';
+  }
+
   function computeSceneStateUpTo(targetIdx) {
     const slots = { left: null, right: null };
     const defaultBg = Object.keys(STORY.backgrounds || {})[0] || '';
-    const defaultBgm = Object.keys(STORY.bgm || {})[0] || '';
+    const defaultBgm = getDefaultBgmId();
     let recentWeapon = null;
     let bgKey = defaultBg;
     let bgZoom = 1.0;
     let bgmId = defaultBgm;
     let silenced = false;
+    let cut = false;
 
     for (let i = 0; i <= targetIdx; i++) {
       const s = STORY.steps[i];
@@ -2332,11 +2477,17 @@
       if (s.bgm_cmd) {
         if (s.bgm_cmd === 'silence') {
           silenced = true;
+          cut = false;
+        } else if (s.bgm_cmd === 'cut') {
+          silenced = true;
+          cut = true;
         } else if (s.bgm_cmd === 'resume') {
           silenced = false;
+          cut = false;
         } else if (s.bgm_cmd.startsWith('switch:')) {
           bgmId = s.bgm_cmd.slice(7);
           silenced = false;
+          cut = false;
         }
       }
       if (s.clear_stage) {
@@ -2360,7 +2511,7 @@
         slots[s.slot] = { speaker: s.speaker, expr: s.expr };
       }
     }
-    return { slots, recentWeapon, bgKey, bgZoom, bgmId, silenced };
+    return { slots, recentWeapon, bgKey, bgZoom, bgmId, silenced, cut };
   }
 
   function setSpeakerPresentation(charObj, customName, customTag) {
@@ -2557,7 +2708,8 @@
     activeWeaponStep = state.recentWeapon;
 
     setBackground(state.bgKey, state.bgZoom);
-    applyBgmState(state.bgmId, state.silenced);
+    applyBgmState(state.bgmId, state.silenced, state.cut);
+    els.vnStage.classList.toggle('deadpan-focus', step.fx === 'deadpan');
 
     if (step.type !== 'weapon_card') {
       hideWeaponCardToBadge();
@@ -2710,10 +2862,24 @@
     modalEl.classList.add('open');
   }
 
+  function populateTocEpBar() {
+    if (!els.tocEpBar) return;
+    els.tocEpBar.innerHTML = '<span class="toc-ep-label">Tập nhanh</span>';
+    MELEE_EPISODES.forEach(ep => {
+      const a = document.createElement('a');
+      a.href = `vn_player.html?ep=${ep}`;
+      a.className = 'toc-ep-chip' + (EP_KEY === ep ? ' current' : '');
+      a.textContent = ep.toUpperCase();
+      a.title = `Mở Tập ${ep.toUpperCase()}`;
+      els.tocEpBar.appendChild(a);
+    });
+  }
+
   function populateToc() {
+    populateTocEpBar();
     els.tocList.innerHTML = '';
-    const currChap = STORY.steps[stepIdx] && STORY.steps[stepIdx].chapter;
-    (STORY.chapters || []).forEach(ch => {
+    const currChap = STORY && STORY.steps && STORY.steps[stepIdx] && STORY.steps[stepIdx].chapter;
+    ((STORY && STORY.chapters) || []).forEach(ch => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'toc-item' + (currChap === ch.id ? ' current' : '');
@@ -2864,20 +3030,74 @@
     });
   }
 
+  function setupAudioLibraries() {
+    const pool = (window.__VN_BGM_POOL__ && typeof window.__VN_BGM_POOL__ === 'object')
+      ? window.__VN_BGM_POOL__
+      : {};
+    BGM_MAP = {};
+    Object.keys(pool).forEach(k => {
+      const item = pool[k];
+      if (item && item.src) {
+        BGM_MAP[k] = Object.assign({ id: k }, item);
+      }
+    });
+    // Legacy short aliases so M5 & new episodes both resolve cleanly
+    if (BGM_MAP.vn_calm && !BGM_MAP.calm) BGM_MAP.calm = Object.assign({}, BGM_MAP.vn_calm, { id: 'calm' });
+    if (BGM_MAP.vn_banter && !BGM_MAP.banter) BGM_MAP.banter = Object.assign({}, BGM_MAP.vn_banter, { id: 'banter' });
+    if (BGM_MAP.vn_tension && !BGM_MAP.tension) BGM_MAP.tension = Object.assign({}, BGM_MAP.vn_tension, { id: 'tension' });
+
+    const storyBgm = (STORY && STORY.bgm) || {};
+    Object.keys(storyBgm).forEach(k => {
+      const item = storyBgm[k];
+      if (item && item.src) {
+        BGM_MAP[k] = Object.assign({ id: k }, item);
+      }
+    });
+
+    SFX_MAP = Object.assign({}, DEFAULT_SFX, (STORY && STORY.sfx) || {});
+  }
+
   function setupAudioSelectors() {
+    setupAudioLibraries();
     els.bgmSelect.innerHTML = '';
-    const tracks = Object.values(STORY.bgm || {});
-    tracks.forEach(t => {
+    bgmSelectIdBySrc = {};
+
+    const orderedTracks = [];
+    const seenSrc = new Set();
+
+    // Episode-specific tracks first (e.g. M5's calm/banter/tension), then all remaining pool OSTs
+    Object.keys((STORY && STORY.bgm) || {}).forEach(k => {
+      const t = BGM_MAP[k];
+      if (t && t.src && !seenSrc.has(t.src)) {
+        seenSrc.add(t.src);
+        orderedTracks.push(t);
+        bgmSelectIdBySrc[t.src] = t.id;
+      }
+    });
+    Object.keys((window.__VN_BGM_POOL__) || {}).forEach(k => {
+      const t = BGM_MAP[k];
+      if (t && t.src && !seenSrc.has(t.src)) {
+        seenSrc.add(t.src);
+        orderedTracks.push(t);
+        bgmSelectIdBySrc[t.src] = t.id;
+      }
+    });
+
+    orderedTracks.forEach(t => {
       const opt = document.createElement('option');
       opt.value = t.id;
       opt.textContent = t.title;
       els.bgmSelect.appendChild(opt);
     });
-    const first = (STORY.bgm && STORY.bgm.calm) || tracks[0];
+
+    const firstId = getDefaultBgmId();
+    const first = resolveBgmTrack(firstId) || orderedTracks[0];
     if (first) {
-      currentBgmId = first.id;
+      currentBgmId = firstId || first.id;
       bgmAudio.src = first.src;
       bgmAudio.volume = bgmBaseVolume;
+      const selVal = bgmSelectIdBySrc[first.src] || first.id;
+      if (selVal) els.bgmSelect.value = selVal;
     }
   }
 
@@ -3003,7 +3223,7 @@
     });
     els.bgmSelect.addEventListener('change', () => {
       unlockAudio();
-      applyBgmState(els.bgmSelect.value, false);
+      applyBgmState(els.bgmSelect.value, false, false);
     });
     els.voiceToggle.addEventListener('click', () => {
       voiceEnabled = !voiceEnabled;
@@ -3066,6 +3286,9 @@
     activeBgKey,
     currentBgmId,
     bgmSilenced,
+    bgmPoolCount: Object.keys(BGM_MAP).length,
+    sfxCount: Object.keys(SFX_MAP).length,
+    deadpanFocus: els.vnStage.classList.contains('deadpan-focus'),
     playedVoices: Array.from(playedVoices),
     uiHidden,
     showActions,
@@ -3074,12 +3297,18 @@
 
   async function init() {
     EP_KEY = resolveEpisodeKey();
+    populateTocEpBar();
     const data = await loadEpisodeData(EP_KEY);
     if (!data || !Array.isArray(data.steps) || !data.steps.length) {
       setSpeakerPresentation(null, `Không tải được Tập ${EP_KEY.toUpperCase()}`, 'LỖI DỮ LIỆU');
       els.dialogueAction.textContent = '';
       els.dialogueAction.classList.add('empty');
       els.dialogueText.textContent = `Không tìm thấy tệp dữ liệu assets/story/vn_${EP_KEY}.json hoặc assets/story/vn_${EP_KEY}.js.`;
+      els.btnToc.addEventListener('click', () => openModal(els.modalToc));
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', closeAllModals);
+      });
+      els.modalToc.addEventListener('click', (e) => { if (e.target === els.modalToc) closeAllModals(); });
       return;
     }
 
