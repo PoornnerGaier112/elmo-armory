@@ -2,8 +2,8 @@
   "id": "vn_ep36",
   "episode": "36",
   "series": "Elmo Gun Fact",
-  "short_tag": "TẬP 36 // CHỊ ĐẠI THOMPSON, TIỂU LIÊN BÙN",
-  "title": "Tập 36: Chị Đại Thompson, Tiểu Liên Bùn Úc, Đại Tu SA80 & \"Cơn Ác Mộng P90 Lần Thứ Ba\"",
+  "short_tag": "TẬP 36 // CHỊ ĐẠI OPERA VÀ ÁC MỘNG P90",
+  "title": "Mùa 4 — Tập 36: Chị Đại Opera Và Ác Mộng P90",
   "subtitle": "",
   "prev_ep": {
     "key": "ep35",
@@ -88,17 +88,29 @@
     "shell_drop": "assets/sfx/vn/shell_drop.mp3"
   },
   "bgm": {
-    "miss_courier": {
-      "id": "miss_courier",
+    "kalina_shop": {
+      "id": "kalina_shop",
       "mood": "banter_comedy",
-      "title": "[Vui/Hài] Advance! Miss Courier!",
-      "src": "assets/bgm/calm/advance_miss_courier.mp3"
+      "title": "[Vui/Hài] Kalina's Shop — GFL1 OST",
+      "src": "assets/bgm/arcade/bgm_quiz.mp3"
     },
-    "gfl1_dorm": {
-      "id": "gfl1_dorm",
+    "refitting": {
+      "id": "refitting",
+      "mood": "tech_mystery",
+      "title": "[Công Nghệ] Refitting Room — Elmo Armory",
+      "src": "assets/bgm/refitting_room.mp3"
+    },
+    "gfl2_lounge": {
+      "id": "gfl2_lounge",
+      "mood": "tension_climax",
+      "title": "[Cao Trào] GFL2 — Elmo Lounge / Tactical",
+      "src": "assets/bgm/story/story_gfl2_lounge.mp3"
+    },
+    "reboot_complete": {
+      "id": "reboot_complete",
       "mood": "calm_emotional",
-      "title": "[Êm/Kết] GFL1 — Dormitory / Café Calm",
-      "src": "assets/bgm/story/story_gfl1_dorm.mp3"
+      "title": "[Êm/Kết] Reboot Complete — Neural Cloud OST",
+      "src": "assets/bgm/arcade/bgm_2048.mp3"
     }
   },
   "characters": {
@@ -455,9 +467,15 @@
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/lee_enfield_daily01.mp3",
       "sprites": {
+        "idle": "assets/vn_sprites/lee_enfield/Whole.webp",
         "neutral": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "damaged": "assets/vn_sprites/lee_enfield/D.webp",
-        "serious": "assets/vn_sprites/lee_enfield/D.webp"
+        "serious": "assets/vn_sprites/lee_enfield/Whole.webp",
+        "happy": "assets/vn_sprites/lee_enfield/Whole.webp",
+        "angry": "assets/vn_sprites/lee_enfield/Whole.webp",
+        "smug": "assets/vn_sprites/lee_enfield/Whole.webp",
+        "shock": "assets/vn_sprites/lee_enfield/Whole.webp",
+        "sad": "assets/vn_sprites/lee_enfield/Whole.webp",
+        "shy": "assets/vn_sprites/lee_enfield/Whole.webp"
       }
     },
     "m1_garand": {
@@ -472,9 +490,15 @@
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/m1_garand_daily01.mp3",
       "sprites": {
+        "idle": "assets/vn_sprites/m1_garand/Whole.webp",
         "neutral": "assets/vn_sprites/m1_garand/Whole.webp",
-        "damaged": "assets/vn_sprites/m1_garand/D.webp",
-        "serious": "assets/vn_sprites/m1_garand/D.webp"
+        "serious": "assets/vn_sprites/m1_garand/Whole.webp",
+        "happy": "assets/vn_sprites/m1_garand/Whole.webp",
+        "angry": "assets/vn_sprites/m1_garand/Whole.webp",
+        "smug": "assets/vn_sprites/m1_garand/Whole.webp",
+        "shock": "assets/vn_sprites/m1_garand/Whole.webp",
+        "sad": "assets/vn_sprites/m1_garand/Whole.webp",
+        "shy": "assets/vn_sprites/m1_garand/Whole.webp"
       }
     },
     "makiatto": {
@@ -698,6 +722,34 @@
         "shock": "assets/vn_sprites/nagant/EMO_Nagant_Surprised_01.webp"
       }
     },
+    "soppo": {
+      "id": "soppo",
+      "name": "Soppo (M4 SOPMOD II)",
+      "short": "Soppo",
+      "faction": "AR Team",
+      "faction_tag": "AR TEAM",
+      "color": "#4ea8de",
+      "scale": 0.97,
+      "offsetY": 8,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/soppo_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/soppo/EMO_Soppo_02_Idle_01.webp",
+        "neutral": "assets/vn_sprites/soppo/EMO_Soppo_02_Idle_01.webp",
+        "cry": "assets/vn_sprites/soppo/EMO_Soppo_02_Cry_01.webp",
+        "sad": "assets/vn_sprites/soppo/EMO_Soppo_02_Cry_01.webp",
+        "angry": "assets/vn_sprites/soppo/EMO_Soppo_02_Angry_01.webp",
+        "crazy": "assets/vn_sprites/soppo/EMO_Soppo_02_Crazy_01.webp",
+        "happy": "assets/vn_sprites/soppo/EMO_Soppo_02_Happy_01.webp",
+        "panic": "assets/vn_sprites/soppo/EMO_Soppo_02_Panic_01.webp",
+        "shock": "assets/vn_sprites/soppo/EMO_Soppo_02_Panic_01.webp",
+        "excited": "assets/vn_sprites/soppo/EMO_Soppo_02_Excited_01.webp",
+        "furious": "assets/vn_sprites/soppo/EMO_Soppo_02_Furious_01.webp",
+        "serious": "assets/vn_sprites/soppo/EMO_Soppo_02_Serious_01.webp",
+        "confused": "assets/vn_sprites/soppo/EMO_Soppo_02_Confused_01.webp",
+        "dissatisfied": "assets/vn_sprites/soppo/EMO_Soppo_02_Dissatisfied_01.webp"
+      }
+    },
     "springfield": {
       "id": "springfield",
       "name": "Springfield",
@@ -822,132 +874,75 @@
     {
       "id": "w1",
       "label": "01 · M1928A1 Thompson",
-      "step_index": 13
+      "step_index": 6
     },
     {
       "id": "w2",
       "label": "02 · Owen Gun",
-      "step_index": 26
+      "step_index": 11
     },
     {
       "id": "w3",
       "label": "03 · SA80",
-      "step_index": 32
+      "step_index": 16
     },
     {
       "id": "w4",
-      "label": "04 · Ruger Mini-14 / AC-556",
-      "step_index": 39
+      "label": "04 · Ruger Mini",
+      "step_index": 22
     },
     {
       "id": "w5",
       "label": "05 · Walther Gewehr 43",
-      "step_index": 45
+      "step_index": 27
     },
     {
       "id": "w6",
       "label": "06 · BFV StG44",
-      "step_index": 53
+      "step_index": 32
+    },
+    {
+      "id": "w7",
+      "label": "07 · Kar98k bản độc lập",
+      "step_index": 38
+    },
+    {
+      "id": "w8",
+      "label": "08 · Barrett M107",
+      "step_index": 42
+    },
+    {
+      "id": "w9",
+      "label": "09 · Steyr AUG",
+      "step_index": 46
+    },
+    {
+      "id": "w10",
+      "label": "10 · M16",
+      "step_index": 50
+    },
+    {
+      "id": "w11",
+      "label": "11 · FN P90",
+      "step_index": 54
     },
     {
       "id": "outro",
       "label": "Kết màn & Bảng Tổng Hợp 36",
-      "step_index": 75
+      "step_index": 60
     }
   ],
   "steps": [
     {
       "type": "narration",
       "chapter": "intro",
-      "text": "Hai kiện hàng súng trường dài cùng ba hòm gỗ sơn dầu cổ điển thời Thế chiến vừa được đặt nối tiếp lên dãy bàn sắt khoang khí tài chiến xa Elmo,",
-      "clear_stage": true,
       "bg": "armory_main",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:miss_courier",
+      "bgm_cmd": "switch:kalina_shop",
       "tag": "ELMO GUN FACT · TẬP 36",
-      "title": "Tập 36: Chị Đại Thompson, Tiểu Liên Bùn Úc, Đại Tu SA80 & \"Cơn Ác Mộng P90 Lần Thứ Ba\"",
-      "sfx": "crate_latch_open",
-      "screen_shake": true
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "text": "ngay gần tấm bảng cảnh báo đỏ chót của khẩu pháo săn voi 4-Bore vừa niêm phong ở buổi trước."
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "text": "Đứng vây quanh mặt bàn sáng đèn hôm nay là một đội hình chật ních những màn đối đầu xuyên thế kỷ: Springfield và Florence (PA-15) đang mỉm cười trao đổi ánh mắt bên hòm súng Mỹ đầu bàn;",
-      "stage": [
-        {
-          "speaker": "springfield",
-          "expr": "neutral",
-          "slot": "left"
-        },
-        {
-          "speaker": "florence",
-          "expr": "neutral",
-          "slot": "right"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "text": "kế bên là bộ tứ Anh – Đức cực kỳ dễ bật tia lửa gồm Welrod, Lee-Enfield, Klukai (HK416) và Centaureissi (G36);",
-      "stage": [
-        {
-          "speaker": "welrod",
-          "expr": "neutral",
-          "slot": "left"
-        },
-        {
-          "speaker": "lee_enfield",
-          "expr": "neutral",
-          "slot": "right"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "text": "ở khu vực giữa bàn có M1 Garand, thợ máy Phần Lan Balthilde (LS/26), Mosin-Nagant, Koleda (AK-12) cùng bộ đôi thiện xạ Makiatto (WA2000) và Asteria (ST AR-15).",
-      "stage": [
-        {
-          "speaker": "m1_garand",
-          "expr": "neutral",
-          "slot": "left"
-        },
-        {
-          "speaker": "balthilde",
-          "expr": "neutral",
-          "slot": "right"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "text": "Riêng Cheeta (MP7) thì chỉ đang ngậm kẹo mút đứng tò mò ló đầu vào từ khung cửa khoang mà chưa hay biết một \"cơn ác mộng quen mặt\" sắp đánh úp mình lần thứ ba liên tiếp.",
-      "stage": [
-        {
-          "speaker": "cheeta",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "text": "Mayling Shen nhanh tay gõ phím khởi động tia quét laser xanh lục chạy dọc 11 mẫu súng vừa dỡ khỏi xốp bảo vệ, rồi đọc nhanh bảng phân loại rạch ròi chuẩn hồ sơ I.O.P:",
-      "stage": [
-        {
-          "speaker": "mayling",
-          "expr": "smile",
-          "slot": "left"
-        }
-      ]
+      "title": "Mùa 4 — Tập 36: Chị Đại Opera Và Ác Mộng P90",
+      "text": "",
+      "clear_stage": true
     },
     {
       "type": "dialogue",
@@ -956,8 +951,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "",
-      "text": "Báo cáo Chỉ huy và cả phòng! Đợt kiểm kê hôm nay cực kỳ phong phú luôn ạ—tổng cộng có 11 mẫu súng, nhưng em đã lọc gọn thành hai nhóm rõ ràng:"
+      "action": "chạy tia quét laser",
+      "text": "Báo cáo Chỉ huy! Mười một khẩu: sáu khẩu mới toanh, năm khẩu khách quen, em để cuối kiểm lướt cho gọn ạ!"
     },
     {
       "type": "dialogue",
@@ -965,9 +960,19 @@
       "speaker": "mayling",
       "expr": "happy",
       "slot": "left",
+      "motion": "bounce",
+      "action": "gõ máy lia lịa",
+      "text": "Sáu khẩu mới thì chưa có chính chủ nào trên Elmo. Bốn cô Griffin đang vắng, hai khẩu vô chủ!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "cheeta",
+      "expr": "neutral",
+      "slot": "right",
       "motion": "nod",
-      "action": "",
-      "text": "6 khẩu MỚI 100% chưa từng lên bàn kiểm kê lần nào, và 5 khẩu TÁI XUẤT quen mặt từ các đợt cũ lọt trong hai kiện hàng cổ điển kia (lát nữa phần cuối mình kiểm lướt nhanh cho đỡ mất công!)."
+      "action": "ngậm kẹo ló đầu vào cửa",
+      "text": "Miễn trong đó không có con sóc Bỉ nào thì thiên tài đây đứng xem."
     },
     {
       "type": "dialogue",
@@ -975,38 +980,19 @@
       "speaker": "mayling",
       "expr": "happy",
       "slot": "left",
-      "motion": "nod",
-      "action": "",
-      "text": "Về phần điểm danh chính chủ cho sáu khẩu mới: đợt này có 0/6 chính chủ đang đứng trực tiếp trên tàu Elmo, trong đó theo bảng quét sơ bộ của em là bốn chính chủ cũ thời Griffin đang vắng"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "intro",
-      "speaker": "mayling",
-      "expr": "happy",
-      "slot": "left",
-      "motion": "nod",
-      "action": "",
-      "text": "mặt (Thompson, L85A1, G43 và StG44 — cả bốn chị đều chưa có tin tức mới) cùng 2 khẩu vô chủ (Owen Gun và… ơ khoan, lát tới khẩu Mini-14 để em tra lại phụ lục tân binh cho chắc ăn nhé)!"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "intro",
-      "speaker": "mayling",
-      "expr": "happy",
-      "slot": "left",
-      "motion": "nod",
-      "action": "",
-      "text": "Mời chị Springfield và chị Florence mở màn hòm đầu tiên ạ!"
+      "motion": "bounce",
+      "action": "cười tươi",
+      "text": "Mở hòm đầu nào! Mời chị Springfield với chị Florence ạ!"
     },
     {
       "type": "narration",
       "chapter": "intro",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 1 // CHỊ ĐẠI, TIỂU LIÊN BÙN VÀ CUỘC ĐẠI",
+      "title": "CỤM 1: CHỊ ĐẠI, TIỂU LIÊN BÙN VÀ CUỘC ĐẠI TU",
       "text": "",
-      "tag": "CỤM 1 // CHỊ ĐẠI OPERA, TIỂU LIÊN BÙN ÚC & ",
-      "title": "CỤM 1: CHỊ ĐẠI OPERA, TIỂU LIÊN BÙN ÚC & CUỘC ĐẠI TU CỨU MẠNG SA80",
-      "clear_stage": true,
-      "bg": "armory_workbench"
+      "clear_stage": true
     },
     {
       "type": "weapon_card",
@@ -1016,18 +1002,18 @@
       "weapon_key": "ep36_m1928a1_thompson",
       "index": 1,
       "name": "M1928A1 Thompson",
-      "subtitle": "Day of Infamy — Bản Thật.45 ACP",
-      "source_mod": "Day of Infamy — Bản Thật.45 ACP",
+      "subtitle": "Day of Infamy",
+      "source_mod": "Day of Infamy",
       "universe": "GFL1",
       "image": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Campbell_Thompson.jpg",
       "bullets": [
-        "Thiết kế bởi Tướng John T.",
-        "Bắn cỡ đạn dừng mục tiêu hạng nặng.45 ACP, tay kéo khóa nòng đặt thẳng trên đỉnh hộp máy, tích hợp loa bù giật Cutts Compensator xẻ khe hướng khí lên trên chống hất nòng…",
-        "Sự thật phũ phàng về Khóa Blish (Blish Lock) & Chi phí khủng khiếp: Bên trong M1928A1 chứa một miếng đồng thau hình chữ H gọi là khóa hãm ma sát Blish…",
-        "Nhân sự gắn liền: Nguyên mẫu thực tế: Auto-Ordnance M1928A1 Thompson (Mỹ, 1928–1942) → Chính chủ GFL1: Thompson → GFL2: Chưa ra mắt → Trạng thái trên tàu Elmo: CHƯA CÓ MẶT trên…"
+        "Bản quân dụng .45 ACP của Auto-Ordnance, 700–800 phát/phút, loa bù giật Cutts, dùng cả băng thẳng lẫn băng trống 50–100 viên.",
+        "Khóa Blish gần như vô tác dụng, súng nặng khoảng 4,9 kg.",
+        "Phay thép đắt đỏ, giá hơn 200 USD, nên Mỹ đơn giản hóa thành M1/M1A1.",
+        "Nhân sự gắn liền: Thompson (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ."
       ],
-      "full_lore": "Thiết kế bởi Tướng John T. Thompson cùng hãng Auto-Ordnance với tham vọng tạo ra một \"cây chổi quét chiến hào\" (trench broom) cho Thế chiến I, nhưng đỉnh cao hoàn thiện nhất của dòng súng này chính là phiên bản quân dụng M1928A1 đầu Thế chiến II. Bắn cỡ đạn dừng mục tiêu hạng nặng.45 ACP, tay kéo khóa nòng đặt thẳng trên đỉnh hộp máy, tích hợp loa bù giật Cutts Compensator xẻ khe hướng khí lên trên chống hất nòng, tốc độ bắn ~700 – 800 phát/phút, và là phiên bản quân đội cuối cùng ăn trọn cả băng thẳng 20–30 viên lẫn băng trống tròn 50–100 viên! Sự thật phũ phàng về Khóa Blish (Blish Lock) & Chi phí khủng khiếp: Bên trong M1928A1 chứa một miếng đồng thau hình chữ H gọi là khóa hãm ma sát Blish, dựa trên giả thuyết vật lý của Hải quân Mỹ John Blish rằng \"hai kim loại khác nhau sẽ bám dính vào nhau dưới áp suất cực cao để làm chậm khóa nòng\". Thực tế thử nghiệm về sau chứng minh lực dính đó gần như không đáng kể—khẩu súng hoạt động êm chủ yếu nhờ quán tính từ khối khóa nòng thép đặc siêu nặng (đẩy trọng lượng cả khẩu súng lên tới ~4,9 kg chưa đạn!). Đắt đỏ hơn nữa, toàn bộ thân súng được phay CNC thủ công tinh xảo khiến mỗi khẩu M1928A1 thời năm 1940 có giá cắt cổ hơn 200 USD (đắt gấp 10 lần khẩu M3 Grease Gun thép dập sau này!)—buộc Mỹ phải cắt bỏ khóa Blish, bỏ khe gắn băng trống, dời tay kéo sang bên hông phải và đơn giản hóa tối đa để ra đời bản giá rẻ M1 / M1A1!",
-      "tdoll_note": "Nguyên mẫu thực tế: Auto-Ordnance M1928A1 Thompson (Mỹ, 1928–1942) → Chính chủ GFL1: Thompson → GFL2: Chưa ra mắt → Trạng thái trên tàu Elmo: CHƯA CÓ MẶT trên…",
+      "full_lore": "Bản quân dụng .45 ACP của Auto-Ordnance, 700–800 phát/phút, loa bù giật Cutts, dùng cả băng thẳng lẫn băng trống 50–100 viên. Khóa Blish gần như vô tác dụng, súng nặng khoảng 4,9 kg. Phay thép đắt đỏ, giá hơn 200 USD, nên Mỹ đơn giản hóa thành M1/M1A1.",
+      "tdoll_note": "Thompson (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ.",
       "clear_stage": true,
       "tdoll_image": "https://iopwiki.com/images/5/5d/Thompson_S.png",
       "tdoll_name": "Thompson",
@@ -1037,21 +1023,11 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "springfield",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "Nhẹ nhàng vuốt dọc báng gỗ óc chó bóng mượt và loa bù giật Cutts sắc nét của khẩu M1928A1, nụ cười dịu dàng ánh lên nét hoài niệm sâu sắc",
-      "text": "Cuối cùng hàng thật cũng tới rồi."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w1",
-      "speaker": "springfield",
-      "expr": "happy",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "Đúng là khí chất không lẫn đi đâu được của chị đại Thompson… Nhớ ngày ở Griffin chị ấy lúc nào cũng mặc vest chỉnh tề, mở đĩa hát opera nhâm nhi rượu rồi gọi Chỉ huy là 'Boss'."
+      "action": "vuốt báng gỗ óc chó",
+      "text": "Cuối cùng hàng thật cũng tới. Nhớ chị Thompson quá: vest chỉnh tề, đĩa opera, ly rượu, gọi Chỉ huy là 'Boss'."
     },
     {
       "type": "dialogue",
@@ -1060,8 +1036,18 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "Nháy mắt tinh quái nhớ lại câu cà khịa ở tập Laser RCW",
-      "text": "Aha~♡ Em đã bảo từ hồi mở hòm khẩu Laser RCW rồi mà! Chị đại nhà mình làm gì có chuyện chịu đổi sang mấy tia laser chớp nháy lòe loẹt—"
+      "action": "nháy mắt tinh quái",
+      "text": "Em nói rồi mà~ Chị đại đâu thèm mấy tia laser lòe loẹt. Phải là .45 đanh thép mới hợp giọng opera!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w1",
+      "speaker": "balthilde",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "đặt cốp hàng Triggermen bên cạnh",
+      "text": "So hàng bản địa năm 2077 đi! Tay kéo vặn sang trái, ép ôm băng trống, đạn .45 mà yếu như súng hơi."
     },
     {
       "type": "dialogue",
@@ -1070,80 +1056,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "",
-      "text": "phải là tiếng nổ đanh thép từ đạn chì.45 ACP với hộp thép phay nặng gần năm cân thế này mới xứng với giai điệu opera chứ~"
-    },
-    {
-      "type": "narration",
-      "chapter": "w1",
-      "text": "Đúng lúc hai quý cô đang trầm trồ khen ngợi kiệt tác năm 1928, Balthilde (LS/26) cười khà khà một tiếng,",
-      "stage": [
-        {
-          "speaker": "balthilde",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "w1",
-      "text": "lôi phắt từ chiếc thùng hàng thu hồi của đám giang hồ Triggermen ra một khẩu.45 Submachine Gun Vanilla bản địa Commonwealth—dáng y hệt khẩu Silver Shroud hay Spray n' Pray—rồi đặt đánh CỐP!"
-    },
-    {
-      "type": "narration",
-      "chapter": "w1",
-      "text": "ngay sát cạnh bản thật để so sánh!"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w1",
-      "speaker": "balthilde",
-      "expr": "sad",
-      "slot": "right",
-      "motion": "nod",
-      "action": "Chỉ từng ngón tay vào ba \"kiệt tác dị hợm\" năm 2077 khiến cả khoang đồng loạt cạn lời",
-      "text": "Nhìn mà mở mang tầm mắt nè mấy bà chị!! Thứ nhất: cái tay kéo khóa nòng lại bị bẻ vặn ngược sang sườn TRÁI—y hệt lời nguyền khẩu Obrez đang nằm trong hộp kính bảo tàng đằng kia luôn!"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w1",
-      "speaker": "balthilde",
-      "expr": "sad",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "Thứ hai: ép buộc ôm khư khư cái băng trống 50–100 viên nằm tuốt đằng trước trong khi tuyệt chủng sạch bóng băng thẳng 20 với 30 viên!"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w1",
-      "speaker": "balthilde",
-      "expr": "sad",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "Và thứ ba—nghịch lý đau tim nhất—là bắn cùng đạn.45 ACP mà lực sát thương từng viên yếu xìu cứ như súng hơi!"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w1",
-      "speaker": "florence",
-      "expr": "happy",
-      "slot": "left",
-      "motion": "nod",
-      "action": "Ôm bụng cười khúc khích đầy châm biếm",
-      "text": "Chuẩn bài luôn chị Balthilde ơi~♡ Chẳng trách ở cái đất Boston này, trừ khi cầm đúng khẩu Spray n' Pray gắn đạn nổ của cô thương nhân Cricket,"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w1",
-      "speaker": "florence",
-      "expr": "happy",
-      "slot": "left",
-      "motion": "nod",
-      "action": "",
-      "text": "chứ vác hàng thường này sấy sạch cả trống 100 viên vào lũ Super Mutant chỉ tổ đốt sạch nắp chai mua đạn của ông chú Chỉ huy thôi~ Zako~"
+      "action": "cười khúc khích",
+      "text": "Trừ khi là Spray n' Pray của cô Cricket, không thì xả cả trống chỉ tổ đốt nắp chai của Chỉ huy~ Aha~♡"
     },
     {
       "type": "weapon_card",
@@ -1153,18 +1067,18 @@
       "weapon_key": "ep36_owen_gun",
       "index": 2,
       "name": "Owen Gun",
-      "subtitle": "Owen Machine Carbine — \"Aussie's Diggers' Darling\", Úc 1941",
-      "source_mod": "Owen Machine Carbine — \"Aussie's Diggers' Darling\", Úc 1941",
-      "universe": "Elmo Armory",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "Tiểu liên / PDW",
       "image": "https://upload.wikimedia.org/wikipedia/commons/d/d2/CompletedOwenGun1942.png",
       "bullets": [
-        "Đặt lên bàn với vẻ ngoài cực kỳ lập dị—băng đạn thẳng 33 viên cắm ngược thẳng đứng ngay trên đỉnh nóc, hai tay cầm súng lục đôi và lớp sơn rằn ri rừng nhiệt đới loang lổ…",
-        "Giai thoại có thật 100% chấn động giới quân giới: Thiết kế năm 1938–1939 bởi một chàng thanh niên Úc mới 23 tuổi tên Evelyn Owen.",
-        "Tại sao nó đè bẹp cả Sten lẫn Thompson giữa rừng New Guinea?",
-        "Nhân sự gắn liền: Nguyên mẫu thực tế: Owen Machine Carbine (Úc, 1941) → Chính chủ GFL1 → GFL2 / Liên hệ gần nhất: KHÔNG CÓ T-DOLL ĐÍCH DANH → Trạng thái trên tàu Elmo: KHÔNG CÓ…"
+        "Tiểu liên Úc 9×19mm do Evelyn Owen thiết kế, khoảng 700 phát/phút, băng 33 viên cắm trên đỉnh, vỏ văng xuống dưới.",
+        "Vách ngăn kín tách khoang khóa nòng khỏi tay kéo, chịu bùn cát vượt Sten lẫn Thompson.",
+        "Phục vụ từ Thế chiến II tới chiến tranh Việt Nam.",
+        "Nhân sự gắn liền: Không có chính chủ."
       ],
-      "full_lore": "Đặt lên bàn với vẻ ngoài cực kỳ lập dị—băng đạn thẳng 33 viên cắm ngược thẳng đứng ngay trên đỉnh nóc, hai tay cầm súng lục đôi và lớp sơn rằn ri rừng nhiệt đới loang lổ—nhưng Owen Gun lại là một trong những khẩu tiểu liên đáng tin cậy nhất lịch sử Thế chiến II! Giai thoại có thật 100% chấn động giới quân giới: Thiết kế năm 1938–1939 bởi một chàng thanh niên Úc mới 23 tuổi tên Evelyn Owen. Khi mang khẩu nguyên mẫu.22 LR tới trình bày, giới tướng lĩnh Úc khinh thường gạt phắt đi bảo quân đội không cần tiểu liên! Chán nản, khi nhập ngũ lên đường ra trận, Evelyn nhét đại khẩu súng thử nghiệm vào một chiếc bao tải đựng đường rồi vứt lăn lóc trong nhà kho sau nhà. Tình cờ người hàng xóm là Vincent Wardell (giám đốc xưởng thép Lysaght) phát hiện ra chiếc bao tải kỳ lạ đó—ông mê mẩn thiết kế thông minh bên trong, tự bỏ tiền đưa đi thử nghiệm và cứu sống huyền thoại này! Tại sao nó đè bẹp cả Sten lẫn Thompson giữa rừng New Guinea? Bắn cỡ đạn 9×19mm Parabellum (~700 phát/phút), băng 33 viên cắm đỉnh nhờ trọng lực đẩy đạn trơn tru và hất vỏ rỗng thẳng xuống đáy. Đỉnh cao thiên tài của chàng trai 23 tuổi nằm ở tấm vách ngăn thép kín mít bên trong thân ống tách biệt hoàn toàn khoang khóa nòng với khe rãnh tay kéo lên đạn phía sau! Trong các bài thử nghiệm tra tấn khắc nghiệt nhất của Quân đội Úc—nhúng chìm ngập bùn đặc và cát biển ướt—cả Sten lẫn Thompson đều tắc tịt sau vài viên, duy chỉ có Owen Gun vẫn xả mượt sạch băng! Nhờ độ bất tử đó, binh lính Úc (Diggers) tôn thờ gọi nó là \"Người tình của lính Úc\" (Digger's Darling), mang theo chinh chiến bền bỉ từ Thế chiến II, Triều Tiên tới tận Chiến tranh Việt Nam!",
-      "tdoll_note": "Nguyên mẫu thực tế: Owen Machine Carbine (Úc, 1941) → Chính chủ GFL1 → GFL2 / Liên hệ gần nhất: KHÔNG CÓ T-DOLL ĐÍCH DANH → Trạng thái trên tàu Elmo: KHÔNG CÓ…",
+      "full_lore": "Tiểu liên Úc 9×19mm do Evelyn Owen thiết kế, khoảng 700 phát/phút, băng 33 viên cắm trên đỉnh, vỏ văng xuống dưới. Vách ngăn kín tách khoang khóa nòng khỏi tay kéo, chịu bùn cát vượt Sten lẫn Thompson. Phục vụ từ Thế chiến II tới chiến tranh Việt Nam.",
+      "tdoll_note": "Không có chính chủ.",
       "clear_stage": true
     },
     {
@@ -1174,49 +1088,38 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "Mỉm cười dịu dàng đầy trân trọng khi nâng khẩu súng sơn rằn ri rừng rậm lên ngắm nghía",
-      "text": "Chàng thanh niên 23 tuổi nhét khẩu nguyên mẫu vào bao tải đựng đường vứt góc nhà kho,"
+      "action": "nâng khẩu súng rằn ri",
+      "text": "Cậu Owen 23 tuổi bị tướng lĩnh gạt đi, chán quá nhét nguyên mẫu vào bao đường rồi vứt nhà kho."
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "lee_enfield",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "right",
       "motion": "nod",
-      "action": "",
-      "text": "rồi cuối cùng lại tạo ra khẩu tiểu liên sống sót giỏi nhất giữa bùn lầy Thái Bình Dương… Quả là tinh thần kiên cường đáng ngưỡng mộ của Khối Thịnh Vượng Chung."
+      "action": "mỉm cười",
+      "text": "May mà ông hàng xóm Wardell, giám đốc xưởng thép, nhặt được. Lính Úc sau này gọi nó là Người tình của lính."
     },
     {
       "type": "dialogue",
       "chapter": "w2",
-      "speaker": "lee_enfield",
+      "speaker": "cheeta",
       "expr": "neutral",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
-      "action": "",
-      "text": "Về sau người Úc còn kế thừa luôn kiểu băng cắm đỉnh này sang cho cô hậu bối F1 nữa đấy."
+      "action": "chỉ lên nóc súng",
+      "text": "Băng đạn mọc trên đầu? Thiết kế kiểu gì vậy?"
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "welrod",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
-      "action": "Kiểm tra tấm vách ngăn tách biệt khe kéo khóa nòng phía sau, khẽ gật gù công nhận",
-      "text": "Giải pháp cách ly khoang máy cực kỳ đơn giản nhưng hiệu quả tuyệt đối.",
-      "sfx": "gun_rack"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w2",
-      "speaker": "welrod",
-      "expr": "neutral",
-      "slot": "left",
-      "motion": "nod",
-      "action": "",
-      "text": "Trọng lực nạp từ trên, hất vỏ thẳng xuống dưới—nếu mang khẩu Owen Gun này đi tuần tra vùng đầm lầy phía Nam Commonwealth thì chắc chắn không bao giờ lo kẹt bùn."
+      "action": "kiểm tra vách ngăn",
+      "text": "Kiểu sống sót. Trọng lực đẩy đạn xuống, bùn khó chui vào. Hậu bối F1 của Úc cũng kế thừa cách đó."
     },
     {
       "type": "weapon_card",
@@ -1226,18 +1129,18 @@
       "weapon_key": "ep36_sa80",
       "index": 3,
       "name": "SA80",
-      "subtitle": "L85A1 / L85A2 — trong gói DiaRifles",
-      "source_mod": "L85A1 / L85A2 — trong gói DiaRifles",
+      "subtitle": "DiaRifles",
+      "source_mod": "DiaRifles",
       "universe": "GFL1",
       "image": "https://upload.wikimedia.org/wikipedia/commons/6/60/SA80_A2_%28L85A2%29_5.56mm_Rifle_MOD_45162150.jpg",
       "bullets": [
-        "Chính thức biên chế Quân đội Anh từ năm 1985, tiếp nối giấc mơ súng trường Bullpup từ cụ tổ EM-2 (từng kiểm kê ở tập Châu Âu), sử dụng cỡ đạn 5.56×45mm NATO (băng STANAG)…",
-        "Nỗi ô nhục đi vào lịch sử của lô L85A1: Khâu quản lý chất lượng và cắt giảm chi phí tồi tệ khiến bản A1 trở thành ác mộng thực sự trong Chiến tranh Vùng Vịnh 1991:…",
-        "Cuộc đại tu 100 triệu bảng tạo ra L85A2 (năm 2000):…",
-        "Nhân sự gắn liền: Nguyên mẫu thực tế: Enfield SA80 (L85A1 / L85A2, Anh Quốc, 1985–2000) → Chính chủ GFL1: L85A1 → GFL2: Chưa ra mắt → Trạng thái trên tàu Elmo: CHƯA CÓ MẶT trên…"
+        "Bullpup 5.56×45mm của Anh, biên chế 1985, kính SUSAT 4×, pít-tông ngắn gốc AR-18.",
+        "L85A1 kẹt đạn, gãy kim hỏa, tự rơi băng, ốp nhựa chảy vì thuốc chống muỗi.",
+        "Heckler & Koch đại tu gần 100 triệu bảng thành L85A2 rất tin cậy, vẫn không bắn được vai trái.",
+        "Nhân sự gắn liền: L85A1 (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ."
       ],
-      "full_lore": "Chính thức biên chế Quân đội Anh từ năm 1985, tiếp nối giấc mơ súng trường Bullpup từ cụ tổ EM-2 (từng kiểm kê ở tập Châu Âu), sử dụng cỡ đạn 5.56×45mm NATO (băng STANAG), gắn kính quang học 4× SUSAT đặc trưng và thừa hưởng chung hệ pít-tông trích khí hành trình ngắn từ cụ tổ ArmaLite AR-18 giống hệt G36, HK416 và Howa Type 89! Nỗi ô nhục đi vào lịch sử của lô L85A1: Khâu quản lý chất lượng và cắt giảm chi phí tồi tệ khiến bản A1 trở thành ác mộng thực sự trong Chiến tranh Vùng Vịnh 1991: súng kẹt đạn liên miên giữa cát sa mạc, kim hỏa giòn dễ gãy, nút thả băng đạn đặt hớ hênh không có vành chắn khiến chỉ cần cọ nhẹ vào áo giáp chiến thuật là… tự rơi tuột mất băng đạn xuống đất, thậm chí nhựa ốp lót tay màu xanh lá còn bị chảy mềm nhũn ra nếu vô tình dính thuốc xịt chống muỗi (DEET) của lính! Cuộc đại tu 100 triệu bảng tạo ra L85A2 (năm 2000): Trước bờ vực sụp đổ uy tín, Chính phủ Anh buộc phải cầu cứu hãng Heckler & Koch (Đức) (khi đó đang thuộc quyền sở hữu của tập đoàn BAE Systems Anh Quốc) chi gần 100 triệu bảng Anh để thiết kế lại gần như toàn bộ ruột máy bên trong: thay mới khóa nòng, móc kéo vỏ, kim hỏa, van khí, cụm búa đập và đổi tay kéo khóa nòng sang hình dấu phẩy (comma-shaped) giúp gạt vỏ đạn văng gọn gàng chống kẹt! Cú đại tu thần thánh của người Đức đã lột xác vịt con xấu xí thành khẩu L85A2 siêu chính xác và nằm trong top súng trường lì đòn nhất khối NATO! (Duy chỉ có một hạn chế cố hữu không sửa được: cửa hất vỏ cố định bên sườn phải nên cấm tuyệt đối xạ thủ bắn bằng vai trái, nếu không tay kéo khóa nòng giật lùi sẽ vả thẳng vào hàm gãy răng ngay phát đầu tiên!)",
-      "tdoll_note": "Nguyên mẫu thực tế: Enfield SA80 (L85A1 / L85A2, Anh Quốc, 1985–2000) → Chính chủ GFL1: L85A1 → GFL2: Chưa ra mắt → Trạng thái trên tàu Elmo: CHƯA CÓ MẶT trên…",
+      "full_lore": "Bullpup 5.56×45mm của Anh, biên chế 1985, kính SUSAT 4×, pít-tông ngắn gốc AR-18. L85A1 kẹt đạn, gãy kim hỏa, tự rơi băng, ốp nhựa chảy vì thuốc chống muỗi. Heckler & Koch đại tu gần 100 triệu bảng thành L85A2 rất tin cậy, vẫn không bắn được vai trái.",
+      "tdoll_note": "L85A1 (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ.",
       "clear_stage": true,
       "tdoll_image": "https://iopwiki.com/images/8/86/L85A1_S.png",
       "tdoll_name": "L85A1",
@@ -1248,59 +1151,50 @@
       "chapter": "w3",
       "speaker": "welrod",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
-      "action": "Nâng khẩu Bullpup ốp xanh lá gắn kính SUSAT lên bằng ánh mắt ấm áp đầy thân thuộc",
-      "text": "Là khẩu của cô bạn cũ L85A1 cùng tổ Anh Quốc với tôi, Bren và Sten MkII đây rồi!"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w3",
-      "speaker": "welrod",
-      "expr": "neutral",
-      "slot": "left",
-      "motion": "nod",
-      "action": "",
-      "text": "Tính cô ấy hiền lành, lịch thiệp lắm—chỉ là đôi khi vẫn hay tự ti khép nép vì mấy lời chê bai chuyện kẹt đạn từ thế hệ đầu…"
+      "action": "nâng khẩu súng đầy thân thuộc",
+      "text": "Súng của L85A1, bạn cùng tổ Anh Quốc với tôi. Cô ấy hiền lắm, chỉ hay tự ti vì chuyện kẹt đạn."
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "klukai",
       "expr": "smug",
-      "slot": "right",
-      "motion": "bounce",
-      "action": "Vừa liếc vào cụm khóa nòng và tay kéo hình dấu phẩy bên trong khẩu súng liền khoanh tay nhếch môi cười đầy kiêu hãnh không chút nể nang",
-      "text": "Hừm~ Tự ti là phải rồi đấy chứ, Welrod! Thử nhìn lịch sử xem: nút thả băng cọ áo giáp là rớt băng, dính thuốc xịt muỗi là chảy cả ốp nhựa—"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w3",
-      "speaker": "klukai",
-      "expr": "smug",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
-      "action": "",
-      "text": "may mà cuối cùng nước Anh còn đủ sáng suốt chi trăm triệu bảng cầu cứu Heckler & Koch nhà tôi sang thay sạch gần hết ruột máy từ A1 lên L85A2 mới cứu sống được danh dự đấy!"
+      "action": "khoanh tay nhếch môi",
+      "text": "Tự ti là phải. Cọ áo giáp rớt băng, dính thuốc muỗi chảy ốp. May còn biết gọi Heckler & Koch."
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "centaureissi",
       "expr": "serious",
+      "slot": "right",
+      "motion": "nod",
+      "action": "đẩy gọng kính",
+      "text": "Cùng dòng pít-tông từ cụ AR-18 cả, nên xưởng Oberndorf đã chăm sóc tiểu thư SA80 rất tận tâm ạ."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "lee_enfield",
+      "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "Khẽ đẩy gọng kính mỉm cười lịch thiệp nhưng vẫn châm thêm một câu kỹ thuật cực chuẩn xác",
-      "text": "Cũng là cùng dòng máu pít-tông ngắn từ cụ tổ AR-18 cả, nên xưởng Oberndorf nhà tôi đã rất tận tâm sửa lại van khí và móc hất vỏ để tiểu thư SA80 đạt độ tin cậy chuẩn NATO đấy ạ."
+      "action": "cười rất lịch sự",
+      "text": "Cảm ơn. Nước Anh sẽ ghi nhớ… cả hóa đơn lẫn giọng điệu."
     },
     {
       "type": "narration",
       "chapter": "w3",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 2 // CHÁU NỘI GARAND VÀ CẶP SÚNG ĐỨC",
+      "title": "CỤM 2: CHÁU NỘI GARAND VÀ CẶP SÚNG ĐỨC",
       "text": "",
-      "tag": "CỤM 2 // CHÁU NỘI THU NHỎ CỦA M1 GARAND & B",
-      "title": "CỤM 2: CHÁU NỘI THU NHỎ CỦA M1 GARAND & BỘ ĐÔI ÁC QUỶ ĐỨC THẾ CHIẾN II",
-      "clear_stage": true,
-      "bg": "armory_ordnance"
+      "clear_stage": true
     },
     {
       "type": "weapon_card",
@@ -1315,13 +1209,13 @@
       "universe": "GFL1",
       "image": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Mini14GB_noBG.jpg",
       "bullets": [
-        "(Pha \"chột dạ\" siêu hài ngay giữa bàn kiểm kê) Vừa mở trang phụ lục hồ sơ tân binh Griffin để đối chiếu mã Ruger Mini-14…",
-        "Thiết kế năm 1973 bởi L.",
-        "Phiên bản quân sự – cảnh sát AC-556: Bổ sung cần chọn chế độ bắn ngay phía sau thân súng cho phép chuyển mượt giữa Phát một – Điểm xạ 3 viên…",
-        "Nhân sự gắn liền: Nguyên mẫu thực tế: Sturm, Ruger & Co. Mini-14 / AC-556 (Mỹ, 1973) → Chính chủ GFL1: Mini-14 → GFL2: Chưa ra mắt → Trạng thái trên tàu Elmo: CHƯA CÓ MẶT trên…"
+        "Sullivan và Ruger thu nhỏ khóa nòng xoay kiểu Garand/M14 để bắn 5.56 mm, ra mắt 1973, pít-tông cố định tự làm sạch.",
+        "AC-556 thêm điểm xạ, liên thanh khoảng 750 phát/phút và báng thép gập.",
+        "Nòng mảnh đời đầu nóng là tản đạn, đến 580-series mới khắc phục.",
+        "Nhân sự gắn liền: Mini-14 (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ."
       ],
-      "full_lore": "(Pha \"chột dạ\" siêu hài ngay giữa bàn kiểm kê) Vừa mở trang phụ lục hồ sơ tân binh Griffin để đối chiếu mã Ruger Mini-14, mặt Mayling Shen đột ngột đỏ bừng lên như quả cà chua chín, cô nàng vội vàng vỗ trán kêu oai oái: \"Á á á!! Chết em rồi Chỉ huy ơi!! Hôm trước lúc kiểm kê em nhớ rõ cô bé ôm gấu bông Maxim 9 mà suýt nữa bỏ quên mất cô đồng nghiệp ra mắt cùng đúng một đợt là chị Mini-14 luôn!! Em sửa gấp bảng tổng kết hôm nay thành năm chính chủ cũ ở Griffin vắng mặt và chỉ còn 1 khẩu vô chủ là Owen Gun ngay đây ạ!!\" Thiết kế năm 1973 bởi L. James Sullivan và Bill Ruger với ý tưởng cực kỳ duyên dáng: thu nhỏ trọn vẹn hệ khóa nòng xoay hai vấu và thanh đẩy kiểu M1 Garand / M14 xuống gọn gàng để bắn cỡ đạn 5.56×45mm NATO (.223) (về sau có thêm bản Mini-30 bắn 7.62×39mm), sử dụng pít-tông trích khí cố định tự làm sạch siêu bền bỉ của dòng súng nông trại Mỹ. Vì bắn đạn 5.56mm nhẹ hơn.308 của M14 nên sức xuyên giáp hạng nặng kém hơn, nhưng bù lại cực kỳ gọn nhẹ, cơ động và xử lý mục tiêu giáp nhẹ sắc bén. Phiên bản quân sự – cảnh sát AC-556: Bổ sung cần chọn chế độ bắn ngay phía sau thân súng cho phép chuyển mượt giữa Phát một – Điểm xạ 3 viên – Liên thanh (~750 phát/phút), đi kèm chiếc báng sắt gập ngang bằng thép không gỉ sáng bóng trở thành huyền thoại màn ảnh của loạt phim hành động thập niên 80 The A-Team! Ít người biết ngoài đời thực, lực lượng Cảnh sát Quốc gia Pháp và đội chống khủng bố huyền thoại GIGN từng tin dùng biên chế dòng súng này dưới cái tên Mousqueton A.M.D.! Điểm trừ cơ khí cần lưu ý (từ thợ máy Balthilde): Các lô Mini-14 sản xuất đời đầu sử dụng nòng quá mảnh (gọi là \"nòng bút chì\" — pencil barrel) nên hễ bắn nhanh hoặc xả liên thanh làm nòng nóng lên là đường đạn dễ bị dao động tản rộng ra—mãi tới thế hệ 580-series mới nâng cấp lên nòng dày thuôn khắc phục triệt để căn bệnh này!",
-      "tdoll_note": "Nguyên mẫu thực tế: Sturm, Ruger & Co. Mini-14 / AC-556 (Mỹ, 1973) → Chính chủ GFL1: Mini-14 → GFL2: Chưa ra mắt → Trạng thái trên tàu Elmo: CHƯA CÓ MẶT trên…",
+      "full_lore": "Sullivan và Ruger thu nhỏ khóa nòng xoay kiểu Garand/M14 để bắn 5.56 mm, ra mắt 1973, pít-tông cố định tự làm sạch. AC-556 thêm điểm xạ, liên thanh khoảng 750 phát/phút và báng thép gập. Nòng mảnh đời đầu nóng là tản đạn, đến 580-series mới khắc phục.",
+      "tdoll_note": "Mini-14 (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ.",
       "clear_stage": true,
       "tdoll_image": "https://iopwiki.com/images/2/2b/Mini-14_S.png",
       "tdoll_name": "Mini-14",
@@ -1330,52 +1224,42 @@
     {
       "type": "dialogue",
       "chapter": "w4",
-      "speaker": "m1_garand",
-      "expr": "neutral",
+      "speaker": "mayling",
+      "expr": "shy",
       "slot": "right",
       "motion": "nod",
-      "action": "Cười sảng khoái ôm lấy khẩu súng nhỏ gọn, xoay ngắm cụm khóa nòng xoay hai vấu quen thuộc như đúc từ chính khuôn của mình rồi vỗ nhẹ vai Mayling trêu",
-      "text": "Ha ha, may mà Mayling kiểm tra lại kịp đấy nhé!"
+      "action": "đỏ mặt vỗ trán",
+      "text": "Á á! Hôm trước em nhớ Maxim 9 mà quên chị Mini-14 vào cùng lúc! Sửa lại: năm cô vắng, một khẩu vô chủ!"
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "m1_garand",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "Cô 'cháu nội' Mini-14 kiêu ngạo tự nhận tinh anh kia mà biết mình bị bỏ sót khỏi sổ kiểm kê, chắc chắn sẽ chống nạnh mắng cả phòng: 'Anh dám bỏ mặc một tinh anh như tôi ở đây lâu như vậy sao;"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w4",
-      "speaker": "m1_garand",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "anh đúng là hay quên thật đấy!' cho mà xem! Cơ mà khó tính thế thôi, chứ Chỉ huy mà thể hiện bản lĩnh chỉ huy xuất sắc là cô ấy lại dịu dàng hết mực ngay."
+      "expr": "happy",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "vỗ vai Mayling cười",
+      "text": "May mà kịp! 'Cháu nội' của chị mà biết bị bỏ sót là chống nạnh mắng: anh đúng là hay quên!"
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "balthilde",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
-      "action": "Thích thú bật ra gập vào chiếc báng khung thép không gỉ sáng loáng của bản AC-556, rồi sờ dọc chiều dày chiếc nòng thép",
-      "text": "Công nhận cái báng sắt gập này nhìn ngầu chuẩn phim hành động thập niên 80 thật! Đến cả đội đặc nhiệm GIGN bên Pháp cũng mê đặt hàng làm khẩu Mousqueton A.M.D. cơ mà!"
+      "action": "gập báng kêu tách",
+      "text": "Báng thép này chuẩn phim The A-Team! Đặc nhiệm GIGN của Pháp cũng mê, gọi nó là Mousqueton A.M.D."
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "balthilde",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
-      "action": "",
-      "text": "May là khẩu trong hòm này có độ dày nòng kiểu đời 580-series chứ không phải loại 'nòng bút chì' đời đầu dễ tản đạn lúc nóng nòng—ngon lành cành đào luôn!"
+      "action": "sờ dọc nòng",
+      "text": "Nòng này dày kiểu 580-series, không phải 'nòng bút chì' đời đầu. Ngon lành cành đào!"
     },
     {
       "type": "weapon_card",
@@ -1385,18 +1269,18 @@
       "weapon_key": "ep36_walther_gewehr_43",
       "index": 5,
       "name": "Walther Gewehr 43",
-      "subtitle": "G43 / K43 — Đức, 1943",
-      "source_mod": "G43 / K43 — Đức, 1943",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
       "universe": "GFL1",
       "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/Gewehr_43_noBG.jpg",
       "bullets": [
-        "Đầu Thế chiến II, Cục Quân giới Đức đưa ra một điều kiện cực kỳ bảo thủ cho chương trình súng trường bán tự động Gewehr 41:…",
-        "Bước ngoặt Mặt trận phía Đông: Sau khi đụng độ Hồng quân Liên Xô và tịch thu được khẩu SVT-40 (từng mổ xẻ kỹ ở tập Châu Âu cũ!)…",
-        "Cảnh báo bảo dưỡng sống còn (Over-gassing): Để đảm bảo khẩu súng vẫn giật lùi đẩy vỏ mạnh mẽ giữa bùn tuyết đặc quánh ở mặt trận phía Đông…",
-        "Nhân sự gắn liền: Nguyên mẫu thực tế: Walther Gewehr 43 / Karabiner 43 (Đức, 1943) → Chính chủ GFL1: G43 → GFL2: Chưa ra mắt → Trạng thái trên tàu Elmo: CHƯA CÓ MẶT trên tàu Elmo."
+        "G43/K43 bắn 7.92×57mm Mauser, băng rời 10 viên, khóa hai cánh gạt của Walther ghép pít-tông ngắn học từ SVT-40.",
+        "Nó thay G41 rườm rà với bẫy khí đầu nòng.",
+        "Trích khí quá áp nặng, đạn mạnh dễ làm nứt hộp khóa nếu thiếu van giảm áp.",
+        "Nhân sự gắn liền: G43 (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ."
       ],
-      "full_lore": "Đầu Thế chiến II, Cục Quân giới Đức đưa ra một điều kiện cực kỳ bảo thủ cho chương trình súng trường bán tự động Gewehr 41: nghiêm cấm khoan lỗ trích khí trên thân nòng vì sợ mất độ chính xác! Điều luật oái oăm này ép các kỹ sư Đức phải chế ra bộ chụp bẫy khí ở đầu nòng (muzzle gas trap) cực kỳ nặng nề, rườm rà và kẹt cứng ngay khi gặp bùn tuyết. Bước ngoặt Mặt trận phía Đông: Sau khi đụng độ Hồng quân Liên Xô và tịch thu được khẩu SVT-40 (từng mổ xẻ kỹ ở tập Châu Âu cũ!), hãng Walther lập tức vứt phăng cái chụp đầu nòng vô dụng, sao chép thẳng hệ thống pít-tông trích khí hành trình ngắn khoan giữa nòng của SVT-40 rồi ghép khéo léo với cụm khóa nòng hai cánh gạt (flapper-locked) sẵn có của Walther! Kết quả khai sinh khẩu Gewehr 43 (G43 / K43) bắn cỡ đạn uy lực 7.92×57mm Mauser từ băng hộp rời 10 viên, nhẹ nhàng và đáng tin cậy vượt trội đời cũ! Cảnh báo bảo dưỡng sống còn (Over-gassing): Để đảm bảo khẩu súng vẫn giật lùi đẩy vỏ mạnh mẽ giữa bùn tuyết đặc quánh ở mặt trận phía Đông, người Đức đã cố tình thiết kế đường trích khí của G43 bị quá áp khí thuốc trầm trọng (severely over-gassed)! Hậu quả thực tế là khối khóa nòng giật đập về phía sau cực kỳ thô bạo—nếu dùng đạn 7.92mm áp suất cao hiện đại mà chưa lắp van giảm áp độ chế (shooter's kit), nó sẽ nhanh chóng làm nứt vỡ khung hộp khóa nòng phía sau!",
-      "tdoll_note": "Nguyên mẫu thực tế: Walther Gewehr 43 / Karabiner 43 (Đức, 1943) → Chính chủ GFL1: G43 → GFL2: Chưa ra mắt → Trạng thái trên tàu Elmo: CHƯA CÓ MẶT trên tàu Elmo.",
+      "full_lore": "G43/K43 bắn 7.92×57mm Mauser, băng rời 10 viên, khóa hai cánh gạt của Walther ghép pít-tông ngắn học từ SVT-40. Nó thay G41 rườm rà với bẫy khí đầu nòng. Trích khí quá áp nặng, đạn mạnh dễ làm nứt hộp khóa nếu thiếu van giảm áp.",
+      "tdoll_note": "G43 (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ.",
       "clear_stage": true,
       "tdoll_image": "https://iopwiki.com/images/b/b3/G43_S.png",
       "tdoll_name": "G43",
@@ -1406,71 +1290,41 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "nagant",
-      "expr": "happy",
-      "slot": "right",
+      "expr": "neutral",
+      "slot": "left",
       "motion": "bounce",
-      "action": "Vừa nghe tên Gewehr 43 liền bật cười hào sảng đầy đắc ý, vỗ nhẹ hai cái lên vai Makiatto đứng bên cạnh",
-      "text": "Ha ha ha! Đồng chí Chỉ huy còn nhớ buổi phân tích khẩu SVT-40 hồi đợt kiểm kê súng châu Âu không?!"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w5",
-      "speaker": "nagant",
-      "expr": "happy",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "Nói có sách mách có chứng luôn nè Makiatto ơi: đầu chiến tranh bên Đức cứ bảo thủ cấm khoan lỗ trích khí trên nòng làm khẩu G41 nặng như chì,"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w5",
-      "speaker": "nagant",
-      "expr": "happy",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "cuối cùng sang Đông Âu chạm trán với SVT-40 nhà tụi tôi xong phải vứt ngay chụp đầu nòng, bê nguyên xi hệ pít-tông hành trình ngắn của Liên Xô về lắp lên khẩu Gewehr 43 này đấy!"
+      "action": "vỗ vai Makiatto đắc ý",
+      "text": "Đức cấm khoan nòng nên G41 nặng như chì. Đụng SVT-40 của bọn ta xong là học theo ngay!"
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "makiatto",
       "expr": "angry",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
-      "action": "Hừ nhẹ một tiếng hơi cứng cổ nhưng vẫn giữ tác phong chuyên môn công bằng",
-      "text": "H-Hừ! Học hỏi điểm mạnh của đối thủ để cải tiến ghép với khóa cánh gạt của Walther là tư duy thực dụng thôi!"
+      "action": "hừ nhẹ, cứng cổ",
+      "text": "H-Hừ! Học điểm mạnh đối thủ rồi ghép với khóa của mình gọi là thực dụng!"
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "makiatto",
-      "expr": "angry",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "dịu giọng",
+      "text": "Với lại G43 trầm tĩnh hồi ở Griffin bắn đêm rất tận tụy. Đừng có xem thường khẩu của cô ấy."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "balthilde",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "",
-      "text": "Dù sao cô nàng G43 trầm tĩnh hồi ở Griffin cũng là tay bắn tỉa đêm cực kỳ tận tụy, không thể phủ nhận công sức của khẩu súng này."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w5",
-      "speaker": "balthilde",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "shake",
-      "action": "Soi kỹ lỗ trích khí trên nòng rồi lắc đầu nhắc nhở ngay",
-      "text": "Nhưng mà Chỉ huy cấm bắn đạn 7.92mm nạp nóng hiện đại bằng khẩu này trước khi tôi tiện cho nó một cái van giảm áp khí thuốc nhé!"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w5",
-      "speaker": "balthilde",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "Nguyên bản của nó bị quá áp khí nặng lắm, bắn vài chục viên là đập nứt toác đuôi hộp khóa nòng như chơi đấy."
+      "action": "soi lỗ trích khí",
+      "text": "Cấm ai nhồi đạn hiện đại trước khi tôi tiện van giảm áp. Không là nứt đuôi hộp khóa đấy!"
     },
     {
       "type": "weapon_card",
@@ -1480,18 +1334,18 @@
       "weapon_key": "ep36_bfv_stg44",
       "index": 6,
       "name": "BFV StG44",
-      "subtitle": "Sturmgewehr 44 / MP 43 / MP 44 — Đức, 1943–1944",
-      "source_mod": "Sturmgewehr 44 / MP 43 / MP 44 — Đức, 1943–1944",
+      "subtitle": "BFV",
+      "source_mod": "BFV",
       "universe": "GFL1",
       "image": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Sturmgewehr44_noBG.jpg",
       "bullets": [
-        "Thiết kế bởi Hugo Schmeisser tại hãng C.G. Haenel và biên chế đại trà cuối Thế chiến II nhằm lấp đầy khoảng…",
-        "Rất nhiều người nhìn lướt ngoại hình (băng cong 30 viên, ống trích khí nằm trên nòng, tay cầm súng lục, đạn trung gian)…",
-        "Sự thật cơ khí hoàn toàn trái ngược 100%: Mở hộp máy ra đặt song song là thấy ngay hai thế giới riêng biệt!",
-        "Nhân sự gắn liền: Nguyên mẫu thực tế: C.G. Haenel Sturmgewehr 44 (StG 44, Đức, 1943–1944) → Chính chủ GFL1: StG44 → GFL2: Chưa ra mắt → Trạng thái trên tàu Elmo: CHƯA CÓ MẶT…"
+        "Hugo Schmeisser thiết kế tại Haenel, đạn trung gian 7.92×33mm, băng 30 viên, 500–600 phát/phút, mở đường cho súng trường tấn công.",
+        "Khóa nòng nghiêng, thân dập mở bản lề, lò xo nằm trong báng nên không gập được.",
+        "Có cả nòng cong Krummlauf bắn qua góc tường.",
+        "Nhân sự gắn liền: StG44 (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ."
       ],
-      "full_lore": "Thiết kế bởi Hugo Schmeisser tại hãng C.G. Haenel và biên chế đại trà cuối Thế chiến II nhằm lấp đầy khoảng trống chí mạng giữa tiểu liên bắn đạn súng lục tầm ngắn (MP40) và súng trường bắn đạn quá mạnh (Kar98k). Sử dụng thân thép tấm dập tối ưu sản xuất hàng loạt, cỡ đạn trung gian đầu tiên thành công rực rỡ là 7.92×33mm Kurz, nạp băng cong 30 viên và bắn ở nhịp vàng cực kỳ dễ kiểm soát ~500 – 600 phát/phút—chính thức đặt tên và định hình toàn bộ diện mạo súng trường tấn công thế kỷ 20–21! (Cũng không thể quên món phụ kiện bảo tàng điên rồ nhất từng gắn lên nó: bộ nòng uốn cong Krummlauf kèm gương phản chiếu cho phép lính bắn vòng qua góc tường hoặc bắn từ trong xe tăng ra ngoài!) Rất nhiều người nhìn lướt ngoại hình (băng cong 30 viên, ống trích khí nằm trên nòng, tay cầm súng lục, đạn trung gian) rồi khẳng định chắc nịch Mikhail Kalashnikov đã sao chép StG 44. Sự thật cơ khí hoàn toàn trái ngược 100%: Mở hộp máy ra đặt song song là thấy ngay hai thế giới riêng biệt! StG 44 vận hành bằng khóa nòng nghiêng (tilting bolt), sử dụng thân súng tách hai nửa mở gập bản lề (hinged upper/lower), và lò xo hồi vị dài ngoằng nhét tuốt vào bên trong báng gỗ (nên StG 44 KHÔNG THỂ gập báng!). Trong khi đó, AK-47 sử dụng khóa nòng xoay (rotating bolt) mang tinh thần cơ khí gần gũi với khẩu M1 Garand hơn, hộp khóa nòng nắp rời và giấu trọn lò xo hồi vị ngay bên trong thân máy! Gia phả thực thụ của StG 44: Di sản kết cấu thân thép dập mở bản lề hai nửa của StG 44 thực chất được chính nhóm kỹ sư Đức cuối chiến tranh (nhánh StG 45) mang sang Tây Ban Nha truyền trực tiếp vào dòng CETME rồi khai sinh ra huyền thoại HK G3!",
-      "tdoll_note": "Nguyên mẫu thực tế: C.G. Haenel Sturmgewehr 44 (StG 44, Đức, 1943–1944) → Chính chủ GFL1: StG44 → GFL2: Chưa ra mắt → Trạng thái trên tàu Elmo: CHƯA CÓ MẶT…",
+      "full_lore": "Hugo Schmeisser thiết kế tại Haenel, đạn trung gian 7.92×33mm, băng 30 viên, 500–600 phát/phút, mở đường cho súng trường tấn công. Khóa nòng nghiêng, thân dập mở bản lề, lò xo nằm trong báng nên không gập được. Có cả nòng cong Krummlauf bắn qua góc tường.",
+      "tdoll_note": "StG44 (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ.",
       "clear_stage": true,
       "tdoll_image": "https://iopwiki.com/images/b/bc/StG44_S.png",
       "tdoll_name": "StG44",
@@ -1500,32 +1354,22 @@
     {
       "type": "dialogue",
       "chapter": "w6",
-      "speaker": "koleda",
-      "expr": "happy",
-      "slot": "left",
-      "motion": "bounce",
-      "action": "Nhanh tay rút chốt mở gập đôi thân súng StG 44 ra chỉ thẳng vào bộ khóa nòng nghiêng cùng ống lò xo chui tuốt vào báng gỗ, nhắm híp mắt bật cười đầy đắc thắng",
-      "text": "Nào, ai ngoài kia còn bảo bác Kalashnikov chép ruột StG 44 làm AK-47 thì bước lại đây nhìn tận mắt đi nhé!"
+      "speaker": "cheeta",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "chỉ băng đạn cong",
+      "text": "Thì ra đây là bản gốc bị AK chép bài."
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "koleda",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "",
-      "text": "Một bên là khóa nòng nghiêng + thân mở bản lề + lò xo nhét tận trong báng gỗ, bên kia là khóa nòng xoay mang cảm hứng gần với cụm khóa của chị M1 Garand hơn nhiều—"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w6",
-      "speaker": "koleda",
-      "expr": "happy",
-      "slot": "left",
-      "motion": "nod",
-      "action": "",
-      "text": "lõi cơ khí khác nhau một trăm phần trăm! Chỉ có cùng triết lý đạn trung gian và tầm nhìn chiến thuật thời đại mới thôi!"
+      "action": "mở gập thân súng",
+      "text": "Sai! Bên này khóa nghiêng, bên AK khóa xoay, gần với chị Garand hơn. Chỉ chung triết lý đạn trung gian thôi."
     },
     {
       "type": "dialogue",
@@ -1534,302 +1378,386 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "Gật đầu điềm đạm bổ sung cực kỳ chuẩn xác",
-      "text": "Tiểu thư Koleda nói hoàn toàn chính xác."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w6",
-      "speaker": "centaureissi",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "Thực tế, cấu trúc thân thép dập tách hai nửa mở chốt bản lề của StG 44 mới chính là di sản trực tiếp truyền sang nhánh kỹ sư làm ra CETME và đàn chị HK G3 nhà tôi đấy ạ."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w6",
-      "speaker": "centaureissi",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "Nhắc tới StG44 nghiêm túc hồi ở Griffin… chắc cô ấy cũng sẽ rất tự hào khi thấy hậu duệ từ hai nhánh Đông – Tây đều đang cùng nhau phân tích lịch sử của mình."
+      "action": "gật đầu điềm đạm",
+      "text": "Di sản của StG 44 đi theo nhánh khác: kỹ sư Đức sang CETME, rồi dẫn tới đàn chị HK G3 ạ."
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "m1_garand",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "Cười khà khà",
-      "text": "Lại còn cái nòng bẻ cong Krummlauf bắn qua góc tường nữa—tiếc là trong thùng không kèm cái nòng cong đó, không thì Soppo lại đòi mượn đi nghịch ngay!"
+      "action": "cười khà khà",
+      "text": "Tiếc là hòm thiếu nòng cong, không thì Soppo lại đòi mượn đi nghịch!"
     },
     {
       "type": "narration",
       "chapter": "w6",
-      "text": "",
-      "tag": "CỤM 3 // [NHẮC LƯỚT GỌN] HỘI \"KHÁCH QUEN TÁ",
-      "title": "CỤM 3: [NHẮC LƯỚT GỌN] HỘI \"KHÁCH QUEN TÁI XUẤT\" TRONG DIARIFLES & BFV (5 KHẨU)",
-      "clear_stage": true,
-      "bg": "armory_workbench"
-    },
-    {
-      "type": "narration",
-      "chapter": "w6",
-      "text": "7. Điểm nhanh 5 gương mặt tái xuất — Và \"Cơn Ác Mộng Lần Thứ Ba\" của Cheeta",
-      "stage": [
-        {
-          "speaker": "cheeta",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "w6",
-      "text": "Để tránh lặp lại lý thuyết cơ khí dài dòng đã mổ xẻ kỹ ở những đợt kiểm kê trước, cả tổ nhanh chóng duyệt gọn 5 khẩu súng tái xuất nằm ở ngăn phụ hai kiện hàng:"
-    },
-    {
-      "type": "narration",
-      "chapter": "w6",
-      "text": "Kar98k bản độc lập (đã phân tích ở đợt khóa nòng xoay):"
-    },
-    {
-      "type": "narration",
-      "chapter": "w6",
-      "text": "Springfield và Lee-Enfield vuốt thử thân gỗ ép, hài lòng công nhận bản độc lập này sở hữu đường vân gỗ và khớp phay chốt an toàn cờ 3 nấc Mauser sắc nét hơn hẳn bản nằm trong gói tổng hợp cũ.",
-      "stage": [
-        {
-          "speaker": "springfield",
-          "expr": "neutral",
-          "slot": "left"
-        },
-        {
-          "speaker": "lee_enfield",
-          "expr": "neutral",
-          "slot": "right"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "w6",
-      "text": "Barrett M107 (đã kiểm ở đợt bắn tỉa trước), Steyr AUG (đã phân tích sâu ở đợt súng Đức–Áo) và M16 (nhánh mẹ AR Team — đã kiểm ở đợt súng trường trước):"
-    },
-    {
-      "type": "narration",
-      "chapter": "w6",
-      "text": "Makiatto và Asteria lướt nhanh kiểm tra độ khít nòng, chốt gài và thông số đạn rồi đồng loạt gật đầu cất thẳng cả ba lên kệ dự bị chiến đấu.",
-      "stage": [
-        {
-          "speaker": "makiatto",
-          "expr": "neutral",
-          "slot": "left"
-        },
-        {
-          "speaker": "asteria",
-          "expr": "neutral",
-          "slot": "right"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "w6",
-      "text": "Và \"Nhân Vật Chính Bất Đắc Dĩ\" — FN P90 (Chui ra khỏi hòm LẦN THỨ BA LIÊN TIẾP!):"
-    },
-    {
-      "type": "narration",
-      "chapter": "w6",
-      "text": "Vừa mới đưa tay xuống đáy thùng hàng cuối cùng,"
-    },
-    {
-      "type": "narration",
-      "chapter": "w6",
-      "text": "mặt Mayling Shen bỗng cứng đờ ra khi đầu ngón tay chạm vào một khối vỏ polymer đen mang băng đạn trong suốt nằm ngang trên sống lưng… Cô dè dặt nhấc khẩu FN P90 thứ ba lên khỏi lớp xốp.",
-      "stage": [
-        {
-          "speaker": "mayling",
-          "expr": "surprised",
-          "slot": "left"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "w6",
-      "text": "Ngay tại khung cửa khoang khí tài, cây kẹo mút trong miệng Cheeta (MP7) lập tức rớt thẳng xuống đất.",
-      "stage": [
-        {
-          "speaker": "cheeta",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "w6",
-      "text": "Đôi mắt cô nàng trợn tròn xoe, tóc dựng đứng lên, hét một tiếng vang dội làm rung cả dãy bóng đèn trần:"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w6",
-      "speaker": "cheeta",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "LẠI LÀ CON SÓC BỈ P90 NỮA HẢ?! ĐỢT TIỂU LIÊN MỘT CÂY, ĐỢT QUÂN NHU ĐẶC NHIỆM MỘT CÂY, BÂY GIỜ LẠI LÒI RA CÂY THỨ BA NỮA LÀ SAO HẢ NGƯỜI CHĂM SÓC?!"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w6",
-      "speaker": "cheeta",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "CÁI LỖ GIUN NÀY CỐ TÌNH TRÊU TỨC THIÊN TÀI ĐÚNG KHÔNG?!"
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "Ngay lúc tiếng gầm gừ đầy sát khí của Cheeta (MP7) còn đang vang vọng khắp khoang xưởng—cô nàng đang hằm hằm lục túi lôi ra bộ tụ điện cao áp định biến cả núi",
-      "stage": [
-        {
-          "speaker": "cheeta",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ],
-      "bg": "armory_main",
+      "bg": "armory_ordnance",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:gfl1_dorm"
+      "tag": "CỤM 3 // HỘI KHÁCH QUEN TÁI XUẤT",
+      "title": "CỤM 3: HỘI KHÁCH QUEN TÁI XUẤT",
+      "text": "",
+      "clear_stage": true
     },
     {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "ba cây FN P90 chất chồng trên bàn thành sắt vụn một thể cho khuất mắt—thì một bóng dáng trầm tĩnh bất ngờ đi ngang qua cửa, nhẹ nhàng đặt bàn tay lên vai cô nàng."
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "Tololo (AK-Alfa) thậm chí chẳng thèm chớp mắt, giọng nói đều đều lạnh tanh buông ra đúng một câu sát thương chí mạng:",
-      "stage": [
-        {
-          "speaker": "tololo",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
+      "type": "weapon_card",
+      "chapter": "w7",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep36_bolt_actions_of_the_wasteland",
+      "index": 7,
+      "name": "Kar98k bản độc lập",
+      "subtitle": "Kiện tái xuất (DiaRifles & BFV)",
+      "source_mod": "Kiện tái xuất (DiaRifles & BFV)",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Kar_98K_AM021488_noBG.png",
+      "bullets": [
+        "Súng trường khóa nòng trượt tiêu chuẩn của Đức từ 1935, đạn 7.92×57mm, ổ trong 5 viên.",
+        "Bản độc lập có vân gỗ ép và khớp chốt an toàn cờ 3 nấc kiểu Mauser sắc nét hơn bản trong gói tổng hợp cũ.",
+        "Nhân sự gắn liền: Kar98k (GFL1). Trên Elmo: CHƯA CÓ."
+      ],
+      "full_lore": "Súng trường khóa nòng trượt tiêu chuẩn của Đức từ 1935, đạn 7.92×57mm, ổ trong 5 viên. Bản độc lập có vân gỗ ép và khớp chốt an toàn cờ 3 nấc kiểu Mauser sắc nét hơn bản trong gói tổng hợp cũ.",
+      "tdoll_note": "Kar98k (GFL1). Trên Elmo: CHƯA CÓ.",
+      "clear_stage": true,
+      "tdoll_image": "assets/tdolls/gfl1_kar98k_full.webp",
+      "tdoll_name": "Kar98k",
+      "tdoll_ver": "GFL1"
     },
     {
       "type": "dialogue",
-      "chapter": "outro",
+      "chapter": "w7",
+      "speaker": "springfield",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "vuốt thân gỗ ép",
+      "text": "Vân gỗ và chốt an toàn ba nấc sắc nét hơn hẳn bản hôm trước."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "lee_enfield",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "kéo khóa nòng",
+      "text": "Hoàn thiện đẹp. Tốc độ kéo khóa thì tôi xin phép không bình luận.",
+      "sfx": "gun_rack"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "makiatto",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "khoanh tay",
+      "text": "Cô vừa bình luận xong đấy."
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w8",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.06,
+      "weapon_key": "ep36_cw_marine_anti_materiel_rifle_ba",
+      "index": 8,
+      "name": "Barrett M107",
+      "subtitle": "Kiện tái xuất (DiaRifles & BFV)",
+      "source_mod": "Kiện tái xuất (DiaRifles & BFV)",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Barrett-M82A1-Independence-Day-2017-IZE-048-white.jpg",
+      "bullets": [
+        "Súng bắn tỉa công phá bán tự động của Mỹ, cỡ .50 BMG, băng 10 viên, giật nòng ngắn.",
+        "Đã kiểm kỹ trong lô bắn tỉa trước, lần này chỉ soát nòng và chốt.",
+        "Nhân sự gắn liền: M82A1 (GFL1, 5★ RF) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ."
+      ],
+      "full_lore": "Súng bắn tỉa công phá bán tự động của Mỹ, cỡ .50 BMG, băng 10 viên, giật nòng ngắn. Đã kiểm kỹ trong lô bắn tỉa trước, lần này chỉ soát nòng và chốt.",
+      "tdoll_note": "M82A1 (GFL1, 5★ RF) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ.",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/0/03/M82A1_S.png",
+      "tdoll_name": "M82A1",
+      "tdoll_ver": "GFL1"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w8",
+      "speaker": "makiatto",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "soát chốt gài",
+      "text": "Nòng khít, chốt chắc, băng đủ. Khỏi diễn thuyết, khách cũ rồi."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w8",
+      "speaker": "asteria",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "đỡ phần nòng",
+      "text": "Đạn .50 BMG cất ngăn riêng. Lên kệ dự bị."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w8",
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "tích ô cái rẹt",
+      "text": "Duyệt! Nhanh thế này em thích lắm luôn ạ!"
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w9",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.02,
+      "weapon_key": "ep36_steyr_aug_a1",
+      "index": 9,
+      "name": "Steyr AUG",
+      "subtitle": "Kiện tái xuất (DiaRifles & BFV)",
+      "source_mod": "Kiện tái xuất (DiaRifles & BFV)",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Steyr-AUG-A3-SF.webp",
+      "bullets": [
+        "Bullpup 5.56×45mm của Áo, biên chế cuối thập niên 1970, kính quang học tích hợp và băng nhựa trong.",
+        "Đã mổ xẻ kỹ trong lô súng Đức–Áo.",
+        "Nhân sự gắn liền: AUG (GFL1). Trên Elmo: CHƯA CÓ."
+      ],
+      "full_lore": "Bullpup 5.56×45mm của Áo, biên chế cuối thập niên 1970, kính quang học tích hợp và băng nhựa trong. Đã mổ xẻ kỹ trong lô súng Đức–Áo.",
+      "tdoll_note": "AUG (GFL1). Trên Elmo: CHƯA CÓ.",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/e/e7/AUG_S.png",
+      "tdoll_name": "AUG",
+      "tdoll_ver": "GFL1"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w9",
+      "speaker": "asteria",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "nhìn qua băng trong",
+      "text": "Đếm đạn khỏi tháo băng. Vẫn tiện như cũ."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w9",
+      "speaker": "klukai",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "liếc qua",
+      "text": "Tạm được. Cho một bullpup không cần ai đại tu."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w9",
+      "speaker": "welrod",
+      "expr": "sad",
+      "slot": "left",
+      "motion": "nod",
+      "action": "thở dài",
+      "text": "Cô định nhắc chuyện đó cả ngày à?"
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w10",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep36_m16a1_car_15_service_rifle",
+      "index": 10,
+      "name": "M16",
+      "subtitle": "Kiện tái xuất (DiaRifles & BFV)",
+      "source_mod": "Kiện tái xuất (DiaRifles & BFV)",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f4/M16A2_noBG.jpg",
+      "bullets": [
+        "Súng trường 5.56×45mm của Mỹ từ thập niên 1960, trích khí trực tiếp, khóa nòng xoay.",
+        "Là khẩu mẹ của dòng AR, đã kiểm trong lô súng trường trước.",
+        "Nhân sự gắn liền: M16A1 (GFL1, nhánh mẹ AR Team). Trên Elmo: CHƯA CÓ."
+      ],
+      "full_lore": "Súng trường 5.56×45mm của Mỹ từ thập niên 1960, trích khí trực tiếp, khóa nòng xoay. Là khẩu mẹ của dòng AR, đã kiểm trong lô súng trường trước.",
+      "tdoll_note": "M16A1 (GFL1, nhánh mẹ AR Team). Trên Elmo: CHƯA CÓ.",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/7/7e/M16A1_S.png",
+      "tdoll_name": "M16A1",
+      "tdoll_ver": "GFL1"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w10",
+      "speaker": "asteria",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "lau hộp khóa nòng",
+      "text": "Khẩu mẹ của nhà AR. Cái này để tôi tự cất."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w10",
+      "speaker": "koleda",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "chống cằm trêu",
+      "text": "Nâng niu ghê. Với hàng nhà AK đâu thấy cậu nhẹ tay vậy?"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w10",
+      "speaker": "asteria",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "không đổi sắc mặt",
+      "text": "Vì AK không cần nhẹ tay. Cậu tự quảng cáo thế mà."
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w11",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.06,
+      "weapon_key": "ep36_diap90_fn_p90",
+      "index": 11,
+      "name": "FN P90",
+      "subtitle": "Kiện tái xuất (DiaRifles & BFV)",
+      "source_mod": "Kiện tái xuất (DiaRifles & BFV)",
+      "universe": "GFL2",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/b0/P90_Official_No_Bg.png",
+      "bullets": [
+        "PDW bullpup của Bỉ ra đời khoảng 1990, đạn 5.7×28mm, băng trong 50 viên nằm ngang trên lưng súng.",
+        "Đây là khẩu thứ ba liên tiếp, sau đợt tiểu liên và đợt quân nhu đặc nhiệm.",
+        "Nhân sự gắn liền: P90 (GFL1). Trên Elmo: CHƯA CÓ."
+      ],
+      "full_lore": "PDW bullpup của Bỉ ra đời khoảng 1990, đạn 5.7×28mm, băng trong 50 viên nằm ngang trên lưng súng. Đây là khẩu thứ ba liên tiếp, sau đợt tiểu liên và đợt quân nhu đặc nhiệm.",
+      "tdoll_note": "P90 (GFL1). Trên Elmo: CHƯA CÓ.",
+      "clear_stage": true,
+      "tdoll_image": "assets/tdolls/gfl2_mityl_full.webp",
+      "tdoll_name": "Mityl",
+      "tdoll_ver": "GFL2"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w11",
+      "speaker": "mayling",
+      "expr": "serious",
+      "slot": "left",
+      "motion": "nod",
+      "action": "chạm đáy hòm, cứng đờ",
+      "text": "Ơ… vỏ polymer đen, băng trong nằm ngang… Cheeta, em bình tĩnh nghe chị nói nhé…"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w11",
+      "speaker": "cheeta",
+      "expr": "shock",
+      "slot": "right",
+      "motion": "nod",
+      "action": "rớt kẹo, tóc dựng đứng",
+      "text": "LẠI LÀ CON SÓC BỈ?! CÂY THỨ BA! CÁI LỖ GIUN NÀY CỐ TÌNH TRÊU TỨC THIÊN TÀI HẢ NGƯỜI CHĂM SÓC?!",
+      "sfx": "shock_boom",
+      "screen_shake": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w11",
+      "speaker": "cheeta",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "lôi tụ điện cao áp",
+      "text": "Cả ba cây thành sắt vụn một thể cho khuất mắt!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w11",
       "speaker": "tololo",
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "",
-      "text": "Cậu mà phá hủy tài sản kho vũ khí ngay bây giờ, Đội trưởng Qiongjiu sẽ cộng thẳng giá trị thị trường của cả ba khẩu P90 này vào khoản vượt ngân sách 35% của Frostfall đấy."
+      "action": "đặt tay lên vai, lạnh tanh",
+      "text": "Phá đi. Đội trưởng Qiongjiu sẽ cộng giá cả ba khẩu vào khoản vượt ngân sách 35% của Frostfall."
     },
     {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "Một giây tĩnh lặng tuyệt đối. Ngọn lửa phẫn nộ trên đầu Cheeta lập tức tắt phụt, cô nàng xẹp lép như bánh đa nhúng nước,",
-      "stage": [
-        {
-          "speaker": "cheeta",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
+      "type": "dialogue",
+      "chapter": "w11",
+      "speaker": "cheeta",
+      "expr": "sad",
+      "slot": "right",
+      "motion": "recoil",
+      "action": "xẹp lép, cầm tô-vít đi lau Mini-14",
+      "text": "…Được rồi, lau thì lau.",
+      "sfx": "sweat_drop"
     },
     {
-      "type": "narration",
+      "type": "dialogue",
       "chapter": "outro",
-      "text": "ngoan ngoãn nhét vội bộ tụ điện vào túi rồi lủi thủi cầm chiếc tô-vít lê bước sang góc bàn bên kia cắm cúi lau bụi cho khẩu Mini-14 để hạ hỏa!"
+      "speaker": "klukai",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "dán giấy lên hộp SA80",
+      "text": "Đã được Heckler & Koch cứu sống. Xin đừng xịt thuốc muỗi lên bản A1.",
+      "bg": "armory_main",
+      "bg_zoom": 1.0,
+      "bgm_cmd": "switch:reboot_complete",
+      "clear_stage": true
     },
     {
-      "type": "narration",
+      "type": "dialogue",
       "chapter": "outro",
-      "text": "Cách đó vài bước, trước khi xoay gót rời khỏi khoang khí tài, Klukai (HK416) dừng lại bên hộp súng SA80 / L85A2.",
-      "stage": [
-        {
-          "speaker": "klukai",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
+      "speaker": "welrod",
+      "expr": "shy",
+      "slot": "right",
+      "motion": "nod",
+      "action": "híp mắt cười trừ",
+      "text": "Tôi sẽ cất tờ này đi, trước khi L85A1 về và đọc được."
     },
     {
-      "type": "narration",
+      "type": "dialogue",
       "chapter": "outro",
-      "text": "Với nụ cười nửa miệng kiêu ngạo không giấu nổi, cô dán thẳng lên nắp hộp một mẩu giấy ghi chú viết chữ cực kỳ gọn gàng rồi nháy mắt đầy khiêu khích về phía Welrod:",
-      "stage": [
-        {
-          "speaker": "welrod",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
+      "speaker": "springfield",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "đặt đĩa opera cạnh Thompson",
+      "text": "Đĩa này tôi tìm được trong căn nhà cũ. Giữ sẵn một góc, chờ ngày chị đại lên tàu."
     },
     {
-      "type": "narration",
+      "type": "dialogue",
       "chapter": "outro",
-      "text": "[ĐÃ ĐƯỢC HECKLER & KOCH ĐẠI TU CỨU SỐNG — XIN VUI LÒNG KHÔNG DÍNH THUỐC XỊT MUỖI LÊN BẢN A1]",
-      "tag": "NHÃN CẢNH BÁO / GHI CHÚ"
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "bấm lưu hồ sơ",
+      "text": "Lưu xong! Góc chị đại em ghi luôn là khu cấm đụng, Chỉ huy duyệt nhé!"
     },
     {
-      "type": "narration",
+      "type": "dialogue",
       "chapter": "outro",
-      "text": "Nhìn tấm nhãn \"bảo hành hộ nước Anh\" đậm chất cà khịa đó, Welrod chỉ biết híp mắt thở dài một tiếng cười trừ bất lực,",
-      "stage": [
-        {
-          "speaker": "welrod",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
+      "speaker": "soppo",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "lén kéo áo Mayling",
+      "text": "Chị Mayling, cho em xin cái kẹp en-bloc hỏng với tấm thép phế liệu góc kho nha? Làm cản trước cho xe Dinergate!"
     },
     {
-      "type": "narration",
+      "type": "dialogue",
       "chapter": "outro",
-      "text": "trong khi Centaureissi (G36) đứng ngay bên cạnh vội vàng cúi đầu thật sâu mỉm cười xin lỗi thay cho cô đồng nghiệp quá đỗi háo thắng nhà H&K.",
-      "stage": [
-        {
-          "speaker": "centaureissi",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "Phía cuối dãy giá súng gỗ yên tĩnh hơn hẳn, Springfield chậm rãi nâng khẩu M1928A1 Thompson bóng loáng đã gắn sẵn chiếc băng trống tròn 50 viên đặt lên vị trí trang trọng nhất.",
-      "stage": [
-        {
-          "speaker": "springfield",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "Cẩn thận chỉnh lại góc tựa của báng gỗ óc chó cho ngay ngắn, cô đặt nhẹ ngay bên cạnh nó một chiếc đĩa hát nhựa cổ điển nhạc Opera vừa tìm thấy ở một căn nhà cũ tại Commonwealth—"
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "như giữ sẵn một góc ấm áp, lịch lãm để tiếp đón \"chị đại\" vào ngày hội ngộ trên chiến xa Elmo."
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "chỉ góc kho, thì thầm",
+      "text": "Tấm thép phế liệu thì được, kẹp đạn thì không! Đua thắng nhớ chia quà cho chị đó."
     }
   ],
   "summary_table": {
@@ -1846,68 +1774,112 @@
       {
         "stt": "1",
         "weapon": "M1928A1 Thompson",
-        "full_name": "M1928A1 Thompson",
         "image": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Campbell_Thompson.jpg",
-        "mod": "Day of Infamy — Bản Thật.45 ACP",
-        "feature": "Thiết kế bởi Tướng John T.",
+        "mod": "Day of Infamy / Mỹ",
+        "feature": "Tiểu liên .45 ACP",
         "personnel": "Thompson",
-        "on_elmo": "Có",
-        "jump_step": 13
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 6
       },
       {
         "stt": "2",
         "weapon": "Owen Gun",
-        "full_name": "Owen Gun",
         "image": "https://upload.wikimedia.org/wikipedia/commons/d/d2/CompletedOwenGun1942.png",
-        "mod": "Owen Machine Carbine — \"Aussie's Diggers' Darling\", Úc 1941",
-        "feature": "Đặt lên bàn với vẻ ngoài cực kỳ lập dị—băng đạn thẳng 33 viên cắm ngược thẳng đứng ngay trên đỉnh nóc, hai tay",
-        "personnel": "Nguyên mẫu thực tế: Owen Machine Carbine (Úc, 1941) → Chính chủ GFL1 → GFL2",
-        "on_elmo": "Có",
-        "jump_step": 26
+        "mod": "Elmo Armory / Úc",
+        "feature": "Tiểu liên 9×19mm, băng trên",
+        "personnel": "Không có chính chủ (Lee-Enfield, Welrod)",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 11
       },
       {
         "stt": "3",
         "weapon": "SA80",
-        "full_name": "SA80",
         "image": "https://upload.wikimedia.org/wikipedia/commons/6/60/SA80_A2_%28L85A2%29_5.56mm_Rifle_MOD_45162150.jpg",
-        "mod": "L85A1 / L85A2 — trong gói DiaRifles",
-        "feature": "Chính thức biên chế Quân đội Anh từ năm 1985, tiếp nối giấc mơ súng trường Bullpup từ cụ tổ EM-2 (từng kiểm kê",
+        "mod": "DiaRifles / Anh",
+        "feature": "Súng trường bullpup 5.56 mm",
         "personnel": "L85A1",
-        "on_elmo": "Có",
-        "jump_step": 32
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 16
       },
       {
         "stt": "4",
         "weapon": "Ruger Mini-14 / AC-556",
-        "full_name": "Ruger Mini-14 / AC-556",
         "image": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Mini14GB_noBG.jpg",
-        "mod": "DiaRifles",
-        "feature": "(Pha \"chột dạ\" siêu hài ngay giữa bàn kiểm kê) Vừa mở trang phụ lục hồ sơ tân binh Griffin để đối chiếu mã Rug",
+        "mod": "DiaRifles / Mỹ",
+        "feature": "Súng trường 5.56 mm, bản chọn chế độ bắn",
         "personnel": "Mini-14",
-        "on_elmo": "Có",
-        "jump_step": 39
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 22
       },
       {
         "stt": "5",
         "weapon": "Walther Gewehr 43",
-        "full_name": "Walther Gewehr 43",
         "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/Gewehr_43_noBG.jpg",
-        "mod": "G43 / K43 — Đức, 1943",
-        "feature": "Đầu Thế chiến II, Cục Quân giới Đức đưa ra một điều kiện cực kỳ bảo thủ cho chương trình súng trường bán tự độ",
+        "mod": "Elmo Armory / Đức",
+        "feature": "Súng trường bán tự động 7.92 mm",
         "personnel": "G43",
-        "on_elmo": "Có",
-        "jump_step": 45
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 27
       },
       {
         "stt": "6",
         "weapon": "BFV StG44",
-        "full_name": "BFV StG44",
         "image": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Sturmgewehr44_noBG.jpg",
-        "mod": "Sturmgewehr 44 / MP 43 / MP 44 — Đức, 1943–1944",
-        "feature": "Thiết kế bởi Hugo Schmeisser tại hãng C.G. Haenel và biên chế đại trà cuối Thế chiến II nhằm lấp đầy khoảng…",
+        "mod": "BFV / Đức",
+        "feature": "Súng trường tấn công 7.92×33mm",
         "personnel": "StG44",
-        "on_elmo": "Có",
-        "jump_step": 53
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 32
+      },
+      {
+        "stt": "7",
+        "weapon": "Kar98k bản độc lập",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Kar_98K_AM021488_noBG.png",
+        "mod": "DiaRifles & BFV / Đức",
+        "feature": "Khóa nòng trượt 7.92 mm",
+        "personnel": "Kar98k",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 38
+      },
+      {
+        "stt": "8",
+        "weapon": "Barrett M107",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Barrett-M82A1-Independence-Day-2017-IZE-048-white.jpg",
+        "mod": "DiaRifles & BFV / Mỹ",
+        "feature": "Bắn tỉa công phá .50 BMG",
+        "personnel": "M82A1 (GFL1; Makiatto, Asteria soát)",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 42
+      },
+      {
+        "stt": "9",
+        "weapon": "Steyr AUG",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Steyr-AUG-A3-SF.webp",
+        "mod": "DiaRifles & BFV / Áo",
+        "feature": "Súng trường bullpup 5.56 mm",
+        "personnel": "AUG",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 46
+      },
+      {
+        "stt": "10",
+        "weapon": "M16",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/f/f4/M16A2_noBG.jpg",
+        "mod": "DiaRifles & BFV / Mỹ",
+        "feature": "Súng trường 5.56 mm",
+        "personnel": "M16A1",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 50
+      },
+      {
+        "stt": "11",
+        "weapon": "FN P90",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/b/b0/P90_Official_No_Bg.png",
+        "mod": "DiaRifles & BFV / Bỉ",
+        "feature": "PDW 5.7×28mm",
+        "personnel": "P90",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 54
       }
     ]
   }

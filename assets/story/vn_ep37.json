@@ -5,7 +5,10 @@
   "short_tag": "TẬP 37 // CZ 75B CỦA FAYE, G36K CỦA",
   "title": "Tập 37: Mở Màn Mùa 5: CZ 75B Của Faye, G36K Của Andoris, Tên Lửa Gyrojet & Song Sát Mojave",
   "subtitle": "",
-  "prev_ep": null,
+  "prev_ep": {
+    "key": "ep36",
+    "label": "Tập 36"
+  },
   "next_ep": {
     "key": "ep38",
     "label": "Tập 38"

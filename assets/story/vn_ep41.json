@@ -1043,9 +1043,15 @@
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/m590_daily01.mp3",
       "sprites": {
+        "idle": "assets/vn_sprites/m590/Whole.webp",
         "neutral": "assets/vn_sprites/m590/Whole.webp",
-        "serious": "assets/vn_sprites/m590/D.webp",
-        "damaged": "assets/vn_sprites/m590/D.webp"
+        "serious": "assets/vn_sprites/m590/Whole.webp",
+        "happy": "assets/vn_sprites/m590/Whole.webp",
+        "angry": "assets/vn_sprites/m590/Whole.webp",
+        "smug": "assets/vn_sprites/m590/Whole.webp",
+        "shock": "assets/vn_sprites/m590/Whole.webp",
+        "sad": "assets/vn_sprites/m590/Whole.webp",
+        "shy": "assets/vn_sprites/m590/Whole.webp"
       },
       "sprite_files": {
         "Whole.webp": {
@@ -1059,18 +1065,6 @@
           "height": 820,
           "face_y_pct": 35.0,
           "size_kb": 60.6
-        },
-        "D.webp": {
-          "file": "assets/vn_sprites/m590/D.webp",
-          "nuance": "damaged",
-          "raw_expression": "M590_D",
-          "suggested_tag": "serious",
-          "source": "gfl1_iop_wiki",
-          "model_id": "gfl1_m590",
-          "width": 724,
-          "height": 820,
-          "face_y_pct": 35.1,
-          "size_kb": 59.1
         }
       }
     },
@@ -1311,9 +1305,15 @@
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/negev_daily01.mp3",
       "sprites": {
+        "idle": "assets/vn_sprites/negev/Whole.webp",
         "neutral": "assets/vn_sprites/negev/Whole.webp",
-        "serious": "assets/vn_sprites/negev/D.webp",
-        "damaged": "assets/vn_sprites/negev/D.webp"
+        "serious": "assets/vn_sprites/negev/Whole.webp",
+        "happy": "assets/vn_sprites/negev/Whole.webp",
+        "angry": "assets/vn_sprites/negev/Whole.webp",
+        "smug": "assets/vn_sprites/negev/Whole.webp",
+        "shock": "assets/vn_sprites/negev/Whole.webp",
+        "sad": "assets/vn_sprites/negev/Whole.webp",
+        "shy": "assets/vn_sprites/negev/Whole.webp"
       },
       "sprite_files": {
         "Whole.webp": {
@@ -1327,18 +1327,6 @@
           "height": 820,
           "face_y_pct": 35.0,
           "size_kb": 145.9
-        },
-        "D.webp": {
-          "file": "assets/vn_sprites/negev/D.webp",
-          "nuance": "damaged",
-          "raw_expression": "Negev_D",
-          "suggested_tag": "serious",
-          "source": "gfl1_iop_wiki",
-          "model_id": "doll_negev",
-          "width": 706,
-          "height": 820,
-          "face_y_pct": 35.0,
-          "size_kb": 156.1
         }
       }
     },
@@ -1384,9 +1372,15 @@
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/ntw_20_daily01.mp3",
       "sprites": {
+        "idle": "assets/vn_sprites/ntw_20/Whole.webp",
         "neutral": "assets/vn_sprites/ntw_20/Whole.webp",
-        "serious": "assets/vn_sprites/ntw_20/D.webp",
-        "damaged": "assets/vn_sprites/ntw_20/D.webp"
+        "serious": "assets/vn_sprites/ntw_20/Whole.webp",
+        "happy": "assets/vn_sprites/ntw_20/Whole.webp",
+        "angry": "assets/vn_sprites/ntw_20/Whole.webp",
+        "smug": "assets/vn_sprites/ntw_20/Whole.webp",
+        "shock": "assets/vn_sprites/ntw_20/Whole.webp",
+        "sad": "assets/vn_sprites/ntw_20/Whole.webp",
+        "shy": "assets/vn_sprites/ntw_20/Whole.webp"
       },
       "sprite_files": {
         "Whole.webp": {
@@ -1400,18 +1394,6 @@
           "height": 820,
           "face_y_pct": 35.0,
           "size_kb": 117.7
-        },
-        "D.webp": {
-          "file": "assets/vn_sprites/ntw_20/D.webp",
-          "nuance": "damaged",
-          "raw_expression": "NTW-20_D",
-          "suggested_tag": "serious",
-          "source": "gfl1_iop_wiki",
-          "model_id": "gfl1_ntw_20",
-          "width": 818,
-          "height": 820,
-          "face_y_pct": 35.0,
-          "size_kb": 121.4
         }
       }
     },

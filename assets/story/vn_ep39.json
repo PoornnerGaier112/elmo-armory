@@ -735,9 +735,15 @@
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/m1_garand_daily01.mp3",
       "sprites": {
+        "idle": "assets/vn_sprites/m1_garand/Whole.webp",
         "neutral": "assets/vn_sprites/m1_garand/Whole.webp",
-        "damaged": "assets/vn_sprites/m1_garand/D.webp",
-        "serious": "assets/vn_sprites/m1_garand/D.webp"
+        "serious": "assets/vn_sprites/m1_garand/Whole.webp",
+        "happy": "assets/vn_sprites/m1_garand/Whole.webp",
+        "angry": "assets/vn_sprites/m1_garand/Whole.webp",
+        "smug": "assets/vn_sprites/m1_garand/Whole.webp",
+        "shock": "assets/vn_sprites/m1_garand/Whole.webp",
+        "sad": "assets/vn_sprites/m1_garand/Whole.webp",
+        "shy": "assets/vn_sprites/m1_garand/Whole.webp"
       }
     },
     "makiatto": {

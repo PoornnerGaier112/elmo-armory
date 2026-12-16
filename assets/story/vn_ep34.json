@@ -2,8 +2,8 @@
   "id": "vn_ep34",
   "episode": "34",
   "series": "Elmo Gun Fact",
-  "short_tag": "TẬP 34 // TỪ ARISAKA THẾ CHIẾN II, JSDF TỚI",
-  "title": "Tập 34: Chuyên Đề Nhật Bản: Từ Arisaka Thế Chiến II, JSDF Tới Ghost in the Shell & Psycho-Pass",
+  "short_tag": "TẬP 34 // TỪ ARISAKA TỚI DOMINATOR",
+  "title": "Mùa 4 — Tập 34: Từ Arisaka Tới Dominator",
   "subtitle": "",
   "prev_ep": {
     "key": "ep33",
@@ -93,6 +93,18 @@
       "mood": "main_daily",
       "title": "[Chính] GFL1 — Base / Logistics Ambient",
       "src": "assets/bgm/story/story_gfl1_base.mp3"
+    },
+    "synthesis_catalyst": {
+      "id": "synthesis_catalyst",
+      "mood": "tech_mystery",
+      "title": "[Công Nghệ] Synthesis Catalyst — Neural Cloud",
+      "src": "assets/bgm/arcade/bgm_weapon_quiz.mp3"
+    },
+    "gfl2_lounge": {
+      "id": "gfl2_lounge",
+      "mood": "tension_climax",
+      "title": "[Cao Trào] GFL2 — Elmo Lounge / Tactical",
+      "src": "assets/bgm/story/story_gfl2_lounge.mp3"
     },
     "lunar_phase": {
       "id": "lunar_phase",
@@ -567,9 +579,15 @@
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/m1_garand_daily01.mp3",
       "sprites": {
+        "idle": "assets/vn_sprites/m1_garand/Whole.webp",
         "neutral": "assets/vn_sprites/m1_garand/Whole.webp",
-        "damaged": "assets/vn_sprites/m1_garand/D.webp",
-        "serious": "assets/vn_sprites/m1_garand/D.webp"
+        "serious": "assets/vn_sprites/m1_garand/Whole.webp",
+        "happy": "assets/vn_sprites/m1_garand/Whole.webp",
+        "angry": "assets/vn_sprites/m1_garand/Whole.webp",
+        "smug": "assets/vn_sprites/m1_garand/Whole.webp",
+        "shock": "assets/vn_sprites/m1_garand/Whole.webp",
+        "sad": "assets/vn_sprites/m1_garand/Whole.webp",
+        "shy": "assets/vn_sprites/m1_garand/Whole.webp"
       }
     },
     "makiatto": {
@@ -792,6 +810,34 @@
         "shock": "assets/vn_sprites/persica/EMO_Persicaria_Surprised_01.webp"
       }
     },
+    "soppo": {
+      "id": "soppo",
+      "name": "Soppo (M4 SOPMOD II)",
+      "short": "Soppo",
+      "faction": "AR Team",
+      "faction_tag": "AR TEAM",
+      "color": "#4ea8de",
+      "scale": 0.97,
+      "offsetY": 8,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/soppo_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/soppo/EMO_Soppo_02_Idle_01.webp",
+        "neutral": "assets/vn_sprites/soppo/EMO_Soppo_02_Idle_01.webp",
+        "cry": "assets/vn_sprites/soppo/EMO_Soppo_02_Cry_01.webp",
+        "sad": "assets/vn_sprites/soppo/EMO_Soppo_02_Cry_01.webp",
+        "angry": "assets/vn_sprites/soppo/EMO_Soppo_02_Angry_01.webp",
+        "crazy": "assets/vn_sprites/soppo/EMO_Soppo_02_Crazy_01.webp",
+        "happy": "assets/vn_sprites/soppo/EMO_Soppo_02_Happy_01.webp",
+        "panic": "assets/vn_sprites/soppo/EMO_Soppo_02_Panic_01.webp",
+        "shock": "assets/vn_sprites/soppo/EMO_Soppo_02_Panic_01.webp",
+        "excited": "assets/vn_sprites/soppo/EMO_Soppo_02_Excited_01.webp",
+        "furious": "assets/vn_sprites/soppo/EMO_Soppo_02_Furious_01.webp",
+        "serious": "assets/vn_sprites/soppo/EMO_Soppo_02_Serious_01.webp",
+        "confused": "assets/vn_sprites/soppo/EMO_Soppo_02_Confused_01.webp",
+        "dissatisfied": "assets/vn_sprites/soppo/EMO_Soppo_02_Dissatisfied_01.webp"
+      }
+    },
     "tololo": {
       "id": "tololo",
       "name": "Tololo (AK-Alfa)",
@@ -862,132 +908,50 @@
     {
       "id": "w1",
       "label": "01 · Type 99 Arisaka",
-      "step_index": 14
+      "step_index": 7
     },
     {
       "id": "w2",
       "label": "02 · Nambu Type 14 Pistol",
-      "step_index": 20
+      "step_index": 12
     },
     {
       "id": "w3",
-      "label": "03 · Shogo Minebea PM-9",
-      "step_index": 28
+      "label": "03 · Shogo Minebea PM",
+      "step_index": 19
     },
     {
       "id": "w4",
       "label": "04 · JAPANESE HOWA RIFLE",
-      "step_index": 35
+      "step_index": 24
     },
     {
       "id": "w5",
       "label": "05 · Seburo CX exploder",
-      "step_index": 47
+      "step_index": 31
     },
     {
       "id": "w6",
       "label": "06 · Dominator Mk2",
-      "step_index": 54
+      "step_index": 36
     },
     {
       "id": "outro",
       "label": "Kết màn & Bảng Tổng Hợp 34",
-      "step_index": 61
+      "step_index": 40
     }
   ],
   "steps": [
     {
       "type": "narration",
       "chapter": "intro",
-      "text": "Sáu chiếc hòm vũ khí dài ngắn đủ cỡ mang tông màu tương phản cực kỳ gắt—nửa đầu là những thùng gỗ cũ kỹ đậm mùi dầu khoáng Đế quốc Nhật thế kỷ 20,",
-      "clear_stage": true,
       "bg": "armory_main",
       "bg_zoom": 1.0,
       "bgm_cmd": "switch:gfl1_base",
       "tag": "ELMO GUN FACT · TẬP 34",
-      "title": "Tập 34: Chuyên Đề Nhật Bản: Từ Arisaka Thế Chiến II, JSDF Tới Ghost in the Shell & Psycho-Pass",
-      "sfx": "pneumatic_hiss",
-      "screen_shake": true
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "text": "nửa sau lại là những hộp hợp kim polymer đen nhám tỏa ánh đèn LED xanh mờ lạnh lẽo—vừa được kéo gọn vào giữa bàn xưởng khoang khí tài chiến xa Elmo."
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "text": "Dưới ánh đèn trắng, ở ngay góc kệ kế bên vẫn còn đặt chiếc hộp nhung chứa khẩu Luger P08 bóng loáng vừa kiểm kê xong ở tập London hôm trước, như chờ sẵn một cuộc đối chất kỹ thuật sắp nổ ra."
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "text": "Đội hình thẩm định mà Mayling Shen triệu tập hôm nay chia rõ thành hai mảng:",
-      "stage": [
-        {
-          "speaker": "mayling",
-          "expr": "smile",
-          "slot": "left"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "text": "khối quân giới truyền thống có M1 Garand, Makiatto (WA2000), nữ thợ máy Balthilde (LS/26), Alva (AN-94), cùng bộ đôi Đức Centaureissi (G36) và Klukai (HK416);",
-      "stage": [
-        {
-          "speaker": "m1_garand",
-          "expr": "neutral",
-          "slot": "left"
-        },
-        {
-          "speaker": "makiatto",
-          "expr": "neutral",
-          "slot": "right"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "text": "còn đứng sát phía hai chiếc hộp viễn tưởng cuối bàn là trọn bộ tổ khoa học – tác chiến điện tử gồm Tiến sĩ Persica ôm cốc cà phê đặc quánh,",
-      "stage": [
-        {
-          "speaker": "persica",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "text": "Lainie (UMP40), Tololo (AK-Alfa) và cô nàng \"nhà phát minh thiên tài\" Cheeta (MP7) đang ngậm kẹo mút liếc ngang liếc dọc đầy háo hức.",
-      "stage": [
-        {
-          "speaker": "lainie",
-          "expr": "neutral",
-          "slot": "left"
-        },
-        {
-          "speaker": "tololo",
-          "expr": "neutral",
-          "slot": "right"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "text": "Mayling Shen gõ bàn phím bật tia laser quét kiểm kê chạy dọc 6 kiện hàng, rồi nhanh chóng công bố danh sách điểm danh chính chủ chuẩn hồ sơ I.O.P:",
-      "stage": [
-        {
-          "speaker": "mayling",
-          "expr": "smile",
-          "slot": "left"
-        }
-      ]
+      "title": "Mùa 4 — Tập 34: Từ Arisaka Tới Dominator",
+      "text": "",
+      "clear_stage": true
     },
     {
       "type": "dialogue",
@@ -996,57 +960,58 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "",
-      "text": "Báo cáo Chỉ huy và cả phòng! Đợt kiểm kê hôm nay xoay quanh trọn vẹn chủ đề Nhật Bản—đi một mạch từ Thế chiến II, qua Lực lượng Phòng vệ hiện đại JSDF cho tới viễn tưởng Cyberpunk luôn ạ!"
+      "action": "gõ phím, tia laser quét dọc sáu hòm hai tông màu",
+      "text": "Báo cáo Chỉ huy! Lô hôm nay xoay quanh Nhật Bản: từ Thế chiến II, qua lực lượng JSDF hiện đại, tới viễn tưởng Cyberpunk luôn ạ!"
     },
     {
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "",
-      "text": "Em vừa đối chiếu chuẩn hồ sơ Griffin rồi đây: tỷ lệ chính chủ đích danh đang đứng trực tiếp trên tàu Elmo đợt này là 0 trên 6 khẩu."
+      "action": "chỉ lên màn hình điểm danh",
+      "text": "Chính chủ có mặt trên tàu: 0 trên 6 khẩu. PM-9 với Howa Type 89 đang vắng, bốn mẫu còn lại không có T-Doll đích danh."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "makiatto",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "đặt Luger P08 bóng loáng ra giữa bàn, khoanh tay",
+      "text": "Khẩu Luger hôm trước vẫn nằm đây. Hàng Nhật nào dám nhận là bản nhái của nó thì tôi sẵn sàng đối chất kỹ thuật."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "cheeta",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "ngậm kẹo mút, ghé sát hai hòm đen có đèn LED xanh",
+      "text": "Hai hòm đen cuối bàn ngầu quá! Em mở trước được không Người Chăm Sóc?"
     },
     {
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "happy",
-      "slot": "left",
+      "expr": "shy",
+      "slot": "right",
       "motion": "nod",
-      "action": "",
-      "text": "Cụ thể, có hai chính chủ cũ thời Griffin hiện vẫn đang vắng mặt là PM-9 và Howa Type 89 (cả hai chị đều chưa có tin tức mới), cùng 4 mẫu không có T-Doll mang đích danh (Type 99 Arisaka,"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "intro",
-      "speaker": "mayling",
-      "expr": "happy",
-      "slot": "left",
-      "motion": "nod",
-      "action": "",
-      "text": "Nambu Type 14, Seburo CX và Dominator Mk2)—nhưng lại nối thẳng sang Type 100 → Sakura, cụ tổ AR-18, và một chiến dịch dị giới cực kỳ đáng nhớ gắn với cái tên Motoko Kusanagi đấy ạ!"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "intro",
-      "speaker": "mayling",
-      "expr": "happy",
-      "slot": "left",
-      "motion": "nod",
-      "action": "",
-      "text": "Mời mọi người mở hòm đầu tiên trước nhé!"
+      "action": "giơ tay chắn lại, cười gượng",
+      "text": "Chưa đâu Cheeta! Mở hòm gỗ Thế chiến II trước đã nhé!"
     },
     {
       "type": "narration",
       "chapter": "intro",
-      "text": "",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.0,
       "tag": "CỤM 1 // HỒI ỨC MẶT TRỜI MỌC THẾ CHIẾN II",
       "title": "CỤM 1: HỒI ỨC MẶT TRỜI MỌC THẾ CHIẾN II — TYPE 99 ARISAKA & NAMBU TYPE 14",
-      "clear_stage": true,
-      "bg": "armory_workbench"
+      "text": "",
+      "clear_stage": true
     },
     {
       "type": "weapon_card",
@@ -1056,69 +1021,59 @@
       "weapon_key": "ep34_type_99_arisaka",
       "index": 1,
       "name": "Type 99 Arisaka",
-      "subtitle": "Kyūkyū-shiki tan-shōjū — Nhật Bản, 1939",
-      "source_mod": "Kyūkyū-shiki tan-shōjū — Nhật Bản, 1939",
-      "universe": "Elmo Armory",
+      "subtitle": "Elmo Armory — Kyūkyū-shiki tan-shōjū (Nhật Bản, 1939)",
+      "source_mod": "Elmo Armory — Kyūkyū-shiki tan-shōjū (Nhật Bản, 1939)",
+      "universe": "Bắn tỉa & Bán tự động",
       "image": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Japanese_Type_99_carbine.jpg",
       "bullets": [
-        "Thiết kế năm 1939 nhằm khắc phục hạn chế về sức dừng mục tiêu của đạn 6.5mm trên khẩu Type 38 cũ…",
-        "Sức bền khóa nòng đứng đầu Thế chiến II: Khác với định kiến cho rằng súng Nhật mỏng manh dễ vỡ…",
-        "Dàn \"đồ chơi\" siêu độc trên lô sản xuất đầu chiến tranh:",
-        "Nhân sự gắn liền: Nguyên mẫu thực tế: Arisaka Type 99 (Đế quốc Nhật Bản, 1939) → Chính chủ GFL1 → GFL2 / Liên hệ gần nhất: KHÔNG CÓ T-DOLL CHÍNH THỨC RA MẮT → Trạng thái trên…"
+        "Thiết kế năm 1939 thay Type 38 6.5mm bằng đạn mạnh 7.7×58mm Arisaka, hộp đạn liền 5 viên; khóa nòng xoay kiểu Mauser cải tiến thuộc hàng khỏe nhất Thế chiến II, thử nghiệm hậu chiến của Mỹ cho thấy nó chịu được áp suất làm nổ cả Kar98k lẫn M1903.",
+        "Lô đầu mạ crôm lòng nòng, kèm nắp che bụi, chân chống đơn dây thép và thước ngắm gập hai cánh bắn máy bay thấp.",
+        "Bản \"Last Ditch\" 1945 bỏ sạch phụ kiện, thước ngắm lỗ hàn chết, báng gỗ chắp vá, đế báng gỗ đóng đinh thép.",
+        "Nhân sự gắn liền: Không có T-Doll chính thức ra mắt — liên hệ gần nhất: Type 100 ➔ Sakura, Type 4; KHÔNG CÓ trên tàu Elmo"
       ],
-      "full_lore": "Thiết kế năm 1939 nhằm khắc phục hạn chế về sức dừng mục tiêu của đạn 6.5mm trên khẩu Type 38 cũ, nâng cấp lên cỡ đạn mạnh 7.7×58mm Arisaka (nạp hộp đạn liền 5 viên bằng kẹp đạn). Sức bền khóa nòng đứng đầu Thế chiến II: Khác với định kiến cho rằng súng Nhật mỏng manh dễ vỡ, hàng loạt bài thử nghiệm phá hủy tăng áp cực hạn do Cục Quân giới Mỹ tiến hành sau chiến tranh đã chứng minh một sự thật chấn động: hệ thống khóa nòng xoay kiểu Mauser cải tiến của Arisaka Type 99 là một trong những bộ khóa nòng KHỎE NHẤT toàn bộ Thế chiến II—nuốt trọn những viên đạn nhồi quá áp khủng khiếp ở mức mà khóa nòng của nhiều khẩu Mauser Kar98k lẫn Springfield M1903 đã bị thổi nổ tung! Dàn \"đồ chơi\" siêu độc trên lô sản xuất đầu chiến tranh: Mạ crôm toàn bộ lòng nòng: Một trong những khẩu súng bộ binh đầu tiên trên thế giới được mạ crôm lòng nòng để chống gỉ sét và ăn mòn hoàn hảo trong rừng rậm nhiệt đới lẫn hơi muối biển Thái Bình Dương. Phụ kiện kỳ công độc lạ: Đi kèm nắp thép trượt che bụi bọc trùm khóa nòng (nhưng ngoài thực địa nhiều lính Nhật lại hay tháo vứt đi vì nó kêu lạch cạch khi bò áp sát địch!), chân chống đơn bằng dây thép (monopod) gập dưới ốp tay, và đặc biệt là thước ngắm gập có hai cánh ngang kéo rộng ra hai bên chuyên dùng để… ngắm đón bắn máy bay bay thấp (anti-aircraft sights)! Bi kịch \"Last Ditch\" (Tuyệt Vọng) năm 1945: Càng về cuối chiến tranh khi nguồn tài nguyên và công nghiệp Nhật cạn kiệt, chất lượng Type 99 rơi tự do xuống đáy: bỏ sạch mạ crôm, cắt phăng chân chống đơn lẫn nắp che bụi, xóa sổ cánh ngắm máy bay thay bằng một thước ngắm lỗ cố định hàn chết, thân thép tiện thô nham nhở đầy vết dao cắt, báng gỗ chắp vá hai mảnh sơ sài và thay cả đế báng sắt bằng miếng gỗ thô đóng đinh thép—trở thành chứng nhân tàn khốc của sự kiệt quệ thời chiến.",
-      "tdoll_note": "Nguyên mẫu thực tế: Arisaka Type 99 (Đế quốc Nhật Bản, 1939) → Chính chủ GFL1 → GFL2 / Liên hệ gần nhất: KHÔNG CÓ T-DOLL CHÍNH THỨC RA MẮT → Trạng thái trên…",
+      "full_lore": "Thiết kế năm 1939 thay Type 38 6.5mm bằng đạn mạnh 7.7×58mm Arisaka, hộp đạn liền 5 viên; khóa nòng xoay kiểu Mauser cải tiến thuộc hàng khỏe nhất Thế chiến II, thử nghiệm hậu chiến của Mỹ cho thấy nó chịu được áp suất làm nổ cả Kar98k lẫn M1903. Lô đầu mạ crôm lòng nòng, kèm nắp che bụi, chân chống đơn dây thép và thước ngắm gập hai cánh bắn máy bay thấp. Bản \"Last Ditch\" 1945 bỏ sạch phụ kiện, thước ngắm lỗ hàn chết, báng gỗ chắp vá, đế báng gỗ đóng đinh thép.",
+      "tdoll_note": "Không có T-Doll chính thức ra mắt — liên hệ gần nhất: Type 100 ➔ Sakura, Type 4; KHÔNG CÓ trên tàu Elmo",
       "clear_stage": true
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "m1_garand",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "serious",
+      "slot": "left",
       "motion": "nod",
-      "action": "Đón lấy khẩu Type 99 bản sản xuất đầu chiến tranh, bật thử đôi cánh ngang bắn máy bay trên thước ngắm rồi thở dài bằng ánh mắt dày dạn của cựu binh mặt trận Thái Bình Dương",
-      "text": "Đừng bao giờ khinh địch qua lời đồn nhé Chỉ huy! Lòng nòng mạ crôm chống hơi muối, khóa nòng chịu áp suất thuộc hàng trâu bò nhất thế giới năm 1939—"
+      "action": "bật thử đôi cánh ngắm ngang, nghiêm túc",
+      "text": "Đừng khinh địch qua lời đồn! Nòng mạ crôm chống hơi muối, khóa nòng chịu áp thuộc hàng trâu bò nhất năm 1939, bản đầu chiến tranh đủ phụ kiện cực kỳ đáng gờm."
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "m1_garand",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "happy",
+      "slot": "left",
       "motion": "nod",
-      "action": "",
-      "text": "nếu đụng phải bản đầu chiến tranh còn đủ phụ kiện thế này thì nó là một đối thủ thực sự đáng gờm đấy."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w1",
-      "speaker": "m1_garand",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "May là thùng hàng này nhặt được bản chuẩn chứ không phải đám hàng 'Last Ditch' gỗ chắp đinh đóng năm 1945."
+      "action": "cười gật gù",
+      "text": "May là hòm này là bản chuẩn, không phải hàng Last Ditch báng gỗ đóng đinh năm 1945."
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "makiatto",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
-      "action": "Kéo thử hành trình khóa nòng xoay kèm nắp thép che bụi kêu soạt—cạch rồi khẽ gật đầu công nhận",
-      "text": "Cấu trúc vấu khóa và lỗ thoát khí an toàn trên đầu khóa nòng thiết kế rất bài bản, kế thừa tinh hoa Mauser nhưng gia cố dày hơn."
+      "action": "kéo hành trình khóa nòng, nắp che bụi kêu soạt cạch",
+      "text": "Vấu khóa và lỗ thoát khí thiết kế bài bản, kế thừa Mauser mà gia cố dày hơn."
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "makiatto",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
-      "action": "",
-      "text": "Có điều hai cái cánh ngắm bắn máy bay tầm thấp bằng súng trường lên đạn tay 5 viên kia thì… hơi lạc quan quá mức rồi đấy."
+      "action": "nhìn đôi cánh ngắm, nhếch mép",
+      "text": "Có điều cánh ngắm bắn máy bay tầm thấp bằng súng lên đạn tay 5 viên thì… lạc quan quá mức rồi."
     },
     {
       "type": "weapon_card",
@@ -1128,18 +1083,18 @@
       "weapon_key": "ep34_nambu_type_14_pistol",
       "index": 2,
       "name": "Nambu Type 14 Pistol",
-      "subtitle": "Jūyon-nen-shiki Kenjū — Nhật Bản, 1925",
-      "source_mod": "Jūyon-nen-shiki Kenjū — Nhật Bản, 1925",
-      "universe": "Elmo Armory",
+      "subtitle": "Elmo Armory — Jūyon-nen-shiki Kenjū (Nhật Bản, 1925)",
+      "source_mod": "Elmo Armory — Jūyon-nen-shiki Kenjū (Nhật Bản, 1925)",
+      "universe": "Súng lục",
       "image": "https://upload.wikimedia.org/wikipedia/commons/5/58/Nambu_pistol-IMG_6531-white.jpg",
       "bullets": [
-        "Màn đặt sát cạnh Luger P08 (từ buổi trước) — Giải oan 2 hiểu lầm lớn nhất lịch sử:",
-        "Ngay khi Mayling nhấc khẩu súng lục Nhật dáng mảnh mai có đầu nòng thon dài ra…",
-        "Giải oan Hiểu lầm 1 — \"Bản nhái của Luger P08\": Dù góc nghiêng tay cầm và phần mũi nòng mảnh khảnh nhìn thoáng qua khá giống Luger…",
-        "Nhân sự gắn liền: Nguyên mẫu thực tế: Nambu Type 14 (Đế quốc Nhật Bản, 1925) → Chính chủ GFL1 → GFL2 / Liên hệ gần nhất: KHÔNG CÓ T-DOLL ĐÍCH DANH → Trạng thái trên tàu Elmo:…"
+        "Dù dáng giống Luger, ruột máy không dùng khớp khuỷu mà giật nòng ngắn khóa bằng khối chèn rơi dưới buồng đạn cùng hai lò xo hồi vị song song, gần Mauser C96 và Walther P.38 hơn.",
+        "Bắn đạn cổ chai 8×22mm Nambu (băng 8 viên), chính xác khá nhờ trục nòng thấp; từ 1939 có vành bảo vệ cò phình to để đeo găng dày ở Mãn Châu.",
+        "Nhược điểm thật: lò xo giữ băng quá chặt, chốt an toàn xoay 180 độ không gạt được bằng một tay, kim hỏa giòn dễ gãy.",
+        "Nhân sự gắn liền: Không có T-Doll đích danh — liên hệ gần nhất: cùng xưởng Nambu với Type 11 / Sakura, tiền thân Minebea; KHÔNG CÓ trên tàu Elmo"
       ],
-      "full_lore": "Màn đặt sát cạnh Luger P08 (từ buổi trước) — Giải oan 2 hiểu lầm lớn nhất lịch sử: Ngay khi Mayling nhấc khẩu súng lục Nhật dáng mảnh mai có đầu nòng thon dài ra, Makiatto lập tức mang luôn khẩu Luger P08 mới kiểm kê hôm qua xuống đặt song song trên mặt bàn để chứng minh rạch ròi cho cả khoang: Giải oan Hiểu lầm 1 — \"Bản nhái của Luger P08\": Dù góc nghiêng tay cầm và phần mũi nòng mảnh khảnh nhìn thoáng qua khá giống Luger, nhưng bên trong ruột của Nambu Type 14 hoàn toàn KHÔNG hề dùng cơ chế khóa khớp khuỷu (toggle-lock) của Luger! Thay vào đó, nó hoạt động bằng cơ chế giật nòng ngắn khóa bằng khối chèn rơi (falling locking block) nằm dưới buồng đạn, đi kèm hai lò xo hồi vị song song chạy dọc hai bên thân—xét về phả hệ kỹ thuật thì ruột máy của nó gần gũi với Mauser C96 và Walther P.38 hơn nhiều! Giải oan Hiểu lầm 2 — \"Ấn vào bên hông là súng tự cướp cò nổ\": Thợ máy Balthilde (LS/26) lập tức đập cờ-lê xuống bàn đính chính thẳng thừng: nỗi ô nhục khét tiếng \"ấn vào thanh nối cò lộ thiên bên hông trái là súng tự nổ\" là tai họa của khẩu Type 94 Nambu xấu tệ năm 1934, TUYỆT ĐỐI KHÔNG phải lỗi của Type 14! Chi tiết nhận diện & Nhược điểm thực chiến: Bắn cỡ đạn cổ chai khá yếu 8×22mm Nambu (băng đơn 8 viên), độ chính xác thực tế rất khá nhờ trục nòng thấp và nòng thẳng. Đặc điểm nhận diện khó quên nhất trên các lô từ năm 1939 về sau là chiếc vành bảo vệ cò phình to khổng lồ (enlarged trigger guard) nhằm giúp binh sĩ Nhật tác chiến giữa mùa đông băng giá ở Mãn Châu đeo găng tay dày vẫn thò ngón vào bóp cò được! Nhược điểm thật sự của Type 14 nằm ở lò xo giữ băng đạn kẹp quá chặt khiến việc rút băng cực kỳ chật vật (nhiều khi phải dùng hai tay giật), chốt an toàn xoay 180 độ nằm tít trên thân không thể gạt bằng một tay, và kim hỏa có tuổi thọ khá giòn dễ gãy.",
-      "tdoll_note": "Nguyên mẫu thực tế: Nambu Type 14 (Đế quốc Nhật Bản, 1925) → Chính chủ GFL1 → GFL2 / Liên hệ gần nhất: KHÔNG CÓ T-DOLL ĐÍCH DANH → Trạng thái trên tàu Elmo:…",
+      "full_lore": "Dù dáng giống Luger, ruột máy không dùng khớp khuỷu mà giật nòng ngắn khóa bằng khối chèn rơi dưới buồng đạn cùng hai lò xo hồi vị song song, gần Mauser C96 và Walther P.38 hơn. Bắn đạn cổ chai 8×22mm Nambu (băng 8 viên), chính xác khá nhờ trục nòng thấp; từ 1939 có vành bảo vệ cò phình to để đeo găng dày ở Mãn Châu. Nhược điểm thật: lò xo giữ băng quá chặt, chốt an toàn xoay 180 độ không gạt được bằng một tay, kim hỏa giòn dễ gãy.",
+      "tdoll_note": "Không có T-Doll đích danh — liên hệ gần nhất: cùng xưởng Nambu với Type 11 / Sakura, tiền thân Minebea; KHÔNG CÓ trên tàu Elmo",
       "clear_stage": true
     },
     {
@@ -1147,69 +1102,60 @@
       "chapter": "w2",
       "speaker": "makiatto",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
-      "action": "Chỉ thẳng vào cặp khóa nòng khác biệt hoàn toàn giữa Luger P08 và Nambu Type 14",
-      "text": "Nhìn rõ chưa? Chỉ giống nhau mỗi cái dáng nòng mảnh và góc tay cầm thôi, chứ bên trong Nambu Type 14 dùng khối chèn khóa rơi với cặp lò xo đôi—chẳng liên quan gì tới khớp khuỷu của Luger P08 cả!"
+      "action": "chỉ thẳng hai khóa nòng khác nhau của Luger và Nambu",
+      "text": "Chỉ giống mỗi dáng nòng mảnh với góc báng thôi! Bên trong Nambu dùng khối chèn rơi với lò xo đôi, chẳng dính gì tới khớp khuỷu của Luger."
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "makiatto",
       "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "gõ ngón tay lên mặt bàn",
+      "text": "Đừng đánh đồng hàng Đức với hàng Nhật nữa nhé."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w2",
+      "speaker": "balthilde",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "",
-      "text": "Đừng có đánh đồng hàng Đức với nhau nữa nhé."
+      "action": "giật mạnh mới rút được băng 8 viên, đập cờ-lê xuống bàn",
+      "text": "Vụ 'ấn sườn tự nổ' là oan cho con này! Tội đồ là thằng em Type 94 năm 1934!"
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "balthilde",
       "expr": "neutral",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
-      "action": "Rút thử băng đạn 8 viên ra thấy kẹp chặt cứng, phải giật mạnh một cái mới tuột ra khỏi báng",
-      "text": "Còn vụ 'bóp sườn tự nổ' là oan cho con này đấy nhé Chỉ huy—tội đồ là thằng em Type 94 năm 1934 cơ!"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w2",
-      "speaker": "balthilde",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "Cơ mà cái lò xo kẹp băng của con Type 14 này chặt như kẹp kìm ấy, gặp lúc dầu khô bùn bám mà thay băng giữa trận chắc đứng giật tới mai luôn."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w2",
-      "speaker": "balthilde",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "Được mỗi cái vành cò phình to tổ chảng kia đeo găng hàn sắt vào vẫn bóp vừa!"
+      "action": "xoay khẩu súng, bĩu môi",
+      "text": "Cơ mà lò xo kẹp băng chặt như kìm, dầu khô bùn bám mà thay băng giữa trận là đứng giật tới mai. Được cái vành cò to, đeo găng hàn sắt vẫn bóp vừa!"
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "m1_garand",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
-      "action": "Cười gật gù",
-      "text": "Đạn 8×22mm yếu hơn 9mm với.45 ACP nhiều, nhưng cảm giác cầm lên ngắm thử thì lại cân tay bất ngờ đấy chứ."
+      "action": "nâng lên ngắm thử, gật gù",
+      "text": "Đạn 8×22mm yếu hơn 9mm với .45 ACP nhiều, nhưng cầm lên lại cân tay bất ngờ đấy chứ."
     },
     {
       "type": "narration",
       "chapter": "w2",
-      "text": "",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.0,
       "tag": "CỤM 2 // LỰC LƯỢNG PHÒNG VỆ NHẬT BẢN (JSDF)",
       "title": "CỤM 2: LỰC LƯỢNG PHÒNG VỆ NHẬT BẢN (JSDF) — MINEBEA PM-9 & \"EM HỌ AR-18\" HOWA TYPE 89",
-      "clear_stage": true,
-      "bg": "armory_ordnance"
+      "text": "",
+      "clear_stage": true
     },
     {
       "type": "weapon_card",
@@ -1219,18 +1165,18 @@
       "weapon_key": "ep34_shogo_minebea_pm_9",
       "index": 3,
       "name": "Shogo Minebea PM-9",
-      "subtitle": "9mm Kikan-kenjū — Nhật Bản, 1999",
-      "source_mod": "9mm Kikan-kenjū — Nhật Bản, 1999",
+      "subtitle": "Elmo Armory — Minebea PM-9, 9mm Kikan-kenjū (Nhật Bản, 1999)",
+      "source_mod": "Elmo Armory — Minebea PM-9, 9mm Kikan-kenjū (Nhật Bản, 1999)",
       "universe": "GFL1",
       "image": "https://upload.wikimedia.org/wikipedia/commons/e/ea/9mmMP_Airsoft_Gun_20101202-01.jpeg",
       "bullets": [
-        "Vừa bật nắp hộp nhìn thấy khối tiểu liên thép dập vuông vức đen nhám có tay cầm dọc phía trước…",
-        "Do tập đoàn Minebea (chính là hậu thân công nghiệp sau này của hãng Nambu Arms!) sản xuất từ năm 1999 cho kíp lái xe tăng…",
-        "Bản chất cơ khí & Quyết định gây tranh cãi: Về cơ bản, PM-9 là phiên bản sản xuất theo giấy phép của khẩu IMI Mini…",
-        "Nhân sự gắn liền: Nguyên mẫu thực tế: Minebea PM-9 (Nhật Bản, 1999) → Chính chủ GFL1: PM-9 → GFL2: Chưa ra mắt → Trạng thái trên tàu Elmo: CHƯA CÓ MẶT trên tàu Elmo."
+        "Minebea (hậu thân công nghiệp của Nambu Arms) sản xuất từ 1999 cho kíp xe tăng, pháo binh, sĩ quan và vận tải JSDF; thực chất là Mini Uzi theo giấy phép (9×19mm, băng thẳng 25 viên, khóa nòng mở bọc trùm nòng).",
+        "Nhật cắt hẳn báng gập, thay bằng tay cầm dọc cố định và loa che lửa kiêm bù giật lớn ở đầu nòng.",
+        "Nặng ~2,8 kg, ~1.100 phát/phút mà không có báng tì vai nên đầu nòng giật tung; JSDF phàn nàn và đặt mua HK MP5, MP7 cho đơn vị tinh nhuệ.",
+        "Nhân sự gắn liền: PM-9 (GFL1) ➔ GFL2: chưa ra mắt — CHƯA CÓ MẶT trên tàu Elmo"
       ],
-      "full_lore": "Vừa bật nắp hộp nhìn thấy khối tiểu liên thép dập vuông vức đen nhám có tay cầm dọc phía trước, Mayling Shen lập tức reo lên vỗ tay còn Alva (AN-94) khẽ mỉm cười nhớ lại cú nhầm hồi buổi súng ngắn trước: ngày đó khi mở hòm khẩu súng lục Minebea P9 (bản Nhật của SIG P220), Mayling từng suýt ghi nhầm sang cô nàng tiểu liên Minebea PM-9—hôm nay hàng thật của cô ấy mới chính thức cập bến! Do tập đoàn Minebea (chính là hậu thân công nghiệp sau này của hãng Nambu Arms!) sản xuất từ năm 1999 cho kíp lái xe tăng, pháo binh, sĩ quan và các đơn vị vận tải của Lực lượng Phòng vệ Nhật Bản (JSDF). Bản chất cơ khí & Quyết định gây tranh cãi: Về cơ bản, PM-9 là phiên bản sản xuất theo giấy phép của khẩu IMI Mini Uzi (bắn đạn 9×19mm Parabellum, nạp băng thẳng 25 viên trong tay cầm, hoạt động khóa nòng mở lùi tự do với khóa nòng bọc trùm nòng telescoping bolt). Thế nhưng phía Nhật lại thực hiện một sửa đổi cực kỳ khó hiểu: để tăng độ gọn tối đa trong khoang xe bọc thép, họ CẮT BỎ HOÀN TOÀN BÁNG SÚNG GẬP, thay bằng một chiếc tay cầm dọc cố định phía trước và gắn thêm loa che lửa kiêm chụp bù giật bản lớn ngay đầu nòng! Thực tế chiến trường khắc nghiệt: Một khẩu tiểu liên nhẹ chỉ ~2,8 kg, nòng siêu ngắn nhưng tốc độ bắn liên thanh vọt lên tận ~1.100 phát/phút mà lại KHÔNG CÓ BÁNG TÌ VAI! Kết quả là hễ bóp cò xả loạt thì đầu nòng PM-9 giật nhảy tung lên trời gần như không thể ghìm tâm chính xác—khiến binh sĩ JSDF phàn nàn gay gắt và quân đội Nhật phải sớm đặt mua HK MP5 cùng HK MP7 để thay thế cho các đơn vị tinh nhuệ!",
-      "tdoll_note": "Nguyên mẫu thực tế: Minebea PM-9 (Nhật Bản, 1999) → Chính chủ GFL1: PM-9 → GFL2: Chưa ra mắt → Trạng thái trên tàu Elmo: CHƯA CÓ MẶT trên tàu Elmo.",
+      "full_lore": "Minebea (hậu thân công nghiệp của Nambu Arms) sản xuất từ 1999 cho kíp xe tăng, pháo binh, sĩ quan và vận tải JSDF; thực chất là Mini Uzi theo giấy phép (9×19mm, băng thẳng 25 viên, khóa nòng mở bọc trùm nòng). Nhật cắt hẳn báng gập, thay bằng tay cầm dọc cố định và loa che lửa kiêm bù giật lớn ở đầu nòng. Nặng ~2,8 kg, ~1.100 phát/phút mà không có báng tì vai nên đầu nòng giật tung; JSDF phàn nàn và đặt mua HK MP5, MP7 cho đơn vị tinh nhuệ.",
+      "tdoll_note": "PM-9 (GFL1) ➔ GFL2: chưa ra mắt — CHƯA CÓ MẶT trên tàu Elmo",
       "clear_stage": true,
       "tdoll_image": "https://iopwiki.com/images/b/b8/PM-9_S.png",
       "tdoll_name": "PM-9",
@@ -1241,62 +1187,40 @@
       "chapter": "w3",
       "speaker": "mayling",
       "expr": "happy",
-      "slot": "right",
+      "slot": "left",
       "motion": "bounce",
-      "action": "Cười hì hì gãi má nhớ chuyện cũ",
-      "text": "Hồi tập tiền truyện lúc khui khẩu lục Minebea P9, em suýt ghi nhầm sổ sang chị PM-9—giờ nhìn trực tiếp hai khẩu mới thấy khác nhau một trời một vực luôn!"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w3",
-      "speaker": "mayling",
-      "expr": "happy",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "Mà hồi ở Griffin chị PM-9 mạnh mẽ, thẳng thắn thế thôi chứ ai mà chê cơm kén ăn trước mặt chị ấy là bị mắng cho trận ra trò đấy ạ!"
+      "action": "gãi má cười hì hì",
+      "text": "Lô súng ngắn hôm trước em suýt ghi nhầm khẩu Minebea P9 sang chị PM-9, giờ hàng thật mới cập bến! Ở Griffin chị ấy thẳng tính lắm, ai chê chị kén ăn là ăn mắng ngay."
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "alva",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
-      "action": "Cầm khẩu PM-9 lên ướm thử bằng hai tay—không hề có điểm tì vào vai, giọng điềm tĩnh nhận xét sắc bén",
-      "text": "Nhịp bắn 1.100 phát một phút trên thân 2,8 kg mà lại bỏ hoàn toàn báng gập của Mini Uzi… kể cả gắn loa bù giật bản lớn cũng chỉ giảm được một phần độ hất nòng."
+      "action": "ướm PM-9 bằng hai tay, không có điểm tì vai, giọng điềm tĩnh",
+      "text": "1.100 phát/phút trên thân 2,8 kg, bỏ báng gập của Mini Uzi, loa bù giật to cũng chỉ giảm một phần. Hợp tự vệ phản xạ dưới 15 mét thôi."
     },
     {
       "type": "dialogue",
       "chapter": "w3",
-      "speaker": "alva",
+      "speaker": "cheeta",
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "",
-      "text": "Khẩu này chỉ phù hợp cho tự vệ phản xạ ở khoảng cách dưới 15 mét; ra xa hơn sẽ cực kỳ lãng phí đạn."
+      "action": "khoanh tay vênh mặt khi nghe lính Nhật chuyển sang MP7",
+      "text": "Hắc hắc! Bỏ báng tì vai thì giật tung trời, sao đọ nổi báng kéo mượt với 4.6mm của thiên tài MP7 chứ~"
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "cheeta",
-      "expr": "smug",
-      "slot": "right",
-      "motion": "bounce",
-      "action": "Vừa nghe tới câu \"lính Nhật chê PM-9 giật quá phải sớm chuyển sang mua HK MP7 thay thế\" liền lập tức chống nạnh hất cằm cười đắc chí vang cả góc bàn",
-      "text": "Hắc hắc! Thấy chưa Người Chăm Sóc ơi?! Bỏ báng tì vai cho gọn mà bắn vọt lên trời thì sao đọ lại được báng kéo siêu mượt với khóa nòng xoay 4.6mm của thiên tài MP7 chứ~",
-      "sfx": "table_slap",
-      "screen_shake": true
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w3",
-      "speaker": "cheeta",
-      "expr": "smug",
-      "slot": "right",
+      "expr": "neutral",
+      "slot": "left",
       "motion": "nod",
-      "action": "",
-      "text": "Đúng là lực lượng đặc nhiệm nào cuối cùng cũng phải quay về với chân lý hết thôi!"
+      "action": "gật gù tự đắc",
+      "text": "Đặc nhiệm nào rốt cuộc cũng phải quay về với chân lý thôi!"
     },
     {
       "type": "weapon_card",
@@ -1306,18 +1230,18 @@
       "weapon_key": "ep34_japanese_howa_rifle",
       "index": 4,
       "name": "JAPANESE HOWA RIFLE",
-      "subtitle": "Howa Type 89 / Hachikyū-shiki Shōjū — Nhật Bản, 1989",
-      "source_mod": "Howa Type 89 / Hachikyū-shiki Shōjū — Nhật Bản, 1989",
+      "subtitle": "Elmo Armory — Howa Type 89 / Hachikyū-shiki Shōjū (Nhật Bản, 1989)",
+      "source_mod": "Elmo Armory — Howa Type 89 / Hachikyū-shiki Shōjū (Nhật Bản, 1989)",
       "universe": "GFL1",
       "image": "https://upload.wikimedia.org/wikipedia/commons/a/a8/JGSDF_Type_89_Assault_Rifle_20100418-01.jpg",
       "bullets": [
-        "Đúng như từng nhắc trong tập kiểm kê khẩu ArmaLite AR-180 (CWAR180) trước đây…",
-        "Tối ưu hóa tuyệt đối cho binh sĩ Nhật Bản: Sử dụng cỡ đạn 5.56×45mm NATO tương thích thẳng băng STANAG 20 hoặc 30…",
-        "Chi tiết nhận diện độc nhất vô nhị: Cần gạt chọn chế độ bắn khắc ký tự Katakana tiếng Nhật đặc trưng: ア (Anzen — An toàn)…",
-        "Nhân sự gắn liền: Nguyên mẫu thực tế: Howa Type 89 (Nhật Bản, 1989) → Chính chủ GFL1: Howa Type 89 → GFL2: Chưa ra mắt → Trạng thái trên tàu Elmo: CHƯA CÓ MẶT trên tàu Elmo."
+        "\"Em họ ruột\" của G36 và HK416 từ cụ tổ AR-18: Howa từng mua giấy phép sản xuất ArmaLite AR-18 trước khi tự phát triển Type 89 thay Type 64 (7.62mm), nên có pít-tông hành trình ngắn và khóa nòng xoay đa vấu.",
+        "Cỡ 5.56×45mm NATO, băng STANAG 20/30 viên (băng Nhật có lỗ đếm đạn), chân chống hai càng tháo nhanh, loa bù giật triệt ~60% xung lực cho khẩu ~3,5 kg.",
+        "Cần chọn chế độ khắc Katakana ア (an toàn) – レ (liên thanh) – 3 (điểm xạ 3 viên) – タ (bán tự động); cơ cấu điểm xạ 3 viên độc lập luôn bắn đủ 3 viên, chỉ có chốt báng gập bản lính dù 89-F hơi lỏng.",
+        "Nhân sự gắn liền: Howa Type 89 (GFL1) ➔ GFL2: chưa ra mắt — CHƯA CÓ MẶT trên tàu Elmo"
       ],
-      "full_lore": "Đúng như từng nhắc trong tập kiểm kê khẩu ArmaLite AR-180 (CWAR180) trước đây, Howa Type 89 chính là \"cô em họ ruột\" chung cụ tổ pít-tông hành trình ngắn AR-18 với cả G36 lẫn HK416! Trước khi tự phát triển Type 89 để thay thế đàn chị nặng nề Howa Type 64 (7.62mm), chính nhà máy Howa Machinery của Nhật từng mua bản quyền sản xuất trực tiếp ArmaLite AR-18—nên toàn bộ tinh hoa pít-tông hành trình ngắn sạch muội và khóa nòng xoay đa vấu đều chảy trọn vẹn trong huyết quản của Type 89! Tối ưu hóa tuyệt đối cho binh sĩ Nhật Bản: Sử dụng cỡ đạn 5.56×45mm NATO tương thích thẳng băng STANAG 20 hoặc 30 viên (băng chuẩn Nhật có dãy lỗ nhỏ phía sau giúp đếm đạn nhanh), đi kèm chân chống hai càng tháo lắp cực nhanh kẹp gọn ngay dưới nòng và một loa giảm giật đầu nòng thiết kế cực kỳ tinh vi—triệt tiêu tới ~60% xung lực giật, giúp khẩu súng nặng ~3,5 kg bắn êm ru tối ưu cho vóc dáng người châu Á! Chi tiết nhận diện độc nhất vô nhị: Cần gạt chọn chế độ bắn khắc ký tự Katakana tiếng Nhật đặc trưng: ア (Anzen — An toàn) – レ (Rensha — Liên thanh) – 3 (Điểm xạ 3 viên) – タ (Tansha — Bán tự động)! Đặc biệt, cụm điểm xạ 3 viên của Type 89 là cơ cấu cơ học độc lập hoàn toàn (khác hẳn cò điểm xạ ăn răng của M16A2—nếu bạn bóp mới ra 2 viên rồi nhả cò thì phát bóp tiếp theo nó vẫn tự reset bắn đủ 3 viên chứ không bị lệch nhịp còn 1 viên!). (Điểm trừ nhỏ duy nhất: trên biến thể lính dù báng gập khung thép Type 89-F, chốt khóa giữ báng khi gập sang hông hơi lỏng lẻo, dễ bị vướng dây quai bung ra).",
-      "tdoll_note": "Nguyên mẫu thực tế: Howa Type 89 (Nhật Bản, 1989) → Chính chủ GFL1: Howa Type 89 → GFL2: Chưa ra mắt → Trạng thái trên tàu Elmo: CHƯA CÓ MẶT trên tàu Elmo.",
+      "full_lore": "\"Em họ ruột\" của G36 và HK416 từ cụ tổ AR-18: Howa từng mua giấy phép sản xuất ArmaLite AR-18 trước khi tự phát triển Type 89 thay Type 64 (7.62mm), nên có pít-tông hành trình ngắn và khóa nòng xoay đa vấu. Cỡ 5.56×45mm NATO, băng STANAG 20/30 viên (băng Nhật có lỗ đếm đạn), chân chống hai càng tháo nhanh, loa bù giật triệt ~60% xung lực cho khẩu ~3,5 kg. Cần chọn chế độ khắc Katakana ア (an toàn) – レ (liên thanh) – 3 (điểm xạ 3 viên) – タ (bán tự động); cơ cấu điểm xạ 3 viên độc lập luôn bắn đủ 3 viên, chỉ có chốt báng gập bản lính dù 89-F hơi lỏng.",
+      "tdoll_note": "Howa Type 89 (GFL1) ➔ GFL2: chưa ra mắt — CHƯA CÓ MẶT trên tàu Elmo",
       "clear_stage": true,
       "tdoll_image": "https://iopwiki.com/images/7/7b/Howa_Type_89_S.png",
       "tdoll_name": "Howa Type 89",
@@ -1327,131 +1251,83 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "klukai",
-      "expr": "serious",
-      "slot": "left",
-      "motion": "nod",
-      "action": "Bước lên cầm khẩu Howa Type 89 lên kiểm tra cụm pít-tông ngắn và loa bù giật đầu nòng, ánh mắt sắc lạnh hiếm hoi ánh lên vẻ đồng điệu với người \"cùng gia phả kỹ thuật\"",
-      "text": "Quả đúng là mang chung dòng máu pít-tông hành trình ngắn từ cụ tổ AR-18 với khẩu G36 và hệ thống của tôi."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w4",
-      "speaker": "klukai",
-      "expr": "serious",
-      "slot": "left",
-      "motion": "nod",
-      "action": "",
-      "text": "Bộ điểm xạ 3 viên cơ học tự reset không bị lệch nhịp như M16A2 làm rất chỉn chu, loa giảm giật 60% cũng ấn tượng đấy."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w4",
-      "speaker": "klukai",
-      "expr": "serious",
-      "slot": "left",
-      "motion": "nod",
-      "action": "",
-      "text": "Chỉ là chốt gập báng của bản lính dù 89-F hơi lỏng một chút, cần chỉnh lại trước khi đưa vào kho sẵn sàng."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w4",
-      "speaker": "centaureissi",
-      "expr": "happy",
-      "slot": "right",
-      "motion": "bounce",
-      "action": "Khẽ đặt ngón tay lên bốn ký tự Katakana ア – レ – 3 – タ trên thân súng, mỉm cười dịu dàng đầy hoài niệm",
-      "text": "Một người em họ rất tinh tế trong gia tộc AR-18."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w4",
-      "speaker": "centaureissi",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "",
-      "text": "Nhắc mới nhớ tiểu thư Howa Type 89 hồi ở Griffin lúc nào cũng vui vẻ lạc quan, giắt kính trước cổ áo, cứ gặp chuyện gì hơi rắc rối là lại định rút ví vung tiền giải quyết nhanh cho gọn—"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w4",
-      "speaker": "centaureissi",
-      "expr": "happy",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "mà đặc biệt nhất là cô ấy cực kỳ cuồng món cơm trắng dù chưa từng nếm thử một hạt gạo thật nào cả!"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w4",
-      "speaker": "centaureissi",
-      "expr": "happy",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "Nếu cô ấy mà rơi sang Commonwealth rồi thấy bếp tàu Elmo toàn phải ăn bánh bột ngũ cốc Razorgrain với thịt nướng chứ không kiếm đâu ra một bát cơm trắng dẻo thơm,"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w4",
-      "speaker": "centaureissi",
-      "expr": "happy",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "chắc cô ấy sẽ ngồi khóc ròng mất thôi."
+      "action": "kiểm tra cụm pít-tông ngắn và loa bù giật đầu nòng",
+      "text": "Đúng là chung dòng máu pít-tông hành trình ngắn từ cụ tổ AR-18 với G36 và hệ thống của tôi. Điểm xạ 3 viên tự reset làm rất chỉn chu."
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "klukai",
       "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "xoay thử chốt gập báng",
+      "text": "Chỉ có chốt gập báng bản lính dù 89-F hơi lỏng, cần chỉnh lại trước khi đưa vào kho."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "centaureissi",
+      "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "Hừ nhẹ một tiếng",
-      "text": "Cũng may là cô ấy chưa nghe thấy trò chế tạo linh tinh của Cheeta—"
+      "action": "đặt ngón tay lên bốn ký tự Katakana ア – レ – 3 – タ, mỉm cười",
+      "text": "Một người em họ rất tinh tế của gia tộc AR-18. Tiểu thư Type 89 ở Griffin lạc quan lắm, hay định rút ví giải quyết mọi chuyện cho gọn."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "centaureissi",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "cười khúc khích",
+      "text": "Cô ấy còn cuồng cơm trắng dù chưa nếm hạt gạo thật nào. Rơi sang Commonwealth chỉ có bánh Razorgrain với thịt nướng thì chắc ngồi khóc ròng mất."
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "klukai",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
-      "action": "",
-      "text": "tính cô ta cởi mở với mấy phát minh kỳ quặc lắm, hai người mà gặp nhau chắc lại vung tiền mua sạch đống đồ đồng nát ở Diamond City mất."
+      "action": "hừ nhẹ một tiếng",
+      "text": "Cũng may cô ấy chưa nghe chuyện chế tạo của Cheeta. Hai người mà gặp nhau chắc lại vung tiền mua sạch đồ đồng nát ở Diamond City."
     },
     {
       "type": "narration",
       "chapter": "w4",
-      "text": "",
+      "bg": "elmo_lab",
+      "bg_zoom": 1.0,
       "tag": "CỤM 3 // HỒI ÂM CYBERPUNK",
       "title": "CỤM 3: HỒI ÂM CYBERPUNK — SEBURO CX EXPLODER & CỤC CHẶN GIẤY CÔNG NGHỆ CAO DOMINATOR MK2",
+      "text": "",
       "clear_stage": true,
-      "bg": "armory_workbench"
+      "bgm_cmd": "switch:synthesis_catalyst"
     },
     {
       "type": "weapon_card",
       "chapter": "w5",
-      "bg": "armory_workbench",
+      "bg": "elmo_lab",
       "bg_zoom": 1.06,
       "weapon_key": "ep34_seburo_cx_exploder",
       "index": 5,
       "name": "Seburo CX exploder",
-      "subtitle": "Vũ trụ Shirow Masamune: Appleseed / Ghost in the Shell",
-      "source_mod": "Vũ trụ Shirow Masamune: Appleseed / Ghost in the Shell",
-      "universe": "Ghost in the Shell",
+      "subtitle": "Ghost in the Shell — vũ trụ Shirow Masamune (Appleseed / Ghost in the Shell)",
+      "source_mod": "Ghost in the Shell — vũ trụ Shirow Masamune (Appleseed / Ghost in the Shell)",
+      "universe": "Năng lượng & Sci-Fi",
       "image": "https://static.wikia.nocookie.net/appleseed/images/8/8a/Seburo_CX.jpg/revision/latest",
       "bullets": [
-        "Khoảnh khắc \"à há\" từ ký ức Griffin & Phân tích cơ khí Seburo CX:",
-        "Nắp hộp hợp kim đen thứ năm vừa trượt mở…",
-        "Cấu trúc Bullpup tương lai thực dụng đến bất ngờ:…",
-        "Nhân sự gắn liền: Vũ trụ gốc: Thương hiệu vũ khí hư cấu Seburo của tác giả Shirow Masamune (Appleseed / Ghost in the Shell) → Chính chủ GFL1 → GFL2 / Liên hệ gần nhất: Không có…"
+        "Hãng Seburo hư cấu của Shirow Masamune, nhưng bản trong hòm theo logic cơ khí rất thật: bố cục bullpup nén hộp khóa nòng sau tay cầm, thân dài như súng ngắn hạng nặng mà nòng ẩn bên trong dài ngang carbine nên sơ tốc đạn cao.",
+        "Băng 20 hoặc 40 viên .45 ACP (kèm bộ hoán cải 10mm Auto), đi cùng kính Specter, chấm đỏ Aimpoint, đèn laser LAM, giảm thanh Phantom và bao da riêng.",
+        "Đắt và kén người dùng nên thất bại ở thị trường đại trà, nhưng trong tay đặc vụ cyborg là vũ khí cận chiến hoàn mỹ.",
+        "Nhân sự gắn liền: Không có chính chủ (vũ khí vũ trụ Ghost in the Shell) — KHÔNG CÓ trên tàu Elmo"
       ],
-      "full_lore": "Khoảnh khắc \"à há\" từ ký ức Griffin & Phân tích cơ khí Seburo CX: Nắp hộp hợp kim đen thứ năm vừa trượt mở, để lộ một khẩu súng ngắn/carbine vỏ polymer đen xám vát cạnh siêu vị lai mang logo 3 vòng tròn lồng nhau cùng dòng chữ khắc chìm SEBURO. Ngay tích tắc đó, cả Tiến sĩ Persica lẫn Lainie (UMP40) đều đồng loạt khựng lại một nhịp! Cấu trúc Bullpup tương lai thực dụng đến bất ngờ: Khác với những món súng viễn tưởng làm màu vô lý, dòng Seburo CX (phiên bản tinh xảo trong hòm) được thiết kế theo logic cơ khí cực kỳ chặt chẽ: nén toàn bộ hộp khóa nòng lùi sát về phía sau tay cầm theo cấu trúc Bullpup siêu gọn, nhờ vậy dù ngoại hình chỉ dài tương đương một khẩu súng ngắn hạng nặng nhưng chiều dài nòng thật ẩn bên trong lại dài ngang một khẩu tiểu liên/carbine, đẩy sơ tốc đầu đạn lên cao vượt trội! Gói trang bị đặc vụ hạng sang: Đi kèm trong chiếc vali chuyên dụng là băng đạn kéo dài 20 hoặc 40 viên bắn cỡ đạn công phá.45 ACP (kèm bộ hoán cải sang 10mm Auto siêu tiện cho việc tiếp đạn ngoài đất hoang Commonwealth!), cùng dàn phụ kiện chiến thuật đồng bộ sắc sảo gồm kính ngắm Specter, chấm đỏ Aimpoint, cụm đèn laser đỏ LAM, ống giảm thanh Phantom ôm sát mũi súng và chiếc bao da thửa riêng. Đúng chuẩn giai thoại của dòng Seburo: giá thành đắt đỏ và công thái học quá kén người dùng khiến nó thất bại thảm hại trên thị trường đại trà, nhưng một khi nằm trong tay các đặc vụ cyborg chuyên nghiệp thì lại là vũ khí cận chiến hoàn mỹ!",
-      "tdoll_note": "Vũ trụ gốc: Thương hiệu vũ khí hư cấu Seburo của tác giả Shirow Masamune (Appleseed / Ghost in the Shell) → Chính chủ GFL1 → GFL2 / Liên hệ gần nhất: Không có…",
+      "full_lore": "Hãng Seburo hư cấu của Shirow Masamune, nhưng bản trong hòm theo logic cơ khí rất thật: bố cục bullpup nén hộp khóa nòng sau tay cầm, thân dài như súng ngắn hạng nặng mà nòng ẩn bên trong dài ngang carbine nên sơ tốc đạn cao. Băng 20 hoặc 40 viên .45 ACP (kèm bộ hoán cải 10mm Auto), đi cùng kính Specter, chấm đỏ Aimpoint, đèn laser LAM, giảm thanh Phantom và bao da riêng. Đắt và kén người dùng nên thất bại ở thị trường đại trà, nhưng trong tay đặc vụ cyborg là vũ khí cận chiến hoàn mỹ.",
+      "tdoll_note": "Không có chính chủ (vũ khí vũ trụ Ghost in the Shell) — KHÔNG CÓ trên tàu Elmo",
       "clear_stage": true
     },
     {
@@ -1459,81 +1335,61 @@
       "chapter": "w5",
       "speaker": "persica",
       "expr": "neutral",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
-      "action": "Nhấc khẩu Seburo CX lên xoay nhẹ dưới ánh đèn, đôi mắt sau gọng kính khẽ nheo lại đầy hứng thú khi chạm vào logo 3 vòng tròn quen thuộc",
-      "text": "…Logo ba vòng tròn SEBURO. Nhìn thấy nó là nhớ ngay chiến dịch dị thường Through the Looking-Glass năm xưa rồi đấy, Chỉ huy."
+      "action": "xoay khẩu Seburo CX dưới đèn, nheo mắt sau gọng kính",
+      "text": "Logo ba vòng tròn SEBURO… nhớ ngay chiến dịch Through the Looking-Glass, lúc ta phối hợp với Thiếu tá Motoko Kusanagi, cô bé Purin Esaki và đám Tachikoma."
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "persica",
       "expr": "neutral",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
-      "action": "",
-      "text": "Đợt đó đám T-Doll của chúng ta đã có dịp phối hợp với Thiếu tá Motoko Kusanagi, cô bé Purin Esaki và mấy con xe tăng nhện Tachikoma chạy tàng hình quang nhiệt hay nói huyên thuyên—"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w5",
-      "speaker": "persica",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "mà chính dòng súng Seburo này là vũ khí tiêu chuẩn bước ra từ thế giới của Ban 9 Công an đấy."
+      "action": "gật đầu chậm rãi",
+      "text": "Dòng Seburo này chính là vũ khí tiêu chuẩn của Ban 9 Công an đấy, Chỉ huy."
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "lainie",
       "expr": "happy",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
-      "action": "Mỉm cười nhẹ nhàng vuốt dọc cụm đèn laser LAM và kính ngắm Specter trên thân súng",
-      "text": "Cấu trúc Bullpup nén gọn nòng dài cực kỳ thông minh, bắn được tới 40 viên.45 ACP hoặc đổi sang 10mm của vùng này luôn."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w5",
-      "speaker": "lainie",
-      "expr": "happy",
-      "slot": "left",
-      "motion": "nod",
-      "action": "",
-      "text": "Cảm giác cầm trên tay tuy hơi lạ với người thường nhưng cực kỳ ăn khớp với hệ khung cơ khí của T-Doll—nếu giao cho tổ đột nhập ban đêm dùng cùng ống giảm thanh Phantom thì quá hoàn hảo."
+      "action": "vuốt dọc đèn laser LAM và kính ngắm Specter, mỉm cười",
+      "text": "Bullpup nén nòng dài thông minh, 40 viên .45 ACP hoặc đổi sang 10mm. Giao tổ đột nhập đêm dùng cùng giảm thanh Phantom thì quá hoàn hảo."
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "tololo",
       "expr": "neutral",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
-      "action": "Quan sát đường cắt vỏ polymer khít rịt không thấy mối vít",
-      "text": "Thẩm mỹ tối giản nhưng triết lý cơ khí bên trong rất logic. Đắt đỏ và kén chủ, nhưng là hàng thực chiến thật sự—khác hẳn món đồ bên cạnh."
+      "action": "quan sát đường cắt polymer khít rịt không mối vít",
+      "text": "Tối giản mà logic cơ khí bên trong rất chặt. Đắt và kén chủ, nhưng là hàng thực chiến thật sự—khác hẳn món đồ bên cạnh."
     },
     {
       "type": "weapon_card",
       "chapter": "w6",
-      "bg": "armory_workbench",
+      "bg": "elmo_lab",
       "bg_zoom": 1.02,
       "weapon_key": "ep34_dominator_mk2",
       "index": 6,
       "name": "Dominator Mk2",
-      "subtitle": "Psycho-Pass — Súng Phán Xét Sinh Trắc Học | \"Cục Chặn Giấy Công Nghệ Cao\"",
-      "source_mod": "Psycho-Pass — Súng Phán Xét Sinh Trắc Học | \"Cục Chặn Giấy Công Nghệ Cao\"",
-      "universe": "Psycho-Pass",
+      "subtitle": "Psycho-Pass — súng chấp pháp sinh trắc học",
+      "source_mod": "Psycho-Pass — súng chấp pháp sinh trắc học",
+      "universe": "Năng lượng & Sci-Fi",
       "image": "https://static.wikia.nocookie.net/psychopass/images/a/a9/0101-15.png/revision/latest",
       "bullets": [
-        "Màn tấu hài \"Cục chặn giấy năm 2287\":",
-        "Hộp hợp kim cuối cùng vừa mở, cả khoang khí tài lập tức bị hút mắt bởi một khẩu súng lục đen bóng dài ngoằng mang những đường gân ánh sáng xanh dương chạy dọc thân…",
-        "Chưa kịp để Persica cản lại, Cheeta (MP7) đã nhanh tay vồ lấy khẩu Dominator Mk2…",
-        "Nhân sự gắn liền: Vũ trụ gốc: Vũ khí chấp pháp sinh trắc học từ vũ trụ Cyberpunk Psycho-Pass → Chính chủ GFL1 → GFL2 / Liên hệ gần nhất: KHÔNG CÓ CHÍNH CHỦ T-DOLL (dị vật công…"
+        "Dominator không phải súng độc lập mà là thiết bị đầu cuối sinh trắc học nối liên tục với Hệ thống Sibyl: chỉ mở cò khi nhận đúng tay Thanh tra/Thi hành viên, gửi Hệ số Tội phạm (Crime Coefficient) về máy chủ để tự biến hình qua ba chế độ Non-Lethal Paralyzer (gây tê liệt), Lethal Eliminator (xung cao tần làm mục tiêu nổ tung từ bên trong) và Destroy Decomposer (chùm năng lượng phân rã vật chất).",
+        "Ở Commonwealth năm 2287 không có Sibyl hay vệ tinh nên cò khóa cứng, nó thành \"cục chặn giấy\" nặng gần hai ký.",
+        "Bên trong có micro-actuators, cảm biến quét thần kinh tầm xa và lõi xung phân rã vượt công nghệ Institute năm 2077 hàng chục năm.",
+        "Nhân sự gắn liền: Không có chính chủ (dị vật công nghệ Cyberpunk Psycho-Pass) — KHÔNG CÓ trên tàu Elmo, niêm phong đưa về khoang lab dã chiến"
       ],
-      "full_lore": "Màn tấu hài \"Cục chặn giấy năm 2287\": Hộp hợp kim cuối cùng vừa mở, cả khoang khí tài lập tức bị hút mắt bởi một khẩu súng lục đen bóng dài ngoằng mang những đường gân ánh sáng xanh dương chạy dọc thân—đẹp đến nghẹt thở như bước thẳng ra từ phòng thí nghiệm thế kỷ 22! Chưa kịp để Persica cản lại, Cheeta (MP7) đã nhanh tay vồ lấy khẩu Dominator Mk2, phấn khích chĩa mũi súng về phía chiếc thùng phi sắt rỗng ở góc tường rồi gồng ngón trỏ bóp mạnh cò— Cạch… cứng ngắc! Chiếc cò súng khóa chết không nhúc nhích nổi nửa milimet! Toàn bộ dải đèn LED xanh dương thanh lịch dọc thân súng đột ngột chuyển sang màu đỏ rực nhấp nháy, rồi một giọng nữ điện tử lạnh băng, vô cảm vang vọng khắp khoang xưởng trước khi tắt phụt: [LỖI ĐỒNG BỘ — KHÔNG TÌM THẤY KẾT NỐI MẠNG HỆ THỐNG SIBYL. SINH TRẮC HỌC NGƯỜI DÙNG CHƯA ĐƯỢC XÁC THỰC. CHỐT AN TOÀN ĐÃ KHÓA CỨNG.] Giải phẫu Hard Sci-Fi từ Persica, Lainie & Tololo: Tại sao siêu vũ khí lại hóa thành \"cục chặn giấy\"? Theo dữ liệu giải mã nhanh từ bộ thu phát bên trong báng súng, Dominator hoàn toàn không phải khẩu súng độc lập mà là thiết bị đầu cuối sinh trắc học liên kết mạng liên tục với một siêu mạng quản lý mang tên Hệ thống Sibyl. Ở thế giới gốc, nó chỉ mở khóa cò khi nhận diện đúng tay của Thanh tra/Thi hành viên được cấp phép, đồng thời truyền dữ liệu quét trạng thái tâm lý / Hệ số Tội phạm (Crime Coefficient) của mục tiêu về máy chủ trung tâm để quyết định tự động biến hình khung cơ khí sang 3 chế độ: Non-Lethal Paralyzer: Chế độ gây tê liệt thần kinh không làm chết người. Lethal Eliminator: Khung súng tách mở, phóng xung năng lượng cao tần làm mục tiêu phát nổ vỡ tung từ bên trong. Destroy Decomposer: Mở bung tối đa lõi phát xạ, bắn ra chùm năng lượng phân rã hoàn toàn vật chất lẫn mục tiêu bọc giáp hạng nặng! Thế nhưng khi rơi xuống vùng đất hoang Commonwealth năm 2287—một thế giới hậu tận thế nằm gọn trong Lồng Faraday, không có Hệ thống Sibyl, không có trạm phát sóng trung tâm và cũng chẳng còn vệ tinh quản lý—siêu vũ khí phán xét tối tân này lập tức biến thành một \"cục chặn giấy\" màu đen nặng trịch vô dụng đúng nghĩa đen 100%! Mỏ vàng nghiên cứu vô giá cho 16Lab: Dù hiện tại chẳng bắn nổi một phát, nhưng chỉ qua ảnh chụp X-quang quét xuyên vỏ của Mayling, mắt Persica và Lainie lập tức sáng rực lên: bên trong thân súng giấu trọn hệ cơ cấu biến hình siêu vi (micro-actuators), bộ cảm biến quét trạng thái thần kinh tầm xa không tiếp xúc và lõi phát xung năng lượng phân rã vật chất vượt xa công nghệ năm 2077 của Institute hàng chục năm—bắt buộc phải niêm phong tuyệt đối đưa thẳng về khoang nghiên cứu dã chiến trên tàu Elmo để giải mã!",
-      "tdoll_note": "Vũ trụ gốc: Vũ khí chấp pháp sinh trắc học từ vũ trụ Cyberpunk Psycho-Pass → Chính chủ GFL1 → GFL2 / Liên hệ gần nhất: KHÔNG CÓ CHÍNH CHỦ T-DOLL (dị vật công…",
+      "full_lore": "Dominator không phải súng độc lập mà là thiết bị đầu cuối sinh trắc học nối liên tục với Hệ thống Sibyl: chỉ mở cò khi nhận đúng tay Thanh tra/Thi hành viên, gửi Hệ số Tội phạm (Crime Coefficient) về máy chủ để tự biến hình qua ba chế độ Non-Lethal Paralyzer (gây tê liệt), Lethal Eliminator (xung cao tần làm mục tiêu nổ tung từ bên trong) và Destroy Decomposer (chùm năng lượng phân rã vật chất). Ở Commonwealth năm 2287 không có Sibyl hay vệ tinh nên cò khóa cứng, nó thành \"cục chặn giấy\" nặng gần hai ký. Bên trong có micro-actuators, cảm biến quét thần kinh tầm xa và lõi xung phân rã vượt công nghệ Institute năm 2077 hàng chục năm.",
+      "tdoll_note": "Không có chính chủ (dị vật công nghệ Cyberpunk Psycho-Pass) — KHÔNG CÓ trên tàu Elmo, niêm phong đưa về khoang lab dã chiến",
       "clear_stage": true
     },
     {
@@ -1541,179 +1397,55 @@
       "chapter": "w6",
       "speaker": "cheeta",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
-      "action": "Lắc lắc khẩu súng đang tắt ngóm trên tay, phồng má bực bội",
-      "text": "Hả?! Đẹp lồng lộn có cả đèn LED phát sáng mà khóa chết cò không cho bắn vì không bắt được Wi-Fi của cái 'Hệ thống Sibyl' nào đó sao?!",
+      "action": "bóp cò mãi không nhúc nhích, đèn LED xanh chuyển đỏ nhấp nháy, phồng má",
+      "text": "Đẹp lồng lộn có đèn LED mà khóa cò vì không bắt được Wi-Fi của cái 'Hệ thống Sibyl' nào đó?! Chẳng khác cục chặn giấy cao cấp nặng gần hai ký!",
       "sfx": "record_cut"
     },
     {
       "type": "dialogue",
       "chapter": "w6",
-      "speaker": "cheeta",
+      "speaker": "lainie",
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "",
-      "text": "Thế này chẳng khác nào một cục chặn giấy cao cấp nặng gần hai ký à?!"
+      "action": "gõ lệnh kiểm tra tần số chip trong báng",
+      "text": "Không phải đồ bỏ đâu! Mã hóa sinh trắc và cảm biến quét thần kinh tầm xa phức tạp lắm. Giải mã được thì tác chiến điện tử tàu Elmo sẽ nhảy vọt."
     },
     {
       "type": "dialogue",
       "chapter": "w6",
-      "speaker": "lainie",
+      "speaker": "persica",
       "expr": "happy",
       "slot": "right",
+      "motion": "nod",
+      "action": "nhấp ngụm cà phê đen đặc, mắt sáng quắc",
+      "text": "Chuẩn xác. Cơ cấu micro-actuators với lõi xung phân rã bỏ xa đồ chơi laser của Institute cả một kỷ nguyên. Niêm phong ngay, cho tôi vài tuần là biết."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "cheeta",
+      "expr": "happy",
+      "slot": "left",
       "motion": "bounce",
-      "action": "Gõ nhanh vài dòng lệnh kiểm tra tần số phát sóng ngắn từ chip bên trong khẩu Dominator, ánh mắt sáng lên vẻ hào hứng của chuyên gia tác chiến điện tử",
-      "text": "Không phải đồ bỏ đâu Cheeta! Hệ thống mã hóa sinh trắc học và giao thức liên kết mạng của nó cực kỳ phức tạp—lại thêm bộ cảm biến quét trạng thái thần kinh tầm xa không tiếp xúc nữa."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w6",
-      "speaker": "lainie",
-      "expr": "happy",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "Nếu giải mã được nguyên lý truyền dẫn này, khả năng tác chiến điện tử của tàu Elmo sẽ tiến nhảy vọt đấy!"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w6",
-      "speaker": "persica",
-      "expr": "neutral",
-      "slot": "left",
-      "motion": "nod",
-      "action": "Nhấp ngụm cà phê đen đặc, đôi mắt thâm quầng tỏa ra ánh nhìn của nhà khoa học vừa vớ được kho báu để đời",
-      "text": "Chuẩn xác, Lainie. Hệ cơ cấu biến hình micro-actuators với lõi phát xung phân rã vật chất bên trong thứ này bỏ xa mấy món đồ chơi laser của Institute ngoài kia cả một kỷ nguyên."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w6",
-      "speaker": "persica",
-      "expr": "neutral",
-      "slot": "left",
-      "motion": "nod",
-      "action": "",
-      "text": "Niêm phong lại ngay—hôm nay nó là cục chặn giấy, nhưng cho tôi vài tuần trong phòng lab thì chưa biết chuyện gì sẽ xảy ra đâu."
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "Ngay lúc Mayling Shen vừa hoàn tất cập nhật 6 mục hồ sơ lên hệ thống, một âm mưu khoa học \"nguy hiểm cấp độ cao\" đã âm thầm diễn ra ngay phía cuối bàn xưởng.",
-      "stage": [
-        {
-          "speaker": "mayling",
-          "expr": "smile",
-          "slot": "left"
-        }
-      ],
-      "bg": "armory_main",
+      "action": "cắm cáp vào khe sạc sau báng, cười nhăn nhở, chĩa mũi súng về phía Chỉ huy",
+      "text": "Không có Sibyl thì thiên tài Cheeta tự dựng máy chủ Sibyl mini! Để em đo thử Hệ số Tội phạm của Người Chăm Sóc hôm nay nha~",
+      "bg": "elmo_lab",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:lunar_phase"
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "Không cam tâm nhìn một món đồ chơi phát sáng cực ngầu bị mang đi cất tủ làm cục chặn giấy,"
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "Cheeta (MP7) lén lút rút phắt sợi dây cáp câu điện đa năng từ chiếc máy tính bảng chuyên dụng của mình, cắm thẳng một đầu vào khe sạc ẩn phía sau đuôi báng khẩu Dominator Mk2.",
-      "stage": [
-        {
-          "speaker": "cheeta",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "Cô nàng gõ lạch cạch vài dòng code chắp vá rồi cười nhăn nhở đầy tự tin:"
+      "bgm_cmd": "switch:lunar_phase",
+      "clear_stage": true
     },
     {
       "type": "dialogue",
       "chapter": "outro",
-      "speaker": "cheeta",
+      "speaker": "lainie",
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "",
-      "text": "Hắc hắc! Không có Hệ thống Sibyl thì thiên tài Cheeta tự giả lập một cái máy chủ Sibyl mini trên máy tính bảng để bẻ khóa cò luôn cho nhanh!!"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "outro",
-      "speaker": "cheeta",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "nod",
-      "action": "",
-      "text": "Nào, để em xoay qua đo thử xem Hệ số Tội phạm của Người Chăm Sóc hôm nay cao tới mức nào nha~"
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "Dứt lời, Cheeta hí hửng nhấc khẩu Dominator chĩa thẳng mũi súng sang phía Chỉ huy rồi bấm nút kích hoạt—",
-      "stage": [
-        {
-          "speaker": "cheeta",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "Không có màn biến hình hầm hố hay giọng đọc phán xét nào xảy ra cả. Dải đèn LED trên thân Dominator Mk2 chỉ nháy đỏ gắt lên đúng một tiếng BÍP!",
-      "sfx": "electric_zap",
-      "screen_shake": true,
-      "flash": "subtle"
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "cộc lốc, màn hình máy tính bảng của Cheeta lập tức nhảy tràn dòng chữ đỏ báo lỗi xung đột nguồn điện rồi một làn khói mỏng khét lẹt bất ngờ bốc lên từ khe sạc sau báng súng!",
-      "stage": [
-        {
-          "speaker": "cheeta",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "\"Á—khói kìa!!\" — Trước khi bo mạch bên trong kịp biến thành món nướng,"
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "Lainie (UMP40) đã lao vút tới giật phắt sợi dây cáp câu điện ra trong tích tắc, nhẹ nhàng thổi tắt tia tĩnh điện còn vương ở đầu giắc cắm.",
-      "stage": [
-        {
-          "speaker": "lainie",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "Đứng khoanh tay ngay bên cạnh chứng kiến trọn vẹn màn nghịch dại, Tololo (AK-Alfa) khẽ thở dài một hơi rồi buông đúng một câu lạnh tanh như băng:",
-      "stage": [
-        {
-          "speaker": "tololo",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
+      "action": "lao tới giật phắt dây cáp, thổi tắt tia tĩnh điện ở đầu giắc",
+      "text": "Á—khói kìa!!"
     },
     {
       "type": "dialogue",
@@ -1722,52 +1454,48 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "",
-      "text": "Cậu vừa suýt biến một kỳ quan công nghệ dị giới thành đống than vụn rồi đấy, Cheeta."
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "Chẳng buồn tốn lời mắng thêm cô nàng đang vội vàng giấu máy tính bảng ra sau lưng, Tiến sĩ Persica bình thản nhấp cạn ngụm cà phê đen đặc cuối cùng trong cốc.",
-      "stage": [
-        {
-          "speaker": "persica",
-          "expr": "neutral",
-          "slot": "left"
-        }
-      ]
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "Bà đích thân nâng khẩu Dominator Mk2 đặt ngay ngắn vào bên trong chiếc hộp chống tĩnh điện có khóa sinh trắc học riêng của 16Lab—"
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "đặt song song cạnh khẩu Seburo CX—rồi bấm chốt khóa kêu TÁCH! nặng nề."
-    },
-    {
-      "type": "narration",
-      "chapter": "outro",
-      "text": "Ôm chặt chiếc hộp niêm phong trước ngực quay bước đi thẳng về hướng khoang nghiên cứu, vị tiến sĩ tóc hồng chỉ ngoái đầu bỏ lại đúng một lời dặn sắc lạnh cho Mayling Shen:",
-      "stage": [
-        {
-          "speaker": "mayling",
-          "expr": "smile",
-          "slot": "left"
-        }
-      ]
+      "action": "khoanh tay, thở dài, giọng lạnh như băng",
+      "text": "Cậu vừa suýt biến một kỳ quan công nghệ dị giới thành đống than vụn đấy, Cheeta."
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "persica",
-      "expr": "serious",
+      "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "",
-      "text": "Cấm tuyệt đối con nhóc tóc xanh kia lại gần tủ thí nghiệm của tôi trong bán kính năm mét — thứ này để tôi với Lainie tự mổ xẻ!"
+      "action": "khóa Dominator cạnh Seburo CX trong hộp chống tĩnh điện, ôm hộp quay đi",
+      "text": "Cấm con nhóc tóc hồng kia lại gần tủ thí nghiệm trong bán kính năm mét! Thứ này để tôi với Lainie tự mổ xẻ."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "soppo",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "nép sau cột kệ, thì thầm với Lainie",
+      "text": "Chị Lainie ơi, cho em xin cái mạch đèn LED xanh với cảm biến dư trong tủ chị nhé? Em đang gom đồ cho giải đua."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "lainie",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "shake",
+      "action": "liếc quanh, nhét túi linh kiện vào tay Soppo",
+      "text": "Chỉ cái này thôi, đừng để Cheeta thấy. Cô bé mà biết là gắn vào máy chủ Sibyl mini mất."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "soppo",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "ôm túi mạch đèn chạy biến",
+      "text": "Giải Đua Dinergate, em tới đây!"
     }
   ],
   "summary_table": {
@@ -1784,68 +1512,62 @@
       {
         "stt": "1",
         "weapon": "Type 99 Arisaka",
-        "full_name": "Type 99 Arisaka",
         "image": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Japanese_Type_99_carbine.jpg",
-        "mod": "Kyūkyū-shiki tan-shōjū — Nhật Bản, 1939",
-        "feature": "Thiết kế năm 1939 nhằm khắc phục hạn chế về sức dừng mục tiêu của đạn 6.5mm trên khẩu Type 38 cũ…",
-        "personnel": "Nguyên mẫu thực tế: Arisaka Type 99 (Đế quốc Nhật Bản, 1939) → Chính chủ GF",
-        "on_elmo": "Có",
-        "jump_step": 14
+        "mod": "Elmo Armory (Nhật Bản, 1939)",
+        "feature": "Súng trường 7.7×58mm, hộp đạn 5 viên, khóa nòng Mauser cải tiến cực bền",
+        "personnel": "Không có T-Doll chính thức; liên hệ Type 100 ➔ Sakura, Type 4; M1 Garand, Makiatto",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 7
       },
       {
         "stt": "2",
         "weapon": "Nambu Type 14 Pistol",
-        "full_name": "Nambu Type 14 Pistol",
         "image": "https://upload.wikimedia.org/wikipedia/commons/5/58/Nambu_pistol-IMG_6531-white.jpg",
-        "mod": "Jūyon-nen-shiki Kenjū — Nhật Bản, 1925",
-        "feature": "Màn đặt sát cạnh Luger P08 (từ buổi trước) — Giải oan 2 hiểu lầm lớn nhất lịch sử:",
-        "personnel": "Nguyên mẫu thực tế: Nambu Type 14 (Đế quốc Nhật Bản, 1925) → Chính chủ GFL1",
-        "on_elmo": "Có",
-        "jump_step": 20
+        "mod": "Elmo Armory (Nhật Bản, 1925)",
+        "feature": "Súng ngắn 8×22mm, khóa chèn rơi, băng 8 viên, vành cò phình to",
+        "personnel": "Không có T-Doll đích danh; cùng xưởng Type 11 / Sakura, tiền thân Minebea; Makiatto, Balthilde, M1 Garand",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 12
       },
       {
         "stt": "3",
         "weapon": "Shogo Minebea PM-9",
-        "full_name": "Shogo Minebea PM-9",
         "image": "https://upload.wikimedia.org/wikipedia/commons/e/ea/9mmMP_Airsoft_Gun_20101202-01.jpeg",
-        "mod": "9mm Kikan-kenjū — Nhật Bản, 1999",
-        "feature": "Vừa bật nắp hộp nhìn thấy khối tiểu liên thép dập vuông vức đen nhám có tay cầm dọc phía trước…",
-        "personnel": "PM-9",
-        "on_elmo": "Có",
-        "jump_step": 28
+        "mod": "Elmo Armory (Nhật Bản, 1999)",
+        "feature": "Tiểu liên 9×19mm theo giấy phép Mini Uzi, băng 25 viên, không báng, ~1.100 phát/phút",
+        "personnel": "PM-9 (GFL1; GFL2 chưa ra mắt), Alva, Cheeta, Mayling Shen",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 19
       },
       {
         "stt": "4",
         "weapon": "JAPANESE HOWA RIFLE",
-        "full_name": "JAPANESE HOWA RIFLE",
         "image": "https://upload.wikimedia.org/wikipedia/commons/a/a8/JGSDF_Type_89_Assault_Rifle_20100418-01.jpg",
-        "mod": "Howa Type 89 / Hachikyū-shiki Shōjū — Nhật Bản, 1989",
-        "feature": "Đúng như từng nhắc trong tập kiểm kê khẩu ArmaLite AR-180 (CWAR180) trước đây…",
-        "personnel": "Howa Type 89",
-        "on_elmo": "Có",
-        "jump_step": 35
+        "mod": "Elmo Armory (Nhật Bản, 1989)",
+        "feature": "Súng trường 5.56×45mm, họ AR-18, điểm xạ 3 viên cơ học, bù giật ~60%",
+        "personnel": "Howa Type 89 (GFL1; GFL2 chưa ra mắt), Klukai, Centaureissi",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 24
       },
       {
         "stt": "5",
         "weapon": "Seburo CX exploder",
-        "full_name": "Seburo CX exploder",
         "image": "https://static.wikia.nocookie.net/appleseed/images/8/8a/Seburo_CX.jpg/revision/latest",
-        "mod": "Vũ trụ Shirow Masamune: Appleseed / Ghost in the Shell",
-        "feature": "Khoảnh khắc \"à há\" từ ký ức Griffin & Phân tích cơ khí Seburo CX:",
-        "personnel": "Vũ trụ gốc: Thương hiệu vũ khí hư cấu Seburo của tác giả Shirow Masamune (A",
-        "on_elmo": "Có",
-        "jump_step": 47
+        "mod": "Ghost in the Shell (Shirow Masamune)",
+        "feature": "Bullpup .45 ACP, băng 20/40 viên, hoán cải 10mm, trọn bộ phụ kiện đặc vụ",
+        "personnel": "Không có chính chủ; Persica, Lainie, Tololo",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 31
       },
       {
         "stt": "6",
         "weapon": "Dominator Mk2",
-        "full_name": "Dominator Mk2",
         "image": "https://static.wikia.nocookie.net/psychopass/images/a/a9/0101-15.png/revision/latest",
-        "mod": "Psycho-Pass — Súng Phán Xét Sinh Trắc Học | \"Cục Chặn Giấy Công Nghệ Cao\"",
-        "feature": "Màn tấu hài \"Cục chặn giấy năm 2287\":",
-        "personnel": "Vũ trụ gốc: Vũ khí chấp pháp sinh trắc học từ vũ trụ Cyberpunk Psycho-Pass ",
-        "on_elmo": "Có",
-        "jump_step": 54
+        "mod": "Psycho-Pass",
+        "feature": "Súng chấp pháp sinh trắc học nối Sibyl, 3 chế độ biến hình; hiện khóa cò",
+        "personnel": "Không có chính chủ; Cheeta, Lainie, Persica, Tololo",
+        "on_elmo": "Khí tài: Có (niêm phong khoang lab dã chiến) · Chính chủ: Không có",
+        "jump_step": 36
       }
     ]
   }

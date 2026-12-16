@@ -1082,9 +1082,15 @@
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/negev_daily01.mp3",
       "sprites": {
+        "idle": "assets/vn_sprites/negev/Whole.webp",
         "neutral": "assets/vn_sprites/negev/Whole.webp",
-        "serious": "assets/vn_sprites/negev/D.webp",
-        "damaged": "assets/vn_sprites/negev/D.webp"
+        "serious": "assets/vn_sprites/negev/Whole.webp",
+        "happy": "assets/vn_sprites/negev/Whole.webp",
+        "angry": "assets/vn_sprites/negev/Whole.webp",
+        "smug": "assets/vn_sprites/negev/Whole.webp",
+        "shock": "assets/vn_sprites/negev/Whole.webp",
+        "sad": "assets/vn_sprites/negev/Whole.webp",
+        "shy": "assets/vn_sprites/negev/Whole.webp"
       },
       "sprite_files": {
         "Whole.webp": {
@@ -1098,18 +1104,6 @@
           "height": 820,
           "face_y_pct": 35.0,
           "size_kb": 145.9
-        },
-        "D.webp": {
-          "file": "assets/vn_sprites/negev/D.webp",
-          "nuance": "damaged",
-          "raw_expression": "Negev_D",
-          "suggested_tag": "serious",
-          "source": "gfl1_iop_wiki",
-          "model_id": "doll_negev",
-          "width": 706,
-          "height": 820,
-          "face_y_pct": 35.0,
-          "size_kb": 156.1
         }
       }
     },
