@@ -2089,6 +2089,7 @@
   'use strict';
 
   const MELEE_EPISODES = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'];
+  const GUNFACT_S4_EPISODES = ['ep31', 'ep32', 'ep33', 'ep34', 'ep35', 'ep36'];
   const GUNFACT_S56_EPISODES = ['ep37', 'ep38', 'ep39', 'ep40', 'ep41', 'ep42', 'ep43', 'ep44'];
 
   const DEFAULT_SFX = {
@@ -3063,6 +3064,20 @@
       meleeRow.appendChild(a);
     });
     els.tocEpBar.appendChild(meleeRow);
+
+    const gunS4Row = document.createElement('div');
+    gunS4Row.className = 'toc-ep-row';
+    gunS4Row.innerHTML = '<span class="toc-ep-label">Mùa 4</span>';
+    GUNFACT_S4_EPISODES.forEach(ep => {
+      const num = ep.replace(/^ep/i, '');
+      const a = document.createElement('a');
+      a.href = `vn_player.html?ep=${ep}`;
+      a.className = 'toc-ep-chip sm' + (EP_KEY === ep ? ' current' : '');
+      a.textContent = num;
+      a.title = `Mở Tập ${num}`;
+      gunS4Row.appendChild(a);
+    });
+    els.tocEpBar.appendChild(gunS4Row);
 
     const gunRow = document.createElement('div');
     gunRow.className = 'toc-ep-row';

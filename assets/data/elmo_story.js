@@ -577,7 +577,7 @@
     window.__elmoReaderCore = readerCore;
 
     // Bản đồ các tập thực sự đã có file assets/story/vn_<key>.json trên đĩa (được render_web.py đồng bộ tự động)
-    const VN_EPISODE_MAP = /*__VN_EPISODE_MAP__*/ {"ep_37":"ep37","ep_38":"ep38","ep_39":"ep39","ep_40":"ep40","ep_41":"ep41","ep_42":"ep42","ep_43":"ep43","ep_44":"ep44","ep_m1":"m1","ep_m2":"m2","ep_m3":"m3","ep_m4":"m4","ep_m5":"m5","ep_m6":"m6","ep_m7":"m7"} /*__VN_EPISODE_MAP_END__*/;
+    const VN_EPISODE_MAP = /*__VN_EPISODE_MAP__*/ {"ep_31":"ep31","ep_32":"ep32","ep_33":"ep33","ep_34":"ep34","ep_35":"ep35","ep_36":"ep36","ep_37":"ep37","ep_38":"ep38","ep_39":"ep39","ep_40":"ep40","ep_41":"ep41","ep_42":"ep42","ep_43":"ep43","ep_44":"ep44","ep_m1":"m1","ep_m2":"m2","ep_m3":"m3","ep_m4":"m4","ep_m5":"m5","ep_m6":"m6","ep_m7":"m7"} /*__VN_EPISODE_MAP_END__*/;
 
     function getVnKeyForEpisode(epId) {
         if (!epId) return "";
