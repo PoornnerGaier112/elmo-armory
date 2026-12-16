@@ -1266,13 +1266,18 @@
   /* TOC */
   .toc-ep-bar {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
+    flex-direction: column;
+    gap: 7px;
     padding: 10px 18px;
     border-bottom: 1px solid var(--border-faint);
     background: rgba(255, 255, 255, 0.018);
     flex-shrink: 0;
+  }
+  .toc-ep-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
   }
   .toc-ep-label {
     font-family: 'Chakra Petch', sans-serif;
@@ -1281,7 +1286,8 @@
     letter-spacing: 0.09em;
     text-transform: uppercase;
     color: #8b95a5;
-    margin-right: 4px;
+    min-width: 66px;
+    margin-right: 2px;
   }
   .toc-ep-chip {
     display: inline-flex;
@@ -1299,6 +1305,12 @@
     border: 1px solid var(--border-hairline);
     text-decoration: none;
     transition: all 0.15s ease;
+  }
+  .toc-ep-chip.sm {
+    min-width: 34px;
+    height: 23px;
+    padding: 0 8px;
+    font-size: 0.7rem;
   }
   .toc-ep-chip:hover {
     color: #ffffff;
@@ -1870,7 +1882,7 @@
           <h2 id="tocModalTitle">Mục lục — Phân cảnh &amp; Khí tài</h2>
           <button type="button" class="wc-ghost-btn" data-close-modal="modalToc">Đóng</button>
         </div>
-        <div class="toc-ep-bar" id="tocEpBar" aria-label="Chuyển nhanh tập Melee Fact"></div>
+        <div class="toc-ep-bar" id="tocEpBar" aria-label="Chuyển nhanh tập"></div>
         <div class="vn-modal-body" id="tocList"></div>
       </div>
     </div>
@@ -1975,6 +1987,7 @@
   'use strict';
 
   const MELEE_EPISODES = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'];
+  const GUNFACT_S56_EPISODES = ['ep37', 'ep38', 'ep39', 'ep40', 'ep41', 'ep42', 'ep43', 'ep44'];
 
   const DEFAULT_SFX = {
     awkward_cricket: 'assets/sfx/vn/awkward_cricket.mp3',
@@ -1986,9 +1999,15 @@
     door_kick: 'assets/sfx/vn/door_kick.mp3',
     electric_zap: 'assets/sfx/vn/electric_zap.mp3',
     glare_chill: 'assets/sfx/vn/glare_chill.mp3',
+    gun_rack: 'assets/sfx/vn/gun_rack.mp3',
+    laser_charge: 'assets/sfx/vn/laser_charge.mp3',
+    mag_insert: 'assets/sfx/vn/mag_insert.mp3',
     metal_clang_heavy: 'assets/sfx/vn/metal_clang_heavy.mp3',
     pneumatic_hiss: 'assets/sfx/vn/pneumatic_hiss.mp3',
     record_cut: 'assets/sfx/vn/record_cut.mp3',
+    revolver_spin: 'assets/sfx/vn/revolver_spin.mp3',
+    safety_click: 'assets/sfx/vn/safety_click.mp3',
+    shell_drop: 'assets/sfx/vn/shell_drop.mp3',
     shock_boom: 'assets/sfx/vn/shock_boom.mp3',
     shotgun_rack: 'assets/sfx/vn/shotgun_rack.mp3',
     sweat_drop: 'assets/sfx/vn/sweat_drop.mp3',
@@ -2864,15 +2883,34 @@
 
   function populateTocEpBar() {
     if (!els.tocEpBar) return;
-    els.tocEpBar.innerHTML = '<span class="toc-ep-label">Tập nhanh</span>';
+    els.tocEpBar.innerHTML = '';
+
+    const meleeRow = document.createElement('div');
+    meleeRow.className = 'toc-ep-row';
+    meleeRow.innerHTML = '<span class="toc-ep-label">Tập nhanh</span>';
     MELEE_EPISODES.forEach(ep => {
       const a = document.createElement('a');
       a.href = `vn_player.html?ep=${ep}`;
       a.className = 'toc-ep-chip' + (EP_KEY === ep ? ' current' : '');
       a.textContent = ep.toUpperCase();
       a.title = `Mở Tập ${ep.toUpperCase()}`;
-      els.tocEpBar.appendChild(a);
+      meleeRow.appendChild(a);
     });
+    els.tocEpBar.appendChild(meleeRow);
+
+    const gunRow = document.createElement('div');
+    gunRow.className = 'toc-ep-row';
+    gunRow.innerHTML = '<span class="toc-ep-label">Mùa 5–6</span>';
+    GUNFACT_S56_EPISODES.forEach(ep => {
+      const num = ep.replace(/^ep/i, '');
+      const a = document.createElement('a');
+      a.href = `vn_player.html?ep=${ep}`;
+      a.className = 'toc-ep-chip sm' + (EP_KEY === ep ? ' current' : '');
+      a.textContent = num;
+      a.title = `Mở Tập ${num}`;
+      gunRow.appendChild(a);
+    });
+    els.tocEpBar.appendChild(gunRow);
   }
 
   function populateToc() {
