@@ -1493,7 +1493,7 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "shy",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
       "action": "đẩy chiếc xe chở ba kiện gỗ bọc chống ẩm sạch tinh tươm lăn lọc cọc qua cửa, thở hổn hển",
@@ -1523,9 +1523,9 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "right",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "gật đầu lia lịa",
       "text": "Dạ, cả ba kiện thu hồi từ khe nứt lần này đều đóng dấu đó! Em nghĩ tốt nhất nên giao tận tay Chỉ huy và chị Springfield lúc quán đóng cửa, tránh tai mắt bên ngoài."
     },
@@ -1681,9 +1681,9 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "vepley",
-      "expr": "sad",
+      "expr": "neutral",
       "slot": "right",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "chống nạnh đầy khí thế đàn chị",
       "text": "Khóc cũng được! Khóc xong thì ăn một miếng, ăn xong thì tập nhảy bù! Đó mới là kỷ luật thép của idol!!"
     },
@@ -1701,18 +1701,17 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "koleda",
-      "expr": "smug",
+      "expr": "happy",
       "slot": "right",
       "motion": "bounce",
       "action": "tựa lưng ghế nhắm híp mắt bật cười đầy thích thú",
-      "text": "Fufu~ Ruột pít-tông hành trình dài đúng chất nhà AK, khoác thêm vỏ ngoài gọn gàng kiểu Mỹ. Thảo nào cô bé K2 hồi trước xả đạn hăng tới mức nóng ran cả ốp lót tay!",
-      "sfx": "pneumatic_hiss"
+      "text": "Fufu~ Ruột pít-tông hành trình dài đúng chất nhà AK, khoác thêm vỏ ngoài gọn gàng kiểu Mỹ. Thảo nào cô bé K2 hồi trước xả đạn hăng tới mức nóng ran cả ốp lót tay!"
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "asteria",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
       "action": "liếc sang Koleda bằng ánh mắt sắc lạnh",
@@ -1774,11 +1773,14 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "cheeta",
-      "expr": "neutral",
+      "expr": "angry",
       "slot": "left",
       "motion": "nod",
       "action": "lườm Leva cháy mắt",
-      "text": "Súng phụ phá giáp?! Chị Leva rốt cuộc đang đứng về phía nào đấy?!"
+      "text": "Súng phụ phá giáp?! Chị Leva rốt cuộc đang đứng về phía nào đấy?!",
+      "sfx": "glare_chill",
+      "fx": "deadpan",
+      "bgm_cmd": "cut"
     },
     {
       "type": "dialogue",
@@ -1788,13 +1790,14 @@
       "slot": "right",
       "motion": "nod",
       "action": "chống cằm ngồi cạnh quầy, cười khúc khích đầy ranh mãnh",
-      "text": "Chưa tới hai ngày mà thiên tài Cheeta nhà mình xù lông hai lần liên tiếp rồi kìa~♡ Zako~ dễ bị chọc ghê~"
+      "text": "Chưa tới hai ngày mà thiên tài Cheeta nhà mình xù lông hai lần liên tiếp rồi kìa~♡ Zako~ dễ bị chọc ghê~",
+      "bgm_cmd": "resume"
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "cheeta",
-      "expr": "shy",
+      "expr": "sad",
       "slot": "left",
       "motion": "shake",
       "action": "đỏ mặt ôm đầu gắt lên",
@@ -1861,8 +1864,7 @@
       "slot": "right",
       "motion": "bounce",
       "action": "vừa nhai nốt miếng bánh ngọt vừa mắt sáng rực chộp ngay khẩu Benelli khoe đồng hương",
-      "text": "Ôi hàng Ý nhà Benelli nè mọi người ơi!! Có hai pít-tông tự xả khí thế này thì khỏi lo kẹt đạn nhẹ như hồi em bấm chuyển chế độ trên SPAS-12! Chị M590 ơi, ăn xong khay bánh này ra sân bắn so kè giữa bơm tay với bán tự động luôn đi ạ!",
-      "sfx": "pneumatic_hiss"
+      "text": "Ôi hàng Ý nhà Benelli nè mọi người ơi!! Có hai pít-tông tự xả khí thế này thì khỏi lo kẹt đạn nhẹ như hồi em bấm chuyển chế độ trên SPAS-12! Chị M590 ơi, ăn xong khay bánh này ra sân bắn so kè giữa bơm tay với bán tự động luôn đi ạ!"
     },
     {
       "type": "dialogue",
@@ -1892,8 +1894,7 @@
       "slot": "left",
       "motion": "nod",
       "action": "phe phẩy tay cười dịu dàng đầy khí chất chị đại",
-      "text": "Ara ara~ Hai bé shotgun cứ bình tĩnh uống trà thưởng bánh trước đã, kẻo chị Centaureissi cầm chổi đuổi cả hai ra ngoài sân bây giờ~",
-      "sfx": "shotgun_rack"
+      "text": "Ara ara~ Hai bé shotgun cứ bình tĩnh uống trà thưởng bánh trước đã, kẻo chị Centaureissi cầm chổi đuổi cả hai ra ngoài sân bây giờ~"
     },
     {
       "type": "dialogue",
@@ -1984,8 +1985,7 @@
       "slot": "right",
       "motion": "shake",
       "action": "vừa nghe tới cụm dây đạn mắt xích tự rã liền ôm đầu rên rỉ",
-      "text": "Một nghìn hai trăm phát mỗi phút… tức là một nghìn hai trăm mắt xích thép rơi xuống sàn mỗi phút… ai sẽ là người đi quét đây trời ơi…",
-      "sfx": "shell_drop"
+      "text": "Một nghìn hai trăm phát mỗi phút… tức là một nghìn hai trăm mắt xích thép rơi xuống sàn mỗi phút… ai sẽ là người đi quét đây trời ơi…"
     },
     {
       "type": "dialogue",
@@ -1995,10 +1995,7 @@
       "slot": "left",
       "motion": "nod",
       "action": "liếc sang Mayling một cái cảnh cáo sắc lẹm",
-      "text": "Cô Mayling. Mắt xích dính dầu mỡ tuyệt đối không được phép bày lên mặt sàn gỗ quán trà.",
-      "sfx": "shell_drop",
-      "fx": "deadpan",
-      "bgm_cmd": "cut"
+      "text": "Cô Mayling. Mắt xích dính dầu mỡ tuyệt đối không được phép bày lên mặt sàn gỗ quán trà."
     },
     {
       "type": "dialogue",
@@ -2008,8 +2005,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "giơ hai tay đầu hàng ngay tắp lự",
-      "text": "Dạ dạ em không dám!! Em chỉ than hộ cái sàn khoang dưới thôi ạ!",
-      "bgm_cmd": "resume"
+      "text": "Dạ dạ em không dám!! Em chỉ than hộ cái sàn khoang dưới thôi ạ!"
     },
     {
       "type": "dialogue",
@@ -2058,7 +2054,7 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "centaureissi",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "right",
       "motion": "nod",
       "action": "đang bưng khay trà bỗng khựng bước, nhẹ nhàng đặt khay xuống quầy rồi nâng khẩu G36C lên bằng cả hai tay; ngón tay bọc găng trắng khẽ chạm vào chiếc móc khóa capybara nhỏ xíu",
@@ -2130,9 +2126,9 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "lenna",
-      "expr": "serious",
+      "expr": "happy",
       "slot": "left",
-      "motion": "shake",
+      "motion": "bounce",
       "action": "vỗ tay hớn hở, ướm thử kích thước gọn lỏn khi gập báng",
       "text": "Nhỏ gọn thế này, giấu dưới gầm bàn quán trà làm đồ tự vệ cũng gọn ơ luôn! Em xí một khẩu nhé chị 45!"
     },
@@ -2150,7 +2146,7 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "lenna",
-      "expr": "neutral",
+      "expr": "shock",
       "slot": "left",
       "motion": "recoil",
       "action": "giật mình rụt phắt tay lại",
@@ -2229,7 +2225,8 @@
       "motion": "bounce",
       "action": "gập cuốn sổ kiểm kê lại, nhìn xuống mặt sàn gỗ quán trà sạch bóng rồi ôm ngực thở phào sung sướng",
       "text": "Cuối cùng cũng có một buổi khui hàng thơm mùi bánh ngọt mà không có sợi mắt xích thép nào văng đầy sàn… Chỉ huy ơi, hay từ mai cho em chuyển hẳn văn phòng kiểm kê lên Café Zucchero luôn đi ạ!!",
-      "sfx": "shell_drop"
+      "sfx": "book_slam",
+      "screen_shake": true
     }
   ],
   "summary_table": {

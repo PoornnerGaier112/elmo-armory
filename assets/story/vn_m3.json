@@ -4,7 +4,7 @@
   "series": "Elmo Melee Fact",
   "short_tag": "M3 // CƯA MÁY, GẬY & NUKA-BREAKER",
   "title": "Elmo Melee Fact — Tập M3: Đại Kiếm Cánh Quạt, Cưa Máy & Cổ Vật Đất Hoang",
-  "subtitle": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Ngoại Truyện Binh Khí Lạnh — Director's Cut (8 món cận chiến, chờ cấp mã #ID)",
+  "subtitle": "",
   "prev_ep": {
     "key": "m2",
     "label": "Tập M2"
@@ -33,6 +33,31 @@
       "label": "Boong Sau Tàu Elmo",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
+    },
+    "zucchero_cafe": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
+    "sanctuary_hills": {
+      "label": "Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/sanctuary_hills.webp",
+      "position": "50% 46%"
+    },
+    "vault111_outside": {
+      "label": "Sườn Đồi Vault 111",
+      "path": "assets/bg/vn/vault111_outside.webp",
+      "position": "50% 48%"
+    },
+    "firing_range": {
+      "label": "Bãi Bắn Ngoài Trời — Mạn Elmo",
+      "path": "assets/bg/vn/firing_range.webp",
+      "position": "50% 45%"
+    },
+    "elmo_lab": {
+      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "path": "assets/bg/vn/elmo_lab.webp",
+      "position": "50% 50%"
     }
   },
   "sfx": {
@@ -54,7 +79,13 @@
     "shock_boom": "assets/sfx/vn/shock_boom.mp3",
     "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
     "table_slap": "assets/sfx/vn/table_slap.mp3",
-    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3"
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
+    "safety_click": "assets/sfx/vn/safety_click.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3"
   },
   "bgm": {
     "cafe_springfield": {
@@ -453,42 +484,47 @@
     {
       "id": "w1",
       "label": "01 · Vertiblade",
-      "step_index": 7
+      "step_index": 6
     },
     {
       "id": "w2",
       "label": "02 · Ripper (Fallout 3 / New Vegas Classic",
-      "step_index": 12
+      "step_index": 11
     },
     {
       "id": "w3",
       "label": "03 · Chainsaw",
-      "step_index": 16
+      "step_index": 15
     },
     {
       "id": "w4",
       "label": "04 · Baseball Bat",
-      "step_index": 23
+      "step_index": 22
     },
     {
       "id": "w5",
       "label": "05 · 9 Iron",
-      "step_index": 27
+      "step_index": 26
     },
     {
       "id": "w6",
       "label": "06 · Kitchen Knife",
-      "step_index": 30
+      "step_index": 29
     },
     {
       "id": "w7",
       "label": "07 · Cattleprod",
-      "step_index": 34
+      "step_index": 33
     },
     {
       "id": "w8",
       "label": "08 · Nuka",
-      "step_index": 41
+      "step_index": 40
+    },
+    {
+      "id": "outro",
+      "label": "Kết màn & Bảng Tổng Hợp M3",
+      "step_index": 44
     }
   ],
   "steps": [
@@ -500,16 +536,8 @@
       "bgm_cmd": "switch:cafe_springfield",
       "tag": "ELMO MELEE FACT · TẬP M3",
       "title": "Elmo Melee Fact — Tập M3: Đại Kiếm Cánh Quạt, Cưa Máy & Cổ Vật Đất Hoang",
-      "text": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Ngoại Truyện Binh Khí Lạnh — Director's Cut (8 món cận chiến, chờ cấp mã #ID)",
-      "clear_stage": true
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
       "text": "(Một lá cánh quạt rotor dài hơn hai mét vừa bị khiêng thẳng vào khoang, đập xuống sàn thép làm cả dãy kệ dụng cụ lẫn cốc trà trên bàn rung bần bật.)",
-      "sfx": "metal_clang_heavy",
-      "screen_shake": true
+      "clear_stage": true
     },
     {
       "type": "dialogue",
@@ -529,7 +557,9 @@
       "slot": "right",
       "motion": "nod",
       "action": "một tay nhấc bổng lá cánh quạt lên vai, gõ nhẹ vào mép thép ngân vang",
-      "text": "Tôi nhặt về. Hợp kim hàng không. Đập vỡ được giáp T-60."
+      "text": "Tôi nhặt về. Hợp kim hàng không. Đập vỡ được giáp T-60.",
+      "sfx": "metal_clang_heavy",
+      "screen_shake": true
     },
     {
       "type": "dialogue",
@@ -539,9 +569,7 @@
       "slot": "left",
       "motion": "bounce",
       "action": "vác thùng đồ nghề bước theo sau, cười toe vỗ thân cánh quạt kêu boong boong",
-      "text": "Bẻ cánh, quấn đai thép làm chuôi, mài sắc một mép là xong cây đại đao. Bình tĩnh đi cô bé, nó có tự chạy đâu mà sợ!",
-      "sfx": "metal_clang_heavy",
-      "screen_shake": true
+      "text": "Bẻ cánh, quấn đai thép làm chuôi, mài sắc một mép là xong cây đại đao. Bình tĩnh đi cô bé, nó có tự chạy đâu mà sợ!"
     },
     {
       "type": "dialogue",
@@ -560,7 +588,7 @@
       "bg_zoom": 1.0,
       "tag": "CỤM 1 // HẠNG NẶNG CƠ KHÍ",
       "title": "CỤM 1: HẠNG NẶNG CƠ KHÍ — CÁNH QUẠT TRỰC THĂNG & BỘ ĐÔI CƯA MÁY",
-      "text": "Kiểm kê khí tài cận chiến tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true
     },
     {
@@ -590,12 +618,11 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "krolik",
-      "expr": "rage",
+      "expr": "shock",
       "slot": "left",
       "motion": "nod",
       "action": "đứng hình hai giây, bàn tay đặt trên chuôi Katana khựng lại rồi gào lên đầy bất bình",
-      "text": "Đó là cầm cánh quạt trần đi phang người chứ kiếm đạo cái nỗi gì?! Dài hơn hai mét thế kia thì kiếm sĩ nào lại vung cái thứ chong chóng đó hả?!",
-      "sfx": "sword_draw"
+      "text": "Đó là cầm cánh quạt trần đi phang người chứ kiếm đạo cái nỗi gì?! Dài hơn hai mét thế kia thì kiếm sĩ nào lại vung cái thứ chong chóng đó hả?!"
     },
     {
       "type": "dialogue",
@@ -621,7 +648,7 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "exhausted",
       "slot": "right",
       "motion": "nod",
       "action": "vội ghi chú vào sổ, giọng yếu xìu",
@@ -654,9 +681,9 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "soppo",
-      "expr": "crazy",
+      "expr": "excited",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "bật công tắc nghe tiếng cưa mini rít RÈ—RÈ chói tai, hai đuôi tóc vẫy vẫy đầy phấn khích",
       "text": "Nghe tiếng này đi Chỉ huy ơi!! Gọn tay hơn hẳn cái Auto Axe cồng kềnh hôm trước luôn — giấu bên hông lúc áp sát rút ra xẻ xác robot ngọt xớt luôn nè~"
     },
@@ -674,9 +701,9 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "soppo",
-      "expr": "crazy",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "cười hề hề bấm tắt công tắc",
       "text": "Biết rồi mà chị Leva, em sẽ đứng ngược chiều gió khi cưa!"
     },
@@ -707,7 +734,7 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "balthilde",
-      "expr": "angry",
+      "expr": "happy",
       "slot": "right",
       "motion": "shake",
       "action": "giật mạnh dây đề kéo cò ga, tiếng động cơ hai thì gầm vang cả khoang, cười ha hả",
@@ -727,9 +754,9 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "balthilde",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "right",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "tắt phụt động cơ cái rụp, khom lưng đặt cây cưa xuống sàn nhẹ nhàng như đặt trứng",
       "text": "…Ấy, tôi nói đùa cho vui thôi mà chị bếp trưởng! Sàn thép sạch bóng, có xước tẹo nào đâu!"
     },
@@ -743,7 +770,7 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "mayling",
-      "expr": "serious",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
       "action": "vừa ho vừa vẫy tay xua bụi",
@@ -756,7 +783,7 @@
       "bg_zoom": 1.0,
       "tag": "CỤM 2 // ĐỒ DÂN DỤNG HÓA BINH KHÍ",
       "title": "CỤM 2: ĐỒ DÂN DỤNG HÓA BINH KHÍ — THỂ THAO, PHÒNG BẾP & CHÍCH ĐIỆN",
-      "text": "Kiểm kê khí tài cận chiến tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true
     },
     {
@@ -787,7 +814,7 @@
       "speaker": "vepley",
       "expr": "neutral",
       "slot": "right",
-      "motion": "recoil",
+      "motion": "nod",
       "action": "đón lấy cây gậy gỗ, đứng tấn chuẩn cầu thủ rồi vung một cú đánh gió đầy khí thế",
       "text": "Vút!! Home run~! Thấy tư thế chuẩn sân vận động của Vepley chưa nè Chỉ huy?!"
     },
@@ -799,14 +826,13 @@
       "slot": "left",
       "motion": "bounce",
       "action": "ngồi vắt vẻo trên nắp thùng gỗ, ôm bụng cười khanh khách đầy ranh mãnh",
-      "text": "Hihi~♡ Cơ mà ngoài Diamond City có lão bán gậy chém gió với cả thành phố rằng hồi xưa bóng chày là môn thể thao… hai đội dùng gậy đập vỡ đầu nhau đến chết đấy~ Vepley cẩn thận kẻo ghiền nha, Zako~",
-      "sfx": "sword_slash"
+      "text": "Hihi~♡ Cơ mà ngoài Diamond City có lão bán gậy chém gió với cả thành phố rằng hồi xưa bóng chày là môn thể thao… hai đội dùng gậy đập vỡ đầu nhau đến chết đấy~ Vepley cẩn thận kẻo ghiền nha, Zako~"
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "vepley",
-      "expr": "sad",
+      "expr": "neutral",
       "slot": "right",
       "motion": "recoil",
       "action": "ôm chặt cây gậy lùi lại nửa bước, mặt tái đi",
@@ -849,7 +875,7 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "springfield",
-      "expr": "wink",
+      "expr": "happy",
       "slot": "right",
       "motion": "bounce",
       "action": "bật cười dịu dàng, đặt tách trà xuống bàn",
@@ -881,7 +907,7 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "centaureissi",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
       "action": "nhấc con dao bếp lên nghiêng soi lưỡi thép dưới đèn bằng ánh mắt sắc lạnh của người làm bếp chuyên nghiệp",
@@ -985,7 +1011,7 @@
       "bg_zoom": 1.0,
       "tag": "CỤM 3 // ĐỘC BẢN BẢNG HIỆU HUYỀN THOẠI",
       "title": "CỤM 3: ĐỘC BẢN BẢNG HIỆU HUYỀN THOẠI",
-      "text": "Kiểm kê khí tài cận chiến tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true
     },
     {
@@ -1019,9 +1045,7 @@
       "slot": "right",
       "motion": "bounce",
       "action": "hai mắt lấp lánh như hai ngôi sao, chạy vọt lại sát vỗ tay reo lên",
-      "text": "Waaa đẹp quá đi mất!! Chỉ huy ơi cho Vepley trưng cây Nuka-Breaker này lên làm đèn sân khấu cho buổi diễn tối nay trên tàu Elmo đi! Vừa sáng đỏ-xanh rực rỡ vừa có hiệu ứng tia sét xanh, khán giả mê chết luôn!",
-      "sfx": "electric_zap",
-      "flash": "subtle"
+      "text": "Waaa đẹp quá đi mất!! Chỉ huy ơi cho Vepley trưng cây Nuka-Breaker này lên làm đèn sân khấu cho buổi diễn tối nay trên tàu Elmo đi! Vừa sáng đỏ-xanh rực rỡ vừa có hiệu ứng tia sét xanh, khán giả mê chết luôn!"
     },
     {
       "type": "dialogue",
@@ -1037,24 +1061,78 @@
       "type": "dialogue",
       "chapter": "w8",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "scared",
       "slot": "right",
       "motion": "nod",
       "action": "vội vàng ôm chặt món đồ vào ngực, hốt hoảng cản cả hai người",
-      "text": "Hai chị nhẹ tay giùm em thôi!! Đấy là ống thủy tinh neon có điện áp cao đấy — lỡ vung tay đập vỡ ống thủy tinh là vừa giật điện vừa hết cứu luôn đó!",
-      "sfx": "electric_zap",
-      "flash": "subtle"
+      "text": "Hai chị nhẹ tay giùm em thôi!! Đấy là ống thủy tinh neon có điện áp cao đấy — lỡ vung tay đập vỡ ống thủy tinh là vừa giật điện vừa hết cứu luôn đó!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "đóng cuốn sổ kiểm kê đánh bộp một tiếng, thở phào nhẹ nhõm",
+      "text": "Chốt sổ tám món cận chiến đợt này — và lệnh cứng luôn là không món máy nổ hay gậy điện nào được phép bén mảng ra nhà ăn đâu nhé!",
+      "sfx": "book_slam",
+      "screen_shake": true,
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.0,
+      "bgm_cmd": "switch:vn_calm",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "centaureissi",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "chống cán chổi lau sàn, gật đầu cực kỳ hài lòng",
+      "text": "Đúng thế. Dao thì vào bếp, cưa máy ra boong, còn cây biển hiệu neon của tiểu thư Vepley thì phải lau sạch bụi rồi treo cố định, cấm vung đập lung tung."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "krolik",
+      "expr": "sad",
+      "slot": "right",
+      "motion": "nod",
+      "action": "khoanh tay nhìn từ lá cánh quạt trực thăng sang cưa máy rồi tới bảng hiệu nước ngọt, thở dài bất lực",
+      "text": "Hết cánh quạt tới biển hiệu nước ngọt… Thế giới này rốt cuộc còn coi trọng phẩm giá của kiếm đạo nữa không vậy trời?!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "colphne",
+      "expr": "smug",
+      "slot": "left",
+      "motion": "nod",
+      "action": "xoay xoay cây gậy chích điện hai chấu trên tay, nháy mắt đầy ranh mãnh",
+      "text": "Mấy thùng cổ vật cận chiến còn lại để lát nữa uống trà xong khui tiếp nha~♡ Giờ ai muốn được chích thử điện áp 'nhắc nhở' trước thì giơ tay đi, Zako~"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "voymastina",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "vác thanh Vertiblade hai mét lướt ngang qua góc trụ thép chịu lực, không buồn quay đầu lại",
+      "text": "Tôi chọn cánh quạt."
     }
   ],
   "summary_table": {
-    "title": "BẢNG TỔNG HỢP KIỂM KÊ CẬN CHIẾN (ELMO MELEE FACT — TẬP M3)",
+    "title": "BẢNG TỔNG HỢP KIỂM KÊ KHÍ TÀI (ELMO MELEE FACT — TẬP M3)",
     "columns": [
       "STT",
-      "Binh khí",
+      "Khí tài",
       "Nguồn / Mod",
       "Chủng loại / Tính năng",
       "Nhân sự liên quan",
-      "Có mặt trên Elmo?"
+      "Trên Elmo?"
     ],
     "rows": [
       {
@@ -1065,7 +1143,7 @@
         "feature": "Đại kiếm cánh quạt Vertibird (hợp kim hàng không, >2m)",
         "personnel": "Voymastina; Krolik; Mayling",
         "on_elmo": "Có",
-        "jump_step": 7
+        "jump_step": 6
       },
       {
         "stt": "2",
@@ -1075,7 +1153,7 @@
         "feature": "Dao găm cưa xích chạy pin (bản vuông cổ điển FO3/FNV)",
         "personnel": "Soppo; Leva",
         "on_elmo": "Có",
-        "jump_step": 12
+        "jump_step": 11
       },
       {
         "stt": "3",
@@ -1085,7 +1163,7 @@
         "feature": "Cưa máy xăng 2 thì (gầm rú, xẻ xuyên giáp dày)",
         "personnel": "Balthilde; Centaureissi",
         "on_elmo": "Có",
-        "jump_step": 16
+        "jump_step": 15
       },
       {
         "stt": "4",
@@ -1095,7 +1173,7 @@
         "feature": "Gậy bóng chày gỗ sồi cổ điển (độ đinh / dây thép gai)",
         "personnel": "Vepley; Colphne",
         "on_elmo": "Có",
-        "jump_step": 23
+        "jump_step": 22
       },
       {
         "stt": "5",
@@ -1105,7 +1183,7 @@
         "feature": "Gậy golf sắt số 9 (gợi Driver Nephi / BioShock)",
         "personnel": "Leva; Springfield",
         "on_elmo": "Có",
-        "jump_step": 27
+        "jump_step": 26
       },
       {
         "stt": "6",
@@ -1115,7 +1193,7 @@
         "feature": "Dao làm bếp thép không gỉ (chém nhanh, hợp chỗ hẹp)",
         "personnel": "Centaureissi; Springfield",
         "on_elmo": "Có",
-        "jump_step": 30
+        "jump_step": 29
       },
       {
         "stt": "7",
@@ -1125,7 +1203,7 @@
         "feature": "Gậy chích điện 2 chấu (giật thần kinh & nhiễu robot)",
         "personnel": "Cheeta; Colphne",
         "on_elmo": "Có",
-        "jump_step": 34
+        "jump_step": 33
       },
       {
         "stt": "8",
@@ -1135,7 +1213,7 @@
         "feature": "Biển hiệu Neon Nuka-Cola gắn ống sắt (phóng sét xanh)",
         "personnel": "Vepley; Balthilde; Mayling",
         "on_elmo": "Có",
-        "jump_step": 41
+        "jump_step": 40
       }
     ]
   }

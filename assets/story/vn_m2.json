@@ -4,7 +4,7 @@
   "series": "Elmo Melee Fact",
   "short_tag": "M2 // RÌU, DAO & ĐỒ NGHỀ SINH TỒN",
   "title": "Elmo Melee Fact — Tập M2: Dao Săn Biên Giới & Xưởng Rèn Đồng Nát Đất Hoang",
-  "subtitle": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Ngoại Truyện Binh Khí Lạnh — Director's Cut (7 món cận chiến, chờ cấp mã #ID)",
+  "subtitle": "",
   "prev_ep": {
     "key": "m1",
     "label": "Tập M1"
@@ -33,6 +33,31 @@
       "label": "Boong Sau Tàu Elmo",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
+    },
+    "zucchero_cafe": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
+    "sanctuary_hills": {
+      "label": "Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/sanctuary_hills.webp",
+      "position": "50% 46%"
+    },
+    "vault111_outside": {
+      "label": "Sườn Đồi Vault 111",
+      "path": "assets/bg/vn/vault111_outside.webp",
+      "position": "50% 48%"
+    },
+    "firing_range": {
+      "label": "Bãi Bắn Ngoài Trời — Mạn Elmo",
+      "path": "assets/bg/vn/firing_range.webp",
+      "position": "50% 45%"
+    },
+    "elmo_lab": {
+      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "path": "assets/bg/vn/elmo_lab.webp",
+      "position": "50% 50%"
     }
   },
   "sfx": {
@@ -54,7 +79,13 @@
     "shock_boom": "assets/sfx/vn/shock_boom.mp3",
     "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
     "table_slap": "assets/sfx/vn/table_slap.mp3",
-    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3"
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
+    "safety_click": "assets/sfx/vn/safety_click.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3"
   },
   "bgm": {
     "gfl1_base": {
@@ -500,6 +531,11 @@
       "id": "w7",
       "label": "07 · The Rebar Axe",
       "step_index": 40
+    },
+    {
+      "id": "outro",
+      "label": "Kết màn & Bảng Tổng Hợp M2",
+      "step_index": 45
     }
   ],
   "steps": [
@@ -511,16 +547,16 @@
       "bgm_cmd": "switch:gfl1_base",
       "tag": "ELMO MELEE FACT · TẬP M2",
       "title": "Elmo Melee Fact — Tập M2: Dao Săn Biên Giới & Xưởng Rèn Đồng Nát Đất Hoang",
-      "text": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Ngoại Truyện Binh Khí Lạnh — Director's Cut (7 món cận chiến, chờ cấp mã #ID)",
+      "text": "",
       "clear_stage": true
     },
     {
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "sad",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "vỗ hai tay lên nắp thùng gỗ, thở ra một hơi dài nhẹ nhõm",
       "text": "Xong sáu món hồi nãy, còn đúng bảy kiện cận chiến cuối! Chị Balthilde yên tâm, lần này em không khóc đâu — toàn đồ sinh tồn với hàng rèn xưởng sắt thôi, mà mấy chị như Faye hay Ullrid thì vẫn chưa có mặt trên tàu, còn chị Phaetusa với Sweeper thì vẫn đang đi tuần ngoài trạm nhé!"
     },
@@ -548,7 +584,7 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "voymastina",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "right",
       "motion": "nod",
       "action": "đứng dựa khung cửa khoanh tay, ánh mắt sắc lạnh quét vào bàn",
@@ -561,7 +597,7 @@
       "bg_zoom": 1.0,
       "tag": "CỤM 1 // DAO SĂN BIÊN GIỚI, RÌU CỨU HỎA & T",
       "title": "CỤM 1: DAO SĂN BIÊN GIỚI, RÌU CỨU HỎA & TOMAHAWK CHIẾN THUẬT",
-      "text": "Kiểm kê khí tài cận chiến tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true
     },
     {
@@ -602,7 +638,7 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "koleda",
-      "expr": "angry",
+      "expr": "smug",
       "slot": "left",
       "motion": "nod",
       "action": "nhắm híp mắt cười tủm tỉm, tựa nhẹ vai vào Voymastina",
@@ -612,7 +648,7 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "voymastina",
-      "expr": "serious",
+      "expr": "neutral",
       "slot": "right",
       "motion": "nod",
       "action": "liếc sang, gương mặt lạnh băng không đổi sắc",
@@ -748,7 +784,7 @@
       "speaker": "klukai",
       "expr": "neutral",
       "slot": "left",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "giơ cao cây Tomahawk lên quá tầm với của Soppo",
       "text": "Ném rìu không phải trò chơi nhảy cò cò. Muốn mượn thì đứng yên đã."
     },
@@ -780,7 +816,7 @@
       "bg_zoom": 1.0,
       "tag": "CỤM 2 // ĐỒ RÈN ĐỒNG NÁT ĐẤT HOANG",
       "title": "CỤM 2: ĐỒ RÈN ĐỒNG NÁT ĐẤT HOANG — BỘ TỨ RAIDER & CÔNG NHÂN",
-      "text": "Kiểm kê khí tài cận chiến tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true
     },
     {
@@ -889,7 +925,7 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "nagant",
-      "expr": "serious",
+      "expr": "neutral",
       "slot": "right",
       "motion": "nod",
       "action": "nheo mắt gật gù đầy phong thái sĩ quan lão luyện",
@@ -903,7 +939,8 @@
       "slot": "left",
       "motion": "bounce",
       "action": "mắt sáng rỡ quay sang Chỉ huy đề xuất",
-      "text": "Phát cho đội dân quân canh cổng Sanctuary Hills đi Chỉ huy! Gặp bọn say rượu gây rối cứ kẹp tay khống chế cho ngoan, khỏi cần nổ súng cho ồn ào!"
+      "text": "Phát cho đội dân quân canh cổng Sanctuary Hills đi Chỉ huy! Gặp bọn say rượu gây rối cứ kẹp tay khống chế cho ngoan, khỏi cần nổ súng cho ồn ào!",
+      "bg": "sanctuary_hills"
     },
     {
       "type": "dialogue",
@@ -918,7 +955,7 @@
     {
       "type": "weapon_card",
       "chapter": "w6",
-      "bg": "armory_ordnance",
+      "bg": "sanctuary_hills",
       "bg_zoom": 1.02,
       "weapon_key": "the_pickaxe",
       "index": 6,
@@ -942,7 +979,7 @@
       "speaker": "balthilde",
       "expr": "happy",
       "slot": "left",
-      "motion": "recoil",
+      "motion": "bounce",
       "action": "xoay cây cuốc chim trên tay, gõ cờ-lê vào đầu mũi thép nhọn hoắt đầy hào hứng",
       "text": "Dồn toàn bộ lực vào một mũi nhọn duy nhất kiểu War Pick Trung Cổ — bổ xuống mai cứng của lũ cua Mirelurk ngoài bờ biển là xuyên ngọt xớt! Vật lý thực dụng đấy, em hiểu chưa Mayling?"
     },
@@ -979,7 +1016,7 @@
     {
       "type": "weapon_card",
       "chapter": "w7",
-      "bg": "armory_ordnance",
+      "bg": "sanctuary_hills",
       "bg_zoom": 1.04,
       "weapon_key": "rebar_axe",
       "index": 7,
@@ -1003,7 +1040,7 @@
       "type": "dialogue",
       "chapter": "w7",
       "speaker": "peritya",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
       "action": "tò mò nhấc cây rìu lên, giữ được đúng hai giây rồi đặt phịch xuống sàn kêu RẦM, ngáp dài",
@@ -1038,17 +1075,61 @@
       "motion": "nod",
       "action": "liếc xuống mặt sàn, rồi quay sang nhìn Mayling tỉnh bơ",
       "text": "Sàn kêu là việc của sàn."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "mayling",
+      "expr": "angry",
+      "slot": "left",
+      "motion": "nod",
+      "action": "chống nạnh nhìn giá súng rồi quay sang nhìn trọn bộ 13 món binh khí lạnh của cả buổi hôm nay đang nằm la liệt trên bàn",
+      "text": "Quyết định rồi Chỉ huy! Em sẽ đóng riêng một giá trưng bày 'Binh Khí Lạnh' thật to đặt đối diện với giá súng bên kia cho cân xứng khoang khí tài — ai cần gì thì cứ ra lấy!",
+      "bg": "sanctuary_hills",
+      "bg_zoom": 1.0,
+      "bgm_cmd": "switch:gfl1_dorm",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "krolik",
+      "expr": "smug",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "khoanh tay hất cằm, hai tai thỏ dựng đứng đầy nguyên tắc",
+      "text": "Thanh Katana lõi nhiệt của tôi phải đặt chính giữa, ngang tầm mắt. Không bàn cãi — và cấm tuyệt đối xếp mấy cục sắt rèn từ nhíp xe với ống nước kia nằm chung một tầng với kiếm đạo!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "voymastina",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "gài gọn con dao Bowie ngang thắt lưng rồi vác cây Rebar Axe lên vai, đứng chắn trước khung giá",
+      "text": "Cây này đặt gần cửa. Dễ lấy. Lúc cần là rút ra dùng ngay."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "balthilde",
+      "expr": "smug",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "ngáp một cái, vác cây cuốc chim lên vai cười khà khà",
+      "text": "Thôi khỏi cãi nhau, để chị tự hàn cho cái giá thép hai tầng: tầng trên bày kiếm đẹp của cô thỏ, tầng dưới bày đồ rèn đồng nát của dân cơ khí. Ai không hài lòng thì tự đóng lấy!"
     }
   ],
   "summary_table": {
-    "title": "BẢNG TỔNG HỢP KIỂM KÊ CẬN CHIẾN (ELMO MELEE FACT — TẬP M2)",
+    "title": "BẢNG TỔNG HỢP KIỂM KÊ KHÍ TÀI (ELMO MELEE FACT — TẬP M2)",
     "columns": [
       "STT",
-      "Binh khí",
+      "Khí tài",
       "Nguồn / Mod",
       "Chủng loại / Tính năng",
       "Nhân sự liên quan",
-      "Có mặt trên Elmo?"
+      "Trên Elmo?"
     ],
     "rows": [
       {

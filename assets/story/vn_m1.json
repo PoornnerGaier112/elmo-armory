@@ -4,7 +4,7 @@
   "series": "Elmo Melee Fact",
   "short_tag": "M1 // KIẾM CYBER & BÁCH BINH CỔ ĐIỂN",
   "title": "Elmo Melee Fact — Tập M1: Thép Kỵ Sĩ, Lưỡi Kiếm Tương Lai & Cưa Máy The Pitt",
-  "subtitle": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Ngoại Truyện Binh Khí Lạnh — Director's Cut (6 món cận chiến, chờ cấp mã #ID)",
+  "subtitle": "",
   "prev_ep": null,
   "next_ep": {
     "key": "m2",
@@ -30,6 +30,31 @@
       "label": "Boong Sau Tàu Elmo",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
+    },
+    "zucchero_cafe": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
+    "sanctuary_hills": {
+      "label": "Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/sanctuary_hills.webp",
+      "position": "50% 46%"
+    },
+    "vault111_outside": {
+      "label": "Sườn Đồi Vault 111",
+      "path": "assets/bg/vn/vault111_outside.webp",
+      "position": "50% 48%"
+    },
+    "firing_range": {
+      "label": "Bãi Bắn Ngoài Trời — Mạn Elmo",
+      "path": "assets/bg/vn/firing_range.webp",
+      "position": "50% 45%"
+    },
+    "elmo_lab": {
+      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "path": "assets/bg/vn/elmo_lab.webp",
+      "position": "50% 50%"
     }
   },
   "sfx": {
@@ -51,7 +76,13 @@
     "shock_boom": "assets/sfx/vn/shock_boom.mp3",
     "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
     "table_slap": "assets/sfx/vn/table_slap.mp3",
-    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3"
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
+    "safety_click": "assets/sfx/vn/safety_click.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3"
   },
   "bgm": {
     "zucchero": {
@@ -479,6 +510,11 @@
       "id": "w6",
       "label": "06 · Capital Wasteland Auto Axe",
       "step_index": 42
+    },
+    {
+      "id": "outro",
+      "label": "Kết màn & Bảng Tổng Hợp M1",
+      "step_index": 48
     }
   ],
   "steps": [
@@ -490,7 +526,7 @@
       "bgm_cmd": "switch:zucchero",
       "tag": "ELMO MELEE FACT · TẬP M1",
       "title": "Elmo Melee Fact — Tập M1: Thép Kỵ Sĩ, Lưỡi Kiếm Tương Lai & Cưa Máy The Pitt",
-      "text": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Ngoại Truyện Binh Khí Lạnh — Director's Cut (6 món cận chiến, chờ cấp mã #ID)",
+      "text": "",
       "clear_stage": true
     },
     {
@@ -509,13 +545,11 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "shy",
       "slot": "right",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "vừa bẻ khóa thùng thép vừa cười khổ giơ tay đầu hàng",
-      "text": "Chị Krolik bình tĩnh đã, chị đạp cửa thêm phát nữa là em tính tiền sửa bản lề vào lương chị đấy! Em thề danh dự hôm nay cất sạch 100% súng ống — sáu món binh khí hôm nay toàn thép lạnh, lưỡi năng lượng với răng cưa hạng nặng. Khui hòm đầu tiên đúng gu chị trước nha!",
-      "sfx": "door_kick",
-      "screen_shake": true
+      "text": "Chị Krolik bình tĩnh đã, chị đạp cửa thêm phát nữa là em tính tiền sửa bản lề vào lương chị đấy! Em thề danh dự hôm nay cất sạch 100% súng ống — sáu món binh khí hôm nay toàn thép lạnh, lưỡi năng lượng với răng cưa hạng nặng. Khui hòm đầu tiên đúng gu chị trước nha!"
     },
     {
       "type": "dialogue",
@@ -534,7 +568,7 @@
       "bg_zoom": 1.0,
       "tag": "CỤM 1 // LƯỠI KIẾM CÔNG NGHỆ CAO",
       "title": "CỤM 1: LƯỠI KIẾM CÔNG NGHỆ CAO — TỪ NIGHT CITY TỚI BROTHERHOOD OF STEEL",
-      "text": "Kiểm kê khí tài cận chiến tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true
     },
     {
@@ -566,7 +600,8 @@
       "slot": "left",
       "motion": "bounce",
       "action": "rút phắt bản lõi Nhiệt năng đỏ rực khỏi vỏ, vung một đường gió rít kêu VÙ cực ngọt, mắt sáng như sao",
-      "text": "Vù! Cân bằng quá! Độ cong sori chuẩn xác, trọng tâm dồn sát đốc kiếm — nhẹ tay hơn hẳn mấy thanh kiếm sắt hàn cẩu thả nặng chuôi ngoài đất hoang! Có mạch gia nhiệt thế này chém giáp Raider cứ như cắt bơ!"
+      "text": "Vù! Cân bằng quá! Độ cong sori chuẩn xác, trọng tâm dồn sát đốc kiếm — nhẹ tay hơn hẳn mấy thanh kiếm sắt hàn cẩu thả nặng chuôi ngoài đất hoang! Có mạch gia nhiệt thế này chém giáp Raider cứ như cắt bơ!",
+      "sfx": "sword_slash"
     },
     {
       "type": "dialogue",
@@ -679,7 +714,7 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "voymastina",
-      "expr": "serious",
+      "expr": "neutral",
       "slot": "right",
       "motion": "nod",
       "action": "đặt thanh kiếm ngay ngắn xuống đệm mút, giọng đều đều lạnh băng",
@@ -689,7 +724,7 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "krolik",
-      "expr": "neutral",
+      "expr": "disdain",
       "slot": "left",
       "motion": "nod",
       "action": "lấy lại bình tĩnh, hừm mũi quay mặt đi",
@@ -703,7 +738,8 @@
       "slot": "right",
       "motion": "nod",
       "action": "kéo thùng gỗ sồi thứ hai ra, những lưỡi thép cổ va vào nhau kêu lách cách",
-      "text": "Hết đồ đèn neon công nghệ rồi, giờ tới di sản thép rèn thế kỷ trước! Chị Lee-Enfield với chị Springfield lại gần xem đi ạ!"
+      "text": "Hết đồ đèn neon công nghệ rồi, giờ tới di sản thép rèn thế kỷ trước! Chị Lee-Enfield với chị Springfield lại gần xem đi ạ!",
+      "sfx": "crate_latch_open"
     },
     {
       "type": "dialogue",
@@ -722,7 +758,7 @@
       "bg_zoom": 1.0,
       "tag": "CỤM 2 // DI SẢN KIẾM KHÁCH CỔ ĐIỂN",
       "title": "CỤM 2: DI SẢN KIẾM KHÁCH CỔ ĐIỂN — CAO NGUYÊN SCOTLAND & KỴ BINH MỸ",
-      "text": "Kiểm kê khí tài cận chiến tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true
     },
     {
@@ -774,7 +810,8 @@
       "slot": "left",
       "motion": "nod",
       "action": "chìa tay nhận lấy thanh kiếm rồi nghiêng vai vung thử một đường chém ngang đầy uy lực — VÚT!! — luồng gió rít mạnh thổi tung tóc mái của cả phòng bạt ngược ra sau",
-      "text": "Đưa đây. Phạm vi quét rộng. Thanh chắn khóa vũ khí rất tốt."
+      "text": "Đưa đây. Phạm vi quét rộng. Thanh chắn khóa vũ khí rất tốt.",
+      "sfx": "sword_slash"
     },
     {
       "type": "dialogue",
@@ -821,7 +858,7 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "springfield",
-      "expr": "wink",
+      "expr": "smug",
       "slot": "right",
       "motion": "nod",
       "action": "nâng thanh kiếm cong sáng bóng lên, đứng thẳng đầy phong thái quý phái",
@@ -881,13 +918,11 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "mayling",
-      "expr": "angry",
+      "expr": "neutral",
       "slot": "right",
       "motion": "shake",
       "action": "kéo kiện hàng cuối cùng ra giữa sàn, bên trong vọng ra tiếng máy ngầm lẫn mùi dầu ô tô hắc nồng",
-      "text": "Hai món chốt sổ: một món im lặng tuyệt đối, một món hung hăng đinh tai! Chị Leva lên trước đi, món im lặng vừa thấy chị rút ra xoay vèo vèo rồi kìa!",
-      "sfx": "book_slam",
-      "screen_shake": true
+      "text": "Hai món chốt sổ: một món im lặng tuyệt đối, một món hung hăng đinh tai! Chị Leva lên trước đi, món im lặng vừa thấy chị rút ra xoay vèo vèo rồi kìa!"
     },
     {
       "type": "narration",
@@ -896,7 +931,7 @@
       "bg_zoom": 1.0,
       "tag": "CỤM 3 // NGHỆ THUẬT ÁM SÁT & CỖ MÁY XAY THỊ",
       "title": "CỤM 3: NGHỆ THUẬT ÁM SÁT & CỖ MÁY XAY THỊT THE PITT",
-      "text": "Kiểm kê khí tài cận chiến tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true
     },
     {
@@ -927,16 +962,15 @@
       "slot": "left",
       "motion": "nod",
       "action": "kẹp con dao giữa mấy ngón tay cơ khí, tung một đường xoay liên hoàn mượt như lụa rồi khóa cứng lưỡi thép sát chóp mũi",
-      "text": "Cạch—xoẹt—tách. Nhỏ gọn, giấu trong tay áo không ai biết, mở ra là hai cán kẹp chết sống dao cứng như dao lưỡi cố định. Thế nào, ông chủ?",
-      "sfx": "sword_slash"
+      "text": "Cạch—xoẹt—tách. Nhỏ gọn, giấu trong tay áo không ai biết, mở ra là hai cán kẹp chết sống dao cứng như dao lưỡi cố định. Thế nào, ông chủ?"
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "colphne",
-      "expr": "smug",
+      "expr": "excited",
       "slot": "right",
-      "motion": "recoil",
+      "motion": "bounce",
       "action": "mắt sáng rực vồ ngay lấy con dao trên tay Leva, vừa cười tít mắt vung tay múa thử trước mặt Chỉ huy thì cán thép trơn tuột khỏi tay rơi thẳng xuống sát mũi chân",
       "text": "Ồ ô đỉnh quá~♡ Cho em múa thử trêu ông chú Chỉ huy một phen coi~ Zako~ Chỉ huy chắc sợ run—Á Á Á TRƠN QUÁ!!"
     },
@@ -946,7 +980,7 @@
       "speaker": "welrod",
       "expr": "neutral",
       "slot": "left",
-      "motion": "recoil",
+      "motion": "nod",
       "action": "nhanh như cắt vươn tay đỡ gọn con dao giữa không trung chỉ cách mũi giày Colphne hai phân, thong thả gấp gọn hai cán lại bằng ánh mắt nghiêm nghị",
       "text": "Phù… Dao gập Balisong là binh khí ám sát tầm siêu gần, không phải đạo cụ làm xiếc tạp kỹ đâu cô Colphne. Muốn xoay mượt không tự cắt trúng chân mình thì phải tập bằng dao lưỡi cùn trước đã."
     },
@@ -954,9 +988,9 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "colphne",
-      "expr": "happy",
+      "expr": "uneasy",
       "slot": "right",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "lè lưỡi ôm cánh tay Chỉ huy trốn sau lưng cười trừ",
       "text": "Hihi~ suýt thôi mà chị Welrod~♡ Tại cái cán thép bóng quá chứ bộ!"
     },
@@ -1020,7 +1054,7 @@
       "speaker": "mayling",
       "expr": "exhausted",
       "slot": "right",
-      "motion": "recoil",
+      "motion": "nod",
       "action": "bịt chặt hai tai la lớn át tiếng động cơ",
       "text": "Tắt máy đi hai chị ơi!! Lưỡi cưa răng cưa quay thế này rung cả khoang xưởng, em sợ nó xé thủng luôn cả sàn thép bây giờ!!"
     },
@@ -1038,22 +1072,106 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "soppo",
-      "expr": "crazy",
+      "expr": "neutral",
       "slot": "right",
       "motion": "recoil",
       "action": "vội vàng bấm tắt công tắc động cơ đánh CẠCH im phăng phắc, ngoan ngoãn ôm máy rụt rè",
       "text": "Dạ… em tắt liền đây chị Centaureissi ơi! Em chỉ cưa robot thôi, không cưa sàn đâu… hôm nay!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "krolik",
+      "expr": "smug",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "ôm thanh Katana lõi nhiệt cài ngang hông, hất cằm đầy kiêu hãnh",
+      "text": "Hừm! Xem hết sáu món từ cổ chí kim rồi, tôi vẫn khẳng định thanh Katana lõi nhiệt của tôi là đỉnh nhất cái khoang này!",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.0,
+      "bgm_cmd": "switch:your_story",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "koleda",
+      "expr": "smug",
+      "slot": "right",
+      "motion": "nod",
+      "action": "chống cằm, nhắm híp mắt cười tủm tỉm khịa nhẹ",
+      "text": "Nhất á? Cô vừa đơ mặt không nói nên lời vì thấy Voymastina cầm cây bổ tạ Paladin bằng một tay xong đấy nha, quên nhanh thế?"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "voymastina",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "không ngẩng đầu, tay vẫn cẩn thận lau dầu lên lưỡi thanh Paladin Sword",
+      "text": "Không có gì để nói."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "colphne",
+      "expr": "smug",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "chèn vào giữa, nhảy tung tung chọc ghẹo",
+      "text": "Zako~ Krolik bị nói trúng tim đen giận rồi kìa~♡"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "krolik",
+      "expr": "shy",
+      "slot": "left",
+      "motion": "shake",
+      "action": "đỏ bừng mặt, hai tai dựng thẳng tắp thét lên",
+      "text": "Ai giận!! Tôi chỉ… đang tính ngày mai sẽ cầm thử cái thanh bổ tạ đó tỷ thí một hiệp xem sao thôi!!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "voymastina",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "liếc sang đúng một giây, khẽ gật đầu",
+      "text": "Cứ thử."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "centaureissi",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "đứng chắn khung cửa khoang khí tài với cây chổi lau sàn cầm ngang như trường thương, mỉm cười dịu dàng",
+      "text": "Ngày mai các tiểu thư muốn tỷ thí kiếm nặng hay cưa đĩa thì cứ tự nhiên — nhưng xin mời bước hẳn ra bãi đất trống cách thân tàu Elmo tối thiểu năm mươi mét nhé."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "mayling",
+      "expr": "exhausted",
+      "slot": "right",
+      "motion": "nod",
+      "action": "ngồi phịch xuống chiếc thùng gỗ rỗng, chống hai tay lên má thở dài thườn thượt",
+      "text": "Haiz… Cứ tưởng đổi gió sang kiểm kê binh khí lạnh khỏi lo vỏ đạn với mắt xích đầy sàn thì được nghỉ khỏe, ai dè chuyển sang lo bị chém bay cửa sổ với cưa thủng sàn tàu… Chỉ huy ơi, đợt sau làm ơn đừng vác thêm búa tạ phản lực về nữa nha!!"
     }
   ],
   "summary_table": {
-    "title": "BẢNG TỔNG HỢP KIỂM KÊ CẬN CHIẾN (ELMO MELEE FACT — TẬP M1)",
+    "title": "BẢNG TỔNG HỢP KIỂM KÊ KHÍ TÀI (ELMO MELEE FACT — TẬP M1)",
     "columns": [
       "STT",
-      "Binh khí",
+      "Khí tài",
       "Nguồn / Mod",
       "Chủng loại / Tính năng",
       "Nhân sự liên quan",
-      "Có mặt trên Elmo?"
+      "Trên Elmo?"
     ],
     "rows": [
       {

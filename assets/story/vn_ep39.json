@@ -1386,9 +1386,9 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "left",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "đạp tung nắp thùng đầu tiên, giơ cờ-lê lên như cầm cờ chiến thắng",
       "text": "Khui hàng! Tám kiện hàng tách chuẩn thành chín khẩu súng, và em thề hôm nay không khẩu nào xả mắt xích dây đạn đầy sàn đâu! À, báo nhanh sổ I.O.P cho Chỉ huy luôn: đợt này 0 trên 9 chính chủ đích danh đang đứng tại tàu — chỉ có F2000 và tiền bối M1911 đang vắng mặt thôi!",
       "sfx": "door_kick",
@@ -1599,7 +1599,7 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "nagant",
-      "expr": "happy",
+      "expr": "helpless",
       "slot": "right",
       "motion": "shake",
       "action": "xoay thử ổ đạn kêu lách cách cọt kẹt, lắc đầu thở dài đầy vẻ kiêu hãnh của bậc tiền bối",
@@ -1629,20 +1629,19 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "colphne",
-      "expr": "smug",
+      "expr": "sad",
       "slot": "left",
       "motion": "shake",
       "action": "ôm đầu, lè lưỡi cười khúc khích",
-      "text": "Á~ đau~ Zako~ xin lỗi cả tiền bối lẫn cái ổ xoay rỉ sét~♡",
-      "sfx": "revolver_spin"
+      "text": "Á~ đau~ Zako~ xin lỗi cả tiền bối lẫn cái ổ xoay rỉ sét~♡"
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "right",
-      "motion": "recoil",
+      "motion": "nod",
       "action": "kéo thùng sắt mới lên, thổi bụi để lộ ánh sáng xanh lờ mờ hắt ra từ khe tản nhiệt",
       "text": "Hết đồ cổ Thủ đô rồi, giờ tới đồ phát sáng Mojave. Đứng lùi lại chút nhé, thùng này nồng mùi pin Energy Cell đó!",
       "sfx": "crate_latch_open"
@@ -1701,7 +1700,7 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "vector",
-      "expr": "serious",
+      "expr": "neutral",
       "slot": "right",
       "motion": "nod",
       "action": "khoanh tay đứng bên cạnh, lạnh lùng đọc dòng thông số sát thương mà không ngẩng đầu",
@@ -1764,9 +1763,9 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "left",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "ôm chặt khẩu súng gỗ vào lòng, hai mắt rưng rưng hạnh phúc",
       "text": "Bảy phát liên tục mà không cần mang theo một viên đạn nào! Từ nay cấp cho dân làng Sanctuary Hills đi tuần khỏi tốn một xu ngân sách mua đạn luôn!!",
       "bg": "sanctuary_hills"
@@ -1785,9 +1784,9 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "left",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "ôm chặt khẩu súng hơn nữa",
       "text": "Không khủng thì sao, vô hạn đạn mới là chân lý! Chị tính giùm em xem tháng sau tiết kiệm được bao nhiêu nắp chai tiền đạn đi!"
     },
@@ -1832,9 +1831,7 @@
       "motion": "nod",
       "action": "đã chui nửa người vào thùng, tay lăm lăm ống đo xung điện",
       "text": "Bộ tụ sạc siêu tốc của MF Hyperbreeder Alpha! Tháo giới hạn bắn chậm mà còn tự sạc liên tục, thứ này vi phạm mấy định luật tôi biết đấy — mang thẳng về khoang lab dã chiến trên tàu để tôi đo tản nhiệt ngay!",
-      "bg": "elmo_lab",
-      "sfx": "laser_charge",
-      "flash": "subtle"
+      "bg": "elmo_lab"
     },
     {
       "type": "dialogue",
@@ -1860,7 +1857,7 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "mechty",
-      "expr": "serious",
+      "expr": "neutral",
       "slot": "right",
       "motion": "nod",
       "action": "mắt nhắm mắt mở thò đầu dậy từ sau nắp hòm, giọng lơ mơ rồi gục thẳng xuống ngủ tiếp",
@@ -1870,7 +1867,7 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "persica",
-      "expr": "neutral",
+      "expr": "sad",
       "slot": "left",
       "motion": "nod",
       "action": "ngẩng lên nhìn Mechty vừa ngủ gục, chớp mắt bất lực",
@@ -2066,9 +2063,9 @@
       "type": "dialogue",
       "chapter": "w9",
       "speaker": "jiangyu",
-      "expr": "shy",
+      "expr": "eager",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "nhận lấy súng, hào hứng thử đổi vai ngắm cả hai bên rồi gật gù tít mắt",
       "text": "Ồ đỉnh thật chị Makiatto ơi!! Súng Bullpup mà không hất vỏ nóng vào mặt khi đổi vai trái thế này mới gọi là hai tay bình đẳng chứ! Mà nhắc lại nhớ cô bé F2000 hay đỏ mặt ngồi viết thơ hồi ở Griffin ghê~"
     },
@@ -2096,7 +2093,7 @@
       "type": "dialogue",
       "chapter": "w9",
       "speaker": "klukai",
-      "expr": "neutral",
+      "expr": "helpless",
       "slot": "right",
       "motion": "nod",
       "action": "thở dài, buông xuôi",
@@ -2122,8 +2119,6 @@
       "action": "ôm chặt khẩu Classic Recharger Rifle vào ngực như báu vật quốc gia, mắt sáng rỡ nhìn Chỉ huy",
       "text": "Chỉ huy ký duyệt nhanh tờ lệnh cấp phát lô súng tự sạc này cho dân làng Sanctuary Hills đi ạ!! Từ tháng sau ngân sách mua đạn phòng thủ giảm xuống còn 0 nắp chai, em cuối cùng cũng được ngủ đủ tám tiếng một ngày rồi!!",
       "bg": "sanctuary_hills",
-      "sfx": "laser_charge",
-      "flash": "subtle",
       "bg_zoom": 1.0,
       "bgm_cmd": "switch:your_story",
       "clear_stage": true
@@ -2146,9 +2141,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "nhanh như cắt giữ rịt cổ tay Soppo lại, tay kia túm luôn cổ áo Cheeta đang lén ôm hộp MF Hyperbreeder Alpha chuồn ra cửa",
-      "text": "Đứng yên cả hai đứa! Một đứa đòi múa song súng trong phòng kho, một đứa định tuồn súng tự sạc ra bàn thí nghiệm làm nổ cầu dao — hai cô muốn tối nay ngồi viết bản kiểm điểm chung với Qiongjiu không hả?!",
-      "sfx": "laser_charge",
-      "flash": "subtle"
+      "text": "Đứng yên cả hai đứa! Một đứa đòi múa song súng trong phòng kho, một đứa định tuồn súng tự sạc ra bàn thí nghiệm làm nổ cầu dao — hai cô muốn tối nay ngồi viết bản kiểm điểm chung với Qiongjiu không hả?!"
     },
     {
       "type": "dialogue",
@@ -2198,10 +2191,7 @@
       "slot": "left",
       "motion": "nod",
       "action": "khựng tay lau súng đúng một nhịp, khẽ nói thật nhỏ",
-      "text": "…Giỏi.",
-      "sfx": "glare_chill",
-      "fx": "deadpan",
-      "bgm_cmd": "cut"
+      "text": "…Giỏi."
     },
     {
       "type": "dialogue",
@@ -2211,14 +2201,13 @@
       "slot": "right",
       "motion": "bounce",
       "action": "bật cười sáng rực cả khoang, nhảy cẫng lên mừng rỡ",
-      "text": "Hehe!! Chị Vector khen em rồi!! Chị Colphne thấy chưa, thấy chưa!!",
-      "bgm_cmd": "resume"
+      "text": "Hehe!! Chị Vector khen em rồi!! Chị Colphne thấy chưa, thấy chưa!!"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "colphne",
-      "expr": "smug",
+      "expr": "sad",
       "slot": "left",
       "motion": "nod",
       "action": "đưa tay che mặt, rên rỉ bất lực",

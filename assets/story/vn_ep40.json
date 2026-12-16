@@ -759,9 +759,9 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "left",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "đạp nắp thùng gỗ bật tung, giơ cao một khẩu súng thân polymer bo tròn bóng mịn như đồ chơi viễn tưởng",
       "text": "Rồi rồi rồi, quay lại với súng ống rồi đây ạ!! Sáu khẩu cơ khí độc lạ mới tinh chưa từng về kho, và điều đặc biệt nhất: cả sáu trên sáu khẩu đều có T-Doll chính chủ hẳn hoi — hôm nay không có súng mồ côi nha! Dù tiếc là chưa chị nào có mặt trên tàu Elmo cả!"
     },
@@ -836,7 +836,7 @@
       "motion": "nod",
       "action": "mở nắp thân súng, soi bộ khóa nòng xoay quen thuộc rồi mỉm cười hiền hậu",
       "text": "Quả đúng là lõi G36 chính hiệu. Pít-tông hành trình ngắn, khóa nòng xoay, y như ruột của tôi — chỉ khác lớp vỏ ngoài được thay áo mới. Tiểu thư XM8 hậu bối tóc vàng của tôi mà có mặt ở đây, chắc tàu Elmo sẽ rộn ràng hơn nhiều.",
-      "sfx": "pneumatic_hiss"
+      "sfx": "crate_latch_open"
     },
     {
       "type": "dialogue",
@@ -872,9 +872,9 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "left",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "nhăn mặt, loay hoay thử gắn thanh phụ kiện vào hàng lỗ bầu dục dọc thân súng",
       "text": "Mấy chị cãi xong chưa? Em thử gắn ray Picatinny vào hệ lỗ gá PCAP lạc quẻ này mà nó không khớp nổi! Cả kho phụ kiện ray của tàu Elmo thành đống sắt vụn trước mặt nó hết rồi!"
     },
@@ -892,7 +892,7 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "mayling",
-      "expr": "angry",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
       "action": "đập tay lên nắp thùng",
@@ -924,7 +924,7 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "makiatto",
-      "expr": "serious",
+      "expr": "neutral",
       "slot": "right",
       "motion": "nod",
       "action": "xoay khẩu súng trong tay, kéo thử chốt trượt báng 5 nấc kêu TÁCH—TÁCH rồi lạnh lùng đánh giá",
@@ -1010,8 +1010,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "khoanh tay kiêu hãnh, miễn cưỡng nhưng không giấu được ánh mắt chuyên gia",
-      "text": "HK416 cũng có pít-tông hành trình ngắn, đừng tưởng tôi chưa thấy. Nhưng thay nòng giữa .300 Blackout cận âm với 5.56mm nhanh thế này thì… tôi phải công nhận. Gập báng mang đi đột kích gọn thật.",
-      "sfx": "pneumatic_hiss"
+      "text": "HK416 cũng có pít-tông hành trình ngắn, đừng tưởng tôi chưa thấy. Nhưng thay nòng giữa .300 Blackout cận âm với 5.56mm nhanh thế này thì… tôi phải công nhận. Gập báng mang đi đột kích gọn thật."
     },
     {
       "type": "dialogue",
@@ -1027,7 +1026,7 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "klukai",
-      "expr": "neutral",
+      "expr": "smug",
       "slot": "right",
       "motion": "nod",
       "action": "hất cằm không quay đầu",
@@ -1067,9 +1066,9 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "right",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "đẩy thùng gỗ thứ hai ra giữa sàn, nắp vừa bật đã thấy viền kim loại tròn dẹt to chảng lấp ló",
       "text": "Đủ rồi mấy chị ơi, thùng tiếp theo nặng khiếp! Chị Mosin, chị Papasha lại đây xem có phải đồ nhà mấy chị không nè!"
     },
@@ -1129,12 +1128,11 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "papasha",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "right",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "ló đầu ra vỗ vỗ vào băng trống tròn của mình như khoe huy hiệu",
-      "text": "Chị Mosin đừng chỉ nhận mỗi chị lớn — nhà em cũng có trống tròn 71 viên đây này! Mà bà chị DP kia nhìn băng đạn úp ngang đúng như cái đĩa hát thật, chỉ thiếu mỗi cái kim thôi! Sau này chị ấy lên tàu nghe mọi người gọi biệt danh 'Lord Tachanka' chắc lại cười hiền khô đi pha trà cho cả phòng!",
-      "sfx": "mag_insert"
+      "text": "Chị Mosin đừng chỉ nhận mỗi chị lớn — nhà em cũng có trống tròn 71 viên đây này! Mà bà chị DP kia nhìn băng đạn úp ngang đúng như cái đĩa hát thật, chỉ thiếu mỗi cái kim thôi! Sau này chị ấy lên tàu nghe mọi người gọi biệt danh 'Lord Tachanka' chắc lại cười hiền khô đi pha trà cho cả phòng!"
     },
     {
       "type": "dialogue",
@@ -1263,9 +1261,9 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "left",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "cầm xà beng nín thở gạt chốt khóa nặng trịch",
       "text": "Em mở đây! Chị NTW-20 với chị Makiatto đứng sát lại nhé — còn Chỉ huy thì… chuẩn bị tinh thần đi ạ!",
       "sfx": "crate_latch_open"
@@ -1319,8 +1317,7 @@
       "slot": "left",
       "motion": "nod",
       "action": "khoanh tay cười nhạt, ánh mắt kiêu kỳ",
-      "text": "Bullpup Đức, nòng thả nổi, đạn .50 BMG, lên đạn tay. Cô đang mê khẩu nào vậy, NTW? Khẩu pháo của cô đâu có cái \"hốc dự phòng thông minh\" đó.",
-      "sfx": "gun_rack"
+      "text": "Bullpup Đức, nòng thả nổi, đạn .50 BMG, lên đạn tay. Cô đang mê khẩu nào vậy, NTW? Khẩu pháo của cô đâu có cái \"hốc dự phòng thông minh\" đó."
     },
     {
       "type": "dialogue",
@@ -1340,17 +1337,15 @@
       "slot": "left",
       "motion": "nod",
       "action": "ngẩng cao cằm",
-      "text": "Đủ lực mà không khéo thì chỉ là cái búa.",
-      "sfx": "metal_clang_heavy",
-      "screen_shake": true
+      "text": "Đủ lực mà không khéo thì chỉ là cái búa."
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "right",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "lật mảnh giấy hồ sơ dán trong nắp thùng, đọc to rành rọt",
       "text": "À, hồ sơ mới cập nhật ghi chủ nhân khẩu này nay mang mật danh là Loreley đó! Chị đại quyến rũ bậc nhất nhà Griffin, nghe nói giọng ngọt lịm tới mức Chỉ huy nghe một lần là đỏ bừng mặt luôn!"
     },
@@ -1358,25 +1353,21 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "springfield",
-      "expr": "wink",
+      "expr": "happy",
       "slot": "left",
       "motion": "nod",
       "action": "đặt tách trà xuống bàn đánh CẠCH rất nhẹ, trên môi vẫn giữ nguyên nụ cười dịu dàng nhưng một luồng khí lạnh buốt bất chợt lan quanh lưng Chỉ huy",
-      "text": "Ara ara~ Ra vậy. Một đối thủ quyến rũ bậc nhất cơ đấy. Chỉ huy này, ly trà hôm nay đột nhiên nguội nhanh quá, hay là tôi nhìn nhầm nhiệt độ của căn phòng nhỉ?",
-      "sfx": "glare_chill",
-      "fx": "deadpan",
-      "bgm_cmd": "cut"
+      "text": "Ara ara~ Ra vậy. Một đối thủ quyến rũ bậc nhất cơ đấy. Chỉ huy này, ly trà hôm nay đột nhiên nguội nhanh quá, hay là tôi nhìn nhầm nhiệt độ của căn phòng nhỉ?"
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "colphne",
-      "expr": "smug",
+      "expr": "happy",
       "slot": "right",
       "motion": "bounce",
       "action": "ôm bụng cười khanh khách, chọc thẳng ngón tay vào hông Chỉ huy",
-      "text": "Ôi~♡ Ông chú đổ mồ hôi hột rồi kìa~ Zako~ Zako~♡ Nhà mình sắp có chị đại thứ hai lên tranh sủng rồi chăng~",
-      "bgm_cmd": "resume"
+      "text": "Ôi~♡ Ông chú đổ mồ hôi hột rồi kìa~ Zako~ Zako~♡ Nhà mình sắp có chị đại thứ hai lên tranh sủng rồi chăng~"
     },
     {
       "type": "narration",
@@ -1393,8 +1384,6 @@
       "motion": "nod",
       "action": "gõ bút lên sổ kiểm kê, xoay đồng Caps giữa các ngón tay cơ khí",
       "text": "Chốt sổ nhé: sáu khẩu, sáu chủ nhân, và không chủ nhân nào đang có mặt trên tàu. Tức là chưa ai phải trả phí chỗ ở — mà bao giờ Px4 Storm với SIG MCX lên tàu thì cứ chuẩn bị mở sòng bài thu Caps đi là vừa~",
-      "sfx": "book_slam",
-      "screen_shake": true,
       "bg": "armory_ordnance",
       "bg_zoom": 1.0,
       "bgm_cmd": "switch:lunar_phase",
@@ -1438,22 +1427,18 @@
       "slot": "left",
       "motion": "nod",
       "action": "mỉm cười hiền hậu nâng lại tách trà ấm, ánh mắt dịu dàng nhưng đầy ẩn ý nhìn thẳng sang Chỉ huy",
-      "text": "Hôm nay kiểm kê vất vả rồi — Chỉ huy lại đây uống tách trà nóng với chị Springfield cho đỡ… toát mồ hôi lạnh nhé~",
-      "sfx": "glare_chill",
-      "fx": "deadpan",
-      "bgm_cmd": "cut"
+      "text": "Hôm nay kiểm kê vất vả rồi — Chỉ huy lại đây uống tách trà nóng với chị Springfield cho đỡ… toát mồ hôi lạnh nhé~"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "colphne",
-      "expr": "smug",
+      "expr": "excited",
       "slot": "right",
       "motion": "recoil",
       "action": "vỗ tay cười tít mắt lùi dần ra cửa khoang",
       "text": "Teehee~ Chúc ông chú Chỉ huy sống sót qua buổi tiệc trà an lành nha~ Em chuồn trước đây~ Zako~♡",
-      "bg": "zucchero_cafe",
-      "bgm_cmd": "resume"
+      "bg": "zucchero_cafe"
     }
   ],
   "summary_table": {

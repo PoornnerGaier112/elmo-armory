@@ -1310,9 +1310,9 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "left",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "gõ cây xà beng lên nắp chiếc thùng gỗ thông vừa đẩy vào khoang, nheo mắt đọc dòng dấu dập chìm trong luồng mùi dầu súng lạnh buốt",
       "text": "Đợt hàng mới về kho rồi mọi người ơi! Đủ sáu mẫu khí tài hiện đại luôn — khoan đã, trên nắp hòm đầu tiên có đóng dấu xưởng… Valmet với SAKO?!"
     },
@@ -1340,9 +1340,9 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "right",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "cạy bật nắp thùng gỗ khiến hơi lạnh phả lên thành làn sương mỏng quanh lớp rơm đệm",
       "text": "Mở rồi mở rồi ạ! Hai khẩu nằm kê ngay ngắn trong rơm, thép còn bóng loáng — ngửi cũng thấy mùi tuyết Bắc Cực luôn!",
       "sfx": "crate_latch_open"
@@ -1383,9 +1383,9 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "suomi",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "mắt long lanh, giơ tay chỉ từng chi tiết trên khẩu súng đầy tự hào",
       "text": "Thước ngắm lỗ trên nắp máy này, chốt lật chấm dạ quang bắn đêm này, rồi loa ba chấu cắt được cả dây thép gai nữa! Không chỉ chịu tuyết ngang ngửa khẩu KP/-31 của em, mà độ chụm đường đạn còn vượt xa đám AK đại trà nữa ạ!"
     },
@@ -1448,8 +1448,7 @@
       "slot": "left",
       "motion": "bounce",
       "action": "vỗ đùi cười ha hả, gạt thử van khóa khí phóng lựu rồi gập báng kêu CẠCH! một tiếng giòn tan",
-      "text": "Đồ cơ khí quê nhà làm tới đời 95 này đúng là hết nước chấm! Thép dày cộp, cần lên đạn vểnh thuận tay, ren gắn giảm thanh có sẵn — mỗi tội sản xuất có hai vạn khẩu nên giờ hiếm như vàng!",
-      "sfx": "gun_rack"
+      "text": "Đồ cơ khí quê nhà làm tới đời 95 này đúng là hết nước chấm! Thép dày cộp, cần lên đạn vểnh thuận tay, ren gắn giảm thanh có sẵn — mỗi tội sản xuất có hai vạn khẩu nên giờ hiếm như vàng!"
     },
     {
       "type": "dialogue",
@@ -1557,8 +1556,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "kéo thử tay gạt khóa nòng ở cả hai bên rồi gật đầu tán thưởng",
-      "text": "Tay kéo khóa nòng đứng yên, đối xứng hai bên. Rút bắn khẩn cấp không lo kẹt vào vạt áo. Đánh giá rất cao.",
-      "sfx": "gun_rack"
+      "text": "Tay kéo khóa nòng đứng yên, đối xứng hai bên. Rút bắn khẩn cấp không lo kẹt vào vạt áo. Đánh giá rất cao."
     },
     {
       "type": "dialogue",
@@ -1598,7 +1596,7 @@
       "speaker": "cheeta",
       "expr": "happy",
       "slot": "right",
-      "motion": "shake",
+      "motion": "bounce",
       "action": "dựng tóc gáy nhảy cẫng lên mặt bàn, que kẹo mút cực chua ngoe nguẩy trong miệng",
       "text": "NÀY NGƯỜI CHĂM SÓC!! ĐỨA NÀO DÁM CHÔM ĐẠN 4.6×30MM QUÝ TỘC CỦA THIÊN TÀI NÀY NHÉT VÀO CÁI KHUNG AR-15 ĐẠI TRÀ THẾ HẢ?! ĐÒI TIỀN BẢN QUYỀN NGAY LẬP TỨC!!"
     },
@@ -1608,7 +1606,7 @@
       "speaker": "asteria",
       "expr": "happy",
       "slot": "left",
-      "motion": "shake",
+      "motion": "nod",
       "action": "bình thản nâng khẩu Banshee Mk4 lên ngắm dọc ống trích khí trực tiếp, nhếch môi lạnh băng",
       "text": "Thừa nhận sự thật đi Cheeta. Nhét đạn 4.6mm của cô vào khung AR-15 giúp thay cò độ, lắp phụ kiện và điều khiển dễ hơn cái hộp vuông nước Đức kia nhiều."
     },
@@ -1751,7 +1749,7 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "makiatto",
-      "expr": "neutral",
+      "expr": "angry",
       "slot": "left",
       "motion": "nod",
       "action": "hất nhẹ mái tóc, gõ ngón tay lên thân polymer nguyên khối so găng thẳng với chất thép nặng nề của G28",
@@ -1797,7 +1795,7 @@
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "cheeta",
-      "expr": "neutral",
+      "expr": "angry",
       "slot": "left",
       "motion": "nod",
       "action": "ngậm que kẹo mút chua mới tinh, lườm nguýt khẩu Banshee Mk4 đang nằm chễm chệ trên giá",
@@ -1821,8 +1819,7 @@
       "slot": "left",
       "motion": "nod",
       "action": "ngáp dài một hơi rồi ôm gọn khẩu RPL-20 như ôm gối, tiện tay vỗ nhẹ lên hộp vải đựng dây đạn mềm",
-      "text": "Thôi mà, thắng thua gì… đồ mới nhiều thế này là vui rồi~ May mà dây đạn vải mềm của RPL-20 cuộn gọn trong hộp chứ không văng mắt xích thép đầy sàn nhé Mayling. Đêm nay em ôm cây này ngủ được không ạ?",
-      "sfx": "shell_drop"
+      "text": "Thôi mà, thắng thua gì… đồ mới nhiều thế này là vui rồi~ May mà dây đạn vải mềm của RPL-20 cuộn gọn trong hộp chứ không văng mắt xích thép đầy sàn nhé Mayling. Đêm nay em ôm cây này ngủ được không ạ?"
     },
     {
       "type": "dialogue",
@@ -1832,8 +1829,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "ôm chặt hai khẩu súng Phần Lan vào lòng, hai má phồng lên hết cỡ đầy cảnh giác",
-      "text": "Hai khẩu Phần Lan là của em với chị Balthilde giữ trước nha! Ai muốn mượn phải xin phép đàng hoàng — còn Mayling tối nay khỏi phải cầm chổi quét mắt xích thép rồi nhé!",
-      "sfx": "shell_drop"
+      "text": "Hai khẩu Phần Lan là của em với chị Balthilde giữ trước nha! Ai muốn mượn phải xin phép đàng hoàng — còn Mayling tối nay khỏi phải cầm chổi quét mắt xích thép rồi nhé!"
     }
   ],
   "summary_table": {

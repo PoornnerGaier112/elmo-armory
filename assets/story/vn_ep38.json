@@ -1324,8 +1324,7 @@
       "slot": "left",
       "motion": "bounce",
       "action": "hớn hở gõ gõ đầu xà beng lên nắp hòm đầu tiên",
-      "text": "Báo cáo Chỉ huy! Tiệc ăn mừng hôm nay có món khai vị cực cháy với 7 mục vũ khí mới (cộng thêm một gương mặt cũ nằm lọt dưới đáy hòm)! Em vừa rà sổ I.O.P rồi: đợt này 0 trên 7 chính chủ đích danh đang đứng tại tàu — có FO-12 và M60 vắng mặt, hai chị em trực hệ M14 và SVD, cộng thêm ba món đồ chơi viễn tưởng của đất hoang đủ làm cả phòng dựng tóc gáy! Mọi người cầm ly nước đi rồi để em cạy hòm đầu tiên luôn nha!",
-      "sfx": "crate_latch_open"
+      "text": "Báo cáo Chỉ huy! Tiệc ăn mừng hôm nay có món khai vị cực cháy với 7 mục vũ khí mới (cộng thêm một gương mặt cũ nằm lọt dưới đáy hòm)! Em vừa rà sổ I.O.P rồi: đợt này 0 trên 7 chính chủ đích danh đang đứng tại tàu — có FO-12 và M60 vắng mặt, hai chị em trực hệ M14 và SVD, cộng thêm ba món đồ chơi viễn tưởng của đất hoang đủ làm cả phòng dựng tóc gáy! Mọi người cầm ly nước đi rồi để em cạy hòm đầu tiên luôn nha!"
     },
     {
       "type": "narration",
@@ -1363,7 +1362,7 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "springfield",
-      "expr": "wink",
+      "expr": "happy",
       "slot": "right",
       "motion": "bounce",
       "action": "bật cười dịu dàng, đặt tách trà xuống rồi nghiêng đầu soi dòng chữ khắc trên sườn thép",
@@ -1383,7 +1382,7 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "springfield",
-      "expr": "wink",
+      "expr": "happy",
       "slot": "right",
       "motion": "nod",
       "action": "khẽ mỉm cười ấm áp, tay vuốt nhẹ thân bản độc bản gắn nòng giảm thanh",
@@ -1491,8 +1490,7 @@
       "slot": "right",
       "motion": "bounce",
       "action": "chui nửa người vào hòm hàng lôi ra chiếc băng trống 20 viên cùng ống giảm thanh vuông Salvo-12, đuôi tóc vẫy vẫy phấn khích",
-      "text": "Á à!! Ruột AK chính hiệu mà lại nằm gọn trong cái vỏ chiến thuật Mỹ kèm hẳn 17 kiểu thân máy luôn này chị Koleda ơi!! Đúng kiểu mặc áo mới nhưng bụng vẫn là cơm nhà!",
-      "sfx": "mag_insert"
+      "text": "Á à!! Ruột AK chính hiệu mà lại nằm gọn trong cái vỏ chiến thuật Mỹ kèm hẳn 17 kiểu thân máy luôn này chị Koleda ơi!! Đúng kiểu mặc áo mới nhưng bụng vẫn là cơm nhà!"
     },
     {
       "type": "dialogue",
@@ -1518,7 +1516,7 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "faelynn",
-      "expr": "angry",
+      "expr": "happy",
       "slot": "left",
       "motion": "shake",
       "action": "đang nhai bánh ngọt bỗng nghe tới chú chó Jack chuyên đi gặm khiên liền dựng đứng hai tai, gầm gừ nhảy phốc tới ôm chặt tay Chỉ huy",
@@ -1594,8 +1592,7 @@
       "slot": "left",
       "motion": "bounce",
       "action": "cười ha hả vỗ vai Peritya, cầm cờ-lê gõ lách cách lên đoạn dây đạn 7.62×51 - LINKED rồi tiện tay giật thử một khúc cho mắt xích sắt văng rào rào xuống nền thép",
-      "text": "Haha, bà cô lười như cô thì nói làm gì! Về mặt cơ khí, ghép ruột FG 42 với băng MG 42 đúng là kèo lai tạp hợp lý nhất lịch sử súng máy luôn! Mà nhìn mấy cái mắt xích tự tách này bung ra mới sướng mắt làm sao — không lo vướng dây vải dài lòng thòng!",
-      "sfx": "shell_drop"
+      "text": "Haha, bà cô lười như cô thì nói làm gì! Về mặt cơ khí, ghép ruột FG 42 với băng MG 42 đúng là kèo lai tạp hợp lý nhất lịch sử súng máy luôn! Mà nhìn mấy cái mắt xích tự tách này bung ra mới sướng mắt làm sao — không lo vướng dây vải dài lòng thòng!"
     },
     {
       "type": "dialogue",
@@ -1605,16 +1602,15 @@
       "slot": "right",
       "motion": "nod",
       "action": "đứng chết trân giữa cơn mưa mắt xích thép vừa lăn tứ tung lọt sạch xuống kẽ lưới sàn, hai tay vớ lấy cán chổi với ánh mắt rưng rưng",
-      "text": "CHỊ BALTHILDE DỪNG TAY LẠI NGAY!! Cái tay thợ súng nào ác ôn thiết kế chuẩn đạn tự bung cả trăm cái mắt xích nhỏ xíu thế này hả trời?! Chị kéo thử cho vui tai một giây là rải đầy sàn khoang xưởng, rồi cuối cùng người bò đi quét lại là em chứ ai!!",
-      "sfx": "shell_drop"
+      "text": "CHỊ BALTHILDE DỪNG TAY LẠI NGAY!! Cái tay thợ súng nào ác ôn thiết kế chuẩn đạn tự bung cả trăm cái mắt xích nhỏ xíu thế này hả trời?! Chị kéo thử cho vui tai một giây là rải đầy sàn khoang xưởng, rồi cuối cùng người bò đi quét lại là em chứ ai!!"
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "balthilde",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "left",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "gãi đầu cười gượng giấu vội đoạn dây đạn ra sau lưng",
       "text": "Ấy… chà, lỡ tay kéo mạnh quá chút xíu thôi mà Mayling, bình tĩnh hạ cây chổi xuống đã nào!"
     },
@@ -1659,9 +1655,7 @@
       "slot": "right",
       "motion": "bounce",
       "action": "hai mắt sáng long lanh dán chặt vào ba ống lõi phát sáng xanh – đỏ – lục, nhảy phắt lên ghế reo ầm lên",
-      "text": "Ôi trời đất ơi!! Lắp nguyên cụm lõi nạp Cryo, Lửa với Plasma lên từng viên đạn .22 bé bằng hạt gạo thế này thì đỉnh quá trời luôn!! Người Chăm Sóc cho thiên tài Cheeta mượn về bàn thí nghiệm độ thử một băng Plasma siêu dẫn đi, lần này em thề chỉ bắn bia giấy thôi, không làm nhảy cầu dao nữa đâu!",
-      "sfx": "laser_charge",
-      "flash": "subtle"
+      "text": "Ôi trời đất ơi!! Lắp nguyên cụm lõi nạp Cryo, Lửa với Plasma lên từng viên đạn .22 bé bằng hạt gạo thế này thì đỉnh quá trời luôn!! Người Chăm Sóc cho thiên tài Cheeta mượn về bàn thí nghiệm độ thử một băng Plasma siêu dẫn đi, lần này em thề chỉ bắn bia giấy thôi, không làm nhảy cầu dao nữa đâu!"
     },
     {
       "type": "dialogue",
@@ -1677,11 +1671,14 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "cheeta",
-      "expr": "neutral",
+      "expr": "angry",
       "slot": "right",
       "motion": "nod",
       "action": "phồng má quay phắt sang lườm Colphne cháy mắt",
-      "text": "Này con nhóc bác sĩ kia! Ai làm bốc khói phòng kho lúc nào hả?! Đấy chỉ là sự cố kiểm thử quá tải ngoài ý muốn thôi nhé!!"
+      "text": "Này con nhóc bác sĩ kia! Ai làm bốc khói phòng kho lúc nào hả?! Đấy chỉ là sự cố kiểm thử quá tải ngoài ý muốn thôi nhé!!",
+      "sfx": "glare_chill",
+      "fx": "deadpan",
+      "bgm_cmd": "cut"
     },
     {
       "type": "weapon_card",
@@ -1762,9 +1759,9 @@
       "type": "dialogue",
       "chapter": "w7",
       "speaker": "soppo",
-      "expr": "crazy",
+      "expr": "excited",
       "slot": "right",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "mắt sáng rực như pháo hoa đêm giao thừa, hào hứng giơ thiết bị chỉ thị nhắm thử thẳng lên khe trần khoang tàu",
       "text": "Uây uây!! Gọi hẳn một cột lửa hủy diệt từ ngoài vũ trụ không cần chờ hồi chiêu luôn hả Chỉ huy?! Cho em ngắm thử qua khe nóc một phát xem chấm laser nó sáng cỡ nào thôi mà, em hứa không bóp cò đâu — thật đó!!"
     },
@@ -1776,9 +1773,7 @@
       "slot": "left",
       "motion": "nod",
       "action": "khoanh tay đứng sát bên cạnh Soppo, đôi mắt lạnh lẽo phản chiếu ánh đèn đỏ từ công tắc phá khóa",
-      "text": "Cột lửa mặt trời từ quỹ đạo, kết hợp tia nhiệt liên tục. Đủ sức thanh tẩy sạch sẽ cả một ổ quái vật không chừa lại mảnh tro nào. Xét về hiệu suất đốt cháy… thiết bị này rất hợp lý.",
-      "sfx": "laser_charge",
-      "flash": "subtle"
+      "text": "Cột lửa mặt trời từ quỹ đạo, kết hợp tia nhiệt liên tục. Đủ sức thanh tẩy sạch sẽ cả một ổ quái vật không chừa lại mảnh tro nào. Xét về hiệu suất đốt cháy… thiết bị này rất hợp lý."
     },
     {
       "type": "dialogue",
@@ -1794,7 +1789,7 @@
       "type": "dialogue",
       "chapter": "w7",
       "speaker": "klukai",
-      "expr": "happy",
+      "expr": "serious",
       "slot": "left",
       "motion": "recoil",
       "action": "túm gọn cổ áo sau Soppo kéo lùi lại hai bước, tiện tay gạt hạ cổ tay Vector xuống, giọng đanh thép không chút nhân nhượng",
@@ -1819,10 +1814,7 @@
       "slot": "left",
       "motion": "recoil",
       "action": "khuỵu hẳn hai gối xuống sàn thép, mặt cắt không còn lấy một giọt máu, giọng run bần bật",
-      "text": "Chưa hết đâu mấy chị ơi!! Ở chế độ phá khóa nó đốt thẳng nguyên 1 cục Fusion Core cho MỖI PHÁT BÓP CÒ kìa!! Thứ đó quý hơn vàng để nuôi lò phản ứng chính của tàu Elmo đấy!! Làm ơn khóa ba lớp ổ khóa giùm em ngay đi — Chỉ huy mà bóp liên hoàn ba phát là tháng sau cả tàu tụi mình phải tự đi bộ đẩy chiến xa bằng tay thật luôn đó ạ!!",
-      "sfx": "shock_boom",
-      "fx": "deadpan",
-      "bgm_cmd": "cut"
+      "text": "Chưa hết đâu mấy chị ơi!! Ở chế độ phá khóa nó đốt thẳng nguyên 1 cục Fusion Core cho MỖI PHÁT BÓP CÒ kìa!! Thứ đó quý hơn vàng để nuôi lò phản ứng chính của tàu Elmo đấy!! Làm ơn khóa ba lớp ổ khóa giùm em ngay đi — Chỉ huy mà bóp liên hoàn ba phát là tháng sau cả tàu tụi mình phải tự đi bộ đẩy chiến xa bằng tay thật luôn đó ạ!!"
     },
     {
       "type": "narration",
@@ -1852,7 +1844,7 @@
       "motion": "nod",
       "action": "chống nạnh, ánh mắt sắc như dao nhìn thẳng xuống giữa sàn thép",
       "text": "Khoan hẵng cụng ly chúc mừng nha hai chị ơi! Ai vừa lỡ tay giật dây đạn 7.62×51 - LINKED của khẩu M60 làm văng cả trăm cái mắt xích lọt xuống kẽ sàn thì ngồi xổm xuống nhặt sạch ngay cho em!!",
-      "sfx": "shell_drop",
+      "sfx": "glare_chill",
       "fx": "deadpan",
       "bgm_cmd": "cut"
     },
@@ -1865,19 +1857,17 @@
       "motion": "bounce",
       "action": "đang ngồi bệt lụi cụi nhặt từng mảnh sắt nhỏ bên cạnh Balthilde, cười hề hề gãi đầu",
       "text": "Á há há… tại chị Balthilde bảo kéo thử nghe tiếng leng keng cho vui tai chứ bộ! Chỉ huy ơi, xoa đầu Faelynn xong thì qua nhặt phụ tụi em với — nhiều quá nhặt không xuể rồi!!",
-      "sfx": "shell_drop",
       "bgm_cmd": "resume"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "balthilde",
-      "expr": "sad",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
       "action": "rút cục nam châm công nghiệp rà một đường gom sạch nửa đống mắt xích kêu rào rào, nhún vai tỉnh bơ",
-      "text": "Khóc lóc gì cô nhóc, cầm cục nam châm này quét một đường là xong. Thôi dọn nhanh còn quay lại uống nốt Nuka-Cola lạnh kìa!",
-      "sfx": "shell_drop"
+      "text": "Khóc lóc gì cô nhóc, cầm cục nam châm này quét một đường là xong. Thôi dọn nhanh còn quay lại uống nốt Nuka-Cola lạnh kìa!"
     }
   ],
   "summary_table": {

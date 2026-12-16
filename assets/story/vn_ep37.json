@@ -1055,9 +1055,9 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "serious",
       "slot": "left",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "Mayling Shen đẩy gọng kính, nhanh tay gõ phím khởi động tia quét kiểm kê rồi báo cáo dứt khoát trước khi mở chốt hòm",
       "text": "Báo cáo Chỉ huy! Mở màn đợt kiểm kê mới hôm nay chúng ta có năm kiện hàng tách thành chín khẩu súng mới toanh ạ! À, riêng cái thùng khí tài hiện đại siêu to kia chứa rất nhiều gương mặt quen đã vào sổ từ mấy đợt trước như Barrett M82, AS Val, VSS, SV-98, MK18, P90, AUG, MP5, Mk 12 SPR, Desert Eagle và SPAS-12—em đã cho robot đẩy thẳng toàn bộ sang kho dự trữ cho đỡ chật bàn (và cũng để chị Cheeta khỏi lên tăng xông vì thấy thêm cây P90 thứ tư!). Hôm nay trên bàn xưởng chỉ bày đúng bốn gương mặt mới hoàn toàn trong kiện hàng đó ra kiểm định chung với năm món đặc sản còn lại thôi ạ!"
     },
@@ -1139,7 +1139,7 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "nagant",
-      "expr": "neutral",
+      "expr": "angry",
       "slot": "right",
       "motion": "nod",
       "action": "Vừa thấy khẩu súng lục thép đen mỏng dẹt nằm trên khay liền lập tức xù lông chống nạnh, gương mặt bà cụ non POL-03 lộ rõ vẻ cay cú khó giấu",
@@ -1181,7 +1181,7 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "koleda",
-      "expr": "smug",
+      "expr": "happy",
       "slot": "right",
       "motion": "nod",
       "action": "Lấy khẩu PL-14 trên giá xuống đặt cạnh khẩu PL-15 mới tinh vừa khui, nhắm híp mắt mỉm cười thẩm định",
@@ -1252,7 +1252,7 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "centaureissi",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
       "action": "Khẽ cúi đầu chào nhóm 404 rồi nâng khẩu G36K lên đối chiếu nhẹ nhàng với khẩu G36 tiêu chuẩn của mình",
@@ -1294,7 +1294,7 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "asteria",
-      "expr": "serious",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
       "action": "Lạnh lùng chỉ ngón tay vào chiếc khe cắm băng STANAG bên sườn trái khẩu súng, giọng cảnh báo đầy kinh nghiệm",
@@ -1308,8 +1308,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "Toát mồ hôi hột ghi vội dòng cảnh báo đỏ vào sổ kho",
-      "text": "Á… em vừa tưởng tận dụng được đống băng STANAG dư trong kho đỡ phải ngồi bấm mắt xích dây đạn chứ! Thôi xong, tuần này lại phải ngồi bấm thêm dây băng 5.56mm rồi…",
-      "sfx": "shell_drop"
+      "text": "Á… em vừa tưởng tận dụng được đống băng STANAG dư trong kho đỡ phải ngồi bấm mắt xích dây đạn chứ! Thôi xong, tuần này lại phải ngồi bấm thêm dây băng 5.56mm rồi…"
     },
     {
       "type": "narration",
@@ -1348,12 +1347,11 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "cheeta",
-      "expr": "neutral",
+      "expr": "sad",
       "slot": "left",
       "motion": "shake",
       "action": "Đọc tờ thông số thử nghiệm của MBAssociates mà đứng chết trân trên ghế, hai tay ôm đầu cạn lời",
-      "text": "Khoan đã… để thiên tài Cheeta tổng kết lại xem có bị hoa mắt không nhé: đứng sát 1 mét thì bắn không chết nổi ai (lấy ngón tay bịt miệng nòng cũng chặn được), còn đứng xa 30 mét cho tên lửa tăng tốc đủ mạnh thì lại tản mát bắn không trúng nổi ai?! Thế rốt cuộc mấy ông kỹ sư thập niên 60 làm khẩu súng này ra để làm cái quái gì vậy trời?!",
-      "sfx": "awkward_cricket"
+      "text": "Khoan đã… để thiên tài Cheeta tổng kết lại xem có bị hoa mắt không nhé: đứng sát 1 mét thì bắn không chết nổi ai (lấy ngón tay bịt miệng nòng cũng chặn được), còn đứng xa 30 mét cho tên lửa tăng tốc đủ mạnh thì lại tản mát bắn không trúng nổi ai?! Thế rốt cuộc mấy ông kỹ sư thập niên 60 làm khẩu súng này ra để làm cái quái gì vậy trời?!"
     },
     {
       "type": "dialogue",
@@ -1373,9 +1371,7 @@
       "slot": "left",
       "motion": "bounce",
       "action": "Nhe răng cười khúc khích chọc thẳng vào sườn Chỉ huy",
-      "text": "Teehee~ Không giật, kêu whoosh! như pháo hoa, đứng gần không chết mà đứng xa bắn trượt tùm lum—khẩu Gyrojet này đích thị là vũ khí thiết kế riêng cho ông chú Chỉ huy mang ra boong tàu bắn pháo hoa giải trí cuối tuần rồi còn gì nữa~♡ Zako~💢",
-      "sfx": "metal_clang_heavy",
-      "screen_shake": true
+      "text": "Teehee~ Không giật, kêu whoosh! như pháo hoa, đứng gần không chết mà đứng xa bắn trượt tùm lum—khẩu Gyrojet này đích thị là vũ khí thiết kế riêng cho ông chú Chỉ huy mang ra boong tàu bắn pháo hoa giải trí cuối tuần rồi còn gì nữa~♡ Zako~💢"
     },
     {
       "type": "weapon_card",
@@ -1403,9 +1399,9 @@
       "type": "dialogue",
       "chapter": "w7",
       "speaker": "springfield",
-      "expr": "wink",
+      "expr": "happy",
       "slot": "right",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "Vuốt ve lớp vân gỗ óc chó bóng ấm áp trên báng súng với nụ cười hiền hậu cực kỳ ưng ý",
       "text": "Ara ara~ Đẹp và thanh lịch quá đi mất, Chỉ huy ạ! Vẻ ngoài giữ trọn nét cổ điển ấm cúng như những khẩu súng săn truyền thống, nhưng ruột lại là đạn 9mm hiện đại dễ kiểm soát. Đặt một khẩu sau quầy Quán trà để phòng thân hoặc cấp phát cho bà con dân quân ở Sanctuary Hills và Trang trại Abernathy tự vệ đầu tuyến thì vừa thân thiện lại vừa đáng tin cậy tuyệt đối.",
       "bg": "zucchero_cafe"
@@ -1459,12 +1455,11 @@
       "type": "dialogue",
       "chapter": "w8",
       "speaker": "soppo",
-      "expr": "crazy",
+      "expr": "shock",
       "slot": "right",
       "motion": "nod",
       "action": "Vừa thấy chiếc ống bơm nhôm to tổ chảng có họng nòng 40mm liền phóng vọt tới ôm chầm lấy khẩu súng, kéo bơm ROẠT—CẠCH! một phát cực kỳ sướng tai",
-      "text": "Á á á!! Bơm đạn liên hoàn 4 quả lựu 40mm cùng lúc—nhanh gấp bốn lần khẩu Thumper M79 bẻ nòng từng viên đợt trước luôn hả Chỉ huy?! Bắn liên tiếp bốn phát cho nguyên bầy địch bay lên trời cùng một lượt!! Để em nạp thử một quả đạn thật vào test độ nhạy của cò ngay bây giờ—",
-      "sfx": "shotgun_rack"
+      "text": "Á á á!! Bơm đạn liên hoàn 4 quả lựu 40mm cùng lúc—nhanh gấp bốn lần khẩu Thumper M79 bẻ nòng từng viên đợt trước luôn hả Chỉ huy?! Bắn liên tiếp bốn phát cho nguyên bầy địch bay lên trời cùng một lượt!! Để em nạp thử một quả đạn thật vào test độ nhạy của cò ngay bây giờ—"
     },
     {
       "type": "dialogue",

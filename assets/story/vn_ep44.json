@@ -1540,8 +1540,7 @@
       "type": "narration",
       "chapter": "intro",
       "bg": "firing_range",
-      "text": "RRRRÍÍÍÍT—!! Tiếng MG3 rít lên như một tấm bạt khổng lồ bị xé toạc làm đôi ở nhịp hơn một nghìn hai trăm phát mỗi phút. Bầy chim ngoài rặng cây vỗ cánh bay tán loạn. Chưa đầy mười giây, cả hàng bia thép năm mươi mét biến thành tấm lưới lỗ chỗ, còn mắt xích thép tự rã nảy tung tóe rơi đầy bãi cỏ.",
-      "sfx": "shell_drop"
+      "text": "RRRRÍÍÍÍT—!! Tiếng MG3 rít lên như một tấm bạt khổng lồ bị xé toạc làm đôi ở nhịp hơn một nghìn hai trăm phát mỗi phút. Bầy chim ngoài rặng cây vỗ cánh bay tán loạn. Chưa đầy mười giây, cả hàng bia thép năm mươi mét biến thành tấm lưới lỗ chỗ, còn mắt xích thép tự rã nảy tung tóe rơi đầy bãi cỏ."
     },
     {
       "type": "dialogue",
@@ -1551,8 +1550,7 @@
       "slot": "left",
       "motion": "nod",
       "action": "mặt xanh như tàu lá, hai tay ôm cây nam châm công nghiệp nặng trịch lúp xúp kéo lê trên bãi cỏ nghe lách cách tiếng mắt xích bám đầy",
-      "text": "Chị Negev ơi là chị Negev!! Mắt xích rơi khắp bãi cỏ rồi, em gom không kịp nữa! Cái nam châm này còn nặng hơn cả em… em mới ngủ được có bốn tiếng sau buổi tối qua thôi mà!!",
-      "sfx": "shell_drop"
+      "text": "Chị Negev ơi là chị Negev!! Mắt xích rơi khắp bãi cỏ rồi, em gom không kịp nữa! Cái nam châm này còn nặng hơn cả em… em mới ngủ được có bốn tiếng sau buổi tối qua thôi mà!!"
     },
     {
       "type": "dialogue",
@@ -1573,7 +1571,8 @@
       "motion": "bounce",
       "action": "ngồi vắt vẻo trên thùng đạn cuối bãi từ lúc nào, gập cuốn sổ nhỏ lại rồi đứng lên giơ cao một chiếc nam châm dự phòng, nhếch môi cười cáo già",
       "text": "Nhìn cô bé khổ quá, tôi đứng ra mở kèo vui nhé. Ba hiệp, ba khu bia: shotgun, 5.56 đấu 6.8, bắn tỉa và phá bia. Ai bắn lệch, thua kèo hoặc tấu hài mất điểm nhất trên bãi hôm nay sẽ phải cầm nam châm phụ Mayling dọn sạch vỏ đạn toàn bãi trước khi được đụng vào khay bánh trưa!",
-      "sfx": "shotgun_rack"
+      "sfx": "book_slam",
+      "screen_shake": true
     },
     {
       "type": "dialogue",
@@ -1589,9 +1588,7 @@
       "type": "narration",
       "chapter": "intro",
       "bg": "firing_range",
-      "text": "Kẽo kẹt… lọc cọc! Tiếng bánh xe đẩy sắt nện lên nền đất sỏi ẩm. Tràng MG3 lúc sáu giờ mười lăm đã chính thức đánh thức nửa con tàu. Từ cửa sập hông chiến xa Elmo, Balthilde và Klukai đẩy ra một chiếc xe chở hàng phủ bạt dày, theo sau là Asteria, Koleda, Jiangyu và Makiatto—mỗi người một cốc cà phê sáng, vừa đi vừa ngáp.",
-      "sfx": "metal_clang_heavy",
-      "screen_shake": true
+      "text": "Kẽo kẹt… lọc cọc! Tiếng bánh xe đẩy sắt nện lên nền đất sỏi ẩm. Tràng MG3 lúc sáu giờ mười lăm đã chính thức đánh thức nửa con tàu. Từ cửa sập hông chiến xa Elmo, Balthilde và Klukai đẩy ra một chiếc xe chở hàng phủ bạt dày, theo sau là Asteria, Koleda, Jiangyu và Makiatto—mỗi người một cốc cà phê sáng, vừa đi vừa ngáp."
     },
     {
       "type": "dialogue",
@@ -1647,8 +1644,7 @@
       "type": "narration",
       "chapter": "intro",
       "bg": "firing_range",
-      "text": "Khu Bia Gần (15–30m): Tứ Hùng Shotgun — Kéo Thẳng M26 MASS & Hai Nòng Chồng Cổ Điển",
-      "sfx": "shotgun_rack"
+      "text": "Khu Bia Gần (15–30m): Tứ Hùng Shotgun — Kéo Thẳng M26 MASS & Hai Nòng Chồng Cổ Điển"
     },
     {
       "type": "weapon_card",
@@ -1686,12 +1682,11 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "asteria",
-      "expr": "angry",
+      "expr": "neutral",
       "slot": "left",
       "motion": "shake",
       "action": "tháo cụm ngàm kẹp của khẩu M26 MASS ra rồi gài thử dưới gầm ốp lót tay dòng AR",
-      "text": "Cơ chế kẹp dưới gầm AR rất sạch, gắn vào chưa tới nửa phút, nhẹ và cân bằng hơn hẳn mấy khẩu shotgun gắn gầm đời cũ.",
-      "sfx": "shotgun_rack"
+      "text": "Cơ chế kẹp dưới gầm AR rất sạch, gắn vào chưa tới nửa phút, nhẹ và cân bằng hơn hẳn mấy khẩu shotgun gắn gầm đời cũ."
     },
     {
       "type": "dialogue",
@@ -1771,7 +1766,7 @@
       "speaker": "lind",
       "expr": "neutral",
       "slot": "left",
-      "motion": "shake",
+      "motion": "nod",
       "action": "ngậm que kẹo mút, liếc hai cái vỏ đạn vừa bật ra khỏi nòng bẻ gập",
       "text": "Hai viên xong lại bẻ nòng nhét tay từng quả… quá mất thời gian."
     },
@@ -1933,7 +1928,7 @@
       "speaker": "springfield",
       "expr": "happy",
       "slot": "left",
-      "motion": "recoil",
+      "motion": "nod",
       "action": "đặt khay điểm tâm sáng lên bàn gỗ, rót trà nóng vào từng chiếc cốc, mỉm cười dịu dàng",
       "text": "Chào buổi sáng các em. Ăn chút bánh nóng uống ngụm trà rồi hãy bắn tiếp nhé—bụng đói tay run, bắn lệch lại phải cầm nam châm phụ Mayling đấy~"
     },
@@ -2041,7 +2036,7 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "leva",
-      "expr": "happy",
+      "expr": "smug",
       "slot": "left",
       "motion": "nod",
       "action": "cúi xuống cuốn sổ gạch một đường thật dài, cười nửa miệng đầy khoái chí",
@@ -2051,9 +2046,9 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "balthilde",
-      "expr": "angry",
+      "expr": "happy",
       "slot": "right",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "cười vang cả bãi bắn, nhấc khẩu đại liên khỏi bao cát đẩy sang tay Voymastina rồi chỉ thẳng ra cụm bia sắt dày tít ngoài mốc hai trăm mét",
       "text": "Ha ha ha! Đồ ngốc này, đó là đạn tên lửa tự hành! Mới rời nòng mười mét động cơ nó còn lờ đờ chưa lên hết ga đâu—qua trăm mét nó mới nổi điên! Voymastina, cô vả một tràng ra cụm bia hai trăm mét cho con nhóc đó sáng mắt đi!"
     },
@@ -2071,12 +2066,11 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "soppo",
-      "expr": "crazy",
+      "expr": "neutral",
       "slot": "right",
       "motion": "bounce",
       "action": "reo hò sung sướng, hai đuôi tóc nhảy tưng tưng, nhào tới bóc xấp nhãn dán tiền chiến dán chi chít lên báng súng rồi tiện tay thò sang ngăn hộp định móc viên đạn đầu xanh phát sáng nạp vào băng",
-      "text": "Đẹp quá! Đẹp quá! Cái viên xanh xanh phát sáng này trông xịn ghê, em nạp thử đúng một viên bắn xem nổ to cỡ nào nha Chỉ huy!!",
-      "sfx": "shotgun_rack"
+      "text": "Đẹp quá! Đẹp quá! Cái viên xanh xanh phát sáng này trông xịn ghê, em nạp thử đúng một viên bắn xem nổ to cỡ nào nha Chỉ huy!!"
     },
     {
       "type": "dialogue",
@@ -2111,9 +2105,9 @@
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "leva",
-      "expr": "neutral",
+      "expr": "smug",
       "slot": "right",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "gập cuốn sổ lại, dúi cây nam châm dự phòng vào tay Soppo rồi hất cằm sang Negev đang xị mặt",
       "text": "Chốt sổ kèo sáng nay! Negev rớt điểm vì vụ pháo tép mười mét, còn Soppo bị phạt vì tội suýt nạp đạn hạt nhân ngay cửa tàu. Hai người cầm nam châm phụ Mayling dọn sạch vỏ đạn toàn bãi, xong mới được đụng vào khay bánh trưa!",
       "sfx": "book_slam",

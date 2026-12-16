@@ -4,7 +4,7 @@
   "series": "Elmo Melee Fact",
   "short_tag": "M6 // GĂNG SATURNITE & MÓNG BỌ NGỰA",
   "title": "Elmo Melee Fact — Tập M6: Cưa Đĩa Cầm Tay, Hợp Kim Vũ Trụ Big MT & Đường Lang Quyền",
-  "subtitle": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Ngoại Truyện Binh Khí Lạnh — Director's Cut (5 món quyền giáp dị biệt, chờ cấp mã #ID)",
+  "subtitle": "",
   "prev_ep": {
     "key": "m5",
     "label": "Tập M5"
@@ -33,6 +33,31 @@
       "label": "Boong Sau Tàu Elmo",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
+    },
+    "zucchero_cafe": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
+    "sanctuary_hills": {
+      "label": "Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/sanctuary_hills.webp",
+      "position": "50% 46%"
+    },
+    "vault111_outside": {
+      "label": "Sườn Đồi Vault 111",
+      "path": "assets/bg/vn/vault111_outside.webp",
+      "position": "50% 48%"
+    },
+    "firing_range": {
+      "label": "Bãi Bắn Ngoài Trời — Mạn Elmo",
+      "path": "assets/bg/vn/firing_range.webp",
+      "position": "50% 45%"
+    },
+    "elmo_lab": {
+      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "path": "assets/bg/vn/elmo_lab.webp",
+      "position": "50% 50%"
     }
   },
   "sfx": {
@@ -54,7 +79,13 @@
     "shock_boom": "assets/sfx/vn/shock_boom.mp3",
     "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
     "table_slap": "assets/sfx/vn/table_slap.mp3",
-    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3"
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
+    "safety_click": "assets/sfx/vn/safety_click.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3"
   },
   "bgm": {
     "cafe_springfield": {
@@ -394,27 +425,32 @@
     {
       "id": "w1",
       "label": "01 · Industrial Hand",
-      "step_index": 8
+      "step_index": 6
     },
     {
       "id": "w2",
       "label": "02 · Saturnite Fist",
-      "step_index": 18
+      "step_index": 16
     },
     {
       "id": "w3",
       "label": "03 · Super",
-      "step_index": 22
+      "step_index": 20
     },
     {
       "id": "w4",
       "label": "04 · Mantis Gauntlet",
-      "step_index": 32
+      "step_index": 29
     },
     {
       "id": "w5",
       "label": "05 · Embrace of the Mantis King!",
-      "step_index": 36
+      "step_index": 33
+    },
+    {
+      "id": "outro",
+      "label": "Kết màn & Bảng Tổng Hợp M6",
+      "step_index": 37
     }
   ],
   "steps": [
@@ -426,26 +462,14 @@
       "bgm_cmd": "switch:cafe_springfield",
       "tag": "ELMO MELEE FACT · TẬP M6",
       "title": "Elmo Melee Fact — Tập M6: Cưa Đĩa Cầm Tay, Hợp Kim Vũ Trụ Big MT & Đường Lang Quyền",
-      "text": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Ngoại Truyện Binh Khí Lạnh — Director's Cut (5 món quyền giáp dị biệt, chờ cấp mã #ID)",
+      "text": "(Một lưỡi cưa đĩa thép quay tít mù ngay trên cánh tay Soppo, tia lửa bắn tung tóe khắp mặt bàn xưởng.)",
       "clear_stage": true
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
-      "text": "XOÈÈÈÈ—!!"
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
-      "text": "(Một lưỡi cưa đĩa thép quay tít mù ngay trên cánh tay Soppo, tia lửa bắn tung tóe khắp mặt bàn xưởng.)"
     },
     {
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "scared",
       "slot": "left",
       "motion": "nod",
       "action": "giật bắn mình ôm chặt sổ kiểm kê, vội nấp hẳn ra sau thùng đạn",
@@ -455,9 +479,9 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "soppo",
-      "expr": "crazy",
+      "expr": "excited",
       "slot": "right",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "giơ cánh tay bọc khung cưa đĩa lên ngắm nghía, hai đuôi tóc vẫy tít đầy phấn khích",
       "text": "Em chỉ bật thử xem đĩa cưa quay có mượt không thôi mà! Mượt lắm luôn nè Mayling ơi!"
     },
@@ -488,7 +512,7 @@
       "bg_zoom": 1.0,
       "tag": "CỤM 1 // CƯA ĐĨA ĐỐN THÉP TỪ VÙNG ĐẤT CHẾT ",
       "title": "CỤM 1: CƯA ĐĨA ĐỐN THÉP TỪ VÙNG ĐẤT CHẾT THE DIVIDE",
-      "text": "Kiểm kê khí tài cận chiến tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true
     },
     {
@@ -518,9 +542,9 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "soppo",
-      "expr": "crazy",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "giơ găng tay cưa đĩa lên vẫy vẫy đầy tự hào trước mặt Chỉ huy",
       "text": "Gọn nhẹ hơn hẳn cái Auto Axe hai tay hôm trước luôn!! Em đeo cả ngày xẻ xác Assaultron cũng không mỏi tay — còn rảnh tay kia ném lựu đạn được nữa!"
     },
@@ -538,26 +562,21 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "centaureissi",
-      "expr": "happy",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
       "action": "đứng ở khung cửa, liếc mắt xuống mặt sàn thép đang lấm tấm vết tia lửa và mạt kim loại rồi mỉm cười rất nhẹ nhưng lạnh buốt",
-      "text": "Hai tiểu thư. Sàn xưởng. Mạt thép. Tôi thấy hết rồi đấy ạ.",
-      "sfx": "glare_chill",
-      "fx": "deadpan",
-      "bgm_cmd": "cut"
+      "text": "Hai tiểu thư. Sàn xưởng. Mạt thép. Tôi thấy hết rồi đấy ạ."
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "soppo",
-      "expr": "crazy",
+      "expr": "neutral",
       "slot": "right",
-      "motion": "nod",
+      "motion": "recoil",
       "action": "lập tức bấm tắt công tắc đánh TÁCH rồi giấu biến cánh tay đeo cưa ra sau lưng, cười gượng",
-      "text": "D-Dạ… em đâu có làm gì xuống sàn đâu ạ…",
-      "sfx": "sweat_drop",
-      "bgm_cmd": "resume"
+      "text": "D-Dạ… em đâu có làm gì xuống sàn đâu ạ…"
     },
     {
       "type": "dialogue",
@@ -602,7 +621,7 @@
       "bg_zoom": 1.0,
       "tag": "CỤM 2 // HỢP KIM VŨ TRỤ BIG MT & CỖ MÁY NƯỚ",
       "title": "CỤM 2: HỢP KIM VŨ TRỤ BIG MT & CỖ MÁY NƯỚNG BÁNH ĐIÊN LOẠN",
-      "text": "Kiểm kê khí tài cận chiến tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true,
       "bgm_cmd": "switch:science_secrecy"
     },
@@ -638,7 +657,8 @@
       "slot": "left",
       "motion": "bounce",
       "action": "gõ nhẹ đầu bút lên bề mặt gốm-kim loại nghe tiếng cách đanh gọn, mắt sáng quắc",
-      "text": "Nhẹ bẫng như nhựa mà độ cứng bề mặt lại tiệm cận kim cương! Mayling, cho tôi cắt đúng một mẩu nhỏ mang về khoang lab dã chiến phân tích cấu trúc mạng tinh thể nhé? Chỉ một mẩu thôi!"
+      "text": "Nhẹ bẫng như nhựa mà độ cứng bề mặt lại tiệm cận kim cương! Mayling, cho tôi cắt đúng một mẩu nhỏ mang về khoang lab dã chiến phân tích cấu trúc mạng tinh thể nhé? Chỉ một mẩu thôi!",
+      "bg": "elmo_lab"
     },
     {
       "type": "dialogue",
@@ -663,7 +683,7 @@
     {
       "type": "weapon_card",
       "chapter": "w3",
-      "bg": "armory_ordnance",
+      "bg": "elmo_lab",
       "bg_zoom": 1.02,
       "weapon_key": "super_heated_saturnite",
       "index": 3,
@@ -695,7 +715,7 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "krolik",
-      "expr": "neutral",
+      "expr": "disdain",
       "slot": "left",
       "motion": "nod",
       "action": "nheo mắt nhìn khối nhiệt đỏ rực cháy mãi không cần dây dẫn hay pin cấp nguồn, tấm tắc công nhận",
@@ -724,13 +744,7 @@
     {
       "type": "narration",
       "chapter": "w3",
-      "bg": "armory_ordnance",
-      "text": "SOẠT… SOẠT…"
-    },
-    {
-      "type": "narration",
-      "chapter": "w3",
-      "bg": "armory_ordnance",
+      "bg": "elmo_lab",
       "text": "(Mayling đặt cặp găng đỏ rực vào khay cách nhiệt, đóng nắp hòm rồi nhấc lên hai chiếc rương gỗ buộc dây da cuối cùng. Một mùi hăng nồng hoang dã lập tức xộc ra ngay khi nắp vừa hé.)"
     },
     {
@@ -760,7 +774,7 @@
       "bg_zoom": 1.0,
       "tag": "CỤM 3 // SINH HỌC ĐỘT BIẾN",
       "title": "CỤM 3: SINH HỌC ĐỘT BIẾN — MÓNG VUỐT BỌ NGỰA KHỔNG LỒ & ĐƯỜNG LANG QUYỀN",
-      "text": "Kiểm kê khí tài cận chiến tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true,
       "bgm_cmd": "switch:cafe_springfield"
     },
@@ -791,7 +805,7 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "centaureissi",
-      "expr": "happy",
+      "expr": "shy",
       "slot": "right",
       "motion": "recoil",
       "action": "khẽ lùi hẳn nửa bước với nụ cười cứng đờ, tay siết chặt cán chổi lau sàn",
@@ -843,7 +857,7 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "jiangyu",
-      "expr": "happy",
+      "expr": "eager",
       "slot": "left",
       "motion": "bounce",
       "action": "đọc to cái tên 'Cái Ôm Của Vua Bọ Ngựa' rồi bật cười khoái chí vỗ đùi đôm đốp",
@@ -863,22 +877,80 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "springfield",
-      "expr": "wink",
+      "expr": "happy",
       "slot": "left",
       "motion": "nod",
       "action": "mỉm cười dịu dàng đặt khay trà xuống bàn, ánh mắt đầy kiên quyết",
       "text": "Ara ara~ Được cả Voymastina công nhận thì quý thật đấy, nhưng các bé nhớ mang cả hai cặp càng đi ngâm cồn sát trùng và khử mùi thật kỹ rồi mới cất vào tủ kính khoang tàu, kẻo ám mùi côn trùng đất hoang nhé~"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "đóng cuốn sổ kiểm kê đánh bộp một tiếng, ngả người ra ghế thở phào nhẹ nhõm",
+      "text": "Chốt sổ trọn bộ năm món quyền giáp dị biệt cuối cùng rồi nhé Chỉ huy!! Cưa đĩa, hợp kim vũ trụ, máy nướng bánh mì, rồi cả càng bọ ngựa… em kiểm kê mà tưởng mình đang đi dạo trong trại thí nghiệm!",
+      "sfx": "book_slam",
+      "screen_shake": true,
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.0,
+      "bgm_cmd": "switch:whisper",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "vector",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "lặng lẽ nhấc hộp cách nhiệt đựng đôi Super-Heated Saturnite Fist kẹp gọn dưới cánh tay, giọng phẳng lặng",
+      "text": "Đôi găng nung đỏ này tôi giữ. Khỏi cần gửi về khoang lab.",
+      "bg": "elmo_lab"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "jiangyu",
+      "expr": "eager",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "hào hứng hạ tấn tạo dáng Đường Lang Quyền, đôi mắt sáng rực",
+      "text": "Cuối tuần này em quay lại một thước phim Bọ Ngựa Quyền cực cháy! Ai muốn làm đối thủ bị đánh thì giơ tay lên nào!!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "voymastina",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "lặng lẽ giơ thẳng một cánh tay lên, gương mặt không chút biểu cảm",
+      "text": "Tôi. Đấm thẳng."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "centaureissi",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "nod",
+      "action": "chống cán chổi lau sàn, mỉm cười rất nhẹ nhưng đầy uy lực",
+      "text": "Hai người cứ ra boong sau mà diễn. Nhưng trước hết, hai cặp càng bọ ngựa kia phải rửa nước nóng, ngâm cồn sát trùng, phơi nắng kỹ càng rồi mới được cất vào tủ kính tàu Elmo. Không bàn cãi.",
+      "bg": "elmo_deck_outside"
     }
   ],
   "summary_table": {
-    "title": "BẢNG TỔNG HỢP KIỂM KÊ CẬN CHIẾN (ELMO MELEE FACT — TẬP M6)",
+    "title": "BẢNG TỔNG HỢP KIỂM KÊ KHÍ TÀI (ELMO MELEE FACT — TẬP M6)",
     "columns": [
       "STT",
-      "Binh khí",
+      "Khí tài",
       "Nguồn / Mod",
       "Chủng loại / Tính năng",
       "Nhân sự liên quan",
-      "Có mặt trên Elmo?"
+      "Trên Elmo?"
     ],
     "rows": [
       {
@@ -889,7 +961,7 @@
         "feature": "Găng cưa đĩa công nghiệp The Divide (xuyên giáp, xẻ liên tục)",
         "personnel": "Soppo; Balthilde; Centaureissi",
         "on_elmo": "Có",
-        "jump_step": 8
+        "jump_step": 6
       },
       {
         "stt": "2",
@@ -899,7 +971,7 @@
         "feature": "Quyền giáp hợp kim vũ trụ Big MT (siêu nhẹ, giữ nhiệt vô hạn)",
         "personnel": "Persica; Cheeta; Mayling",
         "on_elmo": "Có",
-        "jump_step": 18
+        "jump_step": 16
       },
       {
         "stt": "3",
@@ -909,7 +981,7 @@
         "feature": "Độc bản nung đỏ từ Máy Nướng Bánh AI (cháy vĩnh viễn, +Pyromaniac)",
         "personnel": "Vector; Krolik; Mayling",
         "on_elmo": "Có",
-        "jump_step": 22
+        "jump_step": 20
       },
       {
         "stt": "4",
@@ -919,7 +991,7 @@
         "feature": "Găng càng Bọ ngựa Khổng lồ (răng cưa chí mạng cao, Đường Lang Quyền)",
         "personnel": "Jiangyu; Centaureissi",
         "on_elmo": "Có",
-        "jump_step": 32
+        "jump_step": 29
       },
       {
         "stt": "5",
@@ -929,7 +1001,7 @@
         "feature": "Độc bản càng \"Vua Bọ Ngựa\" (cỡ đại, sát thương & chí mạng vượt trội)",
         "personnel": "Jiangyu; Voymastina; Springfield",
         "on_elmo": "Có",
-        "jump_step": 36
+        "jump_step": 33
       }
     ]
   }

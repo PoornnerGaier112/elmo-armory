@@ -1797,7 +1797,7 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "basti",
-      "expr": "happy",
+      "expr": "excited",
       "slot": "right",
       "motion": "bounce",
       "action": "bật dậy khỏi hòm đạn, vẫy tay rối rít đầy hào hứng",
@@ -1976,8 +1976,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "đang nằm dài ngáp ngắn ngáp dài trên thùng đạn bỗng bật dậy chớp mắt liên hồi khi thấy báng gỗ gắn trên thân PKP",
-      "text": "Ơ… ai lại lấy báng gỗ của đàn chị PKM lắp sang thân PKP của tôi, rồi thay cả dây đạn liền 25 viên thành mắt xích thép tự bung thế này?! Dân độ súng vùng này nghịch ngợm thật đấy…",
-      "sfx": "shell_drop"
+      "text": "Ơ… ai lại lấy báng gỗ của đàn chị PKM lắp sang thân PKP của tôi, rồi thay cả dây đạn liền 25 viên thành mắt xích thép tự bung thế này?! Dân độ súng vùng này nghịch ngợm thật đấy…"
     },
     {
       "type": "dialogue",
@@ -1987,8 +1986,7 @@
       "slot": "left",
       "motion": "nod",
       "action": "vừa nghe tới cụm 'mắt xích thép tự rã' liền giật bắn mình, vội vồ ngay cây chổi góc tường ôm chặt vào ngực",
-      "text": "Á á á!! Lại dây đạn tự bung mắt xích văng rào rào giống con Heo M60 hôm bữa hả trời?! Em quét mắt xích muốn gãy lưng rồi!!",
-      "sfx": "shell_drop"
+      "text": "Á á á!! Lại dây đạn tự bung mắt xích văng rào rào giống con Heo M60 hôm bữa hả trời?! Em quét mắt xích muốn gãy lưng rồi!!"
     },
     {
       "type": "dialogue",
@@ -2004,9 +2002,9 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "left",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "kéo kiện hàng thứ hai bóng loáng ra giữa bàn, vỗ vỗ lên nắp",
       "text": "Xong mấy cây đại bác với trung liên rồi nhé, giờ tới phần tinh tế hơn! Kiện này toàn hàng chế tạo bên Đức với hàng hiệu bên Mỹ — ai thích chơi tinh xảo thì lại gần xem đi ạ!"
     },
@@ -2111,8 +2109,7 @@
       "slot": "right",
       "motion": "bounce",
       "action": "mỉm cười dịu dàng bước tới vỗ vai cô em shotgun, rồi nhìn sang Chỉ huy ngọt lịm",
-      "text": "Ara ara~ Chúc mừng bé M590 đoàn tụ với đúng khẩu súng của mình nhé. Còn chị Helen vẫn đang ngoan ngoãn chờ cục cưng Chỉ huy sớm tìm khẩu DP-12 hai nòng về đây~",
-      "sfx": "shotgun_rack"
+      "text": "Ara ara~ Chúc mừng bé M590 đoàn tụ với đúng khẩu súng của mình nhé. Còn chị Helen vẫn đang ngoan ngoãn chờ cục cưng Chỉ huy sớm tìm khẩu DP-12 hai nòng về đây~"
     },
     {
       "type": "weapon_card",
@@ -2163,16 +2160,15 @@
       "slot": "left",
       "motion": "nod",
       "action": "đảo que kẹo mút trong miệng, lầm bầm một câu cực ngắn",
-      "text": "Bơm tay lắp băng rời… vẫn chậm hơn xả tự động của tôi.",
-      "sfx": "mag_insert"
+      "text": "Bơm tay lắp băng rời… vẫn chậm hơn xả tự động của tôi."
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "right",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "thở hắt ra khi kéo nốt kiện sắt gia cường cuối cùng lên bàn, lau trán nhắc lớn",
       "text": "Thùng cuối cùng này nặng bằng cả hai thùng kia cộng lại luôn đó!! Ai đang cầm đồ chơi nào thì đặt xuống giùm em, đừng để rớt vào chân em nha!"
     },
@@ -2226,9 +2222,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "nắm khung tay cầm cưa xích nhấc bổng khẩu đại liên lên bằng một tay nhẹ tênh",
-      "text": "Nhẹ hơn tôi nghĩ.",
-      "sfx": "chainsaw_rev",
-      "screen_shake": true
+      "text": "Nhẹ hơn tôi nghĩ."
     },
     {
       "type": "dialogue",
@@ -2270,8 +2264,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "khẽ mỉm cười hiếm hoi khi nhận ra con dấu đồng hương Nam Phi trên thân ổ xoay",
-      "text": "Milkor của quê hương tôi. Ổ xoay sáu quả lựu 40mm lên dây cót — hỏa lực yểm trợ tầm trung cực kỳ tin cậy.",
-      "sfx": "revolver_spin"
+      "text": "Milkor của quê hương tôi. Ổ xoay sáu quả lựu 40mm lên dây cót — hỏa lực yểm trợ tầm trung cực kỳ tin cậy."
     },
     {
       "type": "dialogue",
@@ -2293,8 +2286,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "đứng bên che miệng cười khúc khích, nháy mắt xúi bẩy đầy tinh quái",
-      "text": "Nhồi thử lựu đạn khí gây tê đặc chế của chị vào cả sáu buồng ổ xoay đi, Soppo~ Chắc cả hàng địch ngủ ngon lành luôn đó~♡",
-      "sfx": "revolver_spin"
+      "text": "Nhồi thử lựu đạn khí gây tê đặc chế của chị vào cả sáu buồng ổ xoay đi, Soppo~ Chắc cả hàng địch ngủ ngon lành luôn đó~♡"
     },
     {
       "type": "dialogue",
@@ -2320,7 +2312,7 @@
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "cheyanne",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
       "action": "ôm chú gấu bông cá mập cùng bao đàn guitar vào lòng, má đỏ ửng cúi đầu thật thấp đầy ấm áp",
@@ -2348,8 +2340,7 @@
       "slot": "left",
       "motion": "nod",
       "action": "lại đổ ụp người nằm dài ra trên thùng đạn, ngáp một cái lười biếng",
-      "text": "Ừm… em cứ yên tâm nghỉ ngơi ở đây nhé cô bé bắn tỉa. Còn khẩu Pulemyot kia lát nữa tôi đổi về dây liền 25 viên cho đỡ phiền — đừng để Mayling ôm dây mắt xích thép lại gần tôi là được…",
-      "sfx": "shell_drop"
+      "text": "Ừm… em cứ yên tâm nghỉ ngơi ở đây nhé cô bé bắn tỉa. Còn khẩu Pulemyot kia lát nữa tôi đổi về dây liền 25 viên cho đỡ phiền — đừng để Mayling ôm dây mắt xích thép lại gần tôi là được…"
     },
     {
       "type": "dialogue",
@@ -2359,8 +2350,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "ôm chặt cây chổi quét sàn, nước mắt chảy ròng ròng",
-      "text": "Hu hu… cái mắt xích thép tự rã đó, em nhìn thôi cũng đã thấy ám ảnh rồi!! Cứ tưởng khui hàng xong là đỡ khổ, ai ngờ lại mọc thêm một sợi dây đạn nữa — chị Peritya nhớ đổi sớm giùm em nha!!",
-      "sfx": "shell_drop"
+      "text": "Hu hu… cái mắt xích thép tự rã đó, em nhìn thôi cũng đã thấy ám ảnh rồi!! Cứ tưởng khui hàng xong là đỡ khổ, ai ngờ lại mọc thêm một sợi dây đạn nữa — chị Peritya nhớ đổi sớm giùm em nha!!"
     },
     {
       "type": "dialogue",
