@@ -33,17 +33,17 @@
   "bgm": {
     "calm": {
       "id": "calm",
-      "title": "Sojourn — Elmo Daily",
+      "title": "Rest Time — Elmo Crew Deck",
       "src": "assets/bgm/vn/elmo_daily_calm.mp3"
     },
     "banter": {
       "id": "banter",
-      "title": "Zucchero Café — Light Banter",
+      "title": "Lightleap Pickup — Elmo Lounge",
       "src": "assets/bgm/vn/elmo_banter_light.mp3"
     },
     "tension": {
       "id": "tension",
-      "title": "Central Computer Room — Ordnance Inspection",
+      "title": "Enemies at Hand — Tactical Tension",
       "src": "assets/bgm/vn/elmo_tension_beat.mp3"
     }
   },
@@ -231,7 +231,7 @@
       "bg": "armory_main",
       "bg_zoom": 1.0,
       "bgm_cmd": "switch:calm",
-      "tag": "ELMO MELEE FACT · TẬP M5",
+      "tag": "ELMO MELEE · TẬP M5",
       "title": "Elmo Melee Fact — Tập M5: Quyền Giáp Khí Nén & Cú Đấm Shotgun Nổ Xác",
       "text": "Nói chuyện lãn lơ · Khoang Khí Tài Tàu Elmo · Ngoại Truyện Binh Khí Lạnh — Director's Cut (5 bộ quyền giáp cận chiến, chờ cấp mã #ID)",
       "clear_stage": true
@@ -308,7 +308,7 @@
       "chapter": "w1",
       "bg": "armory_workbench",
       "bg_zoom": 1.0,
-      "tag": "CỤM 1 // QUYỀN GIÁP KHÍ NÉN CỔ ĐIỂN",
+      "tag": "CỤM 1 // KHÍ NÉN CỔ ĐIỂN",
       "title": "CỤM 1: QUYỀN GIÁP KHÍ NÉN CỔ ĐIỂN — ĐỐI CHIẾU TRỰC DIỆN POWER FIST FALLOUT 4",
       "text": "Găng đấm trợ lực khí nén chuẩn quân sự tiền chiến Thủ đô Hoang tàn & Mojave đối chiếu trực diện với phiên bản công nghiệp vùng Commonwealth.",
       "clear_stage": true
@@ -536,7 +536,7 @@
       "chapter": "w4",
       "bg": "armory_ordnance",
       "bg_zoom": 1.03,
-      "tag": "CỤM 2 // CÚ ĐẤM ĐẠN HOA CẢI & QUẢ BOM SỐNG",
+      "tag": "CỤM 2 // HỎA LỰC CẬN CHIẾN",
       "title": "CỤM 2: CÚ ĐẤM ĐẠN HOA CẢI — BALLISTIC FIST & QUẢ BOM SỐNG TWO-STEP GOODBYE",
       "text": "Khi lực đấm cận chiến kết hợp thẳng hai họng nòng shotgun 12-gauge bắn ở cự ly 0 cm — và cơ chế biến xác địch thành bom hẹn giờ.",
       "clear_stage": true

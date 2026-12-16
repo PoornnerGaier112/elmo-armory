@@ -1,0 +1,2879 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090b0f">
+<link rel="icon" type="image/png" href="assets/logo_elmo.png">
+<title>Elmo Armory — Visual Novel Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-canvas: #090b0f;
+    --surface-matte: rgba(18, 21, 27, 0.95);
+    --surface-pill: rgba(15, 18, 24, 0.68);
+    --accent-elmo: #f07c24;
+    --text-primary: #eef1f5;
+    --text-name: #ffffff;
+    --text-action: #8b95a5;
+    --text-faction: #8e98a8;
+    --border-hairline: rgba(255, 255, 255, 0.14);
+    --border-faint: rgba(255, 255, 255, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    user-select: none;
+  }
+
+  /* Custom dark hairline scrollbars */
+  .dialogue-body,
+  .wc-body,
+  .vn-modal-body {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  }
+  .dialogue-body::-webkit-scrollbar,
+  .wc-body::-webkit-scrollbar,
+  .vn-modal-body::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .dialogue-body::-webkit-scrollbar-track,
+  .wc-body::-webkit-scrollbar-track,
+  .vn-modal-body::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .dialogue-body::-webkit-scrollbar-thumb,
+  .wc-body::-webkit-scrollbar-thumb,
+  .vn-modal-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+  }
+  .dialogue-body::-webkit-scrollbar-thumb:hover,
+  .wc-body::-webkit-scrollbar-thumb:hover,
+  .vn-modal-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.36);
+  }
+
+  /* Viewport Host & Desktop 390x844 Mobile Frame Simulator */
+  .vn-viewport-host {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #06080c;
+    transition: padding 0.25s ease;
+  }
+
+  .vn-viewport-host.mobile-sim-active {
+    padding: 16px;
+    background:
+      radial-gradient(circle at 50% 25%, rgba(240, 124, 36, 0.07), transparent 55%),
+      #06080c;
+  }
+
+  .vn-app {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-canvas);
+    transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), height 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.26s ease;
+  }
+
+  .vn-viewport-host.mobile-sim-active .vn-app {
+    width: 390px;
+    height: min(844px, calc(100vh - 32px));
+    border-radius: 26px;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.88);
+  }
+
+  .mobile-sim-exit {
+    display: none;
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    z-index: 200;
+    align-items: center;
+    gap: 8px;
+    background: rgba(18, 21, 27, 0.92);
+    color: #eef1f5;
+    border: 1px solid rgba(240, 124, 36, 0.55);
+    padding: 8px 14px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+  .mobile-sim-exit:hover {
+    background: rgba(240, 124, 36, 0.18);
+    color: #fff;
+  }
+  .vn-viewport-host.mobile-sim-active .mobile-sim-exit {
+    display: inline-flex;
+  }
+
+  /* =========================================================
+     FLOATING MINIMAL GFL2 HUD
+     ========================================================= */
+  .hud-float-left {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+
+  .hud-episode-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 12px 5px 10px;
+    background: rgba(12, 15, 20, 0.52);
+    backdrop-filter: blur(6px);
+    border-left: 2px solid var(--accent-elmo);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .hud-ep-code {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #eef1f5;
+    white-space: nowrap;
+  }
+
+  .hud-ep-sep {
+    width: 1px;
+    height: 11px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .hud-step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: #9aa4b4;
+    white-space: nowrap;
+  }
+
+  .hud-scene-loc {
+    font-size: 0.7rem;
+    color: rgba(203, 213, 225, 0.75);
+    letter-spacing: 0.05em;
+    padding-left: 2px;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Top-Right Floating Translucent Pill Controls */
+  .hud-float-right {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+
+  .gfl-pill-btn {
+    appearance: none;
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 999px;
+    background: var(--surface-pill);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid var(--border-hairline);
+    color: #d6dce6;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.73rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .gfl-pill-btn.icon-only {
+    width: 32px;
+    padding: 0;
+  }
+
+  .gfl-pill-btn svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  .gfl-pill-btn:hover {
+    background: rgba(30, 35, 45, 0.85);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+  }
+
+  .gfl-pill-btn.active {
+    background: rgba(240, 124, 36, 0.2);
+    border-color: rgba(240, 124, 36, 0.75);
+    color: #ffffff;
+  }
+
+  /* Collapsed Weapon Recall Pill (Top-Right, left of TOC button) */
+  .weapon-mini-badge {
+    display: none;
+    height: 32px;
+    padding: 0 11px 0 6px;
+    border-radius: 999px;
+    background: rgba(15, 18, 24, 0.76);
+    border-color: rgba(240, 124, 36, 0.55);
+    color: #eef1f5;
+    gap: 6px;
+    max-width: 220px;
+  }
+  .weapon-mini-badge.visible {
+    display: inline-flex;
+    animation: gentleFadeIn 0.24s ease;
+  }
+  .weapon-mini-badge:hover {
+    background: rgba(240, 124, 36, 0.2);
+    border-color: var(--accent-elmo);
+    color: #ffffff;
+  }
+  .weapon-mini-badge img {
+    width: 26px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.8));
+  }
+  .weapon-mini-name {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #eef1f5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Clean UI-Hidden viewing state */
+  .vn-app.ui-hidden .hud-float-left,
+  .vn-app.ui-hidden .hud-float-right,
+  .vn-app.ui-hidden .layer-textbox {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .restore-ui-hint {
+    position: absolute;
+    bottom: 18px;
+    right: 22px;
+    z-index: 48;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(15, 18, 24, 0.65);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #cbd5e1;
+    font-size: 0.72rem;
+    cursor: pointer;
+  }
+  .vn-app.ui-hidden .restore-ui-hint {
+    display: inline-flex;
+  }
+
+  /* =========================================================
+     3-LAYER STAGE
+     ========================================================= */
+  .vn-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .vn-stage.shaking {
+    animation: impactShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+
+  @keyframes impactShake {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    12% { transform: translate3d(-6px, -3px, 0); }
+    26% { transform: translate3d(6px, 3px, 0); }
+    42% { transform: translate3d(-5px, 2px, 0); }
+    58% { transform: translate3d(4px, -2px, 0); }
+    74% { transform: translate3d(-2px, 1px, 0); }
+  }
+
+  /* Subtle impact flash overlay */
+  .stage-flash {
+    position: absolute;
+    inset: 0;
+    z-index: 26;
+    background: radial-gradient(circle at 50% 45%, rgba(255, 232, 200, 0.28), rgba(255, 255, 255, 0.06) 65%, transparent 100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .stage-flash.trigger {
+    animation: flashPulse 0.32s ease-out;
+  }
+  @keyframes flashPulse {
+    0% { opacity: 0.85; }
+    100% { opacity: 0; }
+  }
+
+  /* LAYER 1: DUAL CROSSFADE 16:9 BACKGROUNDS WITH CAMERA ZOOM */
+  .layer-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    background: #090b0f;
+  }
+
+  .bg-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    opacity: 0;
+    filter: brightness(0.84) contrast(1.03) saturate(0.94);
+    transform: scale(1.0);
+    transition: opacity 0.45s ease, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .bg-layer.active {
+    opacity: 1;
+  }
+
+  .bg-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background:
+      radial-gradient(ellipse at 50% 38%, rgba(9, 11, 15, 0.02) 38%, rgba(5, 7, 11, 0.62) 100%),
+      linear-gradient(180deg, rgba(8, 10, 15, 0.44) 0%, rgba(8, 10, 15, 0) 16%, rgba(8, 10, 15, 0) 64%, rgba(9, 11, 15, 0.55) 100%);
+    pointer-events: none;
+  }
+
+  /* LAYER 2: CHARACTER SPRITES (CANON-SCALED & UNOBSTRUCTED FACES) */
+  .layer-sprites {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .sprite-slot {
+    position: absolute;
+    bottom: 2%;
+    height: 88%;
+    max-height: 820px;
+    width: 48%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    --char-scale: 1;
+    --char-offset-y: 0px;
+    transform-origin: bottom center;
+    transition:
+      opacity 0.28s ease,
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.28s ease;
+    will-change: transform, filter, opacity;
+  }
+
+  .sprite-slot.slot-left {
+    left: 2%;
+  }
+
+  .sprite-slot.slot-right {
+    right: 2%;
+  }
+
+  .sprite-slot.visible {
+    opacity: 1;
+  }
+
+  .sprite-slot.speaking {
+    z-index: 14;
+    filter: brightness(1) drop-shadow(0 14px 28px rgba(0, 0, 0, 0.55));
+    transform: translate3d(0, var(--char-offset-y), 0) scale(calc(var(--char-scale) * 1.02));
+  }
+
+  .sprite-slot.listening {
+    z-index: 11;
+    filter: brightness(0.5) saturate(0.82) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5));
+    transform: translate3d(0, calc(var(--char-offset-y) + 8px), 0) scale(calc(var(--char-scale) * 0.98));
+  }
+
+  .sprite-img-wrap {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .sprite-slot img {
+    height: 100%;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    object-position: bottom center;
+    display: block;
+  }
+
+  .sprite-img-wrap.motion-bounce {
+    animation: charBounce 0.42s cubic-bezier(0.25, 1.35, 0.5, 1);
+  }
+  .sprite-img-wrap.motion-shake {
+    animation: charShake 0.4s ease-in-out;
+  }
+  .sprite-img-wrap.motion-nod {
+    animation: charNod 0.36s ease-out;
+  }
+
+  @keyframes charBounce {
+    0% { transform: translateY(0); }
+    35% { transform: translateY(-14px); }
+    65% { transform: translateY(2px); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes charShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-9px); }
+    42% { transform: translateX(8px); }
+    64% { transform: translateX(-6px); }
+    82% { transform: translateX(4px); }
+  }
+  @keyframes charNod {
+    0% { transform: translateY(0); }
+    42% { transform: translateY(9px); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes gentleFadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* =========================================================
+     WEAPON CARD (GFL2 MATTE CHARCOAL WITH TECHNICAL RETICLES)
+     ========================================================= */
+  .weapon-card-overlay {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    width: min(860px, calc(100% - 32px));
+    max-height: calc(100% - 31% - 56px);
+    display: none;
+    flex-direction: column;
+    background: var(--surface-matte);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-hairline);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .weapon-card-overlay.visible {
+    display: flex;
+    animation: cardFadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes cardFadeSlide {
+    from { opacity: 0; transform: translate(-50%, -14px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+
+  .reticle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .reticle.tl { top: 0; left: 0; border-top: 2px solid var(--accent-elmo); border-left: 2px solid var(--accent-elmo); }
+  .reticle.tr { top: 0; right: 0; border-top: 2px solid var(--accent-elmo); border-right: 2px solid var(--accent-elmo); }
+  .reticle.bl { bottom: 0; left: 0; border-bottom: 2px solid var(--accent-elmo); border-left: 2px solid var(--accent-elmo); }
+  .reticle.br { bottom: 0; right: 0; border-bottom: 2px solid var(--accent-elmo); border-right: 2px solid var(--accent-elmo); }
+
+  .wc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border-hairline);
+    background: rgba(255, 255, 255, 0.02);
+    flex-shrink: 0;
+  }
+
+  .wc-head-left {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .wc-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .wc-code {
+    color: var(--accent-elmo);
+    font-weight: 600;
+  }
+
+  .wc-meta-pill {
+    color: #9aa4b4;
+    padding: 1px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .wc-title {
+    margin: 0;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: clamp(1rem, 1.9vw, 1.22rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+
+  .wc-ghost-btn {
+    appearance: none;
+    background: transparent;
+    color: #9aa4b4;
+    border: 1px solid var(--border-hairline);
+    padding: 5px 10px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 500;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .wc-ghost-btn:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .wc-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(220px, 43%) 1fr;
+    gap: 18px;
+    padding: 16px 18px;
+    overflow-y: auto;
+    align-items: center;
+  }
+
+  .wc-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #0d1016;
+    border: 1px solid var(--border-faint);
+    padding: 14px;
+    overflow: hidden;
+  }
+
+  .wc-loc-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    filter: blur(4px) brightness(0.42) saturate(0.75);
+    transform: scale(1.08);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .wc-loc-bg.active {
+    opacity: 1;
+  }
+
+  .wc-loc-caption {
+    position: relative;
+    z-index: 2;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(226, 232, 240, 0.72);
+    align-self: flex-start;
+  }
+
+  .wc-visual img.wc-weapon-img {
+    position: relative;
+    z-index: 2;
+    max-width: 100%;
+    max-height: 185px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.85));
+  }
+
+  .wc-compare-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .wc-cmp-btn {
+    flex: 1 1 0;
+    appearance: none;
+    background: rgba(15, 18, 24, 0.78);
+    color: #9aa4b4;
+    border: 1px solid var(--border-hairline);
+    padding: 5px 8px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .wc-cmp-btn.active {
+    background: rgba(240, 124, 36, 0.18);
+    border-color: var(--accent-elmo);
+    color: #ffffff;
+  }
+
+  .wc-cmp-btn.active-alt {
+    background: rgba(224, 176, 62, 0.18);
+    border-color: #d9a738;
+    color: #f8e4a8;
+  }
+
+  .wc-cmp-caption {
+    position: relative;
+    z-index: 2;
+    font-size: 0.74rem;
+    color: #b4bece;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .wc-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wc-bullets {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .wc-bullets li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 0.85rem;
+    line-height: 1.54;
+    color: #dce2ec;
+  }
+
+  .wc-bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 5px;
+    height: 1.5px;
+    background: var(--accent-elmo);
+  }
+
+  .wc-lore-toggle {
+    align-self: flex-start;
+    background: transparent;
+    border: none;
+    color: #8e98a8;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 500;
+    padding: 0;
+    cursor: pointer;
+    border-bottom: 1px dashed rgba(142, 152, 168, 0.5);
+  }
+  .wc-lore-toggle:hover {
+    color: #eef1f5;
+  }
+
+  .wc-full-lore {
+    display: none;
+    font-size: 0.78rem;
+    line-height: 1.58;
+    color: #b8c2d2;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 2px solid var(--accent-elmo);
+    padding: 9px 12px;
+  }
+  .wc-full-lore.open {
+    display: block;
+  }
+
+  .wc-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px 18px 12px;
+    border-top: 1px solid var(--border-faint);
+    background: rgba(11, 14, 19, 0.55);
+    flex-shrink: 0;
+  }
+
+  .gfl-primary-btn {
+    appearance: none;
+    background: var(--accent-elmo);
+    color: #0b0e14;
+    border: none;
+    padding: 7px 18px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+  }
+  .gfl-primary-btn:hover {
+    filter: brightness(1.08);
+  }
+
+  /* =========================================================
+     LAYER 3: FULL-WIDTH GFL2: EXILIUM CINEMA TEXTBOX
+     ========================================================= */
+  .layer-textbox {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 35;
+    min-height: 26%;
+    max-height: 31%;
+    background: linear-gradient(
+      to top,
+      rgba(9, 11, 15, 0.96) 0%,
+      rgba(12, 15, 20, 0.86) 72%,
+      rgba(12, 15, 20, 0) 100%
+    );
+    padding: 36px clamp(18px, 4vw, 48px) clamp(16px, 2.4vh, 24px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+
+  .dialogue-container {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    pointer-events: auto;
+    --speaker-color: #f07c24;
+    --speaker-color-2: #f07c24;
+  }
+
+  .speaker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    min-height: 26px;
+  }
+
+  .speaker-ident {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .speaker-bar {
+    width: 3px;
+    height: 18px;
+    background: var(--speaker-color);
+    flex-shrink: 0;
+  }
+
+  .dialogue-container.is-vector .speaker-bar {
+    background: linear-gradient(180deg, #4ea8de 0%, #e07a32 100%);
+  }
+
+  .speaker-name {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: clamp(1.12rem, 1.8vw, 1.31rem);
+    font-weight: 700;
+    color: var(--text-name);
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .speaker-faction {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-faction);
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .voice-replay-btn {
+    appearance: none;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #8e98a8;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.16s ease;
+    padding: 0;
+  }
+  .voice-replay-btn svg {
+    width: 12px;
+    height: 12px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .voice-replay-btn:hover,
+  .voice-replay-btn.playing {
+    color: #fff;
+    border-color: var(--accent-elmo);
+    background: rgba(240, 124, 36, 0.16);
+  }
+  .voice-replay-btn.hidden {
+    display: none;
+  }
+
+  .step-arrows {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .arrow-ghost-btn {
+    appearance: none;
+    background: rgba(15, 18, 24, 0.5);
+    color: #9aa4b4;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    height: 24px;
+    padding: 0 9px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .arrow-ghost-btn:hover:not(:disabled) {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  .arrow-ghost-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .speaker-divider {
+    position: relative;
+    width: 100%;
+    height: 1px;
+    background: var(--border-hairline);
+    margin-bottom: 11px;
+  }
+
+  .speaker-divider::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 44px;
+    height: 1px;
+    background: var(--speaker-color);
+  }
+
+  .dialogue-body {
+    position: relative;
+    min-height: 82px;
+    max-height: 122px;
+    overflow-y: auto;
+    padding-right: 26px;
+  }
+
+  .dialogue-action {
+    font-size: 13.5px;
+    font-style: italic;
+    color: var(--text-action);
+    line-height: 1.45;
+    margin-bottom: 5px;
+  }
+
+  .dialogue-action.empty,
+  .vn-app.hide-actions .dialogue-action {
+    display: none;
+  }
+
+  .dialogue-text {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 17.5px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--text-primary);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.72);
+  }
+
+  .dialogue-text.is-narration {
+    color: #d7dee8;
+  }
+
+  .narration-heading {
+    display: block;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 3px;
+    letter-spacing: 0.01em;
+  }
+
+  .continue-tri {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    width: 12px;
+    height: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.16s ease;
+  }
+  .continue-tri svg {
+    width: 10px;
+    height: 10px;
+    fill: var(--accent-elmo);
+    display: block;
+  }
+  .continue-tri.ready {
+    opacity: 1;
+    animation: triPulse 1.15s ease-in-out infinite;
+  }
+  @keyframes triPulse {
+    0%, 100% { transform: translateY(0); opacity: 0.95; }
+    50% { transform: translateY(3px); opacity: 0.35; }
+  }
+
+  .bottom-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.06);
+    z-index: 40;
+  }
+  .bottom-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent-elmo);
+    transition: width 0.28s ease;
+  }
+
+  /* =========================================================
+     MODALS (GFL2 MATTE CHARCOAL)
+     ========================================================= */
+  .vn-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    background: rgba(6, 8, 12, 0.78);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .vn-modal-backdrop.open {
+    display: flex;
+    animation: gentleFadeIn 0.18s ease;
+  }
+
+  .vn-modal {
+    position: relative;
+    width: min(720px, 100%);
+    max-height: min(84vh, 100%);
+    background: var(--surface-matte);
+    border: 1px solid var(--border-hairline);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 26px 72px rgba(0, 0, 0, 0.85);
+  }
+  .vn-modal.wide {
+    width: min(960px, 100%);
+  }
+
+  .vn-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--border-hairline);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .vn-modal-head h2 {
+    margin: 0;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.94rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .vn-modal-head h2::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    background: var(--accent-elmo);
+    display: inline-block;
+  }
+
+  .vn-modal-body {
+    padding: 16px 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* TOC */
+  .toc-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border-faint);
+    border-left: 2px solid rgba(255, 255, 255, 0.22);
+    color: #d6dce6;
+    padding: 10px 14px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .toc-item:hover,
+  .toc-item.current {
+    background: rgba(240, 124, 36, 0.12);
+    border-color: rgba(240, 124, 36, 0.45);
+    border-left-color: var(--accent-elmo);
+    color: #ffffff;
+  }
+  .toc-step {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: #8b95a5;
+  }
+
+  /* Log */
+  .log-entry {
+    padding: 10px 13px;
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 2px solid #525d6e;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .log-entry:hover {
+    background: rgba(255, 255, 255, 0.055);
+  }
+  .log-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .log-act {
+    font-size: 0.74rem;
+    font-style: italic;
+    color: #8b95a5;
+  }
+  .log-txt {
+    font-size: 0.84rem;
+    color: #e4e9f1;
+    line-height: 1.5;
+  }
+
+  /* Audio settings */
+  .audio-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 13px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border-faint);
+  }
+  .audio-row label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #dce2ec;
+  }
+  .audio-ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .audio-select {
+    background: #0c0f15;
+    color: #eef1f5;
+    border: 1px solid var(--border-hairline);
+    padding: 5px 9px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.78rem;
+  }
+  input[type="range"] {
+    accent-color: var(--accent-elmo);
+    cursor: pointer;
+  }
+
+  /* Summary Outro Table */
+  .summary-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-faint);
+  }
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .summary-table th {
+    background: rgba(255, 255, 255, 0.04);
+    color: #9aa4b4;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 10px 11px;
+    border-bottom: 1px solid var(--border-hairline);
+    white-space: nowrap;
+  }
+  .summary-table td {
+    padding: 10px 11px;
+    border-bottom: 1px solid var(--border-faint);
+    color: #dce2ec;
+    vertical-align: middle;
+  }
+  .summary-table tr:hover td {
+    background: rgba(240, 124, 36, 0.06);
+  }
+  .sum-weapon-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+  }
+  .sum-weapon-cell img {
+    width: 52px;
+    height: 36px;
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 3px;
+    border: 1px solid var(--border-faint);
+  }
+  .elmo-status {
+    display: inline-block;
+    padding: 2px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: #5eead4;
+    border: 1px solid rgba(47, 168, 124, 0.45);
+    background: rgba(47, 168, 124, 0.12);
+  }
+  .outro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  /* =========================================================
+     MOBILE RESPONSIVE (< 768px & 390×844 SIMULATOR)
+     ========================================================= */
+  .vn-app.is-mobile .hud-float-left {
+    top: 10px;
+    left: 10px;
+  }
+  .vn-app.is-mobile .hud-scene-loc {
+    display: none;
+  }
+  .vn-app.is-mobile .hud-ep-code {
+    font-size: 0.68rem;
+  }
+  .vn-app.is-mobile .ep-sub-hide {
+    display: none;
+  }
+  .vn-app.is-mobile .hud-episode-tag {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+  .vn-app.is-mobile .hud-float-right {
+    top: 10px;
+    right: 10px;
+    gap: 4px;
+  }
+  .vn-app.is-mobile .gfl-pill-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+  }
+  .vn-app.is-mobile .gfl-pill-btn .btn-lbl {
+    display: none;
+  }
+  .vn-app.is-mobile .weapon-mini-badge {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 50%;
+    border-color: rgba(240, 124, 36, 0.55);
+  }
+  .vn-app.is-mobile .weapon-mini-badge img {
+    width: 18px;
+    height: 18px;
+  }
+  .vn-app.is-mobile .weapon-mini-name {
+    display: none;
+  }
+
+  /* Single active centerpiece speaker on narrow mobile screens */
+  .vn-app.is-mobile .sprite-slot {
+    width: 156%;
+    left: -28% !important;
+    right: auto !important;
+    bottom: 8%;
+    height: 82%;
+  }
+  .vn-app.is-mobile .sprite-slot.listening {
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+  .vn-app.is-mobile .sprite-slot.speaking {
+    opacity: 1 !important;
+  }
+
+  .vn-app.is-mobile .layer-textbox {
+    min-height: 28%;
+    max-height: 34%;
+    padding: 28px 14px 14px;
+  }
+  .vn-app.is-mobile .speaker-name {
+    font-size: 1.04rem;
+  }
+  .vn-app.is-mobile .speaker-faction {
+    display: none;
+  }
+  .vn-app.is-mobile .dialogue-action {
+    font-size: 12px;
+  }
+  .vn-app.is-mobile .dialogue-text {
+    font-size: 15px;
+    line-height: 1.56;
+  }
+  .vn-app.is-mobile .dialogue-body {
+    min-height: 76px;
+    max-height: 132px;
+  }
+  .vn-app.is-mobile .weapon-card-overlay {
+    top: 48px;
+    width: calc(100% - 16px);
+    max-height: calc(100% - 32% - 52px);
+  }
+  .vn-app.is-mobile .wc-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px;
+  }
+  .vn-app.is-mobile .wc-visual {
+    flex-shrink: 0;
+    min-height: 145px;
+  }
+  .vn-app.is-mobile .wc-specs {
+    flex-shrink: 0;
+  }
+  .vn-app.is-mobile .wc-visual img.wc-weapon-img {
+    max-height: 125px;
+  }
+  .vn-app.is-mobile .wc-bullets li {
+    font-size: 0.78rem;
+  }
+
+  @media (max-width: 767px) {
+    .hud-float-left { top: 10px; left: 10px; }
+    .hud-scene-loc { display: none; }
+    .hud-ep-code { font-size: 0.68rem; }
+    .ep-sub-hide { display: none; }
+    .hud-episode-tag { padding: 4px 8px; gap: 6px; }
+    .hud-float-right { top: 10px; right: 10px; gap: 4px; }
+    .gfl-pill-btn { width: 28px; height: 28px; padding: 0; }
+    .gfl-pill-btn .btn-lbl { display: none; }
+    #btnMobileSim { display: none; }
+    .weapon-mini-badge {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 50%;
+      border-color: rgba(240, 124, 36, 0.55);
+    }
+    .weapon-mini-badge img { width: 18px; height: 18px; }
+    .weapon-mini-name { display: none; }
+    .sprite-slot {
+      width: 156%;
+      left: -28% !important;
+      right: auto !important;
+      bottom: 8%;
+      height: 82%;
+    }
+    .sprite-slot.listening { opacity: 0 !important; pointer-events: none; }
+    .sprite-slot.speaking { opacity: 1 !important; }
+    .layer-textbox {
+      min-height: 28%;
+      max-height: 34%;
+      padding: 28px 14px 14px;
+    }
+    .speaker-name { font-size: 1.04rem; }
+    .speaker-faction { display: none; }
+    .dialogue-action { font-size: 12px; }
+    .dialogue-text { font-size: 15px; line-height: 1.56; }
+    .dialogue-body { min-height: 76px; max-height: 132px; }
+    .weapon-card-overlay {
+      top: 48px;
+      width: calc(100% - 16px);
+      max-height: calc(100% - 32% - 52px);
+    }
+    .wc-body {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      padding: 12px;
+    }
+    .wc-visual {
+      flex-shrink: 0;
+      min-height: 145px;
+    }
+    .wc-specs { flex-shrink: 0; }
+    .wc-visual img.wc-weapon-img { max-height: 125px; }
+    .wc-bullets li { font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+<div class="vn-viewport-host" id="viewportHost">
+  <button type="button" class="mobile-sim-exit" id="btnExitMobileSim">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    Thoát khung Mobile 390×844
+  </button>
+
+  <div class="vn-app" id="vnApp">
+    <!-- FLOATING TOP-LEFT TAG -->
+    <div class="hud-float-left">
+      <div class="hud-episode-tag">
+        <span class="hud-ep-code" id="hudEpCode">ELMO</span>
+        <span class="hud-ep-sep"></span>
+        <span class="hud-step-num" id="stepCounter">01 / --</span>
+      </div>
+      <div class="hud-scene-loc" id="hudSceneLoc"></div>
+    </div>
+
+    <!-- FLOATING TOP-RIGHT MINIMAL GFL2 PILL CONTROLS -->
+    <nav class="hud-float-right" aria-label="Điều khiển trình đọc">
+      <button type="button" class="gfl-pill-btn weapon-mini-badge" id="weaponMiniBadge" title="Mở lại hồ sơ khí tài">
+        <img id="weaponMiniImg" src="" alt="">
+        <span class="weapon-mini-name" id="weaponMiniName"></span>
+      </button>
+      <button type="button" class="gfl-pill-btn" id="btnToc" title="Mục lục (Phím M)">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/></svg>
+        <span class="btn-lbl">Mục lục</span>
+      </button>
+      <button type="button" class="gfl-pill-btn" id="btnAuto" title="Tự động chuyển câu (Phím A)">
+        <svg id="iconAuto" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span class="btn-lbl" id="lblAuto">Auto</span>
+      </button>
+      <button type="button" class="gfl-pill-btn" id="btnLog" title="Nhật ký thoại (Phím L)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        <span class="btn-lbl">Log</span>
+      </button>
+      <button type="button" class="gfl-pill-btn active" id="btnToggleAction" title="Ẩn/Hiện mô tả hành động (Phím H)">
+        <svg viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="btn-lbl" id="lblAction">Hành động</span>
+      </button>
+      <button type="button" class="gfl-pill-btn" id="btnAudio" title="Âm thanh BGM, Giọng nói &amp; SFX">
+        <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.5a9.5 9.5 0 0 1 0 13"/></svg>
+        <span class="btn-lbl">Âm thanh</span>
+      </button>
+      <button type="button" class="gfl-pill-btn icon-only" id="btnMobileSim" title="Xem khung Mobile 390×844">
+        <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      </button>
+      <button type="button" class="gfl-pill-btn icon-only" id="btnHideUi" title="Ẩn giao diện để ngắm cảnh (Phím U)">
+        <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      </button>
+    </nav>
+
+    <button type="button" class="restore-ui-hint" id="btnRestoreUi">
+      Hiện giao diện (U)
+    </button>
+
+    <!-- 3-LAYER VISUAL NOVEL STAGE -->
+    <main class="vn-stage" id="vnStage">
+      <!-- LAYER 1: DUAL CROSSFADE 16:9 BACKGROUNDS -->
+      <div class="layer-bg" aria-hidden="true">
+        <img id="bgLayerA" class="bg-layer active" src="" alt="">
+        <img id="bgLayerB" class="bg-layer" src="" alt="">
+        <div class="bg-vignette"></div>
+      </div>
+
+      <!-- SUBTLE IMPACT FLASH -->
+      <div class="stage-flash" id="stageFlash" aria-hidden="true"></div>
+
+      <!-- LAYER 2: CHARACTER SPRITES -->
+      <div class="layer-sprites" id="layerSprites">
+        <div class="sprite-slot slot-left" id="slotLeft">
+          <div class="sprite-img-wrap" id="wrapLeft">
+            <img id="imgLeft" src="" alt="" decoding="async">
+          </div>
+        </div>
+        <div class="sprite-slot slot-right" id="slotRight">
+          <div class="sprite-img-wrap" id="wrapRight">
+            <img id="imgRight" src="" alt="" decoding="async">
+          </div>
+        </div>
+      </div>
+
+      <!-- WEAPON CARD OVERLAY -->
+      <section class="weapon-card-overlay" id="weaponCardOverlay" aria-label="Hồ sơ khí tài">
+        <span class="reticle tl"></span><span class="reticle tr"></span>
+        <span class="reticle bl"></span><span class="reticle br"></span>
+
+        <div class="wc-header">
+          <div class="wc-head-left">
+            <div class="wc-meta-row">
+              <span class="wc-code" id="wcIndexTag">ARCHIVE // 01</span>
+              <span class="wc-meta-pill" id="wcModTag"></span>
+              <span class="wc-meta-pill" id="wcUniTag"></span>
+            </div>
+            <h2 class="wc-title" id="wcTitle"></h2>
+          </div>
+          <button type="button" class="wc-ghost-btn" id="wcCloseBtn">Thu gọn</button>
+        </div>
+
+        <div class="wc-body" id="wcBody">
+          <div class="wc-visual">
+            <img id="wcLocBg" class="wc-loc-bg" src="" alt="">
+            <span id="wcLocCaption" class="wc-loc-caption" style="display:none;"></span>
+            <img id="wcImg" class="wc-weapon-img" src="" alt="">
+            <div class="wc-compare-bar" id="wcCompareBar" style="display:none;">
+              <button type="button" class="wc-cmp-btn active" id="wcCmpA"></button>
+              <button type="button" class="wc-cmp-btn" id="wcCmpB"></button>
+            </div>
+            <div class="wc-cmp-caption" id="wcCmpCaption" style="display:none;"></div>
+          </div>
+          <div class="wc-specs">
+            <ul class="wc-bullets" id="wcBullets"></ul>
+            <button type="button" class="wc-lore-toggle" id="wcLoreToggle">Xem nguyên văn Lịch sử &amp; Thông số</button>
+            <div class="wc-full-lore" id="wcFullLore"></div>
+          </div>
+        </div>
+
+        <div class="wc-footer">
+          <button type="button" class="gfl-primary-btn" id="wcNextBtn">Tiếp tục đối thoại</button>
+        </div>
+      </section>
+
+      <!-- LAYER 3: FULL-WIDTH GFL2: EXILIUM CINEMA TEXTBOX -->
+      <section class="layer-textbox" id="layerTextbox">
+        <div class="dialogue-container" id="dialogueContainer">
+          <div class="speaker-header">
+            <div class="speaker-ident">
+              <span class="speaker-bar" id="speakerBar"></span>
+              <span class="speaker-name" id="speakerName">Khoang Khí Tài Elmo</span>
+              <span class="speaker-faction" id="speakerFaction">ELMO MELEE FACT</span>
+              <button type="button" class="voice-replay-btn hidden" id="btnReplayVoice" title="Nghe lại giọng nói nhân vật">
+                <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+              </button>
+            </div>
+            <div class="step-arrows">
+              <button type="button" class="arrow-ghost-btn" id="btnPrev" title="Câu trước (←)">Trước</button>
+              <button type="button" class="arrow-ghost-btn" id="btnNext" title="Câu tiếp (Space / Enter / →)">Tiếp</button>
+            </div>
+          </div>
+
+          <div class="speaker-divider"></div>
+
+          <div class="dialogue-body" id="dialogueBody">
+            <div class="dialogue-action" id="dialogueAction"></div>
+            <div class="dialogue-text" id="dialogueText"></div>
+            <div class="continue-tri" id="continueTri" aria-hidden="true">
+              <svg viewBox="0 0 12 10"><polygon points="0,1 12,1 6,9"/></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="bottom-progress"><div class="bottom-progress-fill" id="progressFill"></div></div>
+    </main>
+
+    <!-- MODAL: MỤC LỤC -->
+    <div class="vn-modal-backdrop" id="modalToc">
+      <div class="vn-modal">
+        <span class="reticle tl"></span><span class="reticle tr"></span>
+        <span class="reticle bl"></span><span class="reticle br"></span>
+        <div class="vn-modal-head">
+          <h2 id="tocModalTitle">Mục lục — Phân cảnh &amp; Khí tài</h2>
+          <button type="button" class="wc-ghost-btn" data-close-modal="modalToc">Đóng</button>
+        </div>
+        <div class="vn-modal-body" id="tocList"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: NHẬT KÝ THOẠI -->
+    <div class="vn-modal-backdrop" id="modalLog">
+      <div class="vn-modal">
+        <span class="reticle tl"></span><span class="reticle tr"></span>
+        <span class="reticle bl"></span><span class="reticle br"></span>
+        <div class="vn-modal-head">
+          <h2>Nhật ký hội thoại</h2>
+          <button type="button" class="wc-ghost-btn" data-close-modal="modalLog">Đóng</button>
+        </div>
+        <div class="vn-modal-body" id="logList"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: ÂM THANH & NHẠC NỀN -->
+    <div class="vn-modal-backdrop" id="modalAudio">
+      <div class="vn-modal">
+        <span class="reticle tl"></span><span class="reticle tr"></span>
+        <span class="reticle bl"></span><span class="reticle br"></span>
+        <div class="vn-modal-head">
+          <h2>Âm thanh &amp; Nhạc nền</h2>
+          <button type="button" class="wc-ghost-btn" data-close-modal="modalAudio">Đóng</button>
+        </div>
+        <div class="vn-modal-body">
+          <div class="audio-row">
+            <label for="bgmToggle">Nhạc nền GFL2 OST (BGM)</label>
+            <div class="audio-ctrl-group">
+              <button type="button" class="gfl-pill-btn active" id="bgmToggle">Bật</button>
+              <input type="range" id="bgmVol" min="0" max="100" value="28" aria-label="Âm lượng nhạc nền">
+              <span id="bgmVolLbl" class="hud-step-num">28%</span>
+            </div>
+          </div>
+          <div class="audio-row">
+            <label for="bgmSelect">Bản nhạc hiện tại</label>
+            <select id="bgmSelect" class="audio-select"></select>
+          </div>
+          <div class="audio-row">
+            <label for="voiceToggle">Giọng nói nhân vật (Daily 01 — phát lần đầu xuất hiện)</label>
+            <div class="audio-ctrl-group">
+              <button type="button" class="gfl-pill-btn active" id="voiceToggle">Bật</button>
+              <input type="range" id="voiceVol" min="0" max="100" value="72" aria-label="Âm lượng giọng nói">
+              <span id="voiceVolLbl" class="hud-step-num">72%</span>
+            </div>
+          </div>
+          <div class="audio-row">
+            <label for="sfxToggle">Hiệu ứng âm thanh hiện trường (SFX)</label>
+            <div class="audio-ctrl-group">
+              <button type="button" class="gfl-pill-btn active" id="sfxToggle">Bật</button>
+              <input type="range" id="sfxVol" min="0" max="100" value="70" aria-label="Âm lượng SFX">
+              <span id="sfxVolLbl" class="hud-step-num">70%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: BẢNG TỔNG HỢP CUỐI TẬP -->
+    <div class="vn-modal-backdrop" id="modalSummary">
+      <div class="vn-modal wide">
+        <span class="reticle tl"></span><span class="reticle tr"></span>
+        <span class="reticle bl"></span><span class="reticle br"></span>
+        <div class="vn-modal-head">
+          <h2 id="summaryTitle">Bảng tổng hợp kiểm kê cận chiến</h2>
+          <button type="button" class="wc-ghost-btn" data-close-modal="modalSummary">Đóng</button>
+        </div>
+        <div class="vn-modal-body">
+          <div id="summaryLead" style="font-size:0.84rem; color:#b8c2d2; line-height:1.55;"></div>
+          <div class="summary-table-wrap">
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th>STT</th>
+                  <th>Binh khí</th>
+                  <th>Nguồn / Mod</th>
+                  <th>Chủng loại / Tính năng</th>
+                  <th>Nhân sự liên quan</th>
+                  <th>Trên Elmo</th>
+                </tr>
+              </thead>
+              <tbody id="summaryTbody"></tbody>
+            </table>
+          </div>
+          <div class="outro-actions">
+            <a href="vn_sprites_preview.html" class="wc-ghost-btn" style="text-decoration:none; display:inline-flex; align-items:center;">Duyệt Sprites</a>
+            <button type="button" class="gfl-primary-btn" id="btnReplay">Chơi lại từ đầu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const els = {
+    viewportHost: document.getElementById('viewportHost'),
+    vnApp: document.getElementById('vnApp'),
+    vnStage: document.getElementById('vnStage'),
+    bgLayerA: document.getElementById('bgLayerA'),
+    bgLayerB: document.getElementById('bgLayerB'),
+    stageFlash: document.getElementById('stageFlash'),
+    hudEpCode: document.getElementById('hudEpCode'),
+    hudSceneLoc: document.getElementById('hudSceneLoc'),
+    stepCounter: document.getElementById('stepCounter'),
+    progressFill: document.getElementById('progressFill'),
+    slotLeft: document.getElementById('slotLeft'),
+    slotRight: document.getElementById('slotRight'),
+    wrapLeft: document.getElementById('wrapLeft'),
+    wrapRight: document.getElementById('wrapRight'),
+    imgLeft: document.getElementById('imgLeft'),
+    imgRight: document.getElementById('imgRight'),
+    dialogueContainer: document.getElementById('dialogueContainer'),
+    dialogueBody: document.getElementById('dialogueBody'),
+    speakerName: document.getElementById('speakerName'),
+    speakerFaction: document.getElementById('speakerFaction'),
+    btnReplayVoice: document.getElementById('btnReplayVoice'),
+    dialogueAction: document.getElementById('dialogueAction'),
+    dialogueText: document.getElementById('dialogueText'),
+    continueTri: document.getElementById('continueTri'),
+    weaponCardOverlay: document.getElementById('weaponCardOverlay'),
+    wcBody: document.getElementById('wcBody'),
+    wcIndexTag: document.getElementById('wcIndexTag'),
+    wcModTag: document.getElementById('wcModTag'),
+    wcUniTag: document.getElementById('wcUniTag'),
+    wcTitle: document.getElementById('wcTitle'),
+    wcLocBg: document.getElementById('wcLocBg'),
+    wcLocCaption: document.getElementById('wcLocCaption'),
+    wcImg: document.getElementById('wcImg'),
+    wcCompareBar: document.getElementById('wcCompareBar'),
+    wcCmpA: document.getElementById('wcCmpA'),
+    wcCmpB: document.getElementById('wcCmpB'),
+    wcCmpCaption: document.getElementById('wcCmpCaption'),
+    wcBullets: document.getElementById('wcBullets'),
+    wcLoreToggle: document.getElementById('wcLoreToggle'),
+    wcFullLore: document.getElementById('wcFullLore'),
+    wcCloseBtn: document.getElementById('wcCloseBtn'),
+    wcNextBtn: document.getElementById('wcNextBtn'),
+    weaponMiniBadge: document.getElementById('weaponMiniBadge'),
+    weaponMiniImg: document.getElementById('weaponMiniImg'),
+    weaponMiniName: document.getElementById('weaponMiniName'),
+    btnToc: document.getElementById('btnToc'),
+    btnAuto: document.getElementById('btnAuto'),
+    iconAuto: document.getElementById('iconAuto'),
+    lblAuto: document.getElementById('lblAuto'),
+    btnLog: document.getElementById('btnLog'),
+    btnToggleAction: document.getElementById('btnToggleAction'),
+    lblAction: document.getElementById('lblAction'),
+    btnAudio: document.getElementById('btnAudio'),
+    btnMobileSim: document.getElementById('btnMobileSim'),
+    btnExitMobileSim: document.getElementById('btnExitMobileSim'),
+    btnHideUi: document.getElementById('btnHideUi'),
+    btnRestoreUi: document.getElementById('btnRestoreUi'),
+    btnPrev: document.getElementById('btnPrev'),
+    btnNext: document.getElementById('btnNext'),
+    modalToc: document.getElementById('modalToc'),
+    modalLog: document.getElementById('modalLog'),
+    modalAudio: document.getElementById('modalAudio'),
+    modalSummary: document.getElementById('modalSummary'),
+    tocModalTitle: document.getElementById('tocModalTitle'),
+    tocList: document.getElementById('tocList'),
+    logList: document.getElementById('logList'),
+    summaryTitle: document.getElementById('summaryTitle'),
+    summaryLead: document.getElementById('summaryLead'),
+    summaryTbody: document.getElementById('summaryTbody'),
+    btnReplay: document.getElementById('btnReplay'),
+    bgmToggle: document.getElementById('bgmToggle'),
+    bgmVol: document.getElementById('bgmVol'),
+    bgmVolLbl: document.getElementById('bgmVolLbl'),
+    bgmSelect: document.getElementById('bgmSelect'),
+    voiceToggle: document.getElementById('voiceToggle'),
+    voiceVol: document.getElementById('voiceVol'),
+    voiceVolLbl: document.getElementById('voiceVolLbl'),
+    sfxToggle: document.getElementById('sfxToggle'),
+    sfxVol: document.getElementById('sfxVol'),
+    sfxVolLbl: document.getElementById('sfxVolLbl'),
+  };
+
+  let EP_KEY = 'm5';
+  let STORY = null;
+  let TOTAL_WEAPONS = 0;
+  let stepIdx = 0;
+  let maxReachedIdx = 0;
+  let stageSlots = { left: null, right: null };
+  let activeWeaponStep = null;
+  let isInspectingMiniWeapon = false;
+  let currentSpeakerObj = null;
+
+  const playedVoices = new Set();
+
+  let activeBgKey = null;
+  let activeBgLayer = 'A';
+
+  let fullText = '';
+  let typedChars = 0;
+  let isTyping = false;
+  let typeTimer = null;
+  let autoMode = false;
+  let autoTimer = null;
+  let showActions = true;
+  let mobileSim = false;
+  let uiHidden = false;
+
+  let audioUnlocked = false;
+  let bgmEnabled = true;
+  let voiceEnabled = true;
+  let sfxEnabled = true;
+  let bgmBaseVolume = 0.28;
+  let voiceVolume = 0.72;
+  let sfxVolume = 0.70;
+  const bgmAudio = new Audio();
+  bgmAudio.loop = true;
+  bgmAudio.preload = 'auto';
+  let currentBgmId = 'calm';
+  let bgmSilenced = false;
+  let bgmDucked = false;
+  let bgmFadeRaf = null;
+
+  let currentVoiceAudio = null;
+  let voiceFadeTimer = null;
+  let voiceFadeInterval = null;
+
+  function resolveEpisodeKey() {
+    const raw = new URLSearchParams(location.search).get('ep') || 'm5';
+    const cleaned = String(raw).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    return cleaned || 'm5';
+  }
+
+  function loadEpisodeScript(epKey) {
+    return new Promise((resolve) => {
+      if (window.__VN_EPISODES__ && window.__VN_EPISODES__[epKey]) {
+        resolve(window.__VN_EPISODES__[epKey]);
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = `assets/story/vn_${epKey}.js`;
+      script.async = true;
+      script.onload = () => {
+        resolve((window.__VN_EPISODES__ && window.__VN_EPISODES__[epKey]) || null);
+      };
+      script.onerror = () => resolve(null);
+      document.head.appendChild(script);
+    });
+  }
+
+  async function loadEpisodeData(epKey) {
+    if (location.protocol !== 'file:') {
+      try {
+        const res = await fetch(`assets/story/vn_${epKey}.json`, { cache: 'no-store' });
+        if (res.ok) return await res.json();
+      } catch (_) {}
+    }
+    return await loadEpisodeScript(epKey);
+  }
+
+  function getEffectiveBgmTarget() {
+    if (!bgmEnabled || bgmSilenced) return 0;
+    return bgmDucked ? bgmBaseVolume * 0.36 : bgmBaseVolume;
+  }
+
+  function rampBgmVolume(targetVol, durationMs, onDone) {
+    if (bgmFadeRaf) { cancelAnimationFrame(bgmFadeRaf); bgmFadeRaf = null; }
+    const startVol = isFinite(bgmAudio.volume) ? bgmAudio.volume : 0;
+    const clampedTarget = Math.max(0, Math.min(1, targetVol));
+    if (durationMs <= 16 || Math.abs(startVol - clampedTarget) < 0.004) {
+      try { bgmAudio.volume = clampedTarget; } catch (_) {}
+      if (onDone) onDone();
+      return;
+    }
+    const startTime = performance.now();
+    function tick(now) {
+      const t = Math.min(1, (now - startTime) / durationMs);
+      const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      try { bgmAudio.volume = Math.max(0, Math.min(1, startVol + (clampedTarget - startVol) * eased)); } catch (_) {}
+      if (t < 1) {
+        bgmFadeRaf = requestAnimationFrame(tick);
+      } else {
+        bgmFadeRaf = null;
+        if (onDone) onDone();
+      }
+    }
+    bgmFadeRaf = requestAnimationFrame(tick);
+  }
+
+  function applyBgmState(trackId, silenced) {
+    const trackObj = STORY && STORY.bgm && STORY.bgm[trackId];
+    if (!trackObj) return;
+    const trackChanged = currentBgmId !== trackId;
+    currentBgmId = trackId;
+    bgmSilenced = !!silenced;
+    if (els.bgmSelect.value !== trackId) els.bgmSelect.value = trackId;
+
+    if (!audioUnlocked || !bgmEnabled) {
+      if (trackChanged) {
+        bgmAudio.src = trackObj.src;
+      }
+      return;
+    }
+
+    if (bgmSilenced) {
+      rampBgmVolume(0, 250, () => {
+        if (trackChanged) {
+          bgmAudio.pause();
+          bgmAudio.src = trackObj.src;
+        }
+      });
+      return;
+    }
+
+    if (trackChanged || !bgmAudio.src || !bgmAudio.src.endsWith(trackObj.src)) {
+      rampBgmVolume(0, 260, () => {
+        bgmAudio.pause();
+        bgmAudio.src = trackObj.src;
+        bgmAudio.volume = 0;
+        bgmAudio.play().then(() => {
+          rampBgmVolume(getEffectiveBgmTarget(), 580);
+        }).catch(() => {});
+      });
+    } else {
+      if (bgmAudio.paused) {
+        bgmAudio.volume = 0;
+        bgmAudio.play().then(() => {
+          rampBgmVolume(getEffectiveBgmTarget(), 600);
+        }).catch(() => {});
+      } else {
+        rampBgmVolume(getEffectiveBgmTarget(), 600);
+      }
+    }
+  }
+
+  function unlockAudio() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    const trackObj = STORY && STORY.bgm && STORY.bgm[currentBgmId];
+    if (bgmEnabled && !bgmSilenced && trackObj) {
+      if (!bgmAudio.src || !bgmAudio.src.endsWith(trackObj.src)) {
+        bgmAudio.src = trackObj.src;
+      }
+      bgmAudio.volume = 0;
+      bgmAudio.play().then(() => {
+        rampBgmVolume(getEffectiveBgmTarget(), 650);
+      }).catch(() => {});
+    }
+  }
+
+  function playRealSfx(sfxKey, volumeMult) {
+    if (!sfxEnabled || !audioUnlocked || !STORY || !STORY.sfx) return;
+    const src = STORY.sfx[sfxKey];
+    if (!src) return;
+    try {
+      const audio = new Audio(src);
+      audio.volume = Math.max(0, Math.min(1, sfxVolume * (volumeMult || 1)));
+      audio.play().catch(() => {});
+    } catch (_) {}
+  }
+
+  function stopVoice(restoreDuck) {
+    if (voiceFadeTimer) { clearTimeout(voiceFadeTimer); voiceFadeTimer = null; }
+    if (voiceFadeInterval) { clearInterval(voiceFadeInterval); voiceFadeInterval = null; }
+    if (currentVoiceAudio) {
+      try { currentVoiceAudio.pause(); currentVoiceAudio.currentTime = 0; } catch (_) {}
+      currentVoiceAudio = null;
+    }
+    els.btnReplayVoice.classList.remove('playing');
+    if (restoreDuck !== false && bgmDucked) {
+      bgmDucked = false;
+      if (audioUnlocked && bgmEnabled && !bgmSilenced) {
+        rampBgmVolume(getEffectiveBgmTarget(), 450);
+      }
+    }
+  }
+
+  function playCharacterVoice(charObj, isManualReplay) {
+    if (!charObj || !charObj.voice_daily) return;
+    if (!isManualReplay) {
+      if (!voiceEnabled || !audioUnlocked) return;
+      if (playedVoices.has(charObj.id)) return;
+      playedVoices.add(charObj.id);
+    } else {
+      unlockAudio();
+    }
+
+    stopVoice(false);
+    const audio = new Audio(charObj.voice_daily);
+    audio.volume = voiceVolume;
+    currentVoiceAudio = audio;
+    els.btnReplayVoice.classList.add('playing');
+
+    if (audioUnlocked && bgmEnabled && !bgmSilenced) {
+      bgmDucked = true;
+      rampBgmVolume(getEffectiveBgmTarget(), 220);
+    }
+
+    const cleanup = () => {
+      if (currentVoiceAudio === audio) {
+        stopVoice(true);
+      }
+    };
+
+    audio.addEventListener('ended', cleanup, { once: true });
+
+    audio.play().then(() => {
+      const holdMs = isManualReplay ? 3600 : 1650;
+      const fadeSteps = 16;
+      voiceFadeTimer = setTimeout(() => {
+        if (currentVoiceAudio !== audio) return;
+        const startV = audio.volume;
+        let step = 0;
+        voiceFadeInterval = setInterval(() => {
+          step++;
+          const nextV = Math.max(0, startV * (1 - step / fadeSteps));
+          try { audio.volume = nextV; } catch (_) {}
+          if (step >= fadeSteps) cleanup();
+        }, 45);
+      }, holdMs);
+    }).catch(() => {
+      cleanup();
+    });
+  }
+
+  function setBackground(bgKey, zoom) {
+    const bgObj = STORY && STORY.backgrounds && STORY.backgrounds[bgKey];
+    if (!bgObj) return;
+    const z = typeof zoom === 'number' ? zoom : 1.0;
+    els.hudSceneLoc.textContent = bgObj.label || '';
+
+    const currEl = activeBgLayer === 'A' ? els.bgLayerA : els.bgLayerB;
+    const nextEl = activeBgLayer === 'A' ? els.bgLayerB : els.bgLayerA;
+
+    if (activeBgKey === bgKey) {
+      currEl.style.objectPosition = bgObj.position || '50% 50%';
+      currEl.style.transform = `scale(${z})`;
+      return;
+    }
+
+    activeBgKey = bgKey;
+    nextEl.src = bgObj.path;
+    nextEl.style.objectPosition = bgObj.position || '50% 50%';
+    nextEl.style.transform = `scale(${z})`;
+    nextEl.classList.add('active');
+    currEl.classList.remove('active');
+    activeBgLayer = activeBgLayer === 'A' ? 'B' : 'A';
+  }
+
+  function triggerStageShake() {
+    els.vnStage.classList.remove('shaking');
+    void els.vnStage.offsetWidth;
+    els.vnStage.classList.add('shaking');
+  }
+
+  function triggerStageFlash() {
+    els.stageFlash.classList.remove('trigger');
+    void els.stageFlash.offsetWidth;
+    els.stageFlash.classList.add('trigger');
+  }
+
+  function applySpriteMotion(wrapEl, motion) {
+    wrapEl.classList.remove('motion-bounce', 'motion-shake', 'motion-nod');
+    if (!motion || motion === 'none') return;
+    void wrapEl.offsetWidth;
+    wrapEl.classList.add('motion-' + motion);
+  }
+
+  function updateStageSprites(activeSlot, motion) {
+    const pairs = [
+      { key: 'left', slotEl: els.slotLeft, wrapEl: els.wrapLeft, imgEl: els.imgLeft },
+      { key: 'right', slotEl: els.slotRight, wrapEl: els.wrapRight, imgEl: els.imgRight },
+    ];
+    pairs.forEach(({ key, slotEl, wrapEl, imgEl }) => {
+      const occupant = stageSlots[key];
+      if (!occupant) {
+        slotEl.classList.remove('visible', 'speaking', 'listening');
+        return;
+      }
+      const ch = STORY.characters[occupant.speaker];
+      const spriteSrc = ch && (ch.sprites[occupant.expr] || ch.sprites.neutral);
+      if (spriteSrc && imgEl.getAttribute('src') !== spriteSrc) {
+        imgEl.setAttribute('src', spriteSrc);
+        imgEl.alt = ch ? ch.name : occupant.speaker;
+      }
+      const sc = ch && typeof ch.scale === 'number' ? ch.scale : 1;
+      const offY = ch && typeof ch.offsetY === 'number' ? ch.offsetY : 0;
+      slotEl.style.setProperty('--char-scale', String(sc));
+      slotEl.style.setProperty('--char-offset-y', `${offY}px`);
+      slotEl.style.transformOrigin = (ch && ch.origin) || 'bottom center';
+
+      slotEl.classList.add('visible');
+      if (activeSlot === key) {
+        slotEl.classList.add('speaking');
+        slotEl.classList.remove('listening');
+        applySpriteMotion(wrapEl, motion);
+      } else {
+        slotEl.classList.remove('speaking');
+        slotEl.classList.add('listening');
+      }
+    });
+  }
+
+  function computeSceneStateUpTo(targetIdx) {
+    const slots = { left: null, right: null };
+    const defaultBg = Object.keys(STORY.backgrounds || {})[0] || '';
+    const defaultBgm = Object.keys(STORY.bgm || {})[0] || '';
+    let recentWeapon = null;
+    let bgKey = defaultBg;
+    let bgZoom = 1.0;
+    let bgmId = defaultBgm;
+    let silenced = false;
+
+    for (let i = 0; i <= targetIdx; i++) {
+      const s = STORY.steps[i];
+      if (!s) break;
+      if (s.bg) bgKey = s.bg;
+      if (typeof s.bg_zoom === 'number') bgZoom = s.bg_zoom;
+      if (s.bgm_cmd) {
+        if (s.bgm_cmd === 'silence') {
+          silenced = true;
+        } else if (s.bgm_cmd === 'resume') {
+          silenced = false;
+        } else if (s.bgm_cmd.startsWith('switch:')) {
+          bgmId = s.bgm_cmd.slice(7);
+          silenced = false;
+        }
+      }
+      if (s.clear_stage) {
+        slots.left = null;
+        slots.right = null;
+      }
+      if (Array.isArray(s.stage)) {
+        slots.left = null;
+        slots.right = null;
+        s.stage.forEach(entry => {
+          slots[entry.slot] = { speaker: entry.speaker, expr: entry.expr };
+        });
+      }
+      if (s.type === 'weapon_card') {
+        recentWeapon = s;
+      } else if (s.type === 'dialogue') {
+        const other = s.slot === 'left' ? 'right' : 'left';
+        if (slots[other] && slots[other].speaker === s.speaker) {
+          slots[other] = null;
+        }
+        slots[s.slot] = { speaker: s.speaker, expr: s.expr };
+      }
+    }
+    return { slots, recentWeapon, bgKey, bgZoom, bgmId, silenced };
+  }
+
+  function setSpeakerPresentation(charObj, customName, customTag) {
+    const c = els.dialogueContainer;
+    c.classList.remove('is-vector');
+    if (!charObj) {
+      currentSpeakerObj = null;
+      c.style.setProperty('--speaker-color', '#f07c24');
+      els.speakerName.textContent = customName || 'Khoang Khí Tài Elmo';
+      els.speakerFaction.textContent = customTag || 'DẪN CẢNH';
+      els.btnReplayVoice.classList.add('hidden');
+      return;
+    }
+    currentSpeakerObj = charObj;
+    c.style.setProperty('--speaker-color', charObj.color || '#f07c24');
+    if (charObj.id === 'vector') c.classList.add('is-vector');
+    els.speakerName.textContent = charObj.name;
+    els.speakerFaction.textContent = charObj.faction_tag || charObj.faction || '';
+    els.btnReplayVoice.classList.toggle('hidden', !charObj.voice_daily);
+  }
+
+  function showWeaponCard(wStep, isRecall) {
+    isInspectingMiniWeapon = !!isRecall;
+    const idxStr = String(wStep.index || 1).padStart(2, '0');
+    const totStr = String(Math.max(TOTAL_WEAPONS, wStep.index || 1)).padStart(2, '0');
+    els.wcIndexTag.textContent = `ARCHIVE // ${idxStr} OF ${totStr}`;
+    els.wcModTag.textContent = wStep.source_mod || 'Elmo Armory';
+    els.wcUniTag.textContent = wStep.universe || 'Fallout';
+    els.wcTitle.textContent = wStep.name;
+
+    if (wStep.loc_bg) {
+      els.wcLocBg.src = wStep.loc_bg;
+      els.wcLocBg.classList.add('active');
+      els.wcLocCaption.textContent = wStep.loc_label || '';
+      els.wcLocCaption.style.display = wStep.loc_label ? 'block' : 'none';
+    } else {
+      els.wcLocBg.classList.remove('active');
+      els.wcLocCaption.style.display = 'none';
+    }
+
+    els.wcBullets.innerHTML = '';
+    (wStep.bullets || []).forEach(b => {
+      const li = document.createElement('li');
+      li.textContent = b;
+      els.wcBullets.appendChild(li);
+    });
+
+    els.wcFullLore.classList.remove('open');
+    els.wcLoreToggle.textContent = 'Xem nguyên văn Lịch sử & Thông số';
+    els.wcFullLore.innerHTML =
+      `<div><strong>Lịch sử &amp; Thông số:</strong> ${escapeHtml(wStep.full_lore || '')}</div>` +
+      (wStep.tdoll_note ? `<div style="margin-top:6px;"><strong>Nhân sự gắn liền:</strong> ${escapeHtml(wStep.tdoll_note)}</div>` : '');
+
+    if (wStep.compare) {
+      els.wcCompareBar.style.display = 'flex';
+      els.wcCmpCaption.style.display = 'block';
+      els.wcCmpA.textContent = wStep.compare.a.label;
+      els.wcCmpB.textContent = wStep.compare.b.label;
+      const selectCmp = (which) => {
+        const item = wStep.compare[which];
+        els.wcImg.src = item.image;
+        els.wcImg.alt = item.label;
+        els.wcCmpCaption.textContent = item.caption;
+        els.wcCmpA.classList.toggle('active', which === 'a');
+        els.wcCmpB.classList.toggle('active-alt', which === 'b');
+      };
+      els.wcCmpA.onclick = (e) => { e.stopPropagation(); playRealSfx('ui_click_soft', 0.35); selectCmp('a'); };
+      els.wcCmpB.onclick = (e) => { e.stopPropagation(); playRealSfx('ui_click_soft', 0.35); selectCmp('b'); };
+      selectCmp('a');
+    } else {
+      els.wcCompareBar.style.display = 'none';
+      els.wcCmpCaption.style.display = 'none';
+      els.wcImg.src = wStep.image;
+      els.wcImg.alt = wStep.name;
+    }
+
+    els.wcNextBtn.textContent = isRecall ? 'Đóng hồ sơ' : 'Tiếp tục đối thoại';
+    els.wcCloseBtn.textContent = isRecall ? 'Đóng' : 'Thu gọn';
+    els.weaponCardOverlay.classList.add('visible');
+    if (els.wcBody) els.wcBody.scrollTop = 0;
+    els.weaponMiniBadge.classList.remove('visible');
+  }
+
+  function hideWeaponCardToBadge() {
+    els.weaponCardOverlay.classList.remove('visible');
+    isInspectingMiniWeapon = false;
+    if (activeWeaponStep) {
+      const idxStr = String(activeWeaponStep.index || 1).padStart(2, '0');
+      const shortName = activeWeaponStep.name.split('—')[0].trim();
+      const label = `#${idxStr} ${shortName}`;
+      els.weaponMiniImg.src = activeWeaponStep.image;
+      els.weaponMiniImg.alt = shortName;
+      els.weaponMiniName.textContent = label;
+      els.weaponMiniBadge.title = `Hồ sơ khí tài: ${label}`;
+      els.weaponMiniBadge.classList.add('visible');
+    } else {
+      els.weaponMiniBadge.classList.remove('visible');
+    }
+  }
+
+  function clearTimers() {
+    if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+  }
+
+  function renderTextChunk(step, shownText) {
+    if (step.type === 'narration' && step.title) {
+      els.dialogueText.innerHTML =
+        `<span class="narration-heading">${escapeHtml(step.title)}</span>` +
+        escapeHtml(shownText);
+    } else {
+      els.dialogueText.textContent = shownText;
+    }
+  }
+
+  function finishTypingImmediately() {
+    if (!isTyping) return;
+    clearInterval(typeTimer);
+    typeTimer = null;
+    isTyping = false;
+    typedChars = fullText.length;
+    renderTextChunk(STORY.steps[stepIdx], fullText);
+    els.continueTri.classList.add('ready');
+    scheduleAutoIfNeeded();
+  }
+
+  function startTypewriter(step, text) {
+    clearTimers();
+    fullText = text || '';
+    typedChars = 0;
+    isTyping = true;
+    els.continueTri.classList.remove('ready');
+    renderTextChunk(step, '');
+
+    if (!fullText.length) {
+      isTyping = false;
+      els.continueTri.classList.add('ready');
+      scheduleAutoIfNeeded();
+      return;
+    }
+
+    typeTimer = setInterval(() => {
+      typedChars += 2;
+      if (typedChars >= fullText.length) {
+        typedChars = fullText.length;
+        renderTextChunk(step, fullText);
+        clearInterval(typeTimer);
+        typeTimer = null;
+        isTyping = false;
+        els.continueTri.classList.add('ready');
+        scheduleAutoIfNeeded();
+      } else {
+        renderTextChunk(step, fullText.slice(0, typedChars));
+      }
+    }, 22);
+  }
+
+  function scheduleAutoIfNeeded() {
+    if (!autoMode || isInspectingMiniWeapon || anyModalOpen()) return;
+    const step = STORY.steps[stepIdx];
+    const delay = step.type === 'weapon_card' ? 4200 : Math.max(1800, Math.min(4400, fullText.length * 34));
+    autoTimer = setTimeout(() => {
+      if (autoMode && !isTyping && !anyModalOpen()) {
+        nextStep(true);
+      }
+    }, delay);
+  }
+
+  function renderStep(idx, opts) {
+    opts = opts || {};
+    clearTimers();
+    if (!STORY || !Array.isArray(STORY.steps) || !STORY.steps.length) return;
+    if (idx < 0) idx = 0;
+    if (idx >= STORY.steps.length) {
+      openSummaryModal();
+      return;
+    }
+
+    if (els.dialogueBody) els.dialogueBody.scrollTop = 0;
+
+    stepIdx = idx;
+    if (stepIdx > maxReachedIdx) maxReachedIdx = stepIdx;
+    const step = STORY.steps[stepIdx];
+    const total = STORY.steps.length;
+
+    els.stepCounter.textContent = `${String(stepIdx + 1).padStart(2, '0')} / ${total}`;
+    els.progressFill.style.width = `${Math.round(((stepIdx + 1) / total) * 100)}%`;
+    els.btnPrev.disabled = stepIdx === 0;
+    els.btnNext.textContent = stepIdx === total - 1 ? 'Tổng kết' : 'Tiếp';
+
+    const state = computeSceneStateUpTo(stepIdx);
+    stageSlots = state.slots;
+    activeWeaponStep = state.recentWeapon;
+
+    setBackground(state.bgKey, state.bgZoom);
+    applyBgmState(state.bgmId, state.silenced);
+
+    if (step.type !== 'weapon_card') {
+      hideWeaponCardToBadge();
+    }
+
+    if (step.sfx && !opts.silentSfx) {
+      playRealSfx(step.sfx, 1.0);
+    }
+    if (step.screen_shake) {
+      triggerStageShake();
+    }
+    if (step.flash) {
+      triggerStageFlash();
+    }
+
+    if (step.type === 'narration') {
+      stopVoice(true);
+      updateStageSprites(null, null);
+      setSpeakerPresentation(null, step.tag || 'Khoang Khí Tài Tàu Elmo', 'DẪN CẢNH');
+      els.dialogueAction.textContent = '';
+      els.dialogueAction.classList.add('empty');
+      els.dialogueText.classList.add('is-narration');
+      startTypewriter(step, step.text);
+      return;
+    }
+
+    if (step.type === 'weapon_card') {
+      stopVoice(true);
+      updateStageSprites(null, null);
+      const idxStr = String(step.index || 1).padStart(2, '0');
+      setSpeakerPresentation(null, `Hồ Sơ Khí Tài #${idxStr}`, step.universe || 'FALLOUT');
+      els.dialogueAction.textContent = step.compare
+        ? `Nguồn mod: ${step.source_mod} · Chọn nút trên thẻ để đối chiếu trực tiếp`
+        : `Nguồn mod: ${step.source_mod}`;
+      els.dialogueAction.classList.remove('empty');
+      els.dialogueText.classList.add('is-narration');
+      showWeaponCard(step, false);
+      startTypewriter(step, `${step.name} — ${step.tdoll_note || ''}`);
+      return;
+    }
+
+    if (step.type === 'dialogue') {
+      const ch = STORY.characters[step.speaker];
+      updateStageSprites(step.slot, step.motion);
+      setSpeakerPresentation(ch);
+
+      if (step.action) {
+        els.dialogueAction.textContent = `(${step.action})`;
+        els.dialogueAction.classList.remove('empty');
+      } else {
+        els.dialogueAction.textContent = '';
+        els.dialogueAction.classList.add('empty');
+      }
+      els.dialogueText.classList.remove('is-narration');
+
+      if (!opts.silentVoice) {
+        playCharacterVoice(ch, false);
+      }
+      startTypewriter(step, `“${step.text}”`);
+    }
+  }
+
+  function nextStep(isAuto) {
+    unlockAudio();
+    if (uiHidden) {
+      toggleHideUi(false);
+      return;
+    }
+    if (isInspectingMiniWeapon) {
+      playRealSfx('ui_click_soft', 0.35);
+      hideWeaponCardToBadge();
+      return;
+    }
+    if (isTyping) {
+      finishTypingImmediately();
+      return;
+    }
+    if (!isAuto) playRealSfx('ui_click_soft', 0.32);
+    if (!STORY || stepIdx >= STORY.steps.length - 1) {
+      openSummaryModal();
+      return;
+    }
+    renderStep(stepIdx + 1);
+  }
+
+  function prevStep() {
+    unlockAudio();
+    if (isInspectingMiniWeapon) {
+      hideWeaponCardToBadge();
+      return;
+    }
+    if (stepIdx > 0) {
+      playRealSfx('ui_click_soft', 0.3);
+      renderStep(stepIdx - 1, { silentVoice: true, silentSfx: true });
+    }
+  }
+
+  function toggleAuto() {
+    unlockAudio();
+    playRealSfx('ui_click_soft', 0.3);
+    autoMode = !autoMode;
+    els.btnAuto.classList.toggle('active', autoMode);
+    els.lblAuto.textContent = autoMode ? 'Đang chạy' : 'Auto';
+    els.iconAuto.innerHTML = autoMode
+      ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+      : '<polygon points="6 4 20 12 6 20 6 4"/>';
+    if (autoMode && !isTyping) {
+      scheduleAutoIfNeeded();
+    } else if (!autoMode && autoTimer) {
+      clearTimeout(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  function toggleActions() {
+    playRealSfx('ui_click_soft', 0.3);
+    showActions = !showActions;
+    els.vnApp.classList.toggle('hide-actions', !showActions);
+    els.btnToggleAction.classList.toggle('active', showActions);
+    els.lblAction.textContent = showActions ? 'Hành động' : 'Ẩn hành động';
+  }
+
+  function toggleMobileSim(force) {
+    playRealSfx('ui_click_soft', 0.3);
+    mobileSim = typeof force === 'boolean' ? force : !mobileSim;
+    els.viewportHost.classList.toggle('mobile-sim-active', mobileSim);
+    els.vnApp.classList.toggle('is-mobile', mobileSim);
+    els.btnMobileSim.classList.toggle('active', mobileSim);
+  }
+
+  function toggleHideUi(force) {
+    uiHidden = typeof force === 'boolean' ? force : !uiHidden;
+    els.vnApp.classList.toggle('ui-hidden', uiHidden);
+  }
+
+  function anyModalOpen() {
+    return [els.modalToc, els.modalLog, els.modalAudio, els.modalSummary].some(m => m.classList.contains('open'));
+  }
+
+  function closeAllModals() {
+    [els.modalToc, els.modalLog, els.modalAudio, els.modalSummary].forEach(m => m.classList.remove('open'));
+  }
+
+  function openModal(modalEl) {
+    playRealSfx('ui_click_soft', 0.32);
+    closeAllModals();
+    modalEl.classList.add('open');
+  }
+
+  function populateToc() {
+    els.tocList.innerHTML = '';
+    const currChap = STORY.steps[stepIdx] && STORY.steps[stepIdx].chapter;
+    (STORY.chapters || []).forEach(ch => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toc-item' + (currChap === ch.id ? ' current' : '');
+      btn.innerHTML = `<span>${escapeHtml(ch.label)}</span><span class="toc-step">#${String(ch.step_index + 1).padStart(2, '0')}</span>`;
+      btn.onclick = () => {
+        unlockAudio();
+        playRealSfx('ui_click_soft', 0.32);
+        closeAllModals();
+        renderStep(ch.step_index);
+      };
+      els.tocList.appendChild(btn);
+    });
+  }
+
+  function populateLog() {
+    els.logList.innerHTML = '';
+    const limit = Math.max(stepIdx, maxReachedIdx);
+    for (let i = 0; i <= limit; i++) {
+      const s = STORY.steps[i];
+      if (!s) break;
+      const div = document.createElement('div');
+      div.className = 'log-entry';
+      let color = '#64748b';
+      let who = 'Dẫn cảnh';
+      let act = '';
+      let body = s.text || '';
+
+      if (s.type === 'dialogue') {
+        const ch = STORY.characters[s.speaker];
+        color = ch ? ch.color : '#f07c24';
+        who = ch ? ch.name : s.speaker;
+        act = s.action ? `(${s.action})` : '';
+        body = `“${s.text}”`;
+      } else if (s.type === 'weapon_card') {
+        color = '#f07c24';
+        who = `Hồ sơ #${String(s.index || 1).padStart(2, '0')} — ${s.name}`;
+        body = (s.bullets || []).join(' · ');
+      }
+
+      div.style.borderLeftColor = color;
+      div.innerHTML =
+        `<div class="log-head"><span style="color:${color}">${escapeHtml(who)}</span><span class="toc-step">#${String(i + 1).padStart(2, '0')}</span></div>` +
+        (act ? `<div class="log-act">${escapeHtml(act)}</div>` : '') +
+        `<div class="log-txt">${escapeHtml(body)}</div>`;
+      div.onclick = () => {
+        playRealSfx('ui_click_soft', 0.3);
+        closeAllModals();
+        renderStep(i, { silentVoice: true, silentSfx: true });
+      };
+      els.logList.appendChild(div);
+    }
+    els.logList.scrollTop = els.logList.scrollHeight;
+  }
+
+  function openSummaryModal() {
+    if (autoMode) toggleAuto();
+    stopVoice(true);
+    const st = STORY && STORY.summary_table;
+    if (!st) return;
+    const rows = st.rows || [];
+    const epLabel = STORY.episode || EP_KEY.toUpperCase();
+    els.summaryTitle.textContent = st.title || `Bảng tổng hợp kiểm kê cận chiến — Tập ${epLabel}`;
+    els.summaryLead.innerHTML =
+      `Hoàn tất kiểm kê trọn vẹn <strong>${rows.length} món khí tài</strong> của Tập ${escapeHtml(epLabel)}. Chọn bất kỳ món khí tài nào bên dưới để chuyển nhanh tới phân cảnh tương ứng.`;
+    els.btnReplay.textContent = `Chơi lại từ đầu Tập ${epLabel}`;
+    els.summaryTbody.innerHTML = '';
+    rows.forEach(r => {
+      const tr = document.createElement('tr');
+      const sttStr = String(r.stt || '').padStart(2, '0');
+      tr.innerHTML = `
+        <td style="font-family:'JetBrains Mono',monospace; color:#f07c24; font-weight:600;">${escapeHtml(sttStr)}</td>
+        <td>
+          <div class="sum-weapon-cell" title="Chuyển tới phân cảnh khí tài này">
+            <img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.weapon)}">
+            <span>${escapeHtml(r.weapon)}</span>
+          </div>
+        </td>
+        <td style="color:#9aa4b4;">${escapeHtml(r.mod)}</td>
+        <td>${escapeHtml(r.feature)}</td>
+        <td style="color:#ffffff; font-weight:500;">${escapeHtml(r.personnel)}</td>
+        <td><span class="elmo-status">${escapeHtml(r.on_elmo)}</span></td>
+      `;
+      tr.querySelector('.sum-weapon-cell').onclick = () => {
+        playRealSfx('ui_click_soft', 0.32);
+        closeAllModals();
+        renderStep(r.jump_step);
+      };
+      els.summaryTbody.appendChild(tr);
+    });
+    openModal(els.modalSummary);
+  }
+
+  function preloadAssets(data) {
+    const imgs = new Set();
+    Object.values(data.backgrounds || {}).forEach(b => imgs.add(b.path));
+    Object.values(data.characters || {}).forEach(c => {
+      Object.values(c.sprites || {}).forEach(u => imgs.add(u));
+    });
+    (data.steps || []).forEach(s => {
+      if (s.type === 'weapon_card') {
+        imgs.add(s.image);
+        if (s.loc_bg) imgs.add(s.loc_bg);
+        if (s.compare) {
+          imgs.add(s.compare.a.image);
+          imgs.add(s.compare.b.image);
+        }
+      }
+    });
+    imgs.forEach(u => {
+      if (!u) return;
+      const im = new Image();
+      im.src = u;
+    });
+  }
+
+  function setupAudioSelectors() {
+    els.bgmSelect.innerHTML = '';
+    const tracks = Object.values(STORY.bgm || {});
+    tracks.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = t.id;
+      opt.textContent = t.title;
+      els.bgmSelect.appendChild(opt);
+    });
+    const first = (STORY.bgm && STORY.bgm.calm) || tracks[0];
+    if (first) {
+      currentBgmId = first.id;
+      bgmAudio.src = first.src;
+      bgmAudio.volume = bgmBaseVolume;
+    }
+  }
+
+  function applyEpisodeHeader() {
+    const epLabel = STORY.episode || EP_KEY.toUpperCase();
+    document.title = STORY.title || `Elmo Armory — Tập ${epLabel}`;
+    els.tocModalTitle.textContent = `Mục lục Tập ${epLabel} — Phân cảnh & Khí tài`;
+
+    const shortTag = STORY.short_tag || epLabel;
+    const sepIdx = shortTag.indexOf('//');
+    if (sepIdx !== -1) {
+      const left = shortTag.slice(0, sepIdx).trim();
+      const right = shortTag.slice(sepIdx).trim();
+      els.hudEpCode.innerHTML = `${escapeHtml(left)}<span class="ep-sub-hide"> ${escapeHtml(right)}</span>`;
+    } else {
+      els.hudEpCode.textContent = shortTag;
+    }
+
+    const firstBg = Object.values(STORY.backgrounds || {})[0];
+    if (firstBg && firstBg.path) {
+      els.bgLayerA.src = firstBg.path;
+      els.bgLayerB.src = firstBg.path;
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function bindEvents() {
+    els.vnStage.addEventListener('click', (e) => {
+      if (e.target.closest('button, a, select, input, .weapon-card-overlay')) return;
+      nextStep(false);
+    });
+
+    els.btnPrev.addEventListener('click', (e) => { e.stopPropagation(); prevStep(); });
+    els.btnNext.addEventListener('click', (e) => { e.stopPropagation(); nextStep(false); });
+    els.btnReplayVoice.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (currentSpeakerObj) playCharacterVoice(currentSpeakerObj, true);
+    });
+
+    els.wcCloseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playRealSfx('ui_click_soft', 0.32);
+      if (isInspectingMiniWeapon) hideWeaponCardToBadge();
+      else nextStep(false);
+    });
+    els.wcNextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playRealSfx('ui_click_soft', 0.32);
+      if (isInspectingMiniWeapon) {
+        hideWeaponCardToBadge();
+      } else {
+        if (isTyping) finishTypingImmediately();
+        nextStep(false);
+      }
+    });
+    els.wcLoreToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playRealSfx('ui_click_soft', 0.28);
+      const open = els.wcFullLore.classList.toggle('open');
+      els.wcLoreToggle.textContent = open
+        ? 'Thu gọn nguyên văn'
+        : 'Xem nguyên văn Lịch sử & Thông số';
+    });
+    els.weaponMiniBadge.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playRealSfx('ui_click_soft', 0.32);
+      if (activeWeaponStep) showWeaponCard(activeWeaponStep, true);
+    });
+
+    els.btnToc.addEventListener('click', () => { populateToc(); openModal(els.modalToc); });
+    els.btnAuto.addEventListener('click', toggleAuto);
+    els.btnLog.addEventListener('click', () => { populateLog(); openModal(els.modalLog); });
+    els.btnToggleAction.addEventListener('click', toggleActions);
+    els.btnAudio.addEventListener('click', () => { unlockAudio(); openModal(els.modalAudio); });
+    els.btnMobileSim.addEventListener('click', () => toggleMobileSim());
+    els.btnExitMobileSim.addEventListener('click', () => toggleMobileSim(false));
+    els.btnHideUi.addEventListener('click', () => toggleHideUi(true));
+    els.btnRestoreUi.addEventListener('click', () => toggleHideUi(false));
+
+    els.btnReplay.addEventListener('click', () => {
+      playRealSfx('ui_click_soft', 0.35);
+      closeAllModals();
+      playedVoices.clear();
+      maxReachedIdx = 0;
+      renderStep(0);
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => { playRealSfx('ui_click_soft', 0.28); closeAllModals(); });
+    });
+    [els.modalToc, els.modalLog, els.modalAudio, els.modalSummary].forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeAllModals();
+      });
+    });
+
+    els.bgmToggle.addEventListener('click', () => {
+      unlockAudio();
+      bgmEnabled = !bgmEnabled;
+      els.bgmToggle.classList.toggle('active', bgmEnabled);
+      els.bgmToggle.textContent = bgmEnabled ? 'Bật' : 'Tắt';
+      if (bgmEnabled && !bgmSilenced) {
+        if (bgmAudio.paused) bgmAudio.play().catch(() => {});
+        rampBgmVolume(getEffectiveBgmTarget(), 400);
+      } else {
+        rampBgmVolume(0, 250, () => { if (!bgmEnabled) bgmAudio.pause(); });
+      }
+    });
+    els.bgmVol.addEventListener('input', () => {
+      bgmBaseVolume = Number(els.bgmVol.value) / 100;
+      els.bgmVolLbl.textContent = els.bgmVol.value + '%';
+      if (bgmEnabled && !bgmSilenced) {
+        bgmAudio.volume = getEffectiveBgmTarget();
+      }
+    });
+    els.bgmSelect.addEventListener('change', () => {
+      unlockAudio();
+      applyBgmState(els.bgmSelect.value, false);
+    });
+    els.voiceToggle.addEventListener('click', () => {
+      voiceEnabled = !voiceEnabled;
+      els.voiceToggle.classList.toggle('active', voiceEnabled);
+      els.voiceToggle.textContent = voiceEnabled ? 'Bật' : 'Tắt';
+      if (!voiceEnabled) stopVoice(true);
+    });
+    els.voiceVol.addEventListener('input', () => {
+      voiceVolume = Number(els.voiceVol.value) / 100;
+      els.voiceVolLbl.textContent = els.voiceVol.value + '%';
+      if (currentVoiceAudio) currentVoiceAudio.volume = voiceVolume;
+    });
+    els.sfxToggle.addEventListener('click', () => {
+      sfxEnabled = !sfxEnabled;
+      els.sfxToggle.classList.toggle('active', sfxEnabled);
+      els.sfxToggle.textContent = sfxEnabled ? 'Bật' : 'Tắt';
+    });
+    els.sfxVol.addEventListener('input', () => {
+      sfxVolume = Number(els.sfxVol.value) / 100;
+      els.sfxVolLbl.textContent = els.sfxVol.value + '%';
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.key === 'Escape') {
+        if (uiHidden) toggleHideUi(false);
+        else if (anyModalOpen()) closeAllModals();
+        else if (isInspectingMiniWeapon) hideWeaponCardToBadge();
+        else if (mobileSim) toggleMobileSim(false);
+        return;
+      }
+      if (anyModalOpen()) return;
+      if (e.key.toLowerCase() === 'u') { toggleHideUi(); return; }
+      if (uiHidden) { toggleHideUi(false); return; }
+
+      if (e.code === 'Space' || e.key === 'Enter' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextStep(false);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevStep();
+      } else if (e.key.toLowerCase() === 'a') {
+        toggleAuto();
+      } else if (e.key.toLowerCase() === 'l') {
+        populateLog();
+        openModal(els.modalLog);
+      } else if (e.key.toLowerCase() === 'h') {
+        toggleActions();
+      } else if (e.key.toLowerCase() === 'm') {
+        populateToc();
+        openModal(els.modalToc);
+      }
+    });
+  }
+
+  window.__VN_STATE__ = () => ({
+    ep: EP_KEY,
+    stepIdx,
+    totalSteps: STORY ? STORY.steps.length : 0,
+    activeBgKey,
+    currentBgmId,
+    bgmSilenced,
+    playedVoices: Array.from(playedVoices),
+    uiHidden,
+    showActions,
+    mobileSim,
+  });
+
+  async function init() {
+    EP_KEY = resolveEpisodeKey();
+    const data = await loadEpisodeData(EP_KEY);
+    if (!data || !Array.isArray(data.steps) || !data.steps.length) {
+      setSpeakerPresentation(null, `Không tải được Tập ${EP_KEY.toUpperCase()}`, 'LỖI DỮ LIỆU');
+      els.dialogueAction.textContent = '';
+      els.dialogueAction.classList.add('empty');
+      els.dialogueText.textContent = `Không tìm thấy tệp dữ liệu assets/story/vn_${EP_KEY}.json hoặc assets/story/vn_${EP_KEY}.js.`;
+      return;
+    }
+
+    STORY = data;
+    TOTAL_WEAPONS = STORY.steps.filter(s => s.type === 'weapon_card').length;
+    applyEpisodeHeader();
+    setupAudioSelectors();
+    preloadAssets(STORY);
+    bindEvents();
+    renderStep(0, { silentVoice: true, silentSfx: true });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
