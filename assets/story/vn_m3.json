@@ -88,11 +88,11 @@
     "shell_drop": "assets/sfx/vn/shell_drop.mp3"
   },
   "bgm": {
-    "cafe_springfield": {
-      "id": "cafe_springfield",
-      "mood": "main_daily",
-      "title": "[Chính] Café De Springfield — GFL1 OST",
-      "src": "assets/bgm/arcade/bgm_zucchero.mp3"
+    "miss_courier": {
+      "id": "miss_courier",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Advance! Miss Courier!",
+      "src": "assets/bgm/calm/advance_miss_courier.mp3"
     },
     "synthesis_catalyst": {
       "id": "synthesis_catalyst",
@@ -533,7 +533,7 @@
       "chapter": "intro",
       "bg": "armory_main",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:cafe_springfield",
+      "bgm_cmd": "switch:miss_courier",
       "tag": "ELMO MELEE FACT · TẬP M3",
       "title": "Elmo Melee Fact — Tập M3: Đại Kiếm Cánh Quạt, Cưa Máy & Cổ Vật Đất Hoang",
       "text": "(Một lá cánh quạt rotor dài hơn hai mét vừa bị khiêng thẳng vào khoang, đập xuống sàn thép làm cả dãy kệ dụng cụ lẫn cốc trà trên bàn rung bần bật.)",
@@ -543,9 +543,9 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "ôm chặt sổ kiểm kê, suýt té ngửa khỏi thùng đạn",
       "text": "Khoan khoan khoan!! Cái thứ khổng lồ này ở đâu ra vậy?! Ai đã chui ra xác trực thăng Vertibird bẻ nguyên lá cánh quạt đem về đây thế hả?! Sàn xưởng sắp lún tới nơi rồi!!"
     },
@@ -575,9 +575,9 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "right",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "thở hắt ra, lật sang trang sổ mới",
       "text": "Được rồi… ghi sổ! Hôm nay có tám món cận chiến độc lập toàn hàng kinh điển đất hoang — mở màn từ con \"khủng long\" này trước vậy!"
     },
@@ -770,7 +770,7 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
       "action": "vừa ho vừa vẫy tay xua bụi",
@@ -998,9 +998,9 @@
       "type": "dialogue",
       "chapter": "w7",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "cẩn thận nâng vật thể phát sáng lên bằng cả hai tay",
       "text": "Và món độc bản trùm cuối của đợt kiểm kê hôm nay… mọi người nhắm mắt nửa giây — ta-da!!"
     },

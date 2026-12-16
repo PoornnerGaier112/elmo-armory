@@ -701,7 +701,7 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "vigilant",
       "slot": "left",
       "motion": "recoil",
       "action": "ôm chặt bình chữa cháy góc tường, lùi hẳn ra sau lưng Balthilde",
@@ -731,7 +731,7 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "vigilant",
       "slot": "right",
       "motion": "nod",
       "action": "rùng mình ôm chặt bình cứu hỏa hơn nữa",
@@ -939,8 +939,7 @@
       "slot": "left",
       "motion": "bounce",
       "action": "mắt sáng rỡ quay sang Chỉ huy đề xuất",
-      "text": "Phát cho đội dân quân canh cổng Sanctuary Hills đi Chỉ huy! Gặp bọn say rượu gây rối cứ kẹp tay khống chế cho ngoan, khỏi cần nổ súng cho ồn ào!",
-      "bg": "sanctuary_hills"
+      "text": "Phát cho đội dân quân canh cổng Sanctuary Hills đi Chỉ huy! Gặp bọn say rượu gây rối cứ kẹp tay khống chế cho ngoan, khỏi cần nổ súng cho ồn ào!"
     },
     {
       "type": "dialogue",
@@ -955,7 +954,7 @@
     {
       "type": "weapon_card",
       "chapter": "w6",
-      "bg": "sanctuary_hills",
+      "bg": "armory_ordnance",
       "bg_zoom": 1.02,
       "weapon_key": "the_pickaxe",
       "index": 6,
@@ -1007,7 +1006,7 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "surprised",
       "slot": "right",
       "motion": "nod",
       "action": "khựng lại chớp mắt hai cái",
@@ -1016,7 +1015,7 @@
     {
       "type": "weapon_card",
       "chapter": "w7",
-      "bg": "sanctuary_hills",
+      "bg": "armory_ordnance",
       "bg_zoom": 1.04,
       "weapon_key": "rebar_axe",
       "index": 7,
@@ -1085,7 +1084,9 @@
       "motion": "nod",
       "action": "chống nạnh nhìn giá súng rồi quay sang nhìn trọn bộ 13 món binh khí lạnh của cả buổi hôm nay đang nằm la liệt trên bàn",
       "text": "Quyết định rồi Chỉ huy! Em sẽ đóng riêng một giá trưng bày 'Binh Khí Lạnh' thật to đặt đối diện với giá súng bên kia cho cân xứng khoang khí tài — ai cần gì thì cứ ra lấy!",
-      "bg": "sanctuary_hills",
+      "sfx": "table_slap",
+      "screen_shake": true,
+      "bg": "armory_ordnance",
       "bg_zoom": 1.0,
       "bgm_cmd": "switch:gfl1_dorm",
       "clear_stage": true

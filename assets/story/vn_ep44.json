@@ -1665,7 +1665,10 @@
       ],
       "full_lore": "Nguyên mẫu là M26 MASS (Modular Accessory Shotgun System) do C-More Systems phát triển cho Lục quân Mỹ, sử dụng cỡ đạn 12-Gauge, nạp bằng hộp tiếp đạn rời (3 hoặc 5 viên chuẩn quân sự; bản tùy biến lắp được băng 8 viên), vận hành bằng cơ chế khóa nòng kéo thẳng (straight-pull bolt-action) rất dị trong dòng shotgun. Thiết kế vốn sinh ra để gắn thẳng dưới gầm nòng súng trường M4/M16 làm công cụ phá khóa cửa (thay thế khẩu Masterkey cồng kềnh), nhưng chỉ cần lắp thêm cụm tay cầm và báng rút rời là lập tức biến thành một khẩu shotgun chiến thuật độc lập siêu gọn nhẹ.",
       "tdoll_note": "Chính chủ là M26-MASS (thời Griffin — cô nàng shotgun nhỏ con nhưng cực kỳ tăng động, thích ồn ào, hay xâm phạm không gian riêng tư của người khác, rất giỏi độ súng và khét tiếng với sở thích ẩm thực gây chấn động là cắt xoài tươi rải lên pizza xúc xích pepperoni, pizza dứa tôm hùm, thậm chí đòi nướng pizza sầu riêng cua hoàng đế — chưa có mặt trên tàu Elmo).",
-      "clear_stage": true
+      "clear_stage": true,
+      "tdoll_image": "assets/tdolls/gfl1_m26_mass_portrait.webp",
+      "tdoll_name": "M26-MASS",
+      "tdoll_ver": "GFL1"
     },
     {
       "type": "dialogue",
@@ -1692,7 +1695,7 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "right",
       "motion": "nod",
       "action": "dựng cây nam châm dựa vào bàn, cầm tờ hồ sơ thời Griffin đọc to, giọng nhỏ dần ở cuối câu",
@@ -2151,7 +2154,9 @@
       "slot": "right",
       "motion": "nod",
       "action": "chống nạnh cạnh M590, ôm hộp bánh quy bơ đã phủi sạch cỏ",
-      "text": "Còn kèo bánh trưa của em với chị M590 thì sao? Hòa nhau thì chiều nay mình nướng thêm mẻ bánh mới rồi phân thắng bại tiếp—nhưng em thề tuyệt đối không có xoài hay sầu riêng lên bánh đâu đấy!"
+      "text": "Còn kèo bánh trưa của em với chị M590 thì sao? Hòa nhau thì chiều nay mình nướng thêm mẻ bánh mới rồi phân thắng bại tiếp—nhưng em thề tuyệt đối không có xoài hay sầu riêng lên bánh đâu đấy!",
+      "sfx": "table_slap",
+      "screen_shake": true
     },
     {
       "type": "dialogue",

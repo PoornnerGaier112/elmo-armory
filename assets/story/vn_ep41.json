@@ -88,11 +88,11 @@
     "shell_drop": "assets/sfx/vn/shell_drop.mp3"
   },
   "bgm": {
-    "gfl1_base": {
-      "id": "gfl1_base",
-      "mood": "main_daily",
-      "title": "[Chính] GFL1 — Base / Logistics Ambient",
-      "src": "assets/bgm/story/story_gfl1_base.mp3"
+    "kalina_shop": {
+      "id": "kalina_shop",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Kalina's Shop — GFL1 OST",
+      "src": "assets/bgm/arcade/bgm_quiz.mp3"
     },
     "science_secrecy": {
       "id": "science_secrecy",
@@ -1777,7 +1777,7 @@
       "chapter": "intro",
       "bg": "armory_main",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:gfl1_base",
+      "bgm_cmd": "switch:kalina_shop",
       "tag": "ELMO GUN FACT · TẬP 41",
       "title": "Mùa 5 — Tập 41: Hội Ngộ Bên Hầm Đạn — Từ Xạ Thủ Đồi Thông Đến Siêu Hỏa Lực Hiện Đại",
       "text": "",
@@ -1966,7 +1966,10 @@
       ],
       "full_lore": "Dựng từ nguyên mẫu trung liên đa năng PKP Pecheneg (Nga, cỡ đạn 7.62×54mmR, nòng bọc ống tản nhiệt cưỡng bức bằng luồng khí Venturi). Tuy nhiên khẩu súng trong hòm hàng mang tới ba điểm lai tạp – hư cấu cực kỳ đáng soi: Vành cò súng, đầu ruồi và nắp che bụi được thiết kế lại thiên về tạo hình thẩm mỹ hơn là bản quân đội gốc.",
       "tdoll_note": "Gắn trực tiếp với 🐱 Peritya (sử dụng biến thể nâng cấp PKP-SP — đang có mặt ngay tại kho) và đàn chị gốc PKP (thời Griffin — chưa có mặt trên tàu Elmo).",
-      "clear_stage": true
+      "clear_stage": true,
+      "tdoll_image": "assets/tdolls/doll_peritya_full.webp",
+      "tdoll_name": "Peritya",
+      "tdoll_ver": "GFL2"
     },
     {
       "type": "dialogue",
@@ -2002,9 +2005,9 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "kéo kiện hàng thứ hai bóng loáng ra giữa bàn, vỗ vỗ lên nắp",
       "text": "Xong mấy cây đại bác với trung liên rồi nhé, giờ tới phần tinh tế hơn! Kiện này toàn hàng chế tạo bên Đức với hàng hiệu bên Mỹ — ai thích chơi tinh xảo thì lại gần xem đi ạ!"
     },
@@ -2089,7 +2092,10 @@
       ],
       "full_lore": "Tái hiện nguyên mẫu huyền thoại Mossberg 590 (O.F. Mossberg & Sons, Mỹ) — phiên bản nâng cấp đạt chuẩn quân sự Mỹ từ dòng M500 với ống đạn tháo vệ sinh dễ dàng, khung hợp kim nhôm bền bỉ, chốt an toàn sống lưng thuận hai tay và sử dụng ống tiếp đạn truyền thống dưới nòng (tube-fed) chứa 6–8 viên 12-Gauge.",
       "tdoll_note": "Chính chủ trực tiếp là 🛡️ M590 (đang có mặt ngay tại kho — cựu binh nghiêm túc, điềm tĩnh, cực kỳ đáng tin cậy; buổi kiểm kê trước mới chỉ chạm tay vào đàn chị M500 chưa lên tàu và Maverick 88).",
-      "clear_stage": true
+      "clear_stage": true,
+      "tdoll_image": "assets/tdolls/gfl1_m590_full.webp",
+      "tdoll_name": "M590",
+      "tdoll_ver": "GFL1"
     },
     {
       "type": "dialogue",
@@ -2130,7 +2136,10 @@
       ],
       "full_lore": "Dựng từ nguyên mẫu Mossberg 590M (ra mắt năm 2018) — biến thể cải tiến táo bạo bỏ ống đạn dưới nòng truyền thống để chuyển sang hộp tiếp đạn rời dung lượng lớn (5, 8 hoặc 12 viên 12-Gauge), giúp thay đạn chớp nhoáng. Điểm lai tạp thú vị của khẩu súng thu hồi lần này là phần ổ tiếp đạn (magwell) và dáng băng đạn hộp đã được tùy biến trông rất giống dòng shotgun Vepr-12 của Nga.",
       "tdoll_note": "Phái sinh trực tiếp từ dòng 🛡️ M590 (đang có mặt), mang hơi hướng ổ băng đạn của 🎤 Vepley (Vepr-12) (đang có mặt).",
-      "clear_stage": true
+      "clear_stage": true,
+      "tdoll_image": "assets/tdolls/gfl1_m590_full.webp",
+      "tdoll_name": "M590",
+      "tdoll_ver": "GFL1"
     },
     {
       "type": "dialogue",
@@ -2166,7 +2175,7 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "right",
       "motion": "nod",
       "action": "thở hắt ra khi kéo nốt kiện sắt gia cường cuối cùng lên bàn, lau trán nhắc lớn",
@@ -2302,7 +2311,7 @@
       "type": "dialogue",
       "chapter": "w8",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "right",
       "motion": "nod",
       "action": "vung cây chổi chắn ngang cửa khoang, gào lên đồng thanh",
@@ -2346,9 +2355,9 @@
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "mayling",
-      "expr": "exhausted",
+      "expr": "happy",
       "slot": "right",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "ôm chặt cây chổi quét sàn, nước mắt chảy ròng ròng",
       "text": "Hu hu… cái mắt xích thép tự rã đó, em nhìn thôi cũng đã thấy ám ảnh rồi!! Cứ tưởng khui hàng xong là đỡ khổ, ai ngờ lại mọc thêm một sợi dây đạn nữa — chị Peritya nhớ đổi sớm giùm em nha!!"
     },
@@ -2360,8 +2369,7 @@
       "slot": "left",
       "motion": "bounce",
       "action": "vui vẻ khoác ngay tay Cheyanne, nháy mắt tinh nghịch liếc sang Chỉ huy trong khi Florence đứng sau che miệng cười khúc khích",
-      "text": "Thôi bỏ mấy sợi dây đạn đó lại đi~♥ Cheyanne ơi, tối nay qua quán Zucchero mở tiệc chào mừng với chị nhé! Chị bao em ăn bánh — à đương nhiên là Chỉ huy thanh toán hóa đơn — ăn xong rồi lấy cây đàn guitar ra đệm cho chị hát luôn~♥",
-      "bg": "zucchero_cafe"
+      "text": "Thôi bỏ mấy sợi dây đạn đó lại đi~♥ Cheyanne ơi, tối nay qua quán Zucchero mở tiệc chào mừng với chị nhé! Chị bao em ăn bánh — à đương nhiên là Chỉ huy thanh toán hóa đơn — ăn xong rồi lấy cây đàn guitar ra đệm cho chị hát luôn~♥"
     }
   ],
   "summary_table": {

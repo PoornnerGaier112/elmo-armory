@@ -1310,9 +1310,9 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "gõ cây xà beng lên nắp chiếc thùng gỗ thông vừa đẩy vào khoang, nheo mắt đọc dòng dấu dập chìm trong luồng mùi dầu súng lạnh buốt",
       "text": "Đợt hàng mới về kho rồi mọi người ơi! Đủ sáu mẫu khí tài hiện đại luôn — khoan đã, trên nắp hòm đầu tiên có đóng dấu xưởng… Valmet với SAKO?!"
     },
@@ -1340,9 +1340,9 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "right",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "cạy bật nắp thùng gỗ khiến hơi lạnh phả lên thành làn sương mỏng quanh lớp rơm đệm",
       "text": "Mở rồi mở rồi ạ! Hai khẩu nằm kê ngay ngắn trong rơm, thép còn bóng loáng — ngửi cũng thấy mùi tuyết Bắc Cực luôn!",
       "sfx": "crate_latch_open"
@@ -1407,7 +1407,8 @@
       "slot": "left",
       "motion": "nod",
       "action": "phồng má giận dỗi, ôm chặt khẩu súng vào ngực",
-      "text": "Ruột thì là AK, nhưng cả cái hồn thép phay dung sai chuẩn Bắc Âu này là Phần Lan hết ạ! Chị Koleda không được giành!"
+      "text": "Ruột thì là AK, nhưng cả cái hồn thép phay dung sai chuẩn Bắc Âu này là Phần Lan hết ạ! Chị Koleda không được giành!",
+      "sfx": "record_cut"
     },
     {
       "type": "dialogue",
@@ -1628,13 +1629,12 @@
       "slot": "left",
       "motion": "nod",
       "action": "cắn rốp một miếng kẹo chua, mắt long sòng sọc hai nắm đấm run run",
-      "text": "Thiên tài này tuyệt đối không công nhận! Cơ mà… cái độ giật êm thật… KHÔNG PHẢI ĐÂU NHÉ!! Để em mang con này về khoang lab dã chiến độ lại thành bản quyền riêng cho hai người biết tay!!",
-      "bg": "elmo_lab"
+      "text": "Thiên tài này tuyệt đối không công nhận! Cơ mà… cái độ giật êm thật… KHÔNG PHẢI ĐÂU NHÉ!! Để em mang con này về khoang lab dã chiến độ lại thành bản quyền riêng cho hai người biết tay!!"
     },
     {
       "type": "narration",
       "chapter": "w4",
-      "bg": "elmo_lab",
+      "bg": "armory_ordnance",
       "text": "(Mặc kệ cuộc cãi vã vẫn đang bùng cháy trên bàn, Mayling lặng lẽ cùng Alva kéo tiếp hai chiếc thùng dài nặng trịch cuối cùng ra giữa sàn. Hai nắp hòm bật tung cùng lúc, mang theo mùi thép súng Nga tối tân lẫn mùi polymer cao cấp từ nước Ý.)"
     },
     {
@@ -1693,7 +1693,7 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "right",
       "motion": "nod",
       "action": "cúi xuống đọc tờ ghi chú kỹ thuật dán trên nắp thùng, vô tình buột miệng",

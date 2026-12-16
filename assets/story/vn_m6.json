@@ -598,7 +598,7 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "vigilant",
       "slot": "right",
       "motion": "nod",
       "action": "ôm hòm quay lưng lại, giọng cảnh giác cao độ",
@@ -657,8 +657,7 @@
       "slot": "left",
       "motion": "bounce",
       "action": "gõ nhẹ đầu bút lên bề mặt gốm-kim loại nghe tiếng cách đanh gọn, mắt sáng quắc",
-      "text": "Nhẹ bẫng như nhựa mà độ cứng bề mặt lại tiệm cận kim cương! Mayling, cho tôi cắt đúng một mẩu nhỏ mang về khoang lab dã chiến phân tích cấu trúc mạng tinh thể nhé? Chỉ một mẩu thôi!",
-      "bg": "elmo_lab"
+      "text": "Nhẹ bẫng như nhựa mà độ cứng bề mặt lại tiệm cận kim cương! Mayling, cho tôi cắt đúng một mẩu nhỏ mang về khoang lab dã chiến phân tích cấu trúc mạng tinh thể nhé? Chỉ một mẩu thôi!"
     },
     {
       "type": "dialogue",
@@ -674,16 +673,16 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "giật phắt chiếc hòm lại ôm chặt vào ngực",
       "text": "Không cắt, không thử, không có 'quá nhiều' gì hết!! Hai chị yên tâm, món ngay hộp kế bên có người đem đi nướng sẵn hộ rồi kìa!"
     },
     {
       "type": "weapon_card",
       "chapter": "w3",
-      "bg": "elmo_lab",
+      "bg": "armory_ordnance",
       "bg_zoom": 1.02,
       "weapon_key": "super_heated_saturnite",
       "index": 3,
@@ -744,14 +743,14 @@
     {
       "type": "narration",
       "chapter": "w3",
-      "bg": "elmo_lab",
+      "bg": "armory_ordnance",
       "text": "(Mayling đặt cặp găng đỏ rực vào khay cách nhiệt, đóng nắp hòm rồi nhấc lên hai chiếc rương gỗ buộc dây da cuối cùng. Một mùi hăng nồng hoang dã lập tức xộc ra ngay khi nắp vừa hé.)"
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "right",
       "motion": "nod",
       "action": "hít một hơi thật sâu, giọng nghiêm trọng",
@@ -907,8 +906,7 @@
       "slot": "left",
       "motion": "nod",
       "action": "lặng lẽ nhấc hộp cách nhiệt đựng đôi Super-Heated Saturnite Fist kẹp gọn dưới cánh tay, giọng phẳng lặng",
-      "text": "Đôi găng nung đỏ này tôi giữ. Khỏi cần gửi về khoang lab.",
-      "bg": "elmo_lab"
+      "text": "Đôi găng nung đỏ này tôi giữ. Khỏi cần gửi về khoang lab."
     },
     {
       "type": "dialogue",
@@ -938,8 +936,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "chống cán chổi lau sàn, mỉm cười rất nhẹ nhưng đầy uy lực",
-      "text": "Hai người cứ ra boong sau mà diễn. Nhưng trước hết, hai cặp càng bọ ngựa kia phải rửa nước nóng, ngâm cồn sát trùng, phơi nắng kỹ càng rồi mới được cất vào tủ kính tàu Elmo. Không bàn cãi.",
-      "bg": "elmo_deck_outside"
+      "text": "Hai người cứ ra boong sau mà diễn. Nhưng trước hết, hai cặp càng bọ ngựa kia phải rửa nước nóng, ngâm cồn sát trùng, phơi nắng kỹ càng rồi mới được cất vào tủ kính tàu Elmo. Không bàn cãi."
     }
   ],
   "summary_table": {

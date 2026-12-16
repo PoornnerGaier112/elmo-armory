@@ -1055,9 +1055,9 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "serious",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "Mayling Shen đẩy gọng kính, nhanh tay gõ phím khởi động tia quét kiểm kê rồi báo cáo dứt khoát trước khi mở chốt hòm",
       "text": "Báo cáo Chỉ huy! Mở màn đợt kiểm kê mới hôm nay chúng ta có năm kiện hàng tách thành chín khẩu súng mới toanh ạ! À, riêng cái thùng khí tài hiện đại siêu to kia chứa rất nhiều gương mặt quen đã vào sổ từ mấy đợt trước như Barrett M82, AS Val, VSS, SV-98, MK18, P90, AUG, MP5, Mk 12 SPR, Desert Eagle và SPAS-12—em đã cho robot đẩy thẳng toàn bộ sang kho dự trữ cho đỡ chật bàn (và cũng để chị Cheeta khỏi lên tăng xông vì thấy thêm cây P90 thứ tư!). Hôm nay trên bàn xưởng chỉ bày đúng bốn gương mặt mới hoàn toàn trong kiện hàng đó ra kiểm định chung với năm món đặc sản còn lại thôi ạ!"
     },
@@ -1091,7 +1091,10 @@
       ],
       "full_lore": "Kiệt tác súng ngắn 9×19mm Parabellum thiết kế năm 1975 bởi hai anh em kỹ sư Josef và František Koucký tại xưởng Česká zbrojovka (Tiệp Khắc); phiên bản CZ 75B ra mắt năm 1993 bổ sung thêm chốt khóa an toàn kim hỏa tự động (Firing Pin Block) giúp chống cướp cò tuyệt đối khi rơi súng. Khung hoàn toàn bằng thép đặc, băng đạn hai hàng 15 – 16 viên, cò kép/đơn (DA/SA). Điểm làm nên huyền thoại khiến mọi xạ thủ thi đấu mê mẩn là thiết kế thanh trượt nằm lọt vào BÊN TRONG đường ray khung thép (slide-in-frame)—khác ngược với 90% súng lục hiện đại—giúp tăng độ khít cơ khí, hạ trục nòng xuống cực thấp, giảm mạnh độ hất nòng và mang lại độ chính xác hàng đầu lịch sử.",
       "tdoll_note": "CZ75 (GFL1 — 5★ HG) ➔ GFL2: 🪓 Faye (5★ SSR thuộc Đội Monsoon cùng Daiyan, Jiangyu và Zhaohui; tính cách máu chiến, nổi danh với tuyệt kỹ ném rìu chiến thuật thẳng mặt địch và cực kỳ nhạy cảm, ghét cay ghét đắng ai gọi mình là lùn) | Trạng thái: Chưa có mặt trên tàu Elmo.",
-      "clear_stage": true
+      "clear_stage": true,
+      "tdoll_image": "assets/tdolls/doll_faye_full.webp",
+      "tdoll_name": "Faye",
+      "tdoll_ver": "GFL2"
     },
     {
       "type": "dialogue",
@@ -1133,7 +1136,10 @@
       ],
       "full_lore": "Súng lục quân dụng tiêu chuẩn của Hồng quân Liên Xô, do kỹ sư Fedor Tokarev thiết kế giai đoạn 1930 – 1933 (bản cải tiến 1933 đơn giản hóa sản xuất hàng loạt). Sử dụng cỡ đạn cổ chai sơ tốc cao 7.62×25mm Tokarev có khả năng xuyên giáp chống đạn mềm cực gắt, nạp băng đơn 8 viên. Về cơ chế, Tokarev học hỏi trực tiếp hệ thống lùi nòng ngắn nghiêng nòng của Browning M1911 nhưng tối giản hóa cụm búa đập thành một khối tháo rời nguyên cụm dễ bảo dưỡng—và nổi tiếng với sự tối giản đến rợn người là BỎ LUÔN CHỐT AN TOÀN GẠT TAY, chỉ chừa duy nhất nấc búa nửa hành trình (half-cock) để khóa cò và khóa trượt!",
       "tdoll_note": "Tokarev (GFL1 — 3★ HG; quý cô đeo kính thanh lịch, cực kỳ mê đồ ngọt và có niềm đam mê sưu tập những bộ váy thật đẹp) | Trạng thái: Chưa có mặt trên tàu Elmo.",
-      "clear_stage": true
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/7/7f/Tokarev_S.png",
+      "tdoll_name": "Tokarev",
+      "tdoll_ver": "GFL1"
     },
     {
       "type": "dialogue",
@@ -1143,7 +1149,9 @@
       "slot": "right",
       "motion": "nod",
       "action": "Vừa thấy khẩu súng lục thép đen mỏng dẹt nằm trên khay liền lập tức xù lông chống nạnh, gương mặt bà cụ non POL-03 lộ rõ vẻ cay cú khó giấu",
-      "text": "Hừm!! Nhắc tới ai không nhắc, lại lôi đúng cái kẻ năm 1933 đã chạy ra cướp thẳng ghế súng ngắn tiêu chuẩn Hồng quân của tiền bối Nagant M1895 ta lên bàn thế này!! Đã thế lại còn bỏ cả chốt an toàn gạt tay, để mỗi cái nấc half-cock—quý cô Tokarev ăn mặc váy đẹp đeo kính trông thanh lịch thích ăn bánh ngọt thế thôi chứ cái khẩu súng của cô ta đúng là liều lĩnh hết chỗ nói!"
+      "text": "Hừm!! Nhắc tới ai không nhắc, lại lôi đúng cái kẻ năm 1933 đã chạy ra cướp thẳng ghế súng ngắn tiêu chuẩn Hồng quân của tiền bối Nagant M1895 ta lên bàn thế này!! Đã thế lại còn bỏ cả chốt an toàn gạt tay, để mỗi cái nấc half-cock—quý cô Tokarev ăn mặc váy đẹp đeo kính trông thanh lịch thích ăn bánh ngọt thế thôi chứ cái khẩu súng của cô ta đúng là liều lĩnh hết chỗ nói!",
+      "sfx": "table_slap",
+      "screen_shake": true
     },
     {
       "type": "dialogue",
@@ -1216,7 +1224,10 @@
       ],
       "full_lore": "Phiên bản Carbine rút gọn (Kurz — \"Ngắn\") của đại gia đình G36, được Heckler & Koch phát triển riêng cho lực lượng đặc nhiệm Đức (KSK) và các đội đột kích cơ giới. So với bản súng trường tiêu chuẩn, G36K rút ngắn chiều dài nòng từ 480 mm xuống còn 318 mm, cắt gọn ốp lót tay trước từ 6 khe xuống 4 khe thông gió và trang bị loa che lửa 4 chấu hở đầu đặc trưng (giúp triệt tiêu chớp lửa lớn do nòng ngắn), trong khi vẫn bảo toàn trọn vẹn hệ thống pít-tông trích khí hành trình ngắn, khóa nòng xoay và thân vỏ polymer gia cố sợi thủy tinh của G36.",
       "tdoll_note": "GFL2: ⚡ Andoris (5★ SSR Bulwark hệ Điện, thành viên tiểu đội B của H.I.D.E. 404 cùng Mechty / Vector / Belka; tính cách dịu dàng, lịch thiệp nhưng hay có \"độ trễ xử lý / lag não\" nhẹ vài giây, chuyên triển khai các trụ súng năng lượng bảo vệ đồng đội) (Lưu ý phân biệt rạch ròi 3 chị em nhà G36: 🧹 Centaureissi cầm bản tiêu chuẩn nòng dài G36 (#277), ⚡ Andoris cầm bản Carbine G36K, còn cô em út siêu ngắn là G36C — 5★ SMG GFL1, chưa lên tàu) | Trạng thái: Chưa có mặt trên tàu Elmo.",
-      "clear_stage": true
+      "clear_stage": true,
+      "tdoll_image": "assets/tdolls/gfl2_andoris_full.webp",
+      "tdoll_name": "Andoris",
+      "tdoll_ver": "GFL2"
     },
     {
       "type": "dialogue",
@@ -1278,7 +1289,10 @@
       ],
       "full_lore": "Khẩu trung liên nhẹ cấp tiểu đội huyền thoại cỡ đạn 5.56×45mm NATO của hãng FN Herstal (Bỉ) (phát triển năm 1974 với tên Minimi, được Quân đội Mỹ chính thức biên chế năm 1984 dưới định danh M249 SAW — Squad Automatic Weapon). Vận hành trích khí hành trình dài, khóa nòng xoay bắn từ khóa nòng mở (~750 – 850 phát/phút), nòng tháo thay nóng nhanh. Danh tiếng lớn nhất của nó nằm ở hệ thống tiếp đạn kép (Dual-Feed): vừa kéo dây băng đạn liên kết từ hộp 100 / 200 viên, vừa có sẵn khe cắm thẳng băng đạn rời STANAG 30 viên của M16/M4 ngay bên hông trái trong tình huống khẩn cấp! Tuy nhiên, thực tế chiến trường lại cực kỳ phũ phàng: khi cắm băng STANAG vào M249 thì súng RẤT HAY KẸT ĐẠN, bởi tốc độ chu kỳ giật của khóa nòng trung liên quá nhanh vượt xa tốc độ lò xo đẩy đạn lên của một chiếc băng súng trường thông thường!",
       "tdoll_note": "M249 SAW (GFL1 — 3★ MG; cô nàng hiền lành, có chút hậu đậu dễ thương và đặc biệt đam mê vẽ manga / truyện tranh) | Trạng thái: Chưa có mặt trên tàu Elmo.",
-      "clear_stage": true
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/3/3a/M249_SAW_S.png",
+      "tdoll_name": "M249 SAW",
+      "tdoll_ver": "GFL1"
     },
     {
       "type": "dialogue",
@@ -1403,8 +1417,7 @@
       "slot": "right",
       "motion": "bounce",
       "action": "Vuốt ve lớp vân gỗ óc chó bóng ấm áp trên báng súng với nụ cười hiền hậu cực kỳ ưng ý",
-      "text": "Ara ara~ Đẹp và thanh lịch quá đi mất, Chỉ huy ạ! Vẻ ngoài giữ trọn nét cổ điển ấm cúng như những khẩu súng săn truyền thống, nhưng ruột lại là đạn 9mm hiện đại dễ kiểm soát. Đặt một khẩu sau quầy Quán trà để phòng thân hoặc cấp phát cho bà con dân quân ở Sanctuary Hills và Trang trại Abernathy tự vệ đầu tuyến thì vừa thân thiện lại vừa đáng tin cậy tuyệt đối.",
-      "bg": "zucchero_cafe"
+      "text": "Ara ara~ Đẹp và thanh lịch quá đi mất, Chỉ huy ạ! Vẻ ngoài giữ trọn nét cổ điển ấm cúng như những khẩu súng săn truyền thống, nhưng ruột lại là đạn 9mm hiện đại dễ kiểm soát. Đặt một khẩu sau quầy Quán trà để phòng thân hoặc cấp phát cho bà con dân quân ở Sanctuary Hills và Trang trại Abernathy tự vệ đầu tuyến thì vừa thân thiện lại vừa đáng tin cậy tuyệt đối."
     },
     {
       "type": "dialogue",
@@ -1523,8 +1536,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "Chống cằm nhìn lăng kính xanh lam nhấp nháy đầy thán phục",
-      "text": "Gã lão già Father Elijah kia tuy bị điên nhưng tay nghề độ chế công nhận ở tầm quái vật thật—giá mà thiên tài Cheeta được tháo thử cụm tụ phóng quang ảnh này ra nghiên cứu chung với khẩu Dominator trong khoang lab dã chiến trên tàu nhỉ…",
-      "bg": "elmo_lab"
+      "text": "Gã lão già Father Elijah kia tuy bị điên nhưng tay nghề độ chế công nhận ở tầm quái vật thật—giá mà thiên tài Cheeta được tháo thử cụm tụ phóng quang ảnh này ra nghiên cứu chung với khẩu Dominator trong khoang lab dã chiến trên tàu nhỉ…"
     },
     {
       "type": "dialogue",

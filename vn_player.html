@@ -794,6 +794,24 @@
     align-self: flex-start;
   }
 
+  .wc-visual-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .wc-weapon-wrap {
+    flex: 1 1 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .wc-visual img.wc-weapon-img {
     position: relative;
     z-index: 2;
@@ -803,6 +821,60 @@
     height: auto;
     object-fit: contain;
     filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.85));
+  }
+
+  .wc-tdoll-card {
+    display: none;
+  }
+
+  .wc-visual.has-tdoll .wc-weapon-wrap {
+    flex: 0 1 64%;
+  }
+
+  .wc-visual.has-tdoll .wc-tdoll-card {
+    position: relative;
+    flex: 0 0 36%;
+    min-width: 0;
+    height: 185px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(240, 124, 36, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 6px;
+    padding: 4px 4px 0;
+    overflow: hidden;
+  }
+
+  .wc-tdoll-img {
+    width: 100%;
+    height: 100%;
+    max-height: 185px;
+    object-fit: contain;
+    object-position: bottom center;
+    display: block;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72));
+  }
+
+  .wc-tdoll-tag {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: rgba(9, 12, 18, 0.88);
+    border: 1px solid rgba(240, 124, 36, 0.48);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #f8e4c8;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
   }
 
   .wc-compare-bar {
@@ -1644,6 +1716,23 @@
   .vn-app.is-mobile .wc-visual img.wc-weapon-img {
     max-height: 125px;
   }
+  .vn-app.is-mobile .wc-visual.has-tdoll .wc-visual-stage {
+    gap: 8px;
+  }
+  .vn-app.is-mobile .wc-visual.has-tdoll .wc-weapon-wrap {
+    flex: 0 1 62%;
+  }
+  .vn-app.is-mobile .wc-visual.has-tdoll .wc-tdoll-card {
+    flex: 0 0 36%;
+    height: 125px;
+  }
+  .vn-app.is-mobile .wc-visual.has-tdoll .wc-tdoll-img {
+    max-height: 125px;
+  }
+  .vn-app.is-mobile .wc-tdoll-tag {
+    font-size: 0.56rem;
+    padding: 1px 4px;
+  }
   .vn-app.is-mobile .wc-bullets li {
     font-size: 0.78rem;
   }
@@ -1708,6 +1797,11 @@
     }
     .wc-specs { flex-shrink: 0; }
     .wc-visual img.wc-weapon-img { max-height: 125px; }
+    .wc-visual.has-tdoll .wc-visual-stage { gap: 8px; }
+    .wc-visual.has-tdoll .wc-weapon-wrap { flex: 0 1 62%; }
+    .wc-visual.has-tdoll .wc-tdoll-card { flex: 0 0 36%; height: 125px; }
+    .wc-visual.has-tdoll .wc-tdoll-img { max-height: 125px; }
+    .wc-tdoll-tag { font-size: 0.56rem; padding: 1px 4px; }
     .wc-bullets li { font-size: 0.78rem; }
   }
 </style>
@@ -1818,10 +1912,18 @@
         </div>
 
         <div class="wc-body" id="wcBody">
-          <div class="wc-visual">
+          <div class="wc-visual" id="wcVisual">
             <img id="wcLocBg" class="wc-loc-bg" src="" alt="">
             <span id="wcLocCaption" class="wc-loc-caption" style="display:none;"></span>
-            <img id="wcImg" class="wc-weapon-img" src="" alt="">
+            <div class="wc-visual-stage" id="wcVisualStage">
+              <div class="wc-weapon-wrap">
+                <img id="wcImg" class="wc-weapon-img" src="" alt="">
+              </div>
+              <div class="wc-tdoll-card" id="wcTdollCard">
+                <img id="wcTdollImg" class="wc-tdoll-img" src="" alt="" referrerpolicy="no-referrer" decoding="async">
+                <span class="wc-tdoll-tag" id="wcTdollTag"></span>
+              </div>
+            </div>
             <div class="wc-compare-bar" id="wcCompareBar" style="display:none;">
               <button type="button" class="wc-cmp-btn active" id="wcCmpA"></button>
               <button type="button" class="wc-cmp-btn" id="wcCmpB"></button>
@@ -2051,7 +2153,11 @@
     wcTitle: document.getElementById('wcTitle'),
     wcLocBg: document.getElementById('wcLocBg'),
     wcLocCaption: document.getElementById('wcLocCaption'),
+    wcVisual: document.getElementById('wcVisual'),
     wcImg: document.getElementById('wcImg'),
+    wcTdollCard: document.getElementById('wcTdollCard'),
+    wcTdollImg: document.getElementById('wcTdollImg'),
+    wcTdollTag: document.getElementById('wcTdollTag'),
     wcCompareBar: document.getElementById('wcCompareBar'),
     wcCmpA: document.getElementById('wcCmpA'),
     wcCmpB: document.getElementById('wcCmpB'),
@@ -2533,8 +2639,14 @@
           silenced = true;
           cut = false;
         } else if (s.bgm_cmd === 'cut') {
-          silenced = true;
-          cut = true;
+          // bgm_cmd: "cut" CHỈ im lặng đúng duy nhất 1 bước đó (i === targetIdx); bước kế tiếp tự phát nhạc lại!
+          if (i === targetIdx) {
+            silenced = true;
+            cut = true;
+          } else {
+            silenced = false;
+            cut = false;
+          }
         } else if (s.bgm_cmd === 'resume') {
           silenced = false;
           cut = false;
@@ -2640,6 +2752,25 @@
       els.wcCmpCaption.style.display = 'none';
       els.wcImg.src = wStep.image;
       els.wcImg.alt = wStep.name;
+    }
+
+    if (els.wcVisual && els.wcTdollImg && els.wcTdollTag) {
+      if (wStep.tdoll_image) {
+        const tagParts = [wStep.tdoll_ver, wStep.tdoll_name].filter(Boolean);
+        els.wcTdollTag.textContent = tagParts.join(' · ') || 'T-DOLL';
+        els.wcTdollImg.onerror = () => {
+          if (els.wcVisual) els.wcVisual.classList.remove('has-tdoll');
+        };
+        els.wcTdollImg.src = wStep.tdoll_image;
+        els.wcTdollImg.alt = wStep.tdoll_name || 'T-Doll';
+        els.wcVisual.classList.add('has-tdoll');
+      } else {
+        els.wcVisual.classList.remove('has-tdoll');
+        els.wcTdollImg.onerror = null;
+        els.wcTdollImg.removeAttribute('src');
+        els.wcTdollImg.alt = '';
+        els.wcTdollTag.textContent = '';
+      }
     }
 
     els.wcNextBtn.textContent = isRecall ? 'Đóng hồ sơ' : 'Tiếp tục đối thoại';
@@ -3089,6 +3220,7 @@
     (data.steps || []).forEach(s => {
       if (s.type === 'weapon_card') {
         imgs.add(s.image);
+        if (s.tdoll_image && !/^https?:\/\//i.test(s.tdoll_image)) imgs.add(s.tdoll_image);
         if (s.loc_bg) imgs.add(s.loc_bg);
         if (s.compare) {
           imgs.add(s.compare.a.image);

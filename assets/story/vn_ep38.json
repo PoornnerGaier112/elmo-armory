@@ -88,11 +88,11 @@
     "shell_drop": "assets/sfx/vn/shell_drop.mp3"
   },
   "bgm": {
-    "cafe_springfield": {
-      "id": "cafe_springfield",
-      "mood": "main_daily",
-      "title": "[Chính] Café De Springfield — GFL1 OST",
-      "src": "assets/bgm/arcade/bgm_zucchero.mp3"
+    "vn_banter": {
+      "id": "vn_banter",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Lightleap Pickup — Elmo Lounge",
+      "src": "assets/bgm/vn/elmo_banter_light.mp3"
     },
     "science_secrecy": {
       "id": "science_secrecy",
@@ -1310,7 +1310,7 @@
       "chapter": "intro",
       "bg": "armory_main",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:cafe_springfield",
+      "bgm_cmd": "switch:vn_banter",
       "tag": "ELMO GUN FACT · TẬP 38",
       "title": "Mùa 5 — Tập 38: Khoang Khí Tài Tàu Elmo — Tiệc Ăn Mừng Hoàn Thành Chiến Dịch Phụ",
       "text": "Tiếng khui nắp chai Nuka-Cola Quantum mát lạnh vang lên giòn tan giữa khoang khí tài treo đầy dây đèn vàng rực rỡ ăn mừng hoàn thành chiến dịch phụ. Bánh ngọt còn ấm mùi bơ vừa được bày ra bàn, đám T-Doll đang cụng ly rôm rả thì tiếng sàn nâng hạ xuống đánh RẦM! đẩy lên nguyên một núi thùng gỗ mới tinh. Đứng trước đống kiện hàng phủ bụi đất hoang ấy, 🔧 Mayling Shen vác cây xà beng lên vai, cười tươi rói đúng kiểu người chưa hề hay biết mình sắp phải bò đi quét sàn tới tận nửa đêm:",
@@ -1480,7 +1480,10 @@
       ],
       "full_lore": "Khẩu shotgun chiến thuật nạp băng hiện đại của hãng Fostech Outdoors (Mỹ), phát triển dựa trên hệ máy trích khí AK cải tiến sâu từ Saiga-12. Súng nổi danh nhờ tốc độ xả đạn bán tự động cực nhanh, thân trên polymer siêu nhẹ cho phép tháo rời đổi nòng ngắn/dài chớp nhoáng, và tương thích mượt mà với chiếc ống giảm thanh hình hộp vuông SilencerCo Salvo-12. Trong kiện hàng của Utherien, súng đi kèm hệ tùy biến đồ sộ lên tới 17 kiểu Receiver (bao gồm cả bản xả tự động), dùng băng hộp 8 viên hoặc băng trống 20 viên càn quét tầm gần kinh hoàng.",
       "tdoll_note": "Chính chủ GFL1 là FO-12 (5★ SG, #350 — chưa có mặt trên tàu Elmo; cô nàng luôn sát cánh cùng chú chó chiến đấu Jack và có thói quen cực kỳ khó đỡ là hay dắt Jack tới sát mấy chị Shotgun giáp nặng để cho Jack cắn thử độ cứng của khiên, khiến khiên ai cũng in chi chít dấu răng!).",
-      "clear_stage": true
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/1/1b/FO-12_S.png",
+      "tdoll_name": "FO-12",
+      "tdoll_ver": "GFL1"
     },
     {
       "type": "dialogue",
@@ -1562,7 +1565,10 @@
       ],
       "full_lore": "Khẩu súng máy đa năng (GPMG) cỡ 7.62×51mm NATO biểu tượng của Quân đội Mỹ từ năm 1957, mang biệt danh \"The Pig\" (Con Heo) vì thân hình nặng nề cồng kềnh (~10,5 kg chưa đạn) và ngốn đạn như hạm. Về cơ khí, M60 là \"đứa con lai\" tinh hoa từ hai huyền thoại Đức Thế chiến II: mượn khóa nòng xoay và hệ thống trích khí của FG 42 kết hợp với cơ cấu nắp hộp kéo dây đạn của MG 42. Bản M60 đời đầu (thời Việt Nam) mắc lỗi thiết kế dở khóc dở cười khi chân chống hai càng gắn chết lên nòng súng, khiến mỗi lần thay nòng nóng đỏ xạ thủ phải đeo găng amiăng vác nguyên khúc nòng dính cả cụm chân chống lẫn ống khí! Tới đời M60E3 thập niên 1980, hãng mới cắt giảm mạnh trọng lượng, dời chân chống về thân súng và bổ sung tay cầm dọc phía trước. Điểm ăn tiền trong kiện hàng này là chuẩn đạn riêng 7.62×51 - LINKED — mỗi khi xả đạn sẽ bắn văng lách cách cả vỏ đồng lẫn hàng trăm mắt xích dây băng kim loại tự tách (disintegrating links) đầy sàn!",
       "tdoll_note": "Chính chủ GFL1 là M60 (4★ MG — cựu binh trung liên Mỹ dày dạn trận mạc, điềm tĩnh và đáng tin cậy — chưa có mặt trên tàu Elmo).",
-      "clear_stage": true
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/4/4d/M60_S.png",
+      "tdoll_name": "M60",
+      "tdoll_ver": "GFL1"
     },
     {
       "type": "dialogue",
@@ -1676,9 +1682,7 @@
       "motion": "nod",
       "action": "phồng má quay phắt sang lườm Colphne cháy mắt",
       "text": "Này con nhóc bác sĩ kia! Ai làm bốc khói phòng kho lúc nào hả?! Đấy chỉ là sự cố kiểm thử quá tải ngoài ý muốn thôi nhé!!",
-      "sfx": "glare_chill",
-      "fx": "deadpan",
-      "bgm_cmd": "cut"
+      "sfx": "record_cut"
     },
     {
       "type": "weapon_card",
@@ -1803,8 +1807,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "nhanh tay chặn chặt lên đầu phát xạ laser, thở phào một hơi dài rồi nhấp vội ngụm cà phê cho hoàn hồn",
-      "text": "Cũng may hai cô phản ứng kịp… Các cô định làm bốc hơi luôn cả khoang lab dã chiến trên tàu của tôi cùng đống mẫu thí nghiệm vừa thu thập đấy à?",
-      "bg": "elmo_lab"
+      "text": "Cũng may hai cô phản ứng kịp… Các cô định làm bốc hơi luôn cả khoang lab dã chiến trên tàu của tôi cùng đống mẫu thí nghiệm vừa thu thập đấy à?"
     },
     {
       "type": "dialogue",
@@ -1819,7 +1822,7 @@
     {
       "type": "narration",
       "chapter": "outro",
-      "bg": "elmo_lab",
+      "bg": "armory_ordnance",
       "text": "Chiếc két sắt bọc chì vừa sập cửa khóa chặt ba lớp ổ khóa giam cầm bộ công tắc Orbital Safety Override. Trong lúc ☕ Springfield và 🦅 M1 Garand thong thả cụng ly Nuka-Cola bên bàn tiệc, 🐺 Voymastina ung dung gài gọn khẩu MP-443 dạ quang mới vào bao dự phòng, còn 🐶 Faelynn thì mãn nguyện nằm gối đầu lên tay Chỉ huy hưởng phần thưởng xoa đầu \"Homete\" — 🦊 Leva (UMP45) liền tung hứng chiếc chìa khóa thứ hai trên đầu ngón tay, nhếch môi nhìn Chỉ huy đầy ẩn ý:",
       "bg_zoom": 1.0,
       "bgm_cmd": "switch:vn_calm",
@@ -1844,9 +1847,8 @@
       "motion": "nod",
       "action": "chống nạnh, ánh mắt sắc như dao nhìn thẳng xuống giữa sàn thép",
       "text": "Khoan hẵng cụng ly chúc mừng nha hai chị ơi! Ai vừa lỡ tay giật dây đạn 7.62×51 - LINKED của khẩu M60 làm văng cả trăm cái mắt xích lọt xuống kẽ sàn thì ngồi xổm xuống nhặt sạch ngay cho em!!",
-      "sfx": "glare_chill",
-      "fx": "deadpan",
-      "bgm_cmd": "cut"
+      "sfx": "table_slap",
+      "screen_shake": true
     },
     {
       "type": "dialogue",
@@ -1856,8 +1858,7 @@
       "slot": "right",
       "motion": "bounce",
       "action": "đang ngồi bệt lụi cụi nhặt từng mảnh sắt nhỏ bên cạnh Balthilde, cười hề hề gãi đầu",
-      "text": "Á há há… tại chị Balthilde bảo kéo thử nghe tiếng leng keng cho vui tai chứ bộ! Chỉ huy ơi, xoa đầu Faelynn xong thì qua nhặt phụ tụi em với — nhiều quá nhặt không xuể rồi!!",
-      "bgm_cmd": "resume"
+      "text": "Á há há… tại chị Balthilde bảo kéo thử nghe tiếng leng keng cho vui tai chứ bộ! Chỉ huy ơi, xoa đầu Faelynn xong thì qua nhặt phụ tụi em với — nhiều quá nhặt không xuể rồi!!"
     },
     {
       "type": "dialogue",

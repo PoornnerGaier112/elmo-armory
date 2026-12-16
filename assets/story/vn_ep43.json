@@ -1493,9 +1493,9 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "đẩy chiếc xe chở ba kiện gỗ bọc chống ẩm sạch tinh tươm lăn lọc cọc qua cửa, thở hổn hển",
       "text": "Xin lỗi làm phiền giờ nghỉ của mọi người ạ! Ba kiện này sạch sẽ, không dính một giọt dầu mỡ nào, em thề! Khoang kỹ thuật bên dưới đang chật cứng kệ sau đợt hàng Bắc Âu hôm trước, nên em đẩy thẳng lên đây."
     },
@@ -1523,9 +1523,9 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "right",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "gật đầu lia lịa",
       "text": "Dạ, cả ba kiện thu hồi từ khe nứt lần này đều đóng dấu đó! Em nghĩ tốt nhất nên giao tận tay Chỉ huy và chị Springfield lúc quán đóng cửa, tránh tai mắt bên ngoài."
     },
@@ -1645,7 +1645,10 @@
       ],
       "full_lore": "Mẫu súng trường tiêu chuẩn do Cơ quan Phát triển Quốc phòng Hàn Quốc (ADD) và Daewoo Precision Industries (nay là SNT Motiv) phát triển, biên chế năm 1984, cỡ đạn 5.56×45mm NATO (dùng chung băng STANAG chuẩn M16/M4). Điểm thiên tài của K2 là sự kết hợp tinh hoa Đông–Tây: lấy hệ thống trích khí pít-tông hành trình dài nồi đồng cối đá của AK-47 (đi kèm van chỉnh khí 4 nấc có cả nấc khóa khí bắn lựu đạn đầu nòng) ghép chung với khóa nòng xoay nhiều vấu, thân hợp kim nhôm nhẹ và công thái học gọn gàng của AR-15. Nhờ dời lò xo hồi vị lên trên ống pít-tông, K2 bỏ hoàn toàn ống đệm trong báng nên sở hữu báng gập ngang cực gọn cho bộ binh cơ giới.",
       "tdoll_note": "Chính chủ là Yoohee (thời Griffin mang mật danh K2 — cô nàng năng nổ nổi tiếng bắn xả đạn liên hoàn tới nóng rực nòng; sau này trở thành một idol kiêm vũ công siêu kỷ luật nhưng nghiện mùi bánh ngọt và cực kỳ ngưỡng mộ hai đàn chị Vepley cùng Sharkry — chưa có mặt trên tàu Elmo).",
-      "clear_stage": true
+      "clear_stage": true,
+      "tdoll_image": "assets/tdolls/gfl2_yoohee_portrait.webp",
+      "tdoll_name": "Yoohee",
+      "tdoll_ver": "GFL2"
     },
     {
       "type": "dialogue",
@@ -1685,7 +1688,9 @@
       "slot": "right",
       "motion": "nod",
       "action": "chống nạnh đầy khí thế đàn chị",
-      "text": "Khóc cũng được! Khóc xong thì ăn một miếng, ăn xong thì tập nhảy bù! Đó mới là kỷ luật thép của idol!!"
+      "text": "Khóc cũng được! Khóc xong thì ăn một miếng, ăn xong thì tập nhảy bù! Đó mới là kỷ luật thép của idol!!",
+      "sfx": "table_slap",
+      "screen_shake": true
     },
     {
       "type": "dialogue",
@@ -1747,7 +1752,10 @@
       ],
       "full_lore": "Tuyệt phẩm súng lục chiến thuật của FN Herstal (Bỉ), thiết kế đi thành một cặp đồng bộ với tiểu liên FN P90, bắn chung cỡ đạn mũi nhọn tốc độ cao 5.7×28mm. Nhờ vỏ bọc khóa trượt và khung thân bằng polymer siêu nhẹ (~610 g khi rỗng), cơ chế lùi khóa nòng hãm chậm bằng đòn bẩy (delayed blowback) cùng đường đạn nhẹ ít giật, Five-seveN chứa tới 20 viên trong băng tiêu chuẩn (30 viên băng dài) mà báng vẫn gọn, bắn xuyên thủng áo giáp mềm chống đạn tầm ngắn — điều mà đạn 9mm hay .45 ACP bó tay. Phiên bản Mk2 cải tiến thành khóa trượt liền khối có rãnh kéo trước và đổi chốt gạt sang màu đen thực dụng.",
       "tdoll_note": "Chính chủ là Five-seveN (thời Griffin — cô nàng kiêu kỳ, lém lỉnh gắn với hình tượng chồn sương, cặp bài trùng của Mityl / P90 — chưa có mặt trên tàu Elmo).",
-      "clear_stage": true
+      "clear_stage": true,
+      "tdoll_image": "assets/tdolls/gfl1_fiveseven_portrait.webp",
+      "tdoll_name": "Five-seveN",
+      "tdoll_ver": "GFL1"
     },
     {
       "type": "dialogue",
@@ -1778,9 +1786,7 @@
       "motion": "nod",
       "action": "lườm Leva cháy mắt",
       "text": "Súng phụ phá giáp?! Chị Leva rốt cuộc đang đứng về phía nào đấy?!",
-      "sfx": "glare_chill",
-      "fx": "deadpan",
-      "bgm_cmd": "cut"
+      "sfx": "record_cut"
     },
     {
       "type": "dialogue",
@@ -1790,8 +1796,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "chống cằm ngồi cạnh quầy, cười khúc khích đầy ranh mãnh",
-      "text": "Chưa tới hai ngày mà thiên tài Cheeta nhà mình xù lông hai lần liên tiếp rồi kìa~♡ Zako~ dễ bị chọc ghê~",
-      "bgm_cmd": "resume"
+      "text": "Chưa tới hai ngày mà thiên tài Cheeta nhà mình xù lông hai lần liên tiếp rồi kìa~♡ Zako~ dễ bị chọc ghê~"
     },
     {
       "type": "dialogue",
@@ -1854,7 +1859,10 @@
       ],
       "full_lore": "Đỉnh cao shotgun chiến đấu bán tự động của hãng Benelli Armi (Ý), đánh bại hàng loạt đối thủ để trúng thầu chương trình Joint Service Combat Shotgun của Thủy quân Lục chiến Mỹ năm 1999 dưới mã M1014. Bắn đạn 12-Gauge nạp ống truyền thống (5+1 đến 7+1 viên) kèm báng rút chiến thuật. Trái tim làm nên huyền thoại là hệ thống A.R.G.O. (Auto-Regulating Gas-Operated) dùng hai pít-tông thép không gỉ hành trình ngắn đặt sát buồng đạn: tự động xả bớt khí thừa khi bắn đạn nặng (Magnum, Slug) và giữ đủ áp khi bắn đạn nhẹ, giúp khẩu súng chạy mượt mà, bền bỉ hàng chục nghìn phát trong bùn cát mà không cần chỉnh van bằng tay (khác hẳn hệ quán tính trên dòng Benelli M2 từng kiểm kê trước đó).",
       "tdoll_note": "Chính chủ là M1014 (thời Griffin — cô nàng dịu dàng, đảm đang — chưa có mặt trên tàu Elmo; có màn so kè biên chế kinh điển với 🛡️ M590 và đồng hương shotgun Ý 🍕 Sabrina (SPAS-12)).",
-      "clear_stage": true
+      "clear_stage": true,
+      "tdoll_image": "assets/tdolls/gfl1_m1014_portrait.webp",
+      "tdoll_name": "M1014",
+      "tdoll_ver": "GFL1"
     },
     {
       "type": "dialogue",
@@ -1925,7 +1933,10 @@
       ],
       "full_lore": "Phiên bản hiện đại hóa sau Thế chiến II của huyền thoại MG42 do Tây Đức (Rheinmetall) phát triển cuối thập niên 1950–1960: giữ nguyên cơ chế khóa nòng con lăn giật nòng ngắn và khả năng thay nóng nòng trong 3–5 giây, nhưng chuyển sang bắn đạn chuẩn 7.62×51mm NATO với nhịp bắn giảm nhẹ xuống khoảng 1.000–1.300 phát/phút (tiết kiệm đạn và dễ kiểm soát hơn nhưng vẫn giữ nguyên tiếng \"xé vải\" rợn người), dùng dây đạn mắt xích thép tự rã M13 hoặc dây liền DM1.",
       "tdoll_note": "Chính chủ là MG3 (thời Griffin — hậu duệ nhiệt huyết của đàn chị MG42 — chưa có mặt trên tàu Elmo).",
-      "clear_stage": true
+      "clear_stage": true,
+      "tdoll_image": "assets/tdolls/gfl1_mg3_portrait.webp",
+      "tdoll_name": "MG3",
+      "tdoll_ver": "GFL1"
     },
     {
       "type": "dialogue",
@@ -2048,7 +2059,10 @@
       ],
       "full_lore": "Ra mắt năm 2001 bởi Heckler & Koch (Đức) — chữ C viết tắt của Compact, là cô em út nhỏ gọn nhất trong đại gia đình G36 (5.56×45mm NATO, trích khí pít-tông hành trình ngắn gọn nhẹ, thao tác thuận hai tay). Nòng súng rút ngắn tối đa xuống còn 228 mm (9 inch) đi kèm báng khung polymer gập ngang cho tác chiến đột kích tầm gần (CQB / SWAT). Điểm nhận diện rõ nhất so với chị cả G36 và chị hai G36K: bỏ hẳn quai xách tích hợp ống ngắm quang học cố định cao lêu nghêu, thay bằng thanh ray Picatinny phẳng chạy dọc lưng súng kèm thước ngắm sắt gọn gàng để lính đặc nhiệm tự do gắn mọi loại kính chấm đỏ hiện đại.",
       "tdoll_note": "Chính chủ là Cecilia (thời Griffin mang mật danh G36C — em gái ruột của Centaureissi (G36), từng là cô em gái hay bám chị lễ phép chuyên dựng khiên lực; sau khi rời Griffin, Centaureissi nén lòng từ chối không cho em đi theo để cô bé học cách tự lập — nhờ vậy Cecilia trưởng thành thành một nhà đàm phán sắc sảo, tự tin và có phần ranh mãnh, mê chuột lang nước và cuối cùng vẫn tìm đường gia nhập chính Café Zucchero — chưa có mặt trên tàu Elmo; chính thức hoàn thiện bộ \"Tam Chị Em Nhà G36\" cùng Centaureissi [G36] và Andoris [G36K]).",
-      "clear_stage": true
+      "clear_stage": true,
+      "tdoll_image": "assets/tdolls/gfl2_cecilia_portrait.webp",
+      "tdoll_name": "Cecilia",
+      "tdoll_ver": "GFL2"
     },
     {
       "type": "dialogue",
@@ -2110,7 +2124,10 @@
       ],
       "full_lore": "Mẫu tiểu liên hiện đại của hãng Česká zbrojovka Uherský Brod (Cộng hòa Séc), ra mắt năm 2009 dựa trên nguyên mẫu đột phá Laugo của nhóm kỹ sư Slovakia, mang tên kế thừa huyền thoại Škorpion vz. 61 nhưng lột xác hoàn toàn. Bắn đạn 9×19mm từ băng polymer trong suốt 20 hoặc 30 viên, vận hành bằng khóa nòng lùi tự do đóng (closed-bolt blowback) với tốc độ bắn khủng khiếp lên tới ~1.150 phát/phút. Toàn bộ thân trên–dưới đúc từ polymer gia cường sợi thủy tinh siêu nhẹ (~2,77 kg), báng gập kiêm kéo rút và tay kéo khóa nòng tĩnh có thể đảo trái–phải tùy thuận tay xạ thủ.",
       "tdoll_note": "Chính chủ là EVO 3 (thời Griffin — cô nàng năng động cá tính, hậu bối tinh thần của Skorpion vz. 61 và đồng hương Séc với Faye (CZ75) — chưa có mặt trên tàu Elmo).",
-      "clear_stage": true
+      "clear_stage": true,
+      "tdoll_image": "assets/tdolls/gfl1_evo3_portrait.webp",
+      "tdoll_name": "EVO 3",
+      "tdoll_ver": "GFL1"
     },
     {
       "type": "dialogue",

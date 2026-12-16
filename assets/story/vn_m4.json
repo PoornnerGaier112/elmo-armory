@@ -748,7 +748,7 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "left",
       "motion": "recoil",
       "action": "ôm chặt bảng điều khiển vào ngực, lùi hẳn ra sau lưng ghế",
@@ -864,7 +864,7 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "vigilant",
       "slot": "right",
       "motion": "nod",
       "action": "đứng nép sát bình chữa cháy, nuốt nước bọt nhìn ngọn lửa bập bùng",
@@ -933,9 +933,9 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "right",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "đeo đôi găng cách điện vào, giọng đầy nghiêm trọng",
       "text": "Hết thép, hết lửa rồi. Giờ bước sang đồ năng lượng tương lai! Tiến sĩ Persica ơi, làm ơn đặt cốc cà phê ra thật xa cái hộp này — thứ bên trong mà dính nước chập mạch là em khóc thật đó nha!"
     },
@@ -947,13 +947,12 @@
       "slot": "left",
       "motion": "recoil",
       "action": "ôm sát cốc cà phê đen vào ngực, lùi đúng nửa bước với đôi mắt thâm quầng sáng quắc",
-      "text": "Yên tâm, cà phê tôi bảo vệ còn kỹ hơn bo mạch khoang lab dã chiến nữa. …Mà mở nhanh lên đi Mayling, tôi sắp không chịu nổi tò mò rồi!",
-      "bg": "elmo_lab"
+      "text": "Yên tâm, cà phê tôi bảo vệ còn kỹ hơn bo mạch khoang lab dã chiến nữa. …Mà mở nhanh lên đi Mayling, tôi sắp không chịu nổi tò mò rồi!"
     },
     {
       "type": "narration",
       "chapter": "w4",
-      "bg": "elmo_lab",
+      "bg": "armory_workbench",
       "text": "(Đúng lúc đó, cánh cửa trượt khoang khí tài khẽ mở — 🎭 Phaetusa vừa kết thúc chuyến tuần tra dài ngày bước vào, bên hông đeo gọn thanh CyberOut 77 lõi Ăn mòn xanh lục cô vừa ghé kho nhận từ hôm trước.)"
     },
     {
@@ -1097,7 +1096,6 @@
       "motion": "nod",
       "action": "nhân cách thứ hai đột ngột tiếp quản khung DUAL DSI-9, nụ cười dịu dàng biến mất nhường chỗ cho ánh mắt sắc lạnh đầy khiêu khích hướng thẳng sang Krolik",
       "text": "Đẹp thì ích gì nếu không chém đôi được giáp địch? Này con thỏ nóng tính — thanh tinh thể này với thanh lưỡi Ăn mòn bên hông tôi, ra boong sau so xem ai chém ngọt hơn không?",
-      "bg": "elmo_deck_outside",
       "glitch": true
     },
     {
@@ -1114,7 +1112,7 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "right",
       "motion": "nod",
       "action": "ngó xuống dòng đơn giá sản xuất trong tờ hồ sơ, giọng đột ngột nhỏ dần vì choáng váng",
@@ -1145,7 +1143,7 @@
     {
       "type": "weapon_card",
       "chapter": "w7",
-      "bg": "elmo_deck_outside",
+      "bg": "armory_ordnance",
       "bg_zoom": 1.04,
       "weapon_key": "crucible_blade",
       "index": 7,
@@ -1197,7 +1195,7 @@
     {
       "type": "weapon_card",
       "chapter": "w8",
-      "bg": "elmo_deck_outside",
+      "bg": "armory_ordnance",
       "bg_zoom": 1.06,
       "weapon_key": "plasma_throwing_knives",
       "index": 8,
@@ -1265,7 +1263,7 @@
       "text": "Chốt sổ trọn vẹn tám tuyệt phẩm lưỡi kiếm, từ thép cổ điển tới tinh thể Plasma — hoàn tất toàn bộ đợt kiểm kê binh khí lạnh mà chưa sứt mẻ cái bàn nào rồi Chỉ huy ơi!!",
       "sfx": "book_slam",
       "screen_shake": true,
-      "bg": "elmo_deck_outside",
+      "bg": "armory_ordnance",
       "bg_zoom": 1.0,
       "bgm_cmd": "switch:lunar_phase",
       "clear_stage": true
