@@ -1,24 +1,6 @@
 // Elmo Visual Novel — 18 Pure-Instrumental OST Pool (5 Mood Categories)
 // 5 vocal tracks remain untouched in assets/bgm/ for Elmo Pip-Radio.
 window.__VN_BGM_POOL__ = {
-  "vn_calm": {
-    "id": "vn_calm",
-    "mood": "main_daily",
-    "title": "[Chính] Rest Time — Elmo Crew Deck",
-    "src": "assets/bgm/vn/elmo_daily_calm.mp3"
-  },
-  "refitting": {
-    "id": "refitting",
-    "mood": "main_daily",
-    "title": "[Chính] Refitting Room — Elmo Armory",
-    "src": "assets/bgm/refitting_room.mp3"
-  },
-  "gfl2_lounge": {
-    "id": "gfl2_lounge",
-    "mood": "main_daily",
-    "title": "[Chính] GFL2 — Elmo Lounge / Café Piano",
-    "src": "assets/bgm/story/story_gfl2_lounge.mp3"
-  },
   "gfl1_base": {
     "id": "gfl1_base",
     "mood": "main_daily",
@@ -30,6 +12,18 @@ window.__VN_BGM_POOL__ = {
     "mood": "main_daily",
     "title": "[Chính] Oasis — Neural Cloud OST",
     "src": "assets/bgm/arcade/bgm_puzzle.mp3"
+  },
+  "cafe_springfield": {
+    "id": "cafe_springfield",
+    "mood": "main_daily",
+    "title": "[Chính] Café De Springfield — GFL1 OST",
+    "src": "assets/bgm/arcade/bgm_zucchero.mp3"
+  },
+  "zucchero": {
+    "id": "zucchero",
+    "mood": "main_daily",
+    "title": "[Chính] Zucchero Café — Amidst Wings of Gray",
+    "src": "assets/bgm/calm/zucchero_cafe.mp3"
   },
   "vn_banter": {
     "id": "vn_banter",
@@ -49,23 +43,23 @@ window.__VN_BGM_POOL__ = {
     "title": "[Vui/Hài] Kalina's Shop — GFL1 OST",
     "src": "assets/bgm/arcade/bgm_quiz.mp3"
   },
-  "cafe_springfield": {
-    "id": "cafe_springfield",
-    "mood": "banter_comedy",
-    "title": "[Vui/Hài] Café De Springfield — GFL1 OST",
-    "src": "assets/bgm/arcade/bgm_zucchero.mp3"
+  "vn_calm": {
+    "id": "vn_calm",
+    "mood": "calm_emotional",
+    "title": "[Êm/Kết] Rest Time — Elmo Crew Deck",
+    "src": "assets/bgm/vn/elmo_daily_calm.mp3"
+  },
+  "reboot_complete": {
+    "id": "reboot_complete",
+    "mood": "calm_emotional",
+    "title": "[Êm/Kết] Reboot Complete — Neural Cloud OST",
+    "src": "assets/bgm/arcade/bgm_2048.mp3"
   },
   "your_story": {
     "id": "your_story",
     "mood": "calm_emotional",
     "title": "[Êm/Kết] Your Story — Rest Room",
     "src": "assets/bgm/calm/your_story.mp3"
-  },
-  "zucchero": {
-    "id": "zucchero",
-    "mood": "calm_emotional",
-    "title": "[Êm/Kết] Zucchero Café — Amidst Wings of Gray",
-    "src": "assets/bgm/calm/zucchero_cafe.mp3"
   },
   "lunar_phase": {
     "id": "lunar_phase",
@@ -85,6 +79,12 @@ window.__VN_BGM_POOL__ = {
     "title": "[Êm/Kết] GFL1 — Dormitory / Café Calm",
     "src": "assets/bgm/story/story_gfl1_dorm.mp3"
   },
+  "refitting": {
+    "id": "refitting",
+    "mood": "tech_mystery",
+    "title": "[Công Nghệ] Refitting Room — Elmo Armory",
+    "src": "assets/bgm/refitting_room.mp3"
+  },
   "science_secrecy": {
     "id": "science_secrecy",
     "mood": "tech_mystery",
@@ -103,11 +103,11 @@ window.__VN_BGM_POOL__ = {
     "title": "[Cao Trào] Enemies at Hand — Tactical Tension",
     "src": "assets/bgm/vn/elmo_tension_beat.mp3"
   },
-  "reboot_complete": {
-    "id": "reboot_complete",
+  "gfl2_lounge": {
+    "id": "gfl2_lounge",
     "mood": "tension_climax",
-    "title": "[Cao Trào] Reboot Complete — Neural Cloud OST",
-    "src": "assets/bgm/arcade/bgm_2048.mp3"
+    "title": "[Cao Trào] GFL2 — Elmo Lounge / Tactical",
+    "src": "assets/bgm/story/story_gfl2_lounge.mp3"
   }
 };
 window.__VN_BGM_ALIASES__ = {

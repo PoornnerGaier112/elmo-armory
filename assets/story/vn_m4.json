@@ -57,17 +57,11 @@
     "sweat_drop": "assets/sfx/vn/sweat_drop.mp3"
   },
   "bgm": {
-    "gfl2_lounge": {
-      "id": "gfl2_lounge",
+    "oasis": {
+      "id": "oasis",
       "mood": "main_daily",
-      "title": "[Chính] GFL2 — Elmo Lounge / Café Piano",
-      "src": "assets/bgm/story/story_gfl2_lounge.mp3"
-    },
-    "zucchero": {
-      "id": "zucchero",
-      "mood": "calm_emotional",
-      "title": "[Êm/Kết] Zucchero Café — Amidst Wings of Gray",
-      "src": "assets/bgm/calm/zucchero_cafe.mp3"
+      "title": "[Chính] Oasis — Neural Cloud OST",
+      "src": "assets/bgm/arcade/bgm_puzzle.mp3"
     },
     "synthesis_catalyst": {
       "id": "synthesis_catalyst",
@@ -75,11 +69,11 @@
       "title": "[Công Nghệ] Synthesis Catalyst — Neural Cloud",
       "src": "assets/bgm/arcade/bgm_weapon_quiz.mp3"
     },
-    "vn_tension": {
-      "id": "vn_tension",
+    "gfl2_lounge": {
+      "id": "gfl2_lounge",
       "mood": "tension_climax",
-      "title": "[Cao Trào] Enemies at Hand — Tactical Tension",
-      "src": "assets/bgm/vn/elmo_tension_beat.mp3"
+      "title": "[Cao Trào] GFL2 — Elmo Lounge / Tactical",
+      "src": "assets/bgm/story/story_gfl2_lounge.mp3"
     },
     "lunar_phase": {
       "id": "lunar_phase",
@@ -594,7 +588,7 @@
       "chapter": "intro",
       "bg": "armory_main",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:gfl2_lounge",
+      "bgm_cmd": "switch:oasis",
       "tag": "ELMO MELEE FACT · TẬP M4",
       "title": "Elmo Melee Fact — Tập M4: Kiếm Cổ, Lửa Địa Ngục & Tứ Đại Siêu Đao Năng Lượng",
       "text": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Ngoại Truyện Binh Khí Lạnh — Director's Cut (8 tuyệt phẩm lưỡi kiếm, chờ cấp mã #ID)",
@@ -807,8 +801,7 @@
       "tdoll_note": "Vũ khí biểu tượng vũ trụ Fallout — giao điểm hoàn hảo giữa 🔥 Vector (hệ Lửa) và 🔧 Balthilde (LS/26) (thợ độ cơ khí — cả hai đều đang có mặt trên tàu Elmo).",
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_mdpl13.webp",
-      "loc_label": "Thủ Đô Hoang Tàn · Capital Wasteland",
-      "bgm_cmd": "switch:zucchero"
+      "loc_label": "Thủ Đô Hoang Tàn · Capital Wasteland"
     },
     {
       "type": "dialogue",
@@ -953,7 +946,8 @@
       "tag": "CỤM 2 // TỨ ĐẠI SIÊU PHẨM NĂNG LƯỢNG (CROSS",
       "title": "CỤM 2: TỨ ĐẠI SIÊU PHẨM NĂNG LƯỢNG (CROSS_BLADES)",
       "text": "Kiểm kê khí tài cận chiến tại Khoang Xưởng Tàu Elmo.",
-      "clear_stage": true
+      "clear_stage": true,
+      "bgm_cmd": "switch:synthesis_catalyst"
     },
     {
       "type": "narration",
@@ -980,8 +974,7 @@
       ],
       "full_lore": "Món vũ khí mang giai thoại hài hước nhất lịch sử công nghiệp tiền chiến (thuần nâng cấp theo nhánh Science!, sát thương năng lượng cộng thẳng theo Strength): ban đầu được tập đoàn General Atomics phát triển làm… máy tỉa hàng rào Laser dân dụng, nhưng sau hàng loạt vụ cháy nhà thảm khốc lúc thử nghiệm thực địa, hãng bèn xoay trục độ lại thành BER2 rồi dùng quan hệ vận động Lầu Năm Góc mang đi thử nghiệm quân sự! Chính cái tên \"Laser Sword\" ra đời từ câu chửi để đời của kẻ phản đối gay gắt nhất buổi thử nghiệm — Trung tá Hatte Neuspauper: \"Tôi đếch quan tâm nó có nóng hơn mặt trời hay không, chúng ta không còn dùng kiếm nữa rồi!\"",
       "tdoll_note": "Công nghệ viễn tưởng Fallout — làm 🧨 Cheeta (MP7), ☕ Tiến sĩ Persica và 🦊 Leva bật cười nghiêng ngả.",
-      "clear_stage": true,
-      "bgm_cmd": "switch:synthesis_catalyst"
+      "clear_stage": true
     },
     {
       "type": "dialogue",
@@ -1033,8 +1026,7 @@
       ],
       "full_lore": "Do REPCONN Aerospace thiết kế theo đơn đặt hàng thử nghiệm vũ khí cận chiến hợp hạch của chính phủ Mỹ (kết hợp nâng cấp cả Science! lẫn Blacksmithing, sát thương năng lượng cộng thẳng theo Strength). Thay vì dùng khí nóng đơn thuần, lưỡi kiếm được đúc từ tinh thể Plasma kết tinh (crystallized plasma) có thể gia nhiệt siêu tốc lên mức chém ngọt mọi lớp giáp. Tuy cực kỳ sắc bén, dự án cuối cùng vẫn bị hủy bỏ chỉ vì chi phí chế tạo một khối tinh thể Plasma đủ lớn làm nguyên lưỡi kiếm quá đắt đỏ đến mức phá sản.",
       "tdoll_note": "Vũ khí công nghệ đỉnh cao khớp tuyệt đối với 🐰 Krolik (Charolic), cặp song nhân cách 🎭 Phaetusa / Sweeper, ☕ Tiến sĩ Persica và khiến quản lý ngân sách 🌿 Qiongjiu phải giật mình (tất cả đều đang có mặt trên tàu Elmo).",
-      "clear_stage": true,
-      "bgm_cmd": "switch:synthesis_catalyst"
+      "clear_stage": true
     },
     {
       "type": "dialogue",
@@ -1147,8 +1139,7 @@
       ],
       "full_lore": "Thanh chiến kiếm rực lửa mang hơi hướng lưỡi đao ác quỷ (DOOM Crucible), thuần nâng cấp theo tay nghề thợ rèn (Blacksmithing, sát thương cộng thẳng theo Strength) với sức công phá sau khi tôi luyện vượt xa cả bảo vật cổ Kremvh's Tooth. Cơ chế độc nhất vô nhị của nó là cho phép chuyển đổi linh hoạt giữa thế cầm 1 tay (vung chém nhanh, tầm ngắn) và thế cầm 2 tay (vung chậm nhưng quét tầm siêu dài, bổ nát mọi hàng phòng ngự)!",
       "tdoll_note": "Vũ khí thuần rèn hạng nặng hợp tay 🐺 Voymastina (AK-15) và thợ rèn 🔧 Balthilde (LS/26) (cả hai đều đang có mặt trên tàu Elmo; đồng thời gợi nhắc khí chất đại kiếm nặng đô kiểu kiếm sĩ Ullrid — chưa có mặt trên tàu Elmo).",
-      "clear_stage": true,
-      "bgm_cmd": "switch:vn_tension"
+      "clear_stage": true
     },
     {
       "type": "dialogue",
@@ -1198,8 +1189,7 @@
       ],
       "full_lore": "Giải pháp \"chữa cháy kinh tế\" thông minh ra đời từ chính thất bại quá đắt đỏ của dự án Plasma Katana: vì đúc cả lưỡi kiếm tinh thể tốn cả gia tài, kỹ sư REPCONN bèn cắt nhỏ tinh thể ra gắn dọc mép những lưỡi phi đao phóng tay — chỉ tốn một phần nhỏ vật liệu nhưng mép lưỡi vẫn siêu nóng cắt xuyên giáp và phát nổ xung nhiệt khi găm trúng mục tiêu (cộng hưởng trực tiếp theo Perk Explosives!).",
       "tdoll_note": "Tuyệt phẩm ám sát tầm trung dành riêng cho 🗡️ Asteria (ST AR-15) (chuyên gia chất nổ), 🍀 Klukai (HK416) và 🕵️‍♀️ Welrod (tất cả đều đang có mặt trên tàu Elmo).",
-      "clear_stage": true,
-      "bgm_cmd": "switch:vn_tension"
+      "clear_stage": true
     },
     {
       "type": "dialogue",

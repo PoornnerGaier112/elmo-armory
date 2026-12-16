@@ -54,29 +54,23 @@
     "sweat_drop": "assets/sfx/vn/sweat_drop.mp3"
   },
   "bgm": {
+    "oasis": {
+      "id": "oasis",
+      "mood": "main_daily",
+      "title": "[Chính] Oasis — Neural Cloud OST",
+      "src": "assets/bgm/arcade/bgm_puzzle.mp3"
+    },
     "gfl2_lounge": {
       "id": "gfl2_lounge",
-      "mood": "main_daily",
-      "title": "[Chính] GFL2 — Elmo Lounge / Café Piano",
+      "mood": "tension_climax",
+      "title": "[Cao Trào] GFL2 — Elmo Lounge / Tactical",
       "src": "assets/bgm/story/story_gfl2_lounge.mp3"
     },
-    "kalina_shop": {
-      "id": "kalina_shop",
-      "mood": "banter_comedy",
-      "title": "[Vui/Hài] Kalina's Shop — GFL1 OST",
-      "src": "assets/bgm/arcade/bgm_quiz.mp3"
-    },
-    "vn_tension": {
-      "id": "vn_tension",
-      "mood": "tension_climax",
-      "title": "[Cao Trào] Enemies at Hand — Tactical Tension",
-      "src": "assets/bgm/vn/elmo_tension_beat.mp3"
-    },
-    "lunar_phase": {
-      "id": "lunar_phase",
+    "vn_calm": {
+      "id": "vn_calm",
       "mood": "calm_emotional",
-      "title": "[Êm/Kết] Shifting Lunar Phase — Rest Room",
-      "src": "assets/bgm/calm/shifting_lunar_phase.mp3"
+      "title": "[Êm/Kết] Rest Time — Elmo Crew Deck",
+      "src": "assets/bgm/vn/elmo_daily_calm.mp3"
     }
   },
   "characters": {
@@ -432,7 +426,7 @@
       "chapter": "intro",
       "bg": "armory_main",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:gfl2_lounge",
+      "bgm_cmd": "switch:oasis",
       "tag": "ELMO MELEE FACT · TẬP M7",
       "title": "Elmo Melee Fact — Tập M7: Cung Khổng Lồ, Búa Động Năng & Đại Chiến Tam Đại Katana",
       "text": "Nói chuyện lãn lơ · Khoang Khí Tài Tàu Elmo · Director's Cut (7 món binh khí cận chiến & không tiếng động)",
@@ -770,7 +764,7 @@
       "chapter": "w5",
       "bg": "armory_ordnance",
       "bg_zoom": 1.02,
-      "bgm_cmd": "switch:kalina_shop",
+      "bgm_cmd": "resume",
       "weapon_key": "select_throwing_knives",
       "index": 5,
       "name": "Select Throwing Knives — Bộ Phi Đao Phóng Tay Đa Năng",
@@ -913,7 +907,7 @@
       "chapter": "w7",
       "bg": "armory_ordnance",
       "bg_zoom": 1.06,
-      "bgm_cmd": "switch:vn_tension",
+      "bgm_cmd": "switch:gfl2_lounge",
       "weapon_key": "seiryuu_beam_katana",
       "index": 7,
       "name": "AE-86 Seiryuu Beam Katana — Thanh Long Chùm Tia Năng Lượng",
@@ -962,7 +956,6 @@
       "slot": "right",
       "glitch": true,
       "motion": "bounce",
-      "bgm_cmd": "switch:kalina_shop",
       "action": "đột ngột giành lại nửa khuôn mặt, mỉm cười hiền hậu nhìn thẳng sang Chỉ huy đầy ngây thơ",
       "text": "Thực ra Tiểu Hắc thích ánh sáng xanh Thanh Long này lắm đấy ạ, Quản trị viên~ Tối nay chắc lại đòi gối đầu lên đùi ngài để ngắm nó cho xem~",
       "sfx": "record_cut"
@@ -1008,7 +1001,7 @@
       "chapter": "outro",
       "bg": "elmo_deck_outside",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:lunar_phase",
+      "bgm_cmd": "switch:vn_calm",
       "sfx": "sword_draw",
       "speaker": "krolik",
       "expr": "smug",

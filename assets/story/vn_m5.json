@@ -52,23 +52,23 @@
     "sweat_drop": "assets/sfx/vn/sweat_drop.mp3"
   },
   "bgm": {
-    "refitting": {
-      "id": "refitting",
+    "gfl1_base": {
+      "id": "gfl1_base",
       "mood": "main_daily",
-      "title": "[Chính] Refitting Room — Elmo Armory",
-      "src": "assets/bgm/refitting_room.mp3"
-    },
-    "vn_banter": {
-      "id": "vn_banter",
-      "mood": "banter_comedy",
-      "title": "[Vui/Hài] Lightleap Pickup — Elmo Lounge",
-      "src": "assets/bgm/vn/elmo_banter_light.mp3"
+      "title": "[Chính] GFL1 — Base / Logistics Ambient",
+      "src": "assets/bgm/story/story_gfl1_base.mp3"
     },
     "vn_tension": {
       "id": "vn_tension",
       "mood": "tension_climax",
       "title": "[Cao Trào] Enemies at Hand — Tactical Tension",
       "src": "assets/bgm/vn/elmo_tension_beat.mp3"
+    },
+    "reboot_complete": {
+      "id": "reboot_complete",
+      "mood": "calm_emotional",
+      "title": "[Êm/Kết] Reboot Complete — Neural Cloud OST",
+      "src": "assets/bgm/arcade/bgm_2048.mp3"
     }
   },
   "characters": {
@@ -416,7 +416,7 @@
       "chapter": "intro",
       "bg": "armory_main",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:refitting",
+      "bgm_cmd": "switch:gfl1_base",
       "tag": "ELMO MELEE FACT · TẬP M5",
       "title": "Elmo Melee Fact — Tập M5: Quyền Giáp Khí Nén & Cú Đấm Shotgun Nổ Xác",
       "text": "Nói chuyện lãn lơ · Khoang Khí Tài Tàu Elmo · Ngoại Truyện Binh Khí Lạnh — Director's Cut (5 bộ quyền giáp cận chiến)",
@@ -576,7 +576,6 @@
       "chapter": "w2",
       "bg": "armory_workbench",
       "bg_zoom": 1.05,
-      "bgm_cmd": "switch:vn_banter",
       "weapon_key": "greased_lightning",
       "index": 2,
       "name": "Greased Lightning — Quyền Giáp Tia Chớp",
@@ -881,7 +880,7 @@
       "bg_zoom": 1.0,
       "sfx": "book_slam",
       "screen_shake": true,
-      "bgm_cmd": "switch:refitting",
+      "bgm_cmd": "switch:reboot_complete",
       "speaker": "mayling",
       "expr": "happy",
       "slot": "left",

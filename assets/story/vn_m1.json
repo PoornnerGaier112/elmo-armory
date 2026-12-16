@@ -54,23 +54,17 @@
     "sweat_drop": "assets/sfx/vn/sweat_drop.mp3"
   },
   "bgm": {
-    "gfl1_base": {
-      "id": "gfl1_base",
+    "zucchero": {
+      "id": "zucchero",
       "mood": "main_daily",
-      "title": "[Chính] GFL1 — Base / Logistics Ambient",
-      "src": "assets/bgm/story/story_gfl1_base.mp3"
+      "title": "[Chính] Zucchero Café — Amidst Wings of Gray",
+      "src": "assets/bgm/calm/zucchero_cafe.mp3"
     },
-    "miss_courier": {
-      "id": "miss_courier",
-      "mood": "banter_comedy",
-      "title": "[Vui/Hài] Advance! Miss Courier!",
-      "src": "assets/bgm/calm/advance_miss_courier.mp3"
-    },
-    "synthesis_catalyst": {
-      "id": "synthesis_catalyst",
+    "refitting": {
+      "id": "refitting",
       "mood": "tech_mystery",
-      "title": "[Công Nghệ] Synthesis Catalyst — Neural Cloud",
-      "src": "assets/bgm/arcade/bgm_weapon_quiz.mp3"
+      "title": "[Công Nghệ] Refitting Room — Elmo Armory",
+      "src": "assets/bgm/refitting_room.mp3"
     },
     "vn_tension": {
       "id": "vn_tension",
@@ -493,7 +487,7 @@
       "chapter": "intro",
       "bg": "armory_main",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:gfl1_base",
+      "bgm_cmd": "switch:zucchero",
       "tag": "ELMO MELEE FACT · TẬP M1",
       "title": "Elmo Melee Fact — Tập M1: Thép Kỵ Sĩ, Lưỡi Kiếm Tương Lai & Cưa Máy The Pitt",
       "text": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Ngoại Truyện Binh Khí Lạnh — Director's Cut (6 món cận chiến, chờ cấp mã #ID)",
@@ -750,8 +744,7 @@
       ],
       "full_lore": "Thanh đại kiếm hai tay huyền thoại của chiến binh Cao nguyên Scotland thế kỷ 15–17 (Claidheamh Mòr — nghĩa là \"Đại Kiếm\"), dài tới ~1,4 mét nhưng thực tế chỉ nặng khoảng 2,2–2,5 kg — nhẹ và linh hoạt hơn hẳn định kiến phim ảnh hay nghĩ trọng kiếm nặng cả chục ký! Đặc trưng nhận diện không lẫn vào đâu được là thanh chắn tay hình chữ V dốc xuống về phía mũi kiếm kèm 4 vòng tròn hoa thị (quatrefoil) ở hai đầu, có công dụng thực chiến giúp khóa và bẻ gãy lưỡi kiếm đối phương.",
       "tdoll_note": "Vũ khí lịch sử Anh–Scotland (không có T-Doll riêng — liên hệ trực tiếp nguồn gốc quân giới Hoàng gia Anh với 💂‍♀️ Lee-Enfield và sức mạnh cơ bắp của 🐺 Voymastina, cả hai đang có mặt trên tàu Elmo).",
-      "clear_stage": true,
-      "bgm_cmd": "switch:miss_courier"
+      "clear_stage": true
     },
     {
       "type": "dialogue",
@@ -924,8 +917,7 @@
       ],
       "full_lore": "Dòng dao gập hai cán xoay 180 độ (Balisong / Butterfly Knife) trứ danh bắt nguồn từ vùng Batangas (Philippines), nổi tiếng nhờ độ chắc chắn đáng kinh ngạc khi mở khóa (hai cán thép kẹp chặt sống dao gần như không thể gập ngược đứt tay như dao bấm giá rẻ) và khả năng múa xoay bung lưỡi bằng một tay chớp nhoáng để hù dọa đối thủ hoặc tung đòn bất ngờ ở cự ly siêu gần.",
       "tdoll_note": "Vũ khí cận chiến giấu kín chuẩn đặc vụ (không có T-Doll riêng — hợp tuyệt đối phong cách của 🦊 Leva, 🕵️‍♀️ Welrod và độ nghịch ngợm của 💉 Colphne, cả ba đang có mặt trên tàu Elmo).",
-      "clear_stage": true,
-      "bgm_cmd": "switch:vn_tension"
+      "clear_stage": true
     },
     {
       "type": "dialogue",
