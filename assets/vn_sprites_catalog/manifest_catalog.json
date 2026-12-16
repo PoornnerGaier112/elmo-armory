@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-16 14:45:35",
+  "generated_at": "2026-12-16 14:58:46",
   "catalog_file": "assets/vn_sprites_catalog/catalog.json",
   "picker_html": "vn_expressions_picker.html",
   "sources": {
@@ -14,7 +14,7 @@
     "gfl1_characters": 2,
     "fallback_characters": 0,
     "pending_characters": 0,
-    "total_sprites": 115,
+    "total_sprites": 277,
     "voices_mp3_ready": 27
   },
   "missing_live2d": [],
@@ -25,11 +25,25 @@
       "group": "new_gfl2",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Phaetusa_SSR_01",
-      "discovered_models": {},
-      "sprite_count": 3,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Phaetusa SSR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Phaetusa SSR"
+        ],
+        "srpg_kr": [
+          "CHA_Phaetusa_SSR_01"
+        ]
+      },
+      "sprite_count": 10,
+      "face_diff_check": {
+        "total": 10,
+        "all_identical": false,
+        "distinct_from_base": 10,
+        "max_face_diff": 1.312,
+        "avg_face_diff": 0.723,
+        "max_changed_pct": 3.28
+      },
       "voice_daily": "assets/voices/vn/phaetusa_daily01.mp3",
       "recommended_scale": 0.99,
       "recommended_offset_y": 1,
@@ -41,14 +55,28 @@
       "group": "new_gfl2",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Sweeper_NPC_01",
-      "discovered_models": {},
-      "sprite_count": 3,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Sweeper",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Sweeper"
+        ],
+        "srpg_kr": [
+          "CHA_Sweeper_NPC_01"
+        ]
+      },
+      "sprite_count": 12,
+      "face_diff_check": {
+        "total": 12,
+        "all_identical": false,
+        "distinct_from_base": 12,
+        "max_face_diff": 1.756,
+        "avg_face_diff": 0.987,
+        "max_changed_pct": 6.13
+      },
       "voice_daily": "assets/voices/vn/sweeper_daily01.mp3",
-      "recommended_scale": 0.99,
-      "recommended_offset_y": 1,
+      "recommended_scale": 0.88,
+      "recommended_offset_y": 17,
       "fallback_reason": ""
     },
     {
@@ -57,11 +85,25 @@
       "group": "new_gfl2",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Welrod_SSR_01",
-      "discovered_models": {},
-      "sprite_count": 3,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Welrod SSR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Welrod SSR"
+        ],
+        "srpg_kr": [
+          "CHA_Welrod_SSR_01"
+        ]
+      },
+      "sprite_count": 9,
+      "face_diff_check": {
+        "total": 9,
+        "all_identical": false,
+        "distinct_from_base": 9,
+        "max_face_diff": 0.401,
+        "avg_face_diff": 0.281,
+        "max_changed_pct": 1.9
+      },
       "voice_daily": "assets/voices/vn/welrod_daily01.mp3",
       "recommended_scale": 0.88,
       "recommended_offset_y": 17,
@@ -73,11 +115,25 @@
       "group": "new_gfl2",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Qiongjiu_SSR_01",
-      "discovered_models": {},
-      "sprite_count": 3,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Qiongjiu SSR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Qiongjiu SSR"
+        ],
+        "srpg_kr": [
+          "CHA_Qiongjiu_SSR_01"
+        ]
+      },
+      "sprite_count": 9,
+      "face_diff_check": {
+        "total": 9,
+        "all_identical": false,
+        "distinct_from_base": 9,
+        "max_face_diff": 1.451,
+        "avg_face_diff": 0.942,
+        "max_changed_pct": 5.88
+      },
       "voice_daily": "assets/voices/vn/qiongjiu_daily01.mp3",
       "recommended_scale": 0.88,
       "recommended_offset_y": 17,
@@ -89,11 +145,29 @@
       "group": "new_gfl2",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Suomi_SSR_01",
-      "discovered_models": {},
-      "sprite_count": 3,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Suomi SSR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Suomi Mask",
+          "Suomi Rest",
+          "Suomi SSR"
+        ],
+        "srpg_kr": [
+          "CHA_Suomi_Mask_01",
+          "CHA_Suomi_Rest_01",
+          "CHA_Suomi_SSR_01"
+        ]
+      },
+      "sprite_count": 10,
+      "face_diff_check": {
+        "total": 10,
+        "all_identical": false,
+        "distinct_from_base": 10,
+        "max_face_diff": 1.028,
+        "avg_face_diff": 0.556,
+        "max_changed_pct": 3.52
+      },
       "voice_daily": "assets/voices/vn/suomi_daily01.mp3",
       "recommended_scale": 0.88,
       "recommended_offset_y": 17,
@@ -105,11 +179,25 @@
       "group": "new_gfl2",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_backup",
+      "source": "live2d_0x795e69d8",
       "model_id": "Persica",
-      "discovered_models": {},
+      "discovered_models": {
+        "0x795e69d8": [
+          "Persica"
+        ],
+        "srpg_kr": [
+          "CHA_Persicaria_NPC_01"
+        ]
+      },
       "sprite_count": 7,
-      "face_diff_check": {},
+      "face_diff_check": {
+        "total": 7,
+        "all_identical": false,
+        "distinct_from_base": 7,
+        "max_face_diff": 0.344,
+        "avg_face_diff": 0.265,
+        "max_changed_pct": 1.45
+      },
       "voice_daily": "assets/voices/vn/persica_daily01.mp3",
       "recommended_scale": 0.88,
       "recommended_offset_y": 17,
@@ -121,11 +209,29 @@
       "group": "new_gfl2",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Springfield_SSR_01",
-      "discovered_models": {},
-      "sprite_count": 3,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Springfield SSR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Springfield Café",
+          "Springfield GF1",
+          "Springfield SSR"
+        ],
+        "srpg_kr": [
+          "CHA_Springfield_NPC_01",
+          "CHA_Springfield_NPC_SP",
+          "CHA_Springfield_SSR_01"
+        ]
+      },
+      "sprite_count": 9,
+      "face_diff_check": {
+        "total": 9,
+        "all_identical": false,
+        "distinct_from_base": 9,
+        "max_face_diff": 1.257,
+        "avg_face_diff": 0.601,
+        "max_changed_pct": 2.92
+      },
       "voice_daily": "assets/voices/vn/springfield_daily01.mp3",
       "recommended_scale": 0.88,
       "recommended_offset_y": 17,
@@ -137,11 +243,25 @@
       "group": "new_gfl2",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Centaureissi_SSR_01",
-      "discovered_models": {},
-      "sprite_count": 3,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Centaureissi SSR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Centaureissi SSR"
+        ],
+        "srpg_kr": [
+          "CHA_Centaureissi_SSR_01"
+        ]
+      },
+      "sprite_count": 8,
+      "face_diff_check": {
+        "total": 8,
+        "all_identical": false,
+        "distinct_from_base": 8,
+        "max_face_diff": 0.862,
+        "avg_face_diff": 0.418,
+        "max_changed_pct": 1.99
+      },
       "voice_daily": "assets/voices/vn/centaureissi_daily01.mp3",
       "recommended_scale": 0.88,
       "recommended_offset_y": 17,
@@ -153,11 +273,25 @@
       "group": "new_gfl2",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Clukay_SSR_01",
-      "discovered_models": {},
-      "sprite_count": 3,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Klukai SSR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Klukai SSR"
+        ],
+        "srpg_kr": [
+          "CHA_Clukay_SSR_01"
+        ]
+      },
+      "sprite_count": 17,
+      "face_diff_check": {
+        "total": 17,
+        "all_identical": false,
+        "distinct_from_base": 17,
+        "max_face_diff": 1.443,
+        "avg_face_diff": 0.649,
+        "max_changed_pct": 6.03
+      },
       "voice_daily": "assets/voices/vn/klukai_daily01.mp3",
       "recommended_scale": 1.0,
       "recommended_offset_y": 0,
@@ -169,11 +303,25 @@
       "group": "new_gfl2",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Asteria_01",
-      "discovered_models": {},
-      "sprite_count": 3,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Asteria Playable",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Asteria Playable"
+        ],
+        "srpg_kr": [
+          "CHA_Asteria_01"
+        ]
+      },
+      "sprite_count": 12,
+      "face_diff_check": {
+        "total": 12,
+        "all_identical": false,
+        "distinct_from_base": 12,
+        "max_face_diff": 0.922,
+        "avg_face_diff": 0.323,
+        "max_changed_pct": 3.05
+      },
       "voice_daily": "assets/voices/vn/asteria_daily01.mp3",
       "recommended_scale": 0.88,
       "recommended_offset_y": 17,
@@ -185,14 +333,28 @@
       "group": "new_gfl2",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Cheeta_SR_01",
-      "discovered_models": {},
-      "sprite_count": 5,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Cheeta SR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Cheeta SR"
+        ],
+        "srpg_kr": [
+          "CHA_Cheeta_SR_01"
+        ]
+      },
+      "sprite_count": 10,
+      "face_diff_check": {
+        "total": 10,
+        "all_identical": false,
+        "distinct_from_base": 10,
+        "max_face_diff": 1.313,
+        "avg_face_diff": 0.837,
+        "max_changed_pct": 4.79
+      },
       "voice_daily": "assets/voices/vn/cheeta_daily01.mp3",
-      "recommended_scale": 1.15,
-      "recommended_offset_y": -8,
+      "recommended_scale": 0.9,
+      "recommended_offset_y": 14,
       "fallback_reason": ""
     },
     {
@@ -201,11 +363,25 @@
       "group": "new_gfl2",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Papasha_SSR_01",
-      "discovered_models": {},
-      "sprite_count": 3,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Papasha SSR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Papasha SSR"
+        ],
+        "srpg_kr": [
+          "CHA_Papasha_SSR_01"
+        ]
+      },
+      "sprite_count": 8,
+      "face_diff_check": {
+        "total": 8,
+        "all_identical": false,
+        "distinct_from_base": 8,
+        "max_face_diff": 1.148,
+        "avg_face_diff": 0.501,
+        "max_changed_pct": 3.09
+      },
       "voice_daily": "assets/voices/vn/papasha_daily01.mp3",
       "recommended_scale": 0.88,
       "recommended_offset_y": 17,
@@ -217,11 +393,25 @@
       "group": "new_gfl2",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Nagant_SR_01",
-      "discovered_models": {},
-      "sprite_count": 3,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Nagant SR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Nagant SR"
+        ],
+        "srpg_kr": [
+          "CHA_Nagant_SR_01"
+        ]
+      },
+      "sprite_count": 9,
+      "face_diff_check": {
+        "total": 9,
+        "all_identical": false,
+        "distinct_from_base": 9,
+        "max_face_diff": 1.993,
+        "avg_face_diff": 1.119,
+        "max_changed_pct": 5.23
+      },
       "voice_daily": "assets/voices/vn/nagant_daily01.mp3",
       "recommended_scale": 0.88,
       "recommended_offset_y": 17,
@@ -233,11 +423,25 @@
       "group": "new_gfl2",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Peritya_SSR_01",
-      "discovered_models": {},
-      "sprite_count": 3,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Peritya SSR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Peritya SSR"
+        ],
+        "srpg_kr": [
+          "CHA_Peritya_SSR_01"
+        ]
+      },
+      "sprite_count": 9,
+      "face_diff_check": {
+        "total": 9,
+        "all_identical": false,
+        "distinct_from_base": 9,
+        "max_face_diff": 0.946,
+        "avg_face_diff": 0.46,
+        "max_changed_pct": 2.4
+      },
       "voice_daily": "assets/voices/vn/peritya_daily01.mp3",
       "recommended_scale": 0.88,
       "recommended_offset_y": 17,
@@ -271,7 +475,7 @@
         "all_identical": false,
         "distinct_from_base": 12,
         "max_face_diff": 1.207,
-        "avg_face_diff": 0.4,
+        "avg_face_diff": 0.472,
         "max_changed_pct": 2.57
       },
       "voice_daily": "assets/voices/vn/vepley_daily01.mp3",
@@ -285,14 +489,28 @@
       "group": "m5_expand",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Mayling_NPC_01",
-      "discovered_models": {},
-      "sprite_count": 5,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Mayling",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Mayling"
+        ],
+        "srpg_kr": [
+          "CHA_Mayling_NPC_01"
+        ]
+      },
+      "sprite_count": 13,
+      "face_diff_check": {
+        "total": 13,
+        "all_identical": false,
+        "distinct_from_base": 13,
+        "max_face_diff": 3.883,
+        "avg_face_diff": 1.803,
+        "max_changed_pct": 9.49
+      },
       "voice_daily": "assets/voices/vn/mayling_daily01.mp3",
-      "recommended_scale": 1.09,
-      "recommended_offset_y": -8,
+      "recommended_scale": 0.88,
+      "recommended_offset_y": 17,
       "fallback_reason": ""
     },
     {
@@ -301,11 +519,27 @@
       "group": "m5_expand",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Voymastina_SSR_01",
-      "discovered_models": {},
-      "sprite_count": 3,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Voymastina SSR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Voymastina Mech",
+          "Voymastina SSR"
+        ],
+        "srpg_kr": [
+          "CHA_Voymastina_SSR_01",
+          "CHA_Voymastina_SSR_02"
+        ]
+      },
+      "sprite_count": 8,
+      "face_diff_check": {
+        "total": 8,
+        "all_identical": false,
+        "distinct_from_base": 8,
+        "max_face_diff": 0.46,
+        "avg_face_diff": 0.233,
+        "max_changed_pct": 0.98
+      },
       "voice_daily": "assets/voices/vn/voymastina_daily01.mp3",
       "recommended_scale": 0.88,
       "recommended_offset_y": 17,
@@ -317,14 +551,30 @@
       "group": "m5_expand",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Bathilda_SSR_01",
-      "discovered_models": {},
-      "sprite_count": 3,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Bathilde SSR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Bathilde",
+          "Bathilde SSR"
+        ],
+        "srpg_kr": [
+          "CHA_Bathilda_NPC_01",
+          "CHA_Bathilda_SSR_01"
+        ]
+      },
+      "sprite_count": 6,
+      "face_diff_check": {
+        "total": 6,
+        "all_identical": false,
+        "distinct_from_base": 6,
+        "max_face_diff": 0.837,
+        "avg_face_diff": 0.492,
+        "max_changed_pct": 2.44
+      },
       "voice_daily": "assets/voices/vn/balthilde_daily01.mp3",
-      "recommended_scale": 0.92,
-      "recommended_offset_y": 11,
+      "recommended_scale": 0.93,
+      "recommended_offset_y": 10,
       "fallback_reason": ""
     },
     {
@@ -333,14 +583,28 @@
       "group": "m5_expand",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Jiangyu_NPC_01",
-      "discovered_models": {},
-      "sprite_count": 5,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Jiangyu SSR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Jiangyu SSR"
+        ],
+        "srpg_kr": [
+          "CHA_Jiangyu_NPC_01"
+        ]
+      },
+      "sprite_count": 8,
+      "face_diff_check": {
+        "total": 8,
+        "all_identical": false,
+        "distinct_from_base": 8,
+        "max_face_diff": 0.535,
+        "avg_face_diff": 0.383,
+        "max_changed_pct": 1.76
+      },
       "voice_daily": "assets/voices/vn/jiangyu_daily01.mp3",
-      "recommended_scale": 0.99,
-      "recommended_offset_y": 1,
+      "recommended_scale": 1.15,
+      "recommended_offset_y": -8,
       "fallback_reason": ""
     },
     {
@@ -349,11 +613,33 @@
       "group": "m5_expand",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Charolic_SR_01",
-      "discovered_models": {},
-      "sprite_count": 5,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Krolik SR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Krolik Mask",
+          "Krolik Paradeus",
+          "Krolik Rest",
+          "Krolik SR",
+          "Krolik SSR"
+        ],
+        "srpg_kr": [
+          "CHA_Charolic_Mask_01",
+          "CHA_Charolic_Paradeus_01",
+          "CHA_Charolic_Rest_01",
+          "CHA_Charolic_SR_01",
+          "CHA_Charolic_SSR_01"
+        ]
+      },
+      "sprite_count": 15,
+      "face_diff_check": {
+        "total": 15,
+        "all_identical": false,
+        "distinct_from_base": 15,
+        "max_face_diff": 0.797,
+        "avg_face_diff": 0.411,
+        "max_changed_pct": 4.33
+      },
       "voice_daily": "assets/voices/vn/krolik_daily01.mp3",
       "recommended_scale": 1.15,
       "recommended_offset_y": -8,
@@ -365,11 +651,33 @@
       "group": "m5_expand",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_backup",
+      "source": "live2d_0x795e69d8",
       "model_id": "Colphne SR",
-      "discovered_models": {},
+      "discovered_models": {
+        "0x795e69d8": [
+          "Colphne N",
+          "Colphne Paradeus",
+          "Colphne Rest",
+          "Colphne SP",
+          "Colphne SR"
+        ],
+        "srpg_kr": [
+          "CHA_Colphne_N_01",
+          "CHA_Colphne_Paradeus_01",
+          "CHA_Colphne_Rest_01",
+          "CHA_Colphne_SR_01",
+          "CHA_Colphne_SSR_01"
+        ]
+      },
       "sprite_count": 22,
-      "face_diff_check": {},
+      "face_diff_check": {
+        "total": 22,
+        "all_identical": false,
+        "distinct_from_base": 22,
+        "max_face_diff": 4.295,
+        "avg_face_diff": 1.996,
+        "max_changed_pct": 9.68
+      },
       "voice_daily": "assets/voices/vn/colphne_daily01.mp3",
       "recommended_scale": 1.03,
       "recommended_offset_y": -4,
@@ -381,14 +689,34 @@
       "group": "m5_expand",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Levva_SSR_01",
-      "discovered_models": {},
-      "sprite_count": 3,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Leva SSR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Leva Butterfly",
+          "Leva Past",
+          "Leva SSR",
+          "Leva Suit"
+        ],
+        "srpg_kr": [
+          "CHA_Levva_NPC_01",
+          "CHA_Levva_SSR_01",
+          "CHA_Levva_Suit_ump45_01",
+          "CHA_Levva_Suit_ump45_02"
+        ]
+      },
+      "sprite_count": 12,
+      "face_diff_check": {
+        "total": 12,
+        "all_identical": false,
+        "distinct_from_base": 12,
+        "max_face_diff": 1.308,
+        "avg_face_diff": 0.398,
+        "max_changed_pct": 6.74
+      },
       "voice_daily": "assets/voices/vn/leva_daily01.mp3",
-      "recommended_scale": 0.96,
-      "recommended_offset_y": 6,
+      "recommended_scale": 0.95,
+      "recommended_offset_y": 7,
       "fallback_reason": ""
     },
     {
@@ -397,11 +725,29 @@
       "group": "m5_expand",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Soppo_02",
-      "discovered_models": {},
-      "sprite_count": 1,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Soppo Playable",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Soppo NPC",
+          "Soppo Past",
+          "Soppo Playable"
+        ],
+        "srpg_kr": [
+          "CHA_Sop_NPC_01",
+          "CHA_Soppo_02",
+          "CHA_Soppo_GriffinUniform_01"
+        ]
+      },
+      "sprite_count": 11,
+      "face_diff_check": {
+        "total": 11,
+        "all_identical": false,
+        "distinct_from_base": 11,
+        "max_face_diff": 2.473,
+        "avg_face_diff": 1.053,
+        "max_changed_pct": 5.43
+      },
       "voice_daily": "assets/voices/vn/soppo_daily01.mp3",
       "recommended_scale": 0.88,
       "recommended_offset_y": 17,
@@ -413,14 +759,34 @@
       "group": "m5_expand",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Koleda_01",
-      "discovered_models": {},
-      "sprite_count": 1,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Koleda Playable",
+      "discovered_models": {
+        "0x795e69d8": [
+          "AK-12",
+          "Koleda GF1 Damaged",
+          "Koleda GF1 Nyto",
+          "Koleda Playable"
+        ],
+        "srpg_kr": [
+          "CHA_AK12_NPC_01",
+          "CHA_AK12_NPC_SP",
+          "CHA_Koleda_01",
+          "CHA_Koleda_NPC_SP"
+        ]
+      },
+      "sprite_count": 17,
+      "face_diff_check": {
+        "total": 17,
+        "all_identical": false,
+        "distinct_from_base": 16,
+        "max_face_diff": 1.267,
+        "avg_face_diff": 0.49,
+        "max_changed_pct": 3.75
+      },
       "voice_daily": "assets/voices/vn/koleda_daily01.mp3",
-      "recommended_scale": 0.91,
-      "recommended_offset_y": 13,
+      "recommended_scale": 0.88,
+      "recommended_offset_y": 17,
       "fallback_reason": ""
     },
     {
@@ -429,11 +795,25 @@
       "group": "m5_expand",
       "status": "ok",
       "live2d_found": true,
-      "source": "live2d_srpg",
-      "model_id": "CHA_Vector_SSR_01",
-      "discovered_models": {},
-      "sprite_count": 3,
-      "face_diff_check": {},
+      "source": "live2d_0x795e69d8",
+      "model_id": "Vector SSR",
+      "discovered_models": {
+        "0x795e69d8": [
+          "Vector SSR"
+        ],
+        "srpg_kr": [
+          "CHA_Vector_SSR_01"
+        ]
+      },
+      "sprite_count": 10,
+      "face_diff_check": {
+        "total": 10,
+        "all_identical": false,
+        "distinct_from_base": 10,
+        "max_face_diff": 3.389,
+        "avg_face_diff": 1.323,
+        "max_changed_pct": 12.38
+      },
       "voice_daily": "assets/voices/vn/vector_daily01.mp3",
       "recommended_scale": 0.88,
       "recommended_offset_y": 17,
