@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/logo_elmo.png">
+<title>Elmo Armory — Chọn Biểu Cảm VN (M1–M7)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #131823;
+    --panel-2: #0f141e;
+    --border: rgba(255, 255, 255, 0.1);
+    --accent: #ff6b2b;
+    --cyan: #38bdf8;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    padding: 0 0 104px;
+  }
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(11, 14, 20, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 107, 43, 0.32);
+    padding: 12px 20px 10px;
+  }
+  .top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-title h1 {
+    margin: 0;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.05em;
+    color: #fff;
+  }
+  .stat-pill {
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .search-input {
+    background: #0f141e;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    padding: 6px 11px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    width: 210px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .ctrl-btn {
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 6px 11px;
+    border-radius: 5px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .ctrl-btn:hover { background: rgba(255, 107, 43, 0.18); border-color: var(--accent); color: #fff; }
+  .ctrl-btn.active { background: rgba(255, 107, 43, 0.24); border-color: var(--accent); color: #fff; }
+  .filter-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .group-chip {
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+  .group-chip.active {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: var(--cyan);
+    color: #fff;
+  }
+  .char-jump-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 8px 0 2px;
+    scrollbar-width: thin;
+  }
+  .char-jump-chip {
+    flex-shrink: 0;
+    cursor: pointer;
+    background: #131823;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+    padding: 4px 9px;
+    border-radius: 4px;
+    font-size: 0.74rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+  }
+  .char-jump-chip:hover { border-color: var(--accent); color: #fff; }
+  .char-jump-chip .cnt {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+  }
+  .char-jump-chip.has-picks { border-color: rgba(16, 185, 129, 0.5); }
+  .char-jump-chip.has-picks .cnt { background: rgba(16, 185, 129, 0.22); color: #34d399; }
+  .main-wrap {
+    max-width: 1640px;
+    margin: 18px auto 0;
+    padding: 0 20px;
+  }
+  .char-section {
+    margin-bottom: 26px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--char-color, var(--accent));
+    border-radius: 6px;
+    padding: 14px 16px 16px;
+    scroll-margin-top: 150px;
+  }
+  .char-section.hidden { display: none; }
+  .char-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .char-head-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .char-header h2 {
+    margin: 0;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 1.08rem;
+    color: #fff;
+  }
+  .char-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .pill-tag {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.1);
+  }
+  .pill-ep {
+    border-color: rgba(255, 107, 43, 0.35);
+    color: #fdba74;
+    background: rgba(255, 107, 43, 0.12);
+  }
+  .pill-src {
+    border-color: rgba(16, 185, 129, 0.35);
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.1);
+  }
+  .pill-src.fallback {
+    border-color: rgba(245, 158, 11, 0.45);
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.14);
+  }
+  .char-head-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .picked-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .picked-mini {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    color: #6ee7b7;
+  }
+  .voice-btn {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.48);
+    color: #e0f2fe;
+    padding: 5px 11px;
+    border-radius: 5px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .voice-btn:hover:not(:disabled) { background: rgba(56, 189, 248, 0.28); color: #fff; }
+  .voice-btn.playing {
+    background: rgba(255, 107, 43, 0.28);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .voice-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .tile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
+    gap: 14px;
+  }
+  .sprite-card {
+    background: var(--panel-2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .sprite-card.assigned {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.5), 0 8px 24px rgba(16, 185, 129, 0.12);
+  }
+  .checker-box {
+    position: relative;
+    height: 300px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    cursor: zoom-in;
+    background-color: #cbd5e1;
+    background-image:
+      linear-gradient(45deg, #94a3b8 25%, transparent 25%),
+      linear-gradient(-45deg, #94a3b8 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #94a3b8 75%),
+      linear-gradient(-45deg, transparent 75%, #94a3b8 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+  body.dark-checker .checker-box {
+    background-color: #1e293b;
+    background-image:
+      linear-gradient(45deg, #0f172a 25%, transparent 25%),
+      linear-gradient(-45deg, #0f172a 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #0f172a 75%),
+      linear-gradient(-45deg, transparent 75%, #0f172a 75%);
+  }
+  .checker-box img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    display: block;
+  }
+  .guide-line {
+    position: absolute;
+    top: 35%;
+    left: 0;
+    right: 0;
+    border-top: 1.5px dashed rgba(255, 107, 43, 0.88);
+    pointer-events: none;
+    z-index: 3;
+  }
+  .guide-line span {
+    position: absolute;
+    right: 6px;
+    top: -15px;
+    font-size: 0.62rem;
+    font-family: 'Chakra Petch', sans-serif;
+    background: rgba(11, 14, 20, 0.85);
+    color: var(--accent);
+    padding: 1px 4px;
+  }
+  body.hide-guides .guide-line { display: none; }
+  .card-badge-tr {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 4;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #10b981;
+    color: #052e16;
+    display: none;
+  }
+  .sprite-card.assigned .card-badge-tr { display: inline-block; }
+  .card-body {
+    padding: 9px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .raw-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #f8fafc;
+    word-break: break-all;
+    line-height: 1.32;
+  }
+  .card-specs {
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+  .tag-btn {
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.69rem;
+    font-weight: 600;
+    transition: all 0.12s;
+  }
+  .tag-btn:hover { border-color: var(--cyan); color: #fff; background: rgba(56, 189, 248, 0.16); }
+  .tag-btn.active {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: #042f2e;
+    font-weight: 700;
+  }
+  .tag-btn.clear-btn {
+    border-color: rgba(244, 63, 94, 0.35);
+    color: #fda4af;
+    background: rgba(244, 63, 94, 0.08);
+  }
+  .tag-btn.clear-btn:hover {
+    background: rgba(244, 63, 94, 0.25);
+    color: #fff;
+  }
+  .empty-note {
+    padding: 16px;
+    border: 1px dashed rgba(255, 255, 255, 0.16);
+    border-radius: 5px;
+    color: var(--muted);
+    font-size: 0.84rem;
+  }
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: rgba(11, 14, 20, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 107, 43, 0.45);
+    padding: 11px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.65);
+  }
+  .bottom-stats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+  }
+  .bottom-stats strong {
+    font-family: 'Chakra Petch', sans-serif;
+    color: #34d399;
+    font-size: 0.98rem;
+  }
+  .bottom-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-primary {
+    cursor: pointer;
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid #ff8c57;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+  }
+  .btn-primary:hover { background: #ff7f45; }
+  .btn-secondary {
+    cursor: pointer;
+    background: rgba(16, 185, 129, 0.18);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.6);
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .btn-secondary:hover { background: rgba(16, 185, 129, 0.32); color: #fff; }
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(5, 8, 13, 0.88);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-height: 82vh;
+    max-width: 92vw;
+    object-fit: contain;
+    background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 24px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+  }
+  .lightbox-caption {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: #e2e8f0;
+  }
+</style>
+</head>
+<body class="dark-checker">
+  <header class="top-header">
+    <div class="top-row">
+      <div class="brand-title">
+        <h1>ELMO VN EXPRESSIONS PICKER</h1>
+        <span class="stat-pill" id="headerStats">27 nhân vật · 115 ảnh</span>
+      </div>
+      <div class="toolbar-actions">
+        <input type="search" id="searchInput" class="search-input" placeholder="Lọc tên nhân vật, phe, tập...">
+        <button type="button" class="ctrl-btn active" id="btnToggleChecker">Caro: Tối</button>
+        <button type="button" class="ctrl-btn active" id="btnToggleGuide">Đường mặt 35%</button>
+        <button type="button" class="ctrl-btn" id="btnAutoSuggest">Gợi ý tự động</button>
+        <button type="button" class="ctrl-btn" id="btnImportJson">Nhập JSON</button>
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none">
+      </div>
+    </div>
+    <div class="filter-strip" id="groupStrip">
+      <button type="button" class="group-chip active" data-group="all">Tất cả (27)</button>
+      <button type="button" class="group-chip" data-group="new_gfl2">15 GFL2 Mới</button>
+      <button type="button" class="group-chip" data-group="m5_expand">10 Tập M5</button>
+      <button type="button" class="group-chip" data-group="gfl1">2 GFL1</button>
+      <button type="button" class="group-chip" data-group="unpicked">Chưa chọn nhãn</button>
+    </div>
+    <div class="char-jump-strip" id="charJumpStrip"></div>
+  </header>
+
+  <main class="main-wrap" id="catalogRoot"></main>
+
+  <footer class="bottom-bar">
+    <div class="bottom-stats">
+      <span>Đã chọn: <strong id="pickedCount">0</strong> ảnh / <strong id="pickedCharCount">0</strong> nhân vật</span>
+      <span id="statusToast" style="color:#38bdf8; font-size:0.8rem;"></span>
+    </div>
+    <div class="bottom-actions">
+      <button type="button" class="ctrl-btn" id="btnClearAll">Xóa chọn tất cả</button>
+      <button type="button" class="btn-secondary" id="btnCopyJson">Copy JSON Đã Chọn</button>
+      <button type="button" class="btn-primary" id="btnExportJson">Xuất file selected_sprites.json</button>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  const CATALOG = {"version": 2, "generated_at": "2026-12-16 14:45:35", "target_height_px": 820, "target_face_ratio": 0.35, "webp_quality": 85, "sources": {"primary": "https://0x795e69d8.github.io/live2d/", "backup": "https://srpg-kr.github.io/live2d/"}, "summary": {"total_characters": 27, "crawled_characters": 27, "live2d_characters": 25, "gfl1_characters": 2, "fallback_characters": 0, "pending_characters": 0, "total_sprites": 115, "voices_mp3_ready": 27}, "characters": [{"id": "phaetusa", "name": "Phaetusa", "short": "Phaetusa", "group": "new_gfl2", "doll_id": "gfl2_phaetusa", "faction": "Elmo Squad", "faction_tag": "ELMO SQUAD", "color": "#f07c24", "episodes": ["M4", "M7"], "voice_daily": "assets/voices/vn/phaetusa_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Phaetusa_SSR_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.99, "recommended_offset_y": 1, "face_h_px": 129.8, "shoulder_w_px": 449.6, "crop_lock": {"crop_x0": 442, "crop_y0": 344, "crop_x1": 1248, "crop_y1": 1313, "scale": 0.7946921127180557, "out_w": 665, "paste_x": 12, "paste_y": 50, "face_y_pct": 35.0, "face_h_px": 129.8, "shoulder_w_px": 449.6, "recommended_scale": 0.99, "recommended_offset_y": 1}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/phaetusa/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Phaetusa_SSR_01", "width": 665, "height": 820, "size_kb": 45.1, "face_y_pct": 35.0}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/phaetusa/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Phaetusa_SSR_01", "width": 665, "height": 820, "size_kb": 45.1, "face_y_pct": 35.0}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/phaetusa/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Phaetusa_SSR_01", "width": 665, "height": 820, "size_kb": 45.1, "face_y_pct": 35.0}]}, {"id": "sweeper", "name": "Sweeper (\"Nyxie\")", "short": "Sweeper", "group": "new_gfl2", "doll_id": "npc_sweeper", "faction": "Elmo Squad", "faction_tag": "ELMO SQUAD", "color": "#f07c24", "episodes": ["M4", "M7"], "voice_daily": "assets/voices/vn/sweeper_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Sweeper_NPC_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.99, "recommended_offset_y": 1, "face_h_px": 129.8, "shoulder_w_px": 353.9, "crop_lock": {"crop_x0": 488, "crop_y0": 344, "crop_x1": 1287, "crop_y1": 1313, "scale": 0.7946921127180557, "out_w": 659, "paste_x": 12, "paste_y": 50, "face_y_pct": 35.0, "face_h_px": 129.8, "shoulder_w_px": 353.9, "recommended_scale": 0.99, "recommended_offset_y": 1}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/sweeper/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Sweeper_NPC_01", "width": 659, "height": 820, "size_kb": 45.3, "face_y_pct": 35.0}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/sweeper/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Sweeper_NPC_01", "width": 659, "height": 820, "size_kb": 45.3, "face_y_pct": 35.0}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/sweeper/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Sweeper_NPC_01", "width": 659, "height": 820, "size_kb": 45.3, "face_y_pct": 35.0}]}, {"id": "welrod", "name": "Welrod", "short": "Welrod", "group": "new_gfl2", "doll_id": "gfl2_welrod", "faction": "Elmo / Intelligence", "faction_tag": "INTELLIGENCE", "color": "#60a5fa", "episodes": ["M1", "M7"], "voice_daily": "assets/voices/vn/welrod_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Welrod_SSR_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.88, "recommended_offset_y": 17, "face_h_px": 172.0, "shoulder_w_px": 311.9, "crop_lock": {"crop_x0": 232, "crop_y0": 490, "crop_x1": 1469, "crop_y1": 1490, "scale": 0.632503703758643, "out_w": 806, "paste_x": 12, "paste_y": 187, "face_y_pct": 34.9, "face_h_px": 172.0, "shoulder_w_px": 311.9, "recommended_scale": 0.88, "recommended_offset_y": 17}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/welrod/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Welrod_SSR_01", "width": 806, "height": 820, "size_kb": 52.9, "face_y_pct": 34.9}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/welrod/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Welrod_SSR_01", "width": 806, "height": 820, "size_kb": 52.9, "face_y_pct": 34.9}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/welrod/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Welrod_SSR_01", "width": 806, "height": 820, "size_kb": 52.9, "face_y_pct": 34.9}]}, {"id": "qiongjiu", "name": "Qiongjiu (QBZ-191)", "short": "Qiongjiu", "group": "new_gfl2", "doll_id": "gfl2_qiongjiu", "faction": "Frostfall Squad", "faction_tag": "FROSTFALL SQUAD", "color": "#2fa87c", "episodes": ["M4", "M7"], "voice_daily": "assets/voices/vn/qiongjiu_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Qiongjiu_SSR_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.88, "recommended_offset_y": 17, "face_h_px": 149.4, "shoulder_w_px": 450.5, "crop_lock": {"crop_x0": 477, "crop_y0": 373, "crop_x1": 1170, "crop_y1": 1195, "scale": 0.9368443023651803, "out_w": 673, "paste_x": 12, "paste_y": 50, "face_y_pct": 35.0, "face_h_px": 149.4, "shoulder_w_px": 450.5, "recommended_scale": 0.88, "recommended_offset_y": 17}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/qiongjiu/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Qiongjiu_SSR_01", "width": 673, "height": 820, "size_kb": 66.8, "face_y_pct": 35.0}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/qiongjiu/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Qiongjiu_SSR_01", "width": 673, "height": 820, "size_kb": 66.8, "face_y_pct": 35.0}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/qiongjiu/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Qiongjiu_SSR_01", "width": 673, "height": 820, "size_kb": 66.8, "face_y_pct": 35.0}]}, {"id": "suomi", "name": "Suomi", "short": "Suomi", "group": "new_gfl2", "doll_id": "gfl2_suomi", "faction": "Doll Community", "faction_tag": "DOLL COMMUNITY", "color": "#38bdf8", "episodes": ["M7"], "voice_daily": "assets/voices/vn/suomi_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Suomi_SSR_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.88, "recommended_offset_y": 17, "face_h_px": 172.0, "shoulder_w_px": 312.7, "crop_lock": {"crop_x0": 430, "crop_y0": 506, "crop_x1": 1101, "crop_y1": 1507, "scale": 0.6368741785159517, "out_w": 451, "paste_x": 12, "paste_y": 182, "face_y_pct": 34.9, "face_h_px": 172.0, "shoulder_w_px": 312.7, "recommended_scale": 0.88, "recommended_offset_y": 17}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/suomi/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Suomi_SSR_01", "width": 451, "height": 820, "size_kb": 48.6, "face_y_pct": 34.9}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/suomi/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Suomi_SSR_01", "width": 451, "height": 820, "size_kb": 48.6, "face_y_pct": 34.9}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/suomi/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Suomi_SSR_01", "width": 451, "height": 820, "size_kb": 48.6, "face_y_pct": 34.9}]}, {"id": "persica", "name": "Tiến sĩ Persica", "short": "Persica", "group": "new_gfl2", "doll_id": "speaker_persica", "faction": "16LAB", "faction_tag": "16LAB", "color": "#c084fc", "episodes": ["M4", "M6", "M7"], "voice_daily": "assets/voices/vn/persica_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_backup", "model_id": "Persica", "fallback_reason": "", "available_motions": ["Mouthopen_10s", "Mouthopen_2s", "Mouthopen_5s", "OFF", "ON"], "recommended_scale": 0.88, "recommended_offset_y": 17, "face_h_px": 171.9, "shoulder_w_px": 238.1, "crop_lock": {"crop_x0": 381, "crop_y0": 59, "crop_x1": 1222, "crop_y1": 1263, "scale": 0.5120999219359875, "out_w": 455, "paste_x": 12, "paste_y": 203, "face_y_pct": 34.9, "face_h_px": 171.9, "shoulder_w_px": 238.1, "recommended_scale": 0.88, "recommended_offset_y": 17}, "sprites": [{"id": "EMO_Persicaria_Idle_01", "kind": "expression", "filename": "EMO_Persicaria_Idle_01.webp", "file": "assets/vn_sprites_catalog/persica/EMO_Persicaria_Idle_01.webp", "raw_expression": "EMO_Persicaria_Idle_01", "suggested_tag": "neutral", "source": "live2d_backup", "model_id": "Persica", "width": 455, "height": 820, "size_kb": 39.0, "face_y_pct": 34.9}, {"id": "EMO_Persicaria_Sad_01", "kind": "expression", "filename": "EMO_Persicaria_Sad_01.webp", "file": "assets/vn_sprites_catalog/persica/EMO_Persicaria_Sad_01.webp", "raw_expression": "EMO_Persicaria_Sad_01", "suggested_tag": "sad", "source": "live2d_backup", "model_id": "Persica", "width": 455, "height": 820, "size_kb": 38.9, "face_y_pct": 34.9}, {"id": "EMO_Persicaria_Happy_01", "kind": "expression", "filename": "EMO_Persicaria_Happy_01.webp", "file": "assets/vn_sprites_catalog/persica/EMO_Persicaria_Happy_01.webp", "raw_expression": "EMO_Persicaria_Happy_01", "suggested_tag": "happy", "source": "live2d_backup", "model_id": "Persica", "width": 455, "height": 820, "size_kb": 39.0, "face_y_pct": 34.9}, {"id": "EMO_Persicaria_Smile_01", "kind": "expression", "filename": "EMO_Persicaria_Smile_01.webp", "file": "assets/vn_sprites_catalog/persica/EMO_Persicaria_Smile_01.webp", "raw_expression": "EMO_Persicaria_Smile_01", "suggested_tag": "happy", "source": "live2d_backup", "model_id": "Persica", "width": 455, "height": 820, "size_kb": 39.0, "face_y_pct": 34.9}, {"id": "EMO_Persicaria_Think_01", "kind": "expression", "filename": "EMO_Persicaria_Think_01.webp", "file": "assets/vn_sprites_catalog/persica/EMO_Persicaria_Think_01.webp", "raw_expression": "EMO_Persicaria_Think_01", "suggested_tag": "serious", "source": "live2d_backup", "model_id": "Persica", "width": 455, "height": 820, "size_kb": 39.0, "face_y_pct": 34.9}, {"id": "EMO_Persicaria_Ridicule_01", "kind": "expression", "filename": "EMO_Persicaria_Ridicule_01.webp", "file": "assets/vn_sprites_catalog/persica/EMO_Persicaria_Ridicule_01.webp", "raw_expression": "EMO_Persicaria_Ridicule_01", "suggested_tag": "smug", "source": "live2d_backup", "model_id": "Persica", "width": 455, "height": 820, "size_kb": 39.0, "face_y_pct": 34.9}, {"id": "EMO_Persicaria_Surprised_01", "kind": "expression", "filename": "EMO_Persicaria_Surprised_01.webp", "file": "assets/vn_sprites_catalog/persica/EMO_Persicaria_Surprised_01.webp", "raw_expression": "EMO_Persicaria_Surprised_01", "suggested_tag": "shock", "source": "live2d_backup", "model_id": "Persica", "width": 455, "height": 820, "size_kb": 39.1, "face_y_pct": 34.9}]}, {"id": "springfield", "name": "Springfield", "short": "Springfield", "group": "new_gfl2", "doll_id": "gfl2_springfield", "faction": "Zucchero Café", "faction_tag": "ZUCCHERO CAFÉ", "color": "#eab308", "episodes": ["M1", "M3", "M4", "M6"], "voice_daily": "assets/voices/vn/springfield_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Springfield_SSR_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.88, "recommended_offset_y": 17, "face_h_px": 151.6, "shoulder_w_px": 479.8, "crop_lock": {"crop_x0": 360, "crop_y0": 314, "crop_x1": 1240, "crop_y1": 1163, "scale": 0.9067999362007549, "out_w": 822, "paste_x": 12, "paste_y": 50, "face_y_pct": 35.0, "face_h_px": 151.6, "shoulder_w_px": 479.8, "recommended_scale": 0.88, "recommended_offset_y": 17}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/springfield/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Springfield_SSR_01", "width": 822, "height": 820, "size_kb": 82.6, "face_y_pct": 35.0}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/springfield/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Springfield_SSR_01", "width": 822, "height": 820, "size_kb": 82.6, "face_y_pct": 35.0}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/springfield/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Springfield_SSR_01", "width": 822, "height": 820, "size_kb": 82.6, "face_y_pct": 35.0}]}, {"id": "centaureissi", "name": "Centaureissi (G36)", "short": "Centaureissi", "group": "new_gfl2", "doll_id": "gfl2_centaureissi", "faction": "Zucchero Café", "faction_tag": "ZUCCHERO CAFÉ", "color": "#eab308", "episodes": ["M1", "M3", "M6"], "voice_daily": "assets/voices/vn/centaureissi_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Centaureissi_SSR_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.88, "recommended_offset_y": 17, "face_h_px": 177.0, "shoulder_w_px": 236.6, "crop_lock": {"crop_x0": 450, "crop_y0": 357, "crop_x1": 1168, "crop_y1": 1600, "scale": 0.4953661079663444, "out_w": 380, "paste_x": 12, "paste_y": 204, "face_y_pct": 35.0, "face_h_px": 177.0, "shoulder_w_px": 236.6, "recommended_scale": 0.88, "recommended_offset_y": 17}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/centaureissi/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Centaureissi_SSR_01", "width": 380, "height": 820, "size_kb": 44.3, "face_y_pct": 35.0}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/centaureissi/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Centaureissi_SSR_01", "width": 380, "height": 820, "size_kb": 44.3, "face_y_pct": 35.0}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/centaureissi/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Centaureissi_SSR_01", "width": 380, "height": 820, "size_kb": 44.3, "face_y_pct": 35.0}]}, {"id": "klukai", "name": "Klukai (HK416)", "short": "Klukai", "group": "new_gfl2", "doll_id": "gfl2_klukai", "faction": "H.I.D.E. 404", "faction_tag": "H.I.D.E. 404", "color": "#4ea8de", "episodes": ["M2", "M4", "M7"], "voice_daily": "assets/voices/vn/klukai_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Clukay_SSR_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 1.0, "recommended_offset_y": 0, "face_h_px": 127.9, "shoulder_w_px": 462.3, "crop_lock": {"crop_x0": 312, "crop_y0": 355, "crop_x1": 1294, "crop_y1": 1311, "scale": 0.8051891646917754, "out_w": 815, "paste_x": 12, "paste_y": 50, "face_y_pct": 35.0, "face_h_px": 127.9, "shoulder_w_px": 462.3, "recommended_scale": 1.0, "recommended_offset_y": 0}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/klukai/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Clukay_SSR_01", "width": 815, "height": 820, "size_kb": 79.0, "face_y_pct": 35.0}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/klukai/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Clukay_SSR_01", "width": 815, "height": 820, "size_kb": 79.0, "face_y_pct": 35.0}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/klukai/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Clukay_SSR_01", "width": 815, "height": 820, "size_kb": 79.0, "face_y_pct": 35.0}]}, {"id": "asteria", "name": "Asteria (ST AR-15)", "short": "Asteria", "group": "new_gfl2", "doll_id": "gfl2_asteria", "faction": "AR Team", "faction_tag": "AR TEAM", "color": "#4ea8de", "episodes": ["M2", "M4", "M7"], "voice_daily": "assets/voices/vn/asteria_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Asteria_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.88, "recommended_offset_y": 17, "face_h_px": 172.0, "shoulder_w_px": 290.8, "crop_lock": {"crop_x0": 265, "crop_y0": 347, "crop_x1": 1280, "crop_y1": 1486, "scale": 0.549128946783816, "out_w": 581, "paste_x": 12, "paste_y": 195, "face_y_pct": 35.1, "face_h_px": 172.0, "shoulder_w_px": 290.8, "recommended_scale": 0.88, "recommended_offset_y": 17}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/asteria/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Asteria_01", "width": 581, "height": 820, "size_kb": 57.7, "face_y_pct": 35.1}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/asteria/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Asteria_01", "width": 581, "height": 820, "size_kb": 57.7, "face_y_pct": 35.1}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/asteria/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Asteria_01", "width": 581, "height": 820, "size_kb": 57.7, "face_y_pct": 35.1}]}, {"id": "cheeta", "name": "Cheeta (MP7)", "short": "Cheeta", "group": "new_gfl2", "doll_id": "gfl2_cheeta", "faction": "Frostfall Squad", "faction_tag": "FROSTFALL SQUAD", "color": "#2fa87c", "episodes": ["M3", "M4", "M6"], "voice_daily": "assets/voices/vn/cheeta_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Cheeta_SR_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 1.15, "recommended_offset_y": -8, "face_h_px": 110.6, "shoulder_w_px": 409.3, "crop_lock": {"crop_x0": 445, "crop_y0": 471, "crop_x1": 1139, "crop_y1": 1492, "scale": 0.7538930069528241, "out_w": 547, "paste_x": 12, "paste_y": 50, "face_y_pct": 35.0, "face_h_px": 110.6, "shoulder_w_px": 409.3, "recommended_scale": 1.15, "recommended_offset_y": -8}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/cheeta/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Cheeta_SR_01", "width": 547, "height": 820, "size_kb": 51.8, "face_y_pct": 35.0}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/cheeta/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Cheeta_SR_01", "width": 547, "height": 820, "size_kb": 51.8, "face_y_pct": 35.0}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/cheeta/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Cheeta_SR_01", "width": 547, "height": 820, "size_kb": 51.8, "face_y_pct": 35.0}, {"id": "3", "kind": "expression", "filename": "3.webp", "file": "assets/vn_sprites_catalog/cheeta/3.webp", "raw_expression": "_3", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Cheeta_SR_01", "width": 547, "height": 820, "size_kb": 51.8, "face_y_pct": 35.0}, {"id": "4", "kind": "expression", "filename": "4.webp", "file": "assets/vn_sprites_catalog/cheeta/4.webp", "raw_expression": "_4", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Cheeta_SR_01", "width": 547, "height": 820, "size_kb": 51.8, "face_y_pct": 35.0}]}, {"id": "papasha", "name": "Papasha (PPSh-41)", "short": "Papasha", "group": "new_gfl2", "doll_id": "gfl2_papasha", "faction": "Doll Community", "faction_tag": "DOLL COMMUNITY", "color": "#38bdf8", "episodes": ["M2"], "voice_daily": "assets/voices/vn/papasha_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Papasha_SSR_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.88, "recommended_offset_y": 17, "face_h_px": 171.6, "shoulder_w_px": 364.2, "crop_lock": {"crop_x0": 294, "crop_y0": 513, "crop_x1": 1229, "crop_y1": 1600, "scale": 0.5943519834964177, "out_w": 580, "paste_x": 12, "paste_y": 174, "face_y_pct": 35.0, "face_h_px": 171.6, "shoulder_w_px": 364.2, "recommended_scale": 0.88, "recommended_offset_y": 17}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/papasha/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Papasha_SSR_01", "width": 580, "height": 820, "size_kb": 47.8, "face_y_pct": 35.0}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/papasha/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Papasha_SSR_01", "width": 580, "height": 820, "size_kb": 47.8, "face_y_pct": 35.0}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/papasha/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Papasha_SSR_01", "width": 580, "height": 820, "size_kb": 47.8, "face_y_pct": 35.0}]}, {"id": "nagant", "name": "Nagant (M1895)", "short": "Nagant", "group": "new_gfl2", "doll_id": "gfl2_nagant", "faction": "Satellite City Police", "faction_tag": "SATELLITE POLICE", "color": "#f59e0b", "episodes": ["M2"], "voice_daily": "assets/voices/vn/nagant_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Nagant_SR_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.88, "recommended_offset_y": 17, "face_h_px": 172.0, "shoulder_w_px": 484.3, "crop_lock": {"crop_x0": 472, "crop_y0": 493, "crop_x1": 1227, "crop_y1": 1473, "scale": 0.7770210245780278, "out_w": 611, "paste_x": 12, "paste_y": 59, "face_y_pct": 35.1, "face_h_px": 172.0, "shoulder_w_px": 484.3, "recommended_scale": 0.88, "recommended_offset_y": 17}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/nagant/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Nagant_SR_01", "width": 611, "height": 820, "size_kb": 63.3, "face_y_pct": 35.1}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/nagant/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Nagant_SR_01", "width": 611, "height": 820, "size_kb": 63.3, "face_y_pct": 35.1}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/nagant/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Nagant_SR_01", "width": 611, "height": 820, "size_kb": 63.3, "face_y_pct": 35.1}]}, {"id": "peritya", "name": "Peritya", "short": "Peritya", "group": "new_gfl2", "doll_id": "doll_peritya", "faction": "Elmo Squad", "faction_tag": "ELMO SQUAD", "color": "#f07c24", "episodes": ["M2"], "voice_daily": "assets/voices/vn/peritya_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Peritya_SSR_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.88, "recommended_offset_y": 17, "face_h_px": 171.9, "shoulder_w_px": 278.7, "crop_lock": {"crop_x0": 527, "crop_y0": 239, "crop_x1": 1194, "crop_y1": 1441, "scale": 0.5318813869580539, "out_w": 379, "paste_x": 12, "paste_y": 181, "face_y_pct": 35.0, "face_h_px": 171.9, "shoulder_w_px": 278.7, "recommended_scale": 0.88, "recommended_offset_y": 17}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/peritya/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Peritya_SSR_01", "width": 379, "height": 820, "size_kb": 34.4, "face_y_pct": 35.0}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/peritya/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Peritya_SSR_01", "width": 379, "height": 820, "size_kb": 34.4, "face_y_pct": 35.0}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/peritya/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Peritya_SSR_01", "width": 379, "height": 820, "size_kb": 34.4, "face_y_pct": 35.0}]}, {"id": "vepley", "name": "Vepley", "short": "Vepley", "group": "new_gfl2", "doll_id": "gfl2_vepley", "faction": "Elmo Core", "faction_tag": "ELMO CORE", "color": "#f07c24", "episodes": ["M3"], "voice_daily": "assets/voices/vn/vepley_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_0x795e69d8", "model_id": "Vepley SR", "discovered_models": {"0x795e69d8": ["Vepley Paradeus", "Vepley Rest", "Vepley SR", "Vepley SSR"], "srpg_kr": ["CHA_Vepley_Paradeus_01", "CHA_Vepley_Rest_01", "CHA_Vepley_SR_01", "CHA_Vepley_SSR_01"]}, "face_diff_check": {"total": 12, "all_identical": false, "distinct_from_base": 12, "max_face_diff": 1.207, "avg_face_diff": 0.4, "max_changed_pct": 2.57}, "fallback_reason": "", "recommended_scale": 0.88, "recommended_offset_y": 17, "face_h_px": 203.2, "shoulder_w_px": 509.8, "crop_lock": {"crop_x0": 261, "crop_y0": 67, "crop_x1": 1346, "crop_y1": 1454, "scale": 0.47848420154912624, "out_w": 543, "paste_x": 12, "paste_y": 156, "face_y_pct": 35.0, "face_h_px": 203.2, "shoulder_w_px": 509.8, "recommended_scale": 0.88, "recommended_offset_y": 17}, "sprites": [{"id": "EMO_Vepley_Idle_01", "kind": "expression", "filename": "EMO_Vepley_Idle_01.webp", "raw_expression": "EMO_Vepley_Idle_01", "suggested_tag": "neutral", "source": "live2d_0x795e69d8", "model_id": "Vepley SR", "width": 543, "height": 820, "face_y_pct": 35.0, "file": "assets/vn_sprites_catalog/vepley/EMO_Vepley_Idle_01.webp", "size_kb": 54.5}, {"id": "EMO_Vepley_Proud_01", "kind": "expression", "filename": "EMO_Vepley_Proud_01.webp", "raw_expression": "EMO_Vepley_Proud_01", "suggested_tag": "smug", "source": "live2d_0x795e69d8", "model_id": "Vepley SR", "width": 543, "height": 820, "face_y_pct": 35.0, "file": "assets/vn_sprites_catalog/vepley/EMO_Vepley_Proud_01.webp", "size_kb": 54.1}, {"id": "EMO_Vepley_Smile_01", "kind": "expression", "filename": "EMO_Vepley_Smile_01.webp", "raw_expression": "EMO_Vepley_Smile_01", "suggested_tag": "happy", "source": "live2d_0x795e69d8", "model_id": "Vepley SR", "width": 543, "height": 820, "face_y_pct": 35.0, "file": "assets/vn_sprites_catalog/vepley/EMO_Vepley_Smile_01.webp", "size_kb": 54.3}, {"id": "EMO_Vepley_Think_01", "kind": "expression", "filename": "EMO_Vepley_Think_01.webp", "raw_expression": "EMO_Vepley_Think_01", "suggested_tag": "serious", "source": "live2d_0x795e69d8", "model_id": "Vepley SR", "width": 543, "height": 820, "face_y_pct": 35.0, "file": "assets/vn_sprites_catalog/vepley/EMO_Vepley_Think_01.webp", "size_kb": 54.3}, {"id": "EMO_Vepley_Excited_01", "kind": "expression", "filename": "EMO_Vepley_Excited_01.webp", "raw_expression": "EMO_Vepley_Excited_01", "suggested_tag": "happy", "source": "live2d_0x795e69d8", "model_id": "Vepley SR", "width": 543, "height": 820, "face_y_pct": 35.0, "file": "assets/vn_sprites_catalog/vepley/EMO_Vepley_Excited_01.webp", "size_kb": 54.5}, {"id": "EMO_Vepley_Serious_01", "kind": "expression", "filename": "EMO_Vepley_Serious_01.webp", "raw_expression": "EMO_Vepley_Serious_01", "suggested_tag": "serious", "source": "live2d_0x795e69d8", "model_id": "Vepley SR", "width": 543, "height": 820, "face_y_pct": 35.0, "file": "assets/vn_sprites_catalog/vepley/EMO_Vepley_Serious_01.webp", "size_kb": 54.5}, {"id": "EMO_Vepley_Confused_01", "kind": "expression", "filename": "EMO_Vepley_Confused_01.webp", "raw_expression": "EMO_Vepley_Confused_01", "suggested_tag": null, "source": "live2d_0x795e69d8", "model_id": "Vepley SR", "width": 543, "height": 820, "face_y_pct": 35.0, "file": "assets/vn_sprites_catalog/vepley/EMO_Vepley_Confused_01.webp", "size_kb": 54.4}, {"id": "EMO_Vepley_Diffident_01", "kind": "expression", "filename": "EMO_Vepley_Diffident_01.webp", "raw_expression": "EMO_Vepley_Diffident_01", "suggested_tag": null, "source": "live2d_0x795e69d8", "model_id": "Vepley SR", "width": 543, "height": 820, "face_y_pct": 35.0, "file": "assets/vn_sprites_catalog/vepley/EMO_Vepley_Diffident_01.webp", "size_kb": 54.4}, {"id": "EMO_Vepley_Starryeye_01", "kind": "expression", "filename": "EMO_Vepley_Starryeye_01.webp", "raw_expression": "EMO_Vepley_Starryeye_01", "suggested_tag": null, "source": "live2d_0x795e69d8", "model_id": "Vepley SR", "width": 543, "height": 820, "face_y_pct": 35.0, "file": "assets/vn_sprites_catalog/vepley/EMO_Vepley_Starryeye_01.webp", "size_kb": 58.5}, {"id": "EMO_Vepley_Surprised_01", "kind": "expression", "filename": "EMO_Vepley_Surprised_01.webp", "raw_expression": "EMO_Vepley_Surprised_01", "suggested_tag": "shock", "source": "live2d_0x795e69d8", "model_id": "Vepley SR", "width": 543, "height": 820, "face_y_pct": 35.0, "file": "assets/vn_sprites_catalog/vepley/EMO_Vepley_Surprised_01.webp", "size_kb": 54.5}, {"id": "EMO_Vepley_Depression_01", "kind": "expression", "filename": "EMO_Vepley_Depression_01.webp", "raw_expression": "EMO_Vepley_Depression_01", "suggested_tag": "sad", "source": "live2d_0x795e69d8", "model_id": "Vepley SR", "width": 543, "height": 820, "face_y_pct": 35.0, "file": "assets/vn_sprites_catalog/vepley/EMO_Vepley_Depression_01.webp", "size_kb": 54.4}, {"id": "EMO_Vepley_Dissatisfied_01", "kind": "expression", "filename": "EMO_Vepley_Dissatisfied_01.webp", "raw_expression": "EMO_Vepley_Dissatisfied_01", "suggested_tag": null, "source": "live2d_0x795e69d8", "model_id": "Vepley SR", "width": 543, "height": 820, "face_y_pct": 35.0, "file": "assets/vn_sprites_catalog/vepley/EMO_Vepley_Dissatisfied_01.webp", "size_kb": 54.4}]}, {"id": "mayling", "name": "Mayling Shen", "short": "Mayling", "group": "m5_expand", "doll_id": "doll_mayling", "faction": "Elmo Core", "faction_tag": "ELMO ENGINEERING", "color": "#f07c24", "episodes": ["M1", "M2", "M3", "M4", "M5", "M6", "M7"], "voice_daily": "assets/voices/vn/mayling_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Mayling_NPC_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 1.09, "recommended_offset_y": -8, "face_h_px": 117.3, "shoulder_w_px": 405.1, "crop_lock": {"crop_x0": 241, "crop_y0": 476, "crop_x1": 1297, "crop_y1": 1435, "scale": 0.8027712930190526, "out_w": 872, "paste_x": 12, "paste_y": 50, "face_y_pct": 35.0, "face_h_px": 117.3, "shoulder_w_px": 405.1, "recommended_scale": 1.09, "recommended_offset_y": -8}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/mayling/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Mayling_NPC_01", "width": 872, "height": 820, "size_kb": 70.5, "face_y_pct": 35.0}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/mayling/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Mayling_NPC_01", "width": 872, "height": 820, "size_kb": 70.5, "face_y_pct": 35.0}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/mayling/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Mayling_NPC_01", "width": 872, "height": 820, "size_kb": 70.5, "face_y_pct": 35.0}, {"id": "3", "kind": "expression", "filename": "3.webp", "file": "assets/vn_sprites_catalog/mayling/3.webp", "raw_expression": "_3", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Mayling_NPC_01", "width": 872, "height": 820, "size_kb": 70.5, "face_y_pct": 35.0}, {"id": "4", "kind": "expression", "filename": "4.webp", "file": "assets/vn_sprites_catalog/mayling/4.webp", "raw_expression": "_4", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Mayling_NPC_01", "width": 872, "height": 820, "size_kb": 70.5, "face_y_pct": 35.0}]}, {"id": "voymastina", "name": "Voymastina (AK-15)", "short": "Voymastina", "group": "m5_expand", "doll_id": "doll_voymastina", "faction": "DEFY", "faction_tag": "TASK FORCE DEFY", "color": "#d9534f", "episodes": ["M5"], "voice_daily": "assets/voices/vn/voymastina_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Voymastina_SSR_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.88, "recommended_offset_y": 17, "face_h_px": 144.8, "shoulder_w_px": 653.5, "crop_lock": {"crop_x0": 378, "crop_y0": 228, "crop_x1": 1323, "crop_y1": 1176, "scale": 0.8119430268870439, "out_w": 791, "paste_x": 12, "paste_y": 50, "face_y_pct": 35.0, "face_h_px": 144.8, "shoulder_w_px": 653.5, "recommended_scale": 0.88, "recommended_offset_y": 17}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/voymastina/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Voymastina_SSR_01", "width": 791, "height": 820, "size_kb": 73.4, "face_y_pct": 35.0}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/voymastina/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Voymastina_SSR_01", "width": 791, "height": 820, "size_kb": 73.4, "face_y_pct": 35.0}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/voymastina/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Voymastina_SSR_01", "width": 791, "height": 820, "size_kb": 73.4, "face_y_pct": 35.0}]}, {"id": "balthilde", "name": "Balthilde (LS/26)", "short": "Balthilde", "group": "m5_expand", "doll_id": "doll_balthilde", "faction": "Frostfall / Monsoon", "faction_tag": "FROSTFALL SQUAD", "color": "#2fa87c", "episodes": ["M5"], "voice_daily": "assets/voices/vn/balthilde_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Bathilda_SSR_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.92, "recommended_offset_y": 11, "face_h_px": 138.8, "shoulder_w_px": 411.1, "crop_lock": {"crop_x0": 448, "crop_y0": 409, "crop_x1": 1217, "crop_y1": 1303, "scale": 0.9058115413307172, "out_w": 721, "paste_x": 12, "paste_y": 10, "face_y_pct": 35.0, "face_h_px": 138.8, "shoulder_w_px": 411.1, "recommended_scale": 0.92, "recommended_offset_y": 11}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/balthilde/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Bathilda_SSR_01", "width": 721, "height": 820, "size_kb": 59.0, "face_y_pct": 35.0}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/balthilde/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Bathilda_SSR_01", "width": 721, "height": 820, "size_kb": 59.0, "face_y_pct": 35.0}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/balthilde/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Bathilda_SSR_01", "width": 721, "height": 820, "size_kb": 59.0, "face_y_pct": 35.0}]}, {"id": "jiangyu", "name": "Jiangyu (Type 97)", "short": "Jiangyu", "group": "m5_expand", "doll_id": "gfl2_jiangyu", "faction": "Frostfall / Monsoon", "faction_tag": "MONSOON SQUAD", "color": "#2fa87c", "episodes": ["M5"], "voice_daily": "assets/voices/vn/jiangyu_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Jiangyu_NPC_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.99, "recommended_offset_y": 1, "face_h_px": 129.6, "shoulder_w_px": 557.9, "crop_lock": {"crop_x0": 259, "crop_y0": 398, "crop_x1": 1255, "crop_y1": 1326, "scale": 0.8295397066262014, "out_w": 850, "paste_x": 12, "paste_y": 50, "face_y_pct": 35.0, "face_h_px": 129.6, "shoulder_w_px": 557.9, "recommended_scale": 0.99, "recommended_offset_y": 1}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/jiangyu/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Jiangyu_NPC_01", "width": 850, "height": 820, "size_kb": 71.7, "face_y_pct": 35.0}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/jiangyu/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Jiangyu_NPC_01", "width": 850, "height": 820, "size_kb": 71.7, "face_y_pct": 35.0}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/jiangyu/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Jiangyu_NPC_01", "width": 850, "height": 820, "size_kb": 71.7, "face_y_pct": 35.0}, {"id": "3", "kind": "expression", "filename": "3.webp", "file": "assets/vn_sprites_catalog/jiangyu/3.webp", "raw_expression": "_3", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Jiangyu_NPC_01", "width": 850, "height": 820, "size_kb": 71.7, "face_y_pct": 35.0}, {"id": "4", "kind": "expression", "filename": "4.webp", "file": "assets/vn_sprites_catalog/jiangyu/4.webp", "raw_expression": "_4", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Jiangyu_NPC_01", "width": 850, "height": 820, "size_kb": 71.7, "face_y_pct": 35.0}]}, {"id": "krolik", "name": "Krolik (Charolic)", "short": "Krolik", "group": "m5_expand", "doll_id": "doll_krolik", "faction": "Elmo Core", "faction_tag": "ELMO VANGUARD", "color": "#f07c24", "episodes": ["M1", "M2", "M3", "M4", "M5", "M6", "M7"], "voice_daily": "assets/voices/vn/krolik_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Charolic_SR_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 1.15, "recommended_offset_y": -8, "face_h_px": 143.4, "shoulder_w_px": 257.8, "crop_lock": {"crop_x0": 480, "crop_y0": 83, "crop_x1": 1161, "crop_y1": 1197, "scale": 0.7272084757626622, "out_w": 519, "paste_x": 12, "paste_y": 10, "face_y_pct": 42.0, "face_h_px": 143.4, "shoulder_w_px": 257.8, "recommended_scale": 1.15, "recommended_offset_y": -8}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/krolik/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Charolic_SR_01", "width": 519, "height": 820, "size_kb": 57.9, "face_y_pct": 42.0}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/krolik/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Charolic_SR_01", "width": 519, "height": 820, "size_kb": 57.9, "face_y_pct": 42.0}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/krolik/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Charolic_SR_01", "width": 519, "height": 820, "size_kb": 57.9, "face_y_pct": 42.0}, {"id": "3", "kind": "expression", "filename": "3.webp", "file": "assets/vn_sprites_catalog/krolik/3.webp", "raw_expression": "_3", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Charolic_SR_01", "width": 519, "height": 820, "size_kb": 57.9, "face_y_pct": 42.0}, {"id": "4", "kind": "expression", "filename": "4.webp", "file": "assets/vn_sprites_catalog/krolik/4.webp", "raw_expression": "_4", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Charolic_SR_01", "width": 519, "height": 820, "size_kb": 57.9, "face_y_pct": 42.0}]}, {"id": "colphne", "name": "Colphne", "short": "Colphne", "group": "m5_expand", "doll_id": "doll_colphne", "faction": "Elmo Core", "faction_tag": "ELMO MEDICAL", "color": "#f07c24", "episodes": ["M1", "M2", "M3", "M4", "M5", "M6", "M7"], "voice_daily": "assets/voices/vn/colphne_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_backup", "model_id": "Colphne SR", "fallback_reason": "", "available_motions": [], "recommended_scale": 1.03, "recommended_offset_y": -4, "face_h_px": 123.9, "shoulder_w_px": 303.1, "crop_lock": {"crop_x0": 458, "crop_y0": 64, "crop_x1": 1145, "crop_y1": 1268, "scale": 0.6726311076710604, "out_w": 486, "paste_x": 12, "paste_y": 10, "face_y_pct": 35.0, "face_h_px": 123.9, "shoulder_w_px": 303.1, "recommended_scale": 1.03, "recommended_offset_y": -4}, "sprites": [{"id": "EMO_Colphne_N_Idle_01", "kind": "expression", "filename": "EMO_Colphne_N_Idle_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Idle_01.webp", "raw_expression": "EMO_Colphne_N_Idle_01", "suggested_tag": "neutral", "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.3, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Cry_01", "kind": "expression", "filename": "EMO_Colphne_N_Cry_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Cry_01.webp", "raw_expression": "EMO_Colphne_N_Cry_01", "suggested_tag": "sad", "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.2, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Sad_01", "kind": "expression", "filename": "EMO_Colphne_N_Sad_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Sad_01.webp", "raw_expression": "EMO_Colphne_N_Sad_01", "suggested_tag": "sad", "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.3, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Pain_01", "kind": "expression", "filename": "EMO_Colphne_N_Pain_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Pain_01.webp", "raw_expression": "EMO_Colphne_N_Pain_01", "suggested_tag": "sad", "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.1, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Rage_01", "kind": "expression", "filename": "EMO_Colphne_N_Rage_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Rage_01.webp", "raw_expression": "EMO_Colphne_N_Rage_01", "suggested_tag": "angry", "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.2, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Tear_01", "kind": "expression", "filename": "EMO_Colphne_N_Tear_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Tear_01.webp", "raw_expression": "EMO_Colphne_N_Tear_01", "suggested_tag": "sad", "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.3, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Angry_01", "kind": "expression", "filename": "EMO_Colphne_N_Angry_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Angry_01.webp", "raw_expression": "EMO_Colphne_N_Angry_01", "suggested_tag": "angry", "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.3, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Smile_01", "kind": "expression", "filename": "EMO_Colphne_N_Smile_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Smile_01.webp", "raw_expression": "EMO_Colphne_N_Smile_01", "suggested_tag": "happy", "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.3, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Think_01", "kind": "expression", "filename": "EMO_Colphne_N_Think_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Think_01.webp", "raw_expression": "EMO_Colphne_N_Think_01", "suggested_tag": "serious", "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.3, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Upset_01", "kind": "expression", "filename": "EMO_Colphne_N_Upset_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Upset_01.webp", "raw_expression": "EMO_Colphne_N_Upset_01", "suggested_tag": null, "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.2, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Pain02_01", "kind": "expression", "filename": "EMO_Colphne_N_Pain02_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Pain02_01.webp", "raw_expression": "EMO_Colphne_N_Pain02_01", "suggested_tag": "sad", "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.1, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Silent_01", "kind": "expression", "filename": "EMO_Colphne_N_Silent_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Silent_01.webp", "raw_expression": "EMO_Colphne_N_Silent_01", "suggested_tag": null, "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.0, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Tender_01", "kind": "expression", "filename": "EMO_Colphne_N_Tender_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Tender_01.webp", "raw_expression": "EMO_Colphne_N_Tender_01", "suggested_tag": null, "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.4, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Uneasy_01", "kind": "expression", "filename": "EMO_Colphne_N_Uneasy_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Uneasy_01.webp", "raw_expression": "EMO_Colphne_N_Uneasy_01", "suggested_tag": null, "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 66.9, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Dislike_01", "kind": "expression", "filename": "EMO_Colphne_N_Dislike_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Dislike_01.webp", "raw_expression": "EMO_Colphne_N_Dislike_01", "suggested_tag": null, "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.0, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Excited_01", "kind": "expression", "filename": "EMO_Colphne_N_Excited_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Excited_01.webp", "raw_expression": "EMO_Colphne_N_Excited_01", "suggested_tag": "happy", "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.4, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Serious_01", "kind": "expression", "filename": "EMO_Colphne_N_Serious_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Serious_01.webp", "raw_expression": "EMO_Colphne_N_Serious_01", "suggested_tag": "serious", "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.3, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Complain_01", "kind": "expression", "filename": "EMO_Colphne_N_Complain_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Complain_01.webp", "raw_expression": "EMO_Colphne_N_Complain_01", "suggested_tag": null, "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 66.9, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Pleasant_01", "kind": "expression", "filename": "EMO_Colphne_N_Pleasant_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Pleasant_01.webp", "raw_expression": "EMO_Colphne_N_Pleasant_01", "suggested_tag": "happy", "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 66.9, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Ridicule_01", "kind": "expression", "filename": "EMO_Colphne_N_Ridicule_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Ridicule_01.webp", "raw_expression": "EMO_Colphne_N_Ridicule_01", "suggested_tag": "smug", "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.3, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Surprised_01", "kind": "expression", "filename": "EMO_Colphne_N_Surprised_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Surprised_01.webp", "raw_expression": "EMO_Colphne_N_Surprised_01", "suggested_tag": "shock", "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.3, "face_y_pct": 35.0}, {"id": "EMO_Colphne_N_Tentative_01", "kind": "expression", "filename": "EMO_Colphne_N_Tentative_01.webp", "file": "assets/vn_sprites_catalog/colphne/EMO_Colphne_N_Tentative_01.webp", "raw_expression": "EMO_Colphne_N_Tentative_01", "suggested_tag": null, "source": "live2d_backup", "model_id": "Colphne SR", "width": 486, "height": 820, "size_kb": 67.3, "face_y_pct": 35.0}]}, {"id": "leva", "name": "Leva (UMP45)", "short": "Leva", "group": "m5_expand", "doll_id": "gfl2_leva", "faction": "H.I.D.E. 404", "faction_tag": "H.I.D.E. 404", "color": "#4ea8de", "episodes": ["M5"], "voice_daily": "assets/voices/vn/leva_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Levva_SSR_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.96, "recommended_offset_y": 6, "face_h_px": 133.2, "shoulder_w_px": 375.8, "crop_lock": {"crop_x0": 376, "crop_y0": 369, "crop_x1": 1190, "crop_y1": 1251, "scale": 0.8730369976044716, "out_w": 735, "paste_x": 12, "paste_y": 50, "face_y_pct": 35.0, "face_h_px": 133.2, "shoulder_w_px": 375.8, "recommended_scale": 0.96, "recommended_offset_y": 6}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/leva/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Levva_SSR_01", "width": 735, "height": 820, "size_kb": 55.1, "face_y_pct": 35.0}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/leva/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Levva_SSR_01", "width": 735, "height": 820, "size_kb": 55.1, "face_y_pct": 35.0}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/leva/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Levva_SSR_01", "width": 735, "height": 820, "size_kb": 55.1, "face_y_pct": 35.0}]}, {"id": "soppo", "name": "Soppo (M4 SOPMOD II)", "short": "Soppo", "group": "m5_expand", "doll_id": "doll_soppo", "faction": "AR Team", "faction_tag": "AR TEAM", "color": "#4ea8de", "episodes": ["M5"], "voice_daily": "assets/voices/vn/soppo_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Soppo_02", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.88, "recommended_offset_y": 17, "face_h_px": 289.1, "shoulder_w_px": 681.1, "crop_lock": {"crop_x0": 380, "crop_y0": 299, "crop_x1": 1256, "crop_y1": 1068, "scale": 0.9763581200984601, "out_w": 879, "paste_x": 12, "paste_y": 69, "face_y_pct": 35.0, "face_h_px": 289.1, "shoulder_w_px": 681.1, "recommended_scale": 0.88, "recommended_offset_y": 17}, "sprites": [{"id": "Default", "kind": "expression", "filename": "Default.webp", "file": "assets/vn_sprites_catalog/soppo/Default.webp", "raw_expression": "Default", "suggested_tag": "neutral", "source": "live2d_srpg", "model_id": "CHA_Soppo_02", "width": 879, "height": 820, "size_kb": 63.6, "face_y_pct": 35.0}]}, {"id": "koleda", "name": "Koleda (AK-12)", "short": "Koleda", "group": "m5_expand", "doll_id": "gfl2_koleda", "faction": "DEFY", "faction_tag": "TASK FORCE DEFY", "color": "#d9534f", "episodes": ["M5"], "voice_daily": "assets/voices/vn/koleda_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Koleda_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.91, "recommended_offset_y": 13, "face_h_px": 140.4, "shoulder_w_px": 400.0, "crop_lock": {"crop_x0": 255, "crop_y0": 297, "crop_x1": 1558, "crop_y1": 1226, "scale": 0.8289269051321928, "out_w": 1104, "paste_x": 12, "paste_y": 50, "face_y_pct": 35.0, "face_h_px": 140.4, "shoulder_w_px": 400.0, "recommended_scale": 0.91, "recommended_offset_y": 13}, "sprites": [{"id": "Default", "kind": "expression", "filename": "Default.webp", "file": "assets/vn_sprites_catalog/koleda/Default.webp", "raw_expression": "Default", "suggested_tag": "neutral", "source": "live2d_srpg", "model_id": "CHA_Koleda_01", "width": 1104, "height": 820, "size_kb": 76.1, "face_y_pct": 35.0}]}, {"id": "vector", "name": "Vector", "short": "Vector", "group": "m5_expand", "doll_id": "gfl2_vector", "faction": "H.I.D.E. 404", "faction_tag": "H.I.D.E. 404 · INCENDIARY", "color": "#4ea8de", "episodes": ["M5"], "voice_daily": "assets/voices/vn/vector_daily01.mp3", "status": "ok", "live2d_found": true, "source": "live2d_srpg", "model_id": "CHA_Vector_SSR_01", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.88, "recommended_offset_y": 17, "face_h_px": 171.9, "shoulder_w_px": 502.2, "crop_lock": {"crop_x0": 406, "crop_y0": 367, "crop_x1": 1110, "crop_y1": 1081, "scale": 1.0376968192548246, "out_w": 755, "paste_x": 12, "paste_y": 79, "face_y_pct": 35.0, "face_h_px": 171.9, "shoulder_w_px": 502.2, "recommended_scale": 0.88, "recommended_offset_y": 17}, "sprites": [{"id": "0", "kind": "expression", "filename": "0.webp", "file": "assets/vn_sprites_catalog/vector/0.webp", "raw_expression": "_0", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Vector_SSR_01", "width": 755, "height": 820, "size_kb": 62.9, "face_y_pct": 35.0}, {"id": "1", "kind": "expression", "filename": "1.webp", "file": "assets/vn_sprites_catalog/vector/1.webp", "raw_expression": "_1", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Vector_SSR_01", "width": 755, "height": 820, "size_kb": 62.9, "face_y_pct": 35.0}, {"id": "2", "kind": "expression", "filename": "2.webp", "file": "assets/vn_sprites_catalog/vector/2.webp", "raw_expression": "_2", "suggested_tag": null, "source": "live2d_srpg", "model_id": "CHA_Vector_SSR_01", "width": 755, "height": 820, "size_kb": 62.9, "face_y_pct": 35.0}]}, {"id": "lee_enfield", "name": "Lee-Enfield", "short": "Lee-Enfield", "group": "gfl1", "doll_id": "gfl1_lee_enfield", "faction": "Griffin Legacy", "faction_tag": "GRIFFIN LEGACY", "color": "#d97706", "episodes": ["M1"], "voice_daily": "assets/voices/vn/lee_enfield_daily01.mp3", "status": "ok", "live2d_found": false, "source": "gfl1_iop_wiki", "model_id": "gfl1_lee_enfield", "fallback_reason": "", "available_motions": [], "recommended_scale": 1.15, "recommended_offset_y": -8, "face_h_px": 89.9, "shoulder_w_px": 708.8, "sprites": [{"id": "Whole", "kind": "gfl1_art", "filename": "Whole.webp", "file": "assets/vn_sprites_catalog/lee_enfield/Whole.webp", "raw_expression": "Lee-Enfield_Whole", "suggested_tag": "neutral", "source": "gfl1_iop_wiki", "model_id": "gfl1_lee_enfield", "source_detail": "https://iopwiki.com/images/4/4d/Lee-Enfield.png", "width": 788, "height": 820, "size_kb": 95.9, "face_y_pct": 35.0}, {"id": "D", "kind": "gfl1_art", "filename": "D.webp", "file": "assets/vn_sprites_catalog/lee_enfield/D.webp", "raw_expression": "Lee-Enfield_D", "suggested_tag": "serious", "source": "gfl1_iop_wiki", "model_id": "gfl1_lee_enfield", "source_detail": "iop_wiki:Lee-Enfield_D.png", "width": 616, "height": 820, "size_kb": 107.5, "face_y_pct": 35.0}]}, {"id": "m1_garand", "name": "M1 Garand", "short": "M1 Garand", "group": "gfl1", "doll_id": "gfl1_m1_garand", "faction": "Griffin Legacy", "faction_tag": "GRIFFIN LEGACY", "color": "#d97706", "episodes": ["M1"], "voice_daily": "assets/voices/vn/m1_garand_daily01.mp3", "status": "ok", "live2d_found": false, "source": "gfl1_iop_wiki", "model_id": "gfl1_m1_garand", "fallback_reason": "", "available_motions": [], "recommended_scale": 0.88, "recommended_offset_y": 17, "face_h_px": 156.8, "shoulder_w_px": 334.4, "sprites": [{"id": "Whole", "kind": "gfl1_art", "filename": "Whole.webp", "file": "assets/vn_sprites_catalog/m1_garand/Whole.webp", "raw_expression": "M1 Garand_Whole", "suggested_tag": "neutral", "source": "gfl1_iop_wiki", "model_id": "gfl1_m1_garand", "source_detail": "https://iopwiki.com/images/5/5f/M1_Garand.png", "width": 496, "height": 820, "size_kb": 45.7, "face_y_pct": 35.1}, {"id": "D", "kind": "gfl1_art", "filename": "D.webp", "file": "assets/vn_sprites_catalog/m1_garand/D.webp", "raw_expression": "M1 Garand_D", "suggested_tag": "serious", "source": "gfl1_iop_wiki", "model_id": "gfl1_m1_garand", "source_detail": "iop_wiki:M1_Garand_D.png", "width": 659, "height": 820, "size_kb": 66.5, "face_y_pct": 35.0}]}]};
+  const INITIAL_SELECTION = {"colphne": {"neutral": "EMO_Colphne_N_Idle_01.webp", "happy": "EMO_Colphne_N_Smile_01.webp", "smug": "EMO_Colphne_N_Ridicule_01.webp"}};
+  const STORAGE_KEY = 'elmo_melee_selected_sprites_v1';
+
+  const TAGS = [
+    { key: 'neutral', label: 'neutral' },
+    { key: 'happy',   label: 'happy' },
+    { key: 'smug',    label: 'smile/smug' },
+    { key: 'angry',   label: 'angry' },
+    { key: 'shock',   label: 'shock' },
+    { key: 'shy',     label: 'shy' },
+    { key: 'serious', label: 'serious' },
+    { key: 'sad',     label: 'sad' },
+  ];
+
+  let selection = {};
+  let activeGroup = 'all';
+  let searchTerm = '';
+  let currentAudio = null;
+  let currentAudioBtn = null;
+
+  function loadSelection() {
+    const base = JSON.parse(JSON.stringify(INITIAL_SELECTION || {}));
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') {
+          selection = Object.assign({}, base, parsed);
+          return;
+        }
+      }
+    } catch (_) {}
+    selection = base;
+  }
+
+  function saveSelection() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(selection));
+    } catch (_) {}
+  }
+
+  function getAssignedTag(charId, filename) {
+    const map = selection[charId];
+    if (!map) return null;
+    for (const [tag, fn] of Object.entries(map)) {
+      if (fn === filename) return tag;
+    }
+    return null;
+  }
+
+  function setCardTag(charId, filename, tagKey) {
+    if (!selection[charId]) selection[charId] = {};
+    const map = selection[charId];
+    const currentTag = getAssignedTag(charId, filename);
+    if (currentTag) delete map[currentTag];
+    if (tagKey && tagKey !== currentTag) map[tagKey] = filename;
+    if (Object.keys(map).length === 0) delete selection[charId];
+    saveSelection();
+    refreshCharacterUI(charId);
+    refreshGlobalStats();
+    if (activeGroup === 'unpicked') applyFilters();
+  }
+
+  function buildExportObject() {
+    const orderedChars = {};
+    for (const ch of CATALOG.characters || []) {
+      const map = selection[ch.id];
+      if (!map) continue;
+      const clean = {};
+      for (const t of TAGS) {
+        if (map[t.key]) clean[t.key] = map[t.key];
+      }
+      for (const [k, v] of Object.entries(map)) {
+        if (!clean[k] && v) clean[k] = v;
+      }
+      if (Object.keys(clean).length > 0) orderedChars[ch.id] = clean;
+    }
+    return {
+      version: 1,
+      generated_at: new Date().toISOString(),
+      catalog_dir: 'assets/vn_sprites_catalog',
+      characters: orderedChars,
+    };
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('statusToast');
+    el.textContent = msg;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => { el.textContent = ''; }, 3200);
+  }
+
+  function stopVoicePlayback() {
+    if (currentAudio) {
+      try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (_) {}
+      currentAudio = null;
+    }
+    if (currentAudioBtn) {
+      currentAudioBtn.classList.remove('playing');
+      currentAudioBtn.textContent = '▶ Daily 01';
+      currentAudioBtn = null;
+    }
+  }
+
+  function toggleVoice(src, btn) {
+    if (!src) return;
+    if (currentAudioBtn === btn && currentAudio && !currentAudio.paused) {
+      stopVoicePlayback();
+      return;
+    }
+    stopVoicePlayback();
+    const audio = new Audio(src);
+    currentAudio = audio;
+    currentAudioBtn = btn;
+    btn.classList.add('playing');
+    btn.textContent = '■ Dừng';
+    audio.addEventListener('ended', () => {
+      if (currentAudio === audio) stopVoicePlayback();
+    }, { once: true });
+    audio.play().catch(() => {
+      stopVoicePlayback();
+      showToast('Không phát được file giọng: ' + src);
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderAll() {
+    const root = document.getElementById('catalogRoot');
+    const jumpStrip = document.getElementById('charJumpStrip');
+    root.innerHTML = '';
+    jumpStrip.innerHTML = '';
+
+    for (const ch of CATALOG.characters || []) {
+      const chip = document.createElement('a');
+      chip.className = 'char-jump-chip';
+      chip.id = 'jump_' + ch.id;
+      chip.href = '#char_' + ch.id;
+      chip.innerHTML = `<span>${escapeHtml(ch.short || ch.name)}</span><span class="cnt" id="jcnt_${ch.id}">0</span>`;
+      jumpStrip.appendChild(chip);
+
+      const sec = document.createElement('section');
+      sec.className = 'char-section';
+      sec.id = 'char_' + ch.id;
+      sec.dataset.charId = ch.id;
+      sec.dataset.group = ch.group || 'new_gfl2';
+      sec.dataset.search = `${ch.id} ${ch.name} ${ch.faction} ${(ch.episodes || []).join(' ')}`.toLowerCase();
+      sec.style.setProperty('--char-color', ch.color || '#ff6b2b');
+
+      const srcLabel = ch.live2d_found
+        ? `Live2D · ${ch.model_id || ch.source}`
+        : (ch.source === 'gfl1_iop_wiki' || ch.source === 'gfl1_local_fallback'
+            ? 'GFL1 Static'
+            : (ch.source === 'pending' ? 'Chưa cào' : 'IOP Fallback'));
+      const srcCls = ch.live2d_found ? 'pill-src' : 'pill-src fallback';
+      const voiceBtnHtml = ch.voice_daily
+        ? `<button type="button" class="voice-btn" data-voice="${escapeHtml(ch.voice_daily)}">▶ Daily 01</button>`
+        : `<button type="button" class="voice-btn" disabled title="Chưa có file giọng Daily 01">Chưa có giọng</button>`;
+
+      const epsStr = (ch.episodes || []).join(', ');
+      sec.innerHTML = `
+        <header class="char-header">
+          <div class="char-head-left">
+            <h2>${escapeHtml(ch.name)} <span class="char-id">(${escapeHtml(ch.id)})</span></h2>
+            <span class="pill-tag">${escapeHtml(ch.faction)}</span>
+            ${epsStr ? `<span class="pill-tag pill-ep">${escapeHtml(epsStr)}</span>` : ''}
+            <span class="pill-tag ${srcCls}">${escapeHtml(srcLabel)}</span>
+            <span class="stat-pill">${(ch.sprites || []).length} ảnh</span>
+          </div>
+          <div class="char-head-right">
+            <div class="picked-summary" id="psum_${ch.id}"></div>
+            ${voiceBtnHtml}
+          </div>
+        </header>
+      `;
+
+      const vBtn = sec.querySelector('.voice-btn[data-voice]');
+      if (vBtn) vBtn.addEventListener('click', () => toggleVoice(vBtn.dataset.voice, vBtn));
+
+      if (!ch.sprites || ch.sprites.length === 0) {
+        const note = document.createElement('div');
+        note.className = 'empty-note';
+        note.textContent = ch.fallback_reason || 'Chưa có ảnh trong kho catalog.';
+        sec.appendChild(note);
+      } else {
+        const grid = document.createElement('div');
+        grid.className = 'tile-grid';
+
+        for (const sp of ch.sprites) {
+          const card = document.createElement('article');
+          card.className = 'sprite-card';
+          card.dataset.charId = ch.id;
+          card.dataset.filename = sp.filename;
+
+          const tagBtnsHtml = TAGS.map(t =>
+            `<button type="button" class="tag-btn" data-tag="${t.key}">${t.label}</button>`
+          ).join('') + `<button type="button" class="tag-btn clear-btn" data-tag="">Bỏ</button>`;
+
+          card.innerHTML = `
+            <div class="checker-box">
+              <span class="card-badge-tr"></span>
+              <div class="guide-line"><span>35% FACE</span></div>
+              <img src="${escapeHtml(sp.file)}" alt="${escapeHtml(sp.raw_expression)}" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="raw-name" title="${escapeHtml(sp.raw_expression)}">${escapeHtml(sp.raw_expression)}</div>
+              <div class="card-specs">${sp.width}×${sp.height}px · ${sp.size_kb} KB · Face@${sp.face_y_pct}%</div>
+              <div class="tag-row">${tagBtnsHtml}</div>
+            </div>
+          `;
+
+          card.querySelector('.checker-box').addEventListener('click', () => {
+            document.getElementById('lightboxImg').src = sp.file;
+            document.getElementById('lightboxCaption').textContent = `${ch.name} (${ch.id}) — ${sp.raw_expression}`;
+            document.getElementById('lightbox').classList.add('open');
+          });
+
+          card.querySelectorAll('.tag-btn').forEach(btn => {
+            btn.addEventListener('click', () => setCardTag(ch.id, sp.filename, btn.dataset.tag || ''));
+          });
+
+          grid.appendChild(card);
+        }
+        sec.appendChild(grid);
+      }
+
+      root.appendChild(sec);
+      refreshCharacterUI(ch.id);
+    }
+
+    refreshGlobalStats();
+    applyFilters();
+  }
+
+  function refreshCharacterUI(charId) {
+    const sec = document.getElementById('char_' + charId);
+    if (!sec) return;
+    const map = selection[charId] || {};
+    const count = Object.keys(map).length;
+
+    sec.querySelectorAll('.sprite-card').forEach(card => {
+      const fn = card.dataset.filename;
+      const assigned = getAssignedTag(charId, fn);
+      card.classList.toggle('assigned', !!assigned);
+      const badge = card.querySelector('.card-badge-tr');
+      if (badge) badge.textContent = assigned ? assigned.toUpperCase() : '';
+      card.querySelectorAll('.tag-btn[data-tag]').forEach(btn => {
+        btn.classList.toggle('active', !!assigned && btn.dataset.tag === assigned);
+      });
+    });
+
+    const psum = document.getElementById('psum_' + charId);
+    if (psum) {
+      psum.innerHTML = Object.keys(map)
+        .map(tag => `<span class="picked-mini">${escapeHtml(tag)}</span>`)
+        .join('');
+    }
+
+    const jchip = document.getElementById('jump_' + charId);
+    const jcnt = document.getElementById('jcnt_' + charId);
+    if (jcnt) jcnt.textContent = String(count);
+    if (jchip) jchip.classList.toggle('has-picks', count > 0);
+  }
+
+  function refreshGlobalStats() {
+    let imgCount = 0;
+    let charCount = 0;
+    for (const map of Object.values(selection)) {
+      const n = Object.keys(map || {}).length;
+      if (n > 0) {
+        charCount++;
+        imgCount += n;
+      }
+    }
+    document.getElementById('pickedCount').textContent = String(imgCount);
+    document.getElementById('pickedCharCount').textContent = String(charCount);
+  }
+
+  function applyFilters() {
+    const q = searchTerm.trim().toLowerCase();
+    document.querySelectorAll('.char-section').forEach(sec => {
+      const cid = sec.dataset.charId;
+      const grp = sec.dataset.group;
+      const hay = sec.dataset.search || '';
+      const hasPicks = selection[cid] && Object.keys(selection[cid]).length > 0;
+
+      let groupOk = true;
+      if (activeGroup === 'unpicked') groupOk = !hasPicks;
+      else if (activeGroup !== 'all') groupOk = (grp === activeGroup);
+
+      const searchOk = !q || hay.includes(q);
+      sec.classList.toggle('hidden', !(groupOk && searchOk));
+    });
+  }
+
+  function autoSuggestMissing() {
+    let added = 0;
+    for (const ch of CATALOG.characters || []) {
+      if (!ch.sprites || ch.sprites.length === 0) continue;
+      if (selection[ch.id] && Object.keys(selection[ch.id]).length > 0) continue;
+      const picked = {};
+      for (const sp of ch.sprites) {
+        const tag = sp.suggested_tag;
+        if (tag && !picked[tag]) {
+          picked[tag] = sp.filename;
+          added++;
+        }
+      }
+      if (!picked.neutral && ch.sprites[0]) {
+        picked.neutral = ch.sprites[0].filename;
+        added++;
+      }
+      if (Object.keys(picked).length > 0) {
+        selection[ch.id] = picked;
+        refreshCharacterUI(ch.id);
+      }
+    }
+    saveSelection();
+    refreshGlobalStats();
+    applyFilters();
+    showToast(added > 0 ? `Đã gợi ý thêm ${added} nhãn cho nhân vật chưa chọn.` : 'Tất cả nhân vật có ảnh đều đã có nhãn.');
+  }
+
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    searchTerm = e.target.value || '';
+    applyFilters();
+  });
+
+  document.querySelectorAll('#groupStrip .group-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#groupStrip .group-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeGroup = btn.dataset.group || 'all';
+      applyFilters();
+    });
+  });
+
+  document.getElementById('btnToggleChecker').addEventListener('click', (e) => {
+    const isDark = document.body.classList.toggle('dark-checker');
+    e.currentTarget.textContent = isDark ? 'Caro: Tối' : 'Caro: Sáng';
+    e.currentTarget.classList.toggle('active', isDark);
+  });
+
+  document.getElementById('btnToggleGuide').addEventListener('click', (e) => {
+    const hidden = document.body.classList.toggle('hide-guides');
+    e.currentTarget.classList.toggle('active', !hidden);
+  });
+
+  document.getElementById('btnAutoSuggest').addEventListener('click', autoSuggestMissing);
+
+  document.getElementById('btnClearAll').addEventListener('click', () => {
+    if (!confirm('Xóa toàn bộ nhãn đã chọn trên trang này?')) return;
+    selection = {};
+    saveSelection();
+    for (const ch of CATALOG.characters || []) refreshCharacterUI(ch.id);
+    refreshGlobalStats();
+    applyFilters();
+    showToast('Đã xóa toàn bộ lựa chọn.');
+  });
+
+  document.getElementById('btnCopyJson').addEventListener('click', () => {
+    const jsonText = JSON.stringify(buildExportObject(), null, 2);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(jsonText).then(() => {
+        showToast('Đã copy JSON vào clipboard!');
+      }).catch(() => fallbackCopy(jsonText));
+    } else {
+      fallbackCopy(jsonText);
+    }
+  });
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('Đã copy JSON vào clipboard!');
+    } catch (_) {
+      showToast('Không thể copy tự động — hãy dùng nút Xuất file.');
+    }
+    ta.remove();
+  }
+
+  document.getElementById('btnExportJson').addEventListener('click', () => {
+    const jsonText = JSON.stringify(buildExportObject(), null, 2);
+    const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'selected_sprites.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('Đã xuất file selected_sprites.json — lưu vào assets/vn_sprites_catalog/');
+  });
+
+  document.getElementById('btnImportJson').addEventListener('click', () => {
+    document.getElementById('importFileInput').click();
+  });
+
+  document.getElementById('importFileInput').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || '{}'));
+        const chars = parsed.characters && typeof parsed.characters === 'object' ? parsed.characters : parsed;
+        if (chars && typeof chars === 'object') {
+          selection = chars;
+          saveSelection();
+          for (const ch of CATALOG.characters || []) refreshCharacterUI(ch.id);
+          refreshGlobalStats();
+          applyFilters();
+          showToast('Đã nhập file lựa chọn thành công!');
+        }
+      } catch (_) {
+        showToast('File JSON không hợp lệ.');
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+    e.target.value = '';
+  });
+
+  document.getElementById('lightbox').addEventListener('click', () => {
+    document.getElementById('lightbox').classList.remove('open');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+  });
+
+  loadSelection();
+  renderAll();
+})();
+</script>
+</body>
+</html>

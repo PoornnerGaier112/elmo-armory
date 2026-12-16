@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """
-Crawl full Live2D expression + motion catalog, GFL1 portraits, and Safari-ready
+Crawl full Live2D expression catalog, GFL1 portraits, and Safari-ready
 Daily 01 MP3 voices for all 27 Elmo Melee Fact characters (Episodes M1 -> M7).
+
+Source priority:
+- Primary Live2D: https://0x795e69d8.github.io/live2d/
+- Backup Live2D : https://srpg-kr.github.io/live2d/
+- Fallback      : IOP Wiki / local transparent full-body portrait
 
 Outputs (never overwrites assets/vn_sprites/):
 - assets/vn_sprites_catalog/<char_id>/<raw_exp_name>.webp  (820px height, WebP q=85, alpha)
@@ -12,9 +17,9 @@ Outputs (never overwrites assets/vn_sprites/):
 - vn_expressions_picker.html
 
 Examples:
+  python tools/crawl_melee_catalog.py --only vepley --force
   python tools/crawl_melee_catalog.py --skip-existing
-  python tools/crawl_melee_catalog.py --only phaetusa,sweeper --skip-existing
-  python tools/crawl_melee_catalog.py --rebuild-html
+  python tools/crawl_melee_catalog.py --force
 """
 
 import argparse
@@ -35,7 +40,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from PIL import Image
 
 if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_DIR = ROOT / "assets" / "vn_sprites_catalog"
@@ -53,10 +58,10 @@ FACE_TARGET_RATIO = 0.35
 REF_FACE_HEIGHT_PX = 128.0
 WEBP_QUALITY = 85
 
-SRPG_URL = "https://srpg-kr.github.io/live2d/"
-BACKUP_URL = "https://0x795e69d8.github.io/live2d/"
+PRIMARY_URL = "https://0x795e69d8.github.io/live2d/"
+BACKUP_URL = "https://srpg-kr.github.io/live2d/"
 IOP_API_URL = "https://iopwiki.com/api.php"
-HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ElmoCatalog/1.0"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ElmoCatalog/2.0"}
 
 VOICE_BAD_KEYWORDS = (
     "skill",
@@ -88,18 +93,52 @@ VOICE_BAD_KEYWORDS = (
     "soulcontract",
 )
 
-MOTION_SKIP_KEYWORDS = (
-    "idle",
-    "breath",
-    "blink",
-    "none",
-    "default",
-    "select",
-    "loop_base",
+# Forbidden skin / alternate costume tokens for automatic default story outfit lock
+SKIN_EXCLUDE_KEYWORDS = (
+    "skin",
+    "costume",
+    "dress",
+    "swim",
+    "swimsuit",
+    "dorm",
+    "wedding",
+    "alt",
+    "rest",
+    "paradeus",
+    "mask",
+    "suit",
+    "butterfly",
+    "past",
+    "mech",
+    "damaged",
+    "injured",
+    "nyto",
+    "casual",
+    "vacation",
+    "maid",
+    "griffinuniform",
+    "formal",
+    "disguise",
+    "hospital",
+    "courier",
+    "café",
+    "cafe",
+    "gf1",
+    "npc_sp",
+    "_sp",
+    " sp",
+    "ssr_02",
+    "enemy",
+    "boss",
+    "chibi",
 )
+
+# Invalid expression labels (motions / mouth controls / placeholders)
+INVALID_EXPR_RE = re.compile(r"^(_?\d+|off|on|none|null|---+|mouthopen.*|--.*--)$", re.I)
 
 # ==============================================================================
 # ALL 27 MELEE FACT CHARACTERS (15 new GFL2 + 10 M5 expand + 2 GFL1)
+# Locked to Default Story Outfit (NO skins/dresses/dorm/Paradeus/alt models)
 # ==============================================================================
 CHARACTERS: List[Dict[str, Any]] = [
     # --- 15 NEW GFL2 LIVE2D CHARACTERS ---
@@ -113,9 +152,9 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "ELMO SQUAD",
         "color": "#f07c24",
         "episodes": ["M4", "M7"],
-        "srpg_models": ["CHA_Phaetusa_SSR_01", "CHA_Phaetusa_01", "CHA_Phaetusa_NPC_01"],
-        "srpg_keywords": ["phaetusa"],
-        "backup_names": ["Phaetusa SSR", "Phaetusa"],
+        "primary_models": ["Phaetusa SSR", "Phaetusa"],
+        "srpg_models": ["CHA_Phaetusa_SSR_01", "CHA_Phaetusa_01"],
+        "model_keywords": ["phaetusa"],
         "iop_image_prefixes": ["GFL2_Phaetusa_Whole", "Phaetusa_Whole", "GFL2_Phaetusa"],
         "voice_prefixes": [
             "Phaetusa_Daily01_JP",
@@ -136,9 +175,9 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "ELMO SQUAD",
         "color": "#f07c24",
         "episodes": ["M4", "M7"],
-        "srpg_models": ["CHA_Sweeper_NPC_01", "CHA_Sweeper_01", "CHA_Nyxie_NPC_01"],
-        "srpg_keywords": ["sweeper", "nyxie"],
-        "backup_names": ["Sweeper", "Sweeper NPC", "Nyxie"],
+        "primary_models": ["Sweeper"],
+        "srpg_models": ["CHA_Sweeper_NPC_01", "CHA_Sweeper_01"],
+        "model_keywords": ["sweeper", "nyxie"],
         "iop_image_prefixes": ["GFL2_Sweeper", "Sweeper_Whole", "Sweeper_NPC", "Sweeper"],
         "fallback_doll_id": "gfl2_phaetusa",
         "voice_prefixes": [
@@ -161,9 +200,9 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "INTELLIGENCE",
         "color": "#60a5fa",
         "episodes": ["M1", "M7"],
-        "srpg_models": ["CHA_Welrod_SSR_01", "CHA_Welrod_01", "CHA_Welrod_NPC_01"],
-        "srpg_keywords": ["welrod"],
-        "backup_names": ["Welrod SSR", "Welrod"],
+        "primary_models": ["Welrod SSR", "Welrod"],
+        "srpg_models": ["CHA_Welrod_SSR_01", "CHA_Welrod_01"],
+        "model_keywords": ["welrod"],
         "iop_image_prefixes": ["Welrod_Whole", "GFL2_Welrod_whole", "GFL2_Welrod"],
         "voice_prefixes": [
             "Welrod_Daily01_JP",
@@ -185,9 +224,9 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "FROSTFALL SQUAD",
         "color": "#2fa87c",
         "episodes": ["M4", "M7"],
-        "srpg_models": ["CHA_Qiongjiu_SSR_01", "CHA_Qiongjiu_NPC_01", "CHA_Qiongjiu_01"],
-        "srpg_keywords": ["qiongjiu"],
-        "backup_names": ["Qiongjiu SSR", "Qiongjiu"],
+        "primary_models": ["Qiongjiu SSR", "Qiongjiu"],
+        "srpg_models": ["CHA_Qiongjiu_SSR_01", "CHA_Qiongjiu_01"],
+        "model_keywords": ["qiongjiu"],
         "iop_image_prefixes": ["Qiongjiu_Whole", "GFL2_Qiongjiu"],
         "voice_prefixes": [
             "Qiongjiu_Daily01_JP",
@@ -207,9 +246,10 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "DOLL COMMUNITY",
         "color": "#38bdf8",
         "episodes": ["M7"],
-        "srpg_models": ["CHA_Suomi_SSR_01", "CHA_Suomi_Rest_01", "CHA_Suomi_NPC_01"],
-        "srpg_keywords": ["suomi"],
-        "backup_names": ["Suomi SSR", "Suomi"],
+        "primary_models": ["Suomi SSR"],
+        "srpg_models": ["CHA_Suomi_SSR_01"],
+        "model_keywords": ["suomi"],
+        "exclude_keywords": ["rest", "mask"],
         "iop_image_prefixes": ["Suomi_(GFL2)_Whole", "GFL2_Suomi", "Suomi_Whole"],
         "voice_prefixes": [
             "Suomi_Daily01_JP",
@@ -229,10 +269,10 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "16LAB",
         "color": "#c084fc",
         "episodes": ["M4", "M6", "M7"],
-        "srpg_models": ["CHA_Persica_NPC_01", "CHA_Persica_01"],
-        "srpg_keywords": ["persica"],
-        "exclude_keywords": ["persicaria"],
-        "backup_names": ["Persica", "Persica NPC", "Dr. Persica"],
+        "primary_models": ["Persica"],
+        "srpg_models": ["CHA_Persica_NPC_01", "CHA_Persicaria_NPC_01"],
+        "model_keywords": ["persica"],
+        "exclude_keywords": ["persicaria doll", "persicariadoll"],
         "iop_image_prefixes": ["GFL2_Persica", "Persica_Whole", "Persica_GFL2", "Persica.png", "NPC_Persica"],
         "local_image": ROOT / "assets" / "tdolls" / "speaker_persica_full.webp",
         "voice_prefixes": ["Persica_Daily01_JP", "Persica_Daily01", "Persica_Daily", "Persica_Greeting"],
@@ -248,9 +288,10 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "ZUCCHERO CAFÉ",
         "color": "#eab308",
         "episodes": ["M1", "M3", "M4", "M6"],
-        "srpg_models": ["CHA_Springfield_SSR_01", "CHA_Springfield_NPC_01", "CHA_Springfield_01"],
-        "srpg_keywords": ["springfield"],
-        "backup_names": ["Springfield SSR", "Springfield", "Springfield GF1"],
+        "primary_models": ["Springfield SSR"],
+        "srpg_models": ["CHA_Springfield_SSR_01", "CHA_Springfield_NPC_01"],
+        "model_keywords": ["springfield"],
+        "exclude_keywords": ["café", "cafe", "gf1", "sp"],
         "iop_image_prefixes": ["Springfield_(GFL2)_whole", "GFL2_Springfield", "Springfield_Whole"],
         "voice_prefixes": [
             "Springfield_Daily01_JP",
@@ -270,10 +311,10 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "ZUCCHERO CAFÉ",
         "color": "#eab308",
         "episodes": ["M1", "M3", "M6"],
-        "srpg_models": ["CHA_Centaureissi_SSR_01", "CHA_Centaureissi_NPC_01", "CHA_G36_SSR_01"],
-        "srpg_keywords": ["centaureissi", "g36"],
+        "primary_models": ["Centaureissi SSR"],
+        "srpg_models": ["CHA_Centaureissi_SSR_01"],
+        "model_keywords": ["centaureissi"],
         "exclude_keywords": ["g36c"],
-        "backup_names": ["Centaureissi SSR", "Centaureissi"],
         "iop_image_prefixes": ["Centaureissi_Whole", "GFL2_Centaureissi"],
         "voice_prefixes": [
             "Centaureissi_Daily01_JP",
@@ -294,9 +335,9 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "H.I.D.E. 404",
         "color": "#4ea8de",
         "episodes": ["M2", "M4", "M7"],
-        "srpg_models": ["CHA_Clukay_SSR_01", "CHA_Klukai_SSR_01", "CHA_HK416_SSR_01"],
-        "srpg_keywords": ["clukay", "klukai", "hk416"],
-        "backup_names": ["Klukai SSR", "Clukay SSR", "Klukai"],
+        "primary_models": ["Klukai SSR", "Clukay SSR"],
+        "srpg_models": ["CHA_Clukay_SSR_01", "CHA_Klukai_SSR_01"],
+        "model_keywords": ["klukai", "clukay"],
         "iop_image_prefixes": ["Klukai_Whole", "GFL2_Klukai"],
         "voice_prefixes": [
             "Klukai_Daily01_JP",
@@ -316,9 +357,9 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "AR TEAM",
         "color": "#4ea8de",
         "episodes": ["M2", "M4", "M7"],
-        "srpg_models": ["CHA_Asteria_01", "CHA_Asteria_SSR_01", "CHA_AR15_NPC_01", "CHA_STAR15_NPC_01"],
-        "srpg_keywords": ["asteria", "ar15", "star15"],
-        "backup_names": ["Asteria Playable", "Asteria SSR", "Asteria", "ST AR-15"],
+        "primary_models": ["Asteria Playable", "Asteria SSR", "Asteria"],
+        "srpg_models": ["CHA_Asteria_01", "CHA_Asteria_SSR_01"],
+        "model_keywords": ["asteria"],
         "iop_image_prefixes": ["GFL2_Asteria_whole", "Asteria_Whole", "GFL2_Asteria"],
         "voice_prefixes": [
             "Asteria_Daily01_JP",
@@ -339,9 +380,9 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "FROSTFALL SQUAD",
         "color": "#2fa87c",
         "episodes": ["M3", "M4", "M6"],
-        "srpg_models": ["CHA_Cheeta_SR_01", "CHA_Cheeta_SSR_01", "CHA_Cheeta_NPC_01"],
-        "srpg_keywords": ["cheeta"],
-        "backup_names": ["Cheeta SR", "Cheeta SSR", "Cheeta"],
+        "primary_models": ["Cheeta SR"],
+        "srpg_models": ["CHA_Cheeta_SR_01"],
+        "model_keywords": ["cheeta"],
         "iop_image_prefixes": ["Cheeta_Whole", "GFL2_Cheeta"],
         "voice_prefixes": [
             "Cheeta_Daily01_JP",
@@ -361,9 +402,9 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "DOLL COMMUNITY",
         "color": "#38bdf8",
         "episodes": ["M2"],
-        "srpg_models": ["CHA_Papasha_SSR_01", "CHA_Papasha_SR_01", "CHA_Papasha_NPC_01"],
-        "srpg_keywords": ["papasha"],
-        "backup_names": ["Papasha SSR", "Papasha"],
+        "primary_models": ["Papasha SSR"],
+        "srpg_models": ["CHA_Papasha_SSR_01"],
+        "model_keywords": ["papasha"],
         "iop_image_prefixes": ["Papasha_Whole", "GFL2_Papasha"],
         "voice_prefixes": [
             "Papasha_Daily01_JP",
@@ -384,10 +425,10 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "SATELLITE POLICE",
         "color": "#f59e0b",
         "episodes": ["M2"],
-        "srpg_models": ["CHA_Nagant_SR_01", "CHA_Nagant_SSR_01", "CHA_Nagant_NPC_01"],
-        "srpg_keywords": ["nagant"],
+        "primary_models": ["Nagant SR"],
+        "srpg_models": ["CHA_Nagant_SR_01"],
+        "model_keywords": ["nagant"],
         "exclude_keywords": ["mosin"],
-        "backup_names": ["Nagant SR", "Nagant"],
         "iop_image_prefixes": ["Nagant_Whole", "GFL2_Nagant"],
         "voice_prefixes": [
             "Nagant_Daily01_JP",
@@ -407,9 +448,9 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "ELMO SQUAD",
         "color": "#f07c24",
         "episodes": ["M2"],
-        "srpg_models": ["CHA_Peritya_SSR_01", "CHA_Peritya_NPC_01", "CHA_Peritya_01"],
-        "srpg_keywords": ["peritya"],
-        "backup_names": ["Peritya SSR", "Peritya"],
+        "primary_models": ["Peritya SSR"],
+        "srpg_models": ["CHA_Peritya_SSR_01"],
+        "model_keywords": ["peritya"],
         "iop_image_prefixes": ["Peritya_Whole", "GFL2_Peritya"],
         "voice_prefixes": [
             "Peritya_Daily01_JP",
@@ -429,9 +470,11 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "ELMO CORE",
         "color": "#f07c24",
         "episodes": ["M3"],
-        "srpg_models": ["CHA_Vepley_SSR_01", "CHA_Vepley_SR_01", "CHA_Vepley_Rest_01", "CHA_Vepley_NPC_01"],
-        "srpg_keywords": ["vepley"],
-        "backup_names": ["Vepley SSR", "Vepley SR", "Vepley Rest", "Vepley"],
+        # LOCKED to Default Story Outfit (Vepley SR / CHA_Vepley_SR_01) — FORBID Vepley SSR (white-blue dress skin)!
+        "primary_models": ["Vepley SR"],
+        "srpg_models": ["CHA_Vepley_SR_01"],
+        "model_keywords": ["vepley"],
+        "exclude_keywords": ["ssr", "rest", "paradeus", "dress", "skin"],
         "iop_image_prefixes": ["Vepley_Whole", "GFL2_Vepley"],
         "voice_prefixes": [
             "Vepley_Daily01_JP",
@@ -451,9 +494,9 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "ELMO ENGINEERING",
         "color": "#f07c24",
         "episodes": ["M1", "M2", "M3", "M4", "M5", "M6", "M7"],
-        "srpg_models": ["CHA_Mayling_NPC_01", "CHA_Mayling_01"],
-        "srpg_keywords": ["mayling"],
-        "backup_names": ["Mayling"],
+        "primary_models": ["Mayling"],
+        "srpg_models": ["CHA_Mayling_NPC_01"],
+        "model_keywords": ["mayling"],
         "iop_image_prefixes": ["Mayling_Whole", "GFL2_Mayling"],
         "voice_prefixes": ["Mayling_Daily01_JP", "Mayling_Daily01", "Mayling_Daily", "Mayling_Lobby"],
         "local_daily": ROOT / "assets" / "sfx" / "mayling_bonus.mp3",
@@ -468,9 +511,10 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "TASK FORCE DEFY",
         "color": "#d9534f",
         "episodes": ["M5"],
-        "srpg_models": ["CHA_Voymastina_SSR_01", "CHA_AK15_NPC_01"],
-        "srpg_keywords": ["voymastina", "ak15"],
-        "backup_names": ["Voymastina SSR", "Voymastina"],
+        "primary_models": ["Voymastina SSR"],
+        "srpg_models": ["CHA_Voymastina_SSR_01"],
+        "model_keywords": ["voymastina"],
+        "exclude_keywords": ["mech", "ssr_02"],
         "iop_image_prefixes": ["GFL2_Voymastina_whole", "Voymastina_Whole"],
         "voice_prefixes": ["Voymastina_Daily01_JP", "Voymastina_Daily01", "AK-15_DIALOGUE1_JP", "AK15_DIALOGUE1_JP"],
     },
@@ -485,9 +529,9 @@ CHARACTERS: List[Dict[str, Any]] = [
         "color": "#2fa87c",
         "episodes": ["M5"],
         "below_ratio": 1.68,
-        "srpg_models": ["CHA_Bathilda_SSR_01", "CHA_Bathilda_NPC_01", "CHA_Balthilde_SSR_01"],
-        "srpg_keywords": ["bathilda", "balthilde"],
-        "backup_names": ["Bathilde SSR", "Balthilde SSR", "Bathilde"],
+        "primary_models": ["Bathilde SSR", "Bathilde"],
+        "srpg_models": ["CHA_Bathilda_SSR_01", "CHA_Bathilda_NPC_01"],
+        "model_keywords": ["bathilde", "bathilda", "balthilde"],
         "iop_image_prefixes": ["GFL2_Bathilde_whole", "Bathilde_Whole"],
         "voice_prefixes": ["Balthilde_Daily01_JP", "Bathilde_Daily01_JP", "Bathilde_Daily01"],
     },
@@ -501,9 +545,9 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "MONSOON SQUAD",
         "color": "#2fa87c",
         "episodes": ["M5"],
-        "srpg_models": ["CHA_Jiangyu_SSR_01", "CHA_Jiangyu_NPC_01"],
-        "srpg_keywords": ["jiangyu"],
-        "backup_names": ["Jiangyu SSR", "Jiangyu"],
+        "primary_models": ["Jiangyu SSR", "Jiangyu"],
+        "srpg_models": ["CHA_Jiangyu_NPC_01", "CHA_Jiangyu_SSR_01"],
+        "model_keywords": ["jiangyu"],
         "iop_image_prefixes": ["Jiangyu_Whole", "GFL2_Jiangyu"],
         "voice_prefixes": ["Jiangyu_Daily01_JP", "Jiangyu_Daily01", "Type97_DIALOGUE1_JP"],
     },
@@ -519,9 +563,11 @@ CHARACTERS: List[Dict[str, Any]] = [
         "episodes": ["M1", "M2", "M3", "M4", "M5", "M6", "M7"],
         "below_ratio": 1.12,
         "face_ratio": 0.42,
-        "srpg_models": ["CHA_Charolic_SR_01", "CHA_Charolic_SSR_01", "CHA_Krolik_SR_01"],
-        "srpg_keywords": ["charolic", "krolik"],
-        "backup_names": ["Krolik SR", "Krolik SSR", "Charolic SR"],
+        # Default Story Outfit (Krolik SR / CHA_Charolic_SR_01) — forbid SSR skin, Rest, Paradeus, Mask
+        "primary_models": ["Krolik SR"],
+        "srpg_models": ["CHA_Charolic_SR_01"],
+        "model_keywords": ["krolik", "charolic"],
+        "exclude_keywords": ["ssr", "rest", "paradeus", "mask"],
         "iop_image_prefixes": ["Charolic_Whole", "Krolik_Whole"],
         "voice_prefixes": ["Krolik_Daily01_JP", "Charolic_Daily01_JP", "Krolik_Daily01"],
     },
@@ -536,10 +582,11 @@ CHARACTERS: List[Dict[str, Any]] = [
         "color": "#f07c24",
         "episodes": ["M1", "M2", "M3", "M4", "M5", "M6", "M7"],
         "below_ratio": 1.78,
-        "prefer_backup": True,  # srpg-kr Colphne model has broken eye UV
-        "srpg_models": ["CHA_Colphne_SSR_01", "CHA_Colphne_N_01", "CHA_Colphne_SR_01"],
-        "srpg_keywords": ["colphne"],
-        "backup_names": ["Colphne SR", "Colphne N", "Colphne"],
+        # Default Story Outfit (Colphne SR / Colphne N) — forbid SSR/SP/Rest/Paradeus
+        "primary_models": ["Colphne SR", "Colphne N"],
+        "srpg_models": ["CHA_Colphne_SR_01", "CHA_Colphne_N_01"],
+        "model_keywords": ["colphne"],
+        "exclude_keywords": ["ssr", "rest", "paradeus", "sp"],
         "iop_image_prefixes": ["Colphne_Whole", "GFL2_Colphne"],
         "voice_prefixes": ["Colphne_Daily01_JP", "Colphne_Daily01"],
     },
@@ -553,9 +600,10 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "H.I.D.E. 404",
         "color": "#4ea8de",
         "episodes": ["M5"],
-        "srpg_models": ["CHA_Levva_SSR_01", "CHA_Leva_SSR_01", "CHA_UMP45_NPC_01"],
-        "srpg_keywords": ["levva", "leva"],
-        "backup_names": ["Leva SSR", "Leva"],
+        "primary_models": ["Leva SSR"],
+        "srpg_models": ["CHA_Levva_SSR_01", "CHA_Levva_NPC_01"],
+        "model_keywords": ["leva", "levva"],
+        "exclude_keywords": ["suit", "butterfly", "past"],
         "iop_image_prefixes": ["Leva_whole", "GFL2_Leva"],
         "voice_prefixes": ["Leva_Daily01_JP", "Leva_Daily01", "UMP45_DIALOGUE1_JP", "UMP45_HELLO_JP"],
     },
@@ -570,9 +618,10 @@ CHARACTERS: List[Dict[str, Any]] = [
         "color": "#4ea8de",
         "episodes": ["M5"],
         "below_ratio": 2.05,
-        "srpg_models": ["CHA_Soppo_02", "CHA_Sop_NPC_01", "CHA_Soppo_SSR_01"],
-        "srpg_keywords": ["soppo", "sop_npc"],
-        "backup_names": ["Soppo Playable", "Soppo NPC", "Soppo"],
+        "primary_models": ["Soppo Playable", "Soppo NPC"],
+        "srpg_models": ["CHA_Soppo_02", "CHA_Sop_NPC_01"],
+        "model_keywords": ["soppo", "sop_npc"],
+        "exclude_keywords": ["past", "griffinuniform"],
         "iop_image_prefixes": ["Soppo_whole", "GFL2_Soppo"],
         "voice_prefixes": ["Soppo_Daily01_JP", "Soppo_Daily01", "M4_SOPMOD_II_DIALOGUE1_JP", "M4_SOPMOD_II_HELLO_JP"],
     },
@@ -586,9 +635,10 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "TASK FORCE DEFY",
         "color": "#d9534f",
         "episodes": ["M5"],
-        "srpg_models": ["CHA_Koleda_01", "CHA_Koleda_SSR_01", "CHA_AK12_NPC_01"],
-        "srpg_keywords": ["koleda", "ak12"],
-        "backup_names": ["Koleda Playable", "Koleda", "AK-12"],
+        "primary_models": ["Koleda Playable", "AK-12"],
+        "srpg_models": ["CHA_Koleda_01", "CHA_AK12_NPC_01"],
+        "model_keywords": ["koleda", "ak-12", "ak12"],
+        "exclude_keywords": ["gf1", "damaged", "nyto", "sp"],
         "iop_image_prefixes": ["GFL2_Koleda_GFL2_whole", "Koleda_Whole"],
         "voice_prefixes": ["Koleda_Daily01_JP", "Koleda_Daily01", "AK-12_DIALOGUE1_JP", "AK12_DIALOGUE1_JP"],
     },
@@ -602,9 +652,9 @@ CHARACTERS: List[Dict[str, Any]] = [
         "faction_tag": "H.I.D.E. 404 · INCENDIARY",
         "color": "#4ea8de",
         "episodes": ["M5"],
-        "srpg_models": ["CHA_Vector_SSR_01", "CHA_Vector_NPC_01"],
-        "srpg_keywords": ["vector"],
-        "backup_names": ["Vector SSR", "Vector"],
+        "primary_models": ["Vector SSR"],
+        "srpg_models": ["CHA_Vector_SSR_01"],
+        "model_keywords": ["vector"],
         "iop_image_prefixes": ["Vector_Whole", "GFL2_Vector"],
         "voice_prefixes": ["Vector_Daily01_JP", "Vector_Daily01", "Vector_DIALOGUE1_JP", "Vector_HELLO_JP"],
     },
@@ -664,7 +714,7 @@ CHAR_BY_ID: Dict[str, Dict[str, Any]] = {c["id"]: c for c in CHARACTERS}
 # HELPERS: NAMING, TAG SUGGESTION, IOP WIKI API, PAYLOAD LOADER
 # ==============================================================================
 def sanitize_filename_stem(raw_name: str) -> str:
-    """Clean a raw Live2D expression/motion name into a safe filename stem."""
+    """Clean a raw Live2D expression name into a safe filename stem."""
     s = (raw_name or "").strip()
     for suffix in (".exp3.exp3.json", ".exp3.json", ".motion3.json", ".exp3", ".motion3", ".json"):
         if s.lower().endswith(suffix):
@@ -674,10 +724,21 @@ def sanitize_filename_stem(raw_name: str) -> str:
     return s or "Default"
 
 
-def suggest_tag(raw_name: str, kind: str = "expression") -> Optional[str]:
+def is_valid_expression_label(label: str) -> bool:
+    """Filter out bogus motion numbers (_0.._4), mouth toggles, and select placeholders."""
+    lbl = (label or "").strip()
+    if not lbl:
+        return False
+    low = lbl.lower()
+    if low in ("select...", "select expression", "select motion", "base pose", "default pose"):
+        return False
+    if INVALID_EXPR_RE.match(lbl):
+        return False
+    return True
+
+
+def suggest_tag(raw_name: str) -> Optional[str]:
     """Return a best-guess VN expression tag from the raw expression name."""
-    if kind == "motion":
-        return None
     low = (raw_name or "").lower()
     for suffix in (".exp3.exp3.json", ".exp3.json", ".exp3", ".json"):
         if low.endswith(suffix):
@@ -705,7 +766,7 @@ def suggest_tag(raw_name: str, kind: str = "expression") -> Optional[str]:
 
 
 def sort_expressions_neutral_first(expr_items: List[Dict[str, str]]) -> List[Dict[str, str]]:
-    """Put the cleanest Idle/Normal/Base pose expression first so crop framing locks on neutral."""
+    """Put the cleanest Idle/Normal/Base expression first so crop framing locks on neutral."""
     def score(item: Dict[str, str]) -> Tuple[int, int, str]:
         label = (item.get("label") or item.get("value") or "").lower()
         if "idle_01" in label or label in ("idle", "base pose", "normal"):
@@ -781,7 +842,6 @@ def iop_search_image_by_prefixes(prefixes: List[str]) -> Tuple[Optional[str], Op
         try:
             data = iop_api_query({"action": "query", "list": "allimages", "aiprefix": pref, "ailimit": 15})
             items = data.get("query", {}).get("allimages", [])
-            # Prefer full/whole PNGs, avoid icons/chibi/skill thumbnails
             ranked: List[Tuple[int, str, str]] = []
             for item in items:
                 name = item.get("name", "")
@@ -809,7 +869,7 @@ def download_image_url(url: str) -> Image.Image:
 
 
 # ==============================================================================
-# IMAGE PROCESSING: WAIST-UP 820px CROP + HEAD-SHOULDER METRICS (PROVEN M5)
+# IMAGE PROCESSING: WAIST-UP 820px CROP + FACE PIXEL DIFF VERIFICATION
 # ==============================================================================
 def detect_face_center_y(im: Image.Image, is_full_body: bool = False) -> Tuple[float, float]:
     """Estimate vertical face center and head height using upper-center anime skin density."""
@@ -890,7 +950,6 @@ def measure_head_shoulder_metrics(canvas: Image.Image, face_y_px: float, face_h_
             spans.append(xs[-1] - xs[0] + 1)
     shoulder_w = (sum(spans) / len(spans)) if spans else (w * 0.5)
 
-    # Account for tall ears/hats pushing face_y lower than 35% (like Krolik)
     face_pct = (face_y_px / max(1.0, float(h))) * 100.0
     raw_scale = REF_FACE_HEIGHT_PX / max(72.0, face_h_px)
     if face_pct > 38.5:
@@ -981,7 +1040,6 @@ def postprocess_waist_up(
 
     scale = avail_below / src_below
 
-    # Preserve tall ears/hats (like Krolik) with at least 10px headroom at top
     max_above_px = target_face_y - 10.0
     if src_above * scale > max_above_px:
         scale_fit_top = max_above_px / src_above
@@ -1026,14 +1084,76 @@ def postprocess_waist_up(
     return canvas, params
 
 
-def image_visual_diff(im_a: Image.Image, im_b: Image.Image) -> float:
-    """Compute mean absolute RGBA difference (0..255) on 64x64 thumbnails to detect distinct poses."""
-    a_small = im_a.convert("RGBA").resize((64, 64), Image.Resampling.BILINEAR)
-    b_small = im_b.convert("RGBA").resize((64, 64), Image.Resampling.BILINEAR)
-    pa = a_small.tobytes()
-    pb = b_small.tobytes()
-    diff = sum(abs(x - y) for x, y in zip(pa, pb))
-    return diff / max(1, len(pa))
+def extract_face_crop_bytes(im: Image.Image) -> bytes:
+    """Extract normalized 96x96 RGBA face-region patch (y=18%..52%, x=25%..75%) for expression diff checks."""
+    w, h = im.size
+    box = (int(w * 0.25), int(h * 0.18), max(int(w * 0.25) + 1, int(w * 0.75)), max(int(h * 0.18) + 1, int(h * 0.52)))
+    patch = im.convert("RGBA").crop(box).resize((96, 96), Image.Resampling.BILINEAR)
+    return patch.tobytes()
+
+
+def compare_face_bytes(pa: bytes, pb: bytes) -> Tuple[float, float]:
+    """Return (mean_abs_channel_diff_0_255, changed_pixel_ratio_0_1) between two face patches."""
+    n_bytes = min(len(pa), len(pb))
+    if n_bytes == 0:
+        return 0.0, 0.0
+    total_diff = 0
+    changed_px = 0
+    n_px = n_bytes // 4
+    for i in range(0, n_px * 4, 4):
+        dr = abs(pa[i] - pb[i])
+        dg = abs(pa[i + 1] - pb[i + 1])
+        db = abs(pa[i + 2] - pb[i + 2])
+        da = abs(pa[i + 3] - pb[i + 3])
+        total_diff += dr + dg + db + da
+        if max(dr, dg, db, da) > 8:
+            changed_px += 1
+    mean_diff = total_diff / float(n_px * 4)
+    changed_ratio = changed_px / float(max(1, n_px))
+    return mean_diff, changed_ratio
+
+
+def verify_expression_diversity(images: List[Tuple[str, Image.Image]]) -> Dict[str, Any]:
+    """
+    Verify that captured expressions actually change facial pixels (not identical neutral clones).
+    Returns dict with `all_identical`, `distinct_from_base`, `max_face_diff`, `avg_face_diff`, `max_changed_pct`.
+    """
+    if len(images) <= 1:
+        return {
+            "total": len(images),
+            "all_identical": False,
+            "distinct_from_base": len(images),
+            "max_face_diff": 0.0,
+            "avg_face_diff": 0.0,
+            "max_changed_pct": 0.0,
+        }
+
+    patches = [(name, extract_face_crop_bytes(img)) for name, img in images]
+    base_bytes = patches[0][1]
+
+    diffs: List[float] = []
+    changed_ratios: List[float] = []
+    distinct_cnt = 1  # base counts as 1
+    for _, pbytes in patches[1:]:
+        md, cr = compare_face_bytes(base_bytes, pbytes)
+        diffs.append(md)
+        changed_ratios.append(cr)
+        if md >= 0.15 or cr >= 0.002:
+            distinct_cnt += 1
+
+    max_diff = max(diffs) if diffs else 0.0
+    avg_diff = (sum(diffs) / len(diffs)) if diffs else 0.0
+    max_changed_pct = (max(changed_ratios) * 100.0) if changed_ratios else 0.0
+    all_identical = max_diff < 0.15 and max_changed_pct < 0.2
+
+    return {
+        "total": len(images),
+        "all_identical": all_identical,
+        "distinct_from_base": distinct_cnt,
+        "max_face_diff": round(max_diff, 3),
+        "avg_face_diff": round(avg_diff, 3),
+        "max_changed_pct": round(max_changed_pct, 2),
+    }
 
 
 # ==============================================================================
@@ -1111,7 +1231,11 @@ def find_iop_daily_audio(prefixes: List[str]) -> Tuple[Optional[str], Optional[s
     return None, None
 
 
-def sync_all_voices(selected_chars: List[Dict[str, Any]], skip_existing: bool = True) -> Dict[str, Dict[str, Any]]:
+def sync_all_voices(
+    selected_chars: List[Dict[str, Any]],
+    skip_existing: bool = True,
+    force_voices: bool = False,
+) -> Dict[str, Dict[str, Any]]:
     """
     Ensure every selected character has assets/voices/vn/<char_id>_daily01.mp3 (96kbps).
     Also converts existing M5 .ogg files to .mp3 so iPhone Safari plays all voices reliably.
@@ -1130,10 +1254,9 @@ def sync_all_voices(selected_chars: List[Dict[str, Any]], skip_existing: bool = 
         except Exception:
             results = {}
 
-    # First: convert any legacy M5 *_daily01.ogg already present in assets/voices/vn/ to .mp3
     for ogg_file in sorted(VOICE_DIR.glob("*_daily01.ogg")):
         mp3_file = ogg_file.with_suffix(".mp3")
-        if mp3_file.exists() and mp3_file.stat().st_size > 1024 and skip_existing:
+        if mp3_file.exists() and mp3_file.stat().st_size > 1024 and not force_voices:
             continue
         if convert_to_mp3(ogg_file, mp3_file, ffmpeg_exe):
             cid_legacy = ogg_file.stem.replace("_daily01", "")
@@ -1147,7 +1270,7 @@ def sync_all_voices(selected_chars: List[Dict[str, Any]], skip_existing: bool = 
         dst_mp3 = VOICE_DIR / f"{cid}_daily01.mp3"
         legacy_ogg = VOICE_DIR / f"{cid}_daily01.ogg"
 
-        if dst_mp3.exists() and dst_mp3.stat().st_size > 1024 and skip_existing:
+        if dst_mp3.exists() and dst_mp3.stat().st_size > 1024 and not force_voices and (skip_existing or True):
             rel = dst_mp3.relative_to(ROOT).as_posix()
             results.setdefault(
                 cid,
@@ -1196,7 +1319,6 @@ def sync_all_voices(selected_chars: List[Dict[str, Any]], skip_existing: bool = 
                 print(f"[VOICE LOCAL]   {cid:14s} -> {rel} ({kb} KB, {src.name})")
                 continue
 
-        # Fallback record if only legacy ogg exists and ffmpeg failed
         if legacy_ogg.exists():
             rel = legacy_ogg.relative_to(ROOT).as_posix()
             results[cid] = {"file": rel, "source": "legacy_ogg", "size_kb": round(legacy_ogg.stat().st_size / 1024.0, 1)}
@@ -1210,7 +1332,7 @@ def sync_all_voices(selected_chars: List[Dict[str, Any]], skip_existing: bool = 
 
 
 # ==============================================================================
-# PLAYWRIGHT LIVE2D CRAWLER (ALL EXPRESSIONS + DISTINCT MOTIONS)
+# PLAYWRIGHT LIVE2D CRAWLER (0x795e69d8 PRIMARY -> srpg-kr BACKUP, EXPRESSIONS ONLY)
 # ==============================================================================
 WEBGL_INIT_SCRIPT = """
 localStorage.setItem('bgcolor', '#00000000');
@@ -1245,8 +1367,28 @@ def launch_browser(p):
     raise RuntimeError("Could not launch Edge, Chrome, or Playwright Chromium!")
 
 
+def wait_raf_frames(page, frames: int = 4) -> None:
+    """Wait N browser requestAnimationFrame cycles (with safety timeout so background tabs never hang)."""
+    page.evaluate(
+        """(n) => new Promise(resolve => {
+            let done = false;
+            const finish = () => { if (!done) { done = true; resolve(); } };
+            const guard = setTimeout(finish, Math.max(250, n * 80));
+            let count = 0;
+            function step() {
+                count++;
+                if (count >= n) { clearTimeout(guard); finish(); }
+                else requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        })""",
+        frames,
+    )
+
+
 def capture_canvas_png(page) -> Image.Image:
     """Capture current transparent WebGL canvas as a PIL RGBA Image."""
+    wait_raf_frames(page, 3)
     data_url = page.evaluate(
         """() => {
             const c = document.querySelector('canvas.l2d-canvas') || document.querySelector('canvas');
@@ -1260,7 +1402,7 @@ def capture_canvas_png(page) -> Image.Image:
 
 
 def disable_eye_blink(page) -> None:
-    """Turn off Eye Blink checkbox on Live2D viewer pages so eyes are never caught mid-blink."""
+    """Turn off Eye Blink checkbox so portraits are never caught mid-blink."""
     page.evaluate(
         """() => {
             const headings = Array.from(document.querySelectorAll('h2, h3, h4, label, span'));
@@ -1284,139 +1426,244 @@ def disable_eye_blink(page) -> None:
     )
 
 
-def inspect_viewer_controls(page, is_backup: bool = False) -> Dict[str, Any]:
-    """
-    Discover Expression <select> and Motion <select>/buttons dynamically on either
-    srpg-kr.github.io/live2d/ or 0x795e69d8.github.io/live2d/.
-    """
+def list_0x_all_models(page) -> List[str]:
+    """Return all character model button labels on 0x795e69d8.github.io/live2d/."""
     return page.evaluate(
-        """(isBackup) => {
-            const getContextLabel = (el) => {
-                const parts = [];
-                if (el.id) parts.push(el.id);
-                if (el.name) parts.push(el.name);
-                if (el.getAttribute('aria-label')) parts.push(el.getAttribute('aria-label'));
-                let prev = el.previousElementSibling;
-                let hops = 0;
-                while (prev && hops < 3) {
-                    const t = (prev.textContent || '').trim();
-                    if (t && t.length < 60) parts.push(t);
-                    prev = prev.previousElementSibling;
-                    hops++;
-                }
-                if (el.parentElement) {
-                    const h = el.parentElement.querySelector('h2, h3, h4, label');
-                    if (h) parts.push((h.textContent || '').trim());
-                }
-                return parts.join(' ').toLowerCase();
-            };
-
-            const selects = Array.from(document.querySelectorAll('select')).map((s, idx) => {
-                const label = getContextLabel(s);
-                const opts = Array.from(s.options).map(o => ({
-                    value: o.value,
-                    label: (o.text || o.value || '').trim(),
-                }));
-                return { idx, label, opts };
-            });
-
-            let bgIdx = -1;
-            let expIdx = -1;
-            let motIdx = -1;
-
-            for (const s of selects) {
-                const optJoined = s.opts.map(o => (o.label + ' ' + o.value).toLowerCase()).join(' ');
-                if (s.label.includes('background') || s.label.includes('bg') || optJoined.includes('no background')) {
-                    if (bgIdx < 0) bgIdx = s.idx;
-                }
-            }
-            if (isBackup && bgIdx < 0 && selects.length >= 2) {
-                bgIdx = 0;
-            }
-
-            // Locate Expression select
-            for (const s of selects) {
-                if (s.idx === bgIdx) continue;
-                const optJoined = s.opts.map(o => o.label + ' ' + o.value).join(' ');
-                if (
-                    s.label.includes('expression') ||
-                    optJoined.includes('EMO_') ||
-                    optJoined.includes('.exp3') ||
-                    optJoined.includes('Base pose')
-                ) {
-                    expIdx = s.idx;
-                    break;
-                }
-            }
-            if (expIdx < 0) {
-                const cand = selects.find(s => s.idx !== bgIdx && s.opts.length > 1);
-                if (cand) expIdx = cand.idx;
-            }
-
-            // Locate Motion select (different from bg and expression)
-            for (const s of selects) {
-                if (s.idx === bgIdx || s.idx === expIdx) continue;
-                const optJoined = s.opts.map(o => (o.label + ' ' + o.value).toLowerCase()).join(' ');
-                if (
-                    s.label.includes('motion') ||
-                    s.label.includes('animation') ||
-                    s.label.includes('pose') ||
-                    optJoined.includes('.motion3') ||
-                    optJoined.includes('tap') ||
-                    optJoined.includes('act_') ||
-                    optJoined.includes('idle')
-                ) {
-                    motIdx = s.idx;
-                    break;
-                }
-            }
-
-            // Also check for Motion buttons under a Motion heading if no motion <select>
-            const motionButtons = [];
-            if (motIdx < 0) {
-                const headings = Array.from(document.querySelectorAll('h2, h3, h4'));
-                for (const h of headings) {
-                    const ht = (h.textContent || '').trim().toLowerCase();
-                    if (ht.includes('motion') || ht.includes('animation') || ht.includes('pose')) {
-                        const container = h.nextElementSibling || h.parentElement;
-                        if (container) {
-                            container.querySelectorAll('button').forEach((b, bi) => {
-                                const bt = (b.textContent || b.title || '').trim();
-                                if (bt && !bt.toLowerCase().includes('reset')) {
-                                    motionButtons.push({ idx: bi, label: bt, heading: ht });
-                                }
-                            });
-                        }
-                        break;
-                    }
-                }
-            }
-
-            const filterRealOpts = (arr) => arr.filter(o => {
-                const l = (o.label || '').toLowerCase();
-                const v = (o.value || '').trim();
-                if (!v && !l) return false;
-                if (l === 'select...' || l === 'none' || l === '---' || l === 'select expression' || l === 'select motion') {
-                    return false;
-                }
-                return v !== '' || l === 'base pose';
-            });
-
-            return {
-                bgIdx,
-                expIdx,
-                motIdx,
-                expressions: expIdx >= 0 ? filterRealOpts(selects[expIdx].opts) : [],
-                motions: motIdx >= 0 ? filterRealOpts(selects[motIdx].opts) : [],
-                motionButtons,
-            };
-        }""",
-        is_backup,
+        """() => {
+            const ignore = new Set(['Capture Screenshot', 'Buy Bingle a coffee', 'Change Color']);
+            return Array.from(document.querySelectorAll('button'))
+                .map(b => (b.textContent || '').trim())
+                .filter(t => t && !ignore.has(t) && !/\\(\\d+\\)$/.test(t));
+        }"""
     )
 
 
+def list_srpg_all_models(page) -> List[str]:
+    """Expand groups and return all model IDs (title attr) on srpg-kr.github.io/live2d/."""
+    page.evaluate(
+        """() => {
+            document.querySelectorAll('.l2d-group-toggle').forEach(btn => {
+                if (btn.getAttribute('aria-expanded') === 'false') btn.click();
+            });
+        }"""
+    )
+    page.wait_for_timeout(300)
+    return page.evaluate(
+        """() => Array.from(document.querySelectorAll('button.l2d-model-option'))
+            .map(b => (b.getAttribute('title') || '').trim())
+            .filter(Boolean)"""
+    )
+
+
+def filter_discovered_models(all_names: List[str], char_cfg: Dict[str, Any]) -> List[str]:
+    """Return all model names belonging to this character on a site (for manifest audit)."""
+    kws = [k.lower() for k in char_cfg.get("model_keywords", [char_cfg["id"]])]
+    # Only apply identity exclusions (e.g. mosin for nagant, persicaria doll for persica) when auditing
+    id_excludes = []
+    if char_cfg["id"] == "nagant":
+        id_excludes = ["mosin"]
+    elif char_cfg["id"] == "centaureissi":
+        id_excludes = ["g36c"]
+    elif char_cfg["id"] == "persica":
+        id_excludes = ["persicaria doll", "persicariadoll"]
+
+    found = []
+    for name in all_names:
+        low = name.lower()
+        if any(k in low for k in kws) and not any(ex in low for ex in id_excludes):
+            found.append(name)
+    return sorted(set(found))
+
+
+def select_0x_model(page, char_cfg: Dict[str, Any]) -> Optional[str]:
+    """Select the default story outfit model on 0x795e69d8.github.io/live2d/ (forbids skins)."""
+    # Tier 1: exact match against curated default story outfit list
+    for bname in char_cfg.get("primary_models", []):
+        found = page.evaluate(
+            """(target) => {
+                const btns = Array.from(document.querySelectorAll('button'));
+                const btn = btns.find(b => (b.textContent || '').trim() === target);
+                if (btn) { btn.click(); return true; }
+                return false;
+            }""",
+            bname,
+        )
+        if found:
+            return bname
+
+    # Tier 2: guarded keyword fallback strictly excluding skins/costumes/alts
+    keywords = [k.lower() for k in char_cfg.get("model_keywords", [])]
+    excludes = list(SKIN_EXCLUDE_KEYWORDS) + [k.lower() for k in char_cfg.get("exclude_keywords", [])]
+    if not keywords:
+        return None
+
+    return page.evaluate(
+        """({keywords, excludes}) => {
+            const btns = Array.from(document.querySelectorAll('button'));
+            const cands = [];
+            for (const b of btns) {
+                const txt = (b.textContent || '').trim();
+                const low = txt.toLowerCase();
+                if (!txt || txt.length > 45 || /\\(\\d+\\)$/.test(txt)) continue;
+                if (!keywords.some(k => low.includes(k))) continue;
+                if (excludes.some(ex => low.includes(ex))) continue;
+                let prio = 5;
+                if (low.endsWith(' sr') || low.includes(' sr ')) prio = 0;
+                else if (low.endsWith(' playable')) prio = 1;
+                else if (low.endsWith(' ssr')) prio = 2;
+                else if (low.endsWith(' n')) prio = 3;
+                else if (!low.includes(' ')) prio = 1;
+                cands.push({ prio, len: txt.length, txt, btn: b });
+            }
+            if (!cands.length) return null;
+            cands.sort((a, b) => a.prio - b.prio || a.len - b.len);
+            cands[0].btn.click();
+            return cands[0].txt;
+        }""",
+        {"keywords": keywords, "excludes": excludes},
+    )
+
+
+def select_srpg_model(page, char_cfg: Dict[str, Any]) -> Optional[str]:
+    """Select the default story outfit model on srpg-kr.github.io/live2d/ (forbids skins)."""
+    page.evaluate(
+        """() => {
+            document.querySelectorAll('.l2d-group-toggle').forEach(btn => {
+                if (btn.getAttribute('aria-expanded') === 'false') btn.click();
+            });
+        }"""
+    )
+    page.wait_for_timeout(250)
+
+    # Tier 1: exact title match from curated default list
+    for mid in char_cfg.get("srpg_models", []):
+        found = page.evaluate(
+            """(modelId) => {
+                const btn = document.querySelector(`button.l2d-model-option[title="${modelId}"]`);
+                if (btn) { btn.click(); return true; }
+                return false;
+            }""",
+            mid,
+        )
+        if found:
+            return mid
+
+    # Tier 2: guarded keyword fallback strictly excluding skins/costumes/alts
+    keywords = [k.lower() for k in char_cfg.get("model_keywords", [])]
+    excludes = list(SKIN_EXCLUDE_KEYWORDS) + [k.lower() for k in char_cfg.get("exclude_keywords", [])]
+    if not keywords:
+        return None
+
+    return page.evaluate(
+        """({keywords, excludes}) => {
+            const btns = Array.from(document.querySelectorAll('button.l2d-model-option'));
+            const cands = [];
+            for (const b of btns) {
+                const title = (b.getAttribute('title') || '').trim();
+                const low = title.toLowerCase();
+                if (!title) continue;
+                if (!keywords.some(k => low.includes(k))) continue;
+                if (excludes.some(ex => low.includes(ex))) continue;
+                let prio = 5;
+                if (low.includes('_sr_01')) prio = 0;
+                else if (low.includes('_ssr_01')) prio = 1;
+                else if (low.endsWith('_01') || low.endsWith('_02')) prio = 2;
+                else if (low.includes('_npc_01')) prio = 3;
+                cands.push({ prio, len: title.length, title, btn: b });
+            }
+            if (!cands.length) return null;
+            cands.sort((a, b) => a.prio - b.prio || a.len - b.len);
+            cands[0].btn.click();
+            return cands[0].title;
+        }""",
+        {"keywords": keywords, "excludes": excludes},
+    )
+
+
+def inspect_0x_expressions(page) -> Dict[str, Any]:
+    """
+    Read the Expressions <select> on 0x795e69d8.github.io/live2d/.
+    On 0x795e69d8: selects[0] is background, expression select has 'Base pose' / 'EMO_' / 'CHA_' / 'Idle' options,
+    option.value is the numeric index string, and option.text is the real expression name.
+    """
+    raw = page.evaluate(
+        """() => {
+            const sels = Array.from(document.querySelectorAll('select'));
+            let expIdx = -1;
+            let opts = [];
+            sels.forEach((s, i) => {
+                if (i === 0) return; // selects[0] is always Background on 0x795e69d8
+                const arr = Array.from(s.options).map(o => ({
+                    value: o.value,
+                    label: (o.text || '').trim(),
+                }));
+                const joined = arr.map(o => o.label).join(' ');
+                if (
+                    arr.some(o => o.label.includes('Base pose') || o.label.includes('EMO_') || o.label.includes('CHA_')) ||
+                    (expIdx < 0 && arr.length > 2 && !joined.includes('Mouthopen'))
+                ) {
+                    if (expIdx < 0 || joined.includes('EMO_') || joined.includes('Base pose')) {
+                        expIdx = i;
+                        opts = arr;
+                    }
+                }
+            });
+            return { bgIdx: sels.length > 0 ? 0 : -1, expIdx, opts };
+        }"""
+    )
+    filtered = [
+        o for o in (raw.get("opts") or [])
+        if str(o.get("value", "")).strip() != "" and is_valid_expression_label(o.get("label", ""))
+    ]
+    return {"bgIdx": raw.get("bgIdx", 0), "expIdx": raw.get("expIdx", -1), "expressions": filtered}
+
+
+def inspect_srpg_expressions(page) -> Dict[str, Any]:
+    """
+    Read ONLY the Expressions <select> on srpg-kr.github.io/live2d/ (matches proven fetch_vn_sprites_m5.py).
+    NEVER touches the Group: or Motion: (_0.._4) selects!
+    """
+    raw = page.evaluate(
+        """() => {
+            const sels = Array.from(document.querySelectorAll('select'));
+            let expIdx = -1;
+            let opts = [];
+            for (let i = 0; i < sels.length; i++) {
+                const s = sels[i];
+                const prevTxt = (s.previousElementSibling ? s.previousElementSibling.textContent : '').trim().toLowerCase();
+                const arr = Array.from(s.options).map(o => ({
+                    value: o.value,
+                    label: (o.text || o.value || '').trim(),
+                }));
+                const firstLabel = (arr[0] ? arr[0].label : '').toLowerCase();
+                // Reject Motion / Group selects explicitly
+                if (prevTxt.includes('motion') || prevTxt.includes('group') || firstLabel.includes('motion')) {
+                    continue;
+                }
+                const hasExpMarkers = arr.some(o =>
+                    o.value.includes('EMO_') ||
+                    o.value.includes('.exp3') ||
+                    o.value.includes('CHA_') ||
+                    o.label.includes('EMO_')
+                );
+                if (prevTxt.includes('expression') || firstLabel.includes('expression') || hasExpMarkers) {
+                    expIdx = i;
+                    opts = arr;
+                    break;
+                }
+            }
+            return { expIdx, opts };
+        }"""
+    )
+    filtered = [
+        o for o in (raw.get("opts") or [])
+        if str(o.get("value", "")).strip() != "" and is_valid_expression_label(o.get("label", ""))
+    ]
+    return {"bgIdx": -1, "expIdx": raw.get("expIdx", -1), "expressions": filtered}
+
+
 def select_option_by_index(page, sel_idx: int, value: str) -> bool:
-    """Select an option on the N-th <select> element cleanly (with React/Vue event dispatch fallback)."""
+    """Select an option on the N-th <select> element cleanly (with native setter + change event fallback)."""
     try:
         page.locator("select").nth(sel_idx).select_option(value=value, timeout=5000)
         return True
@@ -1438,143 +1685,13 @@ def select_option_by_index(page, sel_idx: int, value: str) -> bool:
         )
 
 
-def pick_distinct_motions(motion_items: List[Dict[str, str]], max_motions: int = 3) -> List[Dict[str, str]]:
-    """Select up to `max_motions` non-Idle, varied motion/pose candidates."""
-    if max_motions <= 0 or not motion_items:
-        return []
-    candidates: List[Dict[str, str]] = []
-    seen_roots = set()
-    for item in motion_items:
-        lbl = (item.get("label") or item.get("value") or "").strip()
-        low = lbl.lower()
-        if not lbl or any(skip in low for skip in MOTION_SKIP_KEYWORDS):
-            continue
-        # Group numbered variants like TapBody_01 / TapBody_02 so we favor distinct pose categories first
-        root = re.sub(r"[\s_\-]?\d+(\.motion3\.json)?$", "", low)
-        if root in seen_roots:
-            continue
-        seen_roots.add(root)
-        candidates.append(item)
-        if len(candidates) >= max_motions:
-            break
-    return candidates
-
-
-def select_srpg_model(page, char_cfg: Dict[str, Any]) -> Optional[str]:
-    """Expand groups and click the matching Live2D model button on srpg-kr.github.io/live2d/."""
-    page.evaluate(
-        """() => {
-            document.querySelectorAll('.l2d-group-toggle').forEach(btn => {
-                if (btn.getAttribute('aria-expanded') === 'false') btn.click();
-            });
-        }"""
-    )
-    page.wait_for_timeout(250)
-
-    # Tier 1: exact title match from curated list
-    for mid in char_cfg.get("srpg_models", []):
-        found = page.evaluate(
-            """(modelId) => {
-                const btn = document.querySelector(`button.l2d-model-option[title="${modelId}"]`);
-                if (btn) { btn.click(); return true; }
-                return false;
-            }""",
-            mid,
-        )
-        if found:
-            return mid
-
-    # Tier 2: guarded keyword fallback (with explicit exclusions)
-    keywords = [k.lower() for k in char_cfg.get("srpg_keywords", [])]
-    excludes = [k.lower() for k in char_cfg.get("exclude_keywords", [])] + ["enemy", "boss", "chibi"]
-    if not keywords:
-        return None
-
-    matched = page.evaluate(
-        """({keywords, excludes}) => {
-            const btns = Array.from(document.querySelectorAll('button.l2d-model-option'));
-            const cands = [];
-            for (const b of btns) {
-                const title = (b.getAttribute('title') || '').trim();
-                const text = (b.textContent || '').trim();
-                const low = (title + ' ' + text).toLowerCase();
-                if (!keywords.some(k => low.includes(k))) continue;
-                if (excludes.some(ex => low.includes(ex))) continue;
-                let prio = 5;
-                if (low.includes('_ssr_01')) prio = 0;
-                else if (low.includes('_sr_01')) prio = 1;
-                else if (low.endsWith('_01') || low.includes('_01 ')) prio = 2;
-                else if (low.includes('_02')) prio = 3;
-                else if (low.includes('_npc_01')) prio = 4;
-                if (low.includes('skin') || low.includes('swim') || low.includes('costume')) prio += 10;
-                cands.push({ prio, len: title.length, title, btn: b });
-            }
-            if (!cands.length) return null;
-            cands.sort((a, b) => a.prio - b.prio || a.len - b.len);
-            cands[0].btn.click();
-            return cands[0].title || (cands[0].btn.textContent || '').trim();
-        }""",
-        {"keywords": keywords, "excludes": excludes},
-    )
-    return matched
-
-
-def select_backup_model(page, char_cfg: Dict[str, Any]) -> Optional[str]:
-    """Click the matching Live2D model button on 0x795e69d8.github.io/live2d/."""
-    # Tier 1: exact text match
-    for bname in char_cfg.get("backup_names", []):
-        found = page.evaluate(
-            """(target) => {
-                const btns = Array.from(document.querySelectorAll('button'));
-                const btn = btns.find(b => (b.textContent || '').trim() === target);
-                if (btn) { btn.click(); return true; }
-                return false;
-            }""",
-            bname,
-        )
-        if found:
-            return bname
-
-    # Tier 2: guarded keyword fallback
-    keywords = [k.lower() for k in char_cfg.get("srpg_keywords", [])]
-    excludes = [k.lower() for k in char_cfg.get("exclude_keywords", [])] + ["enemy", "boss", "chibi"]
-    if not keywords:
-        return None
-
-    return page.evaluate(
-        """({keywords, excludes}) => {
-            const btns = Array.from(document.querySelectorAll('button'));
-            const cands = [];
-            for (const b of btns) {
-                const txt = (b.textContent || '').trim();
-                const low = txt.toLowerCase();
-                if (!txt || txt.length > 45) continue;
-                if (!keywords.some(k => low.includes(k))) continue;
-                if (excludes.some(ex => low.includes(ex))) continue;
-                let prio = 4;
-                if (low.includes('ssr')) prio = 0;
-                else if (low.includes('sr')) prio = 1;
-                else if (low.includes('playable')) prio = 2;
-                else if (low.includes('npc')) prio = 3;
-                if (low.includes('skin') || low.includes('swim')) prio += 10;
-                cands.push({ prio, len: txt.length, txt, btn: b });
-            }
-            if (!cands.length) return null;
-            cands.sort((a, b) => a.prio - b.prio || a.len - b.len);
-            cands[0].btn.click();
-            return cands[0].txt;
-        }""",
-        {"keywords": keywords, "excludes": excludes},
-    )
-
-
-def wait_for_model_ready(page, prev_expr_sig: str, is_backup: bool) -> Dict[str, Any]:
-    """Wait until the new model's expression menu updates and the WebGL canvas is ready."""
-    page.wait_for_timeout(1800)
-    controls: Dict[str, Any] = {}
-    for _ in range(24):
-        controls = inspect_viewer_controls(page, is_backup=is_backup)
-        exprs = controls.get("expressions") or []
+def wait_for_model_ready(page, prev_expr_sig: str, is_0x: bool) -> Dict[str, Any]:
+    """Wait until the new model's real expression menu updates and WebGL canvas is rendered."""
+    page.wait_for_timeout(2000)
+    info: Dict[str, Any] = {}
+    for _ in range(28):
+        info = inspect_0x_expressions(page) if is_0x else inspect_srpg_expressions(page)
+        exprs = info.get("expressions") or []
         sig = "|".join(e.get("label", "") for e in exprs)
         canvas_ok = page.evaluate(
             """() => {
@@ -1586,47 +1703,36 @@ def wait_for_model_ready(page, prev_expr_sig: str, is_backup: bool) -> Dict[str,
             break
         page.wait_for_timeout(500)
 
-    # Settle Cubism textures + physics
+    # Extra settle for Cubism textures + physics
     page.wait_for_timeout(1200)
     disable_eye_blink(page)
-    if is_backup and controls.get("bgIdx", -1) >= 0:
-        select_option_by_index(page, controls["bgIdx"], "")
+    if is_0x and info.get("bgIdx", -1) >= 0:
+        select_option_by_index(page, info["bgIdx"], "")
     page.wait_for_timeout(350)
-    return inspect_viewer_controls(page, is_backup=is_backup)
+    wait_raf_frames(page, 4)
+    return inspect_0x_expressions(page) if is_0x else inspect_srpg_expressions(page)
 
 
 def crawl_live2d_character(
     page,
     char_cfg: Dict[str, Any],
     source_tag: str,
-    is_backup: bool,
-    char_dir: Path,
-    skip_existing: bool,
-    prev_entry: Optional[Dict[str, Any]],
-    max_motions: int = 3,
-) -> Tuple[Optional[str], List[Dict[str, Any]], List[str], Optional[Dict[str, float]]]:
+    is_0x: bool,
+) -> Tuple[Optional[str], List[Tuple[Dict[str, Any], Image.Image]], Optional[Dict[str, float]], Dict[str, Any]]:
     """
-    Select the Live2D model on srpg-kr or 0x795e69d8, capture ALL expressions + up to
-    `max_motions` distinct non-Idle poses, post-process to 820px WebP, and save into
-    assets/vn_sprites_catalog/<char_id>/<raw_exp_name>.webp.
+    Select the default story outfit model on 0x795e69d8 or srpg-kr, capture ALL real Expressions
+    (NO motions!), normalize to 820px waist-up in memory, and verify face-pixel diversity before writing.
     """
-    before_controls = inspect_viewer_controls(page, is_backup=is_backup)
-    prev_sig = "|".join(e.get("label", "") for e in (before_controls.get("expressions") or []))
+    before_info = inspect_0x_expressions(page) if is_0x else inspect_srpg_expressions(page)
+    prev_sig = "|".join(e.get("label", "") for e in (before_info.get("expressions") or []))
 
-    model_id = select_backup_model(page, char_cfg) if is_backup else select_srpg_model(page, char_cfg)
+    model_id = select_0x_model(page, char_cfg) if is_0x else select_srpg_model(page, char_cfg)
     if not model_id:
-        return None, [], [], None
+        return None, [], None, {}
 
-    controls = wait_for_model_ready(page, prev_sig, is_backup=is_backup)
-    exp_idx = controls.get("expIdx", -1)
-    raw_exprs = controls.get("expressions") or []
-    mot_idx = controls.get("motIdx", -1)
-    raw_motions = controls.get("motions") or []
-    motion_buttons = controls.get("motionButtons") or []
-
-    all_motion_names = [m.get("label") or m.get("value") for m in raw_motions] or [
-        b.get("label") for b in motion_buttons
-    ]
+    info = wait_for_model_ready(page, prev_sig, is_0x=is_0x)
+    exp_idx = info.get("expIdx", -1)
+    raw_exprs = info.get("expressions") or []
 
     if not raw_exprs:
         # Model exists with default pose only (no named expressions)
@@ -1634,7 +1740,6 @@ def crawl_live2d_character(
 
     ordered_exprs = sort_expressions_neutral_first(raw_exprs)
 
-    # Prepare unique safe stems for every expression
     used_stems: Dict[str, int] = {}
     planned_exprs: List[Tuple[Dict[str, str], str]] = []
     for item in ordered_exprs:
@@ -1647,74 +1752,33 @@ def crawl_live2d_character(
             used_stems[stem] = 1
         planned_exprs.append((item, stem))
 
-    prev_meta_by_file: Dict[str, Dict[str, Any]] = {}
-    if prev_entry:
-        for sp in prev_entry.get("sprites", []):
-            prev_meta_by_file[sp.get("filename", "")] = sp
-
     locked_params: Optional[Dict[str, float]] = None
-    if prev_entry and prev_entry.get("model_id") == model_id and prev_entry.get("crop_lock"):
-        locked_params = dict(prev_entry["crop_lock"])
+    captured: List[Tuple[Dict[str, Any], Image.Image]] = []
 
-    char_dir.mkdir(parents=True, exist_ok=True)
-    sprites_out: List[Dict[str, Any]] = []
-    neutral_raw_img: Optional[Image.Image] = None
-    neutral_item: Optional[Dict[str, str]] = None
-
-    print(f"  [{source_tag}] Model={model_id} | Expressions={len(planned_exprs)} | Motions={len(all_motion_names)}")
+    print(f"  [{source_tag}] Model={model_id} | Real Expressions={len(planned_exprs)}")
 
     for idx_i, (item, stem) in enumerate(planned_exprs):
         raw_lbl = item.get("label") or item.get("value") or "Default"
         val = item.get("value", "")
         filename = f"{stem}.webp"
-        out_path = char_dir / filename
-
-        # Skip already-captured expression when resuming (unless we still need neutral_raw_img to lock crop)
-        need_crop_lock = locked_params is None and idx_i == 0
-        if skip_existing and out_path.exists() and out_path.stat().st_size > 256 and not need_crop_lock:
-            try:
-                with Image.open(out_path) as existing_im:
-                    ew, eh = existing_im.size
-                prev_sp = prev_meta_by_file.get(filename, {})
-                sprites_out.append(
-                    {
-                        "id": stem,
-                        "kind": "expression",
-                        "filename": filename,
-                        "file": out_path.relative_to(ROOT).as_posix(),
-                        "raw_expression": raw_lbl,
-                        "suggested_tag": suggest_tag(raw_lbl, "expression"),
-                        "source": source_tag,
-                        "model_id": model_id,
-                        "width": ew,
-                        "height": eh,
-                        "size_kb": round(out_path.stat().st_size / 1024.0, 1),
-                        "face_y_pct": prev_sp.get("face_y_pct", char_cfg.get("face_ratio", FACE_TARGET_RATIO) * 100.0),
-                    }
-                )
-                if neutral_item is None:
-                    neutral_item = item
-                continue
-            except Exception:
-                pass
 
         if exp_idx >= 0 and val != "":
             select_option_by_index(page, exp_idx, val)
-            page.wait_for_timeout(1100)
+            # Wait for Live2D expression fade (~400-600ms) + multiple animation frames
+            page.wait_for_timeout(750)
+            wait_raf_frames(page, 4)
         elif idx_i == 0:
-            page.wait_for_timeout(600)
+            page.wait_for_timeout(500)
+            wait_raf_frames(page, 4)
 
         raw_img = capture_canvas_png(page)
         if raw_img.getchannel("A").getbbox() is None:
-            page.wait_for_timeout(1600)
+            page.wait_for_timeout(1500)
+            wait_raf_frames(page, 4)
             raw_img = capture_canvas_png(page)
         if raw_img.getchannel("A").getbbox() is None:
             print(f"    [blank] {char_cfg['id']} / {raw_lbl} — skipped")
             continue
-
-        if neutral_raw_img is None:
-            neutral_raw_img = raw_img
-            neutral_item = item
 
         out_img, used_params = postprocess_waist_up(
             raw_img,
@@ -1727,121 +1791,41 @@ def crawl_live2d_character(
         if locked_params is None:
             locked_params = used_params
 
-        if not (skip_existing and out_path.exists() and out_path.stat().st_size > 256):
-            out_img.save(out_path, "WEBP", quality=WEBP_QUALITY, method=6)
+        meta = {
+            "id": stem,
+            "kind": "expression",
+            "filename": filename,
+            "raw_expression": raw_lbl,
+            "suggested_tag": suggest_tag(raw_lbl),
+            "source": source_tag,
+            "model_id": model_id,
+            "width": out_img.width,
+            "height": out_img.height,
+            "face_y_pct": used_params["face_y_pct"],
+        }
+        captured.append((meta, out_img))
+        print(f"    [CAP] {filename} ({out_img.width}x{out_img.height})")
+
+    diff_report = verify_expression_diversity([(m["filename"], im) for m, im in captured])
+    return model_id, captured, locked_params, diff_report
+
+
+def write_captured_sprites(
+    char_dir: Path,
+    captured: List[Tuple[Dict[str, Any], Image.Image]],
+) -> List[Dict[str, Any]]:
+    """Save verified expression images to assets/vn_sprites_catalog/<char_id>/ and finalize metadata."""
+    char_dir.mkdir(parents=True, exist_ok=True)
+    sprites_out: List[Dict[str, Any]] = []
+    for meta, im in captured:
+        out_path = char_dir / meta["filename"]
+        im.save(out_path, "WEBP", quality=WEBP_QUALITY, method=4)
         size_kb = round(out_path.stat().st_size / 1024.0, 1)
-
-        sprites_out.append(
-            {
-                "id": stem,
-                "kind": "expression",
-                "filename": filename,
-                "file": out_path.relative_to(ROOT).as_posix(),
-                "raw_expression": raw_lbl,
-                "suggested_tag": suggest_tag(raw_lbl, "expression"),
-                "source": source_tag,
-                "model_id": model_id,
-                "width": out_img.width,
-                "height": out_img.height,
-                "size_kb": size_kb,
-                "face_y_pct": used_params["face_y_pct"],
-            }
-        )
-        print(f"    [OK] {filename} ({out_img.width}x{out_img.height}, {size_kb} KB)")
-
-    # Check for distinct non-Idle Motions / Poses (max 2-3)
-    motion_source = raw_motions if mot_idx >= 0 else motion_buttons
-    distinct_motions = pick_distinct_motions(motion_source, max_motions=max_motions)
-    if distinct_motions and (mot_idx >= 0 or motion_buttons) and locked_params is not None:
-        # Reset expression to neutral before capturing poses
-        if exp_idx >= 0 and neutral_item is not None and neutral_item.get("label") != "Default":
-            select_option_by_index(page, exp_idx, neutral_item.get("value", ""))
-            page.wait_for_timeout(700)
-        if neutral_raw_img is None:
-            neutral_raw_img = capture_canvas_png(page)
-
-        for m_item in distinct_motions:
-            m_lbl = m_item.get("label") or m_item.get("value") or "Motion"
-            m_val = m_item.get("value", "")
-            m_stem = f"POSE_{sanitize_filename_stem(m_lbl)}"
-            m_filename = f"{m_stem}.webp"
-            m_path = char_dir / m_filename
-
-            if skip_existing and m_path.exists() and m_path.stat().st_size > 256:
-                with Image.open(m_path) as existing_im:
-                    ew, eh = existing_im.size
-                sprites_out.append(
-                    {
-                        "id": m_stem,
-                        "kind": "motion",
-                        "filename": m_filename,
-                        "file": m_path.relative_to(ROOT).as_posix(),
-                        "raw_expression": f"[POSE] {m_lbl}",
-                        "suggested_tag": None,
-                        "source": source_tag,
-                        "model_id": model_id,
-                        "width": ew,
-                        "height": eh,
-                        "size_kb": round(m_path.stat().st_size / 1024.0, 1),
-                        "face_y_pct": locked_params.get("face_y_pct", 35.0),
-                    }
-                )
-                continue
-
-            if mot_idx >= 0:
-                if not select_option_by_index(page, mot_idx, m_val):
-                    continue
-            else:
-                clicked = page.evaluate(
-                    """(targetLabel) => {
-                        const btns = Array.from(document.querySelectorAll('button'));
-                        const b = btns.find(el => (el.textContent || el.title || '').trim() === targetLabel);
-                        if (b) { b.click(); return true; }
-                        return false;
-                    }""",
-                    m_lbl,
-                )
-                if not clicked:
-                    continue
-            page.wait_for_timeout(950)
-            pose_raw = capture_canvas_png(page)
-            if pose_raw.getchannel("A").getbbox() is None:
-                continue
-
-            diff_score = image_visual_diff(neutral_raw_img, pose_raw)
-            if diff_score < 1.8:
-                print(f"    [pose skip] {m_lbl} (diff={diff_score:.2f} too close to Idle)")
-                continue
-
-            pose_img, used_params = postprocess_waist_up(
-                pose_raw,
-                is_full_body=False,
-                target_height=TARGET_HEIGHT,
-                face_ratio=char_cfg.get("face_ratio", FACE_TARGET_RATIO),
-                below_ratio=char_cfg.get("below_ratio"),
-                locked_params=locked_params,
-            )
-            pose_img.save(m_path, "WEBP", quality=WEBP_QUALITY, method=6)
-            size_kb = round(m_path.stat().st_size / 1024.0, 1)
-            sprites_out.append(
-                {
-                    "id": m_stem,
-                    "kind": "motion",
-                    "filename": m_filename,
-                    "file": m_path.relative_to(ROOT).as_posix(),
-                    "raw_expression": f"[POSE] {m_lbl}",
-                    "suggested_tag": None,
-                    "source": source_tag,
-                    "model_id": model_id,
-                    "width": pose_img.width,
-                    "height": pose_img.height,
-                    "size_kb": size_kb,
-                    "face_y_pct": used_params["face_y_pct"],
-                }
-            )
-            print(f"    [POSE OK] {m_filename} (diff={diff_score:.2f}, {size_kb} KB)")
-
-    return model_id, sprites_out, all_motion_names, locked_params
+        entry = dict(meta)
+        entry["file"] = out_path.relative_to(ROOT).as_posix()
+        entry["size_kb"] = size_kb
+        sprites_out.append(entry)
+    return sprites_out
 
 
 # ==============================================================================
@@ -1918,7 +1902,6 @@ def crawl_gfl1_character(
             notes.append(f"{variant}.png not found")
             continue
 
-        # Each GFL1 pose (Whole vs D) can have different framing -> crop independently
         out_img, used_params = postprocess_waist_up(
             raw_img,
             is_full_body=True,
@@ -1929,7 +1912,7 @@ def crawl_gfl1_character(
         if primary_params is None:
             primary_params = used_params
 
-        out_img.save(out_path, "WEBP", quality=WEBP_QUALITY, method=6)
+        out_img.save(out_path, "WEBP", quality=WEBP_QUALITY, method=4)
         size_kb = round(out_path.stat().st_size / 1024.0, 1)
         sprites_out.append(
             {
@@ -1957,40 +1940,16 @@ def crawl_iop_portrait_fallback(
     char_cfg: Dict[str, Any],
     iop_fallbacks: Dict[str, str],
     char_dir: Path,
-    skip_existing: bool,
 ) -> Tuple[List[Dict[str, Any]], Optional[Dict[str, float]], str]:
-    """
-    Automatic fallback when a character (e.g. persica or sweeper) has no dedicated
-    Live2D model on either srpg-kr or 0x795e69d8: fetch full-body / portrait from IOP Wiki or local assets.
-    """
+    """Fallback when no dedicated Live2D model works on either 0x795e69d8 or srpg-kr."""
     char_dir.mkdir(parents=True, exist_ok=True)
     filename = "IOP_Fallback_Portrait.webp"
     out_path = char_dir / filename
-
-    if skip_existing and out_path.exists() and out_path.stat().st_size > 256:
-        with Image.open(out_path) as im:
-            ew, eh = im.size
-        sp = {
-            "id": "IOP_Fallback_Portrait",
-            "kind": "fallback",
-            "filename": filename,
-            "file": out_path.relative_to(ROOT).as_posix(),
-            "raw_expression": "IOP_Fallback_Portrait",
-            "suggested_tag": "neutral",
-            "source": "iop_wiki_fallback",
-            "model_id": char_cfg["doll_id"],
-            "width": ew,
-            "height": eh,
-            "size_kb": round(out_path.stat().st_size / 1024.0, 1),
-            "face_y_pct": 35.0,
-        }
-        return [sp], None, "Reused existing fallback portrait"
 
     raw_img: Optional[Image.Image] = None
     src_detail = ""
     src_type = "iop_wiki_fallback"
 
-    # 1. Try direct payload URL for own doll_id
     payload_url = iop_fallbacks.get(char_cfg["doll_id"])
     if payload_url:
         try:
@@ -1999,7 +1958,6 @@ def crawl_iop_portrait_fallback(
         except Exception as exc:
             print(f"  [fallback warn] payload URL failed for {char_cfg['id']}: {exc}")
 
-    # 2. Search IOP Wiki API by character-specific prefixes
     if raw_img is None and char_cfg.get("iop_image_prefixes"):
         fn, iop_url = iop_search_image_by_prefixes(char_cfg["iop_image_prefixes"])
         if iop_url:
@@ -2009,7 +1967,6 @@ def crawl_iop_portrait_fallback(
             except Exception as exc:
                 print(f"  [fallback warn] IOP API image download failed for {fn}: {exc}")
 
-    # 3. Try local transparent asset
     if raw_img is None:
         local_candidates = []
         if char_cfg.get("local_image"):
@@ -2022,7 +1979,6 @@ def crawl_iop_portrait_fallback(
                 src_type = "local_fallback"
                 break
 
-    # 4. Last-resort shared doll_id fallback (e.g., Sweeper sharing Phaetusa's artwork if Sweeper has no standalone IOP image)
     if raw_img is None and char_cfg.get("fallback_doll_id"):
         fb_did = char_cfg["fallback_doll_id"]
         fb_url = iop_fallbacks.get(fb_did)
@@ -2049,7 +2005,7 @@ def crawl_iop_portrait_fallback(
         face_ratio=FACE_TARGET_RATIO,
         locked_params=None,
     )
-    out_img.save(out_path, "WEBP", quality=WEBP_QUALITY, method=6)
+    out_img.save(out_path, "WEBP", quality=WEBP_QUALITY, method=4)
     size_kb = round(out_path.stat().st_size / 1024.0, 1)
     sp = {
         "id": "IOP_Fallback_Portrait",
@@ -2096,6 +2052,59 @@ def resolve_voice_path(char_id: str, voice_results: Dict[str, Dict[str, Any]]) -
     return None
 
 
+def is_character_valid_cached(prev_entry: Optional[Dict[str, Any]], char_cfg: Dict[str, Any]) -> bool:
+    """
+    Return True ONLY if the character already has clean, non-buggy, default-outfit sprites on disk.
+    Automatically invalidates old broken runs (numeric 0..4.webp or forbidden skin models like CHA_Vepley_SSR_01).
+    """
+    if not prev_entry or prev_entry.get("status") != "ok":
+        return False
+    sprites = prev_entry.get("sprites") or []
+    if not sprites:
+        return False
+
+    # Reject forbidden skin models (e.g. old Vepley SSR capture)
+    model_id = (prev_entry.get("model_id") or "").lower()
+    if not char_cfg.get("is_gfl1"):
+        for ex in char_cfg.get("exclude_keywords", []):
+            if ex.lower() in model_id:
+                return False
+
+    # Reject old buggy numeric motion captures (_0.._4 / 0..4.webp)
+    for sp in sprites:
+        stem = Path(sp.get("filename", "")).stem
+        if INVALID_EXPR_RE.match(stem):
+            return False
+        fpath = ROOT / sp.get("file", "")
+        if not fpath.exists() or fpath.stat().st_size <= 256:
+            return False
+
+    # Reject previously flagged all-identical runs
+    diff_info = prev_entry.get("face_diff_check") or {}
+    if diff_info.get("all_identical"):
+        return False
+
+    return True
+
+
+def clean_character_dir(char_dir: Path) -> None:
+    """Delete all stale/broken sprite files in assets/vn_sprites_catalog/<char_id>/ safely on Windows."""
+    if char_dir.exists():
+        for f in list(char_dir.iterdir()):
+            if not f.is_file():
+                continue
+            for attempt in range(4):
+                try:
+                    f.unlink()
+                    break
+                except PermissionError:
+                    if attempt < 3:
+                        time.sleep(0.25)
+                    else:
+                        print(f"  [clean warn] File locked by another app, will overwrite if needed: {f.name}")
+    char_dir.mkdir(parents=True, exist_ok=True)
+
+
 def save_catalog_and_manifest(
     char_entries_by_id: Dict[str, Dict[str, Any]],
     voice_results: Dict[str, Dict[str, Any]],
@@ -2112,8 +2121,6 @@ def save_catalog_and_manifest(
         "fallback_characters": 0,
         "pending_characters": 0,
         "total_sprites": 0,
-        "expression_sprites": 0,
-        "motion_sprites": 0,
         "voices_mp3_ready": 0,
     }
 
@@ -2140,8 +2147,9 @@ def save_catalog_and_manifest(
                 "live2d_found": False,
                 "source": "pending",
                 "model_id": "",
+                "discovered_models": {},
+                "face_diff_check": {},
                 "fallback_reason": "",
-                "available_motions": [],
                 "recommended_scale": 1.0,
                 "recommended_offset_y": 0,
                 "sprites": [],
@@ -2167,9 +2175,10 @@ def save_catalog_and_manifest(
                         {
                             "id": cid,
                             "name": cfg["name"],
-                            "checked_sources": [SRPG_URL, BACKUP_URL],
+                            "checked_sources": [PRIMARY_URL, BACKUP_URL],
                             "fallback_source": entry.get("source"),
-                            "fallback_reason": entry.get("fallback_reason") or "No dedicated Live2D model on srpg-kr or 0x795e69d8",
+                            "fallback_reason": entry.get("fallback_reason")
+                            or "No valid Live2D model on 0x795e69d8 or srpg-kr",
                             "sprites": [s["file"] for s in entry["sprites"]],
                         }
                     )
@@ -2180,41 +2189,36 @@ def save_catalog_and_manifest(
                         {
                             "id": cid,
                             "name": cfg["name"],
-                            "checked_sources": [SRPG_URL, BACKUP_URL],
+                            "checked_sources": [PRIMARY_URL, BACKUP_URL],
                             "fallback_source": "none",
                             "fallback_reason": entry.get("fallback_reason") or "Capture failed",
                             "sprites": [],
                         }
                     )
 
-            for sp in entry.get("sprites", []):
-                summary["total_sprites"] += 1
-                if sp.get("kind") == "motion":
-                    summary["motion_sprites"] += 1
-                else:
-                    summary["expression_sprites"] += 1
+            summary["total_sprites"] += len(entry.get("sprites", []))
 
         ordered_chars.append(entry)
 
     now_str = time.strftime("%Y-%m-%d %H:%M:%S")
     catalog_doc = {
-        "version": 1,
+        "version": 2,
         "generated_at": now_str,
         "target_height_px": TARGET_HEIGHT,
         "target_face_ratio": FACE_TARGET_RATIO,
         "webp_quality": WEBP_QUALITY,
-        "sources": {"primary": SRPG_URL, "backup": BACKUP_URL},
+        "sources": {"primary": PRIMARY_URL, "backup": BACKUP_URL},
         "summary": summary,
         "characters": ordered_chars,
     }
     CATALOG_JSON_PATH.write_text(json.dumps(catalog_doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
     manifest_doc = {
-        "version": 1,
+        "version": 2,
         "generated_at": now_str,
         "catalog_file": CATALOG_JSON_PATH.relative_to(ROOT).as_posix(),
         "picker_html": PICKER_HTML_PATH.relative_to(ROOT).as_posix(),
-        "sources": {"primary": SRPG_URL, "backup": BACKUP_URL},
+        "sources": {"primary": PRIMARY_URL, "backup": BACKUP_URL},
         "summary": summary,
         "missing_live2d": missing_live2d,
         "characters": [
@@ -2226,8 +2230,9 @@ def save_catalog_and_manifest(
                 "live2d_found": c.get("live2d_found", False),
                 "source": c.get("source"),
                 "model_id": c.get("model_id"),
+                "discovered_models": c.get("discovered_models", {}),
                 "sprite_count": len(c.get("sprites", [])),
-                "available_motions": c.get("available_motions", []),
+                "face_diff_check": c.get("face_diff_check", {}),
                 "voice_daily": c.get("voice_daily"),
                 "recommended_scale": c.get("recommended_scale", 1.0),
                 "recommended_offset_y": c.get("recommended_offset_y", 0),
@@ -2241,10 +2246,7 @@ def save_catalog_and_manifest(
 
 
 def build_initial_selection(catalog_doc: Dict[str, Any]) -> Dict[str, Dict[str, str]]:
-    """
-    Seed the picker with existing selected_sprites.json if present, otherwise pre-match
-    known M5 expressions from assets/vn_sprites/manifest_m5.json when their raw name exists in catalog.
-    """
+    """Seed picker with existing selected_sprites.json or matched M5 expressions."""
     if SELECTED_SPRITES_PATH.exists():
         try:
             raw = json.loads(SELECTED_SPRITES_PATH.read_text(encoding="utf-8"))
@@ -2307,7 +2309,6 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
     --emerald: #10b981;
     --amber: #f59e0b;
     --rose: #f43f5e;
-    --violet: #a78bfa;
     --text: #e2e8f0;
     --muted: #94a3b8;
   }
@@ -2320,8 +2321,6 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
     font-family: 'Be Vietnam Pro', system-ui, sans-serif;
     padding: 0 0 104px;
   }
-
-  /* Sticky Top Toolbar */
   .top-header {
     position: sticky;
     top: 0;
@@ -2392,7 +2391,6 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   .ctrl-btn:hover { background: rgba(255, 107, 43, 0.18); border-color: var(--accent); color: #fff; }
   .ctrl-btn.active { background: rgba(255, 107, 43, 0.24); border-color: var(--accent); color: #fff; }
-
   .filter-strip {
     display: flex;
     flex-wrap: wrap;
@@ -2447,8 +2445,6 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   .char-jump-chip.has-picks { border-color: rgba(16, 185, 129, 0.5); }
   .char-jump-chip.has-picks .cnt { background: rgba(16, 185, 129, 0.22); color: #34d399; }
-
-  /* Main Container */
   .main-wrap {
     max-width: 1640px;
     margin: 18px auto 0;
@@ -2563,8 +2559,6 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
     color: #94a3b8;
     background: rgba(255, 255, 255, 0.04);
   }
-
-  /* Sprite Cards Grid */
   .tile-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
@@ -2636,20 +2630,6 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
     padding: 1px 4px;
   }
   body.hide-guides .guide-line { display: none; }
-
-  .card-badge-tl {
-    position: absolute;
-    top: 6px;
-    left: 6px;
-    z-index: 4;
-    font-family: 'Chakra Petch', sans-serif;
-    font-size: 0.66rem;
-    font-weight: 700;
-    padding: 2px 6px;
-    border-radius: 3px;
-    background: rgba(167, 139, 250, 0.92);
-    color: #0b0e14;
-  }
   .card-badge-tr {
     position: absolute;
     top: 6px;
@@ -2665,7 +2645,6 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
     display: none;
   }
   .sprite-card.assigned .card-badge-tr { display: inline-block; }
-
   .card-body {
     padding: 9px 10px 10px;
     display: flex;
@@ -2727,8 +2706,6 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
     color: var(--muted);
     font-size: 0.84rem;
   }
-
-  /* Floating Bottom Bar */
   .bottom-bar {
     position: fixed;
     left: 0;
@@ -2789,8 +2766,6 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
     font-size: 0.85rem;
   }
   .btn-secondary:hover { background: rgba(16, 185, 129, 0.32); color: #fff; }
-
-  /* Lightbox Zoom */
   .lightbox {
     display: none;
     position: fixed;
@@ -2884,7 +2859,6 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
     { key: 'sad',     label: 'sad' },
   ];
 
-  // selection: { [char_id]: { [tag_key]: filename } }
   let selection = {};
   let activeGroup = 'all';
   let searchTerm = '';
@@ -2924,17 +2898,10 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
   function setCardTag(charId, filename, tagKey) {
     if (!selection[charId]) selection[charId] = {};
     const map = selection[charId];
-
     const currentTag = getAssignedTag(charId, filename);
-    if (currentTag) {
-      delete map[currentTag];
-    }
-    if (tagKey && tagKey !== currentTag) {
-      map[tagKey] = filename;
-    }
-    if (Object.keys(map).length === 0) {
-      delete selection[charId];
-    }
+    if (currentTag) delete map[currentTag];
+    if (tagKey && tagKey !== currentTag) map[tagKey] = filename;
+    if (Object.keys(map).length === 0) delete selection[charId];
     saveSelection();
     refreshCharacterUI(charId);
     refreshGlobalStats();
@@ -2953,9 +2920,7 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
       for (const [k, v] of Object.entries(map)) {
         if (!clean[k] && v) clean[k] = v;
       }
-      if (Object.keys(clean).length > 0) {
-        orderedChars[ch.id] = clean;
-      }
+      if (Object.keys(clean).length > 0) orderedChars[ch.id] = clean;
     }
     return {
       version: 1,
@@ -3020,7 +2985,6 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
     jumpStrip.innerHTML = '';
 
     for (const ch of CATALOG.characters || []) {
-      // Jump chip
       const chip = document.createElement('a');
       chip.className = 'char-jump-chip';
       chip.id = 'jump_' + ch.id;
@@ -3028,7 +2992,6 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
       chip.innerHTML = `<span>${escapeHtml(ch.short || ch.name)}</span><span class="cnt" id="jcnt_${ch.id}">0</span>`;
       jumpStrip.appendChild(chip);
 
-      // Section
       const sec = document.createElement('section');
       sec.className = 'char-section';
       sec.id = 'char_' + ch.id;
@@ -3065,9 +3028,7 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
       `;
 
       const vBtn = sec.querySelector('.voice-btn[data-voice]');
-      if (vBtn) {
-        vBtn.addEventListener('click', () => toggleVoice(vBtn.dataset.voice, vBtn));
-      }
+      if (vBtn) vBtn.addEventListener('click', () => toggleVoice(vBtn.dataset.voice, vBtn));
 
       if (!ch.sprites || ch.sprites.length === 0) {
         const note = document.createElement('div');
@@ -3084,14 +3045,12 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
           card.dataset.charId = ch.id;
           card.dataset.filename = sp.filename;
 
-          const poseBadge = sp.kind === 'motion' ? '<span class="card-badge-tl">POSE</span>' : '';
           const tagBtnsHtml = TAGS.map(t =>
             `<button type="button" class="tag-btn" data-tag="${t.key}">${t.label}</button>`
           ).join('') + `<button type="button" class="tag-btn clear-btn" data-tag="">Bỏ</button>`;
 
           card.innerHTML = `
             <div class="checker-box">
-              ${poseBadge}
               <span class="card-badge-tr"></span>
               <div class="guide-line"><span>35% FACE</span></div>
               <img src="${escapeHtml(sp.file)}" alt="${escapeHtml(sp.raw_expression)}" loading="lazy">
@@ -3110,9 +3069,7 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
           });
 
           card.querySelectorAll('.tag-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              setCardTag(ch.id, sp.filename, btn.dataset.tag || '');
-            });
+            btn.addEventListener('click', () => setCardTag(ch.id, sp.filename, btn.dataset.tag || ''));
           });
 
           grid.appendChild(card);
@@ -3134,7 +3091,6 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
     const map = selection[charId] || {};
     const count = Object.keys(map).length;
 
-    // Update cards
     sec.querySelectorAll('.sprite-card').forEach(card => {
       const fn = card.dataset.filename;
       const assigned = getAssignedTag(charId, fn);
@@ -3146,7 +3102,6 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
       });
     });
 
-    // Update header summary pills
     const psum = document.getElementById('psum_' + charId);
     if (psum) {
       psum.innerHTML = Object.keys(map)
@@ -3154,7 +3109,6 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
         .join('');
     }
 
-    // Update jump chip
     const jchip = document.getElementById('jump_' + charId);
     const jcnt = document.getElementById('jcnt_' + charId);
     if (jcnt) jcnt.textContent = String(count);
@@ -3220,7 +3174,6 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
     showToast(added > 0 ? `Đã gợi ý thêm ${added} nhãn cho nhân vật chưa chọn.` : 'Tất cả nhân vật có ảnh đều đã có nhãn.');
   }
 
-  // Event bindings
   document.getElementById('searchInput').addEventListener('input', (e) => {
     searchTerm = e.target.value || '';
     applyFilters();
@@ -3331,9 +3284,7 @@ PICKER_HTML_TEMPLATE = r"""<!DOCTYPE html>
     document.getElementById('lightbox').classList.remove('open');
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      document.getElementById('lightbox').classList.remove('open');
-    }
+    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
   });
 
   loadSelection();
@@ -3364,28 +3315,23 @@ def build_picker_html(catalog_doc: Dict[str, Any]) -> None:
 # ==============================================================================
 # MAIN ORCHESTRATION
 # ==============================================================================
-def is_character_already_crawled(prev_entry: Optional[Dict[str, Any]]) -> bool:
-    """Return True if a character already completed crawling and all its files exist on disk."""
-    if not prev_entry or prev_entry.get("status") != "ok":
-        return False
-    sprites = prev_entry.get("sprites") or []
-    if not sprites:
-        return False
-    return all((ROOT / sp["file"]).exists() and (ROOT / sp["file"]).stat().st_size > 256 for sp in sprites)
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Crawl full Live2D expression catalog, GFL1 portraits, and MP3 Daily 01 voices for 27 Melee Fact characters."
+        description="Crawl full Live2D expression catalog (0x795e69d8 primary -> srpg-kr backup), GFL1 portraits, and MP3 voices."
     )
     parser.add_argument(
         "--only",
-        help="Comma-separated character IDs to crawl (e.g. phaetusa,sweeper,colphne)",
+        help="Comma-separated character IDs to crawl (cleans old sprites for those characters before recrawling)",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Wipe existing sprites of selected characters and re-capture cleanly (ignores --skip-existing)",
     )
     parser.add_argument(
         "--skip-existing",
         action="store_true",
-        help="Skip already-captured sprites and already-converted MP3 voices (safe resume on network drop)",
+        help="Skip characters whose cached catalog sprites are already valid (auto-invalidates broken _0.._4 or skin captures)",
     )
     parser.add_argument("--skip-voices", action="store_true", help="Skip Daily 01 audio download/conversion")
     parser.add_argument("--skip-sprites", action="store_true", help="Skip Live2D/GFL1 image capture")
@@ -3393,12 +3339,6 @@ def main() -> None:
         "--rebuild-html",
         action="store_true",
         help="Only rebuild vn_expressions_picker.html and manifests from existing catalog.json",
-    )
-    parser.add_argument(
-        "--max-motions",
-        type=int,
-        default=3,
-        help="Maximum distinct non-Idle motions/poses to capture per Live2D model (default: 3)",
     )
     args = parser.parse_args()
 
@@ -3410,6 +3350,9 @@ def main() -> None:
         selected_chars = [c for c in CHARACTERS if c["id"] in only_ids]
     else:
         selected_chars = list(CHARACTERS)
+
+    effective_skip = bool(args.skip_existing and not args.force)
+    should_wipe_old = bool(args.force or (only_ids is not None and not effective_skip))
 
     CATALOG_DIR.mkdir(parents=True, exist_ok=True)
     existing_catalog = load_existing_catalog()
@@ -3426,13 +3369,14 @@ def main() -> None:
         return
 
     print(f"[plan] Characters selected: {len(selected_chars)}/{len(CHARACTERS)}")
-    print(f"[plan] Output catalog dir : {CATALOG_DIR.relative_to(ROOT).as_posix()}")
-    print(f"[plan] Skip existing      : {args.skip_existing}")
+    print(f"[plan] Primary Live2D     : {PRIMARY_URL}")
+    print(f"[plan] Backup Live2D      : {BACKUP_URL}")
+    print(f"[plan] Skip valid cached  : {effective_skip} | Force clean: {should_wipe_old}")
 
     # Step 1: Voices (.mp3 96kbps for Safari iPhone)
     voice_results = {}
     if not args.skip_voices:
-        voice_results = sync_all_voices(selected_chars, skip_existing=args.skip_existing)
+        voice_results = sync_all_voices(selected_chars, skip_existing=True, force_voices=False)
     elif VOICE_MANIFEST_PATH.exists():
         try:
             voice_results = json.loads(VOICE_MANIFEST_PATH.read_text(encoding="utf-8"))
@@ -3444,23 +3388,35 @@ def main() -> None:
         build_picker_html(catalog_doc)
         return
 
-    # Step 2: Sprites (Live2D + GFL1 + IOP Fallback)
+    # Step 2: Sprites (0x795e69d8 primary -> srpg-kr backup -> IOP fallback)
     iop_fallbacks = load_iop_fallbacks()
 
     chars_needing_live2d = [
         c
         for c in selected_chars
         if not c.get("is_gfl1")
-        and not (args.skip_existing and is_character_already_crawled(existing_catalog.get(c["id"])))
+        and not (effective_skip and is_character_valid_cached(existing_catalog.get(c["id"]), c))
     ]
 
     pw_cm = None
     browser = None
     ctx = None
+    ox_page = None
     srpg_page = None
-    backup_page = None
+    ox_model_count = 0
     srpg_model_count = 0
-    backup_model_count = 0
+    ox_all_models_cache: Optional[List[str]] = None
+    srpg_all_models_cache: Optional[List[str]] = None
+
+    def reset_ox_page():
+        nonlocal ox_page, ox_model_count
+        if ox_page is not None:
+            try:
+                ox_page.close()
+            except Exception:
+                pass
+            ox_page = None
+        ox_model_count = 0
 
     def reset_srpg_page():
         nonlocal srpg_page, srpg_model_count
@@ -3472,42 +3428,39 @@ def main() -> None:
             srpg_page = None
         srpg_model_count = 0
 
-    def reset_backup_page():
-        nonlocal backup_page, backup_model_count
-        if backup_page is not None:
-            try:
-                backup_page.close()
-            except Exception:
-                pass
-            backup_page = None
-        backup_model_count = 0
+    def ensure_ox():
+        nonlocal ox_page, ox_model_count, ox_all_models_cache
+        if ox_page is not None and ox_model_count >= 8:
+            reset_ox_page()
+        if ox_page is None:
+            ox_page = ctx.new_page()
+            ox_page.add_init_script(WEBGL_INIT_SCRIPT)
+            print(f"[0x] Loading {PRIMARY_URL} ...")
+            ox_page.goto(PRIMARY_URL, wait_until="domcontentloaded", timeout=50000)
+            ox_page.wait_for_selector("button", timeout=25000)
+            ox_page.wait_for_timeout(1500)
+            if ox_all_models_cache is None:
+                ox_all_models_cache = list_0x_all_models(ox_page)
+        ox_page.bring_to_front()
+        ox_model_count += 1
+        return ox_page
 
     def ensure_srpg():
-        nonlocal srpg_page, srpg_model_count
+        nonlocal srpg_page, srpg_model_count, srpg_all_models_cache
         if srpg_page is not None and srpg_model_count >= 8:
-            # Periodically recycle page to avoid SwiftShader WebGL memory bloat
             reset_srpg_page()
         if srpg_page is None:
             srpg_page = ctx.new_page()
             srpg_page.add_init_script(WEBGL_INIT_SCRIPT)
-            print(f"[srpg] Loading {SRPG_URL} ...")
-            srpg_page.goto(SRPG_URL, wait_until="networkidle", timeout=50000)
-            srpg_page.wait_for_timeout(2000)
+            print(f"[srpg] Loading {BACKUP_URL} ...")
+            srpg_page.goto(BACKUP_URL, wait_until="domcontentloaded", timeout=50000)
+            srpg_page.wait_for_selector(".l2d-group-toggle, button.l2d-model-option", timeout=25000)
+            srpg_page.wait_for_timeout(1500)
+            if srpg_all_models_cache is None:
+                srpg_all_models_cache = list_srpg_all_models(srpg_page)
+        srpg_page.bring_to_front()
         srpg_model_count += 1
         return srpg_page
-
-    def ensure_backup():
-        nonlocal backup_page, backup_model_count
-        if backup_page is not None and backup_model_count >= 8:
-            reset_backup_page()
-        if backup_page is None:
-            backup_page = ctx.new_page()
-            backup_page.add_init_script(WEBGL_INIT_SCRIPT)
-            print(f"[0x] Loading {BACKUP_URL} ...")
-            backup_page.goto(BACKUP_URL, wait_until="networkidle", timeout=50000)
-            backup_page.wait_for_timeout(2000)
-        backup_model_count += 1
-        return backup_page
 
     try:
         if chars_needing_live2d:
@@ -3517,21 +3470,34 @@ def main() -> None:
             p = pw_cm.__enter__()
             browser = launch_browser(p)
             ctx = browser.new_context(viewport={"width": 1600, "height": 1600}, device_scale_factor=1)
+            # Load model rosters once for manifest audit, then close idle srpg tab so only 1 WebGL canvas uses CPU
+            ensure_srpg()
+            reset_srpg_page()
+            ensure_ox()
+            ox_model_count = 0
+            srpg_model_count = 0
 
         for char_cfg in selected_chars:
             cid = char_cfg["id"]
             prev_entry = existing_catalog.get(cid)
-            if args.skip_existing and is_character_already_crawled(prev_entry):
-                print(f"[SKIP] {cid:14s} (already crawled: {len(prev_entry['sprites'])} files)")
+            if effective_skip and is_character_valid_cached(prev_entry, char_cfg):
+                print(
+                    f"[SKIP] {cid:14s} (valid cached: {prev_entry.get('model_id')} · "
+                    f"{len(prev_entry.get('sprites', []))} expressions)"
+                )
                 continue
 
             print(f"\n=== [{cid}] {char_cfg['name']} ===")
             char_dir = CATALOG_DIR / cid
 
+            # Clean stale/broken folder on --only, --force, or invalid cached run
+            if should_wipe_old or not is_character_valid_cached(prev_entry, char_cfg):
+                clean_character_dir(char_dir)
+
             # --- GFL1 static transparent full-body branch ---
             if char_cfg.get("is_gfl1"):
                 sprites_out, primary_params, gfl1_note = crawl_gfl1_character(
-                    char_cfg, iop_fallbacks, char_dir, skip_existing=args.skip_existing
+                    char_cfg, iop_fallbacks, char_dir, skip_existing=effective_skip
                 )
                 existing_catalog[cid] = {
                     "id": cid,
@@ -3548,8 +3514,9 @@ def main() -> None:
                     "live2d_found": False,
                     "source": sprites_out[0]["source"] if sprites_out else "gfl1_missing",
                     "model_id": char_cfg["doll_id"],
+                    "discovered_models": {},
+                    "face_diff_check": {},
                     "fallback_reason": gfl1_note,
-                    "available_motions": [],
                     "recommended_scale": (primary_params or {}).get("recommended_scale", 1.0),
                     "recommended_offset_y": (primary_params or {}).get("recommended_offset_y", 0),
                     "face_h_px": (primary_params or {}).get("face_h_px", 128.0),
@@ -3559,66 +3526,80 @@ def main() -> None:
                 save_catalog_and_manifest(existing_catalog, voice_results)
                 continue
 
-            # --- Live2D branch (srpg-kr primary / 0x795e69d8 backup; colphne prefers backup) ---
+            # Record all discovered models on both sites for manifest transparency
+            discovered_models = {
+                "0x795e69d8": filter_discovered_models(ox_all_models_cache or [], char_cfg),
+                "srpg_kr": filter_discovered_models(srpg_all_models_cache or [], char_cfg),
+            }
+            print(f"  [models] 0x795e69d8={discovered_models['0x795e69d8']} | srpg_kr={discovered_models['srpg_kr']}")
+
+            # --- Live2D branch: 0x795e69d8 PRIMARY -> srpg-kr BACKUP ---
             model_id: Optional[str] = None
-            sprites_out: List[Dict[str, Any]] = []
-            motions_found: List[str] = []
+            captured_best: List[Tuple[Dict[str, Any], Image.Image]] = []
             locked_params: Optional[Dict[str, float]] = None
+            diff_report: Dict[str, Any] = {}
             source_used = ""
             errors: List[str] = []
 
-            attempt_order = (
-                [("live2d_backup", True), ("live2d_srpg", False)]
-                if char_cfg.get("prefer_backup")
-                else [("live2d_srpg", False), ("live2d_backup", True)]
-            )
+            attempt_order = [("live2d_0x795e69d8", True), ("live2d_srpg", False)]
 
-            for src_tag, use_backup in attempt_order:
+            for src_tag, use_0x in attempt_order:
                 try:
-                    page = ensure_backup() if use_backup else ensure_srpg()
-                    m_id, s_list, m_names, lock_p = crawl_live2d_character(
+                    page = ensure_ox() if use_0x else ensure_srpg()
+                    m_id, cap_list, lock_p, d_rep = crawl_live2d_character(
                         page=page,
                         char_cfg=char_cfg,
                         source_tag=src_tag,
-                        is_backup=use_backup,
-                        char_dir=char_dir,
-                        skip_existing=args.skip_existing,
-                        prev_entry=prev_entry,
-                        max_motions=args.max_motions,
+                        is_0x=use_0x,
                     )
-                    if m_id and s_list:
-                        model_id = m_id
-                        sprites_out = s_list
-                        motions_found = m_names
-                        locked_params = lock_p
-                        source_used = src_tag
-                        break
-                    else:
-                        print(f"  [{src_tag}] No Live2D model/captures for {cid}")
+                    if not m_id or not cap_list:
+                        print(f"  [{src_tag}] No default-outfit Live2D model/captures for {cid}")
+                        continue
+
+                    if d_rep.get("all_identical") and len(cap_list) >= 2:
+                        print(
+                            f"  [DUP WARNING] {cid} on {src_tag} ({m_id}): ALL {len(cap_list)} expressions "
+                            f"have identical face pixels (max_diff={d_rep['max_face_diff']})! Trying backup..."
+                        )
+                        errors.append(f"{src_tag}({m_id}): identical face pixels across {len(cap_list)} captures")
+                        continue
+
+                    model_id = m_id
+                    captured_best = cap_list
+                    locked_params = lock_p
+                    diff_report = d_rep
+                    source_used = src_tag
+                    print(
+                        f"  [VERIFY OK] {cid} <- {src_tag} ({m_id}) | "
+                        f"Count={d_rep['total']} | Distinct={d_rep['distinct_from_base']}/{d_rep['total']} | "
+                        f"FaceDiff max={d_rep['max_face_diff']} avg={d_rep['avg_face_diff']} "
+                        f"(max changed px={d_rep['max_changed_pct']}%)"
+                    )
+                    break
                 except Exception as exc:
-                    err_msg = f"{src_tag}: {exc}"
-                    errors.append(err_msg)
+                    errors.append(f"{src_tag}: {exc}")
                     print(f"  [ERROR] {cid} on {src_tag}: {exc}")
-                    if use_backup:
-                        reset_backup_page()
+                    if use_0x:
+                        reset_ox_page()
                     else:
                         reset_srpg_page()
 
-            live2d_found = bool(model_id and sprites_out)
+            live2d_found = bool(model_id and captured_best)
             fallback_reason = ""
+            sprites_out: List[Dict[str, Any]] = []
 
-            if not live2d_found:
-                print(f"  [fallback] {cid}: no dedicated Live2D model on srpg-kr or 0x795e69d8 -> IOP Wiki portrait")
-                fb_sprites, fb_params, fb_detail = crawl_iop_portrait_fallback(
-                    char_cfg, iop_fallbacks, char_dir, skip_existing=args.skip_existing
-                )
+            if live2d_found:
+                sprites_out = write_captured_sprites(char_dir, captured_best)
+            else:
+                print(f"  [fallback] {cid}: no valid Live2D expressions on 0x795e69d8 or srpg-kr -> IOP Wiki portrait")
+                fb_sprites, fb_params, fb_detail = crawl_iop_portrait_fallback(char_cfg, iop_fallbacks, char_dir)
                 sprites_out = fb_sprites
                 locked_params = fb_params
                 source_used = fb_sprites[0]["source"] if fb_sprites else "missing"
                 model_id = char_cfg["doll_id"]
                 err_suffix = f" (errors: {'; '.join(errors)})" if errors else ""
                 fallback_reason = (
-                    f"No dedicated Live2D model on srpg-kr or 0x795e69d8; fallback={fb_detail}{err_suffix}"
+                    f"No valid Live2D model on 0x795e69d8 or srpg-kr; fallback={fb_detail}{err_suffix}"
                 )
 
             existing_catalog[cid] = {
@@ -3636,8 +3617,9 @@ def main() -> None:
                 "live2d_found": live2d_found,
                 "source": source_used,
                 "model_id": model_id or "",
+                "discovered_models": discovered_models,
+                "face_diff_check": diff_report,
                 "fallback_reason": fallback_reason,
-                "available_motions": motions_found,
                 "recommended_scale": (locked_params or {}).get("recommended_scale", 1.0),
                 "recommended_offset_y": (locked_params or {}).get("recommended_offset_y", 0),
                 "face_h_px": (locked_params or {}).get("face_h_px", 128.0),
@@ -3645,7 +3627,6 @@ def main() -> None:
                 "crop_lock": locked_params if live2d_found else None,
                 "sprites": sprites_out,
             }
-            # Incremental checkpoint after every character so network drop never loses progress
             save_catalog_and_manifest(existing_catalog, voice_results)
 
     finally:
@@ -3665,8 +3646,8 @@ def main() -> None:
     s = catalog_doc["summary"]
     print(
         f"\n[DONE] Crawled {s['crawled_characters']}/{s['total_characters']} chars | "
-        f"Sprites={s['total_sprites']} (Expr={s['expression_sprites']}, Pose={s['motion_sprites']}) | "
-        f"Live2D={s['live2d_characters']}, GFL1={s['gfl1_characters']}, Fallback={s['fallback_characters']} | "
+        f"Sprites={s['total_sprites']} | Live2D={s['live2d_characters']}, "
+        f"GFL1={s['gfl1_characters']}, Fallback={s['fallback_characters']} | "
         f"MP3 Voices={s['voices_mp3_ready']}/{s['total_characters']}"
     )
     print(f"[OPEN] {PICKER_HTML_PATH.relative_to(ROOT).as_posix()}")

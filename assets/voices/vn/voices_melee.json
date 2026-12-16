@@ -1,0 +1,137 @@
+{
+  "balthilde": {
+    "file": "assets/voices/vn/balthilde_daily01.mp3",
+    "source": "converted:balthilde_daily01.ogg",
+    "size_kb": 149.7
+  },
+  "colphne": {
+    "file": "assets/voices/vn/colphne_daily01.mp3",
+    "source": "converted:colphne_daily01.ogg",
+    "size_kb": 113.6
+  },
+  "jiangyu": {
+    "file": "assets/voices/vn/jiangyu_daily01.mp3",
+    "source": "converted:jiangyu_daily01.ogg",
+    "size_kb": 74.7
+  },
+  "koleda": {
+    "file": "assets/voices/vn/koleda_daily01.mp3",
+    "source": "converted:koleda_daily01.ogg",
+    "size_kb": 67.7
+  },
+  "krolik": {
+    "file": "assets/voices/vn/krolik_daily01.mp3",
+    "source": "converted:krolik_daily01.ogg",
+    "size_kb": 83.0
+  },
+  "leva": {
+    "file": "assets/voices/vn/leva_daily01.mp3",
+    "source": "converted:leva_daily01.ogg",
+    "size_kb": 142.4
+  },
+  "soppo": {
+    "file": "assets/voices/vn/soppo_daily01.mp3",
+    "source": "converted:soppo_daily01.ogg",
+    "size_kb": 37.4
+  },
+  "vector": {
+    "file": "assets/voices/vn/vector_daily01.mp3",
+    "source": "converted:vector_daily01.ogg",
+    "size_kb": 97.1
+  },
+  "voymastina": {
+    "file": "assets/voices/vn/voymastina_daily01.mp3",
+    "source": "converted:voymastina_daily01.ogg",
+    "size_kb": 208.2
+  },
+  "phaetusa": {
+    "file": "assets/voices/vn/phaetusa_daily01.mp3",
+    "source": "Phaetusa_Daily01_JP.ogg",
+    "size_kb": 101.1
+  },
+  "sweeper": {
+    "file": "assets/voices/vn/sweeper_daily01.mp3",
+    "source": "Phaetusa_Daily02_JP.ogg",
+    "size_kb": 146.7
+  },
+  "welrod": {
+    "file": "assets/voices/vn/welrod_daily01.mp3",
+    "source": "Welrod_Daily01_JP.ogg",
+    "size_kb": 51.5
+  },
+  "qiongjiu": {
+    "file": "assets/voices/vn/qiongjiu_daily01.mp3",
+    "source": "Qiongjiu_Daily01_JP.ogg",
+    "size_kb": 118.5
+  },
+  "suomi": {
+    "file": "assets/voices/vn/suomi_daily01.mp3",
+    "source": "Suomi_Daily01_JP.ogg",
+    "size_kb": 130.5
+  },
+  "persica": {
+    "file": "assets/voices/vn/persica_daily01.mp3",
+    "source": "local:persica_coffee.ogg",
+    "size_kb": 99.8
+  },
+  "springfield": {
+    "file": "assets/voices/vn/springfield_daily01.mp3",
+    "source": "Springfield_Daily01_JP.ogg",
+    "size_kb": 94.0
+  },
+  "centaureissi": {
+    "file": "assets/voices/vn/centaureissi_daily01.mp3",
+    "source": "Centaureissi_Daily01_JP.ogg",
+    "size_kb": 88.8
+  },
+  "klukai": {
+    "file": "assets/voices/vn/klukai_daily01.mp3",
+    "source": "Klukai_Daily01_JP.ogg",
+    "size_kb": 238.5
+  },
+  "asteria": {
+    "file": "assets/voices/vn/asteria_daily01.mp3",
+    "source": "Asteria_Daily01_JP.ogg",
+    "size_kb": 106.9
+  },
+  "cheeta": {
+    "file": "assets/voices/vn/cheeta_daily01.mp3",
+    "source": "Cheeta_Daily01_JP.ogg",
+    "size_kb": 129.5
+  },
+  "papasha": {
+    "file": "assets/voices/vn/papasha_daily01.mp3",
+    "source": "Papasha_Daily01_JP.ogg",
+    "size_kb": 53.6
+  },
+  "nagant": {
+    "file": "assets/voices/vn/nagant_daily01.mp3",
+    "source": "Nagant_Daily01_JP.ogg",
+    "size_kb": 79.3
+  },
+  "peritya": {
+    "file": "assets/voices/vn/peritya_daily01.mp3",
+    "source": "Peritya_Daily01_JP.ogg",
+    "size_kb": 44.7
+  },
+  "vepley": {
+    "file": "assets/voices/vn/vepley_daily01.mp3",
+    "source": "Vepley_Daily01_JP.ogg",
+    "size_kb": 112.7
+  },
+  "mayling": {
+    "file": "assets/voices/vn/mayling_daily01.mp3",
+    "source": "existing_mp3",
+    "size_kb": 116.8
+  },
+  "lee_enfield": {
+    "file": "assets/voices/vn/lee_enfield_daily01.mp3",
+    "source": "MLEMK1_DIALOGUE1_JP.ogg",
+    "size_kb": 17.2
+  },
+  "m1_garand": {
+    "file": "assets/voices/vn/m1_garand_daily01.mp3",
+    "source": "M1_DIALOGUE1_JP.ogg",
+    "size_kb": 55.8
+  }
+}
