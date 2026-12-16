@@ -30,7 +30,7 @@
       "position": "50% 50%"
     },
     "elmo_deck_outside": {
-      "label": "Boong Sau Tàu Elmo",
+      "label": "Mạn Tàu Elmo — Ngoại Cảnh Commonwealth",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
     },
@@ -45,12 +45,12 @@
       "position": "50% 46%"
     },
     "vault111_outside": {
-      "label": "Sườn Đồi Vault 111",
+      "label": "Sườn Đồi Vault 111 — Commonwealth",
       "path": "assets/bg/vn/vault111_outside.webp",
       "position": "50% 48%"
     },
     "firing_range": {
-      "label": "Bãi Bắn Ngoài Trời — Mạn Elmo",
+      "label": "Bãi Bắn Ngoại Ô Sanctuary Hills — Commonwealth",
       "path": "assets/bg/vn/firing_range.webp",
       "position": "50% 45%"
     },
@@ -1995,9 +1995,9 @@
       "type": "dialogue",
       "chapter": "w8",
       "speaker": "m1_garand",
-      "expr": "neutral",
+      "expr": "smug",
       "slot": "right",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "cầm súng lên bóp thử hành trình cò kéo thẳng kêu tách giòn tan, tròn mắt đầy tự hào",
       "text": "Từ bảy viên .45 của cô em M1911 lên hẳn hai mươi viên 9mm mượt như bơ! Lên đời kiểu này thì đến tôi còn muốn đổi vai!"
     },
@@ -2015,7 +2015,7 @@
       "type": "dialogue",
       "chapter": "w8",
       "speaker": "m1_garand",
-      "expr": "neutral",
+      "expr": "shock",
       "slot": "right",
       "motion": "recoil",
       "action": "giật mình lùi lại hai bước, xua tay rối rít",

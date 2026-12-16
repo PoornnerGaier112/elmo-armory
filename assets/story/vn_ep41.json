@@ -30,7 +30,7 @@
       "position": "50% 50%"
     },
     "elmo_deck_outside": {
-      "label": "Boong Sau Tàu Elmo",
+      "label": "Mạn Tàu Elmo — Ngoại Cảnh Commonwealth",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
     },
@@ -45,12 +45,12 @@
       "position": "50% 46%"
     },
     "vault111_outside": {
-      "label": "Sườn Đồi Vault 111",
+      "label": "Sườn Đồi Vault 111 — Commonwealth",
       "path": "assets/bg/vn/vault111_outside.webp",
       "position": "50% 48%"
     },
     "firing_range": {
-      "label": "Bãi Bắn Ngoài Trời — Mạn Elmo",
+      "label": "Bãi Bắn Ngoại Ô Sanctuary Hills — Commonwealth",
       "path": "assets/bg/vn/firing_range.webp",
       "position": "50% 45%"
     },
@@ -2199,7 +2199,7 @@
       "type": "dialogue",
       "chapter": "w7",
       "speaker": "negev",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
       "motion": "bounce",
       "action": "mắt sáng rực, vỗ tay lên cụm sáu nòng thép đen tuyền",
@@ -2251,7 +2251,7 @@
       "type": "dialogue",
       "chapter": "w8",
       "speaker": "ntw_20",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "right",
       "motion": "nod",
       "action": "khẽ mỉm cười hiếm hoi khi nhận ra con dấu đồng hương Nam Phi trên thân ổ xoay",

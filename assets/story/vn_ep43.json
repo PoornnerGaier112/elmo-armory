@@ -30,7 +30,7 @@
       "position": "50% 50%"
     },
     "elmo_deck_outside": {
-      "label": "Boong Sau Tàu Elmo",
+      "label": "Mạn Tàu Elmo — Ngoại Cảnh Commonwealth",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
     },
@@ -45,12 +45,12 @@
       "position": "50% 46%"
     },
     "vault111_outside": {
-      "label": "Sườn Đồi Vault 111",
+      "label": "Sườn Đồi Vault 111 — Commonwealth",
       "path": "assets/bg/vn/vault111_outside.webp",
       "position": "50% 48%"
     },
     "firing_range": {
-      "label": "Bãi Bắn Ngoài Trời — Mạn Elmo",
+      "label": "Bãi Bắn Ngoại Ô Sanctuary Hills — Commonwealth",
       "path": "assets/bg/vn/firing_range.webp",
       "position": "50% 45%"
     },
@@ -1866,7 +1866,7 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "m590",
-      "expr": "neutral",
+      "expr": "smug",
       "slot": "left",
       "motion": "nod",
       "action": "mỉm cười nghiêm trang nhưng đầy tự hào, đặt bàn tay vững chãi lên thân khẩu M1014",
@@ -1930,9 +1930,9 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "negev",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "mắt sáng rực khi vuốt dọc thân súng và gạt thử lẫy thay nòng thần tốc",
       "text": "Một nghìn hai trăm phát mỗi phút chuẩn 7.62 NATO, thay nóng nòng trong ba giây! Tôi nhất định phải mang khẩu MG3 này ra bãi bắn thử một loạt!"
     },

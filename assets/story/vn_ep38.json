@@ -30,7 +30,7 @@
       "position": "50% 50%"
     },
     "elmo_deck_outside": {
-      "label": "Boong Sau Tàu Elmo",
+      "label": "Mạn Tàu Elmo — Ngoại Cảnh Commonwealth",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
     },
@@ -45,12 +45,12 @@
       "position": "50% 46%"
     },
     "vault111_outside": {
-      "label": "Sườn Đồi Vault 111",
+      "label": "Sườn Đồi Vault 111 — Commonwealth",
       "path": "assets/bg/vn/vault111_outside.webp",
       "position": "50% 48%"
     },
     "firing_range": {
-      "label": "Bãi Bắn Ngoài Trời — Mạn Elmo",
+      "label": "Bãi Bắn Ngoại Ô Sanctuary Hills — Commonwealth",
       "path": "assets/bg/vn/firing_range.webp",
       "position": "50% 45%"
     },
@@ -1366,7 +1366,7 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "m1_garand",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
       "motion": "bounce",
       "action": "đập đùi cười sảng khoái, vỗ vai đáp lời Springfield",
@@ -1568,9 +1568,9 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "negev",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "bật nắp hộp tiếp đạn soi rãnh kéo dây, khoanh tay nhếch mép cười đầy hứng khởi",
       "text": "Mượn khóa nòng với trích khí của FG 42, mượn nắp nạp dây của MG 42, ghép lại xong đường hoàng gọi đó là thiết kế riêng. Tôi thực sự nể độ tự tin của mấy ông kỹ sư Mỹ đấy — cơ mà bắn 7.62 NATO đầm tay thế này thì bà chị M60 vẫn cứ là chất!"
     },

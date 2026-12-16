@@ -1,7 +1,7 @@
 {
   "version": 3,
   "series": "Elmo Armory VN All (Melee M1-M7 + Gun Fact Batch 2)",
-  "generated_at": "2026-12-16 20:13:07",
+  "generated_at": "2026-12-17 00:52:38",
   "target_height_px": 820,
   "target_face_ratio": 0.35,
   "sources": {
@@ -10,10 +10,10 @@
   },
   "summary": {
     "characters_count": 54,
-    "batch2_exported_characters": 27,
-    "batch2_copied_files": 239,
-    "unique_files_count": 516,
-    "total_tag_mappings": 637,
+    "batch2_exported_characters": 1,
+    "batch2_copied_files": 9,
+    "unique_files_count": 524,
+    "total_tag_mappings": 646,
     "paste_y_ready_count": 54,
     "voices_mp3_ready": 54,
     "missing_sources_count": 0
@@ -171,22 +171,10 @@
           "size_kb": 48.5
         }
       },
+      "paste_y": 50,
       "crop_lock": {
-        "crop_x0": 291,
-        "crop_y0": 68,
-        "crop_x1": 1241,
-        "crop_y1": 1213,
-        "scale": 0.6725127752192291,
-        "out_w": 663,
-        "paste_x": 12,
-        "paste_y": 50,
-        "face_y_pct": 35.0,
-        "face_h_px": 129.7,
-        "shoulder_w_px": 450.9,
-        "recommended_scale": 0.99,
-        "recommended_offset_y": 1
-      },
-      "paste_y": 50
+        "paste_y": 50
+      }
     },
     "sweeper": {
       "id": "sweeper",
@@ -367,22 +355,10 @@
           "size_kb": 49.0
         }
       },
+      "paste_y": 50,
       "crop_lock": {
-        "crop_x0": 454,
-        "crop_y0": 67,
-        "crop_x1": 1191,
-        "crop_y1": 945,
-        "scale": 0.8770684849793795,
-        "out_w": 670,
-        "paste_x": 12,
-        "paste_y": 50,
-        "face_y_pct": 35.0,
-        "face_h_px": 167.2,
-        "shoulder_w_px": 376.4,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 50
+        "paste_y": 50
+      }
     },
     "welrod": {
       "id": "welrod",
@@ -525,22 +501,10 @@
           "size_kb": 55.7
         }
       },
+      "paste_y": 186,
       "crop_lock": {
-        "crop_x0": 207,
-        "crop_y0": 60,
-        "crop_x1": 1403,
-        "crop_y1": 1022,
-        "scale": 0.6593729462249198,
-        "out_w": 813,
-        "paste_x": 12,
-        "paste_y": 186,
-        "face_y_pct": 35.0,
-        "face_h_px": 171.9,
-        "shoulder_w_px": 319.4,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 186
+        "paste_y": 186
+      }
     },
     "qiongjiu": {
       "id": "qiongjiu",
@@ -680,22 +644,10 @@
           "size_kb": 68.7
         }
       },
+      "paste_y": 77,
       "crop_lock": {
-        "crop_x0": 491,
-        "crop_y0": 79,
-        "crop_x1": 1104,
-        "crop_y1": 896,
-        "scale": 0.9104448133577456,
-        "out_w": 582,
-        "paste_x": 12,
-        "paste_y": 76,
-        "face_y_pct": 35.0,
-        "face_h_px": 172.0,
-        "shoulder_w_px": 423.6,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 76
+        "paste_y": 77
+      }
     },
     "suomi": {
       "id": "suomi",
@@ -850,22 +802,10 @@
           "size_kb": 50.2
         }
       },
+      "paste_y": 186,
       "crop_lock": {
-        "crop_x0": 393,
-        "crop_y0": 56,
-        "crop_x1": 1166,
-        "crop_y1": 1228,
-        "scale": 0.5411167512690356,
-        "out_w": 442,
-        "paste_x": 12,
-        "paste_y": 186,
-        "face_y_pct": 35.0,
-        "face_h_px": 172.0,
-        "shoulder_w_px": 305.8,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 186
+        "paste_y": 186
+      }
     },
     "persica": {
       "id": "persica",
@@ -982,22 +922,10 @@
           "size_kb": 39.8
         }
       },
+      "paste_y": 204,
       "crop_lock": {
-        "crop_x0": 381,
-        "crop_y0": 59,
-        "crop_x1": 1222,
-        "crop_y1": 1263,
-        "scale": 0.5120999219359875,
-        "out_w": 455,
-        "paste_x": 12,
-        "paste_y": 203,
-        "face_y_pct": 34.9,
-        "face_h_px": 171.9,
-        "shoulder_w_px": 238.1,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 203
+        "paste_y": 204
+      }
     },
     "springfield": {
       "id": "springfield",
@@ -1140,22 +1068,10 @@
           "size_kb": 92.9
         }
       },
+      "paste_y": 51,
       "crop_lock": {
-        "crop_x0": 270,
-        "crop_y0": 85,
-        "crop_x1": 1241,
-        "crop_y1": 1024,
-        "scale": 0.8197674698042382,
-        "out_w": 820,
-        "paste_x": 12,
-        "paste_y": 50,
-        "face_y_pct": 35.0,
-        "face_h_px": 156.3,
-        "shoulder_w_px": 490.7,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 50
+        "paste_y": 51
+      }
     },
     "centaureissi": {
       "id": "centaureissi",
@@ -1284,22 +1200,10 @@
           "size_kb": 46.5
         }
       },
+      "paste_y": 206,
       "crop_lock": {
-        "crop_x0": 391,
-        "crop_y0": 52,
-        "crop_x1": 1212,
-        "crop_y1": 1552,
-        "scale": 0.4090167865707434,
-        "out_w": 360,
-        "paste_x": 12,
-        "paste_y": 206,
-        "face_y_pct": 34.9,
-        "face_h_px": 164.9,
-        "shoulder_w_px": 223.7,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 206
+        "paste_y": 206
+      }
     },
     "klukai": {
       "id": "klukai",
@@ -1545,22 +1449,10 @@
           "size_kb": 85.9
         }
       },
+      "paste_y": 50,
       "crop_lock": {
-        "crop_x0": 207,
-        "crop_y0": 55,
-        "crop_x1": 1409,
-        "crop_y1": 1226,
-        "scale": 0.6573881002578522,
-        "out_w": 814,
-        "paste_x": 12,
-        "paste_y": 50,
-        "face_y_pct": 35.0,
-        "face_h_px": 127.9,
-        "shoulder_w_px": 461.1,
-        "recommended_scale": 1.0,
-        "recommended_offset_y": 0
-      },
-      "paste_y": 50
+        "paste_y": 50
+      }
     },
     "asteria": {
       "id": "asteria",
@@ -1741,22 +1633,10 @@
           "size_kb": 60.9
         }
       },
+      "paste_y": 197,
       "crop_lock": {
-        "crop_x0": 246,
-        "crop_y0": 67,
-        "crop_x1": 1414,
-        "crop_y1": 1379,
-        "scale": 0.47515705311250717,
-        "out_w": 579,
-        "paste_x": 12,
-        "paste_y": 197,
-        "face_y_pct": 35.0,
-        "face_h_px": 172.0,
-        "shoulder_w_px": 289.2,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 197
+        "paste_y": 197
+      }
     },
     "cheeta": {
       "id": "cheeta",
@@ -1911,22 +1791,10 @@
           "size_kb": 57.9
         }
       },
+      "paste_y": 51,
       "crop_lock": {
-        "crop_x0": 428,
-        "crop_y0": 63,
-        "crop_x1": 1154,
-        "crop_y1": 1099,
-        "scale": 0.7432812275296444,
-        "out_w": 564,
-        "paste_x": 12,
-        "paste_y": 50,
-        "face_y_pct": 35.0,
-        "face_h_px": 142.9,
-        "shoulder_w_px": 457.4,
-        "recommended_scale": 0.9,
-        "recommended_offset_y": 14
-      },
-      "paste_y": 50
+        "paste_y": 51
+      }
     },
     "papasha": {
       "id": "papasha",
@@ -2053,22 +1921,10 @@
           "size_kb": 50.1
         }
       },
+      "paste_y": 177,
       "crop_lock": {
-        "crop_x0": 302,
-        "crop_y0": 49,
-        "crop_x1": 1334,
-        "crop_y1": 1227,
-        "scale": 0.5460873240248326,
-        "out_w": 588,
-        "paste_x": 12,
-        "paste_y": 177,
-        "face_y_pct": 35.0,
-        "face_h_px": 171.8,
-        "shoulder_w_px": 364.6,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 177
+        "paste_y": 177
+      }
     },
     "nagant": {
       "id": "nagant",
@@ -2208,22 +2064,10 @@
           "size_kb": 66.4
         }
       },
+      "paste_y": 94,
       "crop_lock": {
-        "crop_x0": 409,
-        "crop_y0": 51,
-        "crop_x1": 1191,
-        "crop_y1": 1021,
-        "scale": 0.7485790778818934,
-        "out_w": 609,
-        "paste_x": 12,
-        "paste_y": 94,
-        "face_y_pct": 35.0,
-        "face_h_px": 172.1,
-        "shoulder_w_px": 498.1,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 94
+        "paste_y": 94
+      }
     },
     "peritya": {
       "id": "peritya",
@@ -2363,22 +2207,10 @@
           "size_kb": 36.2
         }
       },
+      "paste_y": 183,
       "crop_lock": {
-        "crop_x0": 472,
-        "crop_y0": 52,
-        "crop_x1": 1123,
-        "crop_y1": 1232,
-        "scale": 0.5395760835178741,
-        "out_w": 375,
-        "paste_x": 12,
-        "paste_y": 183,
-        "face_y_pct": 35.0,
-        "face_h_px": 172.0,
-        "shoulder_w_px": 275.9,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 183
+        "paste_y": 183
+      }
     },
     "vepley": {
       "id": "vepley",
@@ -2560,22 +2392,10 @@
           "size_kb": 58.3
         }
       },
+      "paste_y": 156,
       "crop_lock": {
-        "crop_x0": 261,
-        "crop_y0": 67,
-        "crop_x1": 1346,
-        "crop_y1": 1454,
-        "scale": 0.47848420154912624,
-        "out_w": 543,
-        "paste_x": 12,
-        "paste_y": 156,
-        "face_y_pct": 35.0,
-        "face_h_px": 203.2,
-        "shoulder_w_px": 509.8,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 156
+        "paste_y": 156
+      }
     },
     "mayling": {
       "id": "mayling",
@@ -2773,22 +2593,10 @@
           "size_kb": 73.9
         }
       },
+      "paste_y": 50,
       "crop_lock": {
-        "crop_x0": 401,
-        "crop_y0": 60,
-        "crop_x1": 1334,
-        "crop_y1": 940,
-        "scale": 0.8749852510401223,
-        "out_w": 840,
-        "paste_x": 12,
-        "paste_y": 50,
-        "face_y_pct": 35.0,
-        "face_h_px": 167.1,
-        "shoulder_w_px": 472.9,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 50
+        "paste_y": 50
+      }
     },
     "voymastina": {
       "id": "voymastina",
@@ -2916,22 +2724,10 @@
           "size_kb": 83.1
         }
       },
+      "paste_y": 50,
       "crop_lock": {
-        "crop_x0": 207,
-        "crop_y0": 48,
-        "crop_x1": 1211,
-        "crop_y1": 1056,
-        "scale": 0.7636513422999087,
-        "out_w": 791,
-        "paste_x": 12,
-        "paste_y": 50,
-        "face_y_pct": 35.0,
-        "face_h_px": 144.8,
-        "shoulder_w_px": 652.9,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 50
+        "paste_y": 50
+      }
     },
     "balthilde": {
       "id": "balthilde",
@@ -3031,22 +2827,10 @@
           "size_kb": 64.1
         }
       },
+      "paste_y": 10,
       "crop_lock": {
-        "crop_x0": 238,
-        "crop_y0": 48,
-        "crop_x1": 1219,
-        "crop_y1": 1202,
-        "scale": 0.7016210739614994,
-        "out_w": 712,
-        "paste_x": 12,
-        "paste_y": 10,
-        "face_y_pct": 35.0,
-        "face_h_px": 137.2,
-        "shoulder_w_px": 409.5,
-        "recommended_scale": 0.93,
-        "recommended_offset_y": 10
-      },
-      "paste_y": 10
+        "paste_y": 10
+      }
     },
     "jiangyu": {
       "id": "jiangyu",
@@ -3176,22 +2960,10 @@
           "size_kb": 65.2
         }
       },
+      "paste_y": 55,
       "crop_lock": {
-        "crop_x0": 263,
-        "crop_y0": 68,
-        "crop_x1": 1360,
-        "crop_y1": 1535,
-        "scale": 0.5213654051311208,
-        "out_w": 596,
-        "paste_x": 12,
-        "paste_y": 55,
-        "face_y_pct": 35.0,
-        "face_h_px": 99.4,
-        "shoulder_w_px": 394.4,
-        "recommended_scale": 1.15,
-        "recommended_offset_y": -8
-      },
-      "paste_y": 55
+        "paste_y": 55
+      }
     },
     "krolik": {
       "id": "krolik",
@@ -3417,22 +3189,10 @@
           "size_kb": 63.1
         }
       },
+      "paste_y": 10,
       "crop_lock": {
-        "crop_x0": 493,
-        "crop_y0": 65,
-        "crop_x1": 1140,
-        "crop_y1": 1146,
-        "scale": 0.7496077112754987,
-        "out_w": 509,
-        "paste_x": 12,
-        "paste_y": 10,
-        "face_y_pct": 42.0,
-        "face_h_px": 144.9,
-        "shoulder_w_px": 270.8,
-        "recommended_scale": 1.15,
-        "recommended_offset_y": -8
-      },
-      "paste_y": 10
+        "paste_y": 10
+      }
     },
     "colphne": {
       "id": "colphne",
@@ -3748,22 +3508,10 @@
           "size_kb": 68.7
         }
       },
+      "paste_y": 11,
       "crop_lock": {
-        "crop_x0": 458,
-        "crop_y0": 64,
-        "crop_x1": 1145,
-        "crop_y1": 1268,
-        "scale": 0.6726311076710604,
-        "out_w": 486,
-        "paste_x": 12,
-        "paste_y": 10,
-        "face_y_pct": 35.0,
-        "face_h_px": 123.9,
-        "shoulder_w_px": 303.1,
-        "recommended_scale": 1.03,
-        "recommended_offset_y": -4
-      },
-      "paste_y": 10
+        "paste_y": 11
+      }
     },
     "leva": {
       "id": "leva",
@@ -3944,22 +3692,10 @@
           "size_kb": 61.4
         }
       },
+      "paste_y": 50,
       "crop_lock": {
-        "crop_x0": 272,
-        "crop_y0": 49,
-        "crop_x1": 1317,
-        "crop_y1": 1163,
-        "scale": 0.6911951240268924,
-        "out_w": 746,
-        "paste_x": 12,
-        "paste_y": 50,
-        "face_y_pct": 35.0,
-        "face_h_px": 135.1,
-        "shoulder_w_px": 381.6,
-        "recommended_scale": 0.95,
-        "recommended_offset_y": 7
-      },
-      "paste_y": 50
+        "paste_y": 50
+      }
     },
     "soppo": {
       "id": "soppo",
@@ -4125,22 +3861,10 @@
           "size_kb": 69.9
         }
       },
+      "paste_y": 62,
       "crop_lock": {
-        "crop_x0": 307,
-        "crop_y0": 73,
-        "crop_x1": 1292,
-        "crop_y1": 936,
-        "scale": 0.8778720250349996,
-        "out_w": 889,
-        "paste_x": 12,
-        "paste_y": 62,
-        "face_y_pct": 35.0,
-        "face_h_px": 288.8,
-        "shoulder_w_px": 689.4,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 62
+        "paste_y": 62
+      }
     },
     "koleda": {
       "id": "koleda",
@@ -4385,22 +4109,10 @@
           "size_kb": 79.6
         }
       },
+      "paste_y": 50,
       "crop_lock": {
-        "crop_x0": 179,
-        "crop_y0": 116,
-        "crop_x1": 1552,
-        "crop_y1": 1032,
-        "scale": 0.8406940063091483,
-        "out_w": 1178,
-        "paste_x": 12,
-        "paste_y": 50,
-        "face_y_pct": 35.0,
-        "face_h_px": 150.4,
-        "shoulder_w_px": 421.0,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 50
+        "paste_y": 50
+      }
     },
     "vector": {
       "id": "vector",
@@ -4552,22 +4264,10 @@
           "size_kb": 70.3
         }
       },
+      "paste_y": 81,
       "crop_lock": {
-        "crop_x0": 359,
-        "crop_y0": 59,
-        "crop_x1": 1180,
-        "crop_y1": 894,
-        "scale": 0.8857958971695663,
-        "out_w": 751,
-        "paste_x": 12,
-        "paste_y": 80,
-        "face_y_pct": 35.0,
-        "face_h_px": 171.9,
-        "shoulder_w_px": 502.1,
-        "recommended_scale": 0.88,
-        "recommended_offset_y": 17
-      },
-      "paste_y": 80
+        "paste_y": 81
+      }
     },
     "lee_enfield": {
       "id": "lee_enfield",
@@ -5984,42 +5684,147 @@
       ],
       "source": "live2d_0x795e69d8",
       "model_id": "Tololo SSR",
-      "paste_y": 143,
+      "paste_y": 101,
       "crop_lock": {
-        "crop_x0": 201,
-        "crop_y0": 50,
-        "crop_x1": 1405,
-        "crop_y1": 1552,
-        "scale": 0.4506161097372815,
-        "out_w": 567,
+        "crop_x0": 244,
+        "crop_y0": 79,
+        "crop_x1": 1304,
+        "crop_y1": 1041,
+        "scale": 0.7470937108516063,
+        "out_w": 816,
         "paste_x": 12,
-        "paste_y": 143,
+        "paste_y": 101,
         "face_y_pct": 35.0,
-        "face_h_px": 179.8,
-        "shoulder_w_px": 320.7,
+        "face_h_px": 171.9,
+        "shoulder_w_px": 360.9,
         "recommended_scale": 0.88,
         "recommended_offset_y": 17
       },
-      "scale": 1.1,
+      "scale": 1.04,
       "offsetY": 8,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/tololo_daily01.mp3",
       "sprites": {
-        "neutral": "assets/vn_sprites/tololo/Default.webp",
-        "default": "assets/vn_sprites/tololo/Default.webp"
+        "neutral": "assets/vn_sprites/tololo/EMO_Tololo_Idle_01.webp",
+        "happy": "assets/vn_sprites/tololo/EMO_Tololo_Smile_01.webp",
+        "angry": "assets/vn_sprites/tololo/EMO_Tololo_Angry_01.webp",
+        "shock": "assets/vn_sprites/tololo/EMO_Tololo_Surprised_01.webp",
+        "shy": "assets/vn_sprites/tololo/EMO_Tololo_Shy_01.webp",
+        "serious": "assets/vn_sprites/tololo/EMO_Tololo_Serious_01.webp",
+        "sad": "assets/vn_sprites/tololo/EMO_Tololo_Sad_01.webp",
+        "depressed": "assets/vn_sprites/tololo/EMO_Tololo_Depressed_01.webp",
+        "smile": "assets/vn_sprites/tololo/EMO_Tololo_Smile_01.webp",
+        "surprised": "assets/vn_sprites/tololo/EMO_Tololo_Surprised_01.webp",
+        "think": "assets/vn_sprites/tololo/EMO_Tololo_Think_01.webp"
       },
       "sprite_files": {
-        "Default.webp": {
-          "file": "assets/vn_sprites/tololo/Default.webp",
-          "nuance": "default",
-          "raw_expression": "Default",
+        "EMO_Tololo_Idle_01.webp": {
+          "file": "assets/vn_sprites/tololo/EMO_Tololo_Idle_01.webp",
+          "nuance": "idle",
+          "raw_expression": "EMO_Tololo_Idle_01",
           "suggested_tag": "neutral",
           "source": "live2d_0x795e69d8",
           "model_id": "Tololo SSR",
-          "width": 567,
+          "width": 816,
           "height": 820,
           "face_y_pct": 35.0,
-          "size_kb": 57.2
+          "size_kb": 66.3
+        },
+        "EMO_Tololo_Sad_01.webp": {
+          "file": "assets/vn_sprites/tololo/EMO_Tololo_Sad_01.webp",
+          "nuance": "sad",
+          "raw_expression": "EMO_Tololo_Sad_01",
+          "suggested_tag": "sad",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Tololo SSR",
+          "width": 816,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 66.3
+        },
+        "EMO_Tololo_Shy_01.webp": {
+          "file": "assets/vn_sprites/tololo/EMO_Tololo_Shy_01.webp",
+          "nuance": "shy",
+          "raw_expression": "EMO_Tololo_Shy_01",
+          "suggested_tag": "shy",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Tololo SSR",
+          "width": 816,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 66.6
+        },
+        "EMO_Tololo_Angry_01.webp": {
+          "file": "assets/vn_sprites/tololo/EMO_Tololo_Angry_01.webp",
+          "nuance": "angry",
+          "raw_expression": "EMO_Tololo_Angry_01",
+          "suggested_tag": "angry",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Tololo SSR",
+          "width": 816,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 66.3
+        },
+        "EMO_Tololo_Smile_01.webp": {
+          "file": "assets/vn_sprites/tololo/EMO_Tololo_Smile_01.webp",
+          "nuance": "smile",
+          "raw_expression": "EMO_Tololo_Smile_01",
+          "suggested_tag": "happy",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Tololo SSR",
+          "width": 816,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 66.3
+        },
+        "EMO_Tololo_Think_01.webp": {
+          "file": "assets/vn_sprites/tololo/EMO_Tololo_Think_01.webp",
+          "nuance": "think",
+          "raw_expression": "EMO_Tololo_Think_01",
+          "suggested_tag": "serious",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Tololo SSR",
+          "width": 816,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 66.2
+        },
+        "EMO_Tololo_Serious_01.webp": {
+          "file": "assets/vn_sprites/tololo/EMO_Tololo_Serious_01.webp",
+          "nuance": "serious",
+          "raw_expression": "EMO_Tololo_Serious_01",
+          "suggested_tag": "serious",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Tololo SSR",
+          "width": 816,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 66.3
+        },
+        "EMO_Tololo_Depressed_01.webp": {
+          "file": "assets/vn_sprites/tololo/EMO_Tololo_Depressed_01.webp",
+          "nuance": "depressed",
+          "raw_expression": "EMO_Tololo_Depressed_01",
+          "suggested_tag": "sad",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Tololo SSR",
+          "width": 816,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 66.3
+        },
+        "EMO_Tololo_Surprised_01.webp": {
+          "file": "assets/vn_sprites/tololo/EMO_Tololo_Surprised_01.webp",
+          "nuance": "surprised",
+          "raw_expression": "EMO_Tololo_Surprised_01",
+          "suggested_tag": "shock",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Tololo SSR",
+          "width": 816,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 66.3
         }
       }
     },
