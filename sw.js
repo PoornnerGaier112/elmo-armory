@@ -1,17 +1,19 @@
 /* ============================================================================
- * ELMO ARMORY V4.1d — LIGHTWEIGHT OFFLINE PWA SERVICE WORKER (sw.js)
+ * ELMO ARMORY V4.2 — LIGHTWEIGHT OFFLINE PWA SERVICE WORKER (sw.js)
  * - Cache-First: CSS, Fonts (.woff/.woff2), lightweight UI icons & lazy-loaded elmo_arcade.js
- *   (KHÔNG precache assets/bgm/arcade/, assets/voices/skills/, assets/chibi_anim/,
- *    assets/arcade/vn_bg/ hay assets/arcade/vn_sprites/ để giữ tải trang đầu siêu nhẹ trên iOS)
- * - Network-First: index.html, assets/data/*.js|json (trừ elmo_arcade.js), và Story/LN JSON/JS
+ *   (TUYỆT ĐỐI KHÔNG precache assets/vn_sprites/, assets/voices/vn/, assets/bgm/vn/,
+ *    assets/sfx/vn/, assets/bgm/arcade/, assets/voices/skills/ hay assets/chibi_anim/
+ *    để giữ tải trang đầu & RAM Safari iPhone siêu nhẹ — chỉ cache runtime theo yêu cầu)
+ * - Network-First: index.html, vn_player.html, assets/data/*.js|json (trừ elmo_arcade.js),
+ *   và Story/LN/VN JSON/JS
  * ============================================================================ */
-const CACHE_VER = "v4.1d";
+const CACHE_VER = "v4.2";
 const CACHE_NAME = `elmo-armory-${CACHE_VER}`;
 
 const PRECACHE_URLS = [
     "./",
     "./manifest.json",
-    "./assets/css/elmo_main.css?v=4.1d",
+    "./assets/css/elmo_main.css?v=4.2",
     "./assets/fonts/Monofonto.woff",
     "./assets/fonts/Overseer.woff",
     "./assets/logo_elmo.png",
@@ -37,7 +39,10 @@ self.addEventListener("activate", (event) => {
 function isHeavySkipPath(p) {
     return (
         p.includes("/assets/bgm/arcade/") ||
+        p.includes("/assets/bgm/vn/") ||
         p.includes("/assets/voices/skills/") ||
+        p.includes("/assets/voices/vn/") ||
+        p.includes("/assets/sfx/vn/") ||
         p.includes("/assets/chibi_anim/")
     );
 }

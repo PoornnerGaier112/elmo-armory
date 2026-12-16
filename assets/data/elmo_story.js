@@ -28,6 +28,7 @@
     const storyReaderTopBar = document.getElementById("storyReaderTopBar");
     const storyReaderLabel = document.getElementById("storyReaderLabel");
     const storyReaderBody = document.getElementById("storyReaderBody");
+    const storyOpenVnBtn = document.getElementById("storyOpenVnBtn");
     const storyBackLobbyBtn = document.getElementById("storyBackLobbyBtn");
     const storyBackLobbyBtnFoot = document.getElementById("storyBackLobbyBtnFoot");
     const storyCalmToggleBtn = document.getElementById("storyCalmToggleBtn");
@@ -575,6 +576,33 @@
     })();
     window.__elmoReaderCore = readerCore;
 
+    // Bản đồ các tập thực sự đã có file assets/story/vn_<key>.json trên đĩa (được render_web.py đồng bộ tự động)
+    const VN_EPISODE_MAP = /*__VN_EPISODE_MAP__*/ {"ep_37":"ep37","ep_38":"ep38","ep_39":"ep39","ep_40":"ep40","ep_41":"ep41","ep_42":"ep42","ep_43":"ep43","ep_44":"ep44","ep_m1":"m1","ep_m2":"m2","ep_m3":"m3","ep_m4":"m4","ep_m5":"m5","ep_m6":"m6","ep_m7":"m7"} /*__VN_EPISODE_MAP_END__*/;
+
+    function getVnKeyForEpisode(epId) {
+        if (!epId) return "";
+        const key = VN_EPISODE_MAP[String(epId)];
+        return typeof key === "string" ? key : "";
+    }
+
+    function rememberLobbyReturnTarget() {
+        try {
+            const curFile = (window.location && window.location.pathname
+                ? window.location.pathname.split("/").pop() || ""
+                : "").toLowerCase();
+            const retPage = curFile === "preview.html" ? "preview.html#story" : "index.html#story";
+            sessionStorage.setItem("elmo_vn_return_page", retPage);
+        } catch (_) {}
+    }
+
+    function openVnEpisode(vnKey, epId) {
+        if (!vnKey) return;
+        if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
+        if (epId && window.__elmoAch) window.__elmoAch.record("gunfact_read", epId);
+        rememberLobbyReturnTarget();
+        window.location.href = `vn_player.html?ep=${encodeURIComponent(vnKey)}`;
+    }
+
     let storyIndexData = null;
     const episodeCache = {};
     const pendingEpisodeResolvers = {};
@@ -916,27 +944,41 @@
             const themeCls = ep.title_theme ? `ep-theme-${esc(ep.title_theme)}` : "";
             const titleInner = ep.title_html || esc(ep.title);
             const isEx = Boolean(ep.is_ex || ep.number === "EX");
+            const vnKey = getVnKeyForEpisode(ep.id);
+            const hasVn = Boolean(vnKey);
             const badgeTxt = isEx ? "★ TẬP EX · GRAND FINALE" : `${esc(ep.season_short || "Mùa 1")} &middot; TẬP ${esc(ep.number)}`;
-            const coverTip = isEx ? "Bấm để đọc ★ Tập EX (Grand Finale)" : `Bấm để đọc Tập ${ep.number}`;
+            const coverTip = hasVn
+                ? `Bấm để xem Tập ${ep.number} bản Visual Novel`
+                : (isEx ? "Bấm để đọc ★ Tập EX (Grand Finale)" : `Bấm để đọc Tập ${ep.number}`);
+            const vnBadgeHtml = hasVn
+                ? `<span class="story-ep-vn-badge" title="Tập này đã có phiên bản Visual Novel có lồng tiếng, nhân vật &amp; SFX">🎬 VISUAL NOVEL</span>`
+                : "";
+            const actionsHtml = hasVn
+                ? `<div class="story-ep-actions">
+                        <button type="button" class="story-text-fallback-btn" data-read-text-ep="${esc(ep.id)}" title="Đọc bản văn bản tra cứu truyền thống">📄 Bản chữ</button>
+                        <button type="button" class="story-read-cta story-read-cta-vn" data-open-vn="${esc(vnKey)}" data-ep-id="${esc(ep.id)}" title="Mở Tập ${esc(ep.number)} bản Visual Novel">▶ VISUAL NOVEL</button>
+                   </div>`
+                : `<button type="button" class="story-read-cta" data-read-ep="${esc(ep.id)}">▶ ĐỌC TẬP</button>`;
 
             return `
-                <article class="story-ep-card" style="--ep-accent:${esc(ep.accent || "#ff6b2b")}">
-                    <div class="story-ep-cover" data-read-ep="${esc(ep.id)}" title="${esc(coverTip)}">
+                <article class="story-ep-card${hasVn ? " has-vn" : ""}" style="--ep-accent:${esc(ep.accent || "#ff6b2b")}"${hasVn ? ` data-vn-key="${esc(vnKey)}" data-ep-id="${esc(ep.id)}"` : ""}>
+                    <div class="story-ep-cover" ${hasVn ? `data-open-vn="${esc(vnKey)}" data-ep-id="${esc(ep.id)}"` : `data-read-ep="${esc(ep.id)}"`} title="${esc(coverTip)}">
                         <div class="story-ep-cover-img" style="background-image:url('${esc(ep.cover_bg || "assets/story/covers/ep_01.jpg")}')"></div>
                         <div class="story-ep-cover-scrim"></div>
                         <span class="story-ep-num-badge">${badgeTxt}</span>
+                        ${vnBadgeHtml}
                         <span class="story-ep-cover-watermark">${esc(ep.number)}</span>
                     </div>
                     <div class="story-ep-info">
                         <span class="story-ep-kicker">${esc(ep.tag)}</span>
-                        <h3 class="story-ep-title ${themeCls}" data-read-ep="${esc(ep.id)}">${titleInner}</h3>
+                        <h3 class="story-ep-title ${themeCls}" ${hasVn ? `data-open-vn="${esc(vnKey)}" data-ep-id="${esc(ep.id)}"` : `data-read-ep="${esc(ep.id)}"`}>${titleInner}</h3>
                         <p class="story-ep-summary">${esc(ep.summary)}</p>
                         <div class="story-ep-bottom">
                             <div class="story-ep-cast-row">
                                 <div class="story-ep-chibis">${chibisHtml}</div>
                                 <span class="story-ep-stat-pill">${ep.weapon_count} ${String(ep.id || "").startsWith("ep_m") ? "món cận chiến" : "khẩu súng"} &middot; ${ep.dialogue_count} đoạn thoại</span>
                             </div>
-                            <button type="button" class="story-read-cta" data-read-ep="${esc(ep.id)}">▶ ĐỌC TẬP</button>
+                            ${actionsHtml}
                         </div>
                     </div>
                 </article>
@@ -1143,6 +1185,20 @@
         if (storyReaderBody) storyReaderBody.style.setProperty("--ep-accent", ep.accent || "#ff6b2b");
         if (storyReaderLabel) {
             storyReaderLabel.textContent = `${sPrefix} — ${ep.title}`;
+        }
+        if (storyOpenVnBtn) {
+            const vnKey = getVnKeyForEpisode(ep.id);
+            if (vnKey) {
+                storyOpenVnBtn.href = `vn_player.html?ep=${encodeURIComponent(vnKey)}`;
+                storyOpenVnBtn.dataset.vnKey = vnKey;
+                storyOpenVnBtn.dataset.epId = ep.id;
+                storyOpenVnBtn.classList.remove("hidden");
+            } else {
+                storyOpenVnBtn.href = "#";
+                storyOpenVnBtn.dataset.vnKey = "";
+                storyOpenVnBtn.dataset.epId = "";
+                storyOpenVnBtn.classList.add("hidden");
+            }
         }
 
         [storyPrevEpBtn, storyPrevEpBtnFoot].forEach((b) => {
@@ -1409,13 +1465,19 @@
     if (storyLatestGunChip) {
         storyLatestGunChip.addEventListener("click", () => {
             const tid = storyLatestGunChip.dataset.targetEp || getLatestEpisodesInfo().latestGun?.id;
-            if (tid) openEpisodeReader(tid);
+            if (!tid) return;
+            const vnKey = getVnKeyForEpisode(tid);
+            if (vnKey) openVnEpisode(vnKey, tid);
+            else openEpisodeReader(tid);
         });
     }
     if (storyLatestMeleeChip) {
         storyLatestMeleeChip.addEventListener("click", () => {
             const tid = storyLatestMeleeChip.dataset.targetEp || getLatestEpisodesInfo().latestMelee?.id;
-            if (tid) openEpisodeReader(tid);
+            if (!tid) return;
+            const vnKey = getVnKeyForEpisode(tid);
+            if (vnKey) openVnEpisode(vnKey, tid);
+            else openEpisodeReader(tid);
         });
     }
 
@@ -1543,10 +1605,33 @@
     // Episode cards click delegation
     if (storyEpList) {
         storyEpList.addEventListener("click", (e) => {
+            const textBtn = e.target.closest("[data-read-text-ep]");
+            if (textBtn) {
+                e.stopPropagation();
+                e.preventDefault();
+                openEpisodeReader(textBtn.dataset.readTextEp);
+                return;
+            }
+            const vnTrigger = e.target.closest("[data-open-vn]");
+            if (vnTrigger && vnTrigger.dataset.openVn) {
+                openVnEpisode(vnTrigger.dataset.openVn, vnTrigger.dataset.epId || "");
+                return;
+            }
+            const vnCard = e.target.closest(".story-ep-card[data-vn-key]");
+            if (vnCard && vnCard.dataset.vnKey) {
+                openVnEpisode(vnCard.dataset.vnKey, vnCard.dataset.epId || "");
+                return;
+            }
             const readTrigger = e.target.closest("[data-read-ep]");
             if (readTrigger) {
                 openEpisodeReader(readTrigger.dataset.readEp);
             }
+        });
+    }
+    if (storyOpenVnBtn) {
+        storyOpenVnBtn.addEventListener("click", () => {
+            if (typeof window.__elmoStopAllAudio === "function") window.__elmoStopAllAudio();
+            rememberLobbyReturnTarget();
         });
     }
 

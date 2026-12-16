@@ -1723,7 +1723,7 @@
     <!-- FLOATING TOP-LEFT TAG -->
     <div class="hud-float-left">
       <div class="hud-top-row">
-        <a href="index.html" class="hud-home-btn" id="btnHome" title="Về Sảnh chính">
+        <a href="index.html#story" class="hud-home-btn" id="btnHome" title="Về Sảnh Truyện Elmo">
           <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
           <span class="hud-home-lbl">Sảnh chính</span>
         </a>
@@ -1971,7 +1971,7 @@
           <div class="outro-actions" id="outroActions">
             <div class="outro-actions-nav" id="outroEpNav"></div>
             <div class="outro-actions-main">
-              <a href="vn_sprites_preview.html" class="wc-ghost-btn outro-ep-btn">Duyệt Sprites</a>
+              <a href="index.html#story" class="wc-ghost-btn outro-ep-btn" id="btnOutroHome">Về Sảnh Truyện</a>
               <button type="button" class="gfl-primary-btn" id="btnReplay">Chơi lại từ đầu</button>
             </div>
           </div>
@@ -2090,6 +2090,8 @@
     summaryLead: document.getElementById('summaryLead'),
     summaryTbody: document.getElementById('summaryTbody'),
     outroEpNav: document.getElementById('outroEpNav'),
+    btnHome: document.getElementById('btnHome'),
+    btnOutroHome: document.getElementById('btnOutroHome'),
     btnReplay: document.getElementById('btnReplay'),
     bgmToggle: document.getElementById('bgmToggle'),
     bgmVol: document.getElementById('bgmVol'),
@@ -2149,6 +2151,39 @@
   let currentVoiceAudio = null;
   let voiceFadeTimer = null;
   let voiceFadeInterval = null;
+
+  function resolveLobbyReturnUrl() {
+    const fallback = 'index.html#story';
+    const STORE_KEY = 'elmo_vn_return_page';
+    try {
+      const ref = document.referrer || '';
+      if (ref) {
+        const refUrl = new URL(ref, location.href);
+        const sameOrigin = location.protocol === 'file:'
+          ? refUrl.protocol === 'file:'
+          : refUrl.origin === location.origin;
+        const fname = (refUrl.pathname.split('/').pop() || '').toLowerCase();
+        if (sameOrigin && (fname === '' || fname === 'index.html' || fname === 'preview.html')) {
+          const target = (fname === 'preview.html' ? 'preview.html' : 'index.html') + '#story';
+          try { sessionStorage.setItem(STORE_KEY, target); } catch (_) {}
+          return target;
+        }
+      }
+    } catch (_) {}
+    try {
+      const saved = sessionStorage.getItem(STORE_KEY);
+      if (saved && /^(?:index\.html|preview\.html)#story$/.test(saved)) {
+        return saved;
+      }
+    } catch (_) {}
+    return fallback;
+  }
+
+  function applyLobbyReturnLinks() {
+    const href = resolveLobbyReturnUrl();
+    if (els.btnHome) els.btnHome.setAttribute('href', href);
+    if (els.btnOutroHome) els.btnOutroHome.setAttribute('href', href);
+  }
 
   function resolveEpisodeKey() {
     const raw = new URLSearchParams(location.search).get('ep') || 'm5';
@@ -3334,6 +3369,7 @@
   });
 
   async function init() {
+    applyLobbyReturnLinks();
     EP_KEY = resolveEpisodeKey();
     populateTocEpBar();
     const data = await loadEpisodeData(EP_KEY);

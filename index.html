@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Roboto+Condensed:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Oswald:wght@600;700&family=Oxanium:wght@600;700&family=Phudu:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Russo+One&family=VT323&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Oswald:wght@600;700&family=Oxanium:wght@600;700&family=Phudu:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Russo+One&family=VT323&display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/elmo_main.css?v=4.1d">
+<link rel="stylesheet" href="assets/css/elmo_main.css?v=4.2">
 </head>
 <body>
 <div class="wiki-backdrop" aria-hidden="true">
@@ -594,6 +594,7 @@
                         <span id="storyReaderLabel" style="font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:14.5px; font-weight:700; color:#f8fafc;"></span>
                     </div>
                     <div class="story-reader-controls story-reader-right">
+                        <a href="#" class="g-btn story-vn-switch-btn hidden" id="storyOpenVnBtn" title="Mở tập này ở chế độ Visual Novel">▶ <span class="vn-full">Xem bản Visual Novel</span><span class="vn-short">VN</span></a>
                         <div class="reader-settings-drawer" id="storyReaderSettingsDrawer">
                             <button type="button" class="g-mini-btn reader-calm-btn" id="storyCalmToggleBtn" title="Chế độ Đọc Tĩnh Café Zucchero (tắt nền mờ &amp; chuyển giấy tối dịu ấm mắt)">☕ Đọc Tĩnh</button>
                             <button type="button" class="g-mini-btn reader-lh-btn" id="storyLineHeightBtn" title="Đổi nhanh giãn dòng (1.65 / 1.85 / 2.05)">↕ 1.85</button>
@@ -1176,7 +1177,7 @@
 
 <div id="easterToast" class="easter-toast" role="status" aria-live="polite"></div>
 
-<script src="assets/data/elmo_payload.js?v=4.1d"></script>
+<script src="assets/data/elmo_payload.js?v=4.2"></script>
 
 <script>
 (function () {
@@ -2981,7 +2982,7 @@
     applyFilterAndRender();
 })();
 </script>
-<script src="assets/data/elmo_gacha.js?v=4.1d"></script>
+<script src="assets/data/elmo_gacha.js?v=4.2"></script>
 <script>
 /* Lazy-load story_data_fallback.js & elmo_story.js khi mở Tab Truyện hoặc nhảy liên kết chéo Gun Fact */
 (function () {
@@ -3001,10 +3002,10 @@
         if (!storyLoadPromise) {
             const isLocalFile = Boolean(window.location && window.location.protocol === "file:");
             const fallbackStep = isLocalFile
-                ? loadScriptSeq("assets/story/story_data_fallback.js?v=4.1d").catch(() => {})
+                ? loadScriptSeq("assets/story/story_data_fallback.js?v=4.2").catch(() => {})
                 : Promise.resolve();
             storyLoadPromise = fallbackStep
-                .then(() => loadScriptSeq("assets/data/elmo_story.js?v=4.1d"))
+                .then(() => loadScriptSeq("assets/data/elmo_story.js?v=4.2"))
                 .then(() => { window.__elmoStoryModuleReady = true; })
                 .catch((err) => {
                     storyLoadPromise = null;
@@ -3047,10 +3048,22 @@
             if (typeof obj.tgm === "boolean") localStorage.setItem("elmo_ln_tgm_v1", obj.tgm ? "1" : "0");
         } catch (_) {}
     };
+    function activateStoryTabIfHashed() {
+        if (window.location && window.location.hash === "#story") {
+            if (typeof window.__elmoSwitchMainTab === "function") {
+                window.__elmoSwitchMainTab("story");
+            } else {
+                const storyTabBtn = document.querySelector('.main-tab-btn[data-tab="story"]');
+                if (storyTabBtn) storyTabBtn.click();
+            }
+        }
+    }
+    activateStoryTabIfHashed();
+    window.addEventListener("hashchange", activateStoryTabIfHashed);
 })();
 </script>
-<script src="assets/data/elmo_cutscenes.js?v=4.1d" defer></script>
-<script src="assets/data/elmo_achievements.js?v=4.1d" defer></script>
+<script src="assets/data/elmo_cutscenes.js?v=4.2" defer></script>
+<script src="assets/data/elmo_achievements.js?v=4.2" defer></script>
 <script>
 /* Đăng ký PWA Service Worker (sw.js) — chỉ kích hoạt ngoài file:// */
 if ("serviceWorker" in navigator && location.protocol !== "file:" && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
