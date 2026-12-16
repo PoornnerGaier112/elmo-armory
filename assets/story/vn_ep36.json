@@ -1056,8 +1056,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "chạy tia quét laser",
-      "text": "Báo cáo Chỉ huy! Mười một khẩu: sáu khẩu mới toanh, năm khẩu khách quen, em để cuối kiểm lướt cho gọn ạ!"
+      "action": "chạy tia quét laser dọc dãy hòm, cười tươi",
+      "text": "Báo cáo Chỉ huy! Tổng cộng mười một khẩu: sáu khẩu mới toanh, còn năm khẩu khách quen em dồn ra cuối duyệt lướt cho nhanh ạ!"
     },
     {
       "type": "dialogue",
@@ -1066,8 +1066,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "gõ máy lia lịa",
-      "text": "Sáu khẩu mới thì chưa có chính chủ nào trên Elmo. Bốn cô Griffin đang vắng, hai khẩu vô chủ!"
+      "action": "gõ máy tính bảng lia lịa",
+      "text": "Trong sáu khẩu mới thì chưa có chính chủ nào trên tàu Elmo đâu ạ: bốn cô thời Griffin còn vắng, hai khẩu kia vô chủ!"
     },
     {
       "type": "dialogue",
@@ -1076,8 +1076,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "ngậm kẹo ló đầu vào cửa",
-      "text": "Miễn trong đó không có con sóc Bỉ nào thì thiên tài đây đứng xem."
+      "action": "ngậm kẹo mút ló đầu qua khung cửa",
+      "text": "Miễn bên trong đừng lòi ra con sóc Bỉ nào nữa thì thiên tài đây chịu khó đứng xem một lát."
     },
     {
       "type": "dialogue",
@@ -1086,8 +1086,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "cười tươi",
-      "text": "Mở hòm đầu nào! Mời chị Springfield với chị Florence ạ!"
+      "action": "vẫy tay hào hứng",
+      "text": "Mở hòm đầu tiên luôn nào! Mời chị Springfield với chị Florence ạ!"
     },
     {
       "type": "narration",
@@ -1128,11 +1128,11 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "springfield",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "right",
       "motion": "nod",
-      "action": "vuốt báng gỗ óc chó",
-      "text": "Cuối cùng hàng thật cũng tới. Nhớ chị Thompson quá: vest chỉnh tề, đĩa opera, ly rượu, gọi Chỉ huy là 'Boss'."
+      "action": "nhẹ nhàng vuốt dọc báng gỗ óc chó, mỉm cười hoài niệm",
+      "text": "Cuối cùng hàng thật cũng tới rồi. Nhớ chị đại Thompson quá: lúc nào cũng vest chỉnh tề, mở đĩa opera nhâm nhi rượu rồi gọi Chỉ huy là 'Boss'."
     },
     {
       "type": "dialogue",
@@ -1141,8 +1141,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "nháy mắt tinh quái",
-      "text": "Em nói rồi mà~ Chị đại đâu thèm mấy tia laser lòe loẹt. Phải là .45 đanh thép mới hợp giọng opera!"
+      "action": "nháy mắt đầy tinh quái",
+      "text": "Em đã bảo từ hồi thấy khẩu Laser RCW rồi mà~ Chị đại đời nào thèm mấy tia sáng lòe loẹt, cứ phải đạn .45 đanh thép thế này mới xứng giọng opera chứ!"
     },
     {
       "type": "dialogue",
@@ -1151,8 +1151,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "đặt cốp hàng Triggermen bên cạnh",
-      "text": "So hàng bản địa năm 2077 đi! Tay kéo vặn sang trái, ép ôm băng trống, đạn .45 mà yếu như súng hơi."
+      "action": "đặt cốp khẩu súng thu của đám Triggermen ngay bên cạnh",
+      "text": "Lôi hàng bản địa năm 2077 ra mà rửa mắt đi mấy bà chị! Tay kéo thì vặn ngược sang trái, ép ôm băng trống, bắn đạn .45 mà yếu xìu như súng hơi!"
     },
     {
       "type": "dialogue",
@@ -1161,8 +1161,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "cười khúc khích",
-      "text": "Trừ khi là Spray n' Pray của cô Cricket, không thì xả cả trống chỉ tổ đốt nắp chai của Chỉ huy~ Aha~♡"
+      "action": "ôm bụng cười khúc khích",
+      "text": "Trừ khi vớ được khẩu Spray n' Pray của cô thương nhân Cricket, không thì sấy hết cả trống cũng chỉ tổ đốt sạch nắp chai của ông chú Chỉ huy thôi~ Aha~♡"
     },
     {
       "type": "weapon_card",
@@ -1193,8 +1193,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "nâng khẩu súng rằn ri",
-      "text": "Cậu Owen 23 tuổi bị tướng lĩnh gạt đi, chán quá nhét nguyên mẫu vào bao đường rồi vứt nhà kho."
+      "action": "nâng khẩu tiểu liên sơn rằn ri lên, giọng đầy hứng thú",
+      "text": "Hồi đó cậu thanh niên Evelyn Owen mới 23 tuổi bị tướng lĩnh gạt phắt thiết kế, chán quá nhét nguyên mẫu vào bao đường vứt xó nhà kho."
     },
     {
       "type": "dialogue",
@@ -1203,8 +1203,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "nod",
-      "action": "mỉm cười",
-      "text": "May mà ông hàng xóm Wardell, giám đốc xưởng thép, nhặt được. Lính Úc sau này gọi nó là Người tình của lính."
+      "action": "mỉm cười dịu dàng",
+      "text": "May sao ông hàng xóm Wardell làm giám đốc xưởng thép tình cờ nhặt được. Sau này lính Úc quý nó tới mức gọi là 'Người tình của lính' đấy."
     },
     {
       "type": "dialogue",
@@ -1213,8 +1213,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "chỉ lên nóc súng",
-      "text": "Băng đạn mọc trên đầu? Thiết kế kiểu gì vậy?"
+      "action": "chỉ tay lên đỉnh súng, nhăn mặt",
+      "text": "Ủa, băng đạn cắm chổng ngược mọc ngay trên nóc? Kiểu thiết kế dị hợm gì vậy?"
     },
     {
       "type": "dialogue",
@@ -1223,8 +1223,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "kiểm tra vách ngăn",
-      "text": "Kiểu sống sót. Trọng lực đẩy đạn xuống, bùn khó chui vào. Hậu bối F1 của Úc cũng kế thừa cách đó."
+      "action": "kiểm tra vách ngăn khóa nòng",
+      "text": "Kiểu thiết kế để sống sót đấy. Trọng lực đẩy đạn xuống mượt hơn mà bùn cát lại khó lọt vào máy — hậu bối F1 của Úc sau này cũng học y nguyên cách đó."
     },
     {
       "type": "weapon_card",
@@ -1258,8 +1258,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "nâng khẩu súng đầy thân thuộc",
-      "text": "Súng của L85A1, bạn cùng tổ Anh Quốc với tôi. Cô ấy hiền lắm, chỉ hay tự ti vì chuyện kẹt đạn."
+      "action": "nâng khẩu súng bằng ánh mắt thân thuộc",
+      "text": "Khẩu của cô bạn L85A1 chung tổ Anh Quốc với tôi đấy. Tính cô ấy hiền lành lắm, chỉ tội hay tự ti vì mang tiếng kẹt đạn từ đời đầu."
     },
     {
       "type": "dialogue",
@@ -1268,18 +1268,18 @@
       "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "khoanh tay nhếch môi",
-      "text": "Tự ti là phải. Cọ áo giáp rớt băng, dính thuốc muỗi chảy ốp. May còn biết gọi Heckler & Koch."
+      "action": "khoanh tay nhếch môi không chút nể nang",
+      "text": "Tự ti cũng chẳng oan đâu. Cọ áo giáp thì rớt băng, dính thuốc xịt muỗi thì chảy cả ốp nhựa — may mà cuối cùng còn biết gọi Heckler & Koch sang cứu."
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "centaureissi",
-      "expr": "serious",
+      "expr": "happy",
       "slot": "right",
       "motion": "nod",
-      "action": "đẩy gọng kính",
-      "text": "Cùng dòng pít-tông từ cụ AR-18 cả, nên xưởng Oberndorf đã chăm sóc tiểu thư SA80 rất tận tâm ạ."
+      "action": "đẩy nhẹ gọng kính mỉm cười lịch thiệp",
+      "text": "Cũng chung dòng máu pít-tông ngắn từ cụ AR-18 cả, nên xưởng Oberndorf nhà tôi đã chăm sóc tiểu thư SA80 rất tận tâm đấy ạ."
     },
     {
       "type": "dialogue",
@@ -1288,8 +1288,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "cười rất lịch sự",
-      "text": "Cảm ơn. Nước Anh sẽ ghi nhớ… cả hóa đơn lẫn giọng điệu."
+      "action": "mỉm cười cực kỳ lịch sự",
+      "text": "Đa tạ nhé. Nước Anh chắc chắn sẽ ghi nhớ rất kỹ... cả tấm hóa đơn lẫn cái giọng điệu vừa rồi."
     },
     {
       "type": "narration",
@@ -1333,8 +1333,8 @@
       "expr": "shy",
       "slot": "right",
       "motion": "nod",
-      "action": "đỏ mặt vỗ trán",
-      "text": "Á á! Hôm trước em nhớ Maxim 9 mà quên chị Mini-14 vào cùng lúc! Sửa lại: năm cô vắng, một khẩu vô chủ!"
+      "action": "đỏ mặt vỗ trán cái bốp",
+      "text": "Á á chết rồi! Hôm trước em nhớ chị Maxim 9 mà sót mất chị Mini-14 vào cùng đợt! Em sửa sổ liền: năm cô còn vắng, một khẩu vô chủ ạ!"
     },
     {
       "type": "dialogue",
@@ -1343,8 +1343,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "vỗ vai Mayling cười",
-      "text": "May mà kịp! 'Cháu nội' của chị mà biết bị bỏ sót là chống nạnh mắng: anh đúng là hay quên!"
+      "action": "vỗ vai Mayling cười lớn",
+      "text": "May mà sửa kịp nhé! Con bé 'cháu nội' của chị mà nghe tin bị bỏ sót là lại chống nạnh mắng 'anh đúng là hay quên' ngay đấy!"
     },
     {
       "type": "dialogue",
@@ -1353,8 +1353,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "gập báng kêu tách",
-      "text": "Báng thép này chuẩn phim The A-Team! Đặc nhiệm GIGN của Pháp cũng mê, gọi nó là Mousqueton A.M.D."
+      "action": "gập thử báng thép kêu tách giòn tan",
+      "text": "Quả báng thép gập này chuẩn chất phim The A-Team luôn! Đặc nhiệm GIGN của Pháp hồi xưa cũng khoái lắm, gọi nó là Mousqueton A.M.D."
     },
     {
       "type": "dialogue",
@@ -1363,8 +1363,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "sờ dọc nòng",
-      "text": "Nòng này dày kiểu 580-series, không phải 'nòng bút chì' đời đầu. Ngon lành cành đào!"
+      "action": "sờ dọc thân nòng, gật gù",
+      "text": "Mừng là nòng này dày dặn chuẩn đời 580-series, không phải cái 'nòng bút chì' đời đầu bắn nóng là tản đạn. Ngon lành cành đào!"
     },
     {
       "type": "weapon_card",
@@ -1395,11 +1395,11 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "nagant",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "vỗ vai Makiatto đắc ý",
-      "text": "Đức cấm khoan nòng nên G41 nặng như chì. Đụng SVT-40 của bọn ta xong là học theo ngay!"
+      "action": "vỗ vai Makiatto cười đầy đắc ý",
+      "text": "Đức xưa cấm khoan lỗ nòng nên làm ra khẩu G41 nặng như cục chì. Tới lúc đụng SVT-40 của tụi tôi ngoài mặt trận là quay xe học theo ngay lập tức!"
     },
     {
       "type": "dialogue",
@@ -1408,8 +1408,8 @@
       "expr": "angry",
       "slot": "right",
       "motion": "nod",
-      "action": "hừ nhẹ, cứng cổ",
-      "text": "H-Hừ! Học điểm mạnh đối thủ rồi ghép với khóa của mình gọi là thực dụng!"
+      "action": "hừ nhẹ quay đi, cứng cổ cãi",
+      "text": "H-Hừ! Học cái hay của đối thủ rồi ghép với cụm khóa của mình thì gọi là thực dụng chứ sao!"
     },
     {
       "type": "dialogue",
@@ -1418,8 +1418,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "dịu giọng",
-      "text": "Với lại G43 trầm tĩnh hồi ở Griffin bắn đêm rất tận tụy. Đừng có xem thường khẩu của cô ấy."
+      "action": "giọng dịu xuống đôi chút",
+      "text": "Với lại cô nàng G43 hồi ở Griffin tính trầm tĩnh, bắn đêm tận tụy lắm — đừng có xem thường khẩu súng của cô ấy."
     },
     {
       "type": "dialogue",
@@ -1428,8 +1428,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "soi lỗ trích khí",
-      "text": "Cấm ai nhồi đạn hiện đại trước khi tôi tiện van giảm áp. Không là nứt đuôi hộp khóa đấy!"
+      "action": "soi kỹ lỗ trích khí",
+      "text": "Nhắc trước là cấm ai nhồi đạn hiện đại áp suất cao vào bắn trước khi tôi tiện cái van giảm áp nhé, không là nứt toác đuôi hộp khóa đấy!"
     },
     {
       "type": "weapon_card",
@@ -1460,11 +1460,11 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "cheeta",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "right",
       "motion": "nod",
-      "action": "chỉ băng đạn cong",
-      "text": "Thì ra đây là bản gốc bị AK chép bài."
+      "action": "chỉ vào chiếc băng đạn cong, cười hì hì",
+      "text": "À há, hóa ra đây là bản gốc bị dòng AK đi chép bài hả?"
     },
     {
       "type": "dialogue",
@@ -1473,8 +1473,9 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "mở gập thân súng",
-      "text": "Sai! Bên này khóa nghiêng, bên AK khóa xoay, gần với chị Garand hơn. Chỉ chung triết lý đạn trung gian thôi."
+      "action": "bật chốt mở gập thân súng ra cho xem",
+      "text": "Nhầm to rồi nhóc! Bên này dùng khóa nòng nghiêng, còn ruột AK dùng khóa xoay gần với chị Garand hơn — hai bên chỉ chung triết lý đạn trung gian thôi.",
+      "sfx": "crate_latch_open"
     },
     {
       "type": "dialogue",
@@ -1484,7 +1485,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "gật đầu điềm đạm",
-      "text": "Di sản của StG 44 đi theo nhánh khác: kỹ sư Đức sang CETME, rồi dẫn tới đàn chị HK G3 ạ."
+      "text": "Đúng rồi đấy ạ, di sản kỹ thuật của StG 44 đi theo nhánh khác: sang Tây Ban Nha đẻ ra CETME rồi dẫn thẳng tới đàn chị HK G3 cơ."
     },
     {
       "type": "dialogue",
@@ -1494,7 +1495,7 @@
       "slot": "left",
       "motion": "bounce",
       "action": "cười khà khà",
-      "text": "Tiếc là hòm thiếu nòng cong, không thì Soppo lại đòi mượn đi nghịch!"
+      "text": "Chỉ tiếc trong hòm thiếu mất cái nòng cong bắn qua góc tường, không thì Soppo lại đòi mượn mang đi nghịch cho xem!"
     },
     {
       "type": "narration",
@@ -1537,8 +1538,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "vuốt thân gỗ ép",
-      "text": "Vân gỗ và chốt an toàn ba nấc sắc nét hơn hẳn bản hôm trước."
+      "action": "vuốt nhẹ thân gỗ ép",
+      "text": "Đường vân gỗ với khớp chốt an toàn cờ ba nấc của bản này sắc nét hơn hẳn bản trong lô cũ đấy."
     },
     {
       "type": "dialogue",
@@ -1547,19 +1548,19 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "kéo khóa nòng",
-      "text": "Hoàn thiện đẹp. Tốc độ kéo khóa thì tôi xin phép không bình luận.",
-      "sfx": "gun_rack"
+      "action": "kéo thử khóa nòng",
+      "text": "Gia công rất đẹp. Còn riêng tốc độ kéo khóa nòng thì tôi xin phép giữ im lặng nhé."
     },
     {
       "type": "dialogue",
       "chapter": "w7",
       "speaker": "makiatto",
-      "expr": "neutral",
+      "expr": "angry",
       "slot": "right",
       "motion": "nod",
-      "action": "khoanh tay",
-      "text": "Cô vừa bình luận xong đấy."
+      "action": "khoanh tay lườm nhẹ",
+      "text": "Cô vừa mới bình luận xong rồi còn gì nữa.",
+      "sfx": "record_cut"
     },
     {
       "type": "weapon_card",
@@ -1592,8 +1593,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "soát chốt gài",
-      "text": "Nòng khít, chốt chắc, băng đủ. Khỏi diễn thuyết, khách cũ rồi."
+      "action": "soát nhanh chốt gài và nòng súng",
+      "text": "Nòng khít, chốt chắc, băng đạn đủ — khách quen cũ rồi nên khỏi cần diễn thuyết dài dòng nữa."
     },
     {
       "type": "dialogue",
@@ -1602,8 +1603,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "đỡ phần nòng",
-      "text": "Đạn .50 BMG cất ngăn riêng. Lên kệ dự bị."
+      "action": "đỡ phần nòng nặng cất lên giá",
+      "text": "Hộp đạn .50 BMG để tách ngăn riêng nhé. Đưa thẳng lên kệ dự bị đi."
     },
     {
       "type": "dialogue",
@@ -1612,8 +1613,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "tích ô cái rẹt",
-      "text": "Duyệt! Nhanh thế này em thích lắm luôn ạ!"
+      "action": "tích ô kiểm kê cái rẹt, cười tít mắt",
+      "text": "Duyệt luôn! Kiểm nhanh gọn lẹ thế này em thích lắm ạ!"
     },
     {
       "type": "weapon_card",
@@ -1646,18 +1647,18 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "nhìn qua băng trong",
-      "text": "Đếm đạn khỏi tháo băng. Vẫn tiện như cũ."
+      "action": "nhìn lướt qua vỏ băng nhựa trong suốt",
+      "text": "Liếc mắt là đếm được đạn khỏi cần tháo băng, thiết kế vẫn tiện dụng như ngày nào."
     },
     {
       "type": "dialogue",
       "chapter": "w9",
       "speaker": "klukai",
-      "expr": "neutral",
+      "expr": "smug",
       "slot": "right",
       "motion": "nod",
-      "action": "liếc qua",
-      "text": "Tạm được. Cho một bullpup không cần ai đại tu."
+      "action": "liếc xéo sang phe Anh, cười khẩy",
+      "text": "Tạm chấp nhận được — nhất là đối với một khẩu bullpup không cần gọi ai sang đại tu."
     },
     {
       "type": "dialogue",
@@ -1666,8 +1667,8 @@
       "expr": "sad",
       "slot": "left",
       "motion": "nod",
-      "action": "thở dài",
-      "text": "Cô định nhắc chuyện đó cả ngày à?"
+      "action": "thở dài bất lực",
+      "text": "Cô định nhai đi nhai lại chuyện đó tới hết ngày đấy à?"
     },
     {
       "type": "weapon_card",
@@ -1700,18 +1701,18 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "lau hộp khóa nòng",
-      "text": "Khẩu mẹ của nhà AR. Cái này để tôi tự cất."
+      "action": "cẩn thận lau bụi trên hộp khóa nòng",
+      "text": "Khẩu chị cả của nhà AR. Cây này để tự tay tôi mang cất."
     },
     {
       "type": "dialogue",
       "chapter": "w10",
       "speaker": "koleda",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "chống cằm trêu",
-      "text": "Nâng niu ghê. Với hàng nhà AK đâu thấy cậu nhẹ tay vậy?"
+      "action": "chống cằm cười trêu",
+      "text": "Nâng niu nhẹ tay ghê chưa kìa~ Sao đụng tới hàng nhà AK không thấy cậu dịu dàng thế?"
     },
     {
       "type": "dialogue",
@@ -1720,8 +1721,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "không đổi sắc mặt",
-      "text": "Vì AK không cần nhẹ tay. Cậu tự quảng cáo thế mà."
+      "action": "không hề đổi sắc mặt",
+      "text": "Tại AK đâu cần ai nâng niu. Chính cậu tự quảng cáo thế còn gì."
     },
     {
       "type": "weapon_card",
@@ -1754,8 +1755,8 @@
       "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "chạm đáy hòm, cứng đờ",
-      "text": "Ơ… vỏ polymer đen, băng trong nằm ngang… Cheeta, em bình tĩnh nghe chị nói nhé…"
+      "action": "chạm tay xuống đáy hòm, mặt cứng đơ lại",
+      "text": "Ơ... vỏ polymer đen, băng đạn trong suốt nằm ngang trên lưng... Cheeta ơi, em hít thở sâu bình tĩnh nghe chị nói nhé..."
     },
     {
       "type": "dialogue",
@@ -1763,9 +1764,9 @@
       "speaker": "cheeta",
       "expr": "shock",
       "slot": "right",
-      "motion": "nod",
-      "action": "rớt kẹo, tóc dựng đứng",
-      "text": "LẠI LÀ CON SÓC BỈ?! CÂY THỨ BA! CÁI LỖ GIUN NÀY CỐ TÌNH TRÊU TỨC THIÊN TÀI HẢ NGƯỜI CHĂM SÓC?!",
+      "motion": "shake",
+      "action": "rớt phắt cây kẹo mút, tóc dựng đứng hét vang khoang",
+      "text": "LẠI LÀ CON SÓC BỈ NỮA HẢ?! CÂY THỨ BA LIÊN TIẾP RỒI!! CÁI LỖ GIUN NÀY CỐ TÌNH TRÊU NGƯƠI THIÊN TÀI ĐÚNG KHÔNG NGƯỜI CHĂM SÓC?!",
       "sfx": "shock_boom",
       "screen_shake": true
     },
@@ -1776,8 +1777,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "lôi tụ điện cao áp",
-      "text": "Cả ba cây thành sắt vụn một thể cho khuất mắt!"
+      "action": "móc ngay bộ tụ điện cao áp ra",
+      "text": "Để em biến cả ba cây thành sắt vụn một thể cho khuất mắt luôn!!"
     },
     {
       "type": "dialogue",
@@ -1786,8 +1787,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "đặt tay lên vai, lạnh tanh",
-      "text": "Phá đi. Đội trưởng Qiongjiu sẽ cộng giá cả ba khẩu vào khoản vượt ngân sách 35% của Frostfall."
+      "action": "đặt nhẹ tay lên vai Cheeta, giọng lạnh tanh",
+      "text": "Cậu cứ phá thử xem. Đội trưởng Qiongjiu sẽ cộng thẳng tiền cả ba khẩu này vào khoản vượt ngân sách 35% của Frostfall đấy."
     },
     {
       "type": "dialogue",
@@ -1796,7 +1797,7 @@
       "expr": "sad",
       "slot": "right",
       "motion": "recoil",
-      "action": "xẹp lép, cầm tô-vít đi lau Mini-14",
+      "action": "xẹp lép như bánh đa, lủi thủi cầm tô-vít sang lau Mini-14",
       "text": "…Được rồi, lau thì lau.",
       "sfx": "sweat_drop"
     },
@@ -1807,8 +1808,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "dán giấy lên hộp SA80",
-      "text": "Đã được Heckler & Koch cứu sống. Xin đừng xịt thuốc muỗi lên bản A1.",
+      "action": "dán mảnh giấy gọn gàng lên nắp hộp SA80",
+      "text": "Đã được Heckler & Koch cứu sống. Làm ơn đừng xịt thuốc chống muỗi lên bản A1.",
       "bg": "armory_main",
       "bg_zoom": 1.0,
       "bgm_cmd": "switch:reboot_complete",
@@ -1822,7 +1823,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "híp mắt cười trừ",
-      "text": "Tôi sẽ cất tờ này đi, trước khi L85A1 về và đọc được."
+      "text": "Tôi xin phép gỡ tờ giấy này cất đi trước khi L85A1 về tàu và đọc trúng nhé."
     },
     {
       "type": "dialogue",
@@ -1831,8 +1832,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "đặt đĩa opera cạnh Thompson",
-      "text": "Đĩa này tôi tìm được trong căn nhà cũ. Giữ sẵn một góc, chờ ngày chị đại lên tàu."
+      "action": "đặt nhẹ chiếc đĩa hát opera cạnh hòm Thompson",
+      "text": "Chiếc đĩa này tôi nhặt được trong một căn nhà cũ. Cứ để sẵn một góc đẹp chờ ngày chị đại lên tàu nhé."
     },
     {
       "type": "dialogue",
@@ -1841,8 +1842,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "bấm lưu hồ sơ",
-      "text": "Lưu xong! Góc chị đại em ghi luôn là khu cấm đụng, Chỉ huy duyệt nhé!"
+      "action": "bấm lưu biên bản trên máy",
+      "text": "Lưu xong xuôi rồi ạ! Góc của chị đại em đánh dấu hẳn khu vực cấm đụng luôn, Chỉ huy duyệt giùm em nha!"
     },
     {
       "type": "dialogue",
@@ -1851,8 +1852,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "lén kéo áo Mayling",
-      "text": "Chị Mayling, cho em xin cái kẹp en-bloc hỏng với tấm thép phế liệu góc kho nha? Làm cản trước cho xe Dinergate!"
+      "action": "rón rén kéo góc áo Mayling",
+      "text": "Mayling ơi, cho em xin cái kẹp en-bloc hỏng với tấm thép phế liệu góc kho nha? Em làm cản trước cho con Dinergate!"
     },
     {
       "type": "dialogue",
@@ -1861,8 +1862,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "chỉ góc kho, thì thầm",
-      "text": "Tấm thép phế liệu thì được, kẹp đạn thì không! Đua thắng nhớ chia quà cho chị đó."
+      "action": "chỉ về phía góc kho, thì thầm",
+      "text": "Tấm thép phế liệu thì được, còn kẹp đạn thì không nha! Đua thắng nhớ chia quà cho em đấy."
     }
   ],
   "summary_table": {

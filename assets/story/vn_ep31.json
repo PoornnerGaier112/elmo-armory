@@ -667,8 +667,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "bounce",
-      "action": "nhảy tưng tưng, ba lô Mr. Pizza nháy đèn",
-      "text": "Mã xưởng Molot! Chỉ huy ơi, em thấy rồi! Mở thùng đó trước đi mà!"
+      "action": "nhảy tưng tưng, ba lô Mr. Pizza nháy đèn liên hồi",
+      "text": "Dấu xưởng Molot kìa Chỉ huy ơi! Em thấy rồi nhé, mở thùng đó trước đi mà!"
     },
     {
       "type": "dialogue",
@@ -677,8 +677,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "gõ phím, bật đèn quét kiểm kê",
-      "text": "Báo cáo! Hôm nay là Đại Hội Shotgun: sáu khẩu hoa cải, chốt sổ bằng một huyền thoại chống tăng."
+      "action": "gõ phím bật đèn quét kiểm kê, cười tươi",
+      "text": "Báo cáo Chỉ huy! Hôm nay là Đại Hội Shotgun luôn ạ: sáu khẩu hoa cải, chốt sổ bằng một ống chống tăng huyền thoại!"
     },
     {
       "type": "dialogue",
@@ -687,18 +687,18 @@
       "expr": "serious",
       "slot": "right",
       "motion": "nod",
-      "action": "lướt danh sách chính chủ",
-      "text": "Bảy khẩu thì một chính chủ đang nhảy ở đây, KS-23 còn vắng, năm khẩu còn lại không có ai đứng tên."
+      "action": "lướt nhanh danh sách chính chủ",
+      "text": "Trong bảy khẩu thì có một chính chủ đang nhảy tưng tưng ngay đây, chị KS-23 còn vắng, còn năm khẩu kia đều vô chủ ạ."
     },
     {
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "vepley",
-      "expr": "neutral",
+      "expr": "starryeye",
       "slot": "left",
       "motion": "nod",
-      "action": "giơ cả hai tay",
-      "text": "Một người đang nhảy đó là em! Sân khấu lên đèn nào!"
+      "action": "giơ cao cả hai tay, mắt sáng rực",
+      "text": "Chính chủ đang nhảy là em chứ ai nữa! Nào nào, mở hòm cho Vepley lên đồ đi!"
     },
     {
       "type": "narration",
@@ -739,11 +739,11 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "vepley",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
-      "action": "ôm chặt khẩu súng",
-      "text": "Từ hồi nhìn chị Saiga-12, em đã năn nỉ Chỉ huy tìm Vepr-12. Giờ idol Vepley full đồ hàng hiệu rồi nha!"
+      "motion": "bounce",
+      "action": "ôm chặt khẩu súng vào lòng, cười toe toét",
+      "text": "Từ hồi nhìn thấy chị Saiga-12 là em cứ năn nỉ Chỉ huy kiếm Vepr-12 mãi. Giờ idol Vepley chính thức có đồ hàng hiệu rồi nha!"
     },
     {
       "type": "dialogue",
@@ -752,8 +752,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "gõ nhẹ vào hộp khóa nòng",
-      "text": "Chúc mừng. Saiga-12 đi từ khung AK-74 thép 1,0 mm, còn em này khung RPK 1,5 mm, cứng hơn hẳn."
+      "action": "gõ nhẹ lên hộp khóa nòng, gật gù",
+      "text": "Chúc mừng em nhé. Saiga-12 đi từ khung AK-74 thép 1 ly, còn khẩu này dựng trên khung RPK dày 1,5 ly nên đầm và cứng cáp hơn hẳn."
     },
     {
       "type": "dialogue",
@@ -762,8 +762,9 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "cắm băng cái tách",
-      "text": "Cắm thẳng từ dưới lên luôn! Hết sợ hậu đậu gài trượt ngàm nha!"
+      "action": "cắm băng đạn vào nghe tách một cái",
+      "text": "Lại còn có phễu cắm thẳng từ dưới lên nữa chứ! Từ nay hết sợ em hậu đậu gài trượt ngàm rồi nha!",
+      "sfx": "mag_insert"
     },
     {
       "type": "dialogue",
@@ -772,8 +773,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "đọc nhãn thùng",
-      "text": "Đổi đạn nhẹ sang Magnum cũng khỏi vặn van khí, súng tự xả phần thừa. Kèm luôn băng trống 25 viên đấy!"
+      "action": "đọc nhãn dán trên nắp thùng",
+      "text": "Chuyển từ đạn nhẹ sang Magnum cũng khỏi cần vặn van khí đâu, súng tự xả áp thừa luôn — lại còn tặng kèm nguyên cái băng trống 25 viên đấy!"
     },
     {
       "type": "dialogue",
@@ -782,8 +783,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "chỉ xuống đáy hòm",
-      "text": "Còn hộp đỏ kia là đạn Dragon's Breath. Đừng nghịch trong khoang tàu."
+      "action": "chỉ tay xuống hộp đạn đỏ dưới đáy hòm",
+      "text": "Còn cái hộp đỏ kia là đạn cháy Dragon's Breath đấy. Em nhớ tuyệt đối không được nghịch trong khoang tàu đâu nhé."
     },
     {
       "type": "weapon_card",
@@ -817,8 +818,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "hai tay nhấc không nổi",
-      "text": "Trinh sát moi khẩu này từ tận tầng lò phản ứng dưới Mass Fusion Containment Shed. Nặng muốn xỉu!"
+      "action": "gồng hai tay nhấc mãi không nổi, thở hổn hển",
+      "text": "Đội trinh sát phải moi khẩu này từ tận tầng lò phản ứng dưới Mass Fusion Containment Shed lên đấy ạ. Nặng muốn xỉu luôn!"
     },
     {
       "type": "dialogue",
@@ -827,18 +828,18 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "ngắm lòng nòng, gật gù",
-      "text": "Cắt nòng pháo phòng không lỗi làm súng cầm tay. Tôi ngả mũ trước óc thực dụng của kỹ sư Liên Xô."
+      "action": "ngắm dọc lòng nòng, thoáng vẻ nể phục",
+      "text": "Cắt thẳng nòng pháo phòng không lỗi ra làm súng cầm tay... Công nhận mấy ông kỹ sư Liên Xô thực dụng tới mức đáng nể thật."
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "springfield",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "right",
       "motion": "nod",
-      "action": "nghiêng đầu thắc mắc",
-      "text": "Nhưng sao lại gọi là Carbine? Trông rõ là shotgun mà."
+      "action": "nghiêng đầu mỉm cười tò mò",
+      "text": "Nhưng sao hồ sơ lại gọi nó là Carbine vậy nhỉ? Nhìn kiểu gì cũng ra một khẩu shotgun cỡ đại mà."
     },
     {
       "type": "dialogue",
@@ -847,8 +848,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "soi đèn vào nòng",
-      "text": "Vì có khương tuyến. Luật Liên Xô không xem nó là súng nòng trơn. Đạn tôi 20mm, cô ấy chơi hẳn 23mm."
+      "action": "soi đèn pin vào lòng nòng",
+      "text": "Tại bên trong có rãnh khương tuyến nên luật Liên Xô không xếp vào súng nòng trơn đâu. Đạn của tôi mới 20 ly, cô ấy chơi hẳn 23 ly luôn đấy."
     },
     {
       "type": "dialogue",
@@ -857,8 +858,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "đặt viên Barrikada lên bàn",
-      "text": "Phá lốc máy ở trăm mét. Chặn xe bọc thép hay bắn khớp gối Sentry Bot đều ổn."
+      "action": "đặt viên đạn thép Barrikada lên bàn",
+      "text": "Phá lốc máy ở trăm mét. Bắn xe bọc thép hay khớp gối Sentry Bot đều ổn."
     },
     {
       "type": "weapon_card",
@@ -889,8 +890,8 @@
       "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "nhấc súng lên, nhíu mày",
-      "text": "Báng vai cắt sạch, chỉ còn tay cầm súng lục. Thế mà nòng lại dài ngoằng 54 phân?"
+      "action": "nhấc khẩu súng lên xoay qua lại, hơi nhíu mày",
+      "text": "Lạ thật, báng vai thì cắt gọn chỉ chừa mỗi tay cầm súng lục, thế mà cái nòng lại để dài ngoằng tận 54 phân?"
     },
     {
       "type": "dialogue",
@@ -899,8 +900,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "tra hồ sơ, cười khúc khích",
-      "text": "Luật Nga cấm dân giữ súng dài dưới 800 mm. Khẩu này dài 805, lọt đúng năm ly!"
+      "action": "lật hồ sơ cười khúc khích",
+      "text": "Tại luật Nga cấm dân giữ súng ngắn hơn 800 ly đấy chị! Khẩu này dài 805 ly, lách luật vừa khít đúng năm ly luôn!"
     },
     {
       "type": "dialogue",
@@ -908,9 +909,9 @@
       "speaker": "m590",
       "expr": "happy",
       "slot": "left",
-      "motion": "nod",
-      "action": "cười lớn",
-      "text": "Kỹ sư Tula cầm thước mà đo thật. Đổi lại nhét được bảy viên trong thân súng chưa tới ba cân."
+      "motion": "shake",
+      "action": "bật cười lắc đầu",
+      "text": "Đúng là mấy ông kỹ sư Tula cầm thước đo từng milimet thật. Bù lại nhét được tận bảy viên vào thân súng chưa tới ba cân thì cũng tiện."
     },
     {
       "type": "dialogue",
@@ -919,7 +920,7 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "kéo ốp bơm một nhịp",
+      "action": "kéo ốp bơm thử một nhịp",
       "text": "Bơm tay. Ít chi tiết, dễ bảo dưỡng. Lắp báng gập 01M là đi tuần được."
     },
     {
@@ -962,8 +963,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "che miệng cười",
-      "text": "Ara, lại gặp cái lưng gù trứ danh của bác Browning. Cụ ông 1905 này từng dạy xạ thủ máy bay bắn đĩa đấy."
+      "action": "che miệng cười dịu dàng",
+      "text": "Ara ara~ Lại gặp cái dáng lưng gù quen thuộc của cụ Browning rồi. Cụ ông đời 1905 này hồi Thế chiến II còn đi dạy xạ thủ máy bay tập bắn đĩa đấy."
     },
     {
       "type": "dialogue",
@@ -972,8 +973,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "chỉ lên hộp khóa nòng",
-      "text": "Thợ đất hoang còn gắn thêm ray Picatinny, chấm đỏ với đèn laser cho cụ nữa kìa!"
+      "action": "chỉ tay lên thanh ray trên hộp khóa nòng",
+      "text": "Thợ ngoài đất hoang còn độ thêm cả ray Picatinny, kính chấm đỏ với đèn laser cho cụ nữa kìa chị ơi!"
     },
     {
       "type": "dialogue",
@@ -982,8 +983,8 @@
       "expr": "helpless",
       "slot": "left",
       "motion": "nod",
-      "action": "thở dài dịu dàng",
-      "text": "Từng theo Bonnie và Clyde dưới dạng khẩu Whippit cưa ngắn, giờ về già lại đeo laser. Vất vả thật."
+      "action": "thở dài cười hiền hậu",
+      "text": "Hồi trẻ thì bị cặp Bonnie với Clyde cưa ngắn làm khẩu Whippit, giờ về già lại phải gánh thêm đèn laser. Cụ cũng vất vả thật đấy~"
     },
     {
       "type": "dialogue",
@@ -992,8 +993,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "phe phẩy quạt giấy",
-      "text": "Đổi giữa đạn nhẹ và Slug nặng nhớ tháo ốp tay, đảo lại vòng ma sát đồng nhé."
+      "action": "phe phẩy quạt giấy, nhắc nhẹ",
+      "text": "Ai dùng khẩu này nhớ lưu ý nhé: lúc đổi giữa đạn nhẹ với đạn Slug nặng thì phải tháo ốp tay ra đảo lại cái vòng ma sát đồng đấy."
     },
     {
       "type": "dialogue",
@@ -1003,7 +1004,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "mỉm cười ngọt ngào",
-      "text": "Để nhầm nấc đạn nhẹ mà bắn Magnum thì nòng giật muốn nứt cả báng gỗ đấy."
+      "text": "Chứ để nhầm nấc đạn nhẹ mà nạp Magnum vào bắn là nòng giật muốn nứt đôi cả báng gỗ luôn đấy nhé~"
     },
     {
       "type": "weapon_card",
@@ -1033,9 +1034,9 @@
       "speaker": "helen",
       "expr": "happy",
       "slot": "right",
-      "motion": "nod",
-      "action": "mắt sáng lên",
-      "text": "Gia công của Agency Arms mê thật. Cửa nạp khoét rộng thế này, một nhịp nhồi bốn viên luôn."
+      "motion": "bounce",
+      "action": "mắt sáng lên đầy thích thú",
+      "text": "Ôi, nhìn nước gia công của Agency Arms mê thật sự luôn! Cửa nạp khoét rộng thế này thì nhồi một nhịp bốn viên gọn ơ."
     },
     {
       "type": "dialogue",
@@ -1044,8 +1045,8 @@
       "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "lật tờ hướng dẫn",
-      "text": "Nó khác M1014 chỗ nào ạ? Cùng nhà Benelli mà?"
+      "action": "lật tờ hướng dẫn, thắc mắc",
+      "text": "Mà nó khác gì khẩu M1014 hả chị Helen? Em thấy cả hai đều cùng nhà Benelli mà?"
     },
     {
       "type": "dialogue",
@@ -1054,8 +1055,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "xoay khóa nòng cho xem",
-      "text": "M1014 trích khí ARGO. Còn M2 chạy quán tính, không lỗ trích khí nên bên trong sạch bong."
+      "action": "xoay cụm khóa nòng cho Mayling xem",
+      "text": "M1014 chạy trích khí ARGO, còn em M2 này chạy hoàn toàn bằng quán tính — không lỗ trích khí nên bên trong lúc nào cũng sạch bong."
     },
     {
       "type": "dialogue",
@@ -1064,8 +1065,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "tháo bớt đèn treo",
-      "text": "Đừng đeo đèn nặng hay cả chục viên đạn lên thân súng, mất quán tính là kẹt."
+      "action": "tháo bớt cục đèn nặng treo bên hông",
+      "text": "Cơ mà đừng có tham đeo đèn nặng hay kẹp cả chục viên đạn lên thân súng nhé, làm nặng thân mất quán tính là dễ kẹt lắm."
     },
     {
       "type": "dialogue",
@@ -1074,8 +1075,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "nhắc Mayling ghi sổ",
-      "text": "Và ghi rõ là Benelli M2, không phải tổ súng cối M2 60mm hồi ở Griffin."
+      "action": "nhắc Mayling ghi chú vào sổ",
+      "text": "Với lại nhớ ghi rõ là Benelli M2 nha, kẻo có người lại tưởng nhầm sang tổ súng cối M2 60mm hồi ở Griffin."
     },
     {
       "type": "narration",
@@ -1119,8 +1120,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "recoil",
-      "action": "đứng bật dậy, chỉ tay run run",
-      "text": "C-cái quái gì đây? Ai kéo giãn PPSh của bác Shpagin thành shotgun 12-Gauge thế này?!"
+      "action": "đứng bật dậy, chỉ tay run bần bật",
+      "text": "C-Cái quái gì thế này hả trời?! Ai dám đem khẩu PPSh của bác Shpagin kéo giãn thành shotgun 12-Gauge thế kia?!"
     },
     {
       "type": "dialogue",
@@ -1129,8 +1130,8 @@
       "expr": "sad",
       "slot": "right",
       "motion": "shake",
-      "action": "ôm đầu",
-      "text": "Còn đẩy cái ổ trống bay tít ra đầu nòng! Nó đột biến phóng xạ rồi!"
+      "action": "ôm đầu kêu trời",
+      "text": "Lại còn đẩy nguyên cái ổ trống bay tít ra gần đầu nòng nữa! Khẩu súng này bị đột biến phóng xạ thật rồi!"
     },
     {
       "type": "dialogue",
@@ -1139,8 +1140,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "áp thước kẹp đo lại lần ba",
-      "text": "Trống cách cửa hất vỏ ba mươi phân. Viên đạn chạy giật lùi về buồng bằng đường nào?"
+      "action": "áp thước kẹp đo đi đo lại tới lần thứ ba",
+      "text": "Trống đạn nằm cách cửa hất vỏ tận ba mươi phân... Thế rốt cuộc viên đạn nó chạy giật lùi về buồng bằng phép thuật gì vậy?"
     },
     {
       "type": "dialogue",
@@ -1149,17 +1150,17 @@
       "expr": "serious",
       "slot": "right",
       "motion": "recoil",
-      "action": "rụt rè giơ tay",
-      "text": "Nhưng mà ngoài bãi nó vẫn nổ rầm rầm, hạ cả Super Mutant đấy ạ."
+      "action": "rụt rè giơ tay lên",
+      "text": "Cơ mà... ngoài bãi tập nó vẫn nổ rầm rầm, bắn hạ cả Super Mutant luôn đấy ạ."
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "balthilde",
-      "expr": "neutral",
+      "expr": "sad",
       "slot": "left",
       "motion": "nod",
-      "action": "nhìn khẩu súng rất lâu",
+      "action": "nhìn chằm chằm khẩu súng hồi lâu, cạn lời",
       "text": "…",
       "sfx": "awkward_cricket",
       "fx": "deadpan",
@@ -1193,9 +1194,9 @@
       "speaker": "mayling",
       "expr": "scared",
       "slot": "right",
-      "motion": "nod",
-      "action": "hốt hoảng né đuôi loa",
-      "text": "Á! Đừng ai đứng sau nó! Khác khẩu Cazador hôm trước, khẩu này phụt lửa thật đấy!"
+      "motion": "bounce",
+      "action": "hốt hoảng nhảy tránh khỏi đuôi loa",
+      "text": "Á! Đừng ai đứng sau đuôi ống nha! Khác khẩu Cazador hôm trước, khẩu này phụt lửa phía sau thật đấy ạ!"
     },
     {
       "type": "dialogue",
@@ -1205,7 +1206,7 @@
       "slot": "left",
       "motion": "nod",
       "action": "kiểm tra từng đầu đạn",
-      "text": "Gió ngang thì mũi đạn quay ngược vào gió. Bù như súng trường là trượt. PG-7VR hạ được cả Behemoth."
+      "text": "Gặp gió ngang mũi đạn sẽ quay ngược chiều gió, bù như súng trường là trượt. Riêng PG-7VR hạ được cả Behemoth."
     },
     {
       "type": "dialogue",
@@ -1214,8 +1215,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "vuốt ống phóng, hoài niệm",
-      "text": "Nhìn đồ viện Bazalt lại nhớ tổ RPG-29. Ba cô ấy vừa ngắm vừa chấm điểm nhan sắc cả địch lẫn ta."
+      "action": "vuốt thân ống phóng, thoáng nét hoài niệm",
+      "text": "Thấy hàng viện Bazalt lại nhớ mấy đứa tổ RPG-29 hồi xưa. Ba cô nàng đó lúc nào cũng vừa ngắm bắn vừa chấm điểm nhan sắc cả địch lẫn ta."
     },
     {
       "type": "dialogue",
@@ -1224,8 +1225,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "nod",
-      "action": "nháy mắt với Chỉ huy",
-      "text": "Mà đồng chí Chỉ huy lần nào cũng đứng hạng nhất trong sổ của họ đấy."
+      "action": "nháy mắt trêu Chỉ huy",
+      "text": "Mà đồng chí Chỉ huy lúc nào cũng đứng nhất bảng trong cuốn sổ của mấy cô ấy đấy nhé."
     },
     {
       "type": "dialogue",
@@ -1234,8 +1235,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "đẩy thùng TBG-7V vào góc",
-      "text": "Đánh giá chuẩn. Khóa kỹ thùng nhiệt áp này, Vector đánh hơi được là xin đi dọn vệ sinh ngay."
+      "action": "đẩy thùng đạn TBG-7V sâu vào góc kệ",
+      "text": "Nhận xét chuẩn đấy. Khóa kỹ thùng đầu đạn nhiệt áp này lại đi, Vector mà đánh hơi thấy là lại xin mang đi dọn bãi ngay."
     },
     {
       "type": "dialogue",
@@ -1244,8 +1245,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "ôm thùng đạn đỏ chạy tới",
-      "text": "Chỉ huy! Tối nay Sparkle Shiny Heartrace Live, em nạp Dragon's Breath làm pháo hoa sân khấu nha!",
+      "action": "ôm thùng đạn đỏ chạy lon ton tới",
+      "text": "Chỉ huy ơi! Tối nay tới buổi diễn Sparkle Shiny Heartrace Live, cho em nạp Dragon's Breath bắn pháo hoa sân khấu nha!",
       "bg": "armory_main",
       "bg_zoom": 1.0,
       "bgm_cmd": "switch:vn_calm",
@@ -1255,21 +1256,21 @@
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "springfield",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "rút hộp đạn khỏi tay Vepley",
-      "text": "Pháo hoa trong khoang tàu thì không được đâu, cô bé. Chị cất vào tủ chống cháy nhé."
+      "action": "nhẹ nhàng rút hộp đạn khỏi tay Vepley, cười hiền",
+      "text": "Đốt pháo hoa ngay trong khoang tàu thì không được đâu cô bé ạ. Để chị cất kỹ vào tủ chống cháy giúp em nhé~"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "m590",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "right",
       "motion": "nod",
-      "action": "dán băng vàng quanh đuôi RPG-7",
-      "text": "Cả khẩu này nữa: cấm bắn phòng kín, vùng chết phía sau hai mươi mét."
+      "action": "dán dải băng vàng quanh đuôi RPG-7",
+      "text": "Cả ống phóng này nữa, nhắc lại lần chót: cấm tuyệt đối bắn trong phòng kín, vùng lửa phụt phía sau tới hai mươi mét đấy."
     },
     {
       "type": "dialogue",
@@ -1278,8 +1279,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "cầm phấn, không rời ghế",
-      "text": "Mọi người đi ăn đi. Tôi chưa giải được viên đạn chạy lùi thì chưa đứng dậy!"
+      "action": "tay cầm phấn vẽ chi chít, nhất quyết không rời ghế",
+      "text": "Mọi người cứ đi ăn trước đi! Hôm nay tôi chưa giải ra được viên đạn nó chạy lùi kiểu gì thì chưa đứng dậy đâu!"
     },
     {
       "type": "dialogue",
@@ -1288,18 +1289,18 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "thò đầu qua mép bàn, thì thầm",
-      "text": "Vepley ơi, cho tớ xin cái loa mini dự phòng của Mr. Pizza được không? Để cổ vũ Dinergate."
+      "action": "thò đầu qua mép bàn, thì thầm nhỏ nhẹ",
+      "text": "Vepley ơi, cho tớ mượn cái loa mini dự phòng của Mr. Pizza được không? Để gắn cổ vũ mấy bé Dinergate."
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "vepley",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
-      "action": "dúi loa vào tay Soppo",
-      "text": "Được thôi! Nhưng xe cậu về đích là phải phát nhạc của tớ đó!"
+      "motion": "bounce",
+      "action": "dúi ngay chiếc loa vào tay Soppo, cười tít mắt",
+      "text": "Được luôn! Nhưng mà xe cậu về đích là phải mở nhạc của tớ ăn mừng đó nha!"
     },
     {
       "type": "dialogue",
@@ -1307,9 +1308,9 @@
       "speaker": "soppo",
       "expr": "happy",
       "slot": "right",
-      "motion": "nod",
-      "action": "giấu loa sau lưng, cười tinh quái",
-      "text": "Chốt kèo. Đừng mách ai là tớ đang gom đồ đua nha."
+      "motion": "bounce",
+      "action": "giấu loa ra sau lưng, cười tinh quái",
+      "text": "Chốt kèo luôn! Nhớ giữ bí mật vụ tớ đang gom đồ đua đấy nhé."
     }
   ],
   "summary_table": {

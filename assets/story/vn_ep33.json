@@ -626,8 +626,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "bật khóa hòm đầu tiên, hơi sương lạnh tỏa ra, mắt sáng rỡ",
-      "text": "Báo cáo Chỉ huy! Lô hôm nay đậm chất châu Âu: ba huyền thoại Anh, một mảnh ghép gia phả Đức, một khẩu bắn đạn tam giác và một cây hỏa mai!"
+      "action": "bật khóa hòm đầu tiên, mắt sáng rỡ",
+      "text": "Báo cáo Chỉ huy! Lô hôm nay đậm chất châu Âu luôn ạ: ba huyền thoại Anh Quốc, một mảnh ghép gia phả Đức, một khẩu bắn đạn tam giác với cả một cây hỏa mai!"
     },
     {
       "type": "dialogue",
@@ -636,8 +636,8 @@
       "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "gõ máy quét, đèn xanh chạy dọc sáu hòm",
-      "text": "Điểm danh chính chủ: 0 trên 6 khẩu có mặt trên tàu. Bren, Lewis, P08 đang vắng, ba khẩu còn lại không có T-Doll đích danh."
+      "action": "gõ máy quét dọc sáu hòm",
+      "text": "Điểm danh chính chủ thì 0 trên 6 có mặt trên tàu ạ: chị Bren, chị Lewis với P08 đang vắng, còn ba khẩu kia đều không có ai đứng tên."
     },
     {
       "type": "dialogue",
@@ -646,8 +646,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "nod",
-      "action": "nâng tách trà, mỉm cười thanh lịch",
-      "text": "Ba khẩu ấy tuy không chính chủ nhưng móc nối chặt với tôi, Springfield và M1 Garand. Mời mở hòm London trước."
+      "action": "nâng tách trà mỉm cười thanh lịch",
+      "text": "Tuy vắng chính chủ nhưng cả ba khẩu ấy lại gắn bó mật thiết với tôi, chị Springfield và M1 Garand đấy. Mời mở hòm London trước nhé."
     },
     {
       "type": "dialogue",
@@ -656,8 +656,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "liếc cái hòm dài nhất kho, nheo mắt nghi ngờ",
-      "text": "Hôm trước Remington 1858 đã làm ta xỉu một lần rồi. Lô này đừng có thêm cụ nào già hơn nữa nhé."
+      "action": "liếc cái hòm dài nhất kho, nheo mắt dè chừng",
+      "text": "Hôm trước khẩu Remington 1858 đã làm ta suýt xỉu một phen rồi. Lô này đừng có lòi thêm cụ nào già hơn nữa đấy nhé!"
     },
     {
       "type": "dialogue",
@@ -666,8 +666,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "cười hì hì, che miệng giấu hòm dài",
-      "text": "Em xin phép không bình luận ạ! Mời hai quý cô Anh Quốc mở hòm Bren!"
+      "action": "che miệng cười hì hì, lảng mắt khỏi cái hòm dài",
+      "text": "Dạ cái này em xin phép giữ bí mật ạ! Mời hai quý cô Anh Quốc mở hòm Bren trước nha!"
     },
     {
       "type": "narration",
@@ -711,8 +711,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "đặt tay lên băng cong 30 viên, cười hoài niệm",
-      "text": "Nhìn khẩu này là nhớ Bren bên tổ Anh. Cô ấy từng chấm rớt điểm Sten vì nhận giúp đỡ của con người, tôi với L85A1 phải dỗ Sten bằng trà mãi."
+      "action": "đặt tay lên băng cong 30 viên, mỉm cười hoài niệm",
+      "text": "Nhìn khẩu này lại nhớ cô bạn Bren bên tổ Anh quá. Hồi xưa cô ấy chấm rớt điểm Sten chỉ vì nhận người giúp, làm tôi với L85A1 phải mang trà sang dỗ Sten mãi."
     },
     {
       "type": "dialogue",
@@ -721,8 +721,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "đặt khẩu trung liên lại giá, giọng dịu xuống",
-      "text": "Khắt khe thế thôi, chứ ra chiến trường thì từng loạt bắn của cô ấy chuẩn từng phân. Đồng đội chưa bao giờ phải lo."
+      "action": "đặt khẩu trung liên về giá, giọng dịu hẳn",
+      "text": "Nguyên tắc khắt khe thế thôi, chứ hễ ra chiến trường thì từng loạt bắn của cô ấy chuẩn từng phân — đồng đội chưa bao giờ phải lo."
     },
     {
       "type": "dialogue",
@@ -731,8 +731,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "chạm vào băng cong, khẽ rùng mình nhớ chuyện hôm trước",
-      "text": "Kiệt tác của Enfield… giá như năm 1941 ông Philip Charlton đừng hàn băng này vào thân súng tôi để đẻ ra quái vật NZ-41."
+      "action": "chạm nhẹ vào băng đạn cong, khẽ rùng mình",
+      "text": "Đúng là kiệt tác của xưởng Enfield... Giá mà năm 1941 ông Philip Charlton đừng hàn chính cái băng này lên thân súng tôi để đẻ ra quái vật NZ-41 thì hay biết mấy."
     },
     {
       "type": "weapon_card",
@@ -765,8 +765,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "thở phào, nâng Lewis ống nhôm cùng đĩa đạn 47 viên",
-      "text": "Ơn trời, cuối cùng cũng có Lewis nguyên bản! Hôm trước mở trúng dị bản bị khoét nòng nhét lựu 40mm, tôi giật mình không dám kể cô ấy."
+      "action": "thở phào nhẹ nhõm, nâng khẩu Lewis ống nhôm lên",
+      "text": "Ơn trời, cuối cùng cũng gặp được bản Lewis nguyên bản! Hôm trước mở trúng dị bản bị khoét nòng nhét lựu 40mm làm tôi giật mình chẳng dám kể cô ấy nghe."
     },
     {
       "type": "dialogue",
@@ -775,8 +775,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "kiểm tra hộp dây cót dưới khóa nòng, gật đầu hài lòng",
-      "text": "Cùng ăn đạn .303 với Bren và chị, lại có dây cót vặn chỉnh thông minh. Bộ ba Hoàng gia Anh thời cũ cuối cùng cũng tề tựu."
+      "action": "kiểm tra hộp dây cót dưới khóa nòng, gật gù hài lòng",
+      "text": "Vừa dùng chung đạn .303 với Bren và chị, lại có lò xo dây cót vặn chỉnh khéo thế này — bộ ba Hoàng gia Anh thời cũ cuối cùng cũng tề tựu đủ mặt."
     },
     {
       "type": "dialogue",
@@ -785,8 +785,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "nod",
-      "action": "đặt đĩa đạn xuống khay, mỉm cười",
-      "text": "Cô bé Lewis tóc vàng bên Combined Echelon mê sưu tầm mô hình cơ khí lắm. Thấy đủ bộ đĩa 47 viên thế này chắc cô ấy mừng rỡ."
+      "action": "đặt đĩa đạn 47 viên xuống khay, mỉm cười ấm áp",
+      "text": "Bé Lewis tóc vàng bên Combined Echelon vốn mê sưu tầm mô hình cơ khí lắm, thấy đủ bộ đĩa đạn đẹp thế này chắc cô bé mừng rơn."
     },
     {
       "type": "weapon_card",
@@ -817,8 +817,8 @@
       "expr": "smug",
       "slot": "right",
       "motion": "nod",
-      "action": "đặt tay bọc găng trắng lên báng xanh rêu, ánh mắt tự hào",
-      "text": "Lô trước ta gặp hai hậu bối .338 và .50 BMG; hôm nay mới gặp người nhận ngọn đuốc từ L42A1 của tôi năm 1985."
+      "action": "đặt bàn tay đeo găng trắng lên báng xanh rêu, ánh mắt tự hào",
+      "text": "Lô trước tụi mình mới gặp hai hậu bối .338 và .50 BMG, còn hôm nay mới đúng là người nối gót khẩu L42A1 của tôi năm 1985 đấy."
     },
     {
       "type": "dialogue",
@@ -828,7 +828,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "gật đầu mãn nguyện",
-      "text": "Vẫn giữ khóa nòng 60 độ mượt đúng tinh thần nhà Enfield. Trao lại vị trí cho hậu bối thế này, tôi hoàn toàn yên lòng."
+      "text": "Vẫn giữ hành trình khóa nòng 60 độ mượt mà đúng chất nhà Enfield — trao lại ngọn đuốc cho hậu bối thế này tôi cũng yên lòng rồi."
     },
     {
       "type": "dialogue",
@@ -837,18 +837,18 @@
       "expr": "smug",
       "slot": "left",
       "motion": "bounce",
-      "action": "xoay thử khung nhôm trong vỏ polymer, bật cười khẩy",
-      "text": "Bỏ báng gỗ lấy khung nhôm, hết bệnh gỗ hút ẩm chạm nòng như khẩu SV-98 hôm nọ!"
+      "action": "xoay thử phần khung nhôm bên trong vỏ polymer, bật cười khẩy",
+      "text": "Bỏ hẳn báng gỗ sang khung nhôm, trị tiệt cái bệnh gỗ hút ẩm cong vênh chạm nòng như khẩu SV-98 hôm nọ luôn!"
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "makiatto",
-      "expr": "neutral",
+      "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "khoanh tay, nhếch mép",
-      "text": "Mà nhà vô địch Olympic cho bạn mặc áo trắng giả đứng máy tiện để lừa thanh tra rồi đẻ ra cả Accuracy International thì… đáng nể thật."
+      "action": "khoanh tay nhếch môi",
+      "text": "Cơ mà cái chuyện vô địch Olympic gọi bạn mặc áo trắng đứng giả dây chuyền máy tiện lừa đoàn thanh tra rồi đẻ ra cả hãng Accuracy International thì... cũng nể thật đấy."
     },
     {
       "type": "narration",
@@ -889,11 +889,11 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "makiatto",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "left",
-      "motion": "bounce",
-      "action": "đặt Luger giữa hai hòm Borchardt C93 và Walther P.38, hài lòng",
-      "text": "C93 năm 1893, Luger P08 năm 1908, Walther P.38 năm 1938. Gia phả súng ngắn Đức trên tàu Elmo cuối cùng cũng trọn vẹn!"
+      "motion": "nod",
+      "action": "đặt khẩu Luger vào giữa hai hòm Borchardt C93 và Walther P.38",
+      "text": "C93 năm 1893, Luger P08 năm 1908 rồi Walther P.38 năm 1938 — gia phả súng ngắn Đức trên tàu Elmo cuối cùng cũng đủ bộ rồi!"
     },
     {
       "type": "dialogue",
@@ -902,8 +902,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "nâng cằm, giọng thoáng nể phục",
-      "text": "Cô nàng P08 ở Griffin lúc nào cũng ngẩng cao đầu. Mà người khai sinh 9×19mm Parabellum cho cả thế giới thì có quyền kiêu hãnh thật."
+      "action": "khẽ nâng cằm, giọng thoáng vẻ nể phục",
+      "text": "Cô nàng P08 hồi ở Griffin lúc nào cũng ngẩng cao đầu kiêu hãnh. Mà người khai sinh cỡ đạn 9×19mm Parabellum cho cả thế giới thì cũng có quyền thật."
     },
     {
       "type": "dialogue",
@@ -912,8 +912,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "gập mở khớp khuỷu nghe tách giòn, gật gù",
-      "text": "Cơ khí đạt tầm nghệ thuật, góc báng rất thuận tay. Chỉ đừng mang xuống đầm lầy Commonwealth, bùn lọt khớp khuỷu là uổng cả cổ vật."
+      "action": "gập mở khớp khuỷu nghe tiếng tách giòn, gật gù",
+      "text": "Gia công đạt tới tầm nghệ thuật, góc báng lại cực kỳ thuận tay. Chỉ nhớ đừng mang ra đầm lầy Commonwealth kẻo bùn chui vào khớp khuỷu thì uổng lắm ạ."
     },
     {
       "type": "weapon_card",
@@ -943,8 +943,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "khựng lại, cốc cà phê lơ lửng ngang cằm, nhìn chằm chằm viên đạn nhựa",
-      "text": "Ổ xoay ba buồng hở sườn, ngoạm đạn tam giác từ băng hộp 15 viên… Dardick năm 1958 đúng là kẻ mộng mơ điên rồ vĩ đại."
+      "action": "khựng hẳn lại, cốc cà phê lơ lửng ngang cằm",
+      "text": "Ổ xoay ba buồng hở sườn, ngoạm viên đạn nhựa hình tam giác từ băng 15 viên... Ông Dardick năm 1958 đúng là một kẻ mộng mơ điên rồ mà vĩ đại thật."
     },
     {
       "type": "dialogue",
@@ -953,8 +953,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "quăng cờ-lê xuống bàn, xoay viên Tround dưới đèn, cười ha hả",
-      "text": "Súng ổ xoay ăn băng hộp 15 viên, lại còn trượt vào khung gỗ hóa carbine?!"
+      "action": "quăng cờ-lê xuống bàn, xoay viên Tround dưới ánh đèn cười ha hả",
+      "text": "Súng ổ xoay mà lại ăn băng hộp 15 viên, xong trượt vào khung gỗ hóa luôn thành carbine á?!"
     },
     {
       "type": "dialogue",
@@ -963,8 +963,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "gõ ngón tay lên vỏ đạn nhựa",
-      "text": "Chẳng trách quân đội Mỹ mang nguyên lý này đi thử cho pháo xoay HIVAP. Chỉ tiếc vỏ nhựa năm 58 giòn, đổi polymer đời mới là chạy mượt như mơ!"
+      "action": "gõ ngón tay lên lớp vỏ đạn nhựa",
+      "text": "Bảo sao quân đội Mỹ còn lôi nguyên lý này đi thử cho pháo xoay HIVAP! Tiếc mỗi vỏ nhựa năm 58 hơi giòn, đổi sang polymer đời mới là chạy mượt như mơ ngay!"
     },
     {
       "type": "dialogue",
@@ -972,9 +972,9 @@
       "speaker": "cheeta",
       "expr": "neutral",
       "slot": "left",
-      "motion": "bounce",
-      "action": "nhảy phắt lên ghế, giơ cao viên đạn tam giác gào vang cả khoang",
-      "text": "ĐẠN HÌNH TAM GIÁC!! Cuối cùng cũng có một tiền bối táo bạo ngang tầm thiên tài Cheeta!!"
+      "motion": "shake",
+      "action": "nhảy phắt lên ghế, giơ cao viên đạn tam giác hét vang khoang",
+      "text": "ĐẠN HÌNH TAM GIÁC!! Cuối cùng cũng có một tiền bối chơi lớn ngang tầm thiên tài Cheeta rồi!!"
     },
     {
       "type": "dialogue",
@@ -983,8 +983,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "vẫy tay lia lịa gọi hai người",
-      "text": "Tiến sĩ Persica, chị Balthilde, vẽ khuôn đạn tam giác vỏ hợp kim siêu dẫn với em đi!!"
+      "action": "vẫy tay lia lịa gọi cả hai người",
+      "text": "Tiến sĩ Persica, chị Balthilde ơi, lại đây vẽ khuôn đạn tam giác vỏ hợp kim siêu dẫn chung với em đi!!"
     },
     {
       "type": "narration",
@@ -1024,8 +1024,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "nhìn mốc 1770s sáng trên máy quét, chắp hai tay, xìu xuống hẳn",
-      "text": "…Hơn mình hơn một trăm hai mươi tuổi thì ta xin hàng vô điều kiện. Từ nay gọi cây này là cụ tổ cho gọn sổ."
+      "action": "nhìn mốc 1770s hiện lên trên máy quét, xìu xuống chắp hai tay",
+      "text": "…Hơn mình hơn một trăm hai mươi tuổi thì ta xin đầu hàng vô điều kiện luôn. Từ nay gọi cây này là cụ tổ cho gọn sổ!"
     },
     {
       "type": "dialogue",
@@ -1034,8 +1034,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "cười khà khà, gắn lưỡi lê ba cạnh vào mũi nòng, giơ lên",
-      "text": "Có mặt đúng lúc! Tàu Elmo đậu sát vách Lexington với Concord, và hỏa mai thế này đã nổ phát súng năm 1775 đấy!"
+      "action": "cười khà khà, lắp lưỡi lê ba cạnh vào mũi nòng giơ lên",
+      "text": "Trùng hợp ghê chưa! Tàu Elmo đang đậu sát vách Lexington với Concord, nơi mấy cây hỏa mai này nổ phát súng năm 1775 đấy!"
     },
     {
       "type": "dialogue",
@@ -1044,8 +1044,8 @@
       "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "nháy mắt về phía tách trà",
-      "text": "Tiện thể năm 1773 tụi tôi còn lỡ tay pha cảng Boston hơi đậm nước biển, nhỉ tiểu thư Lee-Enfield?"
+      "action": "nháy mắt tinh nghịch về phía tách trà",
+      "text": "Mà tiện thể, năm 1773 tụi tôi còn lỡ tay pha nguyên cảng Boston hơi đậm vị nước biển nữa, nhỉ tiểu thư Lee-Enfield?"
     },
     {
       "type": "dialogue",
@@ -1055,7 +1055,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "đặt tách trà xuống đĩa cạch một tiếng thanh lịch, hắng giọng",
-      "text": "Khụ… Kỷ luật hàng ngang chuẩn mực của thế kỷ 18 là của áo đỏ Hoàng gia với Brown Bess. Còn vứt trà thượng hạng xuống nước mặn thì thật lãng phí."
+      "text": "Khụ… Kỷ luật dàn hàng bắn loạt chuẩn mực của thế kỷ 18 là của áo đỏ Hoàng gia với Brown Bess đấy. Còn chuyện đổ trà thượng hạng xuống nước mặn thì thật quá lãng phí."
     },
     {
       "type": "dialogue",
@@ -1064,8 +1064,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "mỉm cười hiền hậu, đứng giữa hòa giải",
-      "text": "Ara ara~ Hai bên đều có niềm tự hào mà. Giờ trà Anh lẫn tự do Mỹ cùng dưới mái tàu Elmo bảo vệ Chỉ huy, đúng không nào?"
+      "action": "mỉm cười hiền hậu bước vào giữa hòa giải",
+      "text": "Ara ara~ Mỗi bên đều có niềm tự hào riêng mà. Giờ trà Anh lẫn tinh thần tự do Mỹ đều đang ở chung dưới mái tàu Elmo bảo vệ Chỉ huy rồi, đúng không nào~"
     },
     {
       "type": "dialogue",
@@ -1074,8 +1074,8 @@
       "expr": "serious",
       "slot": "right",
       "motion": "nod",
-      "action": "nhặt tờ giấy ố vàng rơi từ khe hòm, đọc to cực kỳ nghiêm túc",
-      "text": "Phòng thủ nhà cửa đúng ý các Quốc Phụ: bắn xuyên tên cướp đầu, bắn lục nòng trơn trượt trúng chó hàng xóm, rồi lưỡi lê ba cạnh đâm tên cuối. Tally ho lads!",
+      "action": "nhặt tờ giấy ố vàng rơi từ khe hòm, hắng giọng đọc cực kỳ nghiêm túc",
+      "text": "Phòng thủ nhà cửa đúng ý các Quốc Phụ: bắn xuyên tên cướp đầu, bắn lục nòng trơn trượt trúng chó hàng xóm, rồi cắm lưỡi lê ba cạnh xiên tên cuối. Tally ho lads!",
       "bg": "armory_main",
       "bg_zoom": 1.0,
       "bgm_cmd": "switch:gfl1_dorm",
@@ -1089,7 +1089,7 @@
       "slot": "left",
       "motion": "bounce",
       "action": "đưa tay che miệng, bật cười bất lực cùng Welrod",
-      "text": "Thật là… cái khiếu hài hước kỳ quặc mà duyên dáng của người Mỹ xưa."
+      "text": "Thiệt tình... đúng là cái khiếu hài hước kỳ quặc mà duyên dáng của người Mỹ xưa."
     },
     {
       "type": "dialogue",
@@ -1098,8 +1098,8 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "chụm đầu cùng Balthilde và Persica, bút chì lia rào rào",
-      "text": "Máy ép khuôn đúc vỏ đạn nhựa tam giác, chị em ta bắt đầu thôi!!"
+      "action": "chụm đầu cùng Balthilde và Persica, bút chì lia rào rào trên giấy",
+      "text": "Nào nào, bản vẽ máy ép khuôn đúc vỏ đạn tam giác của chị em ta bắt đầu thôi!!"
     },
     {
       "type": "dialogue",
@@ -1108,8 +1108,8 @@
       "expr": "surprised",
       "slot": "left",
       "motion": "nod",
-      "action": "lao tới giật bút chì, giơ cuốn sổ kho chắn ngang bàn, mếu máo",
-      "text": "Khoan đã ba chị! Kho đạn đã gánh đủ vỏ tròn, cổ chai, có vành, không vỏ, cả pháo 20mm với 23mm! Đừng bắt em đúc đạn TAM GIÁC!!"
+      "action": "lao tới giật phắt cây bút chì, giơ cuốn sổ kho chắn ngang mặt bàn mếu máo",
+      "text": "Khoan đã ba chị ơi! Kho đạn đã gánh đủ vỏ tròn, cổ chai, có vành, không vỏ với cả pháo 20 ly, 23 ly rồi! Đừng bắt em đi đúc đạn TAM GIÁC nữa mà!!"
     },
     {
       "type": "dialogue",
@@ -1128,8 +1128,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "shake",
-      "action": "liếc quanh, nhét cuộn lò xo vào tay Soppo",
-      "text": "Cầm đi, đừng để Persica biết. Đua xong nhớ trả cờ-lê."
+      "action": "liếc quanh rồi nhét cuộn lò xo vào tay Soppo",
+      "text": "Cầm lấy đi, đừng để Persica biết đấy. Đua xong nhớ trả lại cái cờ-lê cho chị."
     },
     {
       "type": "dialogue",
@@ -1139,7 +1139,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "ôm cuộn lò xo chạy biến",
-      "text": "Giải Đua Dinergate, em tới đây!"
+      "text": "Giải Đua Dinergate, em tới đây!!"
     }
   ],
   "summary_table": {
