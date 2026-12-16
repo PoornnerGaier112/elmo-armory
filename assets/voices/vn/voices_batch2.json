@@ -1,0 +1,137 @@
+{
+  "groza": {
+    "file": "assets/voices/vn/groza_daily01.mp3",
+    "source": "Groza_Daily01_JP.ogg",
+    "size_kb": 68.0
+  },
+  "makiatto": {
+    "file": "assets/voices/vn/makiatto_daily01.mp3",
+    "source": "Makiatto_Daily01_JP.ogg",
+    "size_kb": 112.1
+  },
+  "mechty": {
+    "file": "assets/voices/vn/mechty_daily01.mp3",
+    "source": "Mechty_Daily01_JP.ogg",
+    "size_kb": 96.8
+  },
+  "lenna": {
+    "file": "assets/voices/vn/lenna_daily01.mp3",
+    "source": "Lenna_Daily01_JP.ogg",
+    "size_kb": 111.5
+  },
+  "lainie": {
+    "file": "assets/voices/vn/lainie_daily01.mp3",
+    "source": "Lainie_Daily01_JP.ogg",
+    "size_kb": 67.7
+  },
+  "faelynn": {
+    "file": "assets/voices/vn/faelynn_daily01.mp3",
+    "source": "Faelynn_Daily01_JP.ogg",
+    "size_kb": 190.8
+  },
+  "tololo": {
+    "file": "assets/voices/vn/tololo_daily01.mp3",
+    "source": "Tololo_Daily01_JP.ogg",
+    "size_kb": 142.4
+  },
+  "lind": {
+    "file": "assets/voices/vn/lind_daily01.mp3",
+    "source": "Lind_Daily01_JP.ogg",
+    "size_kb": 129.8
+  },
+  "sabrina": {
+    "file": "assets/voices/vn/sabrina_daily01.mp3",
+    "source": "Sabrina_Daily01_JP.ogg",
+    "size_kb": 93.4
+  },
+  "helen": {
+    "file": "assets/voices/vn/helen_daily01.mp3",
+    "source": "Helen_Daily01_JP.ogg",
+    "size_kb": 167.5
+  },
+  "alva": {
+    "file": "assets/voices/vn/alva_daily01.mp3",
+    "source": "Alva_Daily01_JP.ogg",
+    "size_kb": 53.3
+  },
+  "mosin_nagant": {
+    "file": "assets/voices/vn/mosin_nagant_daily01.mp3",
+    "source": "Mosinnagant_Daily01_JP.ogg",
+    "size_kb": 87.6
+  },
+  "florence": {
+    "file": "assets/voices/vn/florence_daily01.mp3",
+    "source": "Florence_Daily01_JP.ogg",
+    "size_kb": 51.8
+  },
+  "sharkry": {
+    "file": "assets/voices/vn/sharkry_daily01.mp3",
+    "source": "Sharkry_Daily01_JP.ogg",
+    "size_kb": 160.1
+  },
+  "basti": {
+    "file": "assets/voices/vn/basti_daily01.mp3",
+    "source": "Basti_Daily01_JP.ogg",
+    "size_kb": 75.7
+  },
+  "faye": {
+    "file": "assets/voices/vn/faye_daily01.mp3",
+    "source": "Faye_Daily01_JP.ogg",
+    "size_kb": 53.9
+  },
+  "andoris": {
+    "file": "assets/voices/vn/andoris_daily01.mp3",
+    "source": "Andoris_Daily01_JP.ogg",
+    "size_kb": 52.1
+  },
+  "cheyanne": {
+    "file": "assets/voices/vn/cheyanne_daily01.mp3",
+    "source": "Cheyanne_Daily01_JP.ogg",
+    "size_kb": 83.0
+  },
+  "yoohee": {
+    "file": "assets/voices/vn/yoohee_daily01.mp3",
+    "source": "Yoohee_Daily01_JP.ogg",
+    "size_kb": 78.7
+  },
+  "cecilia": {
+    "file": "assets/voices/vn/cecilia_daily01.mp3",
+    "source": "Cecilia_Daily01_JP.ogg",
+    "size_kb": 42.6
+  },
+  "daiyan": {
+    "file": "assets/voices/vn/daiyan_daily01.mp3",
+    "source": "Daiyan_Daily01_JP.ogg",
+    "size_kb": 138.1
+  },
+  "m590": {
+    "file": "assets/voices/vn/m590_daily01.mp3",
+    "source": "M590_DIALOGUE1_JP.ogg",
+    "size_kb": 87.9
+  },
+  "negev": {
+    "file": "assets/voices/vn/negev_daily01.mp3",
+    "source": "NEGEV_DIALOGUE1_JP.ogg",
+    "size_kb": 14.7
+  },
+  "ntw_20": {
+    "file": "assets/voices/vn/ntw_20_daily01.mp3",
+    "source": "NTW20_DIALOGUE1_JP.ogg",
+    "size_kb": 31.6
+  },
+  "m4a1": {
+    "file": "assets/voices/vn/m4a1_daily01.mp3",
+    "source": "M4A1_DIALOGUE1_JP.ogg",
+    "size_kb": 30.0
+  },
+  "ots14s": {
+    "file": "assets/voices/vn/ots14s_daily01.mp3",
+    "source": "OTs-14_Daily01_JP.ogg",
+    "size_kb": 59.1
+  },
+  "doro": {
+    "file": "assets/voices/vn/doro_daily01.mp3",
+    "source": "local:nikke_dorothy_voice.mp3",
+    "size_kb": 29.4
+  }
+}

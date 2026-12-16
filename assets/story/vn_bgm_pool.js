@@ -1,4 +1,4 @@
-// Elmo Visual Novel — 18 Pure-Instrumental OST Pool (5 Mood Categories)
+// Elmo Visual Novel — 18 Pure-Instrumental OST Pool (5 Mood Categories · v4)
 // 5 vocal tracks remain untouched in assets/bgm/ for Elmo Pip-Radio.
 window.__VN_BGM_POOL__ = {
   "gfl1_base": {
