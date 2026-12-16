@@ -2,8 +2,8 @@
   "id": "vn_ep37",
   "episode": "37",
   "series": "Elmo Gun Fact",
-  "short_tag": "TẬP 37 // XOẸT!",
-  "title": "Tách—xoẹt!",
+  "short_tag": "TẬP 37 // CZ 75B CỦA FAYE, G36K CỦA",
+  "title": "Tập 37: Mở Màn Mùa 5: CZ 75B Của Faye, G36K Của Andoris, Tên Lửa Gyrojet & Song Sát Mojave",
   "subtitle": "",
   "prev_ep": null,
   "next_ep": {
@@ -27,9 +27,34 @@
       "position": "50% 50%"
     },
     "elmo_deck_outside": {
-      "label": "Boong Sau / Bãi Tập Tàu Elmo",
+      "label": "Boong Sau Tàu Elmo",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
+    },
+    "zucchero_cafe": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
+    "sanctuary_hills": {
+      "label": "Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/sanctuary_hills.webp",
+      "position": "50% 46%"
+    },
+    "vault111_outside": {
+      "label": "Sườn Đồi Vault 111",
+      "path": "assets/bg/vn/vault111_outside.webp",
+      "position": "50% 48%"
+    },
+    "firing_range": {
+      "label": "Bãi Bắn Ngoài Trời — Mạn Elmo",
+      "path": "assets/bg/vn/firing_range.webp",
+      "position": "50% 45%"
+    },
+    "elmo_lab": {
+      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "path": "assets/bg/vn/elmo_lab.webp",
+      "position": "50% 50%"
     }
   },
   "sfx": {
@@ -966,41 +991,51 @@
     {
       "id": "w1",
       "label": "01 · CZ 75B",
-      "step_index": 5
+      "step_index": 3
     },
     {
       "id": "w2",
       "label": "02 · TT",
-      "step_index": 8
+      "step_index": 6
     },
     {
       "id": "w3",
       "label": "03 · PL",
-      "step_index": 11
+      "step_index": 9
     },
     {
       "id": "w4",
-      "label": "04 · FN M249 SAW / Minimi (Combined Arms",
-      "step_index": 21
+      "label": "04 · Heckler & Koch G36K (Combined Arms",
+      "step_index": 12
     },
     {
       "id": "w5",
-      "label": "05 · MBA Gyrojet Mark I Pistol (Pig's Gyrojet Pistol)",
-      "step_index": 26
+      "label": "05 · FN M249 SAW / Minimi (Combined Arms",
+      "step_index": 17
     },
     {
       "id": "w6",
-      "label": "06 · Homestead Carbine",
-      "step_index": 30
+      "label": "06 · MBA Gyrojet Mark I Pistol (Pig's Gyrojet Pistol)",
+      "step_index": 22
     },
     {
       "id": "w7",
-      "label": "07 · China Lake Pump",
-      "step_index": 34
+      "label": "07 · Homestead Carbine",
+      "step_index": 26
     },
     {
       "id": "w8",
-      "label": "08 · Holorifle",
+      "label": "08 · China Lake Pump",
+      "step_index": 30
+    },
+    {
+      "id": "w9",
+      "label": "09 · Holorifle",
+      "step_index": 34
+    },
+    {
+      "id": "outro",
+      "label": "Kết màn & Bảng Tổng Hợp 37",
       "step_index": 38
     }
   ],
@@ -1012,29 +1047,19 @@
       "bg_zoom": 1.0,
       "bgm_cmd": "switch:gfl1_base",
       "tag": "ELMO GUN FACT · TẬP 37",
-      "title": "Tách—xoẹt!",
-      "text": "Nói chuyện lãn lơ · Khoang Khí Tài Tàu Elmo · TẬP 37",
+      "title": "Tập 37: Mở Màn Mùa 5: CZ 75B Của Faye, G36K Của Andoris, Tên Lửa Gyrojet & Song Sát Mojave",
+      "text": "Tấm bảng điện tử treo trên vách khoang khí tài chiến xa Elmo vừa nhảy xong dấu tích xanh chốt sổ trọn vẹn bốn đợt kiểm kê lớn trước đó của cuốn Bách Khoa Khí Tài, lập tức lật sang một trang danh mục mới tinh. Năm kiện hàng gỗ bọc dây đai mới tinh vừa trượt qua cửa thủy lực lên dãy bàn sắt, kéo theo một đội hình thẩm định đông đủ: 🥋 Jiangyu, 🐾 Soppo, 👵⭐️ Nagant, 🥟 Papasha, bộ đôi 🐺 Koleda & ❄️ Alva, nhóm 404 🦊 Leva, 🍀 Klukai & 💤 Mechty, 🧹 Centaureissi, 🐱 Peritya, 🗡️ Asteria, ☕ Springfield, 🔧 Balthilde, 🧨 Cheeta, 💉 Colphne, 🔥 Vector và ☕ Tiến sĩ Persica.",
       "clear_stage": true
     },
     {
-      "type": "narration",
+      "type": "dialogue",
       "chapter": "intro",
-      "bg": "armory_main",
-      "text": "Tấm bảng điện tử treo trên vách khoang khí tài chiến xa Elmo vừa nhảy xong dấu tích xanh chốt sổ trọn vẹn bốn đợt kiểm kê lớn trước đó của cuốn Bách Khoa Khí Tài, lập tức lật sang một trang danh mục mới tinh. Năm kiện hàng gỗ bọc dây đai mới tinh vừa trượt qua cửa thủy lực lên dãy bàn sắt, kéo theo một đội hình thẩm định đông đủ: 🥋 Jiangyu, 🐾 Soppo, 👵⭐️ Nagant, 🥟 Papasha, bộ đôi 🐺 Koleda & ❄️ Alva, nhóm 404 🦊 Leva, 🍀 Klukai & 💤 Mechty, 🧹 Centaureissi, 🐱 Peritya, 🗡️ Asteria, ☕ Springfield, 🔧 Balthilde, 🧨 Cheeta, 💉 Colphne, 🔥 Vector và ☕ Tiến sĩ Persica.",
-      "sfx": "book_slam",
-      "screen_shake": true
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
-      "text": "Mayling Shen đẩy gọng kính, nhanh tay gõ phím khởi động tia quét kiểm kê rồi báo cáo dứt khoát trước khi mở chốt hòm:"
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
-      "text": "\"Báo cáo Chỉ huy! Mở màn đợt kiểm kê mới hôm nay chúng ta có năm kiện hàng tách thành chín khẩu súng mới toanh ạ! À, riêng cái thùng khí tài hiện đại siêu to kia chứa rất nhiều gương mặt quen đã vào sổ từ mấy đợt trước như Barrett M82, AS Val, VSS, SV-98, MK18, P90, AUG, MP5, Mk 12 SPR, Desert Eagle và SPAS-12—em đã cho robot đẩy thẳng toàn bộ sang kho dự trữ cho đỡ chật bàn (và cũng để chị Cheeta khỏi lên tăng xông vì thấy thêm cây P90 thứ tư!). Hôm nay trên bàn xưởng chỉ bày đúng bốn gương mặt mới hoàn toàn trong kiện hàng đó ra kiểm định chung với năm món đặc sản còn lại thôi ạ!\""
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "Mayling Shen đẩy gọng kính, nhanh tay gõ phím khởi động tia quét kiểm kê rồi báo cáo dứt khoát trước khi mở chốt hòm",
+      "text": "Báo cáo Chỉ huy! Mở màn đợt kiểm kê mới hôm nay chúng ta có năm kiện hàng tách thành chín khẩu súng mới toanh ạ! À, riêng cái thùng khí tài hiện đại siêu to kia chứa rất nhiều gương mặt quen đã vào sổ từ mấy đợt trước như Barrett M82, AS Val, VSS, SV-98, MK18, P90, AUG, MP5, Mk 12 SPR, Desert Eagle và SPAS-12—em đã cho robot đẩy thẳng toàn bộ sang kho dự trữ cho đỡ chật bàn (và cũng để chị Cheeta khỏi lên tăng xông vì thấy thêm cây P90 thứ tư!). Hôm nay trên bàn xưởng chỉ bày đúng bốn gương mặt mới hoàn toàn trong kiện hàng đó ra kiểm định chung với năm món đặc sản còn lại thôi ạ!"
     },
     {
       "type": "narration",
@@ -1043,7 +1068,7 @@
       "bg_zoom": 1.0,
       "tag": "CỤM 1 // SÚNG LỤC ĐÔNG ÂU & 4 GƯƠNG MẶT MỚI",
       "title": "CỤM 1: SÚNG LỤC ĐÔNG ÂU & 4 GƯƠNG MẶT MỚI TỪ COMBINED ARMS",
-      "text": "Kiểm kê khí tài tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true
     },
     {
@@ -1051,13 +1076,13 @@
       "chapter": "w1",
       "bg": "armory_workbench",
       "bg_zoom": 1.04,
-      "weapon_key": "ep37_weapon_01",
+      "weapon_key": "ep37_cz_75b_standalone_pistol",
       "index": 1,
       "name": "CZ 75B — Standalone Pistol (iconoclastts) — #283",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep37/ep37_weapon_01.webp",
+      "subtitle": "iconoclastts",
+      "source_mod": "iconoclastts",
+      "universe": "GFL2",
+      "image": "assets/weapons/t37_cz75b.webp",
       "bullets": [
         "Kiệt tác súng ngắn 9×19mm Parabellum thiết kế năm 1975 bởi hai anh em kỹ sư Josef và František Koucký tại xưởng Česká zbrojovka (Tiệp Khắc); phiên bản CZ 75B ra mắt năm 1993 bổ sung thêm chốt khóa an toàn kim hỏa tự động (Firing Pin Block) giúp chống cướp cò tuyệt đối khi rơi súng.",
         "Khung hoàn toàn bằng thép đặc, băng đạn hai hàng 15 – 16 viên, cò kép/đơn (DA/SA).",
@@ -1073,7 +1098,7 @@
       "chapter": "w1",
       "speaker": "jiangyu",
       "expr": "eager",
-      "slot": "left",
+      "slot": "right",
       "motion": "bounce",
       "action": "Vừa thấy dáng thanh trượt mảnh mai lọt sâu trong khung thép của khẩu CZ 75B liền nhảy phắt tới mép bàn, đôi mắt sáng rực mừng rỡ",
       "text": "Ôi trời ơi Chỉ huy ơi!! Là súng của Faye—đồng đội cùng Đội Monsoon với em, chị hai Daiyan và Zhaohui đây rồi!! Hôm trước mở hòm Type 97 em cứ lo mãi không biết ba người ngoài Vùng Vàng thế nào—thấy khẩu CZ 75B bóng loáng này ở đây cứ như có điềm báo cả đội sắp đoàn tụ vậy! Cơ mà Chỉ huy nhớ nhé, sau này gặp Faye tuyệt đối đừng có lỡ miệng chê cô ấy lùn đấy, không là cô ấy rút rìu chiến thuật phang thẳng mặt không kiêng nể đâu!"
@@ -1083,7 +1108,7 @@
       "chapter": "w1",
       "speaker": "soppo",
       "expr": "neutral",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "Nghe thấy ba chữ \"ném rìu chiến thuật\", hai mắt đỏ lập tức bật sáng như đèn pha, nhào sát vào vai Jiangyu",
       "text": "Hả?! Một cô nàng cầm súng ngắn mà lại có tuyệt kỹ ném rìu chiến thuật phang thẳng mặt địch á?! Ngầu bá cháy luôn!! Bao giờ Faye lên tàu Elmo chị Jiangyu nhớ giới thiệu cho Soppo bái sư học ném rìu ngay nha—em còn tính gắn thêm lưỡi rìu vào đầu nòng súng nữa kìa!!"
@@ -1093,13 +1118,13 @@
       "chapter": "w2",
       "bg": "armory_workbench",
       "bg_zoom": 1.06,
-      "weapon_key": "ep37_weapon_02",
+      "weapon_key": "ep37_tt_33_tokarev",
       "index": 2,
       "name": "TT-33 Tokarev (Combined Arms — Modern Weapon Pack) — #284",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep37/ep37_weapon_02.webp",
+      "subtitle": "Combined Arms",
+      "source_mod": "Combined Arms",
+      "universe": "GFL1",
+      "image": "assets/weapons/t37_tt33_tokarev.webp",
       "bullets": [
         "Súng lục quân dụng tiêu chuẩn của Hồng quân Liên Xô, do kỹ sư Fedor Tokarev thiết kế giai đoạn 1930 – 1933 (bản cải tiến 1933 đơn giản hóa sản xuất hàng loạt).",
         "Sử dụng cỡ đạn cổ chai sơ tốc cao 7.62×25mm Tokarev có khả năng xuyên giáp chống đạn mềm cực gắt, nạp băng đơn 8 viên.",
@@ -1115,7 +1140,7 @@
       "chapter": "w2",
       "speaker": "nagant",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
       "action": "Vừa thấy khẩu súng lục thép đen mỏng dẹt nằm trên khay liền lập tức xù lông chống nạnh, gương mặt bà cụ non POL-03 lộ rõ vẻ cay cú khó giấu",
       "text": "Hừm!! Nhắc tới ai không nhắc, lại lôi đúng cái kẻ năm 1933 đã chạy ra cướp thẳng ghế súng ngắn tiêu chuẩn Hồng quân của tiền bối Nagant M1895 ta lên bàn thế này!! Đã thế lại còn bỏ cả chốt an toàn gạt tay, để mỗi cái nấc half-cock—quý cô Tokarev ăn mặc váy đẹp đeo kính trông thanh lịch thích ăn bánh ngọt thế thôi chứ cái khẩu súng của cô ta đúng là liều lĩnh hết chỗ nói!"
@@ -1125,7 +1150,7 @@
       "chapter": "w2",
       "speaker": "papasha",
       "expr": "happy",
-      "slot": "right",
+      "slot": "left",
       "motion": "bounce",
       "action": "Chẳng buồn để tâm tới nỗi hờn dỗi lịch sử của tiền bối, lập tức chạy tới ôm lấy hộp đạn cổ chai cười tít mắt",
       "text": "Thôi nào tiền bối Nagant ơi, chuyện từ năm 1933 rồi mà! Em là em mừng rơn luôn ấy Chỉ huy—TT-33 Tokarev dùng chung chuẩn 7.62×25mm Tokarev với khẩu PPSh-41 của em luôn!! Mayling đỡ phải đau đầu chia thêm ngăn kho đạn, mà ra trận em với chị Tokarev cứ thế san sẻ băng đạn cho nhau siêu tiện luôn!"
@@ -1135,13 +1160,13 @@
       "chapter": "w3",
       "bg": "armory_workbench",
       "bg_zoom": 1.02,
-      "weapon_key": "ep37_weapon_03",
+      "weapon_key": "ep37_pl_15_lebedev",
       "index": 3,
       "name": "PL-15 Lebedev (Combined Arms — Modern Weapon Pack) — #285",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep37/ep37_weapon_03.webp",
+      "subtitle": "Combined Arms",
+      "source_mod": "Combined Arms",
+      "universe": "Súng lục",
+      "image": "assets/weapons/t37_pl15_lebedev.webp",
       "bullets": [
         "Phiên bản hoàn thiện sản xuất hàng loạt phát triển trực tiếp từ nguyên mẫu PL-14 (#218 đã kiểm kê ở đợt trước) dưới bàn tay kỹ sư Dmitry Lebedev (tập đoàn Kalashnikov Concern).",
         "Sử dụng cỡ đạn 9×19mm Parabellum (khung gia cường nuốt trọn đạn xuyên giáp siêu áp suất 7N21), băng đạn hai hàng 16 viên, thiết kế thuận hai tay hoàn toàn và giữ nguyên tinh hoa trục nòng hạ siêu thấp (ultra-low bore axis) chuẩn thi đấu IPSC giúp triệt tiêu độ hất nòng.",
@@ -1157,7 +1182,7 @@
       "chapter": "w3",
       "speaker": "koleda",
       "expr": "smug",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
       "action": "Lấy khẩu PL-14 trên giá xuống đặt cạnh khẩu PL-15 mới tinh vừa khui, nhắm híp mắt mỉm cười thẩm định",
       "text": "Fufu~ Nhìn hai anh em nhà Lebedev nằm cạnh nhau mới thấy rõ độ trưởng thành của bản thương mại PL-15 đấy nhé. So với nguyên mẫu PL-14 hôm trước còn hơi góc cạnh thử nghiệm, bản sản xuất hàng loạt này đã bo gọn đường vát trượt, cải tiến độ bám tay cầm và tinh chỉnh lại cụm cò mượt hơn hẳn—đúng là ứng cử viên hoàn hảo để thay thế trọn vẹn kỷ nguyên Makarov cũ kỹ."
@@ -1166,83 +1191,85 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "alva",
-      "expr": "serious",
-      "slot": "right",
-      "motion": "nod",
-      "action": "Kiểm tra độ rơ khóa trượt và lực bóp cò đôi trên bản PL-15, gật đầu điềm tĩnh",
-      "text": "Trọng tâm ổn định, trục nòng thấp giúp kiểm soát nhịp bắn liên tiếp rất chính xác, lại dùng chung băng 16 viên và chịu được đạn 7N21 cao áp. Đạt chuẩn tác chiến cho các đơn vị đặc nhiệm tuyến đầu."
-    },
-    {
-      "type": "narration",
-      "chapter": "w3",
-      "bg": "armory_workbench",
-      "text": "4. Heckler & Koch G36K (Combined Arms — Modern Weapon Pack) — #286"
-    },
-    {
-      "type": "narration",
-      "chapter": "w3",
-      "bg": "armory_workbench",
-      "text": "Lịch sử & Thông số: Phiên bản Carbine rút gọn (Kurz — \"Ngắn\") của đại gia đình G36, được Heckler & Koch phát triển riêng cho lực lượng đặc nhiệm Đức (KSK) và các đội đột kích cơ giới. So với bản súng trường tiêu chuẩn, G36K rút ngắn chiều dài nòng từ 480 mm xuống còn 318 mm, cắt gọn ốp lót tay trước từ 6 khe xuống 4 khe thông gió và trang bị loa che lửa 4 chấu hở đầu đặc trưng (giúp triệt tiêu chớp lửa lớn do nòng ngắn), trong khi vẫn bảo toàn trọn vẹn hệ thống pít-tông trích khí hành trình ngắn, khóa nòng xoay và thân vỏ polymer gia cố sợi thủy tinh của G36.",
-      "sfx": "pneumatic_hiss"
-    },
-    {
-      "type": "narration",
-      "chapter": "w3",
-      "bg": "armory_workbench",
-      "text": "T-Doll mang tên súng: GFL2: ⚡ Andoris (5★ SSR Bulwark hệ Điện, thành viên tiểu đội B của H.I.D.E. 404 cùng Mechty / Vector / Belka; tính cách dịu dàng, lịch thiệp nhưng hay có \"độ trễ xử lý / lag não\" nhẹ vài giây, chuyên triển khai các trụ súng năng lượng bảo vệ đồng đội) (Lưu ý phân biệt rạch ròi 3 chị em nhà G36: 🧹 Centaureissi cầm bản tiêu chuẩn nòng dài G36 (#277), ⚡ Andoris cầm bản Carbine G36K, còn cô em út siêu ngắn là G36C — 5★ SMG GFL1, chưa lên tàu) | Trạng thái: Chưa có mặt trên tàu Elmo."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w3",
-      "speaker": "klukai",
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "Vừa thấy chiếc loa che lửa 4 chấu và ốp tay 4 khe ngắn gọn đặc trưng liền bước lên cầm thử, ánh mắt thoáng nét mềm lại hiếm thấy",
-      "text": "Là G36K của Andoris. Chưa thấy mặt cô ấy với con nhóc Belka đâu mà súng của cả hai đứa đều đã lần lượt rơi vào kho tàu Elmo rồi… Cũng phải công nhận, không có cái khiên sống với dàn trụ súng chắn đạn của Andoris ở tuyến đầu, đội hình phòng thủ của 404 cũng vất vả hơn hẳn."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w3",
-      "speaker": "leva",
-      "expr": "smug",
-      "slot": "right",
-      "motion": "nod",
-      "action": "Cười nửa miệng gõ nhẹ vào báng gập của khẩu G36K",
-      "text": "Fufu~ Chẳng biết ngoài kia Andoris có đang đứng giữa đường… đứng hình lag não mất vài giây vì bộ xử lý trễ nhịp rồi quên mất đường tới chỗ chúng ta không nữa~"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w3",
-      "speaker": "mechty",
-      "expr": "serious",
-      "slot": "left",
-      "motion": "nod",
-      "action": "Ngáp dài một hơi, lờ đờ nói vọng từ chiếc thùng gỗ sau lưng",
-      "text": "Ngáp… chị Andoris dịu dàng lắm, lúc nào cũng dựng trụ súng che nắng chắn đạn cho em ngủ ké phía sau… Chỉ huy mau tìm chị ấy về đi kẻo chị 416 lại bắt em trực gác đêm…"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w3",
-      "speaker": "centaureissi",
-      "expr": "happy",
-      "slot": "right",
-      "motion": "nod",
-      "action": "Khẽ cúi đầu chào nhóm 404 rồi nâng khẩu G36K lên đối chiếu nhẹ nhàng với khẩu G36 tiêu chuẩn của mình",
-      "text": "Rút ngắn nòng xuống 318 mm giúp xoay trở trong xe bọc thép và hành lang đô thị linh hoạt hơn bản nòng 480 mm của tôi rất nhiều, loa che lửa 4 chấu cũng xử lý chớp sáng rất tốt. Nếu tiểu thư Andoris có mặt ở đây, chắc chắn cô ấy sẽ rất vui khi thấy khẩu súng được bảo dưỡng cẩn thận thế này ạ."
+      "action": "Kiểm tra độ rơ khóa trượt và lực bóp cò đôi trên bản PL-15, gật đầu điềm tĩnh",
+      "text": "Trọng tâm ổn định, trục nòng thấp giúp kiểm soát nhịp bắn liên tiếp rất chính xác, lại dùng chung băng 16 viên và chịu được đạn 7N21 cao áp. Đạt chuẩn tác chiến cho các đơn vị đặc nhiệm tuyến đầu."
     },
     {
       "type": "weapon_card",
       "chapter": "w4",
       "bg": "armory_workbench",
       "bg_zoom": 1.04,
-      "weapon_key": "ep37_weapon_04",
+      "weapon_key": "ep37_heckler_koch_g36k",
       "index": 4,
+      "name": "Heckler & Koch G36K (Combined Arms — Modern Weapon Pack) — #286",
+      "subtitle": "Combined Arms",
+      "source_mod": "Combined Arms",
+      "universe": "GFL2",
+      "image": "assets/weapons/t37_hk_g36k.webp",
+      "bullets": [
+        "Phiên bản Carbine rút gọn (Kurz — \"Ngắn\") của đại gia đình G36, được Heckler & Koch phát triển riêng cho lực lượng đặc nhiệm Đức (KSK) và các đội đột kích cơ giới.",
+        "So với bản súng trường tiêu chuẩn, G36K rút ngắn chiều dài nòng từ 480 mm xuống còn 318 mm, cắt gọn ốp lót tay trước từ 6 khe xuống 4 khe thông gió và trang bị loa che lửa 4 chấu hở đầu đặc trưng (giúp triệt tiêu chớp lửa lớn do nòng ngắn), trong khi vẫn bảo toàn trọn vẹn hệ thống pít-tông trích khí hành trình ngắn, khóa nòng xoay và thân vỏ polymer gia cố sợi thủy tinh của G36.",
+        "Nhân sự gắn liền: GFL2: ⚡ Andoris (5★ SSR Bulwark hệ Điện, thành viên tiểu đội B của H.I.D.E. 404 cùng Mechty / Vector / Belka; tính cách dịu dàng, lịch thiệp nhưng hay có \"độ trễ xử lý / lag não\" nhẹ vài giây, chuyên triển khai các trụ súng năng lượng bảo vệ đồng đội) (Lưu ý phân biệt rạch ròi 3 chị em nhà G36: 🧹 Centaureissi cầm bản tiêu chuẩn nòng dài G36 (#277), ⚡ Andoris cầm bản Carbine G36K, còn cô em út siêu ngắn là G36C — 5★ SMG GFL1, chưa lên tàu) | Trạng thái: Chưa có mặt trên tàu Elmo."
+      ],
+      "full_lore": "Phiên bản Carbine rút gọn (Kurz — \"Ngắn\") của đại gia đình G36, được Heckler & Koch phát triển riêng cho lực lượng đặc nhiệm Đức (KSK) và các đội đột kích cơ giới. So với bản súng trường tiêu chuẩn, G36K rút ngắn chiều dài nòng từ 480 mm xuống còn 318 mm, cắt gọn ốp lót tay trước từ 6 khe xuống 4 khe thông gió và trang bị loa che lửa 4 chấu hở đầu đặc trưng (giúp triệt tiêu chớp lửa lớn do nòng ngắn), trong khi vẫn bảo toàn trọn vẹn hệ thống pít-tông trích khí hành trình ngắn, khóa nòng xoay và thân vỏ polymer gia cố sợi thủy tinh của G36.",
+      "tdoll_note": "GFL2: ⚡ Andoris (5★ SSR Bulwark hệ Điện, thành viên tiểu đội B của H.I.D.E. 404 cùng Mechty / Vector / Belka; tính cách dịu dàng, lịch thiệp nhưng hay có \"độ trễ xử lý / lag não\" nhẹ vài giây, chuyên triển khai các trụ súng năng lượng bảo vệ đồng đội) (Lưu ý phân biệt rạch ròi 3 chị em nhà G36: 🧹 Centaureissi cầm bản tiêu chuẩn nòng dài G36 (#277), ⚡ Andoris cầm bản Carbine G36K, còn cô em út siêu ngắn là G36C — 5★ SMG GFL1, chưa lên tàu) | Trạng thái: Chưa có mặt trên tàu Elmo.",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "klukai",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "Vừa thấy chiếc loa che lửa 4 chấu và ốp tay 4 khe ngắn gọn đặc trưng liền bước lên cầm thử, ánh mắt thoáng nét mềm lại hiếm thấy",
+      "text": "Là G36K của Andoris. Chưa thấy mặt cô ấy với con nhóc Belka đâu mà súng của cả hai đứa đều đã lần lượt rơi vào kho tàu Elmo rồi… Cũng phải công nhận, không có cái khiên sống với dàn trụ súng chắn đạn của Andoris ở tuyến đầu, đội hình phòng thủ của 404 cũng vất vả hơn hẳn."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "leva",
+      "expr": "smug",
+      "slot": "left",
+      "motion": "nod",
+      "action": "Cười nửa miệng gõ nhẹ vào báng gập của khẩu G36K",
+      "text": "Fufu~ Chẳng biết ngoài kia Andoris có đang đứng giữa đường… đứng hình lag não mất vài giây vì bộ xử lý trễ nhịp rồi quên mất đường tới chỗ chúng ta không nữa~"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "mechty",
+      "expr": "serious",
+      "slot": "right",
+      "motion": "nod",
+      "action": "Ngáp dài một hơi, lờ đờ nói vọng từ chiếc thùng gỗ sau lưng",
+      "text": "Ngáp… chị Andoris dịu dàng lắm, lúc nào cũng dựng trụ súng che nắng chắn đạn cho em ngủ ké phía sau… Chỉ huy mau tìm chị ấy về đi kẻo chị 416 lại bắt em trực gác đêm…"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "centaureissi",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "Khẽ cúi đầu chào nhóm 404 rồi nâng khẩu G36K lên đối chiếu nhẹ nhàng với khẩu G36 tiêu chuẩn của mình",
+      "text": "Rút ngắn nòng xuống 318 mm giúp xoay trở trong xe bọc thép và hành lang đô thị linh hoạt hơn bản nòng 480 mm của tôi rất nhiều, loa che lửa 4 chấu cũng xử lý chớp sáng rất tốt. Nếu tiểu thư Andoris có mặt ở đây, chắc chắn cô ấy sẽ rất vui khi thấy khẩu súng được bảo dưỡng cẩn thận thế này ạ."
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w5",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.06,
+      "weapon_key": "ep37_fn_m249_saw_minimi",
+      "index": 5,
       "name": "FN M249 SAW / Minimi (Combined Arms — Modern Weapon Pack) — #287",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep37/ep37_weapon_04.webp",
+      "subtitle": "Combined Arms",
+      "source_mod": "Combined Arms",
+      "universe": "GFL1",
+      "image": "assets/weapons/t37_fn_m249_saw.webp",
       "bullets": [
         "Khẩu trung liên nhẹ cấp tiểu đội huyền thoại cỡ đạn 5.56×45mm NATO của hãng FN Herstal (Bỉ) (phát triển năm 1974 với tên Minimi, được Quân đội Mỹ chính thức biên chế năm 1984 dưới định danh M249 SAW — Squad Automatic Weapon).",
         "Vận hành trích khí hành trình dài, khóa nòng xoay bắn từ khóa nòng mở (~750 – 850 phát/phút), nòng tháo thay nóng nhanh.",
@@ -1255,30 +1282,30 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w4",
+      "chapter": "w5",
       "speaker": "peritya",
-      "expr": "think",
-      "slot": "left",
+      "expr": "neutral",
+      "slot": "right",
       "motion": "nod",
       "action": "Ngồi vắt vẻo trên nắp hòm đạn liếc xuống hộp đạn 200 viên của khẩu M249, đôi tai mèo khẽ giật với vẻ so kè chuyên môn",
       "text": "Ồ~ Súng máy nhẹ phương Tây dùng đạn 5.56mm có thể kéo dây 200 viên lẫn cắm băng lẻ luôn à… Nhẹ hơn khẩu PKM với dòng PKP 7.62×54mmR của em thật đấy, nhưng xét về uy lực đục xuyên tường bê-tông thì hàng Nga vẫn là chân ái nhé~ Cơ mà hồi ở Griffin bé M249 SAW hiền lành hay ngồi vẽ truyện tranh dễ thương lắm, mong em ấy đừng có lỡ tay làm rơi hộp đạn nữa."
     },
     {
       "type": "dialogue",
-      "chapter": "w4",
+      "chapter": "w5",
       "speaker": "asteria",
       "expr": "serious",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "Lạnh lùng chỉ ngón tay vào chiếc khe cắm băng STANAG bên sườn trái khẩu súng, giọng cảnh báo đầy kinh nghiệm",
       "text": "Đừng tin vào lời quảng cáo 'tiếp đạn kép' đó trên giấy tờ, Chỉ huy. Tốc độ khóa nòng M249 giật nhanh hơn lò xo băng M4/M16 nhiều—mỗi lần nó mượn băng STANAG 30 viên của lính bộ binh cắm vào bắn là xác định kẹt vỏ liên hồi và làm toét sạch môi băng đạn! Cứ dùng dây băng 100–200 viên tiêu chuẩn cho lành."
     },
     {
       "type": "dialogue",
-      "chapter": "w4",
+      "chapter": "w5",
       "speaker": "mayling",
-      "expr": "neutral",
-      "slot": "left",
+      "expr": "scared",
+      "slot": "right",
       "motion": "nod",
       "action": "Toát mồ hôi hột ghi vội dòng cảnh báo đỏ vào sổ kho",
       "text": "Á… em vừa tưởng tận dụng được đống băng STANAG dư trong kho đỡ phải ngồi bấm mắt xích dây đạn chứ! Thôi xong, tuần này lại phải ngồi bấm thêm dây băng 5.56mm rồi…",
@@ -1286,43 +1313,43 @@
     },
     {
       "type": "narration",
-      "chapter": "w4",
+      "chapter": "w5",
       "bg": "armory_ordnance",
       "bg_zoom": 1.0,
       "tag": "CỤM 2 // DỊ NHÂN CÔNG NGHỆ & PHONG CÁCH CỔ ",
       "title": "CỤM 2: DỊ NHÂN CÔNG NGHỆ & PHONG CÁCH CỔ ĐIỂN LAI HIỆN ĐẠI",
-      "text": "Kiểm kê khí tài tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true,
       "bgm_cmd": "switch:synthesis_catalyst"
     },
     {
       "type": "weapon_card",
-      "chapter": "w5",
+      "chapter": "w6",
       "bg": "armory_ordnance",
-      "bg_zoom": 1.06,
-      "weapon_key": "ep37_weapon_05",
-      "index": 5,
+      "bg_zoom": 1.02,
+      "weapon_key": "ep37_mba_gyrojet_mark_i_pistol",
+      "index": 6,
       "name": "MBA Gyrojet Mark I Pistol (Pig's Gyrojet Pistol) — #288",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep37/ep37_weapon_05.webp",
+      "subtitle": "Pig",
+      "source_mod": "Pig",
+      "universe": "Súng lục",
+      "image": "custom_images/weapon_288_gyrojet_pistol.jpg",
       "bullets": [
         "Khẩu súng ngắn \"điên rồ\" bậc nhất thập niên 1960 do hãng MBAssociates (California, Mỹ) thiết kế.",
         "Thay vì bắn đạn chì bằng thuốc phóng trong vỏ đồng, Gyrojet phóng ra những quả TÊN LỬA MINI cỡ 13 mm (băng cố định 6 viên nạp từ trên xuống)!",
         "Khi bóp cò, búa đập đẩy quả tên lửa về phía sau chạm kim hỏa để kích cháy lõi nhiên liệu rắn—khí phụt thoát ra qua 4 lỗ xả khoan xiên góc ở đuôi tên lửa giúp nó tự xoay ổn định dọc theo chiếc nòng trơn mỏng dính. Nhờ toàn bộ lực đẩy sinh ra từ động cơ tên lửa nên thân súng đúc hợp kim siêu nhẹ, GẦN NHƯ KHÔNG CÓ ĐỘ GIẬT và phát ra tiếng nổ xì \"WHOOSH!\" êm ru như bắn pháo hoa!",
         "Nhân sự gắn liền: Chưa có bản thể chính thức trong GFL1 / GFL2 | Trạng thái: Chưa có T-Doll."
       ],
-      "full_lore": "Khẩu súng ngắn \"điên rồ\" bậc nhất thập niên 1960 do hãng MBAssociates (California, Mỹ) thiết kế. Thay vì bắn đạn chì bằng thuốc phóng trong vỏ đồng, Gyrojet phóng ra những quả TÊN LỬA MINI cỡ 13 mm (băng cố định 6 viên nạp từ trên xuống)! Khi bóp cò, búa đập đẩy quả tên lửa về phía sau chạm kim hỏa để kích cháy lõi nhiên liệu rắn—khí phụt thoát ra qua 4 lỗ xả khoan xiên góc ở đuôi tên lửa giúp nó tự xoay ổn định dọc theo chiếc nòng trơn mỏng dính. Nhờ toàn bộ lực đẩy sinh ra từ động cơ tên lửa nên thân súng đúc hợp kim siêu nhẹ, GẦN NHƯ KHÔNG CÓ ĐỘ GIẬT và phát ra tiếng nổ xì \"WHOOSH!\" êm ru như bắn pháo hoa!",
+      "full_lore": "Khẩu súng ngắn \"điên rồ\" bậc nhất thập niên 1960 do hãng MBAssociates (California, Mỹ) thiết kế. Thay vì bắn đạn chì bằng thuốc phóng trong vỏ đồng, Gyrojet phóng ra những quả TÊN LỬA MINI cỡ 13 mm (băng cố định 6 viên nạp từ trên xuống)! Khi bóp cò, búa đập đẩy quả tên lửa về phía sau chạm kim hỏa để kích cháy lõi nhiên liệu rắn—khí phụt thoát ra qua 4 lỗ xả khoan xiên góc ở đuôi tên lửa giúp nó tự xoay ổn định dọc theo chiếc nòng trơn mỏng dính. Nhờ toàn bộ lực đẩy sinh ra từ động cơ tên lửa nên thân súng đúc hợp kim siêu nhẹ, GẦN NHƯ KHÔNG CÓ ĐỘ GIẬT và phát ra tiếng nổ xì \"WHOOSH!\" êm ru như bắn pháo hoa! Nghịch lý chí mạng đi vào lịch sử cười ra nước mắt: Quả tên lửa cần quãng đường bay khoảng 15 – 20 mét mới đốt hết nhiên liệu và đạt vận tốc tối đa! Vì thế ở cự ly cận chiến 1 – 2 mét, tên lửa chưa kịp tăng tốc nên yếu xìu—thậm chí ngoài đời có thể dùng NGÓN TAY CHẶN NGAY MIỆNG NÒNG cũng giữ được nó không bay ra! Thế nhưng khi bay đủ xa để đạt sức công phá lớn thì vì lỗ phụt gia công thiếu đồng đều nên tên lửa lại bay tản mát loạn xạ không trúng mục tiêu, cộng thêm giá đạn đắt cắt cổ và cực dễ tịt ngòi khi gặp ẩm!",
       "tdoll_note": "Chưa có bản thể chính thức trong GFL1 / GFL2 | Trạng thái: Chưa có T-Doll.",
       "clear_stage": true
     },
     {
       "type": "dialogue",
-      "chapter": "w5",
+      "chapter": "w6",
       "speaker": "cheeta",
       "expr": "neutral",
-      "slot": "right",
+      "slot": "left",
       "motion": "shake",
       "action": "Đọc tờ thông số thử nghiệm của MBAssociates mà đứng chết trân trên ghế, hai tay ôm đầu cạn lời",
       "text": "Khoan đã… để thiên tài Cheeta tổng kết lại xem có bị hoa mắt không nhé: đứng sát 1 mét thì bắn không chết nổi ai (lấy ngón tay bịt miệng nòng cũng chặn được), còn đứng xa 30 mét cho tên lửa tăng tốc đủ mạnh thì lại tản mát bắn không trúng nổi ai?! Thế rốt cuộc mấy ông kỹ sư thập niên 60 làm khẩu súng này ra để làm cái quái gì vậy trời?!",
@@ -1330,20 +1357,20 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w5",
+      "chapter": "w6",
       "speaker": "balthilde",
       "expr": "happy",
-      "slot": "left",
+      "slot": "right",
       "motion": "bounce",
       "action": "Gõ cờ-lê lên khung hợp kim nhẹ tênh, cười ha hả bó tay",
       "text": "Ý tưởng tên lửa tự xoay qua 4 lỗ phụt xiên thì đúng là Sci-Fi thật đấy, nhưng gặp trời mưa ẩm Commonwealth là tịt ngòi sạch bách—chẳng khác gì mang ống pháo thăng thiên đi đánh Super Mutant!"
     },
     {
       "type": "dialogue",
-      "chapter": "w5",
+      "chapter": "w6",
       "speaker": "colphne",
       "expr": "smug",
-      "slot": "right",
+      "slot": "left",
       "motion": "bounce",
       "action": "Nhe răng cười khúc khích chọc thẳng vào sườn Chỉ huy",
       "text": "Teehee~ Không giật, kêu whoosh! như pháo hoa, đứng gần không chết mà đứng xa bắn trượt tùm lum—khẩu Gyrojet này đích thị là vũ khí thiết kế riêng cho ông chú Chỉ huy mang ra boong tàu bắn pháo hoa giải trí cuối tuần rồi còn gì nữa~♡ Zako~💢",
@@ -1352,16 +1379,16 @@
     },
     {
       "type": "weapon_card",
-      "chapter": "w6",
+      "chapter": "w7",
       "bg": "armory_ordnance",
-      "bg_zoom": 1.02,
-      "weapon_key": "ep37_weapon_06",
-      "index": 6,
+      "bg_zoom": 1.04,
+      "weapon_key": "ep37_homestead_carbine_henry_homestea",
+      "index": 7,
       "name": "Homestead Carbine — Henry Homesteader 9mm (Alexerator) — #289",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep37/ep37_weapon_06.webp",
+      "subtitle": "Alexerator",
+      "source_mod": "Alexerator",
+      "universe": "Bắn tỉa & Bán tự động",
+      "image": "custom_images/weapon_289_henry_homesteader.jpg",
       "bullets": [
         "Mẫu súng Carbine bán tự động cực kỳ mới mẻ, chỉ vừa ra mắt năm 2023 bởi hãng Henry Repeating Arms (Mỹ)—thương hiệu lừng danh gắn liền với những khẩu súng trường đòn bẩy Viễn Tây cổ điển như #92 Henry 1860.",
         "Khác với xu hướng súng nhựa đen toàn tập của thế kỷ 21, Henry Homesteader khoác lên mình lớp báng và ốp lót tay bằng gỗ óc chó Mỹ (American walnut) cổ điển ấm áp cực kỳ nịnh mắt; bên trong vận hành bằng cơ chế phản lực trực tiếp (direct blowback) có khối đối trọng giảm giật, bắn đạn 9×19mm Parabellum, nòng dài 16,37 inch tiện ren sẵn gắn giảm thanh và chốt an toàn – tay kéo đảo chiều thuận hai tay.",
@@ -1374,47 +1401,48 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w6",
+      "chapter": "w7",
       "speaker": "springfield",
       "expr": "wink",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
       "action": "Vuốt ve lớp vân gỗ óc chó bóng ấm áp trên báng súng với nụ cười hiền hậu cực kỳ ưng ý",
-      "text": "Ara ara~ Đẹp và thanh lịch quá đi mất, Chỉ huy ạ! Vẻ ngoài giữ trọn nét cổ điển ấm cúng như những khẩu súng săn truyền thống, nhưng ruột lại là đạn 9mm hiện đại dễ kiểm soát. Đặt một khẩu sau quầy Quán trà để phòng thân hoặc cấp phát cho bà con dân quân ở Sanctuary Hills và Trang trại Abernathy tự vệ đầu tuyến thì vừa thân thiện lại vừa đáng tin cậy tuyệt đối."
+      "text": "Ara ara~ Đẹp và thanh lịch quá đi mất, Chỉ huy ạ! Vẻ ngoài giữ trọn nét cổ điển ấm cúng như những khẩu súng săn truyền thống, nhưng ruột lại là đạn 9mm hiện đại dễ kiểm soát. Đặt một khẩu sau quầy Quán trà để phòng thân hoặc cấp phát cho bà con dân quân ở Sanctuary Hills và Trang trại Abernathy tự vệ đầu tuyến thì vừa thân thiện lại vừa đáng tin cậy tuyệt đối.",
+      "bg": "zucchero_cafe"
     },
     {
       "type": "dialogue",
-      "chapter": "w6",
+      "chapter": "w7",
       "speaker": "mayling",
       "expr": "happy",
-      "slot": "right",
+      "slot": "left",
       "motion": "bounce",
       "action": "Mắt sáng rực khi thấy ba bộ adapter hốc băng đạn đi kèm trong hộp",
       "text": "Em đồng ý cả hai tay hai chân luôn chị Springfield ơi!! Bắn đạn 9×19mm siêu phổ thông lại còn lắp bộ chuyển đổi xài chung thẳng kho băng đạn Glock và M&P9 đang chất đống sẵn trên tàu Elmo—cuối cùng cũng có một khẩu súng mới thương người làm hậu cần như em rồi!!"
     },
     {
       "type": "narration",
-      "chapter": "w6",
+      "chapter": "w7",
       "bg": "armory_ordnance",
       "bg_zoom": 1.0,
       "tag": "CỤM 3 // CẶP ĐÔI HỎA LỰC MOJAVE",
       "title": "CỤM 3: CẶP ĐÔI HỎA LỰC MOJAVE — PBW: THE GRENADE LAUNCHER (ALEXERATOR)",
-      "text": "Kiểm kê khí tài tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true,
       "bgm_cmd": "switch:vn_tension"
     },
     {
       "type": "weapon_card",
-      "chapter": "w7",
+      "chapter": "w8",
       "bg": "armory_ordnance",
-      "bg_zoom": 1.04,
-      "weapon_key": "ep37_weapon_07",
-      "index": 7,
+      "bg_zoom": 1.06,
+      "weapon_key": "ep37_china_lake_pump_action_40mm_gren",
+      "index": 8,
       "name": "China Lake Pump-Action 40mm Grenade Launcher (NATIC China Lake — Fallout: New Vegas) — #290",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep37/ep37_weapon_07.webp",
+      "subtitle": "Alexerator · PBW",
+      "source_mod": "Alexerator · PBW",
+      "universe": "Fallout: New Vegas",
+      "image": "custom_images/weapon_290_china_lake.jpg",
       "bullets": [
         "Huyền thoại phóng lựu lên đạn kiểu bơm (Pump-action) cỡ 40×46mm do Trung tâm Vũ khí Hải quân Mỹ tại China Lake (California) phát triển năm 1968 theo đơn đặt hàng khẩn cấp của lực lượng Navy SEALs cần tốc độ bắn dồn dập hơn hẳn khẩu bẻ nòng phát một #103 Thumper M79.",
         "Nhờ dùng ống tiếp đạn dưới nòng chứa 3 viên + 1 viên sẵn trong buồng (tổng 4 quả lựu đạn 40mm), một xạ thủ thuần thục có thể bơm bắn liên tiếp 4 quả lựu đạn trong không trung trước khi quả đầu tiên kịp chạm đất phát nổ!",
@@ -1429,10 +1457,10 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w7",
+      "chapter": "w8",
       "speaker": "soppo",
       "expr": "crazy",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
       "action": "Vừa thấy chiếc ống bơm nhôm to tổ chảng có họng nòng 40mm liền phóng vọt tới ôm chầm lấy khẩu súng, kéo bơm ROẠT—CẠCH! một phát cực kỳ sướng tai",
       "text": "Á á á!! Bơm đạn liên hoàn 4 quả lựu 40mm cùng lúc—nhanh gấp bốn lần khẩu Thumper M79 bẻ nòng từng viên đợt trước luôn hả Chỉ huy?! Bắn liên tiếp bốn phát cho nguyên bầy địch bay lên trời cùng một lượt!! Để em nạp thử một quả đạn thật vào test độ nhạy của cò ngay bây giờ—",
@@ -1440,36 +1468,36 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w7",
+      "chapter": "w8",
       "speaker": "klukai",
       "expr": "neutral",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "Lao vọt tới giữ chặt cổ tay cầm cò của Soppo",
       "text": "Đứng yên đó, SOPMOD II! Cô mà kéo cò quả lựu 40mm trong khoang kín này là Mayling cho cả cô lẫn tôi đi quét dọn đống sắt vụn cả tuần đấy!"
     },
     {
       "type": "dialogue",
-      "chapter": "w7",
+      "chapter": "w8",
       "speaker": "vector",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
       "action": "Giật phắt quả lựu đạn 40mm trên tay Soppo lại, lạnh tanh bổ sung",
       "text": "Muốn thử lửa nổ thì vác ra ngoài bãi trống. Không được đốt hỏng sàn xưởng."
     },
     {
       "type": "weapon_card",
-      "chapter": "w8",
+      "chapter": "w9",
       "bg": "armory_ordnance",
-      "bg_zoom": 1.06,
-      "weapon_key": "ep37_weapon_08",
-      "index": 8,
+      "bg_zoom": 1.02,
+      "weapon_key": "ep37_holorifle_v_kh_quang_nh_c_ng_sie",
+      "index": 9,
       "name": "Holorifle — Vũ Khí Quang Ảnh Cứng Sierra Madre (Fallout: New Vegas: Dead Money) — #291",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep37/ep37_weapon_08.webp",
+      "subtitle": "Alexerator · PBW",
+      "source_mod": "Alexerator · PBW",
+      "universe": "Fallout: New Vegas",
+      "image": "custom_images/weapon_291_holorifle.png",
       "bullets": [
         "Siêu vũ khí năng lượng độc bản do gã cựu Trưởng lão Brotherhood of Steel điên loạn Father Elijah tự tay chế tạo.",
         "Hắn lấy chính khung cơ khí lên đạn kiểu bơm của khẩu phóng lựu China Lake làm bệ đỡ, sau đó cấy ghép trực tiếp công nghệ máy chiếu ảnh ba chiều (Hologram) tối mật của sòng bạc Sierra Madre vào phần nòng và buồng năng lượng!",
@@ -1484,33 +1512,61 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w8",
+      "chapter": "w9",
       "speaker": "persica",
       "expr": "neutral",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "Đẩy vội gọng kính, bỏ cả cốc cà phê xuống bàn để ghé sát mắt soi chùm lăng kính chiếu quang ảnh xanh lam phát sáng mờ mờ dọc thân súng",
       "text": "Không thể tin nổi… Hoán cải từ khung một khẩu phóng lựu bơm năm 1968 để cấy ghép máy chiếu ảnh ba chiều, rồi nén hạt photon ánh sáng thành khối vật chất rắn (hard-light) có động năng va đập vật lý lẫn hiệu ứng phân rã tế bào… Công nghệ của sòng bạc Sierra Madre này thực sự ngang ngửa những dị vật khoa học viễn tưởng thời đại Công nghệ Sụp Đổ (Collapse Technology) ở thế giới chúng ta đấy!"
     },
     {
       "type": "dialogue",
-      "chapter": "w8",
+      "chapter": "w9",
       "speaker": "cheeta",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
       "action": "Chống cằm nhìn lăng kính xanh lam nhấp nháy đầy thán phục",
-      "text": "Gã lão già Father Elijah kia tuy bị điên nhưng tay nghề độ chế công nhận ở tầm quái vật thật—giá mà thiên tài Cheeta được tháo thử cụm tụ phóng quang ảnh này ra nghiên cứu chung với khẩu Dominator trong khoang lab dã chiến trên tàu nhỉ…"
+      "text": "Gã lão già Father Elijah kia tuy bị điên nhưng tay nghề độ chế công nhận ở tầm quái vật thật—giá mà thiên tài Cheeta được tháo thử cụm tụ phóng quang ảnh này ra nghiên cứu chung với khẩu Dominator trong khoang lab dã chiến trên tàu nhỉ…",
+      "bg": "elmo_lab"
     },
     {
       "type": "dialogue",
-      "chapter": "w8",
+      "chapter": "w9",
       "speaker": "leva",
       "expr": "smug",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "Mỉm cười nửa miệng chặn ngay ý định tháo đồ của Cheeta",
       "text": "Fufu~ Thôi bỏ ngay ý định đó đi Cheeta, không là Tiến sĩ Persica lại ném thêm một lệnh cấm túc bán kính năm mét nữa đấy. Cơ mà nói thật nhé Chỉ huy, có khẩu Holorifle này trong tay thì tụi mình có thêm con át chủ bài cực dị khi đối đầu giáp nặng rồi."
+    },
+    {
+      "type": "narration",
+      "chapter": "outro",
+      "bg": "elmo_lab",
+      "text": "Ngay sau khi ☕ Tiến sĩ Persica cẩn thận bọc chống tĩnh điện khẩu Holorifle mang thẳng sang bàn đo quang phổ và ☕ Springfield xếp gọn khẩu Henry Homesteader vào giá hậu cần, 🔧 Mayling Shen cùng 🔧 Balthilde (LS/26) lại lẳng lặng tiến về phía chiếc tủ kính trưng bày đặc biệt đặt sát vách xưởng—nơi khẩu Obrez tay trái cưa cụt huyền thoại của Suomi đang nằm chễm chệ một mình suốt từ đợt kiểm kê trước.",
+      "bg_zoom": 1.0,
+      "bgm_cmd": "switch:reboot_complete",
+      "clear_stage": true
+    },
+    {
+      "type": "narration",
+      "chapter": "outro",
+      "bg": "elmo_lab",
+      "text": "Mở nhẹ cánh cửa kính, Balthilde đặt ngay ngắn chiếc hộp nhung chứa khẩu MBA Gyrojet Mark I nằm song song cạnh con Obrez tật nguyền, trong khi Mayling nhanh tay dán thêm một mảnh giấy chú thích viết chữ nắn nót ngay bên dưới:"
+    },
+    {
+      "type": "narration",
+      "chapter": "outro",
+      "bg": "elmo_lab",
+      "text": "BẢO TÀNG KỲ QUAN NGƯỢC TÀU ELMO — KHU TRƯNG BÀY 02: SÚNG PHÓNG TÊN LỬA BỊT NGÓN TAY LÀ TẮC — ĐỨNG GẦN KHÔNG CHẾT, ĐỨNG XA KHÔNG TRÚNG]"
+    },
+    {
+      "type": "narration",
+      "chapter": "outro",
+      "bg": "elmo_lab",
+      "text": "Đứng ngay sau lưng hai cô thợ máy, 🦊 Leva khẽ nhếch môi cười đầy ẩn ý, vỗ nhẹ vai Chỉ huy: \"Cứ đà lụm rác này thì hết tháng này, cái tủ kính trưng bày đồ dị của Mayling chắc còn đông khách tham quan hơn cả kho vũ khí chính đấy ông chủ ạ~\""
     }
   ],
   "summary_table": {
@@ -1527,92 +1583,92 @@
       {
         "stt": "1283",
         "weapon": "CZ 75B (iconoclastts)",
-        "image": "assets/vn_weapons/ep37/ep37_weapon_01.webp",
+        "image": "assets/weapons/t37_cz75b.webp",
         "mod": "9×19mm (15–16v, slide-in-frame trục thấp, chốt kim hỏa 75B)",
         "feature": "CZ75 ➔ 🪓 Faye (Monsoon)",
         "personnel": "Chưa có mặt",
         "on_elmo": "Có",
-        "jump_step": 5
+        "jump_step": 3
       },
       {
         "stt": "2284",
         "weapon": "TT-33 Tokarev (Combined Arms)",
-        "image": "assets/vn_weapons/ep37/ep37_weapon_02.webp",
+        "image": "assets/weapons/t37_tt33_tokarev.webp",
         "mod": "7.62×25mm (8v, xuyên giáp mềm, bỏ chốt an toàn gạt tay)",
         "feature": "Tokarev (3★ HG)",
         "personnel": "Chưa có mặt",
         "on_elmo": "Có",
-        "jump_step": 8
+        "jump_step": 6
       },
       {
         "stt": "3285",
         "weapon": "PL-15 Lebedev (Combined Arms)",
-        "image": "assets/vn_weapons/ep37/ep37_weapon_03.webp",
+        "image": "assets/weapons/t37_pl15_lebedev.webp",
         "mod": "9×19mm (16v, trục siêu thấp IPSC; bản hoàn thiện của #218 PL-14)",
         "feature": "Chưa có bản thể riêng",
         "personnel": "Chưa có T-Doll",
         "on_elmo": "Có",
-        "jump_step": 11
+        "jump_step": 9
       },
       {
         "stt": "4286",
         "weapon": "H&K G36K (Combined Arms)",
-        "image": "assets/vn_weapons/ep37/ep37_weapon_04.webp",
+        "image": "assets/weapons/t37_hk_g36k.webp",
         "mod": "5.56×45mm (Carbine KSK nòng 318mm, loa 4 chấu, piston ngắn)",
         "feature": "⚡ Andoris (404 Đội B)",
         "personnel": "Chưa có mặt",
         "on_elmo": "Có",
-        "jump_step": 21
+        "jump_step": 12
       },
       {
         "stt": "5287",
         "weapon": "FN M249 SAW (Combined Arms)",
-        "image": "assets/vn_weapons/ep37/ep37_weapon_05.webp",
+        "image": "assets/weapons/t37_fn_m249_saw.webp",
         "mod": "5.56×45mm (Dual-feed: dây 100/200v + STANAG 30v hay kẹt)",
         "feature": "M249 SAW (3★ MG)",
         "personnel": "Chưa có mặt",
         "on_elmo": "Có",
-        "jump_step": 26
+        "jump_step": 17
       },
       {
         "stt": "6288",
         "weapon": "MBA Gyrojet Mark I (Pig's)",
-        "image": "assets/vn_weapons/ep37/ep37_weapon_06.webp",
+        "image": "custom_images/weapon_288_gyrojet_pistol.jpg",
         "mod": "Tên lửa mini 13mm (Không giật, whoosh!; gần yếu – xa trượt)",
+        "feature": "Chưa có bản thể chính thức",
+        "personnel": "Chưa có T-Doll",
+        "on_elmo": "Có",
+        "jump_step": 22
+      },
+      {
+        "stt": "7289",
+        "weapon": "Henry Homesteader (Alexerator)",
+        "image": "custom_images/weapon_289_henry_homesteader.jpg",
+        "mod": "9×19mm (Gỗ óc chó cổ điển, Magwell đổi băng Glock / P320 / M&P)",
+        "feature": "Chưa có bản thể chính thức",
+        "personnel": "Chưa có T-Doll",
+        "on_elmo": "Có",
+        "jump_step": 26
+      },
+      {
+        "stt": "8290",
+        "weapon": "China Lake 40mm (Alexerator)",
+        "image": "custom_images/weapon_290_china_lake.jpg",
+        "mod": "40×46mm (Pump-action 3+1v, nhôm nhẹ, cực hiếm 20–50 khẩu)",
         "feature": "Chưa có bản thể chính thức",
         "personnel": "Chưa có T-Doll",
         "on_elmo": "Có",
         "jump_step": 30
       },
       {
-        "stt": "7289",
-        "weapon": "Henry Homesteader (Alexerator)",
-        "image": "assets/vn_weapons/ep37/ep37_weapon_07.webp",
-        "mod": "9×19mm (Gỗ óc chó cổ điển, Magwell đổi băng Glock / P320 / M&P)",
-        "feature": "Chưa có bản thể chính thức",
-        "personnel": "Chưa có T-Doll",
-        "on_elmo": "Có",
-        "jump_step": 34
-      },
-      {
-        "stt": "8290",
-        "weapon": "China Lake 40mm (Alexerator)",
-        "image": "assets/vn_weapons/ep37/ep37_weapon_08.webp",
-        "mod": "40×46mm (Pump-action 3+1v, nhôm nhẹ, cực hiếm 20–50 khẩu)",
-        "feature": "Chưa có bản thể chính thức",
-        "personnel": "Chưa có T-Doll",
-        "on_elmo": "Có",
-        "jump_step": 38
-      },
-      {
         "stt": "9291",
         "weapon": "Holorifle (Alexerator / FNV)",
-        "image": "assets/vn_weapons/ep37/ep37_9.webp",
+        "image": "custom_images/weapon_291_holorifle.png",
         "mod": "Microfusion Cell (Khung China Lake bắn quang ảnh cứng Hard-light)",
         "feature": "Không có T-Doll (Lore FNV)",
         "personnel": "Không có T-Doll",
         "on_elmo": "Có",
-        "jump_step": 0
+        "jump_step": 34
       }
     ]
   }

@@ -4,7 +4,7 @@
   "series": "Elmo Gun Fact",
   "short_tag": "TẬP 38 // TIỆC ĂN MỪNG HOÀN THÀNH CHIẾN",
   "title": "Mùa 5 — Tập 38: Khoang Khí Tài Tàu Elmo — Tiệc Ăn Mừng Hoàn Thành Chiến Dịch Phụ",
-  "subtitle": "Nói chuyện lãn lơ  ·  Bách Khoa Khí Tài (Bản Final V2 — Đánh số thứ tự trong tập, chờ cấp mã #ID)",
+  "subtitle": "",
   "prev_ep": {
     "key": "ep37",
     "label": "Tập 37"
@@ -30,9 +30,34 @@
       "position": "50% 50%"
     },
     "elmo_deck_outside": {
-      "label": "Boong Sau / Bãi Tập Tàu Elmo",
+      "label": "Boong Sau Tàu Elmo",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
+    },
+    "zucchero_cafe": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
+    "sanctuary_hills": {
+      "label": "Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/sanctuary_hills.webp",
+      "position": "50% 46%"
+    },
+    "vault111_outside": {
+      "label": "Sườn Đồi Vault 111",
+      "path": "assets/bg/vn/vault111_outside.webp",
+      "position": "50% 48%"
+    },
+    "firing_range": {
+      "label": "Bãi Bắn Ngoài Trời — Mạn Elmo",
+      "path": "assets/bg/vn/firing_range.webp",
+      "position": "50% 45%"
+    },
+    "elmo_lab": {
+      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "path": "assets/bg/vn/elmo_lab.webp",
+      "position": "50% 50%"
     }
   },
   "sfx": {
@@ -1240,33 +1265,43 @@
     },
     {
       "id": "w1",
-      "label": "01 · OTs",
-      "step_index": 12
+      "label": "01 · Springfield Armory M1A (FX0x01",
+      "step_index": 3
     },
     {
       "id": "w2",
-      "label": "02 · Fostech Origin 12 (Utherien)",
-      "step_index": 17
+      "label": "02 · OTs",
+      "step_index": 8
     },
     {
       "id": "w3",
-      "label": "03 · M60 & M60E3 \"The Pig\" (Nadie2283)",
-      "step_index": 24
+      "label": "03 · Fostech Origin 12 (Utherien)",
+      "step_index": 13
     },
     {
       "id": "w4",
-      "label": "04 · CROSS_RugerMkV",
-      "step_index": 31
+      "label": "04 · M60 & M60E3 \"The Pig\" (Nadie2283)",
+      "step_index": 20
     },
     {
       "id": "w5",
-      "label": "05 · M72 Gauss Rifle",
-      "step_index": 35
+      "label": "05 · CROSS_RugerMkV",
+      "step_index": 27
     },
     {
       "id": "w6",
-      "label": "06 · Archimedes",
-      "step_index": 39
+      "label": "06 · M72 Gauss Rifle",
+      "step_index": 31
+    },
+    {
+      "id": "w7",
+      "label": "07 · Archimedes",
+      "step_index": 35
+    },
+    {
+      "id": "outro",
+      "label": "Kết màn & Bảng Tổng Hợp 38",
+      "step_index": 42
     }
   ],
   "steps": [
@@ -1278,29 +1313,16 @@
       "bgm_cmd": "switch:cafe_springfield",
       "tag": "ELMO GUN FACT · TẬP 38",
       "title": "Mùa 5 — Tập 38: Khoang Khí Tài Tàu Elmo — Tiệc Ăn Mừng Hoàn Thành Chiến Dịch Phụ",
-      "text": "Nói chuyện lãn lơ  ·  Bách Khoa Khí Tài (Bản Final V2 — Đánh số thứ tự trong tập, chờ cấp mã #ID)",
-      "clear_stage": true
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
-      "text": "BỤP! XÌIIII—"
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
       "text": "Tiếng khui nắp chai Nuka-Cola Quantum mát lạnh vang lên giòn tan giữa khoang khí tài treo đầy dây đèn vàng rực rỡ ăn mừng hoàn thành chiến dịch phụ. Bánh ngọt còn ấm mùi bơ vừa được bày ra bàn, đám T-Doll đang cụng ly rôm rả thì tiếng sàn nâng hạ xuống đánh RẦM! đẩy lên nguyên một núi thùng gỗ mới tinh. Đứng trước đống kiện hàng phủ bụi đất hoang ấy, 🔧 Mayling Shen vác cây xà beng lên vai, cười tươi rói đúng kiểu người chưa hề hay biết mình sắp phải bò đi quét sàn tới tận nửa đêm:",
-      "sfx": "pneumatic_hiss"
+      "clear_stage": true
     },
     {
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "hớn hở gõ gõ đầu xà beng lên nắp hòm đầu tiên",
       "text": "Báo cáo Chỉ huy! Tiệc ăn mừng hôm nay có món khai vị cực cháy với 7 mục vũ khí mới (cộng thêm một gương mặt cũ nằm lọt dưới đáy hòm)! Em vừa rà sổ I.O.P rồi: đợt này 0 trên 7 chính chủ đích danh đang đứng tại tàu — có FO-12 và M60 vắng mặt, hai chị em trực hệ M14 và SVD, cộng thêm ba món đồ chơi viễn tưởng của đất hoang đủ làm cả phòng dựng tóc gáy! Mọi người cầm ly nước đi rồi để em cạy hòm đầu tiên luôn nha!",
       "sfx": "crate_latch_open"
@@ -1312,31 +1334,34 @@
       "bg_zoom": 1.0,
       "tag": "CỤM 1 // HẬU DUỆ CỔ ĐIỂN & SÁT THỦ HIỆN ĐẠI",
       "title": "CỤM 1: HẬU DUỆ CỔ ĐIỂN & SÁT THỦ HIỆN ĐẠI HÓA",
-      "text": "Kiểm kê khí tài tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true
     },
     {
-      "type": "narration",
-      "chapter": "intro",
+      "type": "weapon_card",
+      "chapter": "w1",
       "bg": "armory_workbench",
-      "text": "1. Springfield Armory M1A (FX0x01 — Quest Lv 25)"
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_workbench",
-      "text": "Lịch sử & Thông số: Phiên bản dân sự bán tự động của dòng súng trường chiến đấu M14, do hãng tư nhân Springfield Armory Inc. (Mỹ, thành lập năm 1974 — hoàn toàn khác với Xưởng Quốc doanh Springfield Armory lịch sử đã đóng cửa năm 1968 từng chế tạo M1903 và M1 Garand) sản xuất. Súng bắn đạn 7.62×51mm NATO (.308), giữ nguyên hệ pít-tông trích khí ngắn tự ngắt và khóa nòng xoay bền bỉ của M14 nhưng lược bỏ hoàn toàn chốt chọn liên thanh rườm rà để tối ưu độ chính xác bắn tỉa và thể thao. Trong kiện hàng của FX0x01, M1A gắn liền với một tuyến nhiệm vụ truy tìm riêng (Lv 25), đi kèm dàn ống ngắm hiện đại (ACOG, EOTech, Vortex) và một bản độc bản tích hợp nòng giảm thanh.",
-      "sfx": "pneumatic_hiss"
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_workbench",
-      "text": "T-Doll mang tên súng: Chưa có bản thể riêng tên M1A trong GFL1/GFL2; gắn liền trực hệ với đàn chị quân sự M14 (GFL1 — 3★ RF có nâng cấp MOD3, được mệnh danh là \"Chiến Thần 6 Sao\", đã nhắc qua ở bản CWM14/EBR trước đó — chưa có mặt trên tàu Elmo)."
+      "bg_zoom": 1.04,
+      "weapon_key": "ep38_springfield_armory_m1a",
+      "index": 1,
+      "name": "Springfield Armory M1A (FX0x01 — Quest Lv 25)",
+      "subtitle": "FX0x01",
+      "source_mod": "FX0x01",
+      "universe": "Bắn tỉa & Bán tự động",
+      "image": "custom_images/p2_t38_m1a.jpg",
+      "bullets": [
+        "Phiên bản dân sự bán tự động của dòng súng trường chiến đấu M14, do hãng tư nhân Springfield Armory Inc.",
+        "(Mỹ, thành lập năm 1974 — hoàn toàn khác với Xưởng Quốc doanh Springfield Armory lịch sử đã đóng cửa năm 1968 từng chế tạo M1903 và M1 Garand) sản xuất.",
+        "Súng bắn đạn 7.62×51mm NATO (.308), giữ nguyên hệ pít-tông trích khí ngắn tự ngắt và khóa nòng xoay bền bỉ của M14 nhưng lược bỏ hoàn toàn chốt chọn liên thanh rườm rà để tối ưu độ chính xác bắn tỉa và thể thao. Trong kiện hàng của FX0x01, M1A gắn liền với một tuyến nhiệm vụ truy tìm riêng (Lv 25), đi kèm dàn ống ngắm hiện đại (ACOG, EOTech, Vortex) và một bản độc bản tích hợp nòng giảm thanh.",
+        "Nhân sự gắn liền: Chưa có bản thể riêng tên M1A trong GFL1/GFL2; gắn liền trực hệ với đàn chị quân sự M14 (GFL1 — 3★ RF có nâng cấp MOD3, được mệnh danh là \"Chiến Thần 6 Sao\", đã nhắc qua ở bản CWM14/EBR trước đó — chưa có mặt trên tàu Elmo)."
+      ],
+      "full_lore": "Phiên bản dân sự bán tự động của dòng súng trường chiến đấu M14, do hãng tư nhân Springfield Armory Inc. (Mỹ, thành lập năm 1974 — hoàn toàn khác với Xưởng Quốc doanh Springfield Armory lịch sử đã đóng cửa năm 1968 từng chế tạo M1903 và M1 Garand) sản xuất. Súng bắn đạn 7.62×51mm NATO (.308), giữ nguyên hệ pít-tông trích khí ngắn tự ngắt và khóa nòng xoay bền bỉ của M14 nhưng lược bỏ hoàn toàn chốt chọn liên thanh rườm rà để tối ưu độ chính xác bắn tỉa và thể thao. Trong kiện hàng của FX0x01, M1A gắn liền với một tuyến nhiệm vụ truy tìm riêng (Lv 25), đi kèm dàn ống ngắm hiện đại (ACOG, EOTech, Vortex) và một bản độc bản tích hợp nòng giảm thanh.",
+      "tdoll_note": "Chưa có bản thể riêng tên M1A trong GFL1/GFL2; gắn liền trực hệ với đàn chị quân sự M14 (GFL1 — 3★ RF có nâng cấp MOD3, được mệnh danh là \"Chiến Thần 6 Sao\", đã nhắc qua ở bản CWM14/EBR trước đó — chưa có mặt trên tàu Elmo).",
+      "clear_stage": true
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w1",
       "speaker": "springfield",
       "expr": "wink",
       "slot": "right",
@@ -1346,7 +1371,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w1",
       "speaker": "m1_garand",
       "expr": "neutral",
       "slot": "left",
@@ -1356,7 +1381,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w1",
       "speaker": "springfield",
       "expr": "wink",
       "slot": "right",
@@ -1366,7 +1391,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w1",
       "speaker": "m1_garand",
       "expr": "neutral",
       "slot": "left",
@@ -1376,16 +1401,16 @@
     },
     {
       "type": "weapon_card",
-      "chapter": "w1",
+      "chapter": "w2",
       "bg": "armory_workbench",
-      "bg_zoom": 1.04,
-      "weapon_key": "ep38_weapon_01",
-      "index": 1,
+      "bg_zoom": 1.06,
+      "weapon_key": "ep38_ots_03_svu_bullpup_dragunov",
+      "index": 2,
       "name": "OTs-03 SVU — Bullpup Dragunov (Russian Recon Pack — FX0x01)",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep38/ep38_weapon_01.webp",
+      "subtitle": "FX0x01",
+      "source_mod": "FX0x01",
+      "universe": "Bắn tỉa & Bán tự động",
+      "image": "custom_images/p2_t38_ots03_svu.jpg",
       "bullets": [
         "Biến thể Bullpup rút gọn (Snayperskaya Vintovka Ukorochennaya) của dòng bắn tỉa SVD Dragunov, do viện thiết kế TsKIB SOO (Tula, Nga) phát triển vào thập niên 1990 cho lính dù VDV và lực lượng phản ứng nhanh MVD/OMON.",
         "Cụm cò được dời lên phía trước băng đạn 7.62×54mmR 10 viên, giữ hệ trích khí pít-tông ngắn của SVD nhưng trang bị ống giảm giật kiêm triệt thanh đa vách cực dài gắn liền đầu nòng (triệt tới ~40% độ giật và hạ đáng kể tiếng nổ cùng chớp lửa đầu nòng).",
@@ -1398,7 +1423,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w1",
+      "chapter": "w2",
       "speaker": "koleda",
       "expr": "smug",
       "slot": "right",
@@ -1408,7 +1433,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w1",
+      "chapter": "w2",
       "speaker": "nagant",
       "expr": "happy",
       "slot": "left",
@@ -1418,7 +1443,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w1",
+      "chapter": "w2",
       "speaker": "koleda",
       "expr": "smug",
       "slot": "right",
@@ -1428,9 +1453,9 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w1",
+      "chapter": "w2",
       "speaker": "voymastina",
-      "expr": "serious",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
       "action": "chỉnh lại đai đeo hông, gương mặt lạnh băng không chút dao động",
@@ -1438,16 +1463,16 @@
     },
     {
       "type": "weapon_card",
-      "chapter": "w2",
+      "chapter": "w3",
       "bg": "armory_workbench",
-      "bg_zoom": 1.06,
-      "weapon_key": "ep38_weapon_02",
-      "index": 2,
+      "bg_zoom": 1.02,
+      "weapon_key": "ep38_fostech_origin_12",
+      "index": 3,
       "name": "Fostech Origin 12 (Utherien)",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep38/ep38_weapon_02.webp",
+      "subtitle": "Utherien",
+      "source_mod": "Utherien",
+      "universe": "GFL1",
+      "image": "custom_images/p2_t38_origin12.jpg",
       "bullets": [
         "Khẩu shotgun chiến thuật nạp băng hiện đại của hãng Fostech Outdoors (Mỹ), phát triển dựa trên hệ máy trích khí AK cải tiến sâu từ Saiga-12.",
         "Súng nổi danh nhờ tốc độ xả đạn bán tự động cực nhanh, thân trên polymer siêu nhẹ cho phép tháo rời đổi nòng ngắn/dài chớp nhoáng, và tương thích mượt mà với chiếc ống giảm thanh hình hộp vuông SilencerCo Salvo-12.",
@@ -1460,7 +1485,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w3",
       "speaker": "soppo",
       "expr": "excited",
       "slot": "right",
@@ -1471,7 +1496,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w3",
       "speaker": "koleda",
       "expr": "smug",
       "slot": "left",
@@ -1481,9 +1506,9 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w3",
       "speaker": "alva",
-      "expr": "serious",
+      "expr": "neutral",
       "slot": "right",
       "motion": "nod",
       "action": "đứng kế bên kiểm tra khớp tháo thay nòng nhanh trên thân súng, điềm tĩnh bổ sung",
@@ -1491,7 +1516,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w3",
       "speaker": "faelynn",
       "expr": "angry",
       "slot": "left",
@@ -1501,7 +1526,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w3",
       "speaker": "soppo",
       "expr": "happy",
       "slot": "right",
@@ -1511,26 +1536,26 @@
     },
     {
       "type": "narration",
-      "chapter": "w2",
+      "chapter": "w3",
       "bg": "armory_ordnance",
       "bg_zoom": 1.0,
       "tag": "CỤM 2 // \"CON HEO\" HUYỀN THOẠI ĐẠI LIÊN MỸ",
       "title": "CỤM 2: \"CON HEO\" HUYỀN THOẠI ĐẠI LIÊN MỸ",
-      "text": "Kiểm kê khí tài tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true
     },
     {
       "type": "weapon_card",
-      "chapter": "w3",
+      "chapter": "w4",
       "bg": "armory_ordnance",
-      "bg_zoom": 1.02,
-      "weapon_key": "ep38_weapon_03",
-      "index": 3,
+      "bg_zoom": 1.04,
+      "weapon_key": "ep38_m60_m60e3_the_pig",
+      "index": 4,
       "name": "M60 & M60E3 \"The Pig\" (Nadie2283)",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep38/ep38_weapon_03.webp",
+      "subtitle": "Nadie2283",
+      "source_mod": "Nadie2283",
+      "universe": "GFL1",
+      "image": "custom_images/p2_t38_m60.jpg",
       "bullets": [
         "Khẩu súng máy đa năng (GPMG) cỡ 7.62×51mm NATO biểu tượng của Quân đội Mỹ từ năm 1957, mang biệt danh \"The Pig\" (Con Heo) vì thân hình nặng nề cồng kềnh (~10,5 kg chưa đạn) và ngốn đạn như hạm.",
         "Về cơ khí, M60 là \"đứa con lai\" tinh hoa từ hai huyền thoại Đức Thế chiến II: mượn khóa nòng xoay và hệ thống trích khí của FG 42 kết hợp với cơ cấu nắp hộp kéo dây đạn của MG 42.",
@@ -1543,7 +1568,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w3",
+      "chapter": "w4",
       "speaker": "negev",
       "expr": "neutral",
       "slot": "left",
@@ -1553,7 +1578,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w3",
+      "chapter": "w4",
       "speaker": "peritya",
       "expr": "neutral",
       "slot": "right",
@@ -1563,7 +1588,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w3",
+      "chapter": "w4",
       "speaker": "balthilde",
       "expr": "happy",
       "slot": "left",
@@ -1574,18 +1599,18 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w3",
+      "chapter": "w4",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "scared",
       "slot": "right",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "đứng chết trân giữa cơn mưa mắt xích thép vừa lăn tứ tung lọt sạch xuống kẽ lưới sàn, hai tay vớ lấy cán chổi với ánh mắt rưng rưng",
       "text": "CHỊ BALTHILDE DỪNG TAY LẠI NGAY!! Cái tay thợ súng nào ác ôn thiết kế chuẩn đạn tự bung cả trăm cái mắt xích nhỏ xíu thế này hả trời?! Chị kéo thử cho vui tai một giây là rải đầy sàn khoang xưởng, rồi cuối cùng người bò đi quét lại là em chứ ai!!",
       "sfx": "shell_drop"
     },
     {
       "type": "dialogue",
-      "chapter": "w3",
+      "chapter": "w4",
       "speaker": "balthilde",
       "expr": "happy",
       "slot": "left",
@@ -1595,27 +1620,27 @@
     },
     {
       "type": "narration",
-      "chapter": "w3",
+      "chapter": "w4",
       "bg": "armory_ordnance",
       "bg_zoom": 1.0,
       "tag": "CỤM 3 // TAM ĐẠI CÔNG NGHỆ HẬU TẬN THẾ & PH",
       "title": "CỤM 3: TAM ĐẠI CÔNG NGHỆ HẬU TẬN THẾ & PHÁO VỆ TINH QUỸ ĐẠO",
-      "text": "Kiểm kê khí tài tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true,
       "bgm_cmd": "switch:gfl2_lounge"
     },
     {
       "type": "weapon_card",
-      "chapter": "w4",
+      "chapter": "w5",
       "bg": "armory_ordnance",
-      "bg_zoom": 1.04,
-      "weapon_key": "ep38_weapon_04",
-      "index": 4,
+      "bg_zoom": 1.06,
+      "weapon_key": "ep38_cross_rugermkv_ruger_mk_v_nguy_n",
+      "index": 5,
       "name": "CROSS_RugerMkV — Ruger Mk V Nguyên Tố (Niero)",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep38/ep38_weapon_04.webp",
+      "subtitle": "Niero",
+      "source_mod": "Niero",
+      "universe": "Súng lục",
+      "image": "custom_images/p2_t38_cross_ruger.jpg",
       "bullets": [
         "Khẩu súng lục \"lên đời\" đậm chất khoa học viễn tưởng Fallout phát triển từ dòng plinker cổ điển Ruger Mark IV (.22 LR, tiếp nối đàn anh #022 Ruger Mk III từng lên sổ ở đợt trước) lên phiên bản Mk V của hãng độ Niero.",
         "Súng sở hữu tính linh hoạt cực cao với khả năng chuyển đổi cỡ đạn .38 ⇄ .22 LR, lắp báng dài hóa Carbine nhỏ gọn, kính ngắm Holographic tùy chọn hình trái tim hoặc cỏ bốn lá.",
@@ -1628,7 +1653,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w4",
+      "chapter": "w5",
       "speaker": "cheeta",
       "expr": "happy",
       "slot": "right",
@@ -1640,7 +1665,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w4",
+      "chapter": "w5",
       "speaker": "colphne",
       "expr": "smug",
       "slot": "left",
@@ -1650,7 +1675,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w4",
+      "chapter": "w5",
       "speaker": "cheeta",
       "expr": "neutral",
       "slot": "right",
@@ -1660,16 +1685,16 @@
     },
     {
       "type": "weapon_card",
-      "chapter": "w5",
+      "chapter": "w6",
       "bg": "armory_ordnance",
-      "bg_zoom": 1.06,
-      "weapon_key": "ep38_weapon_05",
-      "index": 5,
+      "bg_zoom": 1.02,
+      "weapon_key": "ep38_m72_gauss_rifle_si_u_ph_o_i_n_t_",
+      "index": 6,
       "name": "M72 Gauss Rifle — Siêu Pháo Điện Từ Fallout 2 (Utherien)",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep38/ep38_weapon_05.webp",
+      "subtitle": "Utherien",
+      "source_mod": "Utherien",
+      "universe": "Fallout 2",
+      "image": "custom_images/p2_t38_m72_gauss.png",
       "bullets": [
         "Huyền thoại súng trường điện từ M72 bước ra từ Fallout 2 — theo hồ sơ mật vũ trụ Fallout, khẩu súng này do chính các kỹ sư vũ khí Đức thiết kế và chế tạo tinh xảo ngay trước Đại Chiến năm 2077.",
         "Súng vận hành bằng một chuỗi cuộn dây cảm ứng điện từ xếp dọc thân nòng để gia tốc viên đạn siêu nhỏ 2mm EC (Electromagnetic Cartridge) lên vận tốc siêu thanh kinh hoàng, tạo động năng xuyên phá xé toạc lớp giáp Power Armor hạng nặng của phe Enclave.",
@@ -1682,7 +1707,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w5",
+      "chapter": "w6",
       "speaker": "makiatto",
       "expr": "happy",
       "slot": "left",
@@ -1692,7 +1717,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w5",
+      "chapter": "w6",
       "speaker": "ntw_20",
       "expr": "serious",
       "slot": "right",
@@ -1702,7 +1727,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w5",
+      "chapter": "w6",
       "speaker": "persica",
       "expr": "neutral",
       "slot": "left",
@@ -1712,16 +1737,16 @@
     },
     {
       "type": "weapon_card",
-      "chapter": "w6",
+      "chapter": "w7",
       "bg": "armory_ordnance",
-      "bg_zoom": 1.02,
-      "weapon_key": "ep38_weapon_06",
-      "index": 6,
+      "bg_zoom": 1.04,
+      "weapon_key": "ep38_archimedes_ii_b_ch_th_ph_o_v_tin",
+      "index": 7,
       "name": "Archimedes-II — Bộ Chỉ Thị Pháo Vệ Tinh Quỹ Đạo (Niero)",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep38/ep38_weapon_06.webp",
+      "subtitle": "Niero",
+      "source_mod": "Niero",
+      "universe": "Fallout: New Vegas",
+      "image": "custom_images/p2_t38_archimedes.png",
       "bullets": [
         "Món chốt sổ đợt kiểm kê hôm nay khiến cả chiến xa Elmo dựng tóc gáy — thiết bị chỉ thị mục tiêu vệ tinh Archimedes-II Finder Module, hậu duệ công nghệ của khẩu \"súng đồ chơi chết người\" Euclid's C-Finder kết nối thẳng lên vệ tinh pháo năng lượng mặt trời ARCHIMEDES II tại nhà máy điện HELIOS One (Fallout: New Vegas).",
         "Trong kiện hàng cải biến của Niero, cỗ máy nhỏ gọn này sở hữu tới 4 chế độ khai hỏa kinh thiên động địa: (1) Orbital Designation (chiếu tia laser dẫn đường suốt 7 giây để gọi cột lửa hủy diệt từ ngoài vũ trụ giáng thẳng xuống mục tiêu), (2) Flare Charger (bắn tia nhiệt tích điện kiểu súng Gauss), (3) Dissipator Beam (xả tia năng lượng liên tục đốt cháy phân rã mọi thứ kiểu Gluon Gun của Half-Life), và đỉnh điểm cấm kỵ (4) Orbital Safety Override (phá bỏ hoàn toàn khóa an toàn cùng thời gian hồi chiêu — đốt thẳng 1 cục Fusion Core cho MỖI PHÁT BÓP CÒ để dội mưa pháo quỹ đạo liên hoàn!).",
@@ -1735,7 +1760,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w6",
+      "chapter": "w7",
       "speaker": "soppo",
       "expr": "crazy",
       "slot": "right",
@@ -1745,7 +1770,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w6",
+      "chapter": "w7",
       "speaker": "vector",
       "expr": "neutral",
       "slot": "left",
@@ -1757,17 +1782,17 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w6",
+      "chapter": "w7",
       "speaker": "leva",
       "expr": "smug",
       "slot": "right",
-      "motion": "recoil",
+      "motion": "bounce",
       "action": "vừa nghe hai cô nàng mê lửa đồng lòng khen hay liền lao vọt tới nhanh như cắt, giật phắt công tắc Orbital Safety Override khỏi tay Chỉ huy với nụ cười nửa miệng tỏa sát khí",
       "text": "Fufu~ Ông chủ nghĩ gì mà để đúng hai quả bom nổ chậm thích chơi lửa đứng cạnh nút gọi pháo vệ tinh thế hả?! Chỉ cần cô nhóc kia run tay chiếu lệch xuống nóc chiến xa một giây thôi là cả cái tàu Elmo này bốc hơi thành cát bụi chung với đám Raider đấy!"
     },
     {
       "type": "dialogue",
-      "chapter": "w6",
+      "chapter": "w7",
       "speaker": "klukai",
       "expr": "happy",
       "slot": "left",
@@ -1777,23 +1802,82 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w6",
+      "chapter": "w7",
       "speaker": "persica",
       "expr": "happy",
       "slot": "right",
       "motion": "nod",
       "action": "nhanh tay chặn chặt lên đầu phát xạ laser, thở phào một hơi dài rồi nhấp vội ngụm cà phê cho hoàn hồn",
-      "text": "Cũng may hai cô phản ứng kịp… Các cô định làm bốc hơi luôn cả khoang lab dã chiến trên tàu của tôi cùng đống mẫu thí nghiệm vừa thu thập đấy à?"
+      "text": "Cũng may hai cô phản ứng kịp… Các cô định làm bốc hơi luôn cả khoang lab dã chiến trên tàu của tôi cùng đống mẫu thí nghiệm vừa thu thập đấy à?",
+      "bg": "elmo_lab"
     },
     {
       "type": "dialogue",
-      "chapter": "w6",
+      "chapter": "w7",
       "speaker": "mayling",
-      "expr": "exhausted",
+      "expr": "scared",
       "slot": "left",
       "motion": "recoil",
       "action": "khuỵu hẳn hai gối xuống sàn thép, mặt cắt không còn lấy một giọt máu, giọng run bần bật",
-      "text": "Chưa hết đâu mấy chị ơi!! Ở chế độ phá khóa nó đốt thẳng nguyên 1 cục Fusion Core cho MỖI PHÁT BÓP CÒ kìa!! Thứ đó quý hơn vàng để nuôi lò phản ứng chính của tàu Elmo đấy!! Làm ơn khóa ba lớp ổ khóa giùm em ngay đi — Chỉ huy mà bóp liên hoàn ba phát là tháng sau cả tàu tụi mình phải tự đi bộ đẩy chiến xa bằng tay thật luôn đó ạ!!"
+      "text": "Chưa hết đâu mấy chị ơi!! Ở chế độ phá khóa nó đốt thẳng nguyên 1 cục Fusion Core cho MỖI PHÁT BÓP CÒ kìa!! Thứ đó quý hơn vàng để nuôi lò phản ứng chính của tàu Elmo đấy!! Làm ơn khóa ba lớp ổ khóa giùm em ngay đi — Chỉ huy mà bóp liên hoàn ba phát là tháng sau cả tàu tụi mình phải tự đi bộ đẩy chiến xa bằng tay thật luôn đó ạ!!",
+      "sfx": "shock_boom",
+      "fx": "deadpan",
+      "bgm_cmd": "cut"
+    },
+    {
+      "type": "narration",
+      "chapter": "outro",
+      "bg": "elmo_lab",
+      "text": "Chiếc két sắt bọc chì vừa sập cửa khóa chặt ba lớp ổ khóa giam cầm bộ công tắc Orbital Safety Override. Trong lúc ☕ Springfield và 🦅 M1 Garand thong thả cụng ly Nuka-Cola bên bàn tiệc, 🐺 Voymastina ung dung gài gọn khẩu MP-443 dạ quang mới vào bao dự phòng, còn 🐶 Faelynn thì mãn nguyện nằm gối đầu lên tay Chỉ huy hưởng phần thưởng xoa đầu \"Homete\" — 🦊 Leva (UMP45) liền tung hứng chiếc chìa khóa thứ hai trên đầu ngón tay, nhếch môi nhìn Chỉ huy đầy ẩn ý:",
+      "bg_zoom": 1.0,
+      "bgm_cmd": "switch:vn_calm",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "leva",
+      "expr": "smug",
+      "slot": "right",
+      "motion": "nod",
+      "action": "cười khẩy, cất phắt chìa khóa vào túi áo trong",
+      "text": "Chốt kèo nhé ông chủ: chìa khóa chia đều cho tôi, Klukai và Mayling giữ riêng. Bao giờ ngài thấy đám Raider đông quá mà muốn gọi pháo quỹ đạo thì nhớ nộp đơn xin phê duyệt trước — chứ đừng hòng lén lút đốt Fusion Core làm pháo hoa nữa~"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "mayling",
+      "expr": "angry",
+      "slot": "left",
+      "motion": "nod",
+      "action": "chống nạnh, ánh mắt sắc như dao nhìn thẳng xuống giữa sàn thép",
+      "text": "Khoan hẵng cụng ly chúc mừng nha hai chị ơi! Ai vừa lỡ tay giật dây đạn 7.62×51 - LINKED của khẩu M60 làm văng cả trăm cái mắt xích lọt xuống kẽ sàn thì ngồi xổm xuống nhặt sạch ngay cho em!!",
+      "sfx": "shell_drop",
+      "fx": "deadpan",
+      "bgm_cmd": "cut"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "soppo",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "đang ngồi bệt lụi cụi nhặt từng mảnh sắt nhỏ bên cạnh Balthilde, cười hề hề gãi đầu",
+      "text": "Á há há… tại chị Balthilde bảo kéo thử nghe tiếng leng keng cho vui tai chứ bộ! Chỉ huy ơi, xoa đầu Faelynn xong thì qua nhặt phụ tụi em với — nhiều quá nhặt không xuể rồi!!",
+      "sfx": "shell_drop",
+      "bgm_cmd": "resume"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "balthilde",
+      "expr": "sad",
+      "slot": "left",
+      "motion": "nod",
+      "action": "rút cục nam châm công nghiệp rà một đường gom sạch nửa đống mắt xích kêu rào rào, nhún vai tỉnh bơ",
+      "text": "Khóc lóc gì cô nhóc, cầm cục nam châm này quét một đường là xong. Thôi dọn nhanh còn quay lại uống nốt Nuka-Cola lạnh kìa!",
+      "sfx": "shell_drop"
     }
   ],
   "summary_table": {
@@ -1810,72 +1894,72 @@
       {
         "stt": "1",
         "weapon": "Springfield Armory M1A",
-        "image": "assets/vn_weapons/ep38/ep38_weapon_01.webp",
+        "image": "custom_images/p2_t38_m1a.jpg",
         "mod": "FX0x01 (Quest Lv 25)",
         "feature": "7.62×51mm NATO (.308), bán tự động",
         "personnel": "M14 (GFL1, 3★ RF)",
         "on_elmo": "Chưa",
-        "jump_step": 12
+        "jump_step": 3
       },
       {
         "stt": "2",
         "weapon": "OTs-03 SVU (Bullpup Dragunov)",
-        "image": "assets/vn_weapons/ep38/ep38_weapon_02.webp",
+        "image": "custom_images/p2_t38_ots03_svu.jpg",
         "mod": "FX0x01 — Russian Recon Pack",
         "feature": "7.62×54mmR (Bullpup, giảm giật -40%)",
         "personnel": "SVD (GFL1, 4★ RF)",
         "on_elmo": "Chưa",
-        "jump_step": 17
+        "jump_step": 8
       },
       {
         "stt": "3",
         "weapon": "Fostech Origin 12",
-        "image": "assets/vn_weapons/ep38/ep38_weapon_03.webp",
+        "image": "custom_images/p2_t38_origin12.jpg",
         "mod": "Utherien",
         "feature": "12-Gauge (17 Receiver, băng 8 / trống 20v)",
         "personnel": "FO-12 (GFL1, 5★ SG, #350)",
         "on_elmo": "Chưa",
-        "jump_step": 24
+        "jump_step": 13
       },
       {
         "stt": "4",
         "weapon": "M60 & M60E3 \"The Pig\"",
-        "image": "assets/vn_weapons/ep38/ep38_weapon_04.webp",
+        "image": "custom_images/p2_t38_m60.jpg",
         "mod": "Nadie2283",
         "feature": "7.62×51mm NATO (dây đạn LINKED)",
         "personnel": "M60 (GFL1, 4★ MG)",
         "on_elmo": "Chưa",
-        "jump_step": 31
+        "jump_step": 20
       },
       {
         "stt": "5",
         "weapon": "CROSS_RugerMkV (Nguyên Tố)",
-        "image": "assets/vn_weapons/ep38/ep38_weapon_05.webp",
+        "image": "custom_images/p2_t38_cross_ruger.jpg",
         "mod": "Niero",
         "feature": ".38 ⇄ .22 LR + Elemental Infusers",
         "personnel": "Không có",
         "on_elmo": "—",
-        "jump_step": 35
+        "jump_step": 27
       },
       {
         "stt": "6",
         "weapon": "M72 Gauss Rifle",
-        "image": "assets/vn_weapons/ep38/ep38_weapon_06.webp",
+        "image": "custom_images/p2_t38_m72_gauss.png",
         "mod": "Utherien",
         "feature": "2mm EC (điện từ Fallout 2)",
         "personnel": "Không có",
         "on_elmo": "—",
-        "jump_step": 39
+        "jump_step": 31
       },
       {
         "stt": "7",
         "weapon": "Archimedes-II Finder Module",
-        "image": "assets/vn_weapons/ep38/ep38_7.webp",
+        "image": "custom_images/p2_t38_archimedes.png",
         "mod": "Niero",
         "feature": "Pháo vệ tinh quỹ đạo (4 chế độ / Fusion Core)",
         "personnel": "Không có",
         "on_elmo": "—",
-        "jump_step": 0
+        "jump_step": 35
       }
     ]
   }

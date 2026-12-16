@@ -4,7 +4,7 @@
   "series": "Elmo Gun Fact",
   "short_tag": "TẬP 43 // TAM CHỊ EM NHÀ G36, HUYỀN THOẠI",
   "title": "Mùa 6 — Tập 43: Tam Chị Em Nhà G36, Huyền Thoại A.R.G.O. & Dàn Chiến Binh Sáu Quốc Gia",
-  "subtitle": "Nói chuyện lãn lơ  ·  Café Zucchero (Sau Giờ Đóng Cửa)  ·  Director's Cut v2 (6 mẫu vũ khí ký gửi từ sáu quốc gia)",
+  "subtitle": "",
   "prev_ep": {
     "key": "ep42",
     "label": "Tập 42"
@@ -30,9 +30,34 @@
       "position": "50% 50%"
     },
     "elmo_deck_outside": {
-      "label": "Boong Sau / Bãi Tập Tàu Elmo",
+      "label": "Boong Sau Tàu Elmo",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
+    },
+    "zucchero_cafe": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
+    "sanctuary_hills": {
+      "label": "Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/sanctuary_hills.webp",
+      "position": "50% 46%"
+    },
+    "vault111_outside": {
+      "label": "Sườn Đồi Vault 111",
+      "path": "assets/bg/vn/vault111_outside.webp",
+      "position": "50% 48%"
+    },
+    "firing_range": {
+      "label": "Bãi Bắn Ngoài Trời — Mạn Elmo",
+      "path": "assets/bg/vn/firing_range.webp",
+      "position": "50% 45%"
+    },
+    "elmo_lab": {
+      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "path": "assets/bg/vn/elmo_lab.webp",
+      "position": "50% 50%"
     }
   },
   "sfx": {
@@ -1398,37 +1423,51 @@
     },
     {
       "id": "w1",
-      "label": "01 · Benelli M4 Super 90 / M1014",
-      "step_index": 42
+      "label": "01 · Daewoo K2",
+      "step_index": 17
     },
     {
       "id": "w2",
-      "label": "02 · Rheinmetall MG3 & Mẫu Thử T24",
-      "step_index": 48
+      "label": "02 · FN Five",
+      "step_index": 26
     },
     {
       "id": "w3",
-      "label": "03 · CZ Scorpion EVO 3 A1",
-      "step_index": 67
+      "label": "03 · Benelli M4 Super 90 / M1014",
+      "step_index": 35
+    },
+    {
+      "id": "w4",
+      "label": "04 · Rheinmetall MG3 & Mẫu Thử T24",
+      "step_index": 41
+    },
+    {
+      "id": "w5",
+      "label": "05 · Heckler & Koch G36C",
+      "step_index": 52
+    },
+    {
+      "id": "w6",
+      "label": "06 · CZ Scorpion EVO 3 A1",
+      "step_index": 57
+    },
+    {
+      "id": "outro",
+      "label": "Kết màn & Bảng Tổng Hợp 43",
+      "step_index": 63
     }
   ],
   "steps": [
     {
       "type": "narration",
       "chapter": "intro",
-      "bg": "armory_main",
+      "bg": "zucchero_cafe",
       "bg_zoom": 1.0,
       "bgm_cmd": "switch:zucchero",
       "tag": "ELMO GUN FACT · TẬP 43",
       "title": "Mùa 6 — Tập 43: Tam Chị Em Nhà G36, Huyền Thoại A.R.G.O. & Dàn Chiến Binh Sáu Quốc Gia",
-      "text": "Nói chuyện lãn lơ  ·  Café Zucchero (Sau Giờ Đóng Cửa)  ·  Director's Cut v2 (6 mẫu vũ khí ký gửi từ sáu quốc gia)",
+      "text": "",
       "clear_stage": true
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
-      "text": "Keng…"
     },
     {
       "type": "dialogue",
@@ -1454,7 +1493,7 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "shy",
       "slot": "left",
       "motion": "nod",
       "action": "đẩy chiếc xe chở ba kiện gỗ bọc chống ẩm sạch tinh tươm lăn lọc cọc qua cửa, thở hổn hển",
@@ -1466,7 +1505,7 @@
       "speaker": "centaureissi",
       "expr": "neutral",
       "slot": "right",
-      "motion": "recoil",
+      "motion": "nod",
       "action": "đặt khăn lau xuống quầy, ánh mắt dừng hẳn trên dấu sáp niêm phong nắp gỗ, bàn tay đeo găng trắng khẽ siết lại",
       "text": "Chủ nhân… dấu niêm phong này em nhận ra. Đây là mật hiệu ký gửi của mạng lưới liên lạc cũ — trạm trung chuyển Zucchero thời Griffin."
     },
@@ -1484,17 +1523,11 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "right",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "gật đầu lia lịa",
       "text": "Dạ, cả ba kiện thu hồi từ khe nứt lần này đều đóng dấu đó! Em nghĩ tốt nhất nên giao tận tay Chỉ huy và chị Springfield lúc quán đóng cửa, tránh tai mắt bên ngoài."
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
-      "text": "Keng—CẠCH!"
     },
     {
       "type": "dialogue",
@@ -1579,43 +1612,44 @@
     {
       "type": "narration",
       "chapter": "intro",
-      "bg": "armory_main",
+      "bg": "zucchero_cafe",
       "text": "(Nghe tiếng xe đẩy lọc cọc, tiếng Vepley hò reo lẫn mùi bánh nướng lan ra ngoài hành lang, nhóm vừa tan ca trực đêm cùng vài gương mặt quen dưới khoang xưởng — Asteria, Koleda, Leva, Lenna, Welrod, Colphne, Negev, Balthilde và Peritya — cũng lục tục đẩy cửa ghé mua trà khuya rồi kéo ghế ngồi kín mấy bàn sau, ngay cạnh góc bàn nơi Makiatto đang ngồi nán lại.)"
     },
     {
       "type": "narration",
       "chapter": "intro",
-      "bg": "armory_main",
-      "text": "HẬU BỐI IDOL XỨ KIM CHI & SÚNG LỤC XUYÊN GIÁP 5.7MM"
+      "bg": "zucchero_cafe",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 1 // HẬU BỐI IDOL XỨ KIM CHI & SÚNG LỤC",
+      "title": "HẬU BỐI IDOL XỨ KIM CHI & SÚNG LỤC XUYÊN GIÁP 5.7MM",
+      "text": "",
+      "clear_stage": true
     },
     {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
-      "text": "1. Daewoo K2 — Súng Trường Tấn Công Quốc Bảo Hàn Quốc"
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
-      "text": "Lịch sử & Thông số: Mẫu súng trường tiêu chuẩn do Cơ quan Phát triển Quốc phòng Hàn Quốc (ADD) và Daewoo Precision Industries (nay là SNT Motiv) phát triển, biên chế năm 1984, cỡ đạn 5.56×45mm NATO (dùng chung băng STANAG chuẩn M16/M4). Điểm thiên tài của K2 là sự kết hợp tinh hoa Đông–Tây: lấy hệ thống trích khí pít-tông hành trình dài nồi đồng cối đá của AK-47 (đi kèm van chỉnh khí 4 nấc có cả nấc khóa khí bắn lựu đạn đầu nòng) ghép chung với khóa nòng xoay nhiều vấu, thân hợp kim nhôm nhẹ và công thái học gọn gàng của AR-15. Nhờ dời lò xo hồi vị lên trên ống pít-tông, K2 bỏ hoàn toàn ống đệm trong báng nên sở hữu báng gập ngang cực gọn cho bộ binh cơ giới.",
-      "sfx": "pneumatic_hiss"
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
-      "text": "Kỷ vật kẹt trong hòm: Một tờ ghi chú thực đơn ăn kiêng bị gạch xóa nhoe nhoét, kèm dòng tự nhủ nắn nót: \"Tuyệt đối không được ăn bánh kem, chỉ đứng ngoài cửa ngửi mùi thôi!\"."
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
-      "text": "T-Doll mang tên súng: Chính chủ là Yoohee (thời Griffin mang mật danh K2 — cô nàng năng nổ nổi tiếng bắn xả đạn liên hoàn tới nóng rực nòng; sau này trở thành một idol kiêm vũ công siêu kỷ luật nhưng nghiện mùi bánh ngọt và cực kỳ ngưỡng mộ hai đàn chị Vepley cùng Sharkry — chưa có mặt trên tàu Elmo)."
+      "type": "weapon_card",
+      "chapter": "w1",
+      "bg": "zucchero_cafe",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep43_daewoo_k2_s_ng_tr_ng_t_n_c_ng_qu",
+      "index": 1,
+      "name": "Daewoo K2 — Súng Trường Tấn Công Quốc Bảo Hàn Quốc",
+      "subtitle": "Nexus #36125",
+      "source_mod": "Nexus #36125",
+      "universe": "GFL2",
+      "image": "assets/weapons/t43_daewoo_k2.webp",
+      "bullets": [
+        "Mẫu súng trường tiêu chuẩn do Cơ quan Phát triển Quốc phòng Hàn Quốc (ADD) và Daewoo Precision Industries (nay là SNT Motiv) phát triển, biên chế năm 1984, cỡ đạn 5.56×45mm NATO (dùng chung băng STANAG chuẩn M16/M4).",
+        "Điểm thiên tài của K2 là sự kết hợp tinh hoa Đông–Tây: lấy hệ thống trích khí pít-tông hành trình dài nồi đồng cối đá của AK-47 (đi kèm van chỉnh khí 4 nấc có cả nấc khóa khí bắn lựu đạn đầu nòng) ghép chung với khóa nòng xoay nhiều vấu, thân hợp kim nhôm nhẹ và công thái học gọn gàng của AR-15.",
+        "Nhờ dời lò xo hồi vị lên trên ống pít-tông, K2 bỏ hoàn toàn ống đệm trong báng nên sở hữu báng gập ngang cực gọn cho bộ binh cơ giới.",
+        "Kỷ vật kẹt trong hòm: Một tờ ghi chú thực đơn ăn kiêng bị gạch xóa nhoe nhoét, kèm dòng tự nhủ nắn nót: \"Tuyệt đối không được ăn bánh kem, chỉ đứng ngoài cửa ngửi mùi thôi!\"."
+      ],
+      "full_lore": "Mẫu súng trường tiêu chuẩn do Cơ quan Phát triển Quốc phòng Hàn Quốc (ADD) và Daewoo Precision Industries (nay là SNT Motiv) phát triển, biên chế năm 1984, cỡ đạn 5.56×45mm NATO (dùng chung băng STANAG chuẩn M16/M4). Điểm thiên tài của K2 là sự kết hợp tinh hoa Đông–Tây: lấy hệ thống trích khí pít-tông hành trình dài nồi đồng cối đá của AK-47 (đi kèm van chỉnh khí 4 nấc có cả nấc khóa khí bắn lựu đạn đầu nòng) ghép chung với khóa nòng xoay nhiều vấu, thân hợp kim nhôm nhẹ và công thái học gọn gàng của AR-15. Nhờ dời lò xo hồi vị lên trên ống pít-tông, K2 bỏ hoàn toàn ống đệm trong báng nên sở hữu báng gập ngang cực gọn cho bộ binh cơ giới.",
+      "tdoll_note": "Chính chủ là Yoohee (thời Griffin mang mật danh K2 — cô nàng năng nổ nổi tiếng bắn xả đạn liên hoàn tới nóng rực nòng; sau này trở thành một idol kiêm vũ công siêu kỷ luật nhưng nghiện mùi bánh ngọt và cực kỳ ngưỡng mộ hai đàn chị Vepley cùng Sharkry — chưa có mặt trên tàu Elmo).",
+      "clear_stage": true
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w1",
       "speaker": "vepley",
       "expr": "excited",
       "slot": "left",
@@ -1625,7 +1659,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w1",
       "speaker": "springfield",
       "expr": "happy",
       "slot": "right",
@@ -1635,7 +1669,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w1",
       "speaker": "sharkry",
       "expr": "smug",
       "slot": "left",
@@ -1645,7 +1679,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w1",
       "speaker": "vepley",
       "expr": "sad",
       "slot": "right",
@@ -1655,7 +1689,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w1",
       "speaker": "asteria",
       "expr": "neutral",
       "slot": "left",
@@ -1665,7 +1699,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w1",
       "speaker": "koleda",
       "expr": "smug",
       "slot": "right",
@@ -1676,7 +1710,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w1",
       "speaker": "asteria",
       "expr": "neutral",
       "slot": "left",
@@ -1686,7 +1720,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w1",
       "speaker": "koleda",
       "expr": "smug",
       "slot": "right",
@@ -1695,26 +1729,30 @@
       "text": "Họ hàng xa thôi. Quan trọng là cái ruột nồi đồng cối đá bên trong — vỏ ngoài chỉ là bộ đồ đi tiệc."
     },
     {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
-      "text": "2. FN Five-seveN Mk2 — Súng Lục Xuyên Giáp 20 Viên"
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
-      "text": "Lịch sử & Thông số: Tuyệt phẩm súng lục chiến thuật của FN Herstal (Bỉ), thiết kế đi thành một cặp đồng bộ với tiểu liên FN P90, bắn chung cỡ đạn mũi nhọn tốc độ cao 5.7×28mm. Nhờ vỏ bọc khóa trượt và khung thân bằng polymer siêu nhẹ (~610 g khi rỗng), cơ chế lùi khóa nòng hãm chậm bằng đòn bẩy (delayed blowback) cùng đường đạn nhẹ ít giật, Five-seveN chứa tới 20 viên trong băng tiêu chuẩn (30 viên băng dài) mà báng vẫn gọn, bắn xuyên thủng áo giáp mềm chống đạn tầm ngắn — điều mà đạn 9mm hay .45 ACP bó tay. Phiên bản Mk2 cải tiến thành khóa trượt liền khối có rãnh kéo trước và đổi chốt gạt sang màu đen thực dụng."
-    },
-    {
-      "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
-      "text": "T-Doll mang tên súng: Chính chủ là Five-seveN (thời Griffin — cô nàng kiêu kỳ, lém lỉnh gắn với hình tượng chồn sương, cặp bài trùng của Mityl / P90 — chưa có mặt trên tàu Elmo)."
+      "type": "weapon_card",
+      "chapter": "w2",
+      "bg": "zucchero_cafe",
+      "bg_zoom": 1.06,
+      "weapon_key": "ep43_fn_five_seven_mk2_s_ng_l_c_xuy_n",
+      "index": 2,
+      "name": "FN Five-seveN Mk2 — Súng Lục Xuyên Giáp 20 Viên",
+      "subtitle": "Nexus #77872",
+      "source_mod": "Nexus #77872",
+      "universe": "GFL1",
+      "image": "assets/weapons/t43_fn_fiveseven.webp",
+      "bullets": [
+        "Tuyệt phẩm súng lục chiến thuật của FN Herstal (Bỉ), thiết kế đi thành một cặp đồng bộ với tiểu liên FN P90, bắn chung cỡ đạn mũi nhọn tốc độ cao 5.7×28mm.",
+        "Nhờ vỏ bọc khóa trượt và khung thân bằng polymer siêu nhẹ (~610 g khi rỗng), cơ chế lùi khóa nòng hãm chậm bằng đòn bẩy (delayed blowback) cùng đường đạn nhẹ ít giật, Five-seveN chứa tới 20 viên trong băng tiêu chuẩn (30 viên băng dài) mà báng vẫn gọn, bắn xuyên thủng áo giáp mềm chống đạn tầm ngắn — điều mà đạn 9mm hay .45 ACP bó tay.",
+        "Phiên bản Mk2 cải tiến thành khóa trượt liền khối có rãnh kéo trước và đổi chốt gạt sang màu đen thực dụng.",
+        "Nhân sự gắn liền: Chính chủ là Five-seveN (thời Griffin — cô nàng kiêu kỳ, lém lỉnh gắn với hình tượng chồn sương, cặp bài trùng của Mityl / P90 — chưa có mặt trên tàu Elmo)."
+      ],
+      "full_lore": "Tuyệt phẩm súng lục chiến thuật của FN Herstal (Bỉ), thiết kế đi thành một cặp đồng bộ với tiểu liên FN P90, bắn chung cỡ đạn mũi nhọn tốc độ cao 5.7×28mm. Nhờ vỏ bọc khóa trượt và khung thân bằng polymer siêu nhẹ (~610 g khi rỗng), cơ chế lùi khóa nòng hãm chậm bằng đòn bẩy (delayed blowback) cùng đường đạn nhẹ ít giật, Five-seveN chứa tới 20 viên trong băng tiêu chuẩn (30 viên băng dài) mà báng vẫn gọn, bắn xuyên thủng áo giáp mềm chống đạn tầm ngắn — điều mà đạn 9mm hay .45 ACP bó tay. Phiên bản Mk2 cải tiến thành khóa trượt liền khối có rãnh kéo trước và đổi chốt gạt sang màu đen thực dụng.",
+      "tdoll_note": "Chính chủ là Five-seveN (thời Griffin — cô nàng kiêu kỳ, lém lỉnh gắn với hình tượng chồn sương, cặp bài trùng của Mityl / P90 — chưa có mặt trên tàu Elmo).",
+      "clear_stage": true
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w2",
       "speaker": "cheeta",
       "expr": "neutral",
       "slot": "left",
@@ -1724,7 +1762,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w2",
       "speaker": "leva",
       "expr": "smug",
       "slot": "right",
@@ -1734,7 +1772,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w2",
       "speaker": "cheeta",
       "expr": "neutral",
       "slot": "left",
@@ -1744,7 +1782,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w2",
       "speaker": "colphne",
       "expr": "smug",
       "slot": "right",
@@ -1754,7 +1792,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w2",
       "speaker": "cheeta",
       "expr": "shy",
       "slot": "left",
@@ -1764,7 +1802,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w2",
       "speaker": "springfield",
       "expr": "neutral",
       "slot": "right",
@@ -1774,7 +1812,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "intro",
+      "chapter": "w2",
       "speaker": "centaureissi",
       "expr": "neutral",
       "slot": "left",
@@ -1784,23 +1822,27 @@
     },
     {
       "type": "narration",
-      "chapter": "intro",
-      "bg": "armory_main",
-      "text": "HUYỀN THOẠI SHOTGUN A.R.G.O. & TIẾNG CƯA KHÓA CON LĂN ĐỨC",
-      "sfx": "shotgun_rack"
+      "chapter": "w2",
+      "bg": "zucchero_cafe",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 2 // HUYỀN THOẠI SHOTGUN A.R.G.O. & TIẾ",
+      "title": "HUYỀN THOẠI SHOTGUN A.R.G.O. & TIẾNG CƯA KHÓA CON LĂN ĐỨC",
+      "text": "",
+      "clear_stage": true,
+      "bgm_cmd": "switch:vn_tension"
     },
     {
       "type": "weapon_card",
-      "chapter": "w1",
-      "bg": "armory_workbench",
-      "bg_zoom": 1.04,
-      "weapon_key": "ep43_weapon_01",
-      "index": 1,
+      "chapter": "w3",
+      "bg": "zucchero_cafe",
+      "bg_zoom": 1.02,
+      "weapon_key": "ep43_benelli_m4_super_90_m1014_shotgu",
+      "index": 3,
       "name": "Benelli M4 Super 90 / M1014 — Shotgun Bán Tự Động Thủy Quân Lục Chiến",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep43/ep43_weapon_01.webp",
+      "subtitle": "Nexus #73678",
+      "source_mod": "Nexus #73678",
+      "universe": "GFL1",
+      "image": "assets/weapons/t43_benelli_m4.webp",
       "bullets": [
         "Đỉnh cao shotgun chiến đấu bán tự động của hãng Benelli Armi (Ý), đánh bại hàng loạt đối thủ để trúng thầu chương trình Joint Service Combat Shotgun của Thủy quân Lục chiến Mỹ năm 1999 dưới mã M1014.",
         "Bắn đạn 12-Gauge nạp ống truyền thống (5+1 đến 7+1 viên) kèm báng rút chiến thuật.",
@@ -1813,7 +1855,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w1",
+      "chapter": "w3",
       "speaker": "sabrina",
       "expr": "excited",
       "slot": "right",
@@ -1824,7 +1866,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w1",
+      "chapter": "w3",
       "speaker": "m590",
       "expr": "neutral",
       "slot": "left",
@@ -1834,7 +1876,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w1",
+      "chapter": "w3",
       "speaker": "sabrina",
       "expr": "excited",
       "slot": "right",
@@ -1844,7 +1886,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w1",
+      "chapter": "w3",
       "speaker": "helen",
       "expr": "happy",
       "slot": "left",
@@ -1855,31 +1897,29 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w1",
+      "chapter": "w3",
       "speaker": "centaureissi",
-      "expr": "serious",
+      "expr": "neutral",
       "slot": "right",
       "motion": "nod",
       "action": "không quay đầu lại, giọng đều đều nhưng lạnh buốt",
-      "text": "Tôi nghe thấy hết rồi, cô Helen. Cây chổi vẫn đang nằm gọn trong tay tôi đây.",
-      "sfx": "glare_chill",
-      "fx": "deadpan",
-      "bgm_cmd": "cut"
+      "text": "Tôi nghe thấy hết rồi, cô Helen. Cây chổi vẫn đang nằm gọn trong tay tôi đây."
     },
     {
       "type": "weapon_card",
-      "chapter": "w2",
-      "bg": "armory_workbench",
-      "bg_zoom": 1.06,
-      "weapon_key": "ep43_weapon_02",
-      "index": 2,
+      "chapter": "w4",
+      "bg": "zucchero_cafe",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep43_rheinmetall_mg3_m_u_th_t24_h_u_d",
+      "index": 4,
       "name": "Rheinmetall MG3 & Mẫu Thử T24 — Hậu Duệ Khóa Con Lăn NATO & Cú Trượt Bản Vẽ Mỹ",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep43/ep43_weapon_02.webp",
+      "subtitle": "Nexus #95907",
+      "source_mod": "Nexus #95907",
+      "universe": "GFL1",
+      "image": "assets/weapons/t43_mg3.webp",
       "bullets": [
         "Phiên bản hiện đại hóa sau Thế chiến II của huyền thoại MG42 do Tây Đức (Rheinmetall) phát triển cuối thập niên 1950–1960: giữ nguyên cơ chế khóa nòng con lăn giật nòng ngắn và khả năng thay nóng nòng trong 3–5 giây, nhưng chuyển sang bắn đạn chuẩn 7.62×51mm NATO với nhịp bắn giảm nhẹ xuống khoảng 1.000–1.300 phát/phút (tiết kiệm đạn và dễ kiểm soát hơn nhưng vẫn giữ nguyên tiếng \"xé vải\" rợn người), dùng dây đạn mắt xích thép tự rã M13 hoặc dây liền DM1.",
+        "Mẫu thử đính kèm chung thùng — T24 (Mỹ): Nằm kẹp ngay sát bên trong cùng kiện khóa con lăn là khẩu thử nghiệm T24 Prototype thời Thế chiến II — kết quả một pha sao chép đi vào lịch sử của hãng Saginaw Steering Gear (Mỹ) khi cố chép khẩu MG42 Đức sang bắn đạn .30-06 Springfield (dài hơn đạn 7.92mm Đức tới 6mm), nhưng lúc quy đổi bản vẽ từ hệ mét (mm) sang hệ inch lại tính sót không kéo dài đủ hành trình hộp khóa nòng, khiến súng kẹt cứng liên tục chỉ sau vài phát và bị xếp xó vĩnh viễn!",
         "Nhân sự gắn liền: Chính chủ là MG3 (thời Griffin — hậu duệ nhiệt huyết của đàn chị MG42 — chưa có mặt trên tàu Elmo)."
       ],
       "full_lore": "Phiên bản hiện đại hóa sau Thế chiến II của huyền thoại MG42 do Tây Đức (Rheinmetall) phát triển cuối thập niên 1950–1960: giữ nguyên cơ chế khóa nòng con lăn giật nòng ngắn và khả năng thay nóng nòng trong 3–5 giây, nhưng chuyển sang bắn đạn chuẩn 7.62×51mm NATO với nhịp bắn giảm nhẹ xuống khoảng 1.000–1.300 phát/phút (tiết kiệm đạn và dễ kiểm soát hơn nhưng vẫn giữ nguyên tiếng \"xé vải\" rợn người), dùng dây đạn mắt xích thép tự rã M13 hoặc dây liền DM1.",
@@ -1888,7 +1928,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w4",
       "speaker": "negev",
       "expr": "neutral",
       "slot": "left",
@@ -1898,7 +1938,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w4",
       "speaker": "balthilde",
       "expr": "happy",
       "slot": "right",
@@ -1908,17 +1948,17 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w4",
       "speaker": "negev",
       "expr": "neutral",
       "slot": "left",
-      "motion": "recoil",
+      "motion": "nod",
       "action": "liếc xéo Balthilde đầy châm chọc",
       "text": "Cô cười ít thôi. Khẩu trung liên của cô đã bao giờ không kẹt chưa?"
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w4",
       "speaker": "balthilde",
       "expr": "happy",
       "slot": "right",
@@ -1928,7 +1968,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w4",
       "speaker": "peritya",
       "expr": "serious",
       "slot": "left",
@@ -1938,7 +1978,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w4",
       "speaker": "mayling",
       "expr": "exhausted",
       "slot": "right",
@@ -1949,28 +1989,31 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w4",
       "speaker": "centaureissi",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
       "action": "liếc sang Mayling một cái cảnh cáo sắc lẹm",
       "text": "Cô Mayling. Mắt xích dính dầu mỡ tuyệt đối không được phép bày lên mặt sàn gỗ quán trà.",
-      "sfx": "shell_drop"
+      "sfx": "shell_drop",
+      "fx": "deadpan",
+      "bgm_cmd": "cut"
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w4",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "shy",
       "slot": "right",
       "motion": "nod",
       "action": "giơ hai tay đầu hàng ngay tắp lự",
-      "text": "Dạ dạ em không dám!! Em chỉ than hộ cái sàn khoang dưới thôi ạ!"
+      "text": "Dạ dạ em không dám!! Em chỉ than hộ cái sàn khoang dưới thôi ạ!",
+      "bgm_cmd": "resume"
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w4",
       "speaker": "makiatto",
       "expr": "neutral",
       "slot": "left",
@@ -1980,38 +2023,40 @@
     },
     {
       "type": "narration",
-      "chapter": "w2",
-      "bg": "armory_workbench",
-      "text": "TAM CHỊ EM NHÀ G36 TRONG ÁNH ĐÈN QUÁN TRÀ & BỌ CẠP POLYMER NƯỚC SÉC"
+      "chapter": "w4",
+      "bg": "zucchero_cafe",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 3 // TAM CHỊ EM NHÀ G36 TRONG ÁNH ĐÈN Q",
+      "title": "TAM CHỊ EM NHÀ G36 TRONG ÁNH ĐÈN QUÁN TRÀ & BỌ CẠP POLYMER NƯỚC SÉC",
+      "text": "",
+      "clear_stage": true,
+      "bgm_cmd": "switch:zucchero"
     },
     {
-      "type": "narration",
-      "chapter": "w2",
-      "bg": "armory_workbench",
-      "text": "5. Heckler & Koch G36C — Phiên Bản Đột Kích Siêu Ngắn Của Em Út Nhà G36"
-    },
-    {
-      "type": "narration",
-      "chapter": "w2",
-      "bg": "armory_workbench",
-      "text": "Lịch sử & Thông số: Ra mắt năm 2001 bởi Heckler & Koch (Đức) — chữ C viết tắt của Compact, là cô em út nhỏ gọn nhất trong đại gia đình G36 (5.56×45mm NATO, trích khí pít-tông hành trình ngắn gọn nhẹ, thao tác thuận hai tay). Nòng súng rút ngắn tối đa xuống còn 228 mm (9 inch) đi kèm báng khung polymer gập ngang cho tác chiến đột kích tầm gần (CQB / SWAT). Điểm nhận diện rõ nhất so với chị cả G36 và chị hai G36K: bỏ hẳn quai xách tích hợp ống ngắm quang học cố định cao lêu nghêu, thay bằng thanh ray Picatinny phẳng chạy dọc lưng súng kèm thước ngắm sắt gọn gàng để lính đặc nhiệm tự do gắn mọi loại kính chấm đỏ hiện đại.",
-      "sfx": "pneumatic_hiss"
-    },
-    {
-      "type": "narration",
-      "chapter": "w2",
-      "bg": "armory_workbench",
-      "text": "Kỷ vật kẹt trên súng: Một chiếc móc khóa hình chuột lang nước (capybara) nhỏ xíu buộc khéo léo ở móc dây đeo súng."
-    },
-    {
-      "type": "narration",
-      "chapter": "w2",
-      "bg": "armory_workbench",
-      "text": "T-Doll mang tên súng: Chính chủ là Cecilia (thời Griffin mang mật danh G36C — em gái ruột của Centaureissi (G36), từng là cô em gái hay bám chị lễ phép chuyên dựng khiên lực; sau khi rời Griffin, Centaureissi nén lòng từ chối không cho em đi theo để cô bé học cách tự lập — nhờ vậy Cecilia trưởng thành thành một nhà đàm phán sắc sảo, tự tin và có phần ranh mãnh, mê chuột lang nước và cuối cùng vẫn tìm đường gia nhập chính Café Zucchero — chưa có mặt trên tàu Elmo; chính thức hoàn thiện bộ \"Tam Chị Em Nhà G36\" cùng Centaureissi [G36] và Andoris [G36K])."
+      "type": "weapon_card",
+      "chapter": "w5",
+      "bg": "zucchero_cafe",
+      "bg_zoom": 1.06,
+      "weapon_key": "ep43_heckler_koch_g36c_phi_n_b_n_t_k_",
+      "index": 5,
+      "name": "Heckler & Koch G36C — Phiên Bản Đột Kích Siêu Ngắn Của Em Út Nhà G36",
+      "subtitle": "Nexus #28443",
+      "source_mod": "Nexus #28443",
+      "universe": "GFL2",
+      "image": "assets/weapons/t43_hk_g36c.webp",
+      "bullets": [
+        "Ra mắt năm 2001 bởi Heckler & Koch (Đức) — chữ C viết tắt của Compact, là cô em út nhỏ gọn nhất trong đại gia đình G36 (5.56×45mm NATO, trích khí pít-tông hành trình ngắn gọn nhẹ, thao tác thuận hai tay).",
+        "Nòng súng rút ngắn tối đa xuống còn 228 mm (9 inch) đi kèm báng khung polymer gập ngang cho tác chiến đột kích tầm gần (CQB / SWAT).",
+        "Điểm nhận diện rõ nhất so với chị cả G36 và chị hai G36K: bỏ hẳn quai xách tích hợp ống ngắm quang học cố định cao lêu nghêu, thay bằng thanh ray Picatinny phẳng chạy dọc lưng súng kèm thước ngắm sắt gọn gàng để lính đặc nhiệm tự do gắn mọi loại kính chấm đỏ hiện đại.",
+        "Kỷ vật kẹt trên súng: Một chiếc móc khóa hình chuột lang nước (capybara) nhỏ xíu buộc khéo léo ở móc dây đeo súng."
+      ],
+      "full_lore": "Ra mắt năm 2001 bởi Heckler & Koch (Đức) — chữ C viết tắt của Compact, là cô em út nhỏ gọn nhất trong đại gia đình G36 (5.56×45mm NATO, trích khí pít-tông hành trình ngắn gọn nhẹ, thao tác thuận hai tay). Nòng súng rút ngắn tối đa xuống còn 228 mm (9 inch) đi kèm báng khung polymer gập ngang cho tác chiến đột kích tầm gần (CQB / SWAT). Điểm nhận diện rõ nhất so với chị cả G36 và chị hai G36K: bỏ hẳn quai xách tích hợp ống ngắm quang học cố định cao lêu nghêu, thay bằng thanh ray Picatinny phẳng chạy dọc lưng súng kèm thước ngắm sắt gọn gàng để lính đặc nhiệm tự do gắn mọi loại kính chấm đỏ hiện đại.",
+      "tdoll_note": "Chính chủ là Cecilia (thời Griffin mang mật danh G36C — em gái ruột của Centaureissi (G36), từng là cô em gái hay bám chị lễ phép chuyên dựng khiên lực; sau khi rời Griffin, Centaureissi nén lòng từ chối không cho em đi theo để cô bé học cách tự lập — nhờ vậy Cecilia trưởng thành thành một nhà đàm phán sắc sảo, tự tin và có phần ranh mãnh, mê chuột lang nước và cuối cùng vẫn tìm đường gia nhập chính Café Zucchero — chưa có mặt trên tàu Elmo; chính thức hoàn thiện bộ \"Tam Chị Em Nhà G36\" cùng Centaureissi [G36] và Andoris [G36K]).",
+      "clear_stage": true
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w5",
       "speaker": "centaureissi",
       "expr": "happy",
       "slot": "right",
@@ -2021,7 +2066,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w5",
       "speaker": "springfield",
       "expr": "happy",
       "slot": "left",
@@ -2031,7 +2076,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w5",
       "speaker": "makiatto",
       "expr": "neutral",
       "slot": "right",
@@ -2041,7 +2086,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w2",
+      "chapter": "w5",
       "speaker": "centaureissi",
       "expr": "shy",
       "slot": "left",
@@ -2051,16 +2096,16 @@
     },
     {
       "type": "weapon_card",
-      "chapter": "w3",
-      "bg": "armory_workbench",
+      "chapter": "w6",
+      "bg": "zucchero_cafe",
       "bg_zoom": 1.02,
-      "weapon_key": "ep43_weapon_03",
-      "index": 3,
+      "weapon_key": "ep43_cz_scorpion_evo_3_a1_ti_u_li_n_p",
+      "index": 6,
       "name": "CZ Scorpion EVO 3 A1 — Tiểu Liên Polymer Tốc Độ Cao Nước Séc",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep43/ep43_weapon_03.webp",
+      "subtitle": "Nexus #69650",
+      "source_mod": "Nexus #69650",
+      "universe": "GFL1",
+      "image": "assets/weapons/t43_cz_scorpion_evo3.webp",
       "bullets": [
         "Mẫu tiểu liên hiện đại của hãng Česká zbrojovka Uherský Brod (Cộng hòa Séc), ra mắt năm 2009 dựa trên nguyên mẫu đột phá Laugo của nhóm kỹ sư Slovakia, mang tên kế thừa huyền thoại Škorpion vz.",
         "61 nhưng lột xác hoàn toàn.",
@@ -2073,7 +2118,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w3",
+      "chapter": "w6",
       "speaker": "leva",
       "expr": "smug",
       "slot": "right",
@@ -2083,7 +2128,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w3",
+      "chapter": "w6",
       "speaker": "lenna",
       "expr": "serious",
       "slot": "left",
@@ -2093,7 +2138,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w3",
+      "chapter": "w6",
       "speaker": "welrod",
       "expr": "neutral",
       "slot": "right",
@@ -2103,7 +2148,7 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w3",
+      "chapter": "w6",
       "speaker": "lenna",
       "expr": "neutral",
       "slot": "left",
@@ -2113,13 +2158,78 @@
     },
     {
       "type": "dialogue",
-      "chapter": "w3",
+      "chapter": "w6",
       "speaker": "leva",
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
       "action": "bật cười khẽ, đặt khẩu súng gọn lên khay",
       "text": "Giấu thì cứ giấu, đừng lỡ tay bóp cò là được."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "centaureissi",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "cẩn thận tháo chiếc móc khóa chuột lang nước khỏi dây đeo, bọc vào chiếc khăn tay trắng sạch rồi cất trang trọng vào túi tạp dề",
+      "text": "Chiếc móc khóa này em xin phép giữ lại, thưa Chủ nhân — cho tới ngày Cecilia tự tay trở về nhận.",
+      "bg": "zucchero_cafe",
+      "bg_zoom": 1.0,
+      "bgm_cmd": "switch:vn_calm",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "springfield",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "nod",
+      "action": "rót vòng trà ấm cuối cùng, mỉm cười thật dịu dàng",
+      "text": "Cứ giữ đi, Centaureissi. Quán Zucchero vốn là nơi chuyên giữ đồ cho người nhà — mạng lưới đã bắt đầu gửi tín hiệu về rồi, ngày đoàn tụ không còn xa nữa đâu."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "vepley",
+      "expr": "starryeye",
+      "slot": "left",
+      "motion": "nod",
+      "action": "giơ cao tờ ghi chú ăn kiêng, hai mắt sáng lấp lánh như sao",
+      "text": "Chị Springfield ơi, sáng mai nhớ nướng một khay bánh kem thật to thật thơm đặt ngay cửa quán nha☆!! Em hứa sẽ đứng canh bé Yoohee không cho ăn quá ba miếng đâu!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "sabrina",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "kéo tay áo M590 cười toe toét, khóe miệng vẫn còn dính vụn bánh quy",
+      "text": "Chị M590, sáng mai sáu giờ đúng ra sân bắn nhé! Em mang bánh, chị mang súng, bơm tay đấu bán tự động A.R.G.O. — ai thua bao bánh buổi trưa nha!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "m590",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "chỉnh lại vành mũ, đứng thẳng nghiêm trang gật đầu",
+      "text": "Sáu giờ đúng. Nhưng đừng ăn quá no trước khi ra trường bắn, Sabrina — bơm tay không có chỗ cho người nặng bụng đâu."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "gập cuốn sổ kiểm kê lại, nhìn xuống mặt sàn gỗ quán trà sạch bóng rồi ôm ngực thở phào sung sướng",
+      "text": "Cuối cùng cũng có một buổi khui hàng thơm mùi bánh ngọt mà không có sợi mắt xích thép nào văng đầy sàn… Chỉ huy ơi, hay từ mai cho em chuyển hẳn văn phòng kiểm kê lên Café Zucchero luôn đi ạ!!",
+      "sfx": "shell_drop"
     }
   ],
   "summary_table": {
@@ -2136,62 +2246,62 @@
       {
         "stt": "1",
         "weapon": "Daewoo K2",
-        "image": "assets/vn_weapons/ep43/ep43_weapon_01.webp",
+        "image": "assets/weapons/t43_daewoo_k2.webp",
         "mod": "Hàn Quốc (ADD & Daewoo, 1984)",
         "feature": "5.56×45mm NATO (Piston AK + thân AR, van 4 nấc, báng gập)",
         "personnel": "Yoohee (K2)",
         "on_elmo": "Chưa",
-        "jump_step": 42
+        "jump_step": 17
       },
       {
         "stt": "2",
         "weapon": "FN Five-seveN Mk2",
-        "image": "assets/vn_weapons/ep43/ep43_weapon_02.webp",
+        "image": "assets/weapons/t43_fn_fiveseven.webp",
         "mod": "Bỉ (FN Herstal)",
         "feature": "5.7×28mm (20v, ~610g polymer, xuyên giáp mềm)",
         "personnel": "Five-seveN (cặp Mityl / P90)",
         "on_elmo": "Chưa",
-        "jump_step": 48
+        "jump_step": 26
       },
       {
         "stt": "3",
         "weapon": "Benelli M4 / M1014",
-        "image": "assets/vn_weapons/ep43/ep43_weapon_03.webp",
+        "image": "assets/weapons/t43_benelli_m4.webp",
         "mod": "Ý (Benelli Armi, 1999)",
         "feature": "12-Gauge (Hệ A.R.G.O. 2 piston tự xả khí, 5+1 đến 7+1v)",
         "personnel": "M1014",
         "on_elmo": "Chưa",
-        "jump_step": 67
+        "jump_step": 35
       },
       {
         "stt": "4",
         "weapon": "Rheinmetall MG3 & Mẫu Thử T24",
-        "image": "assets/vn_weapons/ep43/ep43_4.webp",
+        "image": "assets/weapons/t43_mg3.webp",
         "mod": "Tây Đức (Rheinmetall) & Mỹ (Saginaw)",
         "feature": "7.62×51mm NATO (1000–1300 RPM; kèm mẫu thử lỗi T24 .30-06)",
         "personnel": "MG3 (hậu duệ MG42)",
         "on_elmo": "Chưa",
-        "jump_step": 0
+        "jump_step": 41
       },
       {
         "stt": "5",
         "weapon": "Heckler & Koch G36C",
-        "image": "assets/vn_weapons/ep43/ep43_5.webp",
+        "image": "assets/weapons/t43_hk_g36c.webp",
         "mod": "Đức (Heckler & Koch, 2001)",
         "feature": "5.56×45mm NATO (Nòng 228mm, ray phẳng bỏ quai xách, báng gập)",
         "personnel": "Cecilia (G36C) — em gái Centaureissi",
         "on_elmo": "Chưa",
-        "jump_step": 0
+        "jump_step": 52
       },
       {
         "stt": "6",
         "weapon": "CZ Scorpion EVO 3 A1",
-        "image": "assets/vn_weapons/ep43/ep43_6.webp",
+        "image": "assets/weapons/t43_cz_scorpion_evo3.webp",
         "mod": "Séc (Česká zbrojovka, 2009)",
         "feature": "9×19mm (Băng trong 20/30v, ~1150 RPM, ~2,77 kg, tay kéo đảo)",
         "personnel": "EVO 3 (hậu bối Skorpion)",
         "on_elmo": "Chưa",
-        "jump_step": 0
+        "jump_step": 57
       }
     ]
   }

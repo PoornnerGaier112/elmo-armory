@@ -2,8 +2,8 @@
   "id": "vn_ep44",
   "episode": "44",
   "series": "Elmo Gun Fact",
-  "short_tag": "TẬP 44 // ĐOÀNG! HAI TIẾNG NỔ CHÁT CHÚA XÉ",
-  "title": "ĐOÀNG—ĐOÀNG! Hai tiếng nổ chát chúa xé toạc lớp sương sớm ngoài mạn chiến xa Elmo. Tấm bia thép đặt cách mười lăm mét rung bần bật, ngân lên một tiếng keng dài lanh lảnh khắp bãi cỏ. Mùi cỏ ẩm sớm mai quyện với mùi thuốc súng và vỏ đạn đồng nóng hổi, thay hẳn không khí ấm kín trong quán trà đêm qua.",
+  "short_tag": "TẬP 44 // TỨ HÙNG SHOTGUN, ĐẠI CHIẾN 6.8MM",
+  "title": "Mùa 6 · Tập 44: Bãi Bắn 6 Giờ Sáng — Tứ Hùng Shotgun, Đại Chiến 6.8mm & Hỏa Tiễn Diệt Bia",
   "subtitle": "",
   "prev_ep": {
     "key": "ep43",
@@ -27,9 +27,34 @@
       "position": "50% 50%"
     },
     "elmo_deck_outside": {
-      "label": "Boong Sau / Bãi Tập Tàu Elmo",
+      "label": "Boong Sau Tàu Elmo",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
+    },
+    "zucchero_cafe": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
+    "sanctuary_hills": {
+      "label": "Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/sanctuary_hills.webp",
+      "position": "50% 46%"
+    },
+    "vault111_outside": {
+      "label": "Sườn Đồi Vault 111",
+      "path": "assets/bg/vn/vault111_outside.webp",
+      "position": "50% 48%"
+    },
+    "firing_range": {
+      "label": "Bãi Bắn Ngoài Trời — Mạn Elmo",
+      "path": "assets/bg/vn/firing_range.webp",
+      "position": "50% 45%"
+    },
+    "elmo_lab": {
+      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "path": "assets/bg/vn/elmo_lab.webp",
+      "position": "50% 50%"
     }
   },
   "sfx": {
@@ -1432,18 +1457,23 @@
       "id": "w6",
       "label": "06 · Mk 41 Gyrojet Heavy Machine Gun",
       "step_index": 50
+    },
+    {
+      "id": "outro",
+      "label": "Kết màn & Bảng Tổng Hợp 44",
+      "step_index": 58
     }
   ],
   "steps": [
     {
       "type": "narration",
       "chapter": "intro",
-      "bg": "armory_main",
+      "bg": "firing_range",
       "bg_zoom": 1.0,
       "bgm_cmd": "switch:cafe_springfield",
       "tag": "ELMO GUN FACT · TẬP 44",
-      "title": "ĐOÀNG—ĐOÀNG! Hai tiếng nổ chát chúa xé toạc lớp sương sớm ngoài mạn chiến xa Elmo. Tấm bia thép đặt cách mười lăm mét rung bần bật, ngân lên một tiếng keng dài lanh lảnh khắp bãi cỏ. Mùi cỏ ẩm sớm mai quyện với mùi thuốc súng và vỏ đạn đồng nóng hổi, thay hẳn không khí ấm kín trong quán trà đêm qua.",
-      "text": "Nói chuyện lãn lơ · Khoang Khí Tài Tàu Elmo · TẬP 44",
+      "title": "Mùa 6 · Tập 44: Bãi Bắn 6 Giờ Sáng — Tứ Hùng Shotgun, Đại Chiến 6.8mm & Hỏa Tiễn Diệt Bia",
+      "text": "ĐOÀNG—ĐOÀNG! Hai tiếng nổ chát chúa xé toạc lớp sương sớm ngoài mạn chiến xa Elmo. Tấm bia thép đặt cách mười lăm mét rung bần bật, ngân lên một tiếng keng dài lanh lảnh khắp bãi cỏ. Mùi cỏ ẩm sớm mai quyện với mùi thuốc súng và vỏ đạn đồng nóng hổi, thay hẳn không khí ấm kín trong quán trà đêm qua.",
       "clear_stage": true
     },
     {
@@ -1509,7 +1539,7 @@
     {
       "type": "narration",
       "chapter": "intro",
-      "bg": "armory_main",
+      "bg": "firing_range",
       "text": "RRRRÍÍÍÍT—!! Tiếng MG3 rít lên như một tấm bạt khổng lồ bị xé toạc làm đôi ở nhịp hơn một nghìn hai trăm phát mỗi phút. Bầy chim ngoài rặng cây vỗ cánh bay tán loạn. Chưa đầy mười giây, cả hàng bia thép năm mươi mét biến thành tấm lưới lỗ chỗ, còn mắt xích thép tự rã nảy tung tóe rơi đầy bãi cỏ.",
       "sfx": "shell_drop"
     },
@@ -1517,7 +1547,7 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "scared",
       "slot": "left",
       "motion": "nod",
       "action": "mặt xanh như tàu lá, hai tay ôm cây nam châm công nghiệp nặng trịch lúp xúp kéo lê trên bãi cỏ nghe lách cách tiếng mắt xích bám đầy",
@@ -1558,7 +1588,7 @@
     {
       "type": "narration",
       "chapter": "intro",
-      "bg": "armory_main",
+      "bg": "firing_range",
       "text": "Kẽo kẹt… lọc cọc! Tiếng bánh xe đẩy sắt nện lên nền đất sỏi ẩm. Tràng MG3 lúc sáu giờ mười lăm đã chính thức đánh thức nửa con tàu. Từ cửa sập hông chiến xa Elmo, Balthilde và Klukai đẩy ra một chiếc xe chở hàng phủ bạt dày, theo sau là Asteria, Koleda, Jiangyu và Makiatto—mỗi người một cốc cà phê sáng, vừa đi vừa ngáp.",
       "sfx": "metal_clang_heavy",
       "screen_shake": true
@@ -1616,22 +1646,22 @@
     {
       "type": "narration",
       "chapter": "intro",
-      "bg": "armory_main",
+      "bg": "firing_range",
       "text": "Khu Bia Gần (15–30m): Tứ Hùng Shotgun — Kéo Thẳng M26 MASS & Hai Nòng Chồng Cổ Điển",
       "sfx": "shotgun_rack"
     },
     {
       "type": "weapon_card",
       "chapter": "w1",
-      "bg": "armory_workbench",
+      "bg": "firing_range",
       "bg_zoom": 1.04,
-      "weapon_key": "ep44_weapon_01",
+      "weapon_key": "ep44_vlk_rogue_m26_mass",
       "index": 1,
       "name": "VLK Rogue — M26 MASS (Shotgun Kéo Thẳng Mô-Đun Mỹ)",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep44/ep44_weapon_01.webp",
+      "subtitle": "Nexus #77237",
+      "source_mod": "Nexus #77237",
+      "universe": "GFL1",
+      "image": "assets/weapons/t44_m26_mass.webp",
       "bullets": [
         "Nguyên mẫu là M26 MASS (Modular Accessory Shotgun System) do C-More Systems phát triển cho Lục quân Mỹ, sử dụng cỡ đạn 12-Gauge, nạp bằng hộp tiếp đạn rời (3 hoặc 5 viên chuẩn quân sự; bản tùy biến lắp được băng 8 viên), vận hành bằng cơ chế khóa nòng kéo thẳng (straight-pull bolt-action) rất dị trong dòng shotgun.",
         "Thiết kế vốn sinh ra để gắn thẳng dưới gầm nòng súng trường M4/M16 làm công cụ phá khóa cửa (thay thế khẩu Masterkey cồng kềnh), nhưng chỉ cần lắp thêm cụm tay cầm và báng rút rời là lập tức biến thành một khẩu shotgun chiến thuật độc lập siêu gọn nhẹ.",
@@ -1647,7 +1677,7 @@
       "speaker": "klukai",
       "expr": "neutral",
       "slot": "right",
-      "motion": "recoil",
+      "motion": "nod",
       "action": "nhấc khẩu M26 MASS lên vai, kéo khóa nòng thẳng tuột một đường kêu xoạch rồi bóp cò, tiếng đoàng vang sắc ngọt vào bia hai mươi mét",
       "text": "Hành trình kéo thẳng gọn, nòng không rung như khóa xoay. Hóa ra thứ này không chỉ dùng để phá bản lề cửa mà dọn góc hẹp cũng ổn.",
       "sfx": "gun_rack"
@@ -1667,7 +1697,7 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "right",
       "motion": "nod",
       "action": "dựng cây nam châm dựa vào bàn, cầm tờ hồ sơ thời Griffin đọc to, giọng nhỏ dần ở cuối câu",
@@ -1696,15 +1726,15 @@
     {
       "type": "weapon_card",
       "chapter": "w2",
-      "bg": "armory_workbench",
+      "bg": "firing_range",
       "bg_zoom": 1.06,
-      "weapon_key": "ep44_weapon_02",
+      "weapon_key": "ep44_lockwood_300_browning_citori_725",
       "index": 2,
       "name": "Lockwood 300 — Browning Citori 725 (Shotgun Hai Nòng Chồng Cổ Điển)",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep44/ep44_weapon_02.webp",
+      "subtitle": "Nexus #77574",
+      "source_mod": "Nexus #77574",
+      "universe": "Shotgun",
+      "image": "assets/weapons/t44_browning_citori.webp",
       "bullets": [
         "Dựng theo tuyệt tác thể thao và săn bắn Browning Citori 725 của hãng Browning Arms (gia công tinh xảo tại xưởng Miroku, Nhật Bản) — hậu duệ hiện đại của mẫu Superposed, kiệt tác cuối đời do huyền thoại John M.",
         "Browning thiết kế.",
@@ -1758,27 +1788,27 @@
     {
       "type": "narration",
       "chapter": "w2",
-      "bg": "armory_workbench",
+      "bg": "firing_range",
       "text": "Sương dần tan dưới ánh nắng sớm hắt ngang đỉnh tàu Elmo. Khói thuốc súng từ khu bia gần bay lên thành những sợi mỏng tang. Cả nhóm xách súng dời sang chiếc bàn gỗ thứ hai, nơi những tấm bia thép đứng sau lớp bao cát từ một trăm tới ba trăm mét, bóng bia hiện lên mờ mờ như những bóng người đứng chờ trong sương."
     },
     {
       "type": "narration",
       "chapter": "w2",
-      "bg": "armory_workbench",
+      "bg": "firing_range",
       "text": "Khu Bia Trung (100–300m): Tân Binh Đổ Bộ Nhật Bản & Đại Chiến 6.8mm NGSW"
     },
     {
       "type": "weapon_card",
       "chapter": "w3",
-      "bg": "armory_workbench",
+      "bg": "firing_range",
       "bg_zoom": 1.02,
-      "weapon_key": "ep44_weapon_03",
+      "weapon_key": "ep44_howa_type_20_s_ng_tr_ng_t_n_c_ng",
       "index": 3,
       "name": "Howa Type 20 — Súng Trường Tấn Công Thế Hệ Mới Nhật Bản",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep44/ep44_weapon_03.webp",
+      "subtitle": "Nexus #108901",
+      "source_mod": "Nexus #108901",
+      "universe": "Súng trường",
+      "image": "assets/weapons/t44_howa_type20.webp",
       "bullets": [
         "Súng trường tấn công tiêu chuẩn biên chế từ năm 2020 của Lực lượng Phòng vệ Mặt đất Nhật Bản (JGSDF) do hãng Howa Machinery chế tạo nhằm thay thế đàn chị Howa Type 89 sau 31 năm phục vụ.",
         "Súng dùng đạn 5.56×45mm NATO (băng STANAG 30 viên), trích khí pít-tông hành trình ngắn, nặng khoảng 3,5 kg, nòng dài 330 mm, tốc độ bắn 650–850 phát/phút.",
@@ -1813,7 +1843,7 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "klukai",
-      "expr": "angry",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
       "action": "giật phắt khẩu Type 20 khỏi tay Asteria, áp vai xả liền năm phát chát—chát—chát—chát—chát găm thẳng chấm đỏ giữa bia hai trăm mét rồi đặt mạnh súng xuống bàn, hừ lạnh",
@@ -1832,15 +1862,15 @@
     {
       "type": "weapon_card",
       "chapter": "w4",
-      "bg": "armory_workbench",
+      "bg": "firing_range",
       "bg_zoom": 1.04,
-      "weapon_key": "ep44_weapon_04",
+      "weapon_key": "ep44_cronen_squall_general_dynamics_r",
       "index": 4,
       "name": "Cronen Squall — General Dynamics RM277 (Bullpup 6.8mm Vỏ Polymer)",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep44/ep44_weapon_04.webp",
+      "subtitle": "Nexus #77442",
+      "source_mod": "Nexus #77442",
+      "universe": "Súng trường",
+      "image": "assets/weapons/weapon_385_rm277.webp",
       "bullets": [
         "Ứng viên chung kết đầy táo bạo của tập đoàn General Dynamics (cùng LoneStar Future Weapons) trong chương trình NGSW của Lục quân Mỹ — đối thủ trực diện từng thua sát nút khẩu SIG XM7 hôm trước.",
         "Khác hoàn toàn dáng truyền thống của XM7, RM277 chọn kiến trúc Bullpup giữ nòng dài trong thân súng cực gọn, bắn loại đạn siêu nhẹ 6.8×51mm vỏ nhựa polymer (.277 TVCM) của hãng True Velocity giúp giảm khoảng 30% trọng lượng đạn mang theo và tản nhiệt tốt hơn vỏ đồng.",
@@ -1894,7 +1924,7 @@
     {
       "type": "narration",
       "chapter": "w4",
-      "bg": "armory_workbench",
+      "bg": "firing_range",
       "text": "Đúng sáu giờ rưỡi, tiếng bánh xe nhẹ nhàng lăn qua bãi cỏ. Từ phía mạn tàu, Springfield đẩy ra chiếc xe trà nhỏ đặt bình trà giữ nhiệt cùng khay điểm tâm sáng còn bốc hơi thơm phức. Cheyanne rón rén theo sau, vai đeo túi đạn .408 và ôm tấm bạt đo gió, đi cùng NTW-20, Voymastina và Soppo. Nhóm kiểm bắn dịch sang khu bia xa—nơi những tấm bia thép đứng cách hai trăm tới tận một nghìn mét, bé như hạt đậu giữa làn sương loãng."
     },
     {
@@ -1910,21 +1940,21 @@
     {
       "type": "narration",
       "chapter": "w4",
-      "bg": "armory_workbench",
+      "bg": "firing_range",
       "text": "Khu Bia Xa (200–1.000m): Bắn Tỉa 8 Cỡ Nòng Mk 22 & Hỏa Tiễn Mini .51 Gyrojet"
     },
     {
       "type": "weapon_card",
       "chapter": "w5",
-      "bg": "armory_workbench",
+      "bg": "firing_range",
       "bg_zoom": 1.06,
-      "weapon_key": "ep44_weapon_05",
+      "weapon_key": "ep44_mcpr_300_barrett_mrad_mk_22_asr",
       "index": 5,
       "name": "MCPR-300 — Barrett MRAD / Mk 22 ASR (Súng Bắn Tỉa Đa Cỡ Nòng SOCOM)",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep44/ep44_weapon_05.webp",
+      "subtitle": "Nexus #75786",
+      "source_mod": "Nexus #75786",
+      "universe": "Bắn tỉa & Bán tự động",
+      "image": "assets/weapons/t44_barrett_mrad.webp",
       "bullets": [
         "Tuyệt phẩm bắn tỉa lên đạn tay (bolt-action) Multi-Role Adaptive Design (MRAD) của hãng Barrett Firearms (Mỹ) — quán quân gói thầu Bộ Tư lệnh Tác chiến Đặc biệt Mỹ dưới mã Mk 22 ASR / PSR.",
         "Súng dùng băng rời 10 viên, khung trên nhôm 7000 nguyên khối liền ray Picatinny, báng gập gọn, độ chụm dưới 0,5 MOA và tầm bắn hiệu quả vượt mốc 1.500 mét.",
@@ -1978,15 +2008,15 @@
     {
       "type": "weapon_card",
       "chapter": "w6",
-      "bg": "armory_workbench",
+      "bg": "firing_range",
       "bg_zoom": 1.02,
-      "weapon_key": "ep44_weapon_06",
+      "weapon_key": "ep44_mk_41_gyrojet_heavy_machine_gun_",
       "index": 6,
       "name": "Mk 41 Gyrojet Heavy Machine Gun — Nguyên Mẫu Đại Liên Hỏa Tiễn Mini .51",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep44/ep44_weapon_06.webp",
+      "subtitle": "Nexus #38257",
+      "source_mod": "Nexus #38257",
+      "universe": "Súng máy & Hạng nặng",
+      "image": "assets/weapons/t44_mk41_gyrojet.webp",
       "bullets": [
         "Mẫu vũ khí thử nghiệm kỳ dị bậc nhất thời tiền chiến: khẩu đại liên hạng nặng bắn đạn tên lửa mini tự hành cỡ .51 (Gyrojet).",
         "Thay vì dùng thuốc phóng nổ tạo áp suất trong buồng đạn như súng thường, mỗi viên đạn là một quả tên lửa tí hon có ống phụt nghiêng tự xoay ổn định.",
@@ -2052,7 +2082,7 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "scared",
       "slot": "left",
       "motion": "bounce",
       "action": "mặt tái mét, nhảy bổ tới chụp lấy cổ tay Soppo giật ngược lại",
@@ -2067,6 +2097,93 @@
       "motion": "nod",
       "action": "lao tới kẹp gọn cổ tay còn lại của Soppo, giọng bình thản nhưng động tác cực nhanh",
       "text": "Bỏ viên đó xuống ngay. Cô mà nạp là cả bãi bắn bay khỏi bản đồ, nam châm cũng không tìm thấy nổi một mảnh vỏ đạn đâu."
+    },
+    {
+      "type": "narration",
+      "chapter": "outro",
+      "bg": "firing_range",
+      "text": "Nắng sáng đã lên quá nóc chiến xa Elmo, làn khói từ cụm bia hai trăm mét dần tan theo gió.",
+      "bg_zoom": 1.0,
+      "bgm_cmd": "switch:reboot_complete",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "leva",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "gập cuốn sổ lại, dúi cây nam châm dự phòng vào tay Soppo rồi hất cằm sang Negev đang xị mặt",
+      "text": "Chốt sổ kèo sáng nay! Negev rớt điểm vì vụ pháo tép mười mét, còn Soppo bị phạt vì tội suýt nạp đạn hạt nhân ngay cửa tàu. Hai người cầm nam châm phụ Mayling dọn sạch vỏ đạn toàn bãi, xong mới được đụng vào khay bánh trưa!",
+      "sfx": "book_slam",
+      "screen_shake": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "negev",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "ôm chặt khẩu MG3 như ôm đứa con bị oan",
+      "text": "Tôi cầm MG3 chứ đâu có cầm nam châm! Thế này là thiên vị!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "soppo",
+      "expr": "excited",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "ngoan ngoãn nhận cây nam châm từ tay Leva, hai đuôi tóc hơi rũ xuống nhưng mắt vẫn lấp lánh",
+      "text": "Dạ… em dọn. Cơ mà dán được mấy cái nhãn lên báng khẩu hỏa tiễn đẹp ghê luôn! Dọn xong em được nhìn viên xanh xanh thêm một lần nữa thôi không ạ?"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "ôm cây nam châm của mình, lau mồ hôi cười rạng rỡ khi có thêm hai tay phụ",
+      "text": "Em cảm ơn chị Negev, cảm ơn chị Soppo! Có thêm hai người phụ thì chưa tới mười phút là bãi cỏ sạch bóng trước khi nắng gắt rồi!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "sabrina",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "chống nạnh cạnh M590, ôm hộp bánh quy bơ đã phủi sạch cỏ",
+      "text": "Còn kèo bánh trưa của em với chị M590 thì sao? Hòa nhau thì chiều nay mình nướng thêm mẻ bánh mới rồi phân thắng bại tiếp—nhưng em thề tuyệt đối không có xoài hay sầu riêng lên bánh đâu đấy!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "klukai",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "tựa lưng vào bao cát, mắt vẫn liếc khẩu Type 20 nằm trên bàn bằng vẻ hậm hực chưa nguôi",
+      "text": "Tôi vẫn chưa phục khẩu Type 20 đó. Chiều nay ra bãi lại, dựng bia bốn trăm mét, tôi lấy HK416 đòi lại điểm."
+    },
+    {
+      "type": "narration",
+      "chapter": "outro",
+      "bg": "firing_range",
+      "text": "Xẹt… rèèèè… tít—tít—rèèè… Giữa lúc cả bãi bắn đang rộn ràng thu dọn bàn súng chuẩn bị quay vào dùng bữa, chiếc bộ đàm đặt cạnh bình trà trên bàn của Springfield bất ngờ bật sáng đèn báo nhiễu, phát ra một dải sóng rè đứt quãng kỳ lạ vọng về từ hướng Nam ngoài đất hoang."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "springfield",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "nod",
+      "action": "nụ cười dịu dàng trên môi bỗng chững lại, đặt tách trà xuống nhìn thẳng sang Chỉ huy và Leva",
+      "text": "Mọi người im lặng một chút nhé. Chỉ huy… tần số này không nằm trong danh mục liên lạc của tàu Elmo. Có ai đó—hoặc thứ gì đó—đang phát tín hiệu đứt quãng từ phía Nam ngoài đất hoang."
     }
   ],
   "summary_table": {
@@ -2083,7 +2200,7 @@
       {
         "stt": "1",
         "weapon": "VLK Rogue — M26 MASS",
-        "image": "assets/vn_weapons/ep44/ep44_weapon_01.webp",
+        "image": "assets/weapons/t44_m26_mass.webp",
         "mod": "Mỹ (C-More Systems)",
         "feature": "12-Gauge · Khóa nòng kéo thẳng, băng rời, gắn gầm M4/M16 hoặc độc lập",
         "personnel": "M26-MASS",
@@ -2093,7 +2210,7 @@
       {
         "stt": "2",
         "weapon": "Lockwood 300 — Browning Citori 725",
-        "image": "assets/vn_weapons/ep44/ep44_weapon_02.webp",
+        "image": "assets/weapons/t44_browning_citori.webp",
         "mod": "Mỹ / Nhật (Browning – Miroku)",
         "feature": "12-Gauge · Hai nòng chồng dọc, khung thấp, cò cơ học Fire Lite, Invector-DS",
         "personnel": "Chưa có bản thể đích danh",
@@ -2103,7 +2220,7 @@
       {
         "stt": "3",
         "weapon": "Howa Type 20",
-        "image": "assets/vn_weapons/ep44/ep44_weapon_03.webp",
+        "image": "assets/weapons/t44_howa_type20.webp",
         "mod": "Nhật Bản (Howa Machinery)",
         "feature": "5.56×45mm NATO · Piston ngắn, M-LOK, thuận 2 tay 100%, chống ăn mòn biển",
         "personnel": "Chưa có bản thể đích danh (hậu bối Type 89)",
@@ -2113,7 +2230,7 @@
       {
         "stt": "4",
         "weapon": "Cronen Squall — General Dynamics RM277",
-        "image": "assets/vn_weapons/ep44/ep44_weapon_04.webp",
+        "image": "assets/weapons/weapon_385_rm277.webp",
         "mod": "Mỹ (General Dynamics / LoneStar)",
         "feature": "6.8×51mm vỏ polymer (.277 TVCM) · Bullpup tự đổi khóa đóng/mở",
         "personnel": "Chưa có bản thể đích danh (đối thủ SIG XM7)",
@@ -2123,7 +2240,7 @@
       {
         "stt": "5",
         "weapon": "MCPR-300 — Barrett MRAD / Mk 22 ASR",
-        "image": "assets/vn_weapons/ep44/ep44_weapon_05.webp",
+        "image": "assets/weapons/t44_barrett_mrad.webp",
         "mod": "Mỹ (Barrett Firearms)",
         "feature": ".338 / .300 Norma Mag, 7.62 NATO · Đổi 8 cỡ nòng bằng 2 ốc Torx-30",
         "personnel": "Chưa có bản thể đích danh",
@@ -2133,7 +2250,7 @@
       {
         "stt": "6",
         "weapon": "Mk 41 Gyrojet Heavy Machine Gun",
-        "image": "assets/vn_weapons/ep44/ep44_weapon_06.webp",
+        "image": "assets/weapons/t44_mk41_gyrojet.webp",
         "mod": "Nguyên mẫu tiền chiến",
         "feature": ".51 Gyrojet · Đạn tên lửa mini yếu ở 5–10m, cực mạnh ở 100–200m, kèm nhãn dán",
         "personnel": "Không có bản thể riêng",

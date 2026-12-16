@@ -82,10 +82,15 @@ EPISODE_BGM_PALETTES = {
 }
 
 DEFAULT_BACKGROUNDS = {
-    "armory_main":       {"label": "Khoang Khí Tài Tàu Elmo",      "path": "assets/bg/vn/armory_main.webp",       "position": "50% 48%"},
-    "armory_workbench":  {"label": "Bàn Cơ Khí — Xưởng Kiểm Kê",  "path": "assets/bg/vn/armory_workbench.webp",  "position": "50% 52%"},
-    "armory_ordnance":   {"label": "Khu Khí Tài Đặc Chủng",        "path": "assets/bg/vn/armory_ordnance.webp",   "position": "50% 50%"},
-    "elmo_deck_outside": {"label": "Boong Sau / Bãi Tập Tàu Elmo", "path": "assets/bg/vn/elmo_deck_outside.webp", "position": "50% 45%"},
+    "armory_main":       {"label": "Khoang Khí Tài Tàu Elmo",         "path": "assets/bg/vn/armory_main.webp",       "position": "50% 48%"},
+    "armory_workbench":  {"label": "Bàn Cơ Khí — Xưởng Kiểm Kê",     "path": "assets/bg/vn/armory_workbench.webp",  "position": "50% 52%"},
+    "armory_ordnance":   {"label": "Khu Khí Tài Đặc Chủng",           "path": "assets/bg/vn/armory_ordnance.webp",   "position": "50% 50%"},
+    "elmo_deck_outside": {"label": "Boong Sau Tàu Elmo",              "path": "assets/bg/vn/elmo_deck_outside.webp", "position": "50% 45%"},
+    "zucchero_cafe":     {"label": "Café Zucchero — Sau Giờ Đóng Cửa","path": "assets/bg/vn/zucchero_cafe.webp",    "position": "50% 50%"},
+    "sanctuary_hills":   {"label": "Sanctuary Hills — Commonwealth",  "path": "assets/bg/vn/sanctuary_hills.webp",  "position": "50% 46%"},
+    "vault111_outside":  {"label": "Sườn Đồi Vault 111",              "path": "assets/bg/vn/vault111_outside.webp", "position": "50% 48%"},
+    "firing_range":      {"label": "Bãi Bắn Ngoài Trời — Mạn Elmo",   "path": "assets/bg/vn/firing_range.webp",     "position": "50% 45%"},
+    "elmo_lab":          {"label": "Khoang Lab & Máy Chủ Tàu Elmo",   "path": "assets/bg/vn/elmo_lab.webp",         "position": "50% 50%"},
 }
 
 ALL_SFX = {
@@ -1045,13 +1050,37 @@ GUNFACT_CHAIN = [f"ep{n}" for n in range(37, 45)]
 # =====================================================================
 # 4. TẢI KHO VŨ KHÍ TỪ assets/data/elmo_payload.js (TỰ ĐỘNG CHO GUN FACT!)
 # =====================================================================
+LOCAL_WEAPON_IMAGE_OVERRIDES = {
+    283: "assets/weapons/t37_cz75b.webp",
+    284: "assets/weapons/t37_tt33_tokarev.webp",
+    285: "assets/weapons/t37_pl15_lebedev.webp",
+    286: "assets/weapons/t37_hk_g36k.webp",
+    287: "assets/weapons/t37_fn_m249_saw.webp",
+}
+
+UNIVERSE_DISPLAY = {
+    "gfl2": "GFL2",
+    "gfl1": "GFL1",
+    "fo1": "Fallout 1",
+    "fo2": "Fallout 2",
+    "fo3": "Fallout 3",
+    "fnv": "Fallout: New Vegas",
+    "fo4": "Fallout 4",
+    "mgsv": "MGSV",
+    "metro": "Metro",
+    "tlou": "The Last of Us",
+    "rust": "Rust",
+}
+
+EPISODE_FALLBACK_TITLES = {}
+
 def normalize_token_str(s):
     s = re.sub(r'\([^)]*\)', ' ', s.lower())
     s = re.sub(r'[^a-z0-9à-ỹ]+', ' ', s)
     return re.sub(r'\s+', ' ', s).strip()
 
 def load_payload_weapons(repo_root):
-    """Đọc danh sách vũ khí từ assets/data/elmo_payload.js (hỗ trợ nhiều kiểu khai báo JS)."""
+    """Đọc danh sách vũ khí (387 mục) & tiêu đề tập từ assets/data/elmo_payload.js."""
     candidates = [
         repo_root / "assets" / "data" / "elmo_payload.js",
         Path(r"E:\Wabbajack Modlist\Elmo Gun Fact\assets\data\elmo_payload.js"),
@@ -1061,64 +1090,158 @@ def load_payload_weapons(repo_root):
         if not p.exists():
             continue
         txt = p.read_text(encoding="utf-8", errors="ignore")
-        # Try JSON array assigned to weapons / weaponsData / __ELMO_PAYLOAD__
-        decoder = json.JSONDecoder()
-        for pat in [r'"weapons"\s*:\s*\[', r'weaponsData\s*=\s*\[', r'__ELMO_WEAPONS__\s*=\s*\[', r'__ELMO_PAYLOAD__\s*=\s*\{']:
-            m = re.search(pat, txt)
-            if not m:
-                continue
-            start_pos = txt.find("[", m.start()) if not pat.endswith(r'\{') else txt.find("{", m.start())
-            if start_pos == -1:
-                continue
+        payload_obj = None
+        m_full = re.search(r"__ELMO_PAYLOAD_*\s*=\s*(\{.*\})\s*;?\s*$", txt, re.S)
+        if m_full:
             try:
-                obj, _ = decoder.raw_decode(txt, start_pos)
-                if isinstance(obj, dict) and isinstance(obj.get("weapons"), list):
-                    weapons = obj["weapons"]
-                    break
-                if isinstance(obj, list) and obj and isinstance(obj[0], dict):
-                    weapons = obj
-                    break
+                payload_obj = json.loads(m_full.group(1))
             except Exception:
-                continue
+                payload_obj = None
+        if payload_obj is None:
+            decoder = json.JSONDecoder()
+            for pat in [r'__ELMO_PAYLOAD_*\s*=\s*\{', r'"weapons"\s*:\s*\[', r'weaponsData\s*=\s*\[', r'__ELMO_WEAPONS__\s*=\s*\[']:
+                m = re.search(pat, txt)
+                if not m:
+                    continue
+                brace = "{" if pat.endswith(r'\{') else "["
+                start_pos = txt.find(brace, m.start())
+                if start_pos == -1:
+                    continue
+                try:
+                    obj, _ = decoder.raw_decode(txt, start_pos)
+                    if isinstance(obj, dict) and isinstance(obj.get("weapons"), list):
+                        payload_obj = obj
+                        break
+                    if isinstance(obj, list) and obj and isinstance(obj[0], dict):
+                        weapons = obj
+                        break
+                except Exception:
+                    continue
+        if isinstance(payload_obj, dict):
+            weapons = payload_obj.get("weapons") or []
+            for rot in (payload_obj.get("gacha", {}).get("episodeRotations") or []):
+                ep_id = str(rot.get("epId") or "").lower().replace("_", "")
+                rot_title = str(rot.get("title") or "").strip()
+                rot_tag = str(rot.get("tag") or "").strip()
+                if ep_id and rot_title:
+                    EPISODE_FALLBACK_TITLES[ep_id] = f"{rot_tag}: {rot_title}" if rot_tag else rot_title
         if weapons:
             print(f"[PAYLOAD] Nạp tự động {len(weapons)} vũ khí từ {p}")
             break
     return weapons
 
+def resolve_local_weapon_image(w_obj, repo_root):
+    """Ưu tiên tuyệt đối ảnh tồn tại thật trên đĩa (assets/weapons/ hoặc custom_images/)."""
+    wid = w_obj.get("id")
+    if wid in LOCAL_WEAPON_IMAGE_OVERRIDES:
+        ov = LOCAL_WEAPON_IMAGE_OVERRIDES[wid]
+        if (repo_root / ov).exists():
+            return ov
+
+    raw_candidates = [
+        w_obj.get("weapon_image_url"),
+        w_obj.get("fallout_image_url"),
+        w_obj.get("img"),
+        w_obj.get("image"),
+        w_obj.get("image_url"),
+        w_obj.get("w_img"),
+        w_obj.get("mod_cover_image_url"),
+        w_obj.get("icon"),
+    ]
+    http_fallback = ""
+    for cand in raw_candidates:
+        c = str(cand or "").strip()
+        if not c:
+            continue
+        if c.startswith(("http://", "https://")):
+            if not http_fallback:
+                http_fallback = c
+            continue
+        clean_rel = c.lstrip("./").replace("\\", "/")
+        if (repo_root / clean_rel).exists():
+            return clean_rel
+        # Also probe assets/weapons/ and custom_images/ by basename
+        bname = Path(clean_rel).name
+        for folder in ("assets/weapons", "custom_images", "assets/vn_weapons"):
+            alt = f"{folder}/{bname}"
+            if (repo_root / alt).exists():
+                return alt
+    return http_fallback
+
 def lookup_payload_weapon(heading_text, payload_weapons, repo_root):
     if not payload_weapons:
         return None
-    h_norm = normalize_token_str(heading_text.split("—")[0])
-    h_tokens = {t for t in h_norm.split() if len(t) >= 2}
+
+    # 1. Exact #ID match first (exclude Nexus mod IDs like "Nexus #60638")
+    m_id = re.search(r'(?<!nexus\s)(?<!#)#(\d{1,3})\b', heading_text, re.IGNORECASE)
+    if m_id:
+        target_id = int(m_id.group(1))
+        for w in payload_weapons:
+            if w.get("id") == target_id:
+                img = resolve_local_weapon_image(w, repo_root)
+                uni_raw = str(w.get("universe") or "").lower()
+                return {
+                    "id": w.get("id"),
+                    "name": w.get("display_title") or w.get("raw_heading") or heading_text,
+                    "image": img,
+                    "mod": w.get("mod_tag") or w.get("nexus_mod_name") or w.get("source_label") or "Elmo Armory",
+                    "universe": UNIVERSE_DISPLAY.get(uni_raw, w.get("category_label") or "Elmo Armory"),
+                }
+
+    # 2. Normalized multi-field name matching (display_title, raw_heading, weapon_search_name)
+    h_full = normalize_token_str(re.sub(r'#\d+\b', ' ', heading_text))
+    h_left = normalize_token_str(re.sub(r'#\d+\b', ' ', heading_text.split("—")[0]))
+    h_tokens_full = {t for t in h_full.split() if len(t) >= 2}
+    h_tokens_left = {t for t in h_left.split() if len(t) >= 2}
+
     best = None
     best_score = 0.0
     for w in payload_weapons:
-        wname = str(w.get("name") or w.get("title") or "")
-        wnorm = normalize_token_str(wname)
+        w_title = str(w.get("display_title") or w.get("name") or w.get("title") or "")
+        w_raw = re.sub(r'^\d+\.\s*', '', str(w.get("raw_heading") or ""))
+        w_search = str(w.get("weapon_search_name") or "")
+        wnorm = normalize_token_str(w_title)
+        wnorm_left = normalize_token_str(w_title.split("—")[0])
         if not wnorm:
             continue
+
         score = 0.0
-        if wnorm in h_norm or h_norm in wnorm:
-            score = 10.0 + min(len(wnorm), len(h_norm)) / 10.0
+        if wnorm == h_full or (wnorm_left and wnorm_left == h_left):
+            score = 25.0 + len(wnorm) / 10.0
+        elif wnorm in h_full or h_full in wnorm:
+            score = 16.0 + min(len(wnorm), len(h_full)) / 8.0
+        elif wnorm_left and h_left and (wnorm_left in h_left or h_left in wnorm_left):
+            score = 13.0 + min(len(wnorm_left), len(h_left)) / 8.0
         else:
-            wtoks = {t for t in wnorm.split() if len(t) >= 2}
-            inter = h_tokens & wtoks
-            if inter:
-                score = len(inter) * 2.5 / max(1, len(wtoks)) + len(inter) * 0.6
+            wtoks = {t for t in normalize_token_str(f"{w_title} {w_raw} {w_search}").split() if len(t) >= 2}
+            inter_full = h_tokens_full & wtoks
+            inter_left = h_tokens_left & wtoks
+            if inter_full:
+                # Favor exact model codes (tokens containing digits like m1a, xm8, g36c, dp28, m26, rm277)
+                code_hits = sum(1 for t in inter_full if any(ch.isdigit() for ch in t))
+                score = (
+                    len(inter_left) * 2.4
+                    + len(inter_full) * 1.4 / max(1, len(wtoks))
+                    + len(inter_full) * 0.7
+                    + code_hits * 2.2
+                )
+        # Small tie-breaker preferring weapons with verified local images on disk
+        if score > 0 and resolve_local_weapon_image(w, repo_root) and not resolve_local_weapon_image(w, repo_root).startswith("http"):
+            score += 0.35
+
         if score > best_score:
             best_score = score
             best = w
-    if best and best_score >= 2.2:
-        img = best.get("img") or best.get("image") or best.get("icon") or ""
-        if img and not (repo_root / img).exists():
-            # Keep relative path anyway (it may exist in deploy/assets)
-            pass
+
+    if best and best_score >= 3.2:
+        img = resolve_local_weapon_image(best, repo_root)
+        uni_raw = str(best.get("universe") or "").lower()
         return {
             "id": best.get("id"),
-            "name": best.get("name") or best.get("title") or heading_text,
+            "name": best.get("display_title") or best.get("name") or best.get("title") or heading_text,
             "image": img,
-            "mod": best.get("mod") or best.get("source_mod") or best.get("nexus_mod") or "Elmo Armory",
-            "universe": best.get("universe") or best.get("origin") or best.get("cat") or "Elmo Armory",
+            "mod": best.get("mod_tag") or best.get("nexus_mod_name") or best.get("source_label") or "Elmo Armory",
+            "universe": UNIVERSE_DISPLAY.get(uni_raw, best.get("category_label") or "Elmo Armory"),
         }
     return None
 
@@ -1179,7 +1302,9 @@ def resolve_speaker(raw_name):
 
 def pick_expression(char_obj, action, text):
     sp = char_obj.get("sprites", {})
-    hay = f"{action} {text}".lower()
+    act_low = (action or "").lower()
+    txt_low = (text or "").lower()
+    hay = f"{act_low} {txt_low}"
 
     def choose(*cands):
         for c in cands:
@@ -1194,15 +1319,38 @@ def pick_expression(char_obj, action, text):
         return choose("crazy", "excited", "happy")
     if cid == "springfield" and any(w in hay for w in ["nháy mắt", "ara", "mỉm cười tinh nghịch", "trêu"]):
         return choose("wink", "smug", "happy")
-    if cid == "mayling" and any(w in hay for w in ["thở dài", "ngao ngán", "lau mồ hôi", "ôm đầu", "ôm trán", "mệt", "kiệt sức", "run"]):
-        return choose("exhausted", "sad", "shy", "neutral")
+
+    # Mayling: giữ thần thái tươi tỉnh, tự nhiên khi chào mở kho / báo cáo hào hứng;
+    # tuyệt đối không ép serious/exhausted do mùi dầu súng lạnh buốt hay từ "trung liên" chứa chữ "run"!
+    if cid == "mayling":
+        is_panic = any(w in hay for w in [
+            "mặt tái mét", "mặt xanh như tàu lá", "mặt cắt không còn",
+            "không được!!", "á á", "giật bắn mình", "toát mồ hôi hột",
+            "trợn mắt kêu", "đứng chết trân"
+        ])
+        if is_panic:
+            return choose("scared", "shock", "surprised")
+        if any(w in hay for w in ["ôm đầu", "rên rỉ", "ôm trán", "ngao ngán", "thở dài", "kiệt sức", "thảm thiết", "nước mắt chảy", "hu hu"]):
+            return choose("exhausted", "cry", "sad", "shy")
+        if any(w in hay for w in ["đỏ mặt", "ngại", "ngượng", "dạ dạ", "đầu hàng", "xin lỗi"]):
+            return choose("shy", "tentative", "neutral")
+        if any(w in hay for w in ["chống nạnh", "ánh mắt sắc như dao", "ai cho phép"]):
+            return choose("angry", "serious", "neutral")
+        is_upbeat = any(w in hay for w in [
+            "hàng mới", "mọi người ơi", "khui hàng", "mở rồi", "mở màn", "báo cáo chỉ huy",
+            "hớn hở", "cười rạng rỡ", "thở phào sung sướng", "mắt sáng", "đúng lúc quá",
+            "quay lại với súng ống", "cảm ơn", "cười tự tin", "nháy mắt", "hào hứng"
+        ]) or ("!" in txt_low and not any(w in hay for w in ["đừng có đùa", "tuyệt đối không", "chi phí"]))
+        if is_upbeat:
+            return choose("happy", "smile", "surprised", "neutral")
+        return choose("neutral", "smile", "happy")
 
     if any(w in hay for w in ["đỏ mặt", "ửng đỏ", "đỏ lựng", "đỏ bừng", "mang tai", "ngại", "ngượng", "rụt phắt", "lắp bắp", "d-dạ", "chột dạ"]):
         return choose("shy", "uneasy", "awkward", "neutral")
-    if any(w in hay for w in ["bốc hỏa", "gầm", "gào", "quát", "đập bàn", "nổi điên", "nộ", "tức giận", "liếc ngang", "sắc như dao", "lạnh như lưỡi thép"]):
+    if any(w in hay for w in ["bốc hỏa", "gầm", "gào", "quát", "đập bàn", "nổi điên", "tức giận", "liếc ngang", "ánh mắt sắc như dao", "cảnh cáo sắc lẹm"]):
         return choose("rage", "angry", "disdain", "serious")
-    if any(w in hay for w in ["mặt cắt không còn giọt máu", "hoảng hốt", "kinh hãi", "hét toáng", "giật mình", "trố mắt", "sốc", "há hốc", "cấm ngay"]):
-        return choose("scared", "shock", "panic", "angry")
+    if any(w in hay for w in ["mặt cắt không còn", "mặt tái mét", "hoảng hốt", "kinh hãi", "hét toáng", "giật mình", "giật bắn mình", "trố mắt", "sốc", "há hốc", "cấm ngay"]):
+        return choose("scared", "shock", "surprised", "panic", "angry")
     if any(w in hay for w in ["cười khẩy", "nhếch môi", "cà khịa", "ranh mãnh", "fufu", "zako", "khúc khích", "cười tủm", "tự mãn", "tự tin", "kiêu hãnh", "nyaa"]):
         return choose("smug", "ridicule", "proud", "happy")
     if any(w in hay for w in ["hừ mũi", "hừ khẽ", "khinh", "chán", "nực cười", "nhàm", "ngáp"]):
@@ -1211,15 +1359,16 @@ def pick_expression(char_obj, action, text):
         return choose("eager", "excited", "happy")
     if any(w in hay for w in ["cười", "mỉm cười", "tươi", "vui", "thở phào", "hài lòng", "ha hả", "khà khà", "toe toét"]):
         return choose("happy", "satisfied", "smile", "neutral")
-    if any(w in hay for w in ["buồn", "khóc", "thương", "hoài niệm", "tiếc", "lo lắng"]):
+    if any(w in hay for w in ["buồn bã", "nỗi buồn", "khóc", "nước mắt", "đáng thương", "tội nghiệp", "hoài niệm", "tiếc nuối", "lo lắng"]):
         return choose("sad", "think", "worried", "neutral")
-    if any(w in hay for w in ["nghiêm túc", "lạnh băng", "lạnh buốt", "lạnh lùng", "gật đầu dứt khoát", "soi kỹ", "đóng sổ", "gập sổ", "kiểm tra", "trầm giọng", "nhíu mày"]):
+    # Chỉ gắn serious khi thật sự là thần thái/giọng nói nghiêm túc (không lấy "lạnh buốt" của dầu súng hay "nheo mắt" đọc chữ!)
+    if any(w in hay for w in ["nghiêm túc", "giọng lạnh băng", "ánh mắt lạnh băng", "ánh mắt lạnh lùng", "lạnh lùng", "gật đầu dứt khoát", "soi kỹ", "đóng sổ", "gập sổ", "trầm giọng", "nhíu mày"]):
         return choose("serious", "solemn", "think", "neutral")
     return "neutral"
 
 def detect_motion(action, text, expr):
     hay = f"{action} {text}".lower()
-    if any(w in hay for w in ["rụt", "lùi", "giật lùi", "mặt cắt không còn giọt máu", "chột dạ", "im re", "run", "nuốt khan"]):
+    if any(w in hay for w in ["rụt", "lùi", "giật lùi", "mặt cắt không còn", "chột dạ", "im re", "nuốt khan"]) or re.search(r'\b(run rẩy|run bần bật|run lập cập|tay run|giọng run)\b', hay):
         return "recoil"
     if any(w in hay for w in ["gõ bàn", "đập bàn", "bốc hỏa", "gầm", "hét", "lắc đầu", "ôm trán", "ôm đầu", "lắp bắp"]):
         return "shake"
@@ -1279,20 +1428,24 @@ def detect_sfx_and_fx(action, text, speaker, prev_was_deadpan, repo_root):
         sfx, shake = "table_slap", True
     elif any(w in hay for w in ["gõ hai nắm đấm", "boong", "nện", "búa", "kim loại ngân", "khóa két"]):
         sfx, shake = "metal_clang_heavy", True
-    elif any(w in hay for w in ["mở nắp", "hé mở", "đẩy xe thùng", "kéo thùng", "bật chốt", "khui thùng", "bật va-li", "cạy hòm"]):
+    elif any(w in hay for w in ["mở nắp", "hé mở", "đẩy xe thùng", "kéo thùng", "bật chốt", "khui thùng", "bật va-li", "cạy hòm", "cạy bật nắp", "gạt chốt khóa"]):
         sfx = "crate_latch_open"
 
-    # 2. Deadpan & Comedy rhythm detector
+    # 2. Deadpan & Comedy rhythm detector (chặt chẽ: không cắt nhạc oan vì mô tả vật thể "dầu súng lạnh buốt"!)
     clean_txt = text.strip()
     is_deadpan_glare = (
         clean_txt in ("…", "...", "Được.", "Ghi sau.", "Hợp.", "Đủ.", "Im đi.", "…Giỏi.", "Chưa tới!")
-        or any(w in hay for w in ["không nói nửa lời", "ánh mắt sắc như dao", "lạnh buốt", "mặt cắt không còn giọt máu", "câm lặng", "chết lặng", "toát mồ hôi lạnh"])
+        or any(w in hay for w in [
+            "không nói nửa lời", "ánh mắt sắc như dao", "cảnh cáo sắc lẹm",
+            "luồng khí lạnh buốt", "sát khí lạnh buốt", "lạnh sống lưng",
+            "mặt cắt không còn", "câm lặng", "chết lặng", "toát mồ hôi lạnh"
+        ])
     )
     if is_deadpan_glare:
         bgm_cmd = "cut"
         fx = "deadpan"
         if not sfx:
-            sfx = "shock_boom" if any(w in hay for w in ["mặt cắt không còn giọt máu", "cấm ngay", "nổ banh", "quỹ đạo"]) else "glare_chill"
+            sfx = "shock_boom" if any(w in hay for w in ["mặt cắt không còn", "cấm ngay", "nổ banh", "quỹ đạo"]) else "glare_chill"
     elif any(w in hay for w in ["tư thế chuẩn bị", "gối đầu lên đùi", "bóc phốt", "khoan đã…", "cơ ạ?"]):
         if not sfx:
             sfx = "awkward_cricket" if any(w in hay for w in ["khoan đã…", "cơ ạ?", "cứng đơ"]) else "record_cut"
@@ -1438,6 +1591,59 @@ def make_short_tag(ep_key, title):
         tail = tail[:34].rsplit(" ", 1)[0]
     return f"{ep_disp} // {tail.upper()}"
 
+def detect_scene_bg(text, current_bg, locked_opening_bg=None):
+    """Tự động đổi phông nền chuẩn bối cảnh theo nội dung phân cảnh / hành động."""
+    low = (text or "").lower()
+    if not low:
+        return current_bg
+
+    # Nếu tập đã khóa cứng bối cảnh ngoài trời (Tập 44 bãi bắn) hoặc quán trà (Tập 43 Zucchero),
+    # bỏ qua các câu nhắc thoáng quá khứ / tương lai / đùa cợt gây nhảy nền sai!
+    if locked_opening_bg == "firing_range":
+        return "firing_range"
+    if locked_opening_bg == "zucchero_cafe":
+        return "zucchero_cafe"
+
+    # 1. Quán trà / Café Zucchero (bỏ qua câu nhắc "đêm qua" ở bãi bắn)
+    if any(k in low for k in ["zucchero", "quán trà", "tách trà bá tước", "tấm biển 'đóng cửa'", 'tấm biển "đóng cửa"', "quầy bar", "quán café", "café zucchero", "buổi tiệc trà", "tiệc trà"]):
+        if not any(neg in low for neg in ["đêm qua", "hôm qua", "mở cửa"]):
+            return "zucchero_cafe"
+
+    # 2. Sanctuary Hills (Fallout 4)
+    if any(k in low for k in ["sanctuary", "nhà xanh", "preston"]):
+        return "sanctuary_hills"
+
+    # 3. Ngoại cảnh Vault 111
+    if any(k in low for k in ["vault 111", "đồi 111", "bệ thang máy"]):
+        return "vault111_outside"
+
+    # 4. Bãi bắn / sân tập ngoài trời / boong sau
+    if any(k in low for k in ["bãi bắn", "bia tập", "ngoài trời", "ngoài mạn chiến xa"]):
+        if not any(fut in low for fut in ["mang ra bãi bắn", "ra bãi bắn thử", "đem ra bãi bắn"]):
+            return "firing_range"
+    if "boong sau" in low:
+        return "elmo_deck_outside"
+
+    # 5. Khoang lab / phòng thí nghiệm / máy chủ kỹ thuật trên tàu Elmo
+    if any(k in low for k in ["khoang lab", "phòng thí nghiệm", "máy chủ", "bàn đo quang phổ"]):
+        if "bay màu" not in low:
+            return "elmo_lab"
+
+    return current_bg
+
+def is_meta_subtitle_line(s):
+    low = (s or "").lower().strip()
+    return (
+        low.startswith("nói chuyện lãn lơ")
+        or "director's cut" in low
+        or "chờ cấp mã #id" in low
+        or ("bách khoa khí tài" in low and len(low) < 150)
+    )
+
+def is_episode_title_line(s):
+    low = (s or "").lower().strip()
+    return bool(re.match(r'^(?:mùa\s*\d+|tập\s*(?:m?\d+)|elmo\s+(?:melee|gun)\s+fact)', low))
+
 def convert_docx_to_story(docx_path, repo_root, char_registry, payload_weapons):
     paragraphs, tables = read_docx_content(docx_path)
     if not paragraphs:
@@ -1468,18 +1674,60 @@ def convert_docx_to_story(docx_path, repo_root, char_registry, payload_weapons):
             nl = nk.upper() if nk.startswith("m") else nk.replace("ep", "")
             next_ep = {"key": nk, "label": f"Tập {nl}"}
 
-    title = clean_leading_emoji(paragraphs[0]["text"])
-    subtitle = ""
-    start_idx = 1
-    if len(paragraphs) > 1 and not resolve_speaker(paragraphs[1]["text"].split(":")[0]) and len(paragraphs[1]["text"]) < 240:
-        if not re.match(r'^(?:CỤM|PHẦN|MỞ MÀN|I+\.|1\.)', clean_leading_emoji(paragraphs[1]["text"]), re.IGNORECASE):
-            subtitle = clean_leading_emoji(paragraphs[1]["text"])
-            start_idx = 2
+    p0_clean = clean_leading_emoji(paragraphs[0]["text"])
+    raw_meta_subtitle = ""
+    if is_episode_title_line(p0_clean):
+        title = p0_clean
+        start_idx = 1
+        if len(paragraphs) > 1:
+            p1_clean = clean_leading_emoji(paragraphs[1]["text"])
+            if is_meta_subtitle_line(p1_clean):
+                raw_meta_subtitle = p1_clean
+                start_idx = 2
+    else:
+        # Tập mở thẳng vào đoạn dẫn cảnh (vd: Tập 37, Tập 44) -> lấy tiêu đề chuẩn từ payload!
+        title = EPISODE_FALLBACK_TITLES.get(ep_key, f"{series_name} — {ep_title_code}")
+        start_idx = 0
 
-    # Detect outdoor shooting range episodes (e.g. Tap 44 outdoor test)
+    re_sfx_only = re.compile(r'^(?:[A-Za-zÀ-ỹ]{2,12}(?:[—\-–\s…\.!]+[A-Za-zÀ-ỹ]{2,12}){0,3}[!…\.—]*|\*[^*]+\*)$')
+    re_dialogue = re.compile(r'^([^:]{2,56}?)\s*:\s*(.+)$')
+    re_section = re.compile(r'^(?:CỤM|PHẦN|CHƯƠNG|HIỆP|ĐỢT)\s+\d+|^(?:I{1,3}|IV|V)\.\s+|^KẾT\s*(?:MÀN|THÚC|SỔ)|^OUTRO', re.IGNORECASE)
+    re_weapon = re.compile(r'^(?:VŨ\s*KHÍ\s*#?|MỤC\s*)?(\d{1,2})\.\s+(.+)$', re.IGNORECASE)
+    re_lore_start = re.compile(r'^(?:Lịch\s*sử|Quân\s*giới|Thông\s*số|Mô\s*tả|Chi\s*tiết)', re.IGNORECASE)
+
+    # Phát hiện bối cảnh mở màn từ tiêu đề + dòng meta + 3 đoạn mở đầu
+    probe_head = " ".join(
+        [title, raw_meta_subtitle] + [paragraphs[i]["text"] for i in range(start_idx, min(len(paragraphs), start_idx + 4))]
+    )
     opening_bg = "armory_main"
-    if any(k in f"{title} {subtitle}".lower() for k in ["bãi bắn", "ngoài trời", "boong sau", "dã ngoại", "6:00"]):
-        opening_bg = "elmo_deck_outside"
+    locked_opening_bg = None
+    probe_low = probe_head.lower()
+    if any(k in probe_low for k in ["bãi bắn", "6 giờ sáng", "ngoài mạn chiến xa", "tấm bia thép", "ngoài trời", "dã ngoại"]):
+        opening_bg = "firing_range"
+        locked_opening_bg = "firing_range"
+    elif any(k in probe_low for k in ["café zucchero", "quán café", "tách trà bá tước", "sau giờ đóng cửa", "lau dọn quầy bar"]):
+        opening_bg = "zucchero_cafe"
+        locked_opening_bg = "zucchero_cafe"
+    elif any(k in probe_low for k in ["sanctuary", "nhà xanh"]):
+        opening_bg = "sanctuary_hills"
+    elif any(k in probe_low for k in ["vault 111", "đồi 111"]):
+        opening_bg = "vault111_outside"
+    elif any(k in probe_low for k in ["khoang lab", "phòng thí nghiệm"]):
+        opening_bg = "elmo_lab"
+
+    # Kéo đoạn dẫn cảnh mở đầu THẬT (nếu có ngay sau tiêu đề) vào Step 0, TUYỆT ĐỐI không in dòng thừa "Nói chuyện lãn lơ..."!
+    opening_text = ""
+    while start_idx < len(paragraphs):
+        cand = clean_leading_emoji(paragraphs[start_idx]["text"])
+        if not cand or (re_sfx_only.match(cand) and len(cand) < 28):
+            start_idx += 1
+            continue
+        is_spk = bool(re_dialogue.match(cand) and resolve_speaker(re_dialogue.match(cand).group(1)))
+        is_action_lead = cand.endswith(":") and bool(resolve_speaker(cand[:36]))
+        if not is_spk and not is_action_lead and not re_section.match(cand) and not re_weapon.match(cand):
+            opening_text = cand
+            start_idx += 1
+        break
 
     steps = [
         {
@@ -1490,7 +1738,7 @@ def convert_docx_to_story(docx_path, repo_root, char_registry, payload_weapons):
             "bgm_cmd": f"switch:{palette['main']}",
             "tag": f"{series_name.upper()} · {ep_title_code}",
             "title": title,
-            "text": subtitle or f"Nói chuyện lãn lơ · Khoang Khí Tài Tàu Elmo · {ep_title_code}",
+            "text": opening_text,
             "clear_stage": True,
         }
     ]
@@ -1502,6 +1750,7 @@ def convert_docx_to_story(docx_path, repo_root, char_registry, payload_weapons):
     section_count = 0
     current_chapter = "intro"
     current_bg = opening_bg
+    last_emitted_bg = opening_bg
     current_bgm_track = palette["main"]
     last_slot = "right"
     last_speaker = None
@@ -1511,7 +1760,7 @@ def convert_docx_to_story(docx_path, repo_root, char_registry, payload_weapons):
     pending_weapon = None
 
     def flush_pending_weapon():
-        nonlocal pending_weapon, current_bg
+        nonlocal pending_weapon, current_bg, last_emitted_bg
         if not pending_weapon:
             return
         w = pending_weapon
@@ -1541,6 +1790,7 @@ def convert_docx_to_story(docx_path, repo_root, char_registry, payload_weapons):
             "tdoll_note": tdoll,
             "clear_stage": True,
         }
+        last_emitted_bg = current_bg
         if cmp_obj:
             step_obj["compare"] = cmp_obj
         if loc_bg:
@@ -1565,34 +1815,42 @@ def convert_docx_to_story(docx_path, repo_root, char_registry, payload_weapons):
             "jump_step": w_step_pos,
         }
 
-    re_section = re.compile(r'^(?:CỤM|PHẦN|CHƯƠNG|HIỆP|ĐỢT)\s+\d+|^(?:I{1,3}|IV|V)\.\s+|^KẾT\s*(?:MÀN|THÚC|SỔ)|^OUTRO', re.IGNORECASE)
-    re_weapon = re.compile(r'^(?:VŨ\s*KHÍ\s*#?|MỤC\s*)?(\d+)\.\s+(.+)$', re.IGNORECASE)
-    re_dialogue = re.compile(r'^([^:]{2,56}?)\s*:\s*(.+)$')
-    re_sfx_only = re.compile(r'^(?:[A-ZÀ-Ỹ]{2,}(?:[—\-–\s]+[A-ZÀ-Ỹ]{2,})*!+|\*[^*]+\*)$')
-
-    for p in paragraphs[start_idx:]:
-        raw = p["text"].strip()
+    idx_p = start_idx
+    total_p = len(paragraphs)
+    while idx_p < total_p:
+        raw = paragraphs[idx_p]["text"].strip()
         cleaned = clean_leading_emoji(raw)
+        next_cleaned = clean_leading_emoji(paragraphs[idx_p + 1]["text"].strip()) if (idx_p + 1) < total_p else ""
+        idx_p += 1
         if not cleaned:
             continue
 
         if re.match(r'^BẢNG\s+TỔNG\s+HỢP', cleaned, re.IGNORECASE):
             flush_pending_weapon()
-            break
+            if not in_outro:
+                in_outro = True
+                current_chapter = "outro"
+                if locked_opening_bg:
+                    current_bg = locked_opening_bg
+                chapters.append({"id": "outro", "label": f"Kết màn & Bảng Tổng Hợp {ep_label}", "step_index": len(steps)})
+            continue
+
+        if raw.startswith("*Ghi chú") or cleaned.lower().startswith("ghi chú:"):
+            continue
 
         if re_sfx_only.match(cleaned) and len(cleaned) < 28:
             continue
 
-        # Metadata lines inside a weapon entry (including Gun Fact Tap 43/44 relic/gag labels!)
+        # Metadata lines inside a weapon entry (including Gun Fact Tap 37-44 relic/prototype/lore labels!)
         if pending_weapon is not None:
-            if re.match(r'^(?:Nguồn|Mod|Xuất\s*xứ)\s*[:：]', cleaned, re.IGNORECASE):
-                pending_weapon["source_mod"] = re.sub(r'^(?:Nguồn|Mod|Xuất\s*xứ)\s*[:：]\s*', '', cleaned, flags=re.IGNORECASE).strip()
+            if re.match(r'^(?:Nguồn|Mod|Xuất\s*xứ|Bản\s*mod)\s*[:：]', cleaned, re.IGNORECASE):
+                pending_weapon["source_mod"] = re.sub(r'^(?:Nguồn|Mod|Xuất\s*xứ|Bản\s*mod)\s*[:：]\s*', '', cleaned, flags=re.IGNORECASE).strip()
                 continue
-            if re.match(r'^(?:Lịch\s*sử|Thông\s*số|Mô\s*tả|Chi\s*tiết)', cleaned, re.IGNORECASE):
-                val = re.sub(r'^[^:：]+[:：]\s*', '', cleaned).strip()
+            if re_lore_start.match(cleaned) or re.match(r'^Nghịch\s*lý\s+chí\s+mạng', cleaned, re.IGNORECASE):
+                val = re.sub(r'^(?:Lịch\s*sử|Quân\s*giới|Thông\s*số|Mô\s*tả|Chi\s*tiết)[^:：]{0,36}[:：]\s*', '', cleaned, flags=re.IGNORECASE).strip()
                 pending_weapon["lore"] = (pending_weapon["lore"] + " " + val).strip()
                 continue
-            if re.match(r'^(?:Kỷ\s*vật\s*kẹt|Món\s*đính\s*kèm)', cleaned, re.IGNORECASE):
+            if re.match(r'^(?:Kỷ\s*vật\s*kẹt|Món\s*đính\s*kèm|Mẫu\s*thử\s*đính\s*kèm|Biến\s*thể\s*đính\s*kèm|Phụ\s*kiện\s*đính\s*kèm)', cleaned, re.IGNORECASE):
                 pending_weapon["extra_specs"].append(cleaned)
                 continue
             if re.match(r'^(?:T-?Doll|Nhân\s*sự|Gắn\s*liền|Chính\s*chủ)', cleaned, re.IGNORECASE):
@@ -1600,21 +1858,65 @@ def convert_docx_to_story(docx_path, repo_root, char_registry, payload_weapons):
                 pending_weapon["tdoll"] = val
                 continue
 
-        # Section / Outro headers
-        if re_section.match(cleaned) and len(cleaned) < 160 and not re_weapon.match(cleaned):
+        # Weapon entry heading (ưu tiên nhận diện TRƯỚC section/speaker để không bị G36/K2/Mk2/Springfield đánh nhầm thành nhân vật!)
+        m_w = re_weapon.match(cleaned)
+        is_numbered_weapon = bool(m_w and 1 <= int(m_w.group(1)) <= 25 and len(m_w.group(2).strip()) >= 3)
+        is_unnumbered_weapon = bool(
+            not is_numbered_weapon
+            and len(cleaned) < 130
+            and not re_section.match(cleaned)
+            and not (re_dialogue.match(cleaned) and resolve_speaker(re_dialogue.match(cleaned).group(1)))
+            and re_lore_start.match(next_cleaned)
+        )
+        if is_numbered_weapon or is_unnumbered_weapon:
+            w_title = m_w.group(2).strip() if is_numbered_weapon else cleaned
+            flush_pending_weapon()
+            weapon_count += 1
+            current_chapter = f"w{weapon_count}"
+            if locked_opening_bg:
+                current_bg = locked_opening_bg
+            elif current_bg == "armory_main":
+                current_bg = "armory_workbench"
+            pending_weapon = {
+                "index": weapon_count,
+                "chapter": current_chapter,
+                "name": w_title,
+                "source_mod": "",
+                "lore": "",
+                "extra_desc": "",
+                "extra_specs": [],
+                "tdoll": "",
+            }
+            prev_was_deadpan = False
+            continue
+
+        # Section / Outro headers (hỗ trợ cả dòng tiêu đề CỤM/PHẦN lẫn dòng IN HOA ngắn)
+        is_allcaps_section = (
+            len(cleaned) >= 16
+            and len(cleaned) < 120
+            and cleaned == cleaned.upper()
+            and not cleaned.endswith("!")
+            and ":" not in cleaned[:24]
+            and any(ch.isalpha() for ch in cleaned)
+        )
+        if (re_section.match(cleaned) or is_allcaps_section) and len(cleaned) < 160:
             flush_pending_weapon()
             if re.match(r'^(?:KẾT\s*(?:MÀN|THÚC|SỔ)|OUTRO)', cleaned, re.IGNORECASE):
                 in_outro = True
                 current_chapter = "outro"
-                current_bg = "elmo_deck_outside" if (repo_root / "assets/bg/vn/elmo_deck_outside.webp").exists() else "armory_main"
+                if locked_opening_bg:
+                    current_bg = locked_opening_bg
+                else:
+                    current_bg = "elmo_deck_outside" if (repo_root / "assets/bg/vn/elmo_deck_outside.webp").exists() else "armory_main"
                 chapters.append({"id": "outro", "label": f"Kết màn & Bảng Tổng Hợp {ep_label}", "step_index": len(steps)})
                 continue
 
             section_count += 1
-            if opening_bg == "elmo_deck_outside":
-                current_bg = "elmo_deck_outside"
+            if locked_opening_bg:
+                current_bg = locked_opening_bg
             else:
-                current_bg = "armory_workbench" if section_count == 1 else "armory_ordnance"
+                base_sec_bg = "armory_workbench" if section_count == 1 else "armory_ordnance"
+                current_bg = detect_scene_bg(cleaned, base_sec_bg, locked_opening_bg=locked_opening_bg)
             short_tag = f"CỤM {section_count} // {cleaned.split('—')[0].split(':')[-1].strip()[:34].upper()}"
             sec_low = cleaned.lower()
             sec_step = {
@@ -1624,9 +1926,10 @@ def convert_docx_to_story(docx_path, repo_root, char_registry, payload_weapons):
                 "bg_zoom": 1.0,
                 "tag": short_tag,
                 "title": cleaned,
-                "text": "Kiểm kê khí tài tại Khoang Xưởng Tàu Elmo.",
+                "text": "",
                 "clear_stage": True,
             }
+            last_emitted_bg = current_bg
             # Luật V4: Giữ 1 bài CHÍNH của tập; chỉ đổi ở Cụm Công Nghệ hoặc Cụm Cao Trào lớn, rồi quay lại bài CHÍNH!
             if section_count >= 2 and any(k in sec_low for k in ["hỏa lực", "nổ", "cưa", "quỷ vương", "crucible", "tam đại katana", "đại chiến", "shotgun", "quỹ đạo", "hạng nặng", "đại pháo"]):
                 desired_bgm = palette["tension"]
@@ -1643,57 +1946,52 @@ def convert_docx_to_story(docx_path, repo_root, char_registry, payload_weapons):
             prev_was_deadpan = False
             continue
 
-        # Weapon entry heading (1. Name, 2. Name, ...)
-        m_w = re_weapon.match(cleaned)
-        if m_w and (":" not in cleaned[:36] or "—" in cleaned or "-" in cleaned) and not resolve_speaker(cleaned.split(":")[0]):
-            w_num = int(m_w.group(1))
-            w_title = m_w.group(2).strip()
-            if 1 <= w_num <= 16 and len(w_title) >= 3:
-                flush_pending_weapon()
-                weapon_count += 1
-                current_chapter = f"w{weapon_count}"
-                if current_bg == "armory_main":
-                    current_bg = "armory_workbench"
-                pending_weapon = {
-                    "index": weapon_count,
-                    "chapter": current_chapter,
-                    "name": w_title,
-                    "source_mod": "",
-                    "lore": "",
-                    "extra_desc": "",
-                    "extra_specs": [],
-                    "tdoll": "",
-                }
-                prev_was_deadpan = False
-                continue
+        # Handle two-paragraph dialogue lead like Ep37 P02 ("Mayling đẩy gọng kính...:") + P03 ('"Báo cáo Chỉ huy..."')
+        merged_action = None
+        merged_body = None
+        if cleaned.endswith(":") and next_cleaned and next_cleaned[0] in ('"', '“', '„'):
+            lead_spk = resolve_speaker(cleaned[:36])
+            if lead_spk:
+                merged_action = cleaned[:-1].strip()
+                merged_body = next_cleaned
+                idx_p += 1
 
         # Speaker dialogue line
-        m_d = re_dialogue.match(cleaned)
-        spk_id = resolve_speaker(m_d.group(1)) if m_d else None
-        if m_d and spk_id:
+        m_d = re_dialogue.match(cleaned) if merged_body is None else None
+        spk_id = resolve_speaker(cleaned[:36]) if merged_body is not None else (resolve_speaker(m_d.group(1)) if m_d else None)
+        if spk_id and (merged_body is not None or m_d is not None):
             flush_pending_weapon()
+            raw_speaker_label = cleaned[:36] if merged_body is not None else m_d.group(1)
+            body = merged_body.strip() if merged_body is not None else m_d.group(2).strip()
+
+            # Tự động đổi bối cảnh theo nội dung câu thoại / hành động
+            current_bg = detect_scene_bg(f"{merged_action or ''} {body}", current_bg, locked_opening_bg=locked_opening_bg)
+
             if spk_id not in char_registry:
                 missing_speakers.add(spk_id)
-                # Keep dialogue as narration fallback until Batch 2 sprites are crawled!
                 steps.append({
                     "type": "narration",
                     "chapter": current_chapter,
                     "bg": current_bg,
-                    "tag": clean_leading_emoji(m_d.group(1)),
-                    "text": m_d.group(2).strip(),
+                    "tag": clean_leading_emoji(raw_speaker_label),
+                    "text": body,
                 })
+                last_emitted_bg = current_bg
                 continue
 
             used_chars.add(spk_id)
             ch_obj = char_registry[spk_id]
-            body = m_d.group(2).strip()
 
-            action = ""
-            dialogue = body
-            m_act = re.match(r'^\(([^)]{2,240})\)\s*(.*)$', body)
-            if m_act:
-                action = m_act.group(1).strip()
-                dialogue = m_act.group(2).strip()
+            if merged_action is not None:
+                action = merged_action
+                dialogue = body
+            else:
+                action = ""
+                dialogue = body
+                m_act = re.match(r'^\(([^)]{2,240})\)\s*(.*)$', body)
+                if m_act:
+                    action = m_act.group(1).strip()
+                    dialogue = m_act.group(2).strip()
             dialogue = re.sub(r"^[\u201c\u201d\u201e\"'\s]+|[\u201c\u201d\"'\s]+$", "", dialogue).strip()
             if not dialogue and action:
                 dialogue = action
@@ -1722,6 +2020,9 @@ def convert_docx_to_story(docx_path, repo_root, char_registry, payload_weapons):
                 "action": action,
                 "text": dialogue,
             }
+            if current_bg != last_emitted_bg:
+                step_obj["bg"] = current_bg
+                last_emitted_bg = current_bg
             if glitch:
                 step_obj["glitch"] = True
             if sfx:
@@ -1736,6 +2037,7 @@ def convert_docx_to_story(docx_path, repo_root, char_registry, payload_weapons):
                 step_obj["bgm_cmd"] = bgm_cmd
             if in_outro and len(steps) > 0 and steps[-1].get("chapter") != "outro":
                 step_obj["bg"] = current_bg
+                last_emitted_bg = current_bg
                 step_obj["bg_zoom"] = 1.0
                 step_obj["bgm_cmd"] = f"switch:{palette['outro']}"
                 step_obj["clear_stage"] = True
@@ -1746,10 +2048,21 @@ def convert_docx_to_story(docx_path, repo_root, char_registry, payload_weapons):
             prev_was_deadpan = (bgm_cmd == "cut" or fx == "deadpan")
             continue
 
+        # Safety net: tuyệt đối không cho dòng Lịch sử & Thông số / Quân giới & Lore lọt ra Textbox narration!
+        if re_lore_start.match(cleaned) and pending_weapon is None:
+            for prev_s in reversed(steps):
+                if prev_s.get("type") == "weapon_card":
+                    val = re.sub(r'^[^:：]{0,40}[:：]\s*', '', cleaned).strip()
+                    prev_s["full_lore"] = (prev_s.get("full_lore", "") + " " + val).strip()
+                    prev_s["bullets"] = split_bullets_from_lore(prev_s["full_lore"], prev_s.get("tdoll_note", ""))
+                    break
+            continue
+
         # Narration or extra description
         if pending_weapon is not None:
             pending_weapon["extra_desc"] = (pending_weapon["extra_desc"] + " " + cleaned).strip()
         else:
+            current_bg = detect_scene_bg(cleaned, current_bg, locked_opening_bg=locked_opening_bg)
             sfx, shake, flash, _, _ = detect_sfx_and_fx(cleaned, cleaned, "", False, repo_root)
             narr = {
                 "type": "narration",
@@ -1757,6 +2070,11 @@ def convert_docx_to_story(docx_path, repo_root, char_registry, payload_weapons):
                 "bg": current_bg,
                 "text": cleaned,
             }
+            last_emitted_bg = current_bg
+            if in_outro and len(steps) > 0 and steps[-1].get("chapter") != "outro":
+                narr["bg_zoom"] = 1.0
+                narr["bgm_cmd"] = f"switch:{palette['outro']}"
+                narr["clear_stage"] = True
             if sfx:
                 narr["sfx"] = sfx
             if shake:
@@ -1805,7 +2123,7 @@ def convert_docx_to_story(docx_path, repo_root, char_registry, payload_weapons):
         "series": series_name,
         "short_tag": make_short_tag(ep_key, title),
         "title": title,
-        "subtitle": subtitle,
+        "subtitle": "",
         "prev_ep": prev_ep,
         "next_ep": next_ep,
         "backgrounds": DEFAULT_BACKGROUNDS,

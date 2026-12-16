@@ -4,7 +4,7 @@
   "series": "Elmo Gun Fact",
   "short_tag": "TẬP 41 // TỪ XẠ THỦ ĐỒI THÔNG ĐẾN SIÊU HỎA",
   "title": "Mùa 5 — Tập 41: Hội Ngộ Bên Hầm Đạn — Từ Xạ Thủ Đồi Thông Đến Siêu Hỏa Lực Hiện Đại",
-  "subtitle": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Director's Cut (8 mẫu vũ khí hiện đại tuyển chọn)",
+  "subtitle": "",
   "prev_ep": {
     "key": "ep40",
     "label": "Tập 40"
@@ -30,9 +30,34 @@
       "position": "50% 50%"
     },
     "elmo_deck_outside": {
-      "label": "Boong Sau / Bãi Tập Tàu Elmo",
+      "label": "Boong Sau Tàu Elmo",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
+    },
+    "zucchero_cafe": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
+    "sanctuary_hills": {
+      "label": "Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/sanctuary_hills.webp",
+      "position": "50% 46%"
+    },
+    "vault111_outside": {
+      "label": "Sườn Đồi Vault 111",
+      "path": "assets/bg/vn/vault111_outside.webp",
+      "position": "50% 48%"
+    },
+    "firing_range": {
+      "label": "Bãi Bắn Ngoài Trời — Mạn Elmo",
+      "path": "assets/bg/vn/firing_range.webp",
+      "position": "50% 45%"
+    },
+    "elmo_lab": {
+      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "path": "assets/bg/vn/elmo_lab.webp",
+      "position": "50% 50%"
     }
   },
   "sfx": {
@@ -1739,6 +1764,11 @@
       "id": "w8",
       "label": "08 · M32 MGL",
       "step_index": 38
+    },
+    {
+      "id": "outro",
+      "label": "Kết màn & Bảng Tổng Hợp 41",
+      "step_index": 44
     }
   ],
   "steps": [
@@ -1750,7 +1780,7 @@
       "bgm_cmd": "switch:gfl1_base",
       "tag": "ELMO GUN FACT · TẬP 41",
       "title": "Mùa 5 — Tập 41: Hội Ngộ Bên Hầm Đạn — Từ Xạ Thủ Đồi Thông Đến Siêu Hỏa Lực Hiện Đại",
-      "text": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Director's Cut (8 mẫu vũ khí hiện đại tuyển chọn)",
+      "text": "",
       "clear_stage": true
     },
     {
@@ -1797,30 +1827,34 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "đẩy ba chiếc xe thùng kêu lọc cọc vào khoang, hớn hở vẫy tay",
       "text": "Đúng lúc quá chị Cheyanne ơi!! Đón thành viên mới xong là khai trương khui hàng luôn — ba kiện này có tới tám mẫu vũ khí hiện đại em vừa nhập kho đó mọi người!!"
     },
     {
       "type": "narration",
       "chapter": "intro",
-      "bg": "armory_main",
-      "text": "HỎA LỰC THẾ HỆ MỚI, ĐẠI PHÁO NẠP NGANG & TRUNG LIÊN LAI TẠP"
+      "bg": "armory_workbench",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 1 // HỎA LỰC THẾ HỆ MỚI, ĐẠI PHÁO NẠP N",
+      "title": "HỎA LỰC THẾ HỆ MỚI, ĐẠI PHÁO NẠP NGANG & TRUNG LIÊN LAI TẠP",
+      "text": "",
+      "clear_stage": true
     },
     {
       "type": "weapon_card",
       "chapter": "w1",
       "bg": "armory_workbench",
       "bg_zoom": 1.04,
-      "weapon_key": "ep41_weapon_01",
+      "weapon_key": "ep41_bas_b_sig_xm7_spear",
       "index": 1,
       "name": "BAS-B — SIG XM7 Spear",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep41/ep41_weapon_01.webp",
+      "subtitle": "Winter2198",
+      "source_mod": "Winter2198",
+      "universe": "Súng trường",
+      "image": "custom_images/p2_t41_basb_xm7.png",
       "bullets": [
         "Nguyên mẫu là SIG MCX SPEAR / XM7 (SIG Sauer, Mỹ) — mẫu súng trường trúng thầu chương trình NGSW nhằm thay thế M4A1 trong Lục quân Mỹ.",
         "Phát triển mở rộng từ kiến trúc pít-tông hành trình ngắn bỏ ống lò xo trong báng của dòng SIG MCX nhưng phóng đại gia cường để bắn cỡ đạn siêu áp suất 6.8×51mm Common Cartridge (.277 Fury), dùng vỏ lai thép–đồng chịu áp suất buồng đạn lên tới khoảng 80.000 psi nhằm xuyên thủng áo giáp thế hệ mới ở tầm xa.",
@@ -1835,7 +1869,7 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "asteria",
-      "expr": "serious",
+      "expr": "neutral",
       "slot": "right",
       "motion": "nod",
       "action": "cầm kiểm tra phần ốp lót tay, miết ngón cái dọc thanh ray rồi soi viên đạn vỏ lai thép–đồng",
@@ -1866,13 +1900,13 @@
       "chapter": "w2",
       "bg": "armory_workbench",
       "bg_zoom": 1.06,
-      "weapon_key": "ep41_weapon_02",
+      "weapon_key": "ep41_katt_amr_steyr_hs_50_m1",
       "index": 2,
       "name": "KATT-AMR — Steyr HS .50 M1",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep41/ep41_weapon_02.webp",
+      "subtitle": "Winter2198",
+      "source_mod": "Winter2198",
+      "universe": "Bắn tỉa & Bán tự động",
+      "image": "custom_images/p2_t41_katt_amr.jpg",
       "bullets": [
         "Dựng theo nguyên mẫu Steyr HS .50 M1 của hãng Steyr Arms (Áo) — khẩu súng bắn tỉa công phá cỡ .50 BMG (12.7×99mm NATO) chuyên trị xe thiết giáp nhẹ và công sự tầm xa.",
         "Điểm nhận diện cơ khí dị biệt nhất của bản M1 (cải tiến từ bản HS .50 nạp từng viên) là cơ chế lên đạn tay (bolt-action) kết hợp hộp tiếp đạn rời 5 viên cắm NGANG hẳn sang bên hông trái — và khẩu súng trong kiện hàng này giữ trọn vẹn cơ chế nạp đạn ngang đặc trưng đó.",
@@ -1918,13 +1952,13 @@
       "chapter": "w3",
       "bg": "armory_workbench",
       "bg_zoom": 1.02,
-      "weapon_key": "ep41_weapon_03",
+      "weapon_key": "ep41_pulemyot_762_pkp_pecheneg",
       "index": 3,
       "name": "Pulemyot 762 — PKP Pecheneg",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep41/ep41_weapon_03.webp",
+      "subtitle": "Winter2198",
+      "source_mod": "Winter2198",
+      "universe": "GFL2",
+      "image": "custom_images/p2_t41_pulemyot_pkp.jpg",
       "bullets": [
         "Dựng từ nguyên mẫu trung liên đa năng PKP Pecheneg (Nga, cỡ đạn 7.62×54mmR, nòng bọc ống tản nhiệt cưỡng bức bằng luồng khí Venturi).",
         "Tuy nhiên khẩu súng trong hòm hàng mang tới ba điểm lai tạp – hư cấu cực kỳ đáng soi: Vành cò súng, đầu ruồi và nắp che bụi được thiết kế lại thiên về tạo hình thẩm mỹ hơn là bản quân đội gốc.",
@@ -1949,7 +1983,7 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "scared",
       "slot": "left",
       "motion": "nod",
       "action": "vừa nghe tới cụm 'mắt xích thép tự rã' liền giật bắn mình, vội vồ ngay cây chổi góc tường ôm chặt vào ngực",
@@ -1970,30 +2004,34 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "mayling",
-      "expr": "exhausted",
+      "expr": "happy",
       "slot": "left",
-      "motion": "recoil",
+      "motion": "bounce",
       "action": "kéo kiện hàng thứ hai bóng loáng ra giữa bàn, vỗ vỗ lên nắp",
       "text": "Xong mấy cây đại bác với trung liên rồi nhé, giờ tới phần tinh tế hơn! Kiện này toàn hàng chế tạo bên Đức với hàng hiệu bên Mỹ — ai thích chơi tinh xảo thì lại gần xem đi ạ!"
     },
     {
       "type": "narration",
       "chapter": "w3",
-      "bg": "armory_workbench",
-      "text": "TINH HOA THI ĐẤU ĐỨC & SONG SÁT NHÀ MOSSBERG 590"
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 2 // TINH HOA THI ĐẤU ĐỨC & SONG SÁT NH",
+      "title": "TINH HOA THI ĐẤU ĐỨC & SONG SÁT NHÀ MOSSBERG 590",
+      "text": "",
+      "clear_stage": true
     },
     {
       "type": "weapon_card",
       "chapter": "w4",
-      "bg": "armory_workbench",
+      "bg": "armory_ordnance",
       "bg_zoom": 1.04,
-      "weapon_key": "ep41_weapon_04",
+      "weapon_key": "ep41_walther_q5_match_sf_s_ng_l_c_thi",
       "index": 4,
       "name": "Walther Q5 Match SF — Súng Lục Thi Đấu Khung Thép",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep41/ep41_weapon_04.webp",
+      "subtitle": "Winter2198",
+      "source_mod": "Winter2198",
+      "universe": "Súng lục",
+      "image": "custom_images/p2_t41_walther_q5.jpg",
       "bullets": [
         "Tuyệt phẩm súng lục thi đấu thể thao thực dụng (IPSC) của hãng Carl Walther (Đức), cỡ 9×19mm (băng 15–17 viên).",
         "Nâng cấp táo bạo từ dòng Walther PPQ vỏ nhựa bằng việc chuyển toàn bộ thân dưới sang khung thép nguyên khối gia công CNC (SF = Steel Frame) nặng đầm tay (~1,18 kg), giúp triệt tiêu lực hất nòng gần như tuyệt đối.",
@@ -2037,15 +2075,15 @@
     {
       "type": "weapon_card",
       "chapter": "w5",
-      "bg": "armory_workbench",
+      "bg": "armory_ordnance",
       "bg_zoom": 1.06,
-      "weapon_key": "ep41_weapon_05",
+      "weapon_key": "ep41_bryson_800_mossberg_590_ti_u_chu",
       "index": 5,
       "name": "Bryson 800 — Mossberg 590 Tiêu Chuẩn",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep41/ep41_weapon_05.webp",
+      "subtitle": "Alphaccca",
+      "source_mod": "Alphaccca",
+      "universe": "GFL1",
+      "image": "custom_images/p2_t41_bryson800.jpg",
       "bullets": [
         "Tái hiện nguyên mẫu huyền thoại Mossberg 590 (O.F.",
         "Mossberg & Sons, Mỹ) — phiên bản nâng cấp đạt chuẩn quân sự Mỹ từ dòng M500 với ống đạn tháo vệ sinh dễ dàng, khung hợp kim nhôm bền bỉ, chốt an toàn sống lưng thuận hai tay và sử dụng ống tiếp đạn truyền thống dưới nòng (tube-fed) chứa 6–8 viên 12-Gauge.",
@@ -2079,15 +2117,15 @@
     {
       "type": "weapon_card",
       "chapter": "w6",
-      "bg": "armory_workbench",
+      "bg": "armory_ordnance",
       "bg_zoom": 1.02,
-      "weapon_key": "ep41_weapon_06",
+      "weapon_key": "ep41_bryson_890_mossberg_590m_n_p_b_n",
       "index": 6,
       "name": "Bryson 890 — Mossberg 590M Nạp Băng Rời",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep41/ep41_weapon_06.webp",
+      "subtitle": "Alphaccca",
+      "source_mod": "Alphaccca",
+      "universe": "GFL1",
+      "image": "custom_images/p2_t41_bryson890.jpg",
       "bullets": [
         "Dựng từ nguyên mẫu Mossberg 590M (ra mắt năm 2018) — biến thể cải tiến táo bạo bỏ ống đạn dưới nòng truyền thống để chuyển sang hộp tiếp đạn rời dung lượng lớn (5, 8 hoặc 12 viên 12-Gauge), giúp thay đạn chớp nhoáng.",
         "Điểm lai tạp thú vị của khẩu súng thu hồi lần này là phần ổ tiếp đạn (magwell) và dáng băng đạn hộp đã được tùy biến trông rất giống dòng shotgun Vepr-12 của Nga.",
@@ -2132,30 +2170,35 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "right",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "thở hắt ra khi kéo nốt kiện sắt gia cường cuối cùng lên bàn, lau trán nhắc lớn",
       "text": "Thùng cuối cùng này nặng bằng cả hai thùng kia cộng lại luôn đó!! Ai đang cầm đồ chơi nào thì đặt xuống giùm em, đừng để rớt vào chân em nha!"
     },
     {
       "type": "narration",
       "chapter": "w6",
-      "bg": "armory_workbench",
-      "text": "QUÁI VẬT HỎA LỰC HẠNG NẶNG — 6 NÒNG XOAY & Ổ PHÓNG LỰU 6 PHÁT"
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 3 // QUÁI VẬT HỎA LỰC HẠNG NẶNG",
+      "title": "QUÁI VẬT HỎA LỰC HẠNG NẶNG — 6 NÒNG XOAY & Ổ PHÓNG LỰU 6 PHÁT",
+      "text": "",
+      "clear_stage": true,
+      "bgm_cmd": "switch:vn_tension"
     },
     {
       "type": "weapon_card",
       "chapter": "w7",
-      "bg": "armory_workbench",
+      "bg": "armory_ordnance",
       "bg_zoom": 1.04,
-      "weapon_key": "ep41_weapon_07",
+      "weapon_key": "ep41_mw_minigun_m134d_hi_n_i",
       "index": 7,
       "name": "MW Minigun — M134D Hiện Đại",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep41/ep41_weapon_07.webp",
+      "subtitle": "Alphaccca",
+      "source_mod": "Alphaccca",
+      "universe": "Súng máy & Hạng nặng",
+      "image": "custom_images/p2_t41_mw_minigun.jpg",
       "bullets": [
         "Phiên bản hiện đại hóa chiến thuật của huyền thoại M134D Minigun (Dillon Aero, Mỹ): 6 nòng xoay chạy mô-tơ điện 24V, bắn cỡ đạn 7.62×51mm NATO uy lực vượt xa loại đạn 5mm yếu xìu của đám Minigun tiền chiến năm 2077 ngoài đất hoang.",
         "Tốc độ bắn từ 2.000 đến 4.000+ phát/phút, độ bền nòng nâng cấp lên hàng trăm nghìn viên và được gắn tay cầm khung cưa xích (chainsaw grip) để vác tay càn quét.",
@@ -2200,15 +2243,15 @@
     {
       "type": "weapon_card",
       "chapter": "w8",
-      "bg": "armory_workbench",
+      "bg": "armory_ordnance",
       "bg_zoom": 1.06,
-      "weapon_key": "ep41_weapon_08",
+      "weapon_key": "ep41_m32_mgl_milkor_m32a1_ph_ng_l_u_x",
       "index": 8,
       "name": "M32 MGL — Milkor M32A1 Phóng Lựu Ổ Xoay 6 Viên",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep41/ep41_weapon_08.webp",
+      "subtitle": "Alphaccca",
+      "source_mod": "Alphaccca",
+      "universe": "Súng máy & Hạng nặng",
+      "image": "custom_images/p2_t41_m32_mgl.jpg",
       "bullets": [
         "Khẩu súng phóng lựu bán tự động ổ xoay 6 viên cỡ 40×46mm danh tiếng do hãng Milkor (Nam Phi) thiết kế (biên chế Thủy quân Lục chiến Mỹ dưới mã M32A1).",
         "Hoạt động như một khẩu súng lục ổ xoay khổng lồ dùng lò xo dây cót tự xoay buồng đạn sau mỗi phát bóp cò — cho phép xạ thủ xả sạch cả 6 quả lựu 40mm chỉ trong vòng 3 giây, nhanh và ổn định hơn hẳn khẩu bẻ nòng phát một M79 Thumper lẫn khẩu bơm 4 phát China Lake trước đây.",
@@ -2225,7 +2268,7 @@
       "speaker": "ntw_20",
       "expr": "neutral",
       "slot": "right",
-      "motion": "recoil",
+      "motion": "nod",
       "action": "khẽ mỉm cười hiếm hoi khi nhận ra con dấu đồng hương Nam Phi trên thân ổ xoay",
       "text": "Milkor của quê hương tôi. Ổ xoay sáu quả lựu 40mm lên dây cót — hỏa lực yểm trợ tầm trung cực kỳ tin cậy.",
       "sfx": "revolver_spin"
@@ -2267,11 +2310,68 @@
       "type": "dialogue",
       "chapter": "w8",
       "speaker": "mayling",
-      "expr": "angry",
+      "expr": "neutral",
       "slot": "right",
       "motion": "nod",
       "action": "vung cây chổi chắn ngang cửa khoang, gào lên đồng thanh",
       "text": "Tuyệt đối không ạ!! Sáu quả lựu 40mm mà lỡ nổ hụt hay xì khí gây tê trong xưởng là cả tàu Elmo ngủ đông hết cả tuần mất!!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "cheyanne",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "ôm chú gấu bông cá mập cùng bao đàn guitar vào lòng, má đỏ ửng cúi đầu thật thấp đầy ấm áp",
+      "text": "Em… em cảm ơn Chỉ huy và mọi người đã đón em lên tàu ạ. Ở đồi thông yên tĩnh thật, nhưng về lại tàu Elmo nghe mọi người nói cười thế này ấm áp hơn nhiều — từ hôm nay em xin phép dọn phòng ở đây luôn ạ.",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.0,
+      "bgm_cmd": "switch:gfl1_dorm",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "m590",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "nâng khẩu Mossberg 590 mới về gọn gàng trong tay, đứng nghiêm giơ tay chào tin cậy",
+      "text": "Chào mừng gia nhập, Cheyanne. Phòng nghỉ của em đã dọn xong từ sáng, lát nữa tôi phụ em sắp xếp tủ bảo quản đạn .408. Báo cáo hoàn tất!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "peritya",
+      "expr": "serious",
+      "slot": "left",
+      "motion": "nod",
+      "action": "lại đổ ụp người nằm dài ra trên thùng đạn, ngáp một cái lười biếng",
+      "text": "Ừm… em cứ yên tâm nghỉ ngơi ở đây nhé cô bé bắn tỉa. Còn khẩu Pulemyot kia lát nữa tôi đổi về dây liền 25 viên cho đỡ phiền — đừng để Mayling ôm dây mắt xích thép lại gần tôi là được…",
+      "sfx": "shell_drop"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "mayling",
+      "expr": "exhausted",
+      "slot": "right",
+      "motion": "nod",
+      "action": "ôm chặt cây chổi quét sàn, nước mắt chảy ròng ròng",
+      "text": "Hu hu… cái mắt xích thép tự rã đó, em nhìn thôi cũng đã thấy ám ảnh rồi!! Cứ tưởng khui hàng xong là đỡ khổ, ai ngờ lại mọc thêm một sợi dây đạn nữa — chị Peritya nhớ đổi sớm giùm em nha!!",
+      "sfx": "shell_drop"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "sharkry",
+      "expr": "smug",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "vui vẻ khoác ngay tay Cheyanne, nháy mắt tinh nghịch liếc sang Chỉ huy trong khi Florence đứng sau che miệng cười khúc khích",
+      "text": "Thôi bỏ mấy sợi dây đạn đó lại đi~♥ Cheyanne ơi, tối nay qua quán Zucchero mở tiệc chào mừng với chị nhé! Chị bao em ăn bánh — à đương nhiên là Chỉ huy thanh toán hóa đơn — ăn xong rồi lấy cây đàn guitar ra đệm cho chị hát luôn~♥",
+      "bg": "zucchero_cafe"
     }
   ],
   "summary_table": {
@@ -2288,7 +2388,7 @@
       {
         "stt": "1",
         "weapon": "BAS-B (SIG XM7 Spear)",
-        "image": "assets/vn_weapons/ep41/ep41_weapon_01.webp",
+        "image": "custom_images/p2_t41_basb_xm7.png",
         "mod": "SIG Sauer (Mỹ)",
         "feature": "6.8×51mm (.277 Fury, 80k psi; tinh chỉnh ốp tay & ray)",
         "personnel": "Chưa có (phả hệ SIG MCX)",
@@ -2298,7 +2398,7 @@
       {
         "stt": "2",
         "weapon": "KATT-AMR (Steyr HS .50 M1)",
-        "image": "assets/vn_weapons/ep41/ep41_weapon_02.webp",
+        "image": "custom_images/p2_t41_katt_amr.jpg",
         "mod": "Steyr Arms (Áo)",
         "feature": ".50 BMG (Bolt-action, băng rời 5v cắm ngang trái)",
         "personnel": "Chưa có (hãng Steyr — AUG)",
@@ -2308,7 +2408,7 @@
       {
         "stt": "3",
         "weapon": "Pulemyot 762 (PKP Pecheneg)",
-        "image": "assets/vn_weapons/ep41/ep41_weapon_03.webp",
+        "image": "custom_images/p2_t41_pulemyot_pkp.jpg",
         "mod": "Khí tài Nga (bản lai tạp)",
         "feature": "7.62×54mmR (Báng gỗ PKM, ray, dây xích thép tự rã)",
         "personnel": "Peritya (PKP-SP); PKP gốc",
@@ -2318,7 +2418,7 @@
       {
         "stt": "4",
         "weapon": "Walther Q5 Match SF",
-        "image": "assets/vn_weapons/ep41/ep41_weapon_04.webp",
+        "image": "custom_images/p2_t41_walther_q5.jpg",
         "mod": "Carl Walther (Đức)",
         "feature": "9×19mm (15–17v, khung thép CNC, cò xanh QDT)",
         "personnel": "Chưa có (nhà Walther — Makiatto / PPK / P38)",
@@ -2328,7 +2428,7 @@
       {
         "stt": "5",
         "weapon": "Bryson 800 (Mossberg 590)",
-        "image": "assets/vn_weapons/ep41/ep41_weapon_05.webp",
+        "image": "custom_images/p2_t41_bryson800.jpg",
         "mod": "O.F. Mossberg & Sons (Mỹ)",
         "feature": "12-Gauge (Ống đạn dưới nòng 6–8v chuẩn quân sự)",
         "personnel": "M590",
@@ -2338,7 +2438,7 @@
       {
         "stt": "6",
         "weapon": "Bryson 890 (Mossberg 590M)",
-        "image": "assets/vn_weapons/ep41/ep41_weapon_06.webp",
+        "image": "custom_images/p2_t41_bryson890.jpg",
         "mod": "O.F. Mossberg & Sons (Mỹ)",
         "feature": "12-Gauge (Băng rời 5/8/12v, ổ cắm dáng Vepr-12)",
         "personnel": "M590 (gợi ổ băng Vepley)",
@@ -2348,7 +2448,7 @@
       {
         "stt": "7",
         "weapon": "MW Minigun (M134D)",
-        "image": "assets/vn_weapons/ep41/ep41_weapon_07.webp",
+        "image": "custom_images/p2_t41_mw_minigun.jpg",
         "mod": "Dillon Aero (Mỹ)",
         "feature": "7.62×51mm NATO (6 nòng điện 24V, 2000–4000+ RPM)",
         "personnel": "Không có",
@@ -2358,7 +2458,7 @@
       {
         "stt": "8",
         "weapon": "M32 MGL (Milkor M32A1)",
-        "image": "assets/vn_weapons/ep41/ep41_weapon_08.webp",
+        "image": "custom_images/p2_t41_m32_mgl.jpg",
         "mod": "Milkor (Nam Phi)",
         "feature": "40×46mm (Ổ xoay dây cót 6 quả, xả 6 phát/3 giây)",
         "personnel": "Chưa có (đồng hương NTW-20)",

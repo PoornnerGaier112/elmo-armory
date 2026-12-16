@@ -4,7 +4,7 @@
   "series": "Elmo Gun Fact",
   "short_tag": "TẬP 40 // CHUYÊN ĐỀ \"CƠ KHÍ DỊ BIỆT & DÀN",
   "title": "Mùa 5 — Tập 40: Chuyên Đề \"Cơ Khí Dị Biệt & Dàn Tân Binh Tinh Anh\"",
-  "subtitle": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Director's Cut (6 mẫu vũ khí tuyển chọn, chờ cấp mã #ID)",
+  "subtitle": "",
   "prev_ep": {
     "key": "ep39",
     "label": "Tập 39"
@@ -30,9 +30,34 @@
       "position": "50% 50%"
     },
     "elmo_deck_outside": {
-      "label": "Boong Sau / Bãi Tập Tàu Elmo",
+      "label": "Boong Sau Tàu Elmo",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
+    },
+    "zucchero_cafe": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
+    "sanctuary_hills": {
+      "label": "Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/sanctuary_hills.webp",
+      "position": "50% 46%"
+    },
+    "vault111_outside": {
+      "label": "Sườn Đồi Vault 111",
+      "path": "assets/bg/vn/vault111_outside.webp",
+      "position": "50% 48%"
+    },
+    "firing_range": {
+      "label": "Bãi Bắn Ngoài Trời — Mạn Elmo",
+      "path": "assets/bg/vn/firing_range.webp",
+      "position": "50% 45%"
+    },
+    "elmo_lab": {
+      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "path": "assets/bg/vn/elmo_lab.webp",
+      "position": "50% 50%"
     }
   },
   "sfx": {
@@ -711,6 +736,11 @@
       "id": "w6",
       "label": "06 · DSR",
       "step_index": 47
+    },
+    {
+      "id": "outro",
+      "label": "Kết màn & Bảng Tổng Hợp 40",
+      "step_index": 56
     }
   ],
   "steps": [
@@ -722,16 +752,16 @@
       "bgm_cmd": "switch:zucchero",
       "tag": "ELMO GUN FACT · TẬP 40",
       "title": "Mùa 5 — Tập 40: Chuyên Đề \"Cơ Khí Dị Biệt & Dàn Tân Binh Tinh Anh\"",
-      "text": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Director's Cut (6 mẫu vũ khí tuyển chọn, chờ cấp mã #ID)",
+      "text": "",
       "clear_stage": true
     },
     {
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "sad",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "đạp nắp thùng gỗ bật tung, giơ cao một khẩu súng thân polymer bo tròn bóng mịn như đồ chơi viễn tưởng",
       "text": "Rồi rồi rồi, quay lại với súng ống rồi đây ạ!! Sáu khẩu cơ khí độc lạ mới tinh chưa từng về kho, và điều đặc biệt nhất: cả sáu trên sáu khẩu đều có T-Doll chính chủ hẳn hoi — hôm nay không có súng mồ côi nha! Dù tiếc là chưa chị nào có mặt trên tàu Elmo cả!"
     },
@@ -739,7 +769,7 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "leva",
-      "expr": "angry",
+      "expr": "smug",
       "slot": "right",
       "motion": "nod",
       "action": "tựa lưng vào thùng hàng, xoay đồng Nắp chai Caps giữa các ngón tay cơ khí",
@@ -772,7 +802,7 @@
       "bg_zoom": 1.0,
       "tag": "CỤM 1 // TAM ĐẠI TƯƠNG LAI & KIẾN TRÚC ĐỘT ",
       "title": "CỤM 1: TAM ĐẠI TƯƠNG LAI & KIẾN TRÚC ĐỘT PHÁ",
-      "text": "Kiểm kê khí tài tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true
     },
     {
@@ -780,13 +810,13 @@
       "chapter": "w1",
       "bg": "armory_workbench",
       "bg_zoom": 1.04,
-      "weapon_key": "ep40_weapon_01",
+      "weapon_key": "ep40_hk_xm8_assault_rifle",
       "index": 1,
       "name": "HK XM8 — Assault Rifle (Nexus #60638)",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep40/ep40_weapon_01.webp",
+      "subtitle": "MarcoTheGrey",
+      "source_mod": "MarcoTheGrey",
+      "universe": "GFL1",
+      "image": "custom_images/p2_t40_hk_xm8.jpg",
       "bullets": [
         "Huyền thoại \"Cá mập không gian\" (Space Fish) của chương trình hợp tác Mỹ–Đức (ATK và Heckler & Koch, đầu thập niên 2000) nhằm thay thế M16/M4.",
         "Bên trong giữ gần như nguyên vẹn hệ pít-tông hành trình ngắn và khóa nòng xoay siêu bền của HK G36, nhưng bọc ngoài bằng vỏ polymer liền mạch kiểu tương lai, loại bỏ ray Picatinny để dùng hệ lỗ gá độc quyền PCAP và cho phép thay nòng biến hình nhanh giữa Carbine, Compact, Sharpshooter lẫn bản trung liên.",
@@ -842,9 +872,9 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "nhăn mặt, loay hoay thử gắn thanh phụ kiện vào hàng lỗ bầu dục dọc thân súng",
       "text": "Mấy chị cãi xong chưa? Em thử gắn ray Picatinny vào hệ lỗ gá PCAP lạc quẻ này mà nó không khớp nổi! Cả kho phụ kiện ray của tàu Elmo thành đống sắt vụn trước mặt nó hết rồi!"
     },
@@ -862,7 +892,7 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "angry",
       "slot": "left",
       "motion": "nod",
       "action": "đập tay lên nắp thùng",
@@ -873,13 +903,13 @@
       "chapter": "w2",
       "bg": "armory_workbench",
       "bg_zoom": 1.06,
-      "weapon_key": "ep40_weapon_02",
+      "weapon_key": "ep40_hs_produkt_vhs_2_rifle",
       "index": 2,
       "name": "HS Produkt VHS-2 Rifle (Nexus #48889)",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep40/ep40_weapon_02.webp",
+      "subtitle": "Subleader100",
+      "source_mod": "Subleader100",
+      "universe": "GFL1",
+      "image": "custom_images/p2_t40_vhs2.png",
       "bullets": [
         "Tuyệt tác Bullpup 5.56×45mm NATO của hãng HS Produkt (Croatia), ra mắt năm 2013 để khắc phục sạch nhược điểm đời đầu VHS-1.",
         "Ngoại hình hầm hố như con lai giữa FAMAS và G36, tay kéo khóa nòng đặt chính giữa đỉnh thân thuận cả hai tay, cửa hất vỏ đạn đảo nhanh trái/phải, đổi hốc băng sang chuẩn STANAG hoặc G36.",
@@ -945,13 +975,13 @@
       "chapter": "w3",
       "bg": "armory_workbench",
       "bg_zoom": 1.02,
-      "weapon_key": "ep40_weapon_03",
+      "weapon_key": "ep40_sig_mcx_assault_rifle",
       "index": 3,
       "name": "SIG MCX — Assault Rifle (Nexus #52697)",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep40/ep40_weapon_03.webp",
+      "subtitle": "Subleader100",
+      "source_mod": "Subleader100",
+      "universe": "GFL1",
+      "image": "custom_images/p2_t40_sig_mcx.jpg",
       "bullets": [
         "Sát thủ chiến thuật thế hệ mới của SIG Sauer (ra mắt năm 2015 — chính là nền tảng khai sinh dòng MCX SPEAR / XM7 trúng thầu Quân đội Mỹ).",
         "Giữ nguyên hệ nút điều khiển quen thuộc như AR-15, nhưng ruột máy nâng cấp lên pít-tông hành trình ngắn kèm cặp lò xo hồi vị kép nằm gọn phía trên bệ khóa nòng — xóa sổ hoàn toàn ống lò xo trong báng (buffer tube) của AR-15 (tiến hóa vượt trội so với nguyên mẫu LR-300 đã lên sổ trước đây).",
@@ -1027,7 +1057,7 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "leva",
-      "expr": "angry",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
       "action": "chìa tay ra trước mặt Chỉ huy",
@@ -1037,9 +1067,9 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "right",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "đẩy thùng gỗ thứ hai ra giữa sàn, nắp vừa bật đã thấy viền kim loại tròn dẹt to chảng lấp ló",
       "text": "Đủ rồi mấy chị ơi, thùng tiếp theo nặng khiếp! Chị Mosin, chị Papasha lại đây xem có phải đồ nhà mấy chị không nè!"
     },
@@ -1060,7 +1090,7 @@
       "bg_zoom": 1.0,
       "tag": "CỤM 2 // ĐĨA HÁT XÔ VIẾT & NÒNG XOAY NƯỚC Ý",
       "title": "CỤM 2: ĐĨA HÁT XÔ VIẾT & NÒNG XOAY NƯỚC Ý",
-      "text": "Kiểm kê khí tài tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true
     },
     {
@@ -1068,13 +1098,13 @@
       "chapter": "w4",
       "bg": "armory_ordnance",
       "bg_zoom": 1.04,
-      "weapon_key": "ep40_weapon_04",
+      "weapon_key": "ep40_wwii_soviet_dp_28_lmg",
       "index": 4,
       "name": "WWII — Soviet DP-28 LMG (Nexus #83370)",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep40/ep40_weapon_04.webp",
+      "subtitle": "POVcombat",
+      "source_mod": "POVcombat",
+      "universe": "GFL1",
+      "image": "custom_images/p2_t40_dp28.jpg",
       "bullets": [
         "Khẩu trung liên bộ binh kinh điển Degtyaryov DP-27 / DP-28 của Liên Xô (1928), nổi danh toàn cầu với biệt danh \"Đĩa Hát\" (Record Player) nhờ chiếc băng đạn đĩa dẹt 47 viên nằm úp ngang quay tròn ngay trên đỉnh thân súng.",
         "Bắn đạn trường có vành uy lực 7.62×54mmR (dùng chung kho đạn với Mosin-Nagant, SVD và SVU), cấu trúc khóa nòng cánh gạt đối xứng siêu đơn giản chịu bùn tuyết cực lì.",
@@ -1142,7 +1172,7 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "scared",
       "slot": "right",
       "motion": "nod",
       "action": "trợn mắt kêu oai oái",
@@ -1153,13 +1183,13 @@
       "chapter": "w5",
       "bg": "armory_ordnance",
       "bg_zoom": 1.06,
-      "weapon_key": "ep40_weapon_05",
+      "weapon_key": "ep40_beretta_px4_storm",
       "index": 5,
       "name": "Beretta PX4 Storm (Nexus #27681)",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep40/ep40_weapon_05.webp",
+      "subtitle": "GaigeStorm",
+      "source_mod": "GaigeStorm",
+      "universe": "GFL1",
+      "image": "custom_images/p2_t40_px4.jpg",
       "bullets": [
         "Súng lục bán tự động hiện đại của hãng Beretta (Ý, ra mắt 2004), khung polymer bo cong mượt mà như súng khoa học viễn tưởng, cỡ đạn 9×19mm (17 viên, kèm bản .40 S&W và .45 ACP).",
         "Điểm độc lạ khiến dân chơi súng mê tít nằm ở cơ chế nòng xoay khóa nòng (Rotating Barrel) kế thừa từ dòng Beretta 8000 Cougar: thay vì đuôi nòng hạ nghiêng xuống kiểu Browning, cả ống nòng tự xoay quanh trục để mở khóa, triệt tiêu đáng kể lực hất đầu nòng giúp bắn liên tiếp cực êm và đầm tay.",
@@ -1193,7 +1223,7 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "welrod",
-      "expr": "sad",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
       "action": "nhấp ngụm trà, không ngẩng đầu",
@@ -1233,11 +1263,12 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "cầm xà beng nín thở gạt chốt khóa nặng trịch",
-      "text": "Em mở đây! Chị NTW-20 với chị Makiatto đứng sát lại nhé — còn Chỉ huy thì… chuẩn bị tinh thần đi ạ!"
+      "text": "Em mở đây! Chị NTW-20 với chị Makiatto đứng sát lại nhé — còn Chỉ huy thì… chuẩn bị tinh thần đi ạ!",
+      "sfx": "crate_latch_open"
     },
     {
       "type": "narration",
@@ -1246,7 +1277,7 @@
       "bg_zoom": 1.0,
       "tag": "CỤM 3 // TRÙM CUỐI BẮN TỈA .50 BMG",
       "title": "CỤM 3: TRÙM CUỐI BẮN TỈA .50 BMG — BĂNG ĐẠN KÉP KỲ DỊ & CHỊ ĐẠI LORELEY",
-      "text": "Kiểm kê khí tài tại Khoang Xưởng Tàu Elmo.",
+      "text": "",
       "clear_stage": true
     },
     {
@@ -1254,13 +1285,13 @@
       "chapter": "w6",
       "bg": "armory_ordnance",
       "bg_zoom": 1.02,
-      "weapon_key": "ep40_weapon_06",
+      "weapon_key": "ep40_dsr_50_high_power_sniper_rifle",
       "index": 6,
       "name": "DSR-50 — High Power Sniper Rifle (Nexus #37872)",
-      "subtitle": "Elmo Armory",
-      "source_mod": "Elmo Armory",
-      "universe": "Fallout / Elmo",
-      "image": "assets/vn_weapons/ep40/ep40_weapon_06.webp",
+      "subtitle": "Geffx",
+      "source_mod": "Geffx",
+      "universe": "GFL2",
+      "image": "custom_images/p2_t40_dsr50.jpg",
       "bullets": [
         "Quái vật bắn tỉa công phá Bullpup cỡ .50 BMG của hãng DSR-Precision (Đức) (phóng đại gia cường từ dòng DSR-1), lên đạn tay kiểu Bolt-action, nòng thả nổi tự do và gắn sẵn chụp bù giật thủy lực khổng lồ hãm bớt cơn địa chấn của viên đạn .50.",
         "Điểm thiết kế \"hack não\" nổi tiếng nhất thế giới: một hốc kẹp băng đạn dự phòng đặt ngay phía trước vòng cò — người ngoài nhìn lướt cứ tưởng súng nạp hai băng cùng lúc, thực chất súng chỉ ăn đạn từ băng phía sau báng, còn hốc trước sinh ra để xạ thủ rút thay băng trong tích tắc mà không phải rời mắt khỏi ống ngắm.",
@@ -1317,9 +1348,9 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "mayling",
-      "expr": "shy",
+      "expr": "happy",
       "slot": "right",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "lật mảnh giấy hồ sơ dán trong nắp thùng, đọc to rành rọt",
       "text": "À, hồ sơ mới cập nhật ghi chủ nhân khẩu này nay mang mật danh là Loreley đó! Chị đại quyến rũ bậc nhất nhà Griffin, nghe nói giọng ngọt lịm tới mức Chỉ huy nghe một lần là đỏ bừng mặt luôn!"
     },
@@ -1352,6 +1383,77 @@
       "chapter": "w6",
       "bg": "armory_ordnance",
       "text": "Chỉ huy: (nuốt khan một ngụm, vội vàng giơ tay lau trán) \"Nhắc lại lần cuối, cô ấy chưa có mặt trên tàu! Chưa tới! Chưa tới đâu Springfield ơi!!\""
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "leva",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "gõ bút lên sổ kiểm kê, xoay đồng Caps giữa các ngón tay cơ khí",
+      "text": "Chốt sổ nhé: sáu khẩu, sáu chủ nhân, và không chủ nhân nào đang có mặt trên tàu. Tức là chưa ai phải trả phí chỗ ở — mà bao giờ Px4 Storm với SIG MCX lên tàu thì cứ chuẩn bị mở sòng bài thu Caps đi là vừa~",
+      "sfx": "book_slam",
+      "screen_shake": true,
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.0,
+      "bgm_cmd": "switch:lunar_phase",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "balthilde",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "vác cờ-lê lên vai cười phóng khoáng",
+      "text": "Chưa lên tàu thì cũng chưa ai tranh ăn hết đồ ngọt trong tủ lạnh. Cứ để vậy cho yên thân đi!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "klukai",
+      "expr": "smug",
+      "slot": "left",
+      "motion": "nod",
+      "action": "khoanh tay liếc sang, giọng kiêu hãnh không nhượng bộ",
+      "text": "Có lên tàu thì cũng phải qua tay tôi kiểm tra năng lực trước. Tiêu chuẩn của tôi cao lắm."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "makiatto",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "không ngẩng đầu khỏi khẩu DSR-50, đáp lạnh băng",
+      "text": "Cao thì cũng vẫn phải thấp hơn tiêu chuẩn của tôi một bậc. Thôi, đóng thùng đi."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "springfield",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "mỉm cười hiền hậu nâng lại tách trà ấm, ánh mắt dịu dàng nhưng đầy ẩn ý nhìn thẳng sang Chỉ huy",
+      "text": "Hôm nay kiểm kê vất vả rồi — Chỉ huy lại đây uống tách trà nóng với chị Springfield cho đỡ… toát mồ hôi lạnh nhé~",
+      "sfx": "glare_chill",
+      "fx": "deadpan",
+      "bgm_cmd": "cut"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "colphne",
+      "expr": "smug",
+      "slot": "right",
+      "motion": "recoil",
+      "action": "vỗ tay cười tít mắt lùi dần ra cửa khoang",
+      "text": "Teehee~ Chúc ông chú Chỉ huy sống sót qua buổi tiệc trà an lành nha~ Em chuồn trước đây~ Zako~♡",
+      "bg": "zucchero_cafe",
+      "bgm_cmd": "resume"
     }
   ],
   "summary_table": {
@@ -1368,7 +1470,7 @@
       {
         "stt": "1",
         "weapon": "HK XM8",
-        "image": "assets/vn_weapons/ep40/ep40_weapon_01.webp",
+        "image": "custom_images/p2_t40_hk_xm8.jpg",
         "mod": "Nexus #60638",
         "feature": "5.56×45mm (Ruột G36, vỏ polymer, lỗ gá PCAP)",
         "personnel": "XM8 (GFL1 — 4★ AR)",
@@ -1378,7 +1480,7 @@
       {
         "stt": "2",
         "weapon": "HS Produkt VHS-2",
-        "image": "assets/vn_weapons/ep40/ep40_weapon_02.webp",
+        "image": "custom_images/p2_t40_vhs2.png",
         "mod": "Nexus #48889",
         "feature": "5.56×45mm NATO (Bullpup, báng rút 5 nấc, đảo vỏ)",
         "personnel": "VHS (GFL1 — 5★ AR)",
@@ -1388,7 +1490,7 @@
       {
         "stt": "3",
         "weapon": "SIG MCX",
-        "image": "assets/vn_weapons/ep40/ep40_weapon_03.webp",
+        "image": "custom_images/p2_t40_sig_mcx.jpg",
         "mod": "Nexus #52697",
         "feature": "5.56mm / .300 BLK / 7.62×39mm (Gập báng, bỏ buffer tube)",
         "personnel": "SIG MCX (GFL1 — 5★ AR #338)",
@@ -1398,7 +1500,7 @@
       {
         "stt": "4",
         "weapon": "Soviet DP-28 LMG",
-        "image": "assets/vn_weapons/ep40/ep40_weapon_04.webp",
+        "image": "custom_images/p2_t40_dp28.jpg",
         "mod": "Nexus #83370",
         "feature": "7.62×54mmR (Trung liên băng đĩa 47v, khóa cánh gạt)",
         "personnel": "DP28 (GFL1 — 2★ MG)",
@@ -1408,7 +1510,7 @@
       {
         "stt": "5",
         "weapon": "Beretta PX4 Storm",
-        "image": "assets/vn_weapons/ep40/ep40_weapon_05.webp",
+        "image": "custom_images/p2_t40_px4.jpg",
         "mod": "Nexus #27681",
         "feature": "9×19mm (17v, cơ chế nòng xoay Rotating Barrel)",
         "personnel": "Px4 Storm (GFL1 — 5★ HG)",
@@ -1418,7 +1520,7 @@
       {
         "stt": "6",
         "weapon": "DSR-50 Sniper Rifle",
-        "image": "assets/vn_weapons/ep40/ep40_weapon_06.webp",
+        "image": "custom_images/p2_t40_dsr50.jpg",
         "mod": "Nexus #37872",
         "feature": ".50 BMG (Bullpup, bù giật thủy lực, 2 hốc băng)",
         "personnel": "DSR-50 ➔ Loreley (GFL2 5★ SSR)",
