@@ -54,25 +54,35 @@
     "sweat_drop": "assets/sfx/vn/sweat_drop.mp3"
   },
   "bgm": {
-    "your_story": {
-      "id": "your_story",
-      "title": "Your Story — Rest Room",
-      "src": "assets/bgm/calm/your_story.mp3"
+    "gfl1_base": {
+      "id": "gfl1_base",
+      "mood": "main_daily",
+      "title": "[Chính] GFL1 — Base / Logistics Ambient",
+      "src": "assets/bgm/story/story_gfl1_base.mp3"
     },
     "miss_courier": {
       "id": "miss_courier",
-      "title": "Advance! Miss Courier!",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Advance! Miss Courier!",
       "src": "assets/bgm/calm/advance_miss_courier.mp3"
     },
-    "frontline": {
-      "id": "frontline",
-      "title": "Frontline Without Girls",
-      "src": "assets/bgm/armory_frontline_without_girls.mp3"
+    "synthesis_catalyst": {
+      "id": "synthesis_catalyst",
+      "mood": "tech_mystery",
+      "title": "[Công Nghệ] Synthesis Catalyst — Neural Cloud",
+      "src": "assets/bgm/arcade/bgm_weapon_quiz.mp3"
     },
-    "moon_bright": {
-      "id": "moon_bright",
-      "title": "Moon is Bright Tonight (Orchestra)",
-      "src": "assets/bgm/armory_moon_bright.mp3"
+    "vn_tension": {
+      "id": "vn_tension",
+      "mood": "tension_climax",
+      "title": "[Cao Trào] Enemies at Hand — Tactical Tension",
+      "src": "assets/bgm/vn/elmo_tension_beat.mp3"
+    },
+    "your_story": {
+      "id": "your_story",
+      "mood": "calm_emotional",
+      "title": "[Êm/Kết] Your Story — Rest Room",
+      "src": "assets/bgm/calm/your_story.mp3"
     }
   },
   "characters": {
@@ -483,7 +493,7 @@
       "chapter": "intro",
       "bg": "armory_main",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:your_story",
+      "bgm_cmd": "switch:gfl1_base",
       "tag": "ELMO MELEE FACT · TẬP M1",
       "title": "Elmo Melee Fact — Tập M1: Thép Kỵ Sĩ, Lưỡi Kiếm Tương Lai & Cưa Máy The Pitt",
       "text": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Ngoại Truyện Binh Khí Lạnh — Director's Cut (6 món cận chiến, chờ cấp mã #ID)",
@@ -625,8 +635,7 @@
       "tdoll_note": "Vũ khí thuần vũ trụ Fallout; đặc biệt phù hợp với lối đánh lực mạnh áp đảo kiểu 🐺 Voymastina (AK-15) (đang có mặt trên tàu Elmo) hoặc nữ kiếm sĩ hạng nặng Ullrid (GFL2 — chưa có mặt trên tàu Elmo).",
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_hidden_valley.webp",
-      "loc_label": "Boong-ke Hidden Valley · BoS",
-      "bgm_cmd": "switch:miss_courier"
+      "loc_label": "Boong-ke Hidden Valley · BoS"
     },
     {
       "type": "dialogue",
@@ -741,7 +750,8 @@
       ],
       "full_lore": "Thanh đại kiếm hai tay huyền thoại của chiến binh Cao nguyên Scotland thế kỷ 15–17 (Claidheamh Mòr — nghĩa là \"Đại Kiếm\"), dài tới ~1,4 mét nhưng thực tế chỉ nặng khoảng 2,2–2,5 kg — nhẹ và linh hoạt hơn hẳn định kiến phim ảnh hay nghĩ trọng kiếm nặng cả chục ký! Đặc trưng nhận diện không lẫn vào đâu được là thanh chắn tay hình chữ V dốc xuống về phía mũi kiếm kèm 4 vòng tròn hoa thị (quatrefoil) ở hai đầu, có công dụng thực chiến giúp khóa và bẻ gãy lưỡi kiếm đối phương.",
       "tdoll_note": "Vũ khí lịch sử Anh–Scotland (không có T-Doll riêng — liên hệ trực tiếp nguồn gốc quân giới Hoàng gia Anh với 💂‍♀️ Lee-Enfield và sức mạnh cơ bắp của 🐺 Voymastina, cả hai đang có mặt trên tàu Elmo).",
-      "clear_stage": true
+      "clear_stage": true,
+      "bgm_cmd": "switch:miss_courier"
     },
     {
       "type": "dialogue",
@@ -915,7 +925,7 @@
       "full_lore": "Dòng dao gập hai cán xoay 180 độ (Balisong / Butterfly Knife) trứ danh bắt nguồn từ vùng Batangas (Philippines), nổi tiếng nhờ độ chắc chắn đáng kinh ngạc khi mở khóa (hai cán thép kẹp chặt sống dao gần như không thể gập ngược đứt tay như dao bấm giá rẻ) và khả năng múa xoay bung lưỡi bằng một tay chớp nhoáng để hù dọa đối thủ hoặc tung đòn bất ngờ ở cự ly siêu gần.",
       "tdoll_note": "Vũ khí cận chiến giấu kín chuẩn đặc vụ (không có T-Doll riêng — hợp tuyệt đối phong cách của 🦊 Leva, 🕵️‍♀️ Welrod và độ nghịch ngợm của 💉 Colphne, cả ba đang có mặt trên tàu Elmo).",
       "clear_stage": true,
-      "bgm_cmd": "switch:frontline"
+      "bgm_cmd": "switch:vn_tension"
     },
     {
       "type": "dialogue",

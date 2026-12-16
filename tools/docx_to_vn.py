@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
+r"""
 Elmo Armory — DOCX to Visual Novel JSON/JS Converter (Zero external dependencies)
 Chuyển đổi tự động kịch bản Elmo Melee Fact (M1-M7) & Gun Fact từ file .docx
 sang assets/story/vn_<ep>.json + assets/story/vn_<ep>.js cho vn_player.html.
@@ -20,43 +20,57 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 # =====================================================================
-# 1. KHO BGM 23 BÀI KHÔNG LỜI (KHỚP 100% assets/story/vn_bgm_pool.js)
+# 1. KHO 18 OST KHÔNG LỜI CHIA 5 NHÓM TÂM TRẠNG (ĐÃ LOẠI 5 BÀI CÓ LỜI)
+#    (5 bài có lời vẫn giữ nguyên file .mp3 trên ổ đĩa cho Elmo Pip-Radio!)
 # =====================================================================
-BGM_CATALOG = {
-    "vn_calm":            {"id": "vn_calm",            "title": "Rest Time — Elmo Crew Deck",             "src": "assets/bgm/vn/elmo_daily_calm.mp3"},
-    "vn_banter":          {"id": "vn_banter",          "title": "Lightleap Pickup — Elmo Lounge",         "src": "assets/bgm/vn/elmo_banter_light.mp3"},
-    "vn_tension":         {"id": "vn_tension",         "title": "Enemies at Hand — Tactical Tension",     "src": "assets/bgm/vn/elmo_tension_beat.mp3"},
-    "refitting":          {"id": "refitting",          "title": "Refitting Room — Elmo Armory",           "src": "assets/bgm/refitting_room.mp3"},
-    "moon_bright":        {"id": "moon_bright",        "title": "Moon is Bright Tonight (Orchestra)",     "src": "assets/bgm/armory_moon_bright.mp3"},
-    "frontline":          {"id": "frontline",          "title": "Frontline Without Girls",                "src": "assets/bgm/armory_frontline_without_girls.mp3"},
-    "prometheus":         {"id": "prometheus",         "title": "Prometheus",                             "src": "assets/bgm/armory_prometheus.mp3"},
-    "clandestine":        {"id": "clandestine",        "title": "Clandestine Memory",                     "src": "assets/bgm/armory_clandestine_memory.mp3"},
-    "sparking_dream":     {"id": "sparking_dream",     "title": "Sparking Dream",                         "src": "assets/bgm/armory_sparking_dream.mp3"},
-    "your_story":         {"id": "your_story",         "title": "Your Story — Rest Room",                 "src": "assets/bgm/calm/your_story.mp3"},
-    "zucchero":           {"id": "zucchero",           "title": "Zucchero Café — Amidst Wings of Gray",   "src": "assets/bgm/calm/zucchero_cafe.mp3"},
-    "lunar_phase":        {"id": "lunar_phase",        "title": "Shifting Lunar Phase — Rest Room",       "src": "assets/bgm/calm/shifting_lunar_phase.mp3"},
-    "whisper":            {"id": "whisper",            "title": "Whisper — Rest Room",                    "src": "assets/bgm/calm/whisper.mp3"},
-    "miss_courier":       {"id": "miss_courier",       "title": "Advance! Miss Courier!",                 "src": "assets/bgm/calm/advance_miss_courier.mp3"},
-    "gfl1_dorm":          {"id": "gfl1_dorm",          "title": "GFL1 — Dormitory / Café Calm",           "src": "assets/bgm/story/story_gfl1_dorm.mp3"},
-    "gfl1_base":          {"id": "gfl1_base",          "title": "GFL1 — Base / Logistics Ambient",        "src": "assets/bgm/story/story_gfl1_base.mp3"},
-    "gfl2_lounge":        {"id": "gfl2_lounge",        "title": "GFL2 — Elmo Lounge / Café Piano",        "src": "assets/bgm/story/story_gfl2_lounge.mp3"},
-    "kalina_shop":        {"id": "kalina_shop",        "title": "Kalina's Shop — GFL1 OST",               "src": "assets/bgm/arcade/bgm_quiz.mp3"},
-    "cafe_springfield":   {"id": "cafe_springfield",   "title": "Café De Springfield — GFL1 OST",         "src": "assets/bgm/arcade/bgm_zucchero.mp3"},
-    "oasis":              {"id": "oasis",              "title": "Oasis — Neural Cloud OST",               "src": "assets/bgm/arcade/bgm_puzzle.mp3"},
-    "science_secrecy":    {"id": "science_secrecy",    "title": "Science & Secrecy — Fallout 4 OST",      "src": "assets/bgm/arcade/bgm_robco.mp3"},
-    "synthesis_catalyst": {"id": "synthesis_catalyst", "title": "Synthesis Catalyst — Neural Cloud OST",  "src": "assets/bgm/arcade/bgm_weapon_quiz.mp3"},
-    "reboot_complete":    {"id": "reboot_complete",    "title": "Reboot Complete — Neural Cloud OST",     "src": "assets/bgm/arcade/bgm_2048.mp3"},
+VOCAL_EXCLUDED_IDS = {"moon_bright", "frontline", "prometheus", "clandestine", "sparking_dream"}
+VOCAL_EXCLUDED_FILES = {
+    "armory_moon_bright.mp3",
+    "armory_frontline_without_girls.mp3",
+    "armory_prometheus.mp3",
+    "armory_clandestine_memory.mp3",
+    "armory_sparking_dream.mp3",
 }
 
-# Mỗi tập M1-M7 dùng bộ 4 bài xoay vòng riêng biệt — không lặp nhàm!
+BGM_CATALOG = {
+    # NHÓM 1: MAIN_DAILY — OST Chính: Sinh hoạt & Kiểm kê khoang Elmo
+    "vn_calm":            {"id": "vn_calm",            "mood": "main_daily",     "title": "[Chính] Rest Time — Elmo Crew Deck",            "src": "assets/bgm/vn/elmo_daily_calm.mp3"},
+    "refitting":          {"id": "refitting",          "mood": "main_daily",     "title": "[Chính] Refitting Room — Elmo Armory",          "src": "assets/bgm/refitting_room.mp3"},
+    "gfl2_lounge":        {"id": "gfl2_lounge",        "mood": "main_daily",     "title": "[Chính] GFL2 — Elmo Lounge / Café Piano",       "src": "assets/bgm/story/story_gfl2_lounge.mp3"},
+    "gfl1_base":          {"id": "gfl1_base",          "mood": "main_daily",     "title": "[Chính] GFL1 — Base / Logistics Ambient",       "src": "assets/bgm/story/story_gfl1_base.mp3"},
+    "oasis":              {"id": "oasis",              "mood": "main_daily",     "title": "[Chính] Oasis — Neural Cloud OST",              "src": "assets/bgm/arcade/bgm_puzzle.mp3"},
+
+    # NHÓM 2: BANTER_COMEDY — OST Vui tươi: Tung hứng, Cà khịa & Tấu hài
+    "vn_banter":          {"id": "vn_banter",          "mood": "banter_comedy",  "title": "[Vui/Hài] Lightleap Pickup — Elmo Lounge",      "src": "assets/bgm/vn/elmo_banter_light.mp3"},
+    "miss_courier":       {"id": "miss_courier",       "mood": "banter_comedy",  "title": "[Vui/Hài] Advance! Miss Courier!",              "src": "assets/bgm/calm/advance_miss_courier.mp3"},
+    "kalina_shop":        {"id": "kalina_shop",        "mood": "banter_comedy",  "title": "[Vui/Hài] Kalina's Shop — GFL1 OST",            "src": "assets/bgm/arcade/bgm_quiz.mp3"},
+    "cafe_springfield":   {"id": "cafe_springfield",   "mood": "banter_comedy",  "title": "[Vui/Hài] Café De Springfield — GFL1 OST",      "src": "assets/bgm/arcade/bgm_zucchero.mp3"},
+
+    # NHÓM 3: CALM_EMOTIONAL — OST Sâu lắng: Hoài niệm, Tâm sự & Kết màn êm
+    "your_story":         {"id": "your_story",         "mood": "calm_emotional", "title": "[Êm/Kết] Your Story — Rest Room",               "src": "assets/bgm/calm/your_story.mp3"},
+    "zucchero":           {"id": "zucchero",           "mood": "calm_emotional", "title": "[Êm/Kết] Zucchero Café — Amidst Wings of Gray", "src": "assets/bgm/calm/zucchero_cafe.mp3"},
+    "lunar_phase":        {"id": "lunar_phase",        "mood": "calm_emotional", "title": "[Êm/Kết] Shifting Lunar Phase — Rest Room",     "src": "assets/bgm/calm/shifting_lunar_phase.mp3"},
+    "whisper":            {"id": "whisper",            "mood": "calm_emotional", "title": "[Êm/Kết] Whisper — Rest Room",                  "src": "assets/bgm/calm/whisper.mp3"},
+    "gfl1_dorm":          {"id": "gfl1_dorm",          "mood": "calm_emotional", "title": "[Êm/Kết] GFL1 — Dormitory / Café Calm",         "src": "assets/bgm/story/story_gfl1_dorm.mp3"},
+
+    # NHÓM 4: TECH_MYSTERY — OST Công nghệ / Khoa học / Dị bản Tiền chiến
+    "science_secrecy":    {"id": "science_secrecy",    "mood": "tech_mystery",   "title": "[Công Nghệ] Science & Secrecy — Fallout 4 OST", "src": "assets/bgm/arcade/bgm_robco.mp3"},
+    "synthesis_catalyst": {"id": "synthesis_catalyst", "mood": "tech_mystery",   "title": "[Công Nghệ] Synthesis Catalyst — Neural Cloud", "src": "assets/bgm/arcade/bgm_weapon_quiz.mp3"},
+
+    # NHÓM 5: TENSION_CLIMAX — OST Cao trào / Nguy hiểm / Chạm trán
+    "vn_tension":         {"id": "vn_tension",         "mood": "tension_climax", "title": "[Cao Trào] Enemies at Hand — Tactical Tension", "src": "assets/bgm/vn/elmo_tension_beat.mp3"},
+    "reboot_complete":    {"id": "reboot_complete",    "mood": "tension_climax", "title": "[Cao Trào] Reboot Complete — Neural Cloud OST", "src": "assets/bgm/arcade/bgm_2048.mp3"},
+}
+
+# Mỗi tập chỉ dùng 1 bài CHÍNH xuyên suốt + tối đa 1-2 lần đổi mood ĐÚNG NGỮ CẢNH (chống mất vibe!)
 EPISODE_BGM_PALETTES = {
-    "m1": {"calm": "your_story",      "banter": "miss_courier",       "tension": "frontline",       "outro": "moon_bright"},
-    "m2": {"calm": "gfl1_base",       "banter": "gfl1_dorm",          "tension": "science_secrecy", "outro": "whisper"},
-    "m3": {"calm": "vn_calm",         "banter": "vn_banter",          "tension": "vn_tension",      "outro": "oasis"},
-    "m4": {"calm": "lunar_phase",     "banter": "zucchero",           "tension": "clandestine",     "outro": "prometheus"},
-    "m5": {"calm": "refitting",       "banter": "cafe_springfield",   "tension": "sparking_dream",  "outro": "refitting"},
-    "m6": {"calm": "science_secrecy", "banter": "synthesis_catalyst", "tension": "reboot_complete", "outro": "oasis"},
-    "m7": {"calm": "gfl2_lounge",     "banter": "kalina_shop",        "tension": "frontline",       "outro": "moon_bright"},
+    "m1": {"main": "gfl1_base",       "banter": "miss_courier",     "tech": "synthesis_catalyst", "tension": "vn_tension",      "outro": "your_story"},
+    "m2": {"main": "vn_calm",         "banter": "kalina_shop",      "tech": "science_secrecy",    "tension": "reboot_complete", "outro": "gfl1_dorm"},
+    "m3": {"main": "oasis",           "banter": "vn_banter",        "tech": "synthesis_catalyst", "tension": "reboot_complete", "outro": "cafe_springfield"},
+    "m4": {"main": "gfl2_lounge",     "banter": "zucchero",         "tech": "synthesis_catalyst", "tension": "vn_tension",      "outro": "lunar_phase"},
+    "m5": {"main": "refitting",       "banter": "vn_banter",        "tech": "science_secrecy",    "tension": "vn_tension",      "outro": "refitting"},
+    "m6": {"main": "science_secrecy", "banter": "cafe_springfield", "tech": "synthesis_catalyst", "tension": "reboot_complete", "outro": "whisper"},
+    "m7": {"main": "gfl2_lounge",     "banter": "kalina_shop",      "tech": "synthesis_catalyst", "tension": "vn_tension",      "outro": "lunar_phase"},
 }
 
 DEFAULT_BACKGROUNDS = {
@@ -1227,7 +1241,7 @@ def convert_docx_to_story(docx_path, repo_root, char_registry):
 
     ep_key = parse_episode_code(Path(docx_path).name, paragraphs[0]["text"])
     ep_upper = ep_key.upper()
-    palette = EPISODE_BGM_PALETTES.get(ep_key, {"calm": "vn_calm", "banter": "vn_banter", "tension": "vn_tension", "outro": "moon_bright"})
+    palette = EPISODE_BGM_PALETTES.get(ep_key, {"main": "vn_calm", "banter": "vn_banter", "tech": "synthesis_catalyst", "tension": "vn_tension", "outro": "your_story"})
 
     # Chain prev_ep / next_ep
     prev_ep = None
@@ -1255,7 +1269,7 @@ def convert_docx_to_story(docx_path, repo_root, char_registry):
             "chapter": "intro",
             "bg": "armory_main",
             "bg_zoom": 1.0,
-            "bgm_cmd": f"switch:{palette['calm']}",
+            "bgm_cmd": f"switch:{palette['main']}",
             "tag": f"ELMO MELEE FACT · TẬP {ep_upper}",
             "title": title,
             "text": subtitle or f"Nói chuyện lãn lơ · Khoang Khí Tài Tàu Elmo · Tập {ep_upper}",
@@ -1314,11 +1328,15 @@ def convert_docx_to_story(docx_path, repo_root, char_registry):
         if loc_bg:
             step_obj["loc_bg"] = loc_bg
             step_obj["loc_label"] = loc_lbl
-        # Switch BGM mood smoothly across episode arc
-        if w_idx == 2:
-            step_obj["bgm_cmd"] = f"switch:{palette['banter']}"
-        elif w_idx >= 4 and w_idx == max(4, len(WEAPON_MAP.get(ep_key, [])) - 1):
+        # Luật Đổi Nhạc Chống Mất Vibe: giữ ổn định bài chính, chỉ đổi khi thật sự sang cụm Công nghệ / Cao trào / Vui nhộn
+        hay_w = f"{w['name']} {lore}".lower()
+        total_ep_w = len(WEAPON_MAP.get(ep_key, [])) or 6
+        if w_idx >= max(3, total_ep_w - 1) and any(k in hay_w for k in ["crucible", "seiryuu", "beam", "auto-axe", "chainsaw", "ripper", "two-step", "ballistic", "mantis king", "quỷ vương", "nổ"]):
             step_obj["bgm_cmd"] = f"switch:{palette['tension']}"
+        elif w_idx >= 2 and any(k in hay_w for k in ["plasma", "laser", "saturnite", "cyberout", "big mt", "nuka-breaker", "cattle"]):
+            step_obj["bgm_cmd"] = f"switch:{palette['tech']}"
+        elif w_idx == 3 and total_ep_w >= 6:
+            step_obj["bgm_cmd"] = f"switch:{palette['banter']}"
 
         w_step_pos = len(steps)
         steps.append(step_obj)
@@ -1537,11 +1555,11 @@ def convert_docx_to_story(docx_path, repo_root, char_registry):
         for k in sorted(weapon_steps_meta.keys()):
             summary_rows.append(weapon_steps_meta[k])
 
-    # Assemble unique BGM entries referenced in this episode
+    # Assemble unique pure-instrumental BGM entries for this episode
     ep_bgm = {}
-    for role in ("calm", "banter", "tension", "outro"):
-        bid = palette[role]
-        if bid in BGM_CATALOG:
+    for role in ("main", "banter", "tech", "tension", "outro"):
+        bid = palette.get(role)
+        if bid and bid in BGM_CATALOG and bid not in VOCAL_EXCLUDED_IDS:
             ep_bgm[bid] = BGM_CATALOG[bid]
 
     story = {
@@ -1587,6 +1605,40 @@ def recalibrate_existing_story(json_path, char_registry):
     )
     return ep_key, changed
 
+
+def clean_vn_bgm_pool_js(repo_root):
+    """Loại bỏ 5 bài hát có lời khỏi assets/story/vn_bgm_pool.js (giữ nguyên file .mp3 cho Pip-Radio) và sắp xếp 18 OST theo 5 nhóm tâm trạng."""
+    pool_path = repo_root / "assets" / "story" / "vn_bgm_pool.js"
+    clean_pool = {}
+    for k, v in BGM_CATALOG.items():
+        if k in VOCAL_EXCLUDED_IDS:
+            continue
+        clean_pool[k] = {
+            "id": v["id"],
+            "mood": v["mood"],
+            "title": v["title"],
+            "src": v["src"],
+        }
+    aliases = {
+        "calm": "vn_calm",
+        "banter": "vn_banter",
+        "tension": "vn_tension",
+    }
+    if pool_path.exists():
+        bak_path = repo_root / "assets" / "story" / "vn_bgm_pool.js.bak"
+        if not bak_path.exists():
+            bak_path.write_text(pool_path.read_text(encoding="utf-8"), encoding="utf-8")
+    lines = [
+        "// Elmo Visual Novel — 18 Pure-Instrumental OST Pool (5 Mood Categories)",
+        "// 5 vocal tracks remain untouched in assets/bgm/ for Elmo Pip-Radio.",
+        "window.__VN_BGM_POOL__ = " + json.dumps(clean_pool, ensure_ascii=False, indent=2) + ";",
+        "window.__VN_BGM_ALIASES__ = " + json.dumps(aliases, ensure_ascii=False, indent=2) + ";",
+        "",
+    ]
+    pool_path.parent.mkdir(parents=True, exist_ok=True)
+    pool_path.write_text("\n".join(lines), encoding="utf-8")
+    print(f"[BGM POOL] Đã làm sạch {pool_path.relative_to(repo_root)} -> 18 OST không lời chia 5 nhóm (loại 5 bài có lời khỏi VN; giữ nguyên cho Radio).")
+
 def main():
     ap = argparse.ArgumentParser(description="Chuyển đổi kịch bản Elmo Melee Fact (.docx) sang Visual Novel (.json + .js)")
     ap.add_argument("--docx-dir", default="", help="Thư mục chứa các file Elmo_Melee_Fact_Tap_M*.docx")
@@ -1600,6 +1652,7 @@ def main():
     out_dir = repo_root / args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
     char_registry = load_runtime_char_registry(repo_root)
+    clean_vn_bgm_pool_js(repo_root)
 
     if args.recalibrate_only:
         for jp in sorted(out_dir.glob("vn_m*.json")):

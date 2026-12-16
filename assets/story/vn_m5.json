@@ -54,18 +54,21 @@
   "bgm": {
     "refitting": {
       "id": "refitting",
-      "title": "Refitting Room — Elmo Armory",
+      "mood": "main_daily",
+      "title": "[Chính] Refitting Room — Elmo Armory",
       "src": "assets/bgm/refitting_room.mp3"
     },
-    "cafe_springfield": {
-      "id": "cafe_springfield",
-      "title": "Café De Springfield — GFL1 OST",
-      "src": "assets/bgm/arcade/bgm_zucchero.mp3"
+    "vn_banter": {
+      "id": "vn_banter",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Lightleap Pickup — Elmo Lounge",
+      "src": "assets/bgm/vn/elmo_banter_light.mp3"
     },
-    "sparking_dream": {
-      "id": "sparking_dream",
-      "title": "Sparking Dream",
-      "src": "assets/bgm/armory_sparking_dream.mp3"
+    "vn_tension": {
+      "id": "vn_tension",
+      "mood": "tension_climax",
+      "title": "[Cao Trào] Enemies at Hand — Tactical Tension",
+      "src": "assets/bgm/vn/elmo_tension_beat.mp3"
     }
   },
   "characters": {
@@ -573,7 +576,7 @@
       "chapter": "w2",
       "bg": "armory_workbench",
       "bg_zoom": 1.05,
-      "bgm_cmd": "switch:cafe_springfield",
+      "bgm_cmd": "switch:vn_banter",
       "weapon_key": "greased_lightning",
       "index": 2,
       "name": "Greased Lightning — Quyền Giáp Tia Chớp",
@@ -699,7 +702,7 @@
       "bg": "armory_ordnance",
       "bg_zoom": 1.0,
       "sfx": "crate_latch_open",
-      "bgm_cmd": "switch:sparking_dream",
+      "bgm_cmd": "switch:vn_tension",
       "text": "Mayling đẩy hộp quyền giáp khí nén sang một bên rồi kéo lê một thùng đạn thép dài lên giữa bàn. Mùi thuốc súng thoang thoảng lập tức bay ra ngay khi nắp thùng vừa hé.",
       "stage": [
         {

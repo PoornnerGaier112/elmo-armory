@@ -57,25 +57,35 @@
     "sweat_drop": "assets/sfx/vn/sweat_drop.mp3"
   },
   "bgm": {
-    "gfl1_base": {
-      "id": "gfl1_base",
-      "title": "GFL1 — Base / Logistics Ambient",
-      "src": "assets/bgm/story/story_gfl1_base.mp3"
+    "vn_calm": {
+      "id": "vn_calm",
+      "mood": "main_daily",
+      "title": "[Chính] Rest Time — Elmo Crew Deck",
+      "src": "assets/bgm/vn/elmo_daily_calm.mp3"
     },
-    "gfl1_dorm": {
-      "id": "gfl1_dorm",
-      "title": "GFL1 — Dormitory / Café Calm",
-      "src": "assets/bgm/story/story_gfl1_dorm.mp3"
+    "kalina_shop": {
+      "id": "kalina_shop",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Kalina's Shop — GFL1 OST",
+      "src": "assets/bgm/arcade/bgm_quiz.mp3"
     },
     "science_secrecy": {
       "id": "science_secrecy",
-      "title": "Science & Secrecy — Fallout 4 OST",
+      "mood": "tech_mystery",
+      "title": "[Công Nghệ] Science & Secrecy — Fallout 4 OST",
       "src": "assets/bgm/arcade/bgm_robco.mp3"
     },
-    "whisper": {
-      "id": "whisper",
-      "title": "Whisper — Rest Room",
-      "src": "assets/bgm/calm/whisper.mp3"
+    "reboot_complete": {
+      "id": "reboot_complete",
+      "mood": "tension_climax",
+      "title": "[Cao Trào] Reboot Complete — Neural Cloud OST",
+      "src": "assets/bgm/arcade/bgm_2048.mp3"
+    },
+    "gfl1_dorm": {
+      "id": "gfl1_dorm",
+      "mood": "calm_emotional",
+      "title": "[Êm/Kết] GFL1 — Dormitory / Café Calm",
+      "src": "assets/bgm/story/story_gfl1_dorm.mp3"
     }
   },
   "characters": {
@@ -504,7 +514,7 @@
       "chapter": "intro",
       "bg": "armory_main",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:gfl1_base",
+      "bgm_cmd": "switch:vn_calm",
       "tag": "ELMO MELEE FACT · TẬP M2",
       "title": "Elmo Melee Fact — Tập M2: Dao Săn Biên Giới & Xưởng Rèn Đồng Nát Đất Hoang",
       "text": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Ngoại Truyện Binh Khí Lạnh — Director's Cut (7 món cận chiến, chờ cấp mã #ID)",
@@ -645,8 +655,7 @@
       "tdoll_note": "Công cụ phá cửa & cận chiến hạng nặng (không có T-Doll riêng — hợp phong cách thực dụng của 🔥 Vector và 🔧 Balthilde (LS/26), cả hai đang có mặt trên tàu Elmo).",
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_freeside.webp",
-      "loc_label": "Sa Mạc Mojave · Fallout: New Vegas",
-      "bgm_cmd": "switch:gfl1_dorm"
+      "loc_label": "Sa Mạc Mojave · Fallout: New Vegas"
     },
     {
       "type": "dialogue",
@@ -717,7 +726,8 @@
       ],
       "full_lore": "Làm lại dòng rìu một tay gọn nhẹ, từ bản rìu cán gỗ cắm trại cổ điển cho tới bản Tactical Tomahawk đầu thép đen tích hợp rãnh cắt dây và đầu búa/gai nhọn sau gáy. Tốc độ vung cực nhanh, trọng lượng nhẹ dễ gài ngang hông làm vũ khí dự phòng hoặc ném tầm trung kết liễu mục tiêu trong chớp mắt.",
       "tdoll_note": "Gắn liền trực tiếp với sở trường ném rìu chiến thuật của 🪓 Faye (CZ75) (Đội Monsoon — chưa có mặt trên tàu Elmo) và pha kết liễu cự ly gần cực gắt của 🍀 Klukai (HK416) (đang có mặt trên tàu Elmo).",
-      "clear_stage": true
+      "clear_stage": true,
+      "bgm_cmd": "switch:kalina_shop"
     },
     {
       "type": "dialogue",
@@ -931,8 +941,7 @@
       ],
       "full_lore": "Cây cuốc chim hai đầu cổ điển của thợ mỏ (một đầu nhọn hoắt chuyên bổ vỡ đá cứng, một đầu lưỡi dẹt chuyên bẩy đất). Khi mang ra chiến trường đất hoang, toàn bộ xung lực vung hai tay dồn tập trung vào một điểm mũi thép nhọn duy nhất, khiến nó hoạt động y hệt cây búa mỏ quạ (War Pick) thời Trung Cổ — cực kỳ hiệu quả trong việc đục thủng vỏ giáp kim loại và mai cứng của cua Mirelurk!",
       "tdoll_note": "Công cụ lao động hóa thành vũ khí phá giáp (không có T-Doll riêng — được thợ máy 🔧 Balthilde (LS/26) đánh giá cao).",
-      "clear_stage": true,
-      "bgm_cmd": "switch:science_secrecy"
+      "clear_stage": true
     },
     {
       "type": "dialogue",

@@ -56,23 +56,27 @@
   "bgm": {
     "gfl2_lounge": {
       "id": "gfl2_lounge",
-      "title": "GFL2 — Elmo Lounge / Café Piano",
+      "mood": "main_daily",
+      "title": "[Chính] GFL2 — Elmo Lounge / Café Piano",
       "src": "assets/bgm/story/story_gfl2_lounge.mp3"
     },
     "kalina_shop": {
       "id": "kalina_shop",
-      "title": "Kalina's Shop — GFL1 OST",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Kalina's Shop — GFL1 OST",
       "src": "assets/bgm/arcade/bgm_quiz.mp3"
     },
-    "frontline": {
-      "id": "frontline",
-      "title": "Frontline Without Girls",
-      "src": "assets/bgm/armory_frontline_without_girls.mp3"
+    "vn_tension": {
+      "id": "vn_tension",
+      "mood": "tension_climax",
+      "title": "[Cao Trào] Enemies at Hand — Tactical Tension",
+      "src": "assets/bgm/vn/elmo_tension_beat.mp3"
     },
-    "moon_bright": {
-      "id": "moon_bright",
-      "title": "Moon is Bright Tonight (Orchestra Ver.)",
-      "src": "assets/bgm/armory_moon_bright.mp3"
+    "lunar_phase": {
+      "id": "lunar_phase",
+      "mood": "calm_emotional",
+      "title": "[Êm/Kết] Shifting Lunar Phase — Rest Room",
+      "src": "assets/bgm/calm/shifting_lunar_phase.mp3"
     }
   },
   "characters": {
@@ -558,7 +562,6 @@
       "chapter": "w2",
       "bg": "armory_workbench",
       "bg_zoom": 1.05,
-      "bgm_cmd": "switch:kalina_shop",
       "weapon_key": "mojave_bumper_sword",
       "index": 2,
       "name": "Mojave Bumper Sword — Đại Kiếm Cản Xe Hơi",
@@ -616,7 +619,6 @@
       "bg": "armory_ordnance",
       "bg_zoom": 1.0,
       "sfx": "crate_latch_open",
-      "bgm_cmd": "switch:gfl2_lounge",
       "speaker": "mayling",
       "expr": "happy",
       "slot": "left",
@@ -911,7 +913,7 @@
       "chapter": "w7",
       "bg": "armory_ordnance",
       "bg_zoom": 1.06,
-      "bgm_cmd": "switch:frontline",
+      "bgm_cmd": "switch:vn_tension",
       "weapon_key": "seiryuu_beam_katana",
       "index": 7,
       "name": "AE-86 Seiryuu Beam Katana — Thanh Long Chùm Tia Năng Lượng",
@@ -1006,7 +1008,7 @@
       "chapter": "outro",
       "bg": "elmo_deck_outside",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:moon_bright",
+      "bgm_cmd": "switch:lunar_phase",
       "sfx": "sword_draw",
       "speaker": "krolik",
       "expr": "smug",

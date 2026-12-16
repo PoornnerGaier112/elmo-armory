@@ -57,25 +57,35 @@
     "sweat_drop": "assets/sfx/vn/sweat_drop.mp3"
   },
   "bgm": {
-    "vn_calm": {
-      "id": "vn_calm",
-      "title": "Rest Time — Elmo Crew Deck",
-      "src": "assets/bgm/vn/elmo_daily_calm.mp3"
+    "oasis": {
+      "id": "oasis",
+      "mood": "main_daily",
+      "title": "[Chính] Oasis — Neural Cloud OST",
+      "src": "assets/bgm/arcade/bgm_puzzle.mp3"
     },
     "vn_banter": {
       "id": "vn_banter",
-      "title": "Lightleap Pickup — Elmo Lounge",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Lightleap Pickup — Elmo Lounge",
       "src": "assets/bgm/vn/elmo_banter_light.mp3"
     },
-    "vn_tension": {
-      "id": "vn_tension",
-      "title": "Enemies at Hand — Tactical Tension",
-      "src": "assets/bgm/vn/elmo_tension_beat.mp3"
+    "synthesis_catalyst": {
+      "id": "synthesis_catalyst",
+      "mood": "tech_mystery",
+      "title": "[Công Nghệ] Synthesis Catalyst — Neural Cloud",
+      "src": "assets/bgm/arcade/bgm_weapon_quiz.mp3"
     },
-    "oasis": {
-      "id": "oasis",
-      "title": "Oasis — Neural Cloud OST",
-      "src": "assets/bgm/arcade/bgm_puzzle.mp3"
+    "reboot_complete": {
+      "id": "reboot_complete",
+      "mood": "tension_climax",
+      "title": "[Cao Trào] Reboot Complete — Neural Cloud OST",
+      "src": "assets/bgm/arcade/bgm_2048.mp3"
+    },
+    "cafe_springfield": {
+      "id": "cafe_springfield",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Café De Springfield — GFL1 OST",
+      "src": "assets/bgm/arcade/bgm_zucchero.mp3"
     }
   },
   "characters": {
@@ -493,7 +503,7 @@
       "chapter": "intro",
       "bg": "armory_main",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:vn_calm",
+      "bgm_cmd": "switch:oasis",
       "tag": "ELMO MELEE FACT · TẬP M3",
       "title": "Elmo Melee Fact — Tập M3: Đại Kiếm Cánh Quạt, Cưa Máy & Cổ Vật Đất Hoang",
       "text": "Nói chuyện lãn lơ  ·  Khoang Khí Tài Tàu Elmo  ·  Ngoại Truyện Binh Khí Lạnh — Director's Cut (8 món cận chiến, chờ cấp mã #ID)",
@@ -644,8 +654,7 @@
       "tdoll_note": "Vũ khí biểu tượng vũ trụ Fallout cổ điển (hợp tuyệt đối phong cách cận chiến máu lửa của 🐾 Soppo (M4 SOPMOD II), đang có mặt trên tàu Elmo).",
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_mdpl13.webp",
-      "loc_label": "Thủ Đô Hoang Tàn · Capital Wasteland",
-      "bgm_cmd": "switch:vn_banter"
+      "loc_label": "Thủ Đô Hoang Tàn · Capital Wasteland"
     },
     {
       "type": "dialogue",
@@ -698,7 +707,8 @@
       "tdoll_note": "Vũ khí thuần vũ trụ Fallout: New Vegas (đúng gu cơ khí nặng đô của 🔧 Balthilde (LS/26), đang có mặt trên tàu Elmo).",
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_freeside.webp",
-      "loc_label": "Sa Mạc Mojave · Fallout: New Vegas"
+      "loc_label": "Sa Mạc Mojave · Fallout: New Vegas",
+      "bgm_cmd": "switch:vn_banter"
     },
     {
       "type": "dialogue",
@@ -926,7 +936,7 @@
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_freeside.webp",
       "loc_label": "Sa Mạc Mojave · Fallout: New Vegas",
-      "bgm_cmd": "switch:vn_tension"
+      "bgm_cmd": "switch:synthesis_catalyst"
     },
     {
       "type": "dialogue",
@@ -1007,7 +1017,8 @@
       "tdoll_note": "Vũ khí độc bản huyền thoại Fallout: New Vegas (khiến 🎤 Vepley mê mẩn đòi làm đèn sân khấu!).",
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_freeside.webp",
-      "loc_label": "Sa Mạc Mojave · Fallout: New Vegas"
+      "loc_label": "Sa Mạc Mojave · Fallout: New Vegas",
+      "bgm_cmd": "switch:synthesis_catalyst"
     },
     {
       "type": "dialogue",
