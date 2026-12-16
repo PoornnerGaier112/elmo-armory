@@ -1,0 +1,398 @@
+{
+  "episode": "M5",
+  "generated_at": "2026-12-16 10:56:08",
+  "target_height_px": 820,
+  "target_face_ratio": 0.35,
+  "webp_quality": 85,
+  "sources": {
+    "primary": "https://srpg-kr.github.io/live2d/",
+    "backup": "https://0x795e69d8.github.io/live2d/"
+  },
+  "summary": {
+    "total_sprites": 25,
+    "live2d_count": 25,
+    "fallback_count": 0
+  },
+  "characters": [
+    {
+      "id": "mayling",
+      "name": "Mayling Shen",
+      "doll_id": "doll_mayling",
+      "faction": "Elmo Core",
+      "sprites": [
+        {
+          "expr": "neutral",
+          "file": "assets/vn_sprites/mayling_neutral.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Mayling_NPC_01",
+          "raw_expression": "EMO_Mayling_NPC_Idle_01.exp3.json",
+          "width": 872,
+          "height": 820,
+          "size_kb": 70.5,
+          "face_y_pct": 35.0,
+          "note": ""
+        },
+        {
+          "expr": "happy",
+          "file": "assets/vn_sprites/mayling_happy.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Mayling_NPC_01",
+          "raw_expression": "EMO_Mayling_NPC_Smile_01.exp3.json",
+          "width": 872,
+          "height": 820,
+          "size_kb": 70.5,
+          "face_y_pct": 35.0,
+          "note": ""
+        },
+        {
+          "expr": "shock",
+          "file": "assets/vn_sprites/mayling_shock.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Mayling_NPC_01",
+          "raw_expression": "EMO_Mayling_NPC_Surprised_01.exp3.json",
+          "width": 872,
+          "height": 820,
+          "size_kb": 70.4,
+          "face_y_pct": 35.0,
+          "note": ""
+        },
+        {
+          "expr": "shy",
+          "file": "assets/vn_sprites/mayling_shy.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Mayling_NPC_01",
+          "raw_expression": "EMO_Mayling_NPC_Shy_01.exp3.json",
+          "width": 872,
+          "height": 820,
+          "size_kb": 70.6,
+          "face_y_pct": 35.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "voymastina",
+      "name": "Voymastina (AK-15)",
+      "doll_id": "doll_voymastina",
+      "faction": "DEFY",
+      "sprites": [
+        {
+          "expr": "neutral",
+          "file": "assets/vn_sprites/voymastina_neutral.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Voymastina_SSR_01",
+          "raw_expression": "EMO_Voymastina_Idle_01",
+          "width": 766,
+          "height": 820,
+          "size_kb": 70.6,
+          "face_y_pct": 35.0,
+          "note": ""
+        },
+        {
+          "expr": "serious",
+          "file": "assets/vn_sprites/voymastina_serious.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Voymastina_SSR_01",
+          "raw_expression": "EMO_Voymastina_Supperss_01",
+          "width": 766,
+          "height": 820,
+          "size_kb": 70.5,
+          "face_y_pct": 35.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "balthilde",
+      "name": "Balthilde (LS/26)",
+      "doll_id": "doll_balthilde",
+      "faction": "Frostfall / Monsoon",
+      "sprites": [
+        {
+          "expr": "neutral",
+          "file": "assets/vn_sprites/balthilde_neutral.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Bathilda_SSR_01",
+          "raw_expression": "CHA_Bathilda_Idle_01.exp3.json",
+          "width": 493,
+          "height": 820,
+          "size_kb": 45.3,
+          "face_y_pct": 35.0,
+          "note": ""
+        },
+        {
+          "expr": "happy",
+          "file": "assets/vn_sprites/balthilde_happy.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Bathilda_SSR_01",
+          "raw_expression": "CHA_Bathilda_Smile_01.exp3.json",
+          "width": 493,
+          "height": 820,
+          "size_kb": 45.3,
+          "face_y_pct": 35.0,
+          "note": ""
+        },
+        {
+          "expr": "smug",
+          "file": "assets/vn_sprites/balthilde_smug.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Bathilda_SSR_01",
+          "raw_expression": "CHA_Bathilda_Annoyed_01.exp3.json",
+          "width": 493,
+          "height": 820,
+          "size_kb": 45.2,
+          "face_y_pct": 35.0,
+          "note": "Live2D Bathilde không có file Smirk riêng; ánh xạ từ Annoyed (liếc tự tin/cà khịa)"
+        }
+      ]
+    },
+    {
+      "id": "jiangyu",
+      "name": "Jiangyu (Type 97)",
+      "doll_id": "gfl2_jiangyu",
+      "faction": "Frostfall / Monsoon",
+      "sprites": [
+        {
+          "expr": "neutral",
+          "file": "assets/vn_sprites/jiangyu_neutral.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Jiangyu_NPC_01",
+          "raw_expression": "EMO_Jiangyu_Idle_01.exp3.json",
+          "width": 765,
+          "height": 820,
+          "size_kb": 78.8,
+          "face_y_pct": 42.6,
+          "note": ""
+        },
+        {
+          "expr": "happy",
+          "file": "assets/vn_sprites/jiangyu_happy.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Jiangyu_NPC_01",
+          "raw_expression": "EMO_Jiangyu_Smile_01.exp3.json",
+          "width": 765,
+          "height": 820,
+          "size_kb": 78.6,
+          "face_y_pct": 42.6,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "krolik",
+      "name": "Krolik (Charolic)",
+      "doll_id": "doll_krolik",
+      "faction": "Elmo Core",
+      "sprites": [
+        {
+          "expr": "neutral",
+          "file": "assets/vn_sprites/krolik_neutral.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Charolic_SR_01",
+          "raw_expression": "EMO_Charolic_Rest_Idle_01.exp3.json",
+          "width": 392,
+          "height": 820,
+          "size_kb": 47.4,
+          "face_y_pct": 35.0,
+          "note": ""
+        },
+        {
+          "expr": "angry",
+          "file": "assets/vn_sprites/krolik_angry.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Charolic_SR_01",
+          "raw_expression": "EMO_Charolic_Rest_Angry_01.exp3.json",
+          "width": 392,
+          "height": 820,
+          "size_kb": 47.3,
+          "face_y_pct": 35.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "colphne",
+      "name": "Colphne",
+      "doll_id": "doll_colphne",
+      "faction": "Elmo Core",
+      "sprites": [
+        {
+          "expr": "neutral",
+          "file": "assets/vn_sprites/colphne_neutral.webp",
+          "source": "live2d_backup",
+          "model_id": "Colphne SR",
+          "raw_expression": "EMO_Colphne_N_Idle_01",
+          "width": 396,
+          "height": 820,
+          "size_kb": 52.0,
+          "face_y_pct": 35.0,
+          "note": "Lấy từ nguồn dự phòng 0x795e69d8 (bản srpg-kr CHA_Colphne_SR_01 bị lỗi mesh/UV)"
+        },
+        {
+          "expr": "happy",
+          "file": "assets/vn_sprites/colphne_happy.webp",
+          "source": "live2d_backup",
+          "model_id": "Colphne SR",
+          "raw_expression": "EMO_Colphne_N_Smile_01",
+          "width": 396,
+          "height": 820,
+          "size_kb": 51.9,
+          "face_y_pct": 35.0,
+          "note": "Lấy từ nguồn dự phòng 0x795e69d8 (bản srpg-kr CHA_Colphne_SR_01 bị lỗi mesh/UV)"
+        },
+        {
+          "expr": "smug",
+          "file": "assets/vn_sprites/colphne_smug.webp",
+          "source": "live2d_backup",
+          "model_id": "Colphne SR",
+          "raw_expression": "EMO_Colphne_N_Ridicule_01",
+          "width": 396,
+          "height": 820,
+          "size_kb": 51.9,
+          "face_y_pct": 35.0,
+          "note": "Lấy từ nguồn dự phòng 0x795e69d8 (bản srpg-kr CHA_Colphne_SR_01 bị lỗi mesh/UV)"
+        }
+      ]
+    },
+    {
+      "id": "leva",
+      "name": "Leva (UMP45)",
+      "doll_id": "gfl2_leva",
+      "faction": "H.I.D.E. 404",
+      "sprites": [
+        {
+          "expr": "neutral",
+          "file": "assets/vn_sprites/leva_neutral.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Levva_SSR_01",
+          "raw_expression": "EMO_Levva_Idle_01",
+          "width": 735,
+          "height": 820,
+          "size_kb": 55.1,
+          "face_y_pct": 35.0,
+          "note": ""
+        },
+        {
+          "expr": "smug",
+          "file": "assets/vn_sprites/leva_smug.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Levva_SSR_01",
+          "raw_expression": "EMO_Levva_Smirk_01",
+          "width": 735,
+          "height": 820,
+          "size_kb": 55.3,
+          "face_y_pct": 35.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "soppo",
+      "name": "Soppo (M4 SOPMOD II)",
+      "doll_id": "doll_soppo",
+      "faction": "AR Team",
+      "sprites": [
+        {
+          "expr": "neutral",
+          "file": "assets/vn_sprites/soppo_neutral.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Soppo_02",
+          "raw_expression": "EMO_Soppo_02_Idle_01",
+          "width": 533,
+          "height": 820,
+          "size_kb": 43.6,
+          "face_y_pct": 34.9,
+          "note": ""
+        },
+        {
+          "expr": "happy",
+          "file": "assets/vn_sprites/soppo_happy.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Soppo_02",
+          "raw_expression": "EMO_Soppo_02_Happy_01",
+          "width": 533,
+          "height": 820,
+          "size_kb": 43.4,
+          "face_y_pct": 34.9,
+          "note": ""
+        },
+        {
+          "expr": "shock",
+          "file": "assets/vn_sprites/soppo_shock.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Soppo_02",
+          "raw_expression": "EMO_Soppo_02_Excited_01",
+          "width": 533,
+          "height": 820,
+          "size_kb": 43.8,
+          "face_y_pct": 34.9,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "koleda",
+      "name": "Koleda (AK-12)",
+      "doll_id": "gfl2_koleda",
+      "faction": "DEFY",
+      "sprites": [
+        {
+          "expr": "neutral",
+          "file": "assets/vn_sprites/koleda_neutral.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Koleda_01",
+          "raw_expression": "EMO_Koleda_Idle_01.exp3.json",
+          "width": 1023,
+          "height": 820,
+          "size_kb": 73.0,
+          "face_y_pct": 35.0,
+          "note": ""
+        },
+        {
+          "expr": "smug",
+          "file": "assets/vn_sprites/koleda_smug.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Koleda_01",
+          "raw_expression": "EMO_Koleda_Proud_01.exp3.json",
+          "width": 1023,
+          "height": 820,
+          "size_kb": 73.0,
+          "face_y_pct": 35.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "vector",
+      "name": "Vector",
+      "doll_id": "gfl2_vector",
+      "faction": "H.I.D.E. 404",
+      "sprites": [
+        {
+          "expr": "neutral",
+          "file": "assets/vn_sprites/vector_neutral.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Vector_SSR_01",
+          "raw_expression": "EMO_Vector_Idle_01.exp3.exp3.json",
+          "width": 645,
+          "height": 820,
+          "size_kb": 57.8,
+          "face_y_pct": 35.0,
+          "note": ""
+        },
+        {
+          "expr": "happy",
+          "file": "assets/vn_sprites/vector_happy.webp",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Vector_SSR_01",
+          "raw_expression": "EMO_Vector_Happy_01.exp3.exp3.json",
+          "width": 645,
+          "height": 820,
+          "size_kb": 57.8,
+          "face_y_pct": 35.0,
+          "note": ""
+        }
+      ]
+    }
+  ]
+}
