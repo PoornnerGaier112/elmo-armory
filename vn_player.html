@@ -2109,6 +2109,7 @@
     armory_workbench: { label: 'Bàn Cơ Khí — Xưởng Kiểm Kê', path: 'assets/bg/vn/armory_workbench.webp', position: '50% 52%' },
     armory_ordnance: { label: 'Khu Khí Tài Đặc Chủng', path: 'assets/bg/vn/armory_ordnance.webp', position: '50% 50%' },
     elmo_deck_outside: { label: 'Mạn Tàu Elmo — Ngoại Cảnh Commonwealth', path: 'assets/bg/vn/elmo_deck_outside.webp', position: '50% 45%' },
+    cafe_zucchero: { label: 'Café Zucchero — Sau Giờ Đóng Cửa', path: 'assets/bg/vn/zucchero_cafe.webp', position: '50% 50%' },
     zucchero_cafe: { label: 'Café Zucchero — Sau Giờ Đóng Cửa', path: 'assets/bg/vn/zucchero_cafe.webp', position: '50% 50%' },
     sanctuary_hills: { label: 'Sanctuary Hills — Commonwealth', path: 'assets/bg/vn/sanctuary_hills.webp', position: '50% 46%' },
     vault111_outside: { label: 'Sườn Đồi Vault 111 — Commonwealth', path: 'assets/bg/vn/vault111_outside.webp', position: '50% 48%' },
@@ -2968,7 +2969,7 @@
       const ch = STORY.characters[step.speaker];
       updateStageSprites(step.slot, step.motion);
       setSpeakerPresentation(ch);
-      if (step.glitch) {
+      if (step.glitch || step.fx === 'glitch') {
         triggerGlitchEffect(step.slot);
       }
 

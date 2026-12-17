@@ -2,8 +2,8 @@
   "id": "vn_ep40",
   "episode": "40",
   "series": "Elmo Gun Fact",
-  "short_tag": "TẬP 40 // CHUYÊN ĐỀ \"CƠ KHÍ DỊ BIỆT & DÀN",
-  "title": "Mùa 5 — Tập 40: Chuyên Đề \"Cơ Khí Dị Biệt & Dàn Tân Binh Tinh Anh\"",
+  "short_tag": "TẬP 40 // CƠ KHÍ DỊ BIỆT, 'CÁ MẬP KHÔNG",
+  "title": "Mùa 5 — Tập 40: Cơ Khí Dị Biệt, 'Cá Mập Không Gian' & Lời Đồn Về Chị Đại Loreley",
   "subtitle": "",
   "prev_ep": {
     "key": "ep39",
@@ -33,6 +33,11 @@
       "label": "Mạn Tàu Elmo — Ngoại Cảnh Commonwealth",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
+    },
+    "cafe_zucchero": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
     },
     "zucchero_cafe": {
       "label": "Café Zucchero — Sau Giờ Đóng Cửa",
@@ -118,6 +123,30 @@
       "mood": "calm_emotional",
       "title": "[Êm/Kết] Shifting Lunar Phase — Rest Room",
       "src": "assets/bgm/calm/shifting_lunar_phase.mp3"
+    },
+    "gfl1_base": {
+      "id": "gfl1_base",
+      "mood": "main_daily",
+      "title": "[Chính] GFL1 — Base / Logistics Ambient",
+      "src": "assets/bgm/story/story_gfl1_base.mp3"
+    },
+    "kalina_shop": {
+      "id": "kalina_shop",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Kalina's Shop — GFL1 OST",
+      "src": "assets/bgm/arcade/bgm_quiz.mp3"
+    },
+    "vn_banter": {
+      "id": "vn_banter",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Lightleap Pickup — Elmo Lounge",
+      "src": "assets/bgm/vn/elmo_banter_light.mp3"
+    },
+    "your_story": {
+      "id": "your_story",
+      "mood": "calm_emotional",
+      "title": "[Êm/Kết] Your Story — Rest Room",
+      "src": "assets/bgm/calm/your_story.mp3"
     }
   },
   "characters": {
@@ -711,37 +740,37 @@
     {
       "id": "w1",
       "label": "01 · HK XM8",
-      "step_index": 6
+      "step_index": 7
     },
     {
       "id": "w2",
       "label": "02 · HS Produkt VHS",
-      "step_index": 14
+      "step_index": 15
     },
     {
       "id": "w3",
       "label": "03 · SIG MCX",
-      "step_index": 20
+      "step_index": 21
     },
     {
       "id": "w4",
-      "label": "04 · WWII",
-      "step_index": 31
+      "label": "04 · Soviet DP",
+      "step_index": 32
     },
     {
       "id": "w5",
-      "label": "05 · Beretta PX4 Storm (Nexus #27681)",
-      "step_index": 38
+      "label": "05 · Beretta PX4 Storm",
+      "step_index": 39
     },
     {
       "id": "w6",
       "label": "06 · DSR",
-      "step_index": 47
+      "step_index": 48
     },
     {
       "id": "outro",
       "label": "Kết màn & Bảng Tổng Hợp 40",
-      "step_index": 56
+      "step_index": 57
     }
   ],
   "steps": [
@@ -750,11 +779,19 @@
       "chapter": "intro",
       "bg": "armory_main",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:zucchero",
+      "bgm_cmd": "switch:kalina_shop",
       "tag": "ELMO GUN FACT · TẬP 40",
-      "title": "Mùa 5 — Tập 40: Chuyên Đề \"Cơ Khí Dị Biệt & Dàn Tân Binh Tinh Anh\"",
+      "title": "Mùa 5 — Tập 40: Cơ Khí Dị Biệt, 'Cá Mập Không Gian' & Lời Đồn Về Chị Đại Loreley",
       "text": "",
-      "clear_stage": true
+      "clear_stage": true,
+      "sfx": "crate_latch_open"
+    },
+    {
+      "type": "narration",
+      "chapter": "intro",
+      "bg": "armory_main",
+      "text": "Nắp thùng gỗ bật tung đánh rầm, Mayling giơ cao một khẩu súng thân polymer bo tròn bóng mịn như đồ chơi viễn tưởng.",
+      "screen_shake": true
     },
     {
       "type": "dialogue",
@@ -763,8 +800,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "đạp nắp thùng gỗ bật tung, giơ cao một khẩu súng thân polymer bo tròn bóng mịn như đồ chơi viễn tưởng",
-      "text": "Rồi rồi rồi, quay lại với súng ống rồi đây ạ!! Sáu khẩu cơ khí độc lạ mới tinh chưa từng về kho, và điều đặc biệt nhất: cả sáu trên sáu khẩu đều có T-Doll chính chủ hẳn hoi — hôm nay không có súng mồ côi nha! Dù tiếc là chưa chị nào có mặt trên tàu Elmo cả!"
+      "action": "hào hứng xoay khẩu súng",
+      "text": "Sáu khẩu cơ khí độc lạ mới tinh luôn ạ! Đặc biệt nhất là cả sáu trên sáu khẩu đều có T-Doll chính chủ hẳn hoi — tiếc là chưa chị nào có mặt trên tàu Elmo cả!"
     },
     {
       "type": "dialogue",
@@ -773,7 +810,7 @@
       "expr": "smug",
       "slot": "right",
       "motion": "nod",
-      "action": "tựa lưng vào thùng hàng, xoay đồng Nắp chai Caps giữa các ngón tay cơ khí",
+      "action": "tựa lưng vào thùng hàng, xoay đồng Caps giữa mấy ngón tay cơ khí",
       "text": "Fufu~ Sáu khẩu, sáu chủ nhân, tức là sáu lần tôi được tính phí bình luận. Ai muốn nghe phân tích thì nộp Caps trước nhé~"
     },
     {
@@ -783,8 +820,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "vừa phủi bụi trên ống tay áo vừa mỉm cười hiền hậu",
-      "text": "Cô Leva, bình luận cho khoang khí tài thì phải miễn phí chứ… À khoan, Mayling, cái phom vỏ polymer liền mạch trong tay em, tôi thấy quen quá. Quen như nhìn thấy hậu bối chung dòng máu vậy."
+      "action": "phủi bụi ống tay áo, mỉm cười hiền hậu",
+      "text": "Cô Leva, bình luận cho khoang khí tài phải miễn phí chứ… À khoan, Mayling, phom vỏ polymer liền mạch trong tay em quen quá, như hậu bối chung dòng máu vậy."
     },
     {
       "type": "dialogue",
@@ -794,7 +831,7 @@
       "slot": "right",
       "motion": "bounce",
       "action": "xoay khẩu súng một vòng đầy hào hứng",
-      "text": "Chị nhìn chuẩn luôn rồi đó! Đây chính là \"Cá mập không gian\" trứ danh. Mở màn hòm đầu tiên thôi ạ!"
+      "text": "Chị nhìn chuẩn luôn rồi đó! Đây chính là 'Cá mập không gian' trứ danh. Mở màn hòm đầu tiên thôi ạ!"
     },
     {
       "type": "narration",
@@ -811,25 +848,25 @@
       "chapter": "w1",
       "bg": "armory_workbench",
       "bg_zoom": 1.04,
-      "weapon_key": "ep40_hk_xm8_assault_rifle_nexus_60638",
+      "weapon_key": "ep40_hk_xm8_assault_rifle",
       "index": 1,
-      "name": "HK XM8 — Assault Rifle (Nexus #60638)",
-      "subtitle": "MarcoTheGrey",
-      "source_mod": "MarcoTheGrey",
+      "name": "HK XM8 — Assault Rifle",
+      "subtitle": "Elmo Armory · Dự án Mỹ–Đức",
+      "source_mod": "Elmo Armory · Dự án Mỹ–Đức",
       "universe": "GFL1",
       "image": "custom_images/p2_t40_hk_xm8.jpg",
       "bullets": [
-        "Huyền thoại \"Cá mập không gian\" (Space Fish) của chương trình hợp tác Mỹ–Đức (ATK và Heckler & Koch, đầu thập niên 2000) nhằm thay thế M16/M4.",
-        "Bên trong giữ gần như nguyên vẹn hệ pít-tông hành trình ngắn và khóa nòng xoay siêu bền của HK G36, nhưng bọc ngoài bằng vỏ polymer liền mạch kiểu tương lai, loại bỏ ray Picatinny để dùng hệ lỗ gá độc quyền PCAP và cho phép thay nòng biến hình nhanh giữa Carbine, Compact, Sharpshooter lẫn bản trung liên.",
-        "Từng đứng đầu các bài test chịu bụi cát, nhưng dự án bị Mỹ hủy một phần vì tranh cãi ngân sách và tai tiếng ốp tay polymer bị chảy nhựa khi bắn liên thanh cường độ cực cao (về sau vẫn được đặc nhiệm Hải quân Malaysia — PASKAL tin dùng).",
-        "Nhân sự gắn liền: XM8 (GFL1 — 4★ AR, chưa lên GFL2; cô hầu gái tóc vàng năng nổ, hoạt bát, chung dòng máu cơ khí G36 với Centaureissi — chưa có mặt trên tàu Elmo)."
+        "Huyền thoại 'Cá mập không gian' (Space Fish) của ATK và Heckler & Koch đầu thập niên 2000 nhằm thay M16/M4.",
+        "Ruột giữ nguyên pít-tông hành trình ngắn và khóa nòng xoay siêu bền của HK G36, bọc ngoài vỏ polymer liền mạch, bỏ ray Picatinny dùng lỗ gá độc quyền PCAP và thay nòng biến hình nhanh; bị Mỹ hủy do tranh cãi ngân sách và vụ ốp tay chảy nhựa khi bắn liên thanh quá nóng (vẫn được đặc nhiệm PASKAL Malaysia tin dùng).",
+        "Nhân sự gắn liền: GFL1: XM8 (4★ AR) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo."
       ],
-      "full_lore": "Huyền thoại \"Cá mập không gian\" (Space Fish) của chương trình hợp tác Mỹ–Đức (ATK và Heckler & Koch, đầu thập niên 2000) nhằm thay thế M16/M4. Bên trong giữ gần như nguyên vẹn hệ pít-tông hành trình ngắn và khóa nòng xoay siêu bền của HK G36, nhưng bọc ngoài bằng vỏ polymer liền mạch kiểu tương lai, loại bỏ ray Picatinny để dùng hệ lỗ gá độc quyền PCAP và cho phép thay nòng biến hình nhanh giữa Carbine, Compact, Sharpshooter lẫn bản trung liên. Từng đứng đầu các bài test chịu bụi cát, nhưng dự án bị Mỹ hủy một phần vì tranh cãi ngân sách và tai tiếng ốp tay polymer bị chảy nhựa khi bắn liên thanh cường độ cực cao (về sau vẫn được đặc nhiệm Hải quân Malaysia — PASKAL tin dùng).",
-      "tdoll_note": "XM8 (GFL1 — 4★ AR, chưa lên GFL2; cô hầu gái tóc vàng năng nổ, hoạt bát, chung dòng máu cơ khí G36 với Centaureissi — chưa có mặt trên tàu Elmo).",
+      "full_lore": "Huyền thoại 'Cá mập không gian' (Space Fish) của ATK và Heckler & Koch đầu thập niên 2000 nhằm thay M16/M4. Ruột giữ nguyên pít-tông hành trình ngắn và khóa nòng xoay siêu bền của HK G36, bọc ngoài vỏ polymer liền mạch, bỏ ray Picatinny dùng lỗ gá độc quyền PCAP và thay nòng biến hình nhanh; bị Mỹ hủy do tranh cãi ngân sách và vụ ốp tay chảy nhựa khi bắn liên thanh quá nóng (vẫn được đặc nhiệm PASKAL Malaysia tin dùng).",
+      "tdoll_note": "GFL1: XM8 (4★ AR) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/vn_tdolls/gfl1_xm8.webp",
       "tdoll_name": "XM8",
-      "tdoll_ver": "GFL1"
+      "tdoll_ver": "GFL1",
+      "bgm_cmd": "switch:vn_banter"
     },
     {
       "type": "dialogue",
@@ -838,56 +875,93 @@
       "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "mở nắp thân súng, soi bộ khóa nòng xoay quen thuộc rồi mỉm cười hiền hậu",
-      "text": "Quả đúng là lõi G36 chính hiệu. Pít-tông hành trình ngắn, khóa nòng xoay, y như ruột của tôi — chỉ khác lớp vỏ ngoài được thay áo mới. Tiểu thư XM8 hậu bối tóc vàng của tôi mà có mặt ở đây, chắc tàu Elmo sẽ rộn ràng hơn nhiều.",
-      "sfx": "crate_latch_open"
+      "action": "mở nắp thân súng, soi bộ khóa nòng xoay quen thuộc rồi mỉm cười",
+      "text": "Quả đúng là lõi G36 chính hiệu — chỉ khác lớp vỏ ngoài thay áo mới. Tiểu thư XM8 hậu bối tóc vàng của tôi mà lên tàu, chắc Elmo sẽ rộn ràng hơn nhiều.",
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "balthilde",
-      "expr": "happy",
-      "slot": "right",
+      "expr": "smug",
+      "slot": "left",
       "motion": "bounce",
-      "action": "nhổm dậy từ đống linh kiện, gõ cờ-lê lên lớp ốp tay rồi cười toe",
-      "text": "Áo mới à? Áo mới mà bắn liên thanh nóng quá là ốp tay chảy nhựa ra luôn á? Thân đẹp thế mà đổ mồ hôi nhựa, nhìn mà thương!"
+      "action": "nhổm dậy gõ cờ-lê lên ốp tay, cười toe",
+      "text": "Áo mới à? Áo mới mà bắn liên thanh nóng quá là ốp tay chảy nhựa ra luôn á? Thân đẹp thế mà đổ mồ hôi nhựa, nhìn mà thương!",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "balthilde",
+          "expr": "smug"
+        },
+        {
+          "slot": "right",
+          "speaker": "centaureissi",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "centaureissi",
-      "expr": "neutral",
+      "expr": "worried",
       "slot": "left",
       "motion": "nod",
       "action": "hơi phụng phịu vuốt lại nếp tạp dề",
-      "text": "Cô Balthilde, nói thế tội em ấy lắm. Hậu bối của tôi làm việc rất cẩn thận, chưa bao giờ để quá nhiệt chảy ốp tay đâu."
+      "text": "Cô Balthilde, nói thế tội em ấy lắm. Hậu bối của tôi làm việc rất cẩn thận, chưa bao giờ để quá nhiệt chảy ốp tay đâu.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "centaureissi",
+          "expr": "worried"
+        },
+        {
+          "slot": "right",
+          "speaker": "balthilde",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "balthilde",
       "expr": "happy",
-      "slot": "right",
+      "slot": "left",
       "motion": "bounce",
       "action": "xua tay cười ha hả",
-      "text": "Tôi nói cái ốp nhựa, đâu có nói người. Mà chảy thật thì lấy giẻ lau là xong!"
+      "text": "Tôi nói cái ốp nhựa, đâu có nói người. Mà chảy thật thì lấy giẻ lau là xong!",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "balthilde",
+          "expr": "happy"
+        },
+        {
+          "slot": "right",
+          "speaker": "centaureissi",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "mayling",
-      "expr": "serious",
-      "slot": "left",
+      "expr": "shock",
+      "slot": "right",
       "motion": "nod",
-      "action": "nhăn mặt, loay hoay thử gắn thanh phụ kiện vào hàng lỗ bầu dục dọc thân súng",
-      "text": "Mấy chị cãi xong chưa? Em thử gắn ray Picatinny vào hệ lỗ gá PCAP lạc quẻ này mà nó không khớp nổi! Cả kho phụ kiện ray của tàu Elmo thành đống sắt vụn trước mặt nó hết rồi!"
+      "action": "nhăn mặt loay hoay thử gắn phụ kiện vào hàng lỗ bầu dục dọc thân",
+      "text": "Mấy chị cãi xong chưa? Em thử gắn ray Picatinny vào hệ lỗ gá PCAP lạc quẻ này mà chẳng khớp nổi! Cả kho phụ kiện ray thành đống sắt vụn trước mặt nó rồi!",
+      "sfx": "sweat_drop"
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "leva",
       "expr": "smug",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "giơ hai ngón tay lên, giọng ngọt như đường",
       "text": "Fufu~ Bộ chuyển đổi từ ray sang PCAP phí dịch vụ là hai mươi Caps. Nhớ ghi sổ nha Mayling."
@@ -896,32 +970,32 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "mayling",
-      "expr": "happy",
-      "slot": "left",
-      "motion": "bounce",
-      "action": "đập tay lên nắp thùng",
-      "text": "Ai cho phép chị tính phí trong kho tàu nhà mình vậy!!"
+      "expr": "angry",
+      "slot": "right",
+      "motion": "jump",
+      "action": "đập mạnh tay lên nắp thùng",
+      "text": "Ai cho phép chị tính phí trong kho tàu nhà mình vậy!!",
+      "sfx": "table_slap"
     },
     {
       "type": "weapon_card",
       "chapter": "w2",
       "bg": "armory_workbench",
       "bg_zoom": 1.06,
-      "weapon_key": "ep40_hs_produkt_vhs_2_rifle_nexus_488",
+      "weapon_key": "ep40_hs_produkt_vhs_2_rifle",
       "index": 2,
-      "name": "HS Produkt VHS-2 Rifle (Nexus #48889)",
-      "subtitle": "Subleader100",
-      "source_mod": "Subleader100",
+      "name": "HS Produkt VHS-2 Rifle",
+      "subtitle": "Elmo Armory · Croatia",
+      "source_mod": "Elmo Armory · Croatia",
       "universe": "GFL1",
       "image": "custom_images/p2_t40_vhs2.png",
       "bullets": [
-        "Tuyệt tác Bullpup 5.56×45mm NATO của hãng HS Produkt (Croatia), ra mắt năm 2013 để khắc phục sạch nhược điểm đời đầu VHS-1.",
-        "Ngoại hình hầm hố như con lai giữa FAMAS và G36, tay kéo khóa nòng đặt chính giữa đỉnh thân thuận cả hai tay, cửa hất vỏ đạn đảo nhanh trái/phải, đổi hốc băng sang chuẩn STANAG hoặc G36.",
-        "Điểm ăn tiền hiếm có nhất trong thế giới Bullpup là báng rút điều chỉnh chiều dài 5 nấc — giải quyết bài toán khó chịu cố hữu của Bullpup là chiều dài kéo cò cứng nhắc.",
-        "Nhân sự gắn liền: VHS (GFL1 — 5★ AR, chưa lên GFL2; cô nàng sống nội tâm, giỏi quan sát và sao chép kỹ năng chiến đấu, là bạn thân hiếm hoi của FAMAS và có nét cực kỳ dễ thương là hay giấu bộ móng tay sơn nhũ vàng sao đen dưới ống tay áo dài — chưa có mặt trên tàu Elmo)."
+        "Tuyệt tác Bullpup 5.56×45mm NATO của HS Produkt (Croatia, ra mắt 2013), ngoại hình hầm hố như con lai giữa FAMAS và G36: tay kéo khóa đặt giữa đỉnh thân thuận hai tay, cửa hất vỏ đảo nhanh trái/phải, đổi hốc băng STANAG hoặc G36.",
+        "Điểm ăn tiền hiếm có là báng rút chỉnh chiều dài 5 nấc, xóa bỏ nhược điểm cứng nhắc cố hữu của súng Bullpup.",
+        "Nhân sự gắn liền: GFL1: VHS (5★ AR) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo."
       ],
-      "full_lore": "Tuyệt tác Bullpup 5.56×45mm NATO của hãng HS Produkt (Croatia), ra mắt năm 2013 để khắc phục sạch nhược điểm đời đầu VHS-1. Ngoại hình hầm hố như con lai giữa FAMAS và G36, tay kéo khóa nòng đặt chính giữa đỉnh thân thuận cả hai tay, cửa hất vỏ đạn đảo nhanh trái/phải, đổi hốc băng sang chuẩn STANAG hoặc G36. Điểm ăn tiền hiếm có nhất trong thế giới Bullpup là báng rút điều chỉnh chiều dài 5 nấc — giải quyết bài toán khó chịu cố hữu của Bullpup là chiều dài kéo cò cứng nhắc.",
-      "tdoll_note": "VHS (GFL1 — 5★ AR, chưa lên GFL2; cô nàng sống nội tâm, giỏi quan sát và sao chép kỹ năng chiến đấu, là bạn thân hiếm hoi của FAMAS và có nét cực kỳ dễ thương là hay giấu bộ móng tay sơn nhũ vàng sao đen dưới ống tay áo dài — chưa có mặt trên tàu Elmo).",
+      "full_lore": "Tuyệt tác Bullpup 5.56×45mm NATO của HS Produkt (Croatia, ra mắt 2013), ngoại hình hầm hố như con lai giữa FAMAS và G36: tay kéo khóa đặt giữa đỉnh thân thuận hai tay, cửa hất vỏ đảo nhanh trái/phải, đổi hốc băng STANAG hoặc G36. Điểm ăn tiền hiếm có là báng rút chỉnh chiều dài 5 nấc, xóa bỏ nhược điểm cứng nhắc cố hữu của súng Bullpup.",
+      "tdoll_note": "GFL1: VHS (5★ AR) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/vn_tdolls/gfl1_vhs.webp",
       "tdoll_name": "VHS",
@@ -931,72 +1005,73 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "makiatto",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "serious",
+      "slot": "left",
       "motion": "nod",
-      "action": "xoay khẩu súng trong tay, kéo thử chốt trượt báng 5 nấc kêu TÁCH—TÁCH rồi lạnh lùng đánh giá",
-      "text": "Bullpup mà có báng rút năm nấc. Cuối cùng cũng có người nghĩ tới chuyện chiều dài kéo cò cho từng vóc dáng xạ thủ. Cửa hất vỏ đảo trái phải cũng rất thực dụng. Tôi không khen nhiều đâu, nhưng khẩu này không dở."
+      "action": "kéo thử chốt trượt báng 5 nấc kêu tách—tách rồi đánh giá",
+      "text": "Bullpup có báng rút năm nấc, cửa hất vỏ đảo trái phải rất thực dụng. Tôi không khen nhiều đâu, nhưng khẩu này không dở.",
+      "sfx": "safety_click"
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "jiangyu",
       "expr": "eager",
-      "slot": "left",
-      "motion": "bounce",
+      "slot": "right",
+      "motion": "jump",
       "action": "nhảy phắt tới bên cạnh, hai mắt sáng rực",
-      "text": "Ôi chị Makiatto khen! Chị Makiatto vừa khen khẩu Bullpup kìa!! Mà em phải kể nha, chủ nhân khẩu này — cô bạn VHS ấy — hồi trước thân với FAMAS lắm! Hai người ngồi cạnh nhau cả buổi mà chẳng ai nói câu nào, nhìn mà dễ thương muốn xỉu!"
+      "text": "Ôi chị Makiatto vừa khen khẩu Bullpup kìa!! Mà em kể nha, chủ nhân khẩu này — cô VHS — hồi trước thân với FAMAS lắm, ngồi cạnh nhau cả buổi im re mà dễ thương muốn xỉu!"
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "makiatto",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "angry",
+      "slot": "left",
       "motion": "nod",
       "action": "liếc sang, hơi cau mày kiêu kỳ",
-      "text": "Tôi nói là \"không dở\", không phải \"khen\". Cô nghe nhầm rồi. Còn chuyện hai người ngồi im lặng thì… tôi không bình luận."
+      "text": "Tôi nói là 'không dở', không phải 'khen'. Cô nghe nhầm rồi. Còn chuyện hai người ngồi im lặng thì… tôi không bình luận."
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "jiangyu",
       "expr": "happy",
-      "slot": "left",
+      "slot": "right",
       "motion": "bounce",
-      "action": "cười tinh nghịch, hạ giọng ghé sát như kể bí mật quốc gia",
-      "text": "Em còn biết một bí mật nữa cơ: cô VHS hay giấu bộ móng tay sơn nhũ vàng sao đen dưới ống tay áo dài, sợ bị mọi người phát hiện đó!"
+      "action": "cười tinh nghịch, hạ giọng ghé sát như kể bí mật",
+      "text": "Em còn biết bí mật nữa cơ: cô VHS hay giấu bộ móng tay sơn nhũ vàng sao đen dưới ống tay áo dài, sợ bị mọi người phát hiện đó!"
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "makiatto",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "shy",
+      "slot": "left",
       "motion": "nod",
       "action": "khẽ bĩu môi, nhưng giọng bất giác dịu đi một nấc",
-      "text": "…Sao đen trên nền nhũ vàng à. Cũng có gu đấy. Chuyện riêng của người ta không được nói to."
+      "text": "…Sao đen trên nền nhũ vàng à. Cũng có gu đấy. Chuyện riêng của người ta không được nói to.",
+      "sfx": "sweat_drop"
     },
     {
       "type": "weapon_card",
       "chapter": "w3",
       "bg": "armory_workbench",
       "bg_zoom": 1.02,
-      "weapon_key": "ep40_sig_mcx_assault_rifle_nexus_5269",
+      "weapon_key": "ep40_sig_mcx_assault_rifle",
       "index": 3,
-      "name": "SIG MCX — Assault Rifle (Nexus #52697)",
-      "subtitle": "Subleader100",
-      "source_mod": "Subleader100",
+      "name": "SIG MCX — Assault Rifle",
+      "subtitle": "Elmo Armory · SIG Sauer",
+      "source_mod": "Elmo Armory · SIG Sauer",
       "universe": "GFL1",
       "image": "custom_images/p2_t40_sig_mcx.jpg",
       "bullets": [
-        "Sát thủ chiến thuật thế hệ mới của SIG Sauer (ra mắt năm 2015 — chính là nền tảng khai sinh dòng MCX SPEAR / XM7 trúng thầu Quân đội Mỹ).",
-        "Giữ nguyên hệ nút điều khiển quen thuộc như AR-15, nhưng ruột máy nâng cấp lên pít-tông hành trình ngắn kèm cặp lò xo hồi vị kép nằm gọn phía trên bệ khóa nòng — xóa sổ hoàn toàn ống lò xo trong báng (buffer tube) của AR-15 (tiến hóa vượt trội so với nguyên mẫu LR-300 đã lên sổ trước đây).",
-        "Nhờ vậy súng gập gọn báng 100% sang hông mà vẫn bắn ngon lành, và thay nòng chuyển nhanh giữa 5.56mm, .300 AAC Blackout lẫn 7.62×39mm.",
-        "Nhân sự gắn liền: SIG MCX (GFL1 — 5★ AR #338, chưa lên GFL2; cô nàng đặc nhiệm năng động, thông minh, rất thích tự nghĩ ra mấy trò chơi bài lá để rủ Chỉ huy chơi cùng — chưa có mặt trên tàu Elmo)."
+        "Sát thủ chiến thuật của SIG Sauer ra mắt năm 2015 (nền tảng khai sinh dòng MCX SPEAR / XM7): giữ nguyên hệ điều khiển AR-15 nhưng nâng lên pít-tông hành trình ngắn kèm cặp lò xo hồi vị kép nằm gọn trên bệ khóa — xóa sổ hoàn toàn ống đệm trong báng.",
+        "Nhờ vậy báng gập gọn 100% sang hông vẫn bắn ngon lành và đổi nhanh giữa 5.56mm, .300 Blackout lẫn 7.62×39mm.",
+        "Nhân sự gắn liền: GFL1: SIG MCX (5★ AR) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo."
       ],
-      "full_lore": "Sát thủ chiến thuật thế hệ mới của SIG Sauer (ra mắt năm 2015 — chính là nền tảng khai sinh dòng MCX SPEAR / XM7 trúng thầu Quân đội Mỹ). Giữ nguyên hệ nút điều khiển quen thuộc như AR-15, nhưng ruột máy nâng cấp lên pít-tông hành trình ngắn kèm cặp lò xo hồi vị kép nằm gọn phía trên bệ khóa nòng — xóa sổ hoàn toàn ống lò xo trong báng (buffer tube) của AR-15 (tiến hóa vượt trội so với nguyên mẫu LR-300 đã lên sổ trước đây). Nhờ vậy súng gập gọn báng 100% sang hông mà vẫn bắn ngon lành, và thay nòng chuyển nhanh giữa 5.56mm, .300 AAC Blackout lẫn 7.62×39mm.",
-      "tdoll_note": "SIG MCX (GFL1 — 5★ AR #338, chưa lên GFL2; cô nàng đặc nhiệm năng động, thông minh, rất thích tự nghĩ ra mấy trò chơi bài lá để rủ Chỉ huy chơi cùng — chưa có mặt trên tàu Elmo).",
+      "full_lore": "Sát thủ chiến thuật của SIG Sauer ra mắt năm 2015 (nền tảng khai sinh dòng MCX SPEAR / XM7): giữ nguyên hệ điều khiển AR-15 nhưng nâng lên pít-tông hành trình ngắn kèm cặp lò xo hồi vị kép nằm gọn trên bệ khóa — xóa sổ hoàn toàn ống đệm trong báng. Nhờ vậy báng gập gọn 100% sang hông vẫn bắn ngon lành và đổi nhanh giữa 5.56mm, .300 Blackout lẫn 7.62×39mm.",
+      "tdoll_note": "GFL1: SIG MCX (5★ AR) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/vn_tdolls/gfl1_sig_mcx.webp",
       "tdoll_name": "SIG MCX",
@@ -1006,58 +1081,107 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "asteria",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "nhấn chốt gập gọn báng sang hông, soi cụm lò xo kép phía trên bệ khóa với giọng nhẹ nhưng sắc",
-      "text": "Bỏ hẳn ống lò xo trong báng, thay bằng cặp lò xo kép nằm gọn trên bệ khóa. Báng gập sát hông mà vẫn bắn ngon lành. Dòng AR-15 của chúng ta suốt mấy chục năm không làm nổi chuyện này."
+      "action": "nhấn chốt gập báng sang hông, soi cụm lò xo kép trên bệ khóa",
+      "text": "Bỏ hẳn ống lò xo trong báng để gập sát hông mà vẫn bắn ngon lành. Dòng AR-15 của chúng ta suốt mấy chục năm không làm nổi chuyện này.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "asteria",
+          "expr": "serious"
+        },
+        {
+          "slot": "right",
+          "speaker": "klukai",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "klukai",
       "expr": "smug",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
-      "action": "khoanh tay kiêu hãnh, miễn cưỡng nhưng không giấu được ánh mắt chuyên gia",
-      "text": "HK416 cũng có pít-tông hành trình ngắn, đừng tưởng tôi chưa thấy. Nhưng thay nòng giữa .300 Blackout cận âm với 5.56mm nhanh thế này thì… tôi phải công nhận. Gập báng mang đi đột kích gọn thật."
+      "action": "khoanh tay kiêu hãnh, ánh mắt chuyên gia không giấu nổi",
+      "text": "HK416 cũng dùng pít-tông ngắn, đừng tưởng tôi chưa thấy. Nhưng thay nòng giữa .300 Blackout với 5.56mm nhanh thế này thì… tôi phải công nhận. Gập báng đột kích gọn thật.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "klukai",
+          "expr": "smug"
+        },
+        {
+          "slot": "right",
+          "speaker": "asteria",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "asteria",
-      "expr": "happy",
+      "expr": "smile",
       "slot": "left",
       "motion": "nod",
       "action": "nhếch môi cười nhẹ",
-      "text": "Cô vừa nói \"phải công nhận\". Tôi sẽ ghi nhớ câu đó."
+      "text": "Cô vừa nói 'phải công nhận'. Tôi sẽ ghi nhớ câu đó.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "asteria",
+          "expr": "smile"
+        },
+        {
+          "slot": "right",
+          "speaker": "klukai",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "klukai",
-      "expr": "smug",
-      "slot": "right",
+      "expr": "angry",
+      "slot": "left",
       "motion": "nod",
       "action": "hất cằm không quay đầu",
-      "text": "Tôi công nhận khẩu súng. Không phải công nhận cô."
+      "text": "Tôi công nhận khẩu súng. Không phải công nhận cô.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "klukai",
+          "expr": "angry"
+        },
+        {
+          "slot": "right",
+          "speaker": "asteria",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "leva",
       "expr": "smug",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
       "action": "chống cằm cười nửa miệng đầy ẩn ý",
-      "text": "Fufu~ Cô nàng SIG MCX mà rơi xuống tàu Elmo thì chắc tối nào cũng lập sòng bài suốt đêm với con nhóc Lenna. Rồi thế nào hai đứa đó cũng lôi ông chủ vào bàn."
+      "text": "Fufu~ Cô nàng SIG MCX mà rơi xuống tàu Elmo thì tối nào cũng lập sòng bài suốt đêm với con nhóc Lenna, rồi thế nào cũng lôi ông chủ vào bàn."
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "klukai",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "serious",
+      "slot": "left",
       "motion": "nod",
       "action": "hừ nhẹ một tiếng",
       "text": "Chỉ huy mà ngồi vào bàn với hai đứa đó là thua sạch túi."
@@ -1066,8 +1190,8 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "leva",
-      "expr": "neutral",
-      "slot": "left",
+      "expr": "smug",
+      "slot": "right",
       "motion": "nod",
       "action": "chìa tay ra trước mặt Chỉ huy",
       "text": "Thua cũng phải nộp phí vào bàn. Mười Caps nhé ông chủ~"
@@ -1077,25 +1201,26 @@
       "chapter": "w3",
       "speaker": "mayling",
       "expr": "happy",
-      "slot": "right",
+      "slot": "left",
       "motion": "bounce",
-      "action": "đẩy thùng gỗ thứ hai ra giữa sàn, nắp vừa bật đã thấy viền kim loại tròn dẹt to chảng lấp ló",
-      "text": "Đủ rồi mấy chị ơi, thùng tiếp theo nặng khiếp! Chị Mosin, chị Papasha lại đây xem có phải đồ nhà mấy chị không nè!"
+      "action": "đẩy thùng gỗ thứ hai ra giữa sàn, viền đĩa thép tròn dẹt lấp ló",
+      "text": "Đủ rồi mấy chị ơi, thùng tiếp theo nặng khiếp! Chị Mosin, chị Papasha lại xem có phải đồ nhà mấy chị không nè!",
+      "sfx": "crate_latch_open"
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "nagant",
-      "expr": "neutral",
-      "slot": "left",
-      "motion": "nod",
-      "action": "ló đầu khỏi đám đông, hít một hơi sâu như đánh hơi đồng hương",
+      "expr": "excited",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "ló đầu khỏi đám đông, hít một hơi sâu",
       "text": "Mùi dầu súng Đông Âu đặc trưng lắm… Để tôi xem nào!"
     },
     {
       "type": "narration",
       "chapter": "w3",
-      "bg": "armory_ordnance",
+      "bg": "armory_workbench",
       "bg_zoom": 1.0,
       "tag": "CỤM 2 // ĐĨA HÁT XÔ VIẾT & NÒNG XOAY NƯỚC Ý",
       "title": "CỤM 2: ĐĨA HÁT XÔ VIẾT & NÒNG XOAY NƯỚC Ý",
@@ -1105,54 +1230,55 @@
     {
       "type": "weapon_card",
       "chapter": "w4",
-      "bg": "armory_ordnance",
+      "bg": "armory_workbench",
       "bg_zoom": 1.04,
-      "weapon_key": "ep40_wwii_soviet_dp_28_lmg_nexus_8337",
+      "weapon_key": "ep40_soviet_dp_28_lmg",
       "index": 4,
-      "name": "WWII — Soviet DP-28 LMG (Nexus #83370)",
-      "subtitle": "POVcombat",
-      "source_mod": "POVcombat",
+      "name": "Soviet DP-28 LMG",
+      "subtitle": "Elmo Armory · Liên Xô (1928)",
+      "source_mod": "Elmo Armory · Liên Xô (1928)",
       "universe": "GFL1",
       "image": "custom_images/p2_t40_dp28.jpg",
       "bullets": [
-        "Khẩu trung liên bộ binh kinh điển Degtyaryov DP-27 / DP-28 của Liên Xô (1928), nổi danh toàn cầu với biệt danh \"Đĩa Hát\" (Record Player) nhờ chiếc băng đạn đĩa dẹt 47 viên nằm úp ngang quay tròn ngay trên đỉnh thân súng.",
-        "Bắn đạn trường có vành uy lực 7.62×54mmR (dùng chung kho đạn với Mosin-Nagant, SVD và SVU), cấu trúc khóa nòng cánh gạt đối xứng siêu đơn giản chịu bùn tuyết cực lì.",
-        "Nhược điểm đời đầu là lò xo hồi vị nằm ngay dưới nòng nên bắn nóng lâu dễ nhão (đời sau DPM phải dời lò xo ra ống sau báng).",
-        "Nhân sự gắn liền: DP28 (GFL1 — 2★ MG, chưa lên GFL2; chị đại hiền hậu, điềm đạm như người mẹ luôn bảo bọc đồng đội, được cộng đồng yêu mến gắn liền với biệt danh huyền thoại \"Lord Tachanka\" — chưa có mặt trên tàu Elmo)."
+        "Trung liên bộ binh Degtyaryov DP-27 / DP-28 của Liên Xô, biệt danh 'Đĩa Hát' nhờ băng đạn đĩa dẹt 47 viên úp ngang quay tròn trên đỉnh thân.",
+        "Bắn đạn 7.62×54mmR (chung kho đạn Mosin-Nagant, SVD, SVU), khóa nòng cánh gạt đối xứng chịu bùn tuyết cực lì; đời đầu đặt lò xo hồi vị dưới nòng nên bắn nóng lâu dễ nhão (đời sau DPM dời ra ống sau báng).",
+        "Nhân sự gắn liền: GFL1: DP28 (2★ MG) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo."
       ],
-      "full_lore": "Khẩu trung liên bộ binh kinh điển Degtyaryov DP-27 / DP-28 của Liên Xô (1928), nổi danh toàn cầu với biệt danh \"Đĩa Hát\" (Record Player) nhờ chiếc băng đạn đĩa dẹt 47 viên nằm úp ngang quay tròn ngay trên đỉnh thân súng. Bắn đạn trường có vành uy lực 7.62×54mmR (dùng chung kho đạn với Mosin-Nagant, SVD và SVU), cấu trúc khóa nòng cánh gạt đối xứng siêu đơn giản chịu bùn tuyết cực lì. Nhược điểm đời đầu là lò xo hồi vị nằm ngay dưới nòng nên bắn nóng lâu dễ nhão (đời sau DPM phải dời lò xo ra ống sau báng).",
-      "tdoll_note": "DP28 (GFL1 — 2★ MG, chưa lên GFL2; chị đại hiền hậu, điềm đạm như người mẹ luôn bảo bọc đồng đội, được cộng đồng yêu mến gắn liền với biệt danh huyền thoại \"Lord Tachanka\" — chưa có mặt trên tàu Elmo).",
+      "full_lore": "Trung liên bộ binh Degtyaryov DP-27 / DP-28 của Liên Xô, biệt danh 'Đĩa Hát' nhờ băng đạn đĩa dẹt 47 viên úp ngang quay tròn trên đỉnh thân. Bắn đạn 7.62×54mmR (chung kho đạn Mosin-Nagant, SVD, SVU), khóa nòng cánh gạt đối xứng chịu bùn tuyết cực lì; đời đầu đặt lò xo hồi vị dưới nòng nên bắn nóng lâu dễ nhão (đời sau DPM dời ra ống sau báng).",
+      "tdoll_note": "GFL1: DP28 (2★ MG) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/vn_tdolls/gfl1_dp28.webp",
       "tdoll_name": "DP28",
-      "tdoll_ver": "GFL1"
+      "tdoll_ver": "GFL1",
+      "bgm_cmd": "switch:gfl1_base"
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "nagant",
-      "expr": "neutral",
-      "slot": "left",
+      "expr": "excited",
+      "slot": "right",
       "motion": "bounce",
-      "action": "vỗ nhẹ lên chiếc băng đĩa 47 viên như vỗ vai người thân lâu ngày gặp lại",
-      "text": "Băng đạn đĩa 47 viên, khóa nòng cánh gạt bất tử trong tuyết lạnh, lại ăn chung nguồn đạn 7.62×54mmR với tôi! Bà chị lớn DP28 hiền hậu của gia đình chúng ta đây rồi!"
+      "action": "vỗ nhẹ lên chiếc băng đĩa 47 viên như gặp người thân",
+      "text": "Băng đĩa 47 viên, khóa cánh gạt bất tử trong tuyết lạnh, lại ăn chung đạn 7.62×54mmR với tôi! Bà chị lớn DP28 hiền hậu của gia đình chúng ta đây rồi!",
+      "sfx": "metal_clang_heavy"
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "papasha",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "nod",
-      "action": "ló đầu ra vỗ vỗ vào băng trống tròn của mình như khoe huy hiệu",
-      "text": "Chị Mosin đừng chỉ nhận mỗi chị lớn — nhà em cũng có trống tròn 71 viên đây này! Mà bà chị DP kia nhìn băng đạn úp ngang đúng như cái đĩa hát thật, chỉ thiếu mỗi cái kim thôi! Sau này chị ấy lên tàu nghe mọi người gọi biệt danh 'Lord Tachanka' chắc lại cười hiền khô đi pha trà cho cả phòng!"
+      "expr": "happy",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "vỗ vào băng trống tròn, cười rạng rỡ",
+      "text": "Nhà em cũng có trống 71 viên nè! Đĩa hát này chị ấy lên tàu nghe biệt danh 'Lord Tachanka' chắc lại cười hiền đi pha trà cho cả phòng!"
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "nagant",
       "expr": "happy",
-      "slot": "left",
+      "slot": "right",
       "motion": "bounce",
       "action": "bật cười sảng khoái",
       "text": "Cái kim chính là viên đạn đó Papasha. Quay hết một vòng 47 viên là hết bài nhạc luôn!"
@@ -1161,30 +1287,30 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "mayling",
-      "expr": "exhausted",
-      "slot": "right",
+      "expr": "shock",
+      "slot": "left",
       "motion": "shake",
-      "action": "ôm đầu nhìn chồng bốn cái băng đĩa dẹt to chảng như mâm cơm chiếm hết nửa bàn",
-      "text": "Mấy cái băng này dẹt mà to bằng cái mâm cơm luôn! Em xếp vào ngăn tủ tiêu chuẩn nào cho vừa đây?! Đặt đứng thì đổ, đặt nằm thì khỏi đóng cửa tủ!!"
+      "action": "ôm đầu nhìn chồng bốn cái băng đĩa to bằng mâm cơm",
+      "text": "Mấy cái băng này dẹt mà to bằng cái mâm cơm luôn! Đặt đứng thì đổ, đặt nằm thì khỏi đóng cửa tủ — em nhét vào ngăn kho nào cho vừa đây?!",
+      "sfx": "sweat_drop"
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "balthilde",
       "expr": "happy",
-      "slot": "left",
+      "slot": "right",
       "motion": "bounce",
-      "action": "gõ cờ-lê kêu boong boong lên vành đĩa thép, cười phóng khoáng",
+      "action": "gõ cờ-lê boong boong lên vành đĩa thép, cười phóng khoáng",
       "text": "Xếp như xếp đĩa ăn cơm chứ sao! Mười cái một chồng, buộc dây thừng lại là xong. Tối buồn muốn nghe nhạc thì ra quay tay!",
-      "sfx": "metal_clang_heavy",
-      "screen_shake": true
+      "sfx": "metal_clang_heavy"
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "mayling",
-      "expr": "scared",
-      "slot": "right",
+      "expr": "angry",
+      "slot": "left",
       "motion": "nod",
       "action": "trợn mắt kêu oai oái",
       "text": "Chị Balthilde đừng có đùa nữa!!"
@@ -1192,22 +1318,22 @@
     {
       "type": "weapon_card",
       "chapter": "w5",
-      "bg": "armory_ordnance",
+      "bg": "armory_workbench",
       "bg_zoom": 1.06,
-      "weapon_key": "ep40_beretta_px4_storm_nexus_27681",
+      "weapon_key": "ep40_beretta_px4_storm",
       "index": 5,
-      "name": "Beretta PX4 Storm (Nexus #27681)",
-      "subtitle": "GaigeStorm",
-      "source_mod": "GaigeStorm",
+      "name": "Beretta PX4 Storm",
+      "subtitle": "Elmo Armory · Ý (Beretta)",
+      "source_mod": "Elmo Armory · Ý (Beretta)",
       "universe": "GFL1",
       "image": "custom_images/p2_t40_px4.jpg",
       "bullets": [
-        "Súng lục bán tự động hiện đại của hãng Beretta (Ý, ra mắt 2004), khung polymer bo cong mượt mà như súng khoa học viễn tưởng, cỡ đạn 9×19mm (17 viên, kèm bản .40 S&W và .45 ACP).",
-        "Điểm độc lạ khiến dân chơi súng mê tít nằm ở cơ chế nòng xoay khóa nòng (Rotating Barrel) kế thừa từ dòng Beretta 8000 Cougar: thay vì đuôi nòng hạ nghiêng xuống kiểu Browning, cả ống nòng tự xoay quanh trục để mở khóa, triệt tiêu đáng kể lực hất đầu nòng giúp bắn liên tiếp cực êm và đầm tay.",
-        "Nhân sự gắn liền: Px4 Storm (GFL1 — 5★ HG, chưa lên GFL2; quý cô thông minh, sắc sảo, cực kỳ thực dụng và giỏi tính toán từng đồng lợi nhuận — chưa có mặt trên tàu Elmo)."
+        "Súng lục bán tự động hiện đại của Beretta (Ý, 2004), khung polymer bo cong mượt mà, cỡ 9×19mm (17 viên, có bản .40 S&W và .45 ACP).",
+        "Điểm độc lạ ăn tiền là cơ chế nòng xoay khóa nòng (Rotating Barrel) kế thừa từ dòng Cougar: cả ống nòng tự xoay quanh trục để mở khóa thay vì hạ nghiêng, triệt tiêu đáng kể lực hất đầu nòng giúp bắn liên tiếp cực êm.",
+        "Nhân sự gắn liền: GFL1: Px4 Storm (5★ HG) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo."
       ],
-      "full_lore": "Súng lục bán tự động hiện đại của hãng Beretta (Ý, ra mắt 2004), khung polymer bo cong mượt mà như súng khoa học viễn tưởng, cỡ đạn 9×19mm (17 viên, kèm bản .40 S&W và .45 ACP). Điểm độc lạ khiến dân chơi súng mê tít nằm ở cơ chế nòng xoay khóa nòng (Rotating Barrel) kế thừa từ dòng Beretta 8000 Cougar: thay vì đuôi nòng hạ nghiêng xuống kiểu Browning, cả ống nòng tự xoay quanh trục để mở khóa, triệt tiêu đáng kể lực hất đầu nòng giúp bắn liên tiếp cực êm và đầm tay.",
-      "tdoll_note": "Px4 Storm (GFL1 — 5★ HG, chưa lên GFL2; quý cô thông minh, sắc sảo, cực kỳ thực dụng và giỏi tính toán từng đồng lợi nhuận — chưa có mặt trên tàu Elmo).",
+      "full_lore": "Súng lục bán tự động hiện đại của Beretta (Ý, 2004), khung polymer bo cong mượt mà, cỡ 9×19mm (17 viên, có bản .40 S&W và .45 ACP). Điểm độc lạ ăn tiền là cơ chế nòng xoay khóa nòng (Rotating Barrel) kế thừa từ dòng Cougar: cả ống nòng tự xoay quanh trục để mở khóa thay vì hạ nghiêng, triệt tiêu đáng kể lực hất đầu nòng giúp bắn liên tiếp cực êm.",
+      "tdoll_note": "GFL1: Px4 Storm (5★ HG) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/vn_tdolls/gfl1_px4_storm.webp",
       "tdoll_name": "Px4 Storm",
@@ -1217,21 +1343,46 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "welrod",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
       "motion": "nod",
       "action": "xoay nhẹ ống nòng giữa hai ngón tay, nghiêng đầu thưởng thức",
-      "text": "Nòng xoay quanh trục chứ không hạ nghiêng. Rất Ý: người ngoài không thấy cơ chế phức tạp bên trong, chỉ thấy khẩu súng chạy êm như tơ. Tinh tế đúng chuẩn cơ khí Ý."
+      "text": "Nòng xoay quanh trục chứ không hạ nghiêng. Rất Ý: người ngoài không thấy cơ chế phức tạp bên trong, chỉ thấy khẩu súng chạy êm như tơ. Tinh tế đúng chuẩn cơ khí Ý.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "welrod",
+          "expr": "happy"
+        },
+        {
+          "slot": "right",
+          "speaker": "leva",
+          "expr": "neutral"
+        }
+      ],
+      "bgm_cmd": "switch:gfl2_lounge"
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "leva",
       "expr": "happy",
-      "slot": "right",
+      "slot": "left",
       "motion": "bounce",
-      "action": "mắt sáng rực như thấy kho báu khi nghe tới tính cách chủ nhân",
-      "text": "Thông minh, thực dụng, lại giỏi tính toán từng đồng lợi nhuận à? Tri kỷ của đời tôi đây rồi! Cô Px4 Storm mà rơi xuống Commonwealth thì hai chị em tôi hợp tác vặt sạch Nắp chai của giới thương lái Diamond City trong một buổi sáng ngay!"
+      "action": "mắt sáng rực khi nghe tính cách chủ nhân",
+      "text": "Thực dụng lại giỏi tính từng đồng lợi nhuận à? Tri kỷ đời tôi đây rồi! Cô ấy mà tới là hai chị em tôi vặt sạch Caps Diamond City trong một buổi sáng!",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "leva",
+          "expr": "happy"
+        },
+        {
+          "slot": "right",
+          "speaker": "welrod",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
@@ -1241,27 +1392,63 @@
       "slot": "left",
       "motion": "nod",
       "action": "nhấp ngụm trà, không ngẩng đầu",
-      "text": "Vặt thương lái Diamond City thì phải có kế hoạch rút lui sạch sẽ. Hai cô đã tính xong đường rút chưa?"
+      "text": "Vặt thương lái Diamond City thì phải có kế hoạch rút lui sạch sẽ. Hai cô đã tính xong đường rút chưa?",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "welrod",
+          "expr": "neutral"
+        },
+        {
+          "slot": "right",
+          "speaker": "leva",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "leva",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "smug",
+      "slot": "left",
       "motion": "nod",
-      "action": "búng đồng Caps lên cao rồi bắt gọn trong lòng bàn tay",
-      "text": "Kế hoạch rút lui thì tính riêng. Phí tư vấn: năm mươi Caps."
+      "action": "búng đồng Caps lên cao rồi bắt gọn",
+      "text": "Kế hoạch rút lui thì tính riêng. Phí tư vấn: năm mươi Caps.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "leva",
+          "expr": "smug"
+        },
+        {
+          "slot": "right",
+          "speaker": "welrod",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "welrod",
-      "expr": "happy",
+      "expr": "smug",
       "slot": "left",
       "motion": "nod",
       "action": "đặt tách trà xuống đĩa rất nhẹ, mỉm cười tao nhã",
-      "text": "Phí tư vấn chiến thuật của tôi còn cao hơn thế nhiều đấy. Hy vọng hai cô trả nổi."
+      "text": "Phí tư vấn chiến thuật của tôi còn cao hơn thế nhiều đấy. Hy vọng hai cô trả nổi.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "welrod",
+          "expr": "smug"
+        },
+        {
+          "slot": "right",
+          "speaker": "leva",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
@@ -1270,16 +1457,16 @@
       "expr": "smug",
       "slot": "right",
       "motion": "nod",
-      "action": "đặt khay thuốc xuống, nghiêng người dòm vào chiếc thùng trường dài đen tuyền cuối bàn, giọng kéo dài ranh mãnh",
-      "text": "Chị Mayling ơi, sao cái thùng cuối cùng lại bọc chốt kín mít như hàng cấm vậy~♡ Mở nhanh đi mở nhanh đi, Zako~"
+      "action": "nghiêng người dòm thùng trường dài đen tuyền cuối bàn, giọng ranh mãnh",
+      "text": "Chị Mayling ơi, sao cái thùng cuối cùng lại bọc chốt kín mít như hàng cấm vậy~ Mở nhanh đi mở nhanh đi, Zako~"
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "mayling",
-      "expr": "happy",
+      "expr": "tentative",
       "slot": "left",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "cầm xà beng nín thở gạt chốt khóa nặng trịch",
       "text": "Em mở đây! Chị NTW-20 với chị Makiatto đứng sát lại nhé — còn Chỉ huy thì… chuẩn bị tinh thần đi ạ!",
       "sfx": "crate_latch_open"
@@ -1299,64 +1486,114 @@
       "chapter": "w6",
       "bg": "armory_ordnance",
       "bg_zoom": 1.02,
-      "weapon_key": "ep40_dsr_50_high_power_sniper_rifle_n",
+      "weapon_key": "ep40_dsr_50_high_power_sniper_rifle",
       "index": 6,
-      "name": "DSR-50 — High Power Sniper Rifle (Nexus #37872)",
-      "subtitle": "Geffx",
-      "source_mod": "Geffx",
+      "name": "DSR-50 — High Power Sniper Rifle",
+      "subtitle": "Elmo Armory · Đức (DSR-Precision)",
+      "source_mod": "Elmo Armory · Đức (DSR-Precision)",
       "universe": "GFL2",
       "image": "custom_images/p2_t40_dsr50.jpg",
       "bullets": [
-        "Quái vật bắn tỉa công phá Bullpup cỡ .50 BMG của hãng DSR-Precision (Đức) (phóng đại gia cường từ dòng DSR-1), lên đạn tay kiểu Bolt-action, nòng thả nổi tự do và gắn sẵn chụp bù giật thủy lực khổng lồ hãm bớt cơn địa chấn của viên đạn .50.",
-        "Điểm thiết kế \"hack não\" nổi tiếng nhất thế giới: một hốc kẹp băng đạn dự phòng đặt ngay phía trước vòng cò — người ngoài nhìn lướt cứ tưởng súng nạp hai băng cùng lúc, thực chất súng chỉ ăn đạn từ băng phía sau báng, còn hốc trước sinh ra để xạ thủ rút thay băng trong tích tắc mà không phải rời mắt khỏi ống ngắm.",
-        "Nhân sự gắn liền: DSR-50 (GFL1 — 5★ RF) ➔ Loreley (GFL2 — Elite 5★ SSR, quán quân bình chọn fan; nổi tiếng là \"chị đại quyến rũ bậc nhất Griffin\" với giọng nói ngọt lịm đầy ma mị, chuyên trêu ghẹo Chỉ huy tới đỏ mặt — chưa có mặt trên tàu Elmo)."
+        "Quái vật bắn tỉa công phá Bullpup cỡ .50 BMG của DSR-Precision (Đức), lên đạn tay Bolt-action, nòng thả nổi và chụp bù giật thủy lực khổng lồ.",
+        "Điểm thiết kế đánh lừa thị giác nổi tiếng nhất: một hốc kẹp băng dự phòng đặt ngay trước vòng cò — súng chỉ ăn đạn từ băng sau báng, còn hốc trước giúp xạ thủ rút thay băng trong tích tắc mà không rời mắt khỏi ống ngắm.",
+        "Nhân sự gắn liền: GFL1: DSR-50 (5★ RF) ➔ GFL2: Loreley (Elite 5★ SSR) · Chưa có mặt trên Elmo."
       ],
-      "full_lore": "Quái vật bắn tỉa công phá Bullpup cỡ .50 BMG của hãng DSR-Precision (Đức) (phóng đại gia cường từ dòng DSR-1), lên đạn tay kiểu Bolt-action, nòng thả nổi tự do và gắn sẵn chụp bù giật thủy lực khổng lồ hãm bớt cơn địa chấn của viên đạn .50. Điểm thiết kế \"hack não\" nổi tiếng nhất thế giới: một hốc kẹp băng đạn dự phòng đặt ngay phía trước vòng cò — người ngoài nhìn lướt cứ tưởng súng nạp hai băng cùng lúc, thực chất súng chỉ ăn đạn từ băng phía sau báng, còn hốc trước sinh ra để xạ thủ rút thay băng trong tích tắc mà không phải rời mắt khỏi ống ngắm.",
-      "tdoll_note": "DSR-50 (GFL1 — 5★ RF) ➔ Loreley (GFL2 — Elite 5★ SSR, quán quân bình chọn fan; nổi tiếng là \"chị đại quyến rũ bậc nhất Griffin\" với giọng nói ngọt lịm đầy ma mị, chuyên trêu ghẹo Chỉ huy tới đỏ mặt — chưa có mặt trên tàu Elmo).",
+      "full_lore": "Quái vật bắn tỉa công phá Bullpup cỡ .50 BMG của DSR-Precision (Đức), lên đạn tay Bolt-action, nòng thả nổi và chụp bù giật thủy lực khổng lồ. Điểm thiết kế đánh lừa thị giác nổi tiếng nhất: một hốc kẹp băng dự phòng đặt ngay trước vòng cò — súng chỉ ăn đạn từ băng sau báng, còn hốc trước giúp xạ thủ rút thay băng trong tích tắc mà không rời mắt khỏi ống ngắm.",
+      "tdoll_note": "GFL1: DSR-50 (5★ RF) ➔ GFL2: Loreley (Elite 5★ SSR) · Chưa có mặt trên Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/tdolls/gfl2_loreley_full.webp",
       "tdoll_name": "Loreley",
-      "tdoll_ver": "GFL2"
+      "tdoll_ver": "GFL2",
+      "bgm_cmd": "switch:refitting"
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "ntw_20",
-      "expr": "serious",
-      "slot": "right",
+      "expr": "neutral",
+      "slot": "left",
       "motion": "nod",
-      "action": "cúi sát báng súng soi kỹ hai hốc băng cùng chụp bù giật thủy lực, giọng phẳng đầy tôn trọng",
-      "text": "Hốc băng phía trước vòng cò chỉ là khe gài dự phòng, súng ăn đạn từ băng sau. Thiết kế đánh lừa thị giác nhưng cực kỳ thực dụng — xạ thủ không phải rời ống ngắm mới thay băng được. Tôi thích kiểu này."
+      "action": "cúi sát soi hai hốc băng cùng chụp bù giật thủy lực, giọng đầy tôn trọng",
+      "text": "Hốc trước vòng cò chỉ là khe gài dự phòng, súng ăn đạn từ băng sau. Thiết kế đánh lừa thị giác nhưng cực kỳ thực dụng — thay băng không phải rời ống ngắm. Tôi thích kiểu này.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "ntw_20",
+          "expr": "neutral"
+        },
+        {
+          "slot": "right",
+          "speaker": "makiatto",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "makiatto",
-      "expr": "happy",
+      "expr": "smug",
       "slot": "left",
       "motion": "nod",
       "action": "khoanh tay cười nhạt, ánh mắt kiêu kỳ",
-      "text": "Bullpup Đức, nòng thả nổi, đạn .50 BMG, lên đạn tay. Cô đang mê khẩu nào vậy, NTW? Khẩu pháo của cô đâu có cái \"hốc dự phòng thông minh\" đó."
+      "text": "Bullpup Đức, nòng thả nổi, đạn .50 BMG, lên đạn tay. Cô đang mê khẩu nào vậy, NTW? Khẩu pháo của cô đâu có cái 'hốc dự phòng thông minh' đó.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "makiatto",
+          "expr": "smug"
+        },
+        {
+          "slot": "right",
+          "speaker": "ntw_20",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "ntw_20",
       "expr": "neutral",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "không ngẩng đầu, đáp gọn",
-      "text": "Súng của tôi nặng hơn. Tôi không cần khéo, tôi cần đủ lực."
+      "text": "Súng của tôi nặng hơn. Tôi không cần khéo, tôi cần đủ lực.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "ntw_20",
+          "expr": "neutral"
+        },
+        {
+          "slot": "right",
+          "speaker": "makiatto",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "makiatto",
-      "expr": "neutral",
+      "expr": "angry",
       "slot": "left",
       "motion": "nod",
       "action": "ngẩng cao cằm",
-      "text": "Đủ lực mà không khéo thì chỉ là cái búa."
+      "text": "Đủ lực mà không khéo thì chỉ là cái búa.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "makiatto",
+          "expr": "angry"
+        },
+        {
+          "slot": "right",
+          "speaker": "ntw_20",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
@@ -1365,18 +1602,21 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "lật mảnh giấy hồ sơ dán trong nắp thùng, đọc to rành rọt",
-      "text": "À, hồ sơ mới cập nhật ghi chủ nhân khẩu này nay mang mật danh là Loreley đó! Chị đại quyến rũ bậc nhất nhà Griffin, nghe nói giọng ngọt lịm tới mức Chỉ huy nghe một lần là đỏ bừng mặt luôn!"
+      "action": "lật mảnh giấy hồ sơ dán nắp thùng, đọc rành rọt",
+      "text": "Hồ sơ mới ghi chủ nhân khẩu này nay là Loreley đó! Chị đại quyến rũ bậc nhất Griffin, giọng ngọt lịm tới mức Chỉ huy nghe một lần là đỏ mặt luôn!"
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "springfield",
-      "expr": "happy",
+      "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "đặt tách trà xuống bàn đánh CẠCH rất nhẹ, trên môi vẫn giữ nguyên nụ cười dịu dàng nhưng một luồng khí lạnh buốt bất chợt lan quanh lưng Chỉ huy",
-      "text": "Ara ara~ Ra vậy. Một đối thủ quyến rũ bậc nhất cơ đấy. Chỉ huy này, ly trà hôm nay đột nhiên nguội nhanh quá, hay là tôi nhìn nhầm nhiệt độ của căn phòng nhỉ?"
+      "action": "đặt tách trà xuống bàn đánh cạch rất nhẹ, nụ cười dịu dàng mà khí lạnh lan khắp lưng Chỉ huy",
+      "text": "Ara ara~ Ra vậy. Một đối thủ quyến rũ bậc nhất cơ đấy. Chỉ huy này, ly trà hôm nay đột nhiên nguội nhanh quá, hay là tôi nhìn nhầm nhiệt độ căn phòng nhỉ?",
+      "sfx": "glare_chill",
+      "fx": "deadpan",
+      "bgm_cmd": "cut"
     },
     {
       "type": "dialogue",
@@ -1384,28 +1624,31 @@
       "speaker": "colphne",
       "expr": "happy",
       "slot": "right",
-      "motion": "bounce",
-      "action": "ôm bụng cười khanh khách, chọc thẳng ngón tay vào hông Chỉ huy",
-      "text": "Ôi~♡ Ông chú đổ mồ hôi hột rồi kìa~ Zako~ Zako~♡ Nhà mình sắp có chị đại thứ hai lên tranh sủng rồi chăng~"
+      "motion": "jump",
+      "action": "ôm bụng cười khanh khách, chọc ngón tay vào hông Chỉ huy",
+      "text": "Ôi~ Ông chú đổ mồ hôi hột rồi kìa~ Zako~ Zako~ Nhà mình sắp có chị đại thứ hai lên tranh sủng rồi chăng~",
+      "bgm_cmd": "switch:kalina_shop"
     },
     {
       "type": "narration",
       "chapter": "w6",
       "bg": "armory_ordnance",
-      "text": "Chỉ huy: (nuốt khan một ngụm, vội vàng giơ tay lau trán) \"Nhắc lại lần cuối, cô ấy chưa có mặt trên tàu! Chưa tới! Chưa tới đâu Springfield ơi!!\""
+      "text": "Chỉ huy nuốt khan một ngụm, vội giơ hai tay xua lia lịa ra hiệu nhắc đi nhắc lại rằng Loreley hoàn toàn chưa có mặt trên tàu Elmo.",
+      "sfx": "sweat_drop"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "leva",
-      "expr": "neutral",
+      "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "gõ bút lên sổ kiểm kê, xoay đồng Caps giữa các ngón tay cơ khí",
-      "text": "Chốt sổ nhé: sáu khẩu, sáu chủ nhân, và không chủ nhân nào đang có mặt trên tàu. Tức là chưa ai phải trả phí chỗ ở — mà bao giờ Px4 Storm với SIG MCX lên tàu thì cứ chuẩn bị mở sòng bài thu Caps đi là vừa~",
-      "bg": "armory_ordnance",
+      "action": "gõ bút lên sổ kiểm kê, xoay đồng Caps",
+      "text": "Chốt sổ nhé: sáu khẩu, sáu chủ nhân, chưa ai có mặt trên tàu. Bao giờ Px4 Storm với SIG MCX tới thì cứ chuẩn bị mở sòng bài thu Caps đi là vừa~",
+      "bg": "armory_main",
+      "sfx": "book_slam",
+      "bgm_cmd": "switch:your_story",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:lunar_phase",
       "clear_stage": true
     },
     {
@@ -1422,17 +1665,17 @@
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "klukai",
-      "expr": "smug",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "khoanh tay liếc sang, giọng kiêu hãnh không nhượng bộ",
+      "action": "khoanh tay liếc sang, giọng kiêu hãnh",
       "text": "Có lên tàu thì cũng phải qua tay tôi kiểm tra năng lực trước. Tiêu chuẩn của tôi cao lắm."
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "makiatto",
-      "expr": "neutral",
+      "expr": "smug",
       "slot": "right",
       "motion": "nod",
       "action": "không ngẩng đầu khỏi khẩu DSR-50, đáp lạnh băng",
@@ -1445,18 +1688,30 @@
       "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "mỉm cười hiền hậu nâng lại tách trà ấm, ánh mắt dịu dàng nhưng đầy ẩn ý nhìn thẳng sang Chỉ huy",
-      "text": "Hôm nay kiểm kê vất vả rồi — Chỉ huy lại đây uống tách trà nóng với chị Springfield cho đỡ… toát mồ hôi lạnh nhé~"
+      "action": "mỉm cười hiền hậu nâng tách trà ấm, ánh mắt đầy ẩn ý nhìn Chỉ huy",
+      "text": "Hôm nay kiểm kê vất vả rồi — Chỉ huy lại đây uống tách trà nóng với chị Springfield cho đỡ… toát mồ hôi lạnh nhé~",
+      "sfx": "glare_chill"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "colphne",
-      "expr": "excited",
+      "expr": "smug",
       "slot": "right",
-      "motion": "recoil",
-      "action": "vỗ tay cười tít mắt lùi dần ra cửa khoang",
-      "text": "Teehee~ Chúc ông chú Chỉ huy sống sót qua buổi tiệc trà an lành nha~ Em chuồn trước đây~ Zako~♡"
+      "motion": "nod",
+      "action": "vừa chuồn ra cửa vừa ngoái lại nháy mắt trêu",
+      "text": "Chúc ông chú uống trà ngon miệng nha~ Nhớ đừng lỡ miệng gọi nhầm tên chị đại nào đấy, Zako~"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "bỗng dừng tay khi màn hình radar phát tiếng tít dịu nhẹ, mắt sáng bừng",
+      "text": "Khoan đã Chỉ huy ơi!! Tín hiệu từ đồi thông phía Nam đang tiến sát về phía tàu mình — hình như chị Cheyanne dọn lều xuống núi về nhà rồi đấy ạ!!",
+      "sfx": "record_cut"
     }
   ],
   "summary_table": {
@@ -1472,63 +1727,63 @@
     "rows": [
       {
         "stt": "1",
-        "weapon": "HK XM8",
+        "weapon": "HK XM8 — Assault Rifle",
         "image": "custom_images/p2_t40_hk_xm8.jpg",
-        "mod": "Nexus #60638",
-        "feature": "5.56×45mm (Ruột G36, vỏ polymer, lỗ gá PCAP)",
-        "personnel": "XM8 (GFL1 — 4★ AR)",
-        "on_elmo": "Chưa",
-        "jump_step": 6
+        "mod": "Mỹ–Đức (ATK / H&K)",
+        "feature": "Súng trường 5.56mm (ruột G36, vỏ polymer, lỗ gá PCAP)",
+        "personnel": "Centaureissi, Balthilde, Leva, XM8",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 7
       },
       {
         "stt": "2",
-        "weapon": "HS Produkt VHS-2",
+        "weapon": "HS Produkt VHS-2 Rifle",
         "image": "custom_images/p2_t40_vhs2.png",
-        "mod": "Nexus #48889",
-        "feature": "5.56×45mm NATO (Bullpup, báng rút 5 nấc, đảo vỏ)",
-        "personnel": "VHS (GFL1 — 5★ AR)",
-        "on_elmo": "Chưa",
-        "jump_step": 14
+        "mod": "Croatia (HS Produkt)",
+        "feature": "Bullpup 5.56mm (báng rút 5 nấc, đảo vỏ trái/phải)",
+        "personnel": "Makiatto, Jiangyu, VHS",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 15
       },
       {
         "stt": "3",
-        "weapon": "SIG MCX",
+        "weapon": "SIG MCX — Assault Rifle",
         "image": "custom_images/p2_t40_sig_mcx.jpg",
-        "mod": "Nexus #52697",
-        "feature": "5.56mm / .300 BLK / 7.62×39mm (Gập báng, bỏ buffer tube)",
-        "personnel": "SIG MCX (GFL1 — 5★ AR #338)",
-        "on_elmo": "Chưa",
-        "jump_step": 20
+        "mod": "Mỹ (SIG Sauer)",
+        "feature": "Súng trường 5.56 / .300 BLK (bỏ ống đệm, gập báng)",
+        "personnel": "Asteria, Klukai, Leva, SIG MCX",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 21
       },
       {
         "stt": "4",
         "weapon": "Soviet DP-28 LMG",
         "image": "custom_images/p2_t40_dp28.jpg",
-        "mod": "Nexus #83370",
-        "feature": "7.62×54mmR (Trung liên băng đĩa 47v, khóa cánh gạt)",
-        "personnel": "DP28 (GFL1 — 2★ MG)",
-        "on_elmo": "Chưa",
-        "jump_step": 31
+        "mod": "Liên Xô (1928)",
+        "feature": "Trung liên 7.62×54mmR (băng đĩa dẹt 47 viên)",
+        "personnel": "Mosin-Nagant, Papasha, Balthilde, DP28",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 32
       },
       {
         "stt": "5",
         "weapon": "Beretta PX4 Storm",
         "image": "custom_images/p2_t40_px4.jpg",
-        "mod": "Nexus #27681",
-        "feature": "9×19mm (17v, cơ chế nòng xoay Rotating Barrel)",
-        "personnel": "Px4 Storm (GFL1 — 5★ HG)",
-        "on_elmo": "Chưa",
-        "jump_step": 38
+        "mod": "Ý (Beretta)",
+        "feature": "Súng lục 9×19mm (17v, cơ chế nòng xoay Rotating Barrel)",
+        "personnel": "Welrod, Leva, Px4 Storm",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 39
       },
       {
         "stt": "6",
-        "weapon": "DSR-50 Sniper Rifle",
+        "weapon": "DSR-50 — High Power Sniper Rifle",
         "image": "custom_images/p2_t40_dsr50.jpg",
-        "mod": "Nexus #37872",
-        "feature": ".50 BMG (Bullpup, bù giật thủy lực, 2 hốc băng)",
-        "personnel": "DSR-50 ➔ Loreley (GFL2 5★ SSR)",
-        "on_elmo": "Chưa",
-        "jump_step": 47
+        "mod": "Đức (DSR-Precision)",
+        "feature": "Bắn tỉa Bullpup .50 BMG (bù giật thủy lực, 2 hốc băng)",
+        "personnel": "NTW-20, Makiatto, Springfield, Loreley",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 48
       }
     ]
   }

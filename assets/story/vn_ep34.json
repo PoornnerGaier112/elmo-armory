@@ -34,6 +34,11 @@
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
     },
+    "cafe_zucchero": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
     "zucchero_cafe": {
       "label": "Café Zucchero — Sau Giờ Đóng Cửa",
       "path": "assets/bg/vn/zucchero_cafe.webp",
@@ -118,6 +123,24 @@
       "mood": "calm_emotional",
       "title": "[Êm/Kết] Shifting Lunar Phase — Rest Room",
       "src": "assets/bgm/calm/shifting_lunar_phase.mp3"
+    },
+    "refitting": {
+      "id": "refitting",
+      "mood": "tech_mystery",
+      "title": "[Công Nghệ] Refitting Room — Elmo Armory",
+      "src": "assets/bgm/refitting_room.mp3"
+    },
+    "science_secrecy": {
+      "id": "science_secrecy",
+      "mood": "tech_mystery",
+      "title": "[Công Nghệ] Science & Secrecy — Fallout 4 OST",
+      "src": "assets/bgm/arcade/bgm_robco.mp3"
+    },
+    "vn_banter": {
+      "id": "vn_banter",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Lightleap Pickup — Elmo Lounge",
+      "src": "assets/bgm/vn/elmo_banter_light.mp3"
     }
   },
   "characters": {
@@ -1063,7 +1086,20 @@
       "tag": "ELMO GUN FACT · TẬP 34",
       "title": "Mùa 4 — Tập 34: Từ Arisaka Tới Dominator",
       "text": "",
-      "clear_stage": true
+      "clear_stage": true,
+      "sfx": "crate_latch_open",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "mayling",
+          "expr": "neutral"
+        },
+        {
+          "slot": "right",
+          "speaker": "makiatto",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
@@ -1073,13 +1109,14 @@
       "slot": "left",
       "motion": "bounce",
       "action": "gõ phím cho tia laser quét dọc sáu hòm hai tông màu, cười tươi",
-      "text": "Báo cáo Chỉ huy! Lô hôm nay đi trọn một vòng Nhật Bản luôn ạ: từ Thế chiến II, qua lực lượng JSDF hiện đại, tới thẳng viễn tưởng Cyberpunk!"
+      "text": "Báo cáo Chỉ huy! Lô hôm nay đi trọn một vòng Nhật Bản luôn ạ: từ Thế chiến II, qua lực lượng JSDF hiện đại, tới thẳng viễn tưởng Cyberpunk!",
+      "sfx": "laser_charge"
     },
     {
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "serious",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
       "action": "chỉ lên màn hình điểm danh",
@@ -1089,31 +1126,57 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "makiatto",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "serious",
+      "slot": "left",
       "motion": "nod",
       "action": "đặt khẩu Luger P08 bóng loáng ra giữa bàn, khoanh tay",
-      "text": "Khẩu Luger hôm trước vẫn để sẵn ở đây rồi. Hàng Nhật nào dám nhận là bản nhái của nó thì tôi sẵn sàng đối chất kỹ thuật luôn."
+      "text": "Khẩu Luger hôm trước vẫn để sẵn ở đây rồi. Hàng Nhật nào dám nhận là bản nhái của nó thì tôi sẵn sàng đối chất kỹ thuật luôn.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "makiatto",
+          "expr": "serious"
+        },
+        {
+          "slot": "right",
+          "speaker": "mayling",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "cheeta",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "jump",
       "action": "ngậm kẹo mút, dán sát mặt vào hai hòm đen có đèn LED xanh",
-      "text": "Ê hai cái hòm đen cuối bàn nhìn ngầu quá trời! Cho em khui trước đi Người Chăm Sóc!"
+      "text": "Ê hai cái hòm đen cuối bàn nhìn ngầu quá trời! Cho em khui trước đi Người Chăm Sóc!",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "cheeta",
+          "expr": "happy"
+        },
+        {
+          "slot": "right",
+          "speaker": "mayling",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "shy",
+      "expr": "tentative",
       "slot": "right",
       "motion": "nod",
       "action": "vội giơ tay chắn lại, cười trừ",
-      "text": "Từ từ đã nào Cheeta ơi! Phải mở mấy hòm gỗ Thế chiến II theo đúng thứ tự trước đã nhé!"
+      "text": "Từ từ đã nào Cheeta ơi! Phải mở mấy hòm gỗ Thế chiến II theo đúng thứ tự trước đã nhé!",
+      "sfx": "sweat_drop"
     },
     {
       "type": "narration",
@@ -1145,23 +1208,26 @@
       ],
       "full_lore": "Thiết kế năm 1939 thay Type 38 6.5mm bằng đạn mạnh 7.7×58mm Arisaka, hộp đạn liền 5 viên; khóa nòng xoay kiểu Mauser cải tiến thuộc hàng khỏe nhất Thế chiến II, thử nghiệm hậu chiến của Mỹ cho thấy nó chịu được áp suất làm nổ cả Kar98k lẫn M1903. Lô đầu mạ crôm lòng nòng, kèm nắp che bụi, chân chống đơn dây thép và thước ngắm gập hai cánh bắn máy bay thấp. Bản \"Last Ditch\" 1945 bỏ sạch phụ kiện, thước ngắm lỗ hàn chết, báng gỗ chắp vá, đế báng gỗ đóng đinh thép.",
       "tdoll_note": "Không có T-Doll chính thức ra mắt — liên hệ gần nhất: Type 100 ➔ Sakura, Type 4; KHÔNG CÓ trên tàu Elmo",
-      "clear_stage": true
+      "clear_stage": true,
+      "bgm_cmd": "switch:refitting",
+      "sfx": "crate_latch_open"
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "m1_garand",
-      "expr": "serious",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
       "action": "bật thử đôi cánh ngắm ngang, gật gù nghiêm túc",
-      "text": "Đừng nghe lời đồn mà khinh thường nhé! Lòng nòng mạ crôm chống hơi muối, khóa nòng chịu áp thuộc hàng trâu bò nhất năm 1939 — lô đầu đủ phụ kiện đáng gờm lắm đấy."
+      "text": "Đừng nghe lời đồn mà khinh thường nhé! Lòng nòng mạ crôm chống hơi muối, khóa nòng chịu áp thuộc hàng trâu bò nhất năm 1939 — lô đầu đủ phụ kiện đáng gờm lắm đấy.",
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "m1_garand",
-      "expr": "happy",
+      "expr": "neutral",
       "slot": "left",
       "motion": "nod",
       "action": "cười nhẹ thở phào",
@@ -1171,11 +1237,12 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "makiatto",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "right",
       "motion": "nod",
       "action": "kéo hành trình khóa nòng, nắp che bụi kêu soạt cạch",
-      "text": "Vấu khóa với lỗ thoát khí làm rất bài bản, kế thừa dòng Mauser mà còn gia cố dày hơn nữa."
+      "text": "Vấu khóa với lỗ thoát khí làm rất bài bản, kế thừa dòng Mauser mà còn gia cố dày hơn nữa.",
+      "sfx": "safety_click"
     },
     {
       "type": "dialogue",
@@ -1213,18 +1280,31 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "makiatto",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "serious",
+      "slot": "left",
       "motion": "nod",
       "action": "chỉ thẳng vào ruột hai khẩu Luger và Nambu đặt cạnh nhau",
-      "text": "Nhìn cho rõ nhé, chỉ giống mỗi cái dáng nòng mảnh với góc báng thôi! Bên trong Nambu dùng khối chèn rơi với lò xo đôi, chẳng dính dáng gì tới khớp khuỷu của Luger cả."
+      "text": "Nhìn cho rõ nhé, chỉ giống mỗi cái dáng nòng mảnh với góc báng thôi! Bên trong Nambu dùng khối chèn rơi với lò xo đôi, chẳng dính dáng gì tới khớp khuỷu của Luger cả.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "makiatto",
+          "expr": "serious"
+        },
+        {
+          "slot": "right",
+          "speaker": "balthilde",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "table_slap"
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "makiatto",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "angry",
+      "slot": "left",
       "motion": "nod",
       "action": "gõ nhẹ ngón tay lên mặt bàn",
       "text": "Từ nay đừng có gom hàng Đức với hàng Nhật vào chung một giỏ nữa đấy."
@@ -1233,18 +1313,19 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "balthilde",
-      "expr": "neutral",
-      "slot": "left",
-      "motion": "nod",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
       "action": "giật mạnh mới rút nổi băng 8 viên, đập cờ-lê xuống bàn",
-      "text": "Mà vụ 'ấn sườn tự nổ' là mang tiếng oan cho con này đấy! Tội đồ thật là thằng em Type 94 đời 1934 cơ!"
+      "text": "Mà vụ 'ấn sườn tự nổ' là mang tiếng oan cho con này đấy! Tội đồ thật là thằng em Type 94 đời 1934 cơ!",
+      "sfx": "metal_clang_heavy"
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "balthilde",
-      "expr": "neutral",
-      "slot": "left",
+      "expr": "annoyed",
+      "slot": "right",
       "motion": "nod",
       "action": "xoay khẩu súng rồi bĩu môi",
       "text": "Cơ mà lò xo kẹp băng chặt như kìm thế này, dính bùn khô dầu mà thay băng giữa trận là đứng giật tới mai. Được mỗi cái vành cò to, đeo găng hàn sắt vẫn thò ngón vào vừa!"
@@ -1254,15 +1335,27 @@
       "chapter": "w2",
       "speaker": "m1_garand",
       "expr": "neutral",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "nâng lên ngắm thử, gật gù",
-      "text": "Đạn 8×22mm đúng là yếu hơn 9mm với .45 ACP nhiều, nhưng cầm lên tay lại cân và dễ ngắm bất ngờ đấy chứ."
+      "text": "Đạn 8×22mm đúng là yếu hơn 9mm với .45 ACP nhiều, nhưng cầm lên tay lại cân và dễ ngắm bất ngờ đấy chứ.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "m1_garand",
+          "expr": "neutral"
+        },
+        {
+          "slot": "right",
+          "speaker": "balthilde",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "narration",
       "chapter": "w2",
-      "bg": "armory_ordnance",
+      "bg": "armory_main",
       "bg_zoom": 1.0,
       "tag": "CỤM 2 // LỰC LƯỢNG PHÒNG VỆ NHẬT BẢN (JSDF)",
       "title": "CỤM 2: LỰC LƯỢNG PHÒNG VỆ NHẬT BẢN (JSDF) — MINEBEA PM-9 & \"EM HỌ AR-18\" HOWA TYPE 89",
@@ -1272,7 +1365,7 @@
     {
       "type": "weapon_card",
       "chapter": "w3",
-      "bg": "armory_ordnance",
+      "bg": "armory_main",
       "bg_zoom": 1.02,
       "weapon_key": "ep34_shogo_minebea_pm_9",
       "index": 3,
@@ -1292,34 +1385,49 @@
       "clear_stage": true,
       "tdoll_image": "assets/vn_tdolls/gfl1_pm_9.webp",
       "tdoll_name": "PM-9",
-      "tdoll_ver": "GFL1"
+      "tdoll_ver": "GFL1",
+      "bgm_cmd": "switch:vn_banter",
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "mayling",
-      "expr": "happy",
-      "slot": "left",
-      "motion": "bounce",
+      "expr": "shy",
+      "slot": "right",
+      "motion": "nod",
       "action": "gãi má cười hì hì",
-      "text": "Lô súng ngắn hôm trước em suýt ghi nhầm khẩu Minebea P9 sang chị PM-9, nay hàng thật mới cập bến này! Hồi ở Griffin chị ấy thẳng tính lắm, ai chê chị kén ăn là bị mắng té tát ngay."
+      "text": "Lô súng ngắn trước em suýt ghi nhầm khẩu Minebea P9 sang chị PM-9, nay hàng thật mới cập bến! Hồi ở Griffin chị ấy thẳng tính lắm, ai chê kén ăn là bị mắng té tát ngay.",
+      "sfx": "sweat_drop"
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "alva",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "serious",
+      "slot": "left",
       "motion": "nod",
       "action": "ướm khẩu PM-9 bằng hai tay, giọng điềm tĩnh",
-      "text": "Xả tới 1.100 phát một phút trên thân 2,8 cân mà lại cắt mất báng gập của Mini Uzi, loa bù giật to cũng chỉ đỡ được phần nào — chỉ hợp tự vệ phản xạ dưới 15 mét thôi."
+      "text": "Xả tới 1.100 phát một phút trên thân 2,8 cân mà lại cắt mất báng gập của Mini Uzi, loa bù giật to cũng chỉ đỡ được phần nào — chỉ hợp tự vệ phản xạ dưới 15 mét thôi.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "alva",
+          "expr": "serious"
+        },
+        {
+          "slot": "right",
+          "speaker": "cheeta",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "cheeta",
-      "expr": "neutral",
-      "slot": "left",
+      "expr": "smug",
+      "slot": "right",
       "motion": "nod",
       "action": "khoanh tay vênh mặt khi nghe JSDF chuyển sang MP7",
       "text": "Hắc hắc~ Cắt báng tì vai đi thì giật tung trời là phải, sao đọ nổi báng kéo mượt với đạn 4.6mm của thiên tài MP7 này chứ~"
@@ -1328,16 +1436,16 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "cheeta",
-      "expr": "neutral",
-      "slot": "left",
-      "motion": "nod",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "jump",
       "action": "gật gù tự đắc",
       "text": "Đặc nhiệm nào rồi cuối cùng cũng phải quay về với chân lý thôi!"
     },
     {
       "type": "weapon_card",
       "chapter": "w4",
-      "bg": "armory_ordnance",
+      "bg": "armory_main",
       "bg_zoom": 1.04,
       "weapon_key": "ep34_japanese_howa_rifle",
       "index": 4,
@@ -1363,18 +1471,31 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "klukai",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "serious",
+      "slot": "left",
       "motion": "nod",
       "action": "kiểm tra cụm pít-tông ngắn và loa bù giật đầu nòng",
-      "text": "Đúng là chung dòng máu pít-tông hành trình ngắn từ cụ tổ AR-18 với G36 và hệ thống của tôi. Cơ cấu điểm xạ 3 viên tự reset làm khá chỉn chu đấy."
+      "text": "Đúng là chung dòng máu pít-tông hành trình ngắn từ cụ tổ AR-18 với G36 và hệ thống của tôi. Cơ cấu điểm xạ 3 viên tự reset làm khá chỉn chu đấy.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "klukai",
+          "expr": "serious"
+        },
+        {
+          "slot": "right",
+          "speaker": "centaureissi",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "safety_click"
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "klukai",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "angry",
+      "slot": "left",
       "motion": "nod",
       "action": "lắc nhẹ chốt gập báng",
       "text": "Chỉ có mỗi cái chốt báng gập trên bản lính dù 89-F hơi lỏng tay, phải chỉnh lại trước khi nhập kho."
@@ -1384,7 +1505,7 @@
       "chapter": "w4",
       "speaker": "centaureissi",
       "expr": "happy",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
       "action": "đặt ngón tay lên bốn ký tự Katakana ア – レ – 3 – タ, mỉm cười",
       "text": "Đúng là cô em họ tinh tế của gia tộc AR-18. Tiểu thư Type 89 hồi ở Griffin lạc quan lắm, hễ có chuyện gì cũng hay định rút ví giải quyết cho gọn."
@@ -1394,7 +1515,7 @@
       "chapter": "w4",
       "speaker": "centaureissi",
       "expr": "happy",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
       "action": "cười khúc khích",
       "text": "Cô ấy còn cuồng cơm trắng dù chưa từng nếm hạt gạo thật nào — rơi sang Commonwealth chỉ có bánh Razorgrain với thịt nướng thì khéo lại ngồi khóc ròng mất."
@@ -1403,11 +1524,12 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "klukai",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "smug",
+      "slot": "left",
       "motion": "nod",
       "action": "hừ nhẹ một tiếng",
-      "text": "Cũng may cô ấy chưa nghe mấy trò chế tạo của Cheeta đấy. Hai đứa mà gặp nhau chắc lại vung tiền đi gom sạch đồ đồng nát ở Diamond City cho xem."
+      "text": "Cũng may cô ấy chưa nghe mấy trò chế tạo của Cheeta đấy. Hai đứa mà gặp nhau chắc lại vung tiền đi gom sạch đồ đồng nát ở Diamond City cho xem.",
+      "fx": "deadpan"
     },
     {
       "type": "narration",
@@ -1418,7 +1540,7 @@
       "title": "CỤM 3: HỒI ÂM CYBERPUNK — SEBURO CX EXPLODER & CỤC CHẶN GIẤY CÔNG NGHỆ CAO DOMINATOR MK2",
       "text": "",
       "clear_stage": true,
-      "bgm_cmd": "switch:synthesis_catalyst"
+      "bgm_cmd": "resume"
     },
     {
       "type": "weapon_card",
@@ -1440,24 +1562,26 @@
       ],
       "full_lore": "Hãng Seburo hư cấu của Shirow Masamune, nhưng bản trong hòm theo logic cơ khí rất thật: bố cục bullpup nén hộp khóa nòng sau tay cầm, thân dài như súng ngắn hạng nặng mà nòng ẩn bên trong dài ngang carbine nên sơ tốc đạn cao. Băng 20 hoặc 40 viên .45 ACP (kèm bộ hoán cải 10mm Auto), đi cùng kính Specter, chấm đỏ Aimpoint, đèn laser LAM, giảm thanh Phantom và bao da riêng. Đắt và kén người dùng nên thất bại ở thị trường đại trà, nhưng trong tay đặc vụ cyborg là vũ khí cận chiến hoàn mỹ.",
       "tdoll_note": "Không có chính chủ (vũ khí vũ trụ Ghost in the Shell) — KHÔNG CÓ trên tàu Elmo",
-      "clear_stage": true
+      "clear_stage": true,
+      "bgm_cmd": "switch:science_secrecy",
+      "sfx": "laser_charge"
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "persica",
-      "expr": "neutral",
-      "slot": "left",
+      "expr": "serious",
+      "slot": "right",
       "motion": "nod",
       "action": "xoay khẩu Seburo CX dưới ánh đèn, nheo mắt sau gọng kính",
-      "text": "Logo ba vòng tròn SEBURO... Nhìn phát là nhớ ngay chiến dịch Through the Looking-Glass, hồi tụi mình phối hợp cùng Thiếu tá Motoko Kusanagi, bé Purin Esaki với đám xe tăng nhện Tachikoma."
+      "text": "Logo ba vòng SEBURO... Nhìn là nhớ ngay chiến dịch Through the Looking-Glass, hồi phối hợp cùng Thiếu tá Motoko Kusanagi, bé Purin Esaki với đám xe tăng nhện Tachikoma."
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "persica",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
       "action": "gật đầu chậm rãi",
       "text": "Dòng Seburo này chính là vũ khí tiêu chuẩn bước ra từ Ban 9 Công an đấy, Chỉ huy ạ."
@@ -1467,20 +1591,33 @@
       "chapter": "w5",
       "speaker": "lainie",
       "expr": "happy",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "vuốt dọc cụm đèn laser LAM và kính ngắm Specter, mỉm cười",
-      "text": "Kiểu bullpup nén nòng dài thông minh ghê, chứa tới 40 viên .45 ACP mà còn đổi sang 10mm được nữa. Đưa tổ đột nhập đêm dùng kèm giảm thanh Phantom thì hết nước chấm."
+      "text": "Kiểu bullpup nén nòng dài thông minh ghê, chứa tới 40 viên .45 ACP mà còn đổi sang 10mm được nữa. Đưa tổ đột nhập đêm dùng kèm giảm thanh Phantom thì hết nước chấm.",
+      "sfx": "safety_click"
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "tololo",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
       "action": "quan sát đường ghép vỏ polymer khít rịt không lộ mối vít",
-      "text": "Thiết kế tối giản nhưng logic cơ khí bên trong rất chặt chẽ — đắt và kén chủ thật, nhưng là hàng thực chiến đúng nghĩa, khác hẳn món nằm bên cạnh."
+      "text": "Thiết kế tối giản nhưng logic cơ khí bên trong rất chặt chẽ — đắt và kén chủ thật, nhưng là hàng thực chiến đúng nghĩa, khác hẳn món nằm bên cạnh.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "tololo",
+          "expr": "serious"
+        },
+        {
+          "slot": "right",
+          "speaker": "lainie",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "weapon_card",
@@ -1508,56 +1645,95 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "cheeta",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "angry",
+      "slot": "left",
       "motion": "bounce",
       "action": "bóp cò mãi không nhúc nhích, đèn LED xanh nhảy đỏ chớp liên hồi, phồng má",
       "text": "Đẹp lồng lộn gắn đầy đèn LED mà lại khóa cứng cò chỉ vì không bắt được sóng cái Hệ thống Sibyl nào đó?! Thế thì khác gì cục chặn giấy hạng sang nặng gần hai ký đâu!",
-      "sfx": "record_cut"
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "cheeta",
+          "expr": "angry"
+        },
+        {
+          "slot": "right",
+          "speaker": "lainie",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "electric_zap",
+      "screen_shake": true
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "lainie",
-      "expr": "neutral",
-      "slot": "left",
+      "expr": "serious",
+      "slot": "right",
       "motion": "nod",
       "action": "gõ máy kiểm tra tần số chip trong báng súng",
-      "text": "Đừng coi thường nó thế! Mảng mã hóa sinh trắc với cảm biến quét thần kinh tầm xa bên trong phức tạp cực kỳ — giải mã được là tác chiến điện tử tàu Elmo lên một tầm mới luôn đấy."
+      "text": "Đừng coi thường nó thế! Mảng mã hóa sinh trắc và cảm biến quét thần kinh tầm xa bên trong phức tạp cực kỳ — giải mã được là tác chiến điện tử tàu Elmo lên tầm mới luôn đấy."
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "persica",
       "expr": "happy",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "nhấp ngụm cà phê đen đặc, mắt sáng quắc",
-      "text": "Chuẩn xác. Riêng dàn vi cơ cấu với lõi xung phân rã bên trong đã bỏ xa mấy món đồ chơi laser của Institute cả một kỷ nguyên rồi. Niêm phong ngay, cho tôi vài tuần là ra khối thứ hay ho."
+      "text": "Chuẩn xác. Dàn vi cơ cấu với lõi xung phân rã bên trong đã bỏ xa đồ chơi laser của Institute cả một kỷ nguyên rồi. Niêm phong ngay, cho tôi vài tuần là ra khối thứ hay ho.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "persica",
+          "expr": "happy"
+        },
+        {
+          "slot": "right",
+          "speaker": "lainie",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "cheeta",
-      "expr": "happy",
+      "expr": "smug",
       "slot": "left",
       "motion": "bounce",
       "action": "cắm cáp vào khe sạc sau báng, cười nhăn nhở chĩa mũi súng về phía Chỉ huy",
       "text": "Không có Sibyl thì thiên tài Cheeta tự dựng máy chủ Sibyl mini! Để em quét thử Hệ số Tội phạm của Người Chăm Sóc hôm nay xem bao nhiêu điểm nha~",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "cheeta",
+          "expr": "smug"
+        },
+        {
+          "slot": "right",
+          "speaker": "lainie",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "laser_charge",
+      "bgm_cmd": "switch:synthesis_catalyst",
       "bg": "elmo_lab",
-      "bg_zoom": 1.0,
-      "bgm_cmd": "switch:lunar_phase",
-      "clear_stage": true
+      "bg_zoom": 1.0
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "lainie",
-      "expr": "neutral",
+      "expr": "shock",
       "slot": "right",
-      "motion": "nod",
+      "motion": "jump",
       "action": "lao tới giật phắt dây cáp, vội thổi tắt tia tĩnh điện ở đầu giắc",
-      "text": "Á—bốc khói rồi kìa!!"
+      "text": "Á—bốc khói rồi kìa!!",
+      "sfx": "shock_boom",
+      "screen_shake": true
     },
     {
       "type": "dialogue",
@@ -1567,45 +1743,84 @@
       "slot": "left",
       "motion": "nod",
       "action": "khoanh tay thở dài, giọng lạnh tanh",
-      "text": "Cậu vừa suýt nữa biến một kỳ quan công nghệ dị giới thành đống than vụn rồi đấy, Cheeta ạ."
+      "text": "Cậu vừa suýt nữa biến một kỳ quan công nghệ dị giới thành đống than vụn rồi đấy, Cheeta ạ.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "tololo",
+          "expr": "sad"
+        },
+        {
+          "slot": "right",
+          "speaker": "cheeta",
+          "expr": "neutral"
+        }
+      ],
+      "fx": "deadpan"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "persica",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "serious",
+      "slot": "left",
       "motion": "nod",
       "action": "khóa chặt Dominator cạnh Seburo CX vào hộp chống tĩnh điện, ôm hộp quay đi",
-      "text": "Cấm tiệt con nhóc tóc hồng kia bén mảng lại gần tủ thí nghiệm trong bán kính năm mét! Món này để tôi với Lainie tự mổ xẻ."
+      "text": "Cấm tiệt con nhóc tóc hồng kia bén mảng lại gần tủ thí nghiệm trong bán kính năm mét! Món này để tôi với Lainie tự mổ xẻ.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "persica",
+          "expr": "serious"
+        },
+        {
+          "slot": "right",
+          "speaker": "cheeta",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "crate_latch_open"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "soppo",
-      "expr": "neutral",
+      "expr": "excited",
       "slot": "left",
       "motion": "nod",
       "action": "nép sau cột kệ, ghé tai thì thầm với Lainie",
-      "text": "Chị Lainie ơi, cho em xin cái mạch đèn LED xanh với cảm biến dư trong tủ chị nha? Em đang gom đồ cho giải đua."
+      "text": "Chị Lainie ơi, cho em xin cái mạch đèn LED xanh với cảm biến dư trong tủ chị nha? Em đang gom đồ cho giải đua.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "soppo",
+          "expr": "excited"
+        },
+        {
+          "slot": "right",
+          "speaker": "lainie",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "lainie",
-      "expr": "neutral",
+      "expr": "helpless",
       "slot": "right",
       "motion": "shake",
       "action": "liếc quanh rồi nhét túi linh kiện vào tay Soppo",
-      "text": "Chỉ đúng món này thôi nhé, nhớ giấu kỹ đừng để Cheeta thấy — cô bé mà biết là lại lôi đi lắp máy chủ Sibyl mini mất."
+      "text": "Chỉ đúng món này thôi nhé, nhớ giấu kỹ đừng để Cheeta thấy — cô bé mà biết là lại lôi đi lắp máy chủ Sibyl mini mất.",
+      "sfx": "sweat_drop"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "soppo",
-      "expr": "neutral",
+      "expr": "excited",
       "slot": "left",
-      "motion": "nod",
+      "motion": "jump",
       "action": "ôm túi mạch đèn chạy biến",
       "text": "Giải Đua Dinergate, em tới đây!!"
     }

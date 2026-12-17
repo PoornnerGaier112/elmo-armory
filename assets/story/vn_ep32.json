@@ -34,6 +34,11 @@
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
     },
+    "cafe_zucchero": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
     "zucchero_cafe": {
       "label": "Café Zucchero — Sau Giờ Đóng Cửa",
       "path": "assets/bg/vn/zucchero_cafe.webp",
@@ -118,6 +123,24 @@
       "mood": "calm_emotional",
       "title": "[Êm/Kết] Your Story — Rest Room",
       "src": "assets/bgm/calm/your_story.mp3"
+    },
+    "gfl1_dorm": {
+      "id": "gfl1_dorm",
+      "mood": "calm_emotional",
+      "title": "[Êm/Kết] GFL1 — Dormitory / Café Calm",
+      "src": "assets/bgm/story/story_gfl1_dorm.mp3"
+    },
+    "lunar_phase": {
+      "id": "lunar_phase",
+      "mood": "calm_emotional",
+      "title": "[Êm/Kết] Shifting Lunar Phase — Rest Room",
+      "src": "assets/bgm/calm/shifting_lunar_phase.mp3"
+    },
+    "vn_banter": {
+      "id": "vn_banter",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Lightleap Pickup — Elmo Lounge",
+      "src": "assets/bgm/vn/elmo_banter_light.mp3"
     }
   },
   "characters": {
@@ -572,7 +595,20 @@
       "tag": "ELMO GUN FACT · TẬP 32",
       "title": "Mùa 4 — Tập 32: Gió Phương Đông Của Jiangyu và Qiongjiu",
       "text": "",
-      "clear_stage": true
+      "clear_stage": true,
+      "sfx": "crate_latch_open",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "jiangyu",
+          "expr": "neutral"
+        },
+        {
+          "slot": "right",
+          "speaker": "mayling",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
@@ -580,7 +616,7 @@
       "speaker": "jiangyu",
       "expr": "eager",
       "slot": "left",
-      "motion": "bounce",
+      "motion": "jump",
       "action": "nhón chân xoay khớp vai khởi động đầy hào hứng",
       "text": "Thùng đóng dấu Norinco kìa! Mayling ơi mở lẹ đi, em khởi động xong xuôi cả rồi!"
     },
@@ -592,13 +628,14 @@
       "slot": "right",
       "motion": "bounce",
       "action": "quét tia laser dọc dãy hòm, cười tươi",
-      "text": "Báo cáo Chỉ huy! Hôm nay gió phương Đông thổi ngập khoang khí tài luôn ạ: bảy kiện hàng, tám mẫu súng và phụ kiện, xen thêm vài món lai Tây cực thú vị!"
+      "text": "Báo cáo Chỉ huy! Hôm nay gió phương Đông thổi ngập khoang khí tài luôn ạ: bảy kiện hàng, tám mẫu súng và phụ kiện, xen thêm vài món lai Tây cực thú vị!",
+      "sfx": "laser_charge"
     },
     {
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "serious",
+      "expr": "neutral",
       "slot": "right",
       "motion": "nod",
       "action": "lướt danh sách điểm danh",
@@ -608,16 +645,16 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "jiangyu",
-      "expr": "happy",
+      "expr": "eager",
       "slot": "left",
-      "motion": "bounce",
+      "motion": "jump",
       "action": "giơ tay cao vút, cười rạng rỡ",
       "text": "Có mặt! Chính chủ số một xin phép lên nhận hàng trước nha!"
     },
     {
       "type": "narration",
       "chapter": "intro",
-      "bg": "armory_workbench",
+      "bg": "armory_main",
       "bg_zoom": 1.0,
       "tag": "CỤM 1 // HAI THẾ HỆ SÚNG TRƯỜNG PHƯƠNG ĐÔNG",
       "title": "CỤM 1: HAI THẾ HỆ SÚNG TRƯỜNG PHƯƠNG ĐÔNG",
@@ -627,7 +664,7 @@
     {
       "type": "weapon_card",
       "chapter": "w1",
-      "bg": "armory_workbench",
+      "bg": "armory_main",
       "bg_zoom": 1.04,
       "weapon_key": "ep32_type_97",
       "index": 1,
@@ -647,15 +684,17 @@
       "clear_stage": true,
       "tdoll_image": "assets/tdolls/gfl2_jiangyu_full.webp",
       "tdoll_name": "Jiangyu",
-      "tdoll_ver": "GFL2"
+      "tdoll_ver": "GFL2",
+      "bgm_cmd": "switch:oasis",
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "jiangyu",
-      "expr": "neutral",
+      "expr": "eager",
       "slot": "left",
-      "motion": "nod",
+      "motion": "jump",
       "action": "ôm khẩu súng xoay một vòng cực điêu luyện",
       "text": "Hết ngắm ké TD-64 rồi tới 191, cuối cùng khẩu Type 97 chính chủ của em cũng chịu cập bến rồi Chỉ huy ơi!"
     },
@@ -663,27 +702,29 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "jiangyu",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "ấn nút thả băng đạn nghe cái tách",
-      "text": "Chạy đạn 5.56 NATO, bấm nút là băng STANAG rớt cái rụp! Khỏi phải đi săn đạn 5.8 hiếm như chị Qiongjiu luôn!"
+      "text": "Chạy đạn 5.56 NATO, bấm nút là băng STANAG rớt cái rụp! Khỏi phải đi săn đạn 5.8 hiếm như chị Qiongjiu luôn!",
+      "sfx": "mag_insert"
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "jiangyu",
-      "expr": "neutral",
+      "expr": "sad",
       "slot": "left",
       "motion": "nod",
       "action": "chợt khựng lại, giọng dịu hẳn xuống",
-      "text": "Cầm khẩu này lên tự dưng lại nhớ chị hai Daiyan với tiếng đàn tranh quá... Không biết Đội Monsoon ngoài kia giờ sao rồi."
+      "text": "Cầm khẩu này lên tự dưng lại nhớ chị hai Daiyan với tiếng đàn tranh quá... Không biết Đội Monsoon ngoài kia giờ sao rồi.",
+      "bgm_cmd": "switch:lunar_phase"
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "qiongjiu",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "right",
       "motion": "nod",
       "action": "đặt tay lên vai cô em trấn an",
@@ -693,16 +734,17 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "jiangyu",
-      "expr": "happy",
+      "expr": "eager",
       "slot": "left",
       "motion": "bounce",
       "action": "cười tươi trở lại, vỗ ngực",
-      "text": "Vậy thì để em phụ giữ kho đạn chờ chị hai về luôn nha!"
+      "text": "Vậy thì để em phụ giữ kho đạn chờ chị hai về luôn nha!",
+      "bgm_cmd": "switch:oasis"
     },
     {
       "type": "weapon_card",
       "chapter": "w2",
-      "bg": "armory_workbench",
+      "bg": "armory_main",
       "bg_zoom": 1.06,
       "weapon_key": "ep32_qbz_19x",
       "index": 2,
@@ -727,18 +769,31 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "qiongjiu",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "serious",
+      "slot": "left",
       "motion": "nod",
       "action": "khoanh tay nhìn lướt khẩu súng một cách điềm đạm",
-      "text": "Phần khung lõi hệ 191 hôm trước tôi đã nói rồi nên không lặp lại nữa. Cái ăn tiền nhất của gói độ này nằm ở khí động học và tác chiến đêm."
+      "text": "Phần khung lõi hệ 191 hôm trước tôi đã nói rồi nên không lặp lại nữa. Cái ăn tiền nhất của gói độ này nằm ở khí động học và tác chiến đêm.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "qiongjiu",
+          "expr": "serious"
+        },
+        {
+          "slot": "right",
+          "speaker": "tololo",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "safety_click"
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "qiongjiu",
       "expr": "neutral",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "đặt tay lên ốp lót M-LOK",
       "text": "Ốp tay kéo dài giúp vươn tay tới trước ghìm đầu nòng chắc hơn, gắn thêm hộp laser PEQ cũng không bị vướng tầm kính ngắm."
@@ -747,8 +802,8 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "tololo",
-      "expr": "serious",
-      "slot": "left",
+      "expr": "happy",
+      "slot": "right",
       "motion": "nod",
       "action": "soi kỹ đường cắt nhôm CNC",
       "text": "Báng rút khít gần như không rơ chút nào luôn. Đội trưởng đúng là chỉnh chu tới từng milimet."
@@ -758,7 +813,7 @@
       "chapter": "w2",
       "speaker": "qiongjiu",
       "expr": "happy",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "gật đầu hài lòng",
       "text": "Trọng tâm vừa khít với nhịp tác chiến của Frostfall, không lệch lấy một nhịp."
@@ -766,7 +821,7 @@
     {
       "type": "weapon_card",
       "chapter": "w3",
-      "bg": "armory_workbench",
+      "bg": "armory_main",
       "bg_zoom": 1.02,
       "weapon_key": "ep32_mk47_nightmare",
       "index": 3,
@@ -789,21 +844,34 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "mayling",
-      "expr": "serious",
+      "expr": "tentative",
       "slot": "left",
       "motion": "nod",
       "action": "soi kỹ mặt khóa nòng",
-      "text": "Ủa, bao nhiêu hãng thử ép đạn AK vào khung AR đều bị gãy vấu, sao khẩu này lại chịu nổi vậy ạ?"
+      "text": "Ủa, bao nhiêu hãng thử ép đạn AK vào khung AR đều bị gãy vấu, sao khẩu này lại chịu nổi vậy ạ?",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "mayling",
+          "expr": "tentative"
+        },
+        {
+          "slot": "right",
+          "speaker": "asteria",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "asteria",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "right",
       "motion": "nod",
       "action": "tháo bệ khóa nòng ra cân trên tay",
-      "text": "Nhờ nó mượn hẳn khóa nòng cỡ lớn của AR-10 nên thừa độ bền, mà đầu súng vẫn nhẹ với có ray liền khối — tính toán thực dụng đấy."
+      "text": "Nhờ nó mượn hẳn khóa nòng cỡ lớn của AR-10 nên thừa độ bền, mà đầu súng vẫn nhẹ với có ray liền khối — tính toán thực dụng đấy.",
+      "sfx": "safety_click"
     },
     {
       "type": "dialogue",
@@ -813,13 +881,27 @@
       "slot": "left",
       "motion": "nod",
       "action": "cắm băng cong AK vào nghe cái cạch",
-      "text": "Nuốt gọn băng AK tiêu chuẩn. Súng Mỹ làm được thế này là đạt."
+      "text": "Nuốt gọn băng AK tiêu chuẩn. Súng Mỹ làm được thế này là đạt.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "voymastina",
+          "expr": "neutral"
+        },
+        {
+          "slot": "right",
+          "speaker": "tololo",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "mag_insert",
+      "fx": "deadpan"
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "tololo",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "right",
       "motion": "nod",
       "action": "nghiêng đầu ngắm nghía",
@@ -828,7 +910,7 @@
     {
       "type": "narration",
       "chapter": "w3",
-      "bg": "armory_ordnance",
+      "bg": "armory_workbench",
       "bg_zoom": 1.0,
       "tag": "CỤM 2 // BỐN MƯƠI NĂM TIỂU LIÊN VÀ MỘT VỊ K",
       "title": "CỤM 2: BỐN MƯƠI NĂM TIỂU LIÊN VÀ MỘT VỊ KHÁCH MỸ",
@@ -838,7 +920,7 @@
     {
       "type": "weapon_card",
       "chapter": "w4",
-      "bg": "armory_ordnance",
+      "bg": "armory_workbench",
       "bg_zoom": 1.04,
       "weapon_key": "ep32_type_79_smg",
       "index": 4,
@@ -858,15 +940,17 @@
       "clear_stage": true,
       "tdoll_image": "assets/vn_tdolls/gfl1_type_79.webp",
       "tdoll_name": "Type 79",
-      "tdoll_ver": "GFL1"
+      "tdoll_ver": "GFL1",
+      "bgm_cmd": "switch:vn_banter",
+      "sfx": "crate_latch_open"
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "papasha",
-      "expr": "happy",
+      "expr": "shock",
       "slot": "left",
-      "motion": "bounce",
+      "motion": "jump",
       "action": "thò đầu vào hít hà mùi đạn, mắt sáng rực",
       "text": "Lại thêm một đồng đội xài chung kho đạn 7.62×25 với tôi kìa! Khoan đã... nhét cả bộ pít-tông trích khí vào khẩu tiểu liên chưa tới hai cân luôn á?!"
     },
@@ -874,36 +958,50 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "papasha",
-      "expr": "neutral",
+      "expr": "nervous",
       "slot": "left",
       "motion": "nod",
       "action": "bấm ngón tay nhẩm tính",
-      "text": "Một ngàn phát một phút mà băng có hai mươi viên — bóp cò hơn một giây là sạch băng rồi, phải nhấp phát một mới đỡ xót đạn!"
+      "text": "Một ngàn phát một phút mà băng có hai mươi viên — bóp cò hơn một giây là sạch băng rồi, phải nhấp phát một mới đỡ xót đạn!",
+      "sfx": "sweat_drop"
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "jiangyu",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "right",
-      "motion": "nod",
+      "motion": "bounce",
       "action": "lắc lắc bộ ốp ray nhôm",
-      "text": "Hồi ở Griffin đàn chị Type 79 pha trà ngon lắm đấy! Mặc thêm bộ độ Ma cải này vào là nhìn trẻ ra hẳn bốn chục tuổi luôn!"
+      "text": "Hồi ở Griffin đàn chị Type 79 pha trà ngon lắm đấy! Mặc thêm bộ độ Ma cải này vào là nhìn trẻ ra hẳn bốn chục tuổi luôn!",
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "qiongjiu",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
       "action": "xem cụm trích khí rồi gật gù",
-      "text": "Phát đầu thì rất chuẩn, cơ mà xả nhanh quá lại phiền khâu bảo trì piston, nên sau này mới có hai đàn em nằm kế bên đấy."
+      "text": "Phát đầu thì rất chuẩn, cơ mà xả nhanh quá lại phiền khâu bảo trì piston, nên sau này mới có hai đàn em nằm kế bên đấy.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "qiongjiu",
+          "expr": "serious"
+        },
+        {
+          "slot": "right",
+          "speaker": "jiangyu",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "weapon_card",
       "chapter": "w5",
-      "bg": "armory_ordnance",
+      "bg": "armory_workbench",
       "bg_zoom": 1.06,
       "weapon_key": "ep32_smith_wesson_m_p9",
       "index": 5,
@@ -925,38 +1023,64 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "jiangyu",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "nod",
+      "expr": "eager",
+      "slot": "left",
+      "motion": "jump",
       "action": "suýt reo ầm lên",
-      "text": "Ôi, MP9 kìa! Có thêm quà để dành cho Harpsy rồi!"
+      "text": "Ôi, MP9 kìa! Có thêm quà để dành cho Harpsy rồi!",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "jiangyu",
+          "expr": "eager"
+        },
+        {
+          "slot": "right",
+          "speaker": "mayling",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "mayling",
-      "expr": "happy",
-      "slot": "left",
-      "motion": "bounce",
+      "expr": "shock",
+      "slot": "right",
+      "motion": "recoil",
       "action": "vội nhấc khẩu súng lục lên chỉ rõ từng chữ",
-      "text": "Khoan đã chị ơi! Là M&P9, có dấu và ở giữa cơ! Đây là súng lục Mỹ, không phải tiểu liên MP9 đâu ạ!"
+      "text": "Khoan đã chị ơi! Là M&P9, có dấu và ở giữa cơ! Đây là súng lục Mỹ, không phải tiểu liên MP9 đâu ạ!",
+      "sfx": "record_cut"
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "asteria",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "serious",
+      "slot": "left",
       "motion": "nod",
       "action": "đưa lên ngắm thử một đường",
-      "text": "Góc báng 18 độ giơ lên là bắt thẳng tầm ngắm theo bản năng luôn, lớp phủ Armornite cũng chịu mưa axit ngoài đất hoang khá tốt."
+      "text": "Góc báng 18 độ giơ lên là bắt thẳng tầm ngắm theo bản năng luôn, lớp phủ Armornite cũng chịu mưa axit ngoài đất hoang khá tốt.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "asteria",
+          "expr": "serious"
+        },
+        {
+          "slot": "right",
+          "speaker": "mayling",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "safety_click"
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "asteria",
       "expr": "neutral",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "kéo trượt kiểm tra nhẹ tay",
       "text": "Khung cứng cáp, băng 17 viên gọn gàng — làm súng phụ cho mấy tổ tuần tra thì hết ý."
@@ -964,7 +1088,7 @@
     {
       "type": "weapon_card",
       "chapter": "w6",
-      "bg": "armory_ordnance",
+      "bg": "armory_workbench",
       "bg_zoom": 1.02,
       "weapon_key": "ep32_cs_ls7_9mm_qcq_171",
       "index": 6,
@@ -987,21 +1111,35 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "qiongjiu",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
       "action": "đặt hai khẩu song song trên bàn",
-      "text": "Chốt chọn chế độ thuận hai tay, ray liền khối, băng có cửa sổ đếm đạn — cách bố trí điều khiển đồng bộ gần như y hệt hệ 191 của tôi."
+      "text": "Chốt chọn chế độ thuận hai tay, ray liền khối, băng có cửa sổ đếm đạn — cách bố trí điều khiển đồng bộ gần như y hệt hệ 191 của tôi.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "qiongjiu",
+          "expr": "serious"
+        },
+        {
+          "slot": "right",
+          "speaker": "mayling",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "mayling",
-      "expr": "shy",
+      "expr": "tentative",
       "slot": "right",
       "motion": "nod",
       "action": "nhìn qua nhìn lại hai khẩu, gãi đầu",
-      "text": "Hai bé giống nhau như đúc thế này thì em dán nhãn phân loại kiểu gì bây giờ hả chị?"
+      "text": "Hai bé giống nhau như đúc thế này thì em dán nhãn phân loại kiểu gì bây giờ hả chị?",
+      "sfx": "sweat_drop"
     },
     {
       "type": "dialogue",
@@ -1017,16 +1155,28 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "papasha",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "happy",
+      "slot": "left",
       "motion": "nod",
       "action": "ghé sát nhìn qua khe đếm đạn",
-      "text": "Cách nhau bốn chục năm nhìn khác một trời một vực thật... Cô bạn JS 9 mà thấy cặp đàn em cùng xưởng này chắc mê tít cho xem."
+      "text": "Cách nhau bốn chục năm nhìn khác một trời một vực thật... Cô bạn JS 9 mà thấy cặp đàn em cùng xưởng này chắc mê tít cho xem.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "papasha",
+          "expr": "happy"
+        },
+        {
+          "slot": "right",
+          "speaker": "qiongjiu",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "narration",
       "chapter": "w6",
-      "bg": "armory_ordnance",
+      "bg": "armory_workbench",
       "bg_zoom": 1.0,
       "tag": "CỤM 3 // CÁCH MẠNG KHUNG THÂN AK",
       "title": "CỤM 3: CÁCH MẠNG KHUNG THÂN AK",
@@ -1036,7 +1186,7 @@
     {
       "type": "weapon_card",
       "chapter": "w7",
-      "bg": "armory_ordnance",
+      "bg": "armory_workbench",
       "bg_zoom": 1.04,
       "weapon_key": "ep32_takina_sag_ak_addon_pack",
       "index": 7,
@@ -1053,14 +1203,16 @@
       ],
       "full_lore": "Khung nhôm CNC cho AK-74M, AK-103, AK-105, AKM; ốp M-LOK bắt vào khối thân trước nên nòng thả nổi hoàn toàn, cải thiện độ chụm. Ray đỉnh liền khối thay nắp hộp khóa, giữ zero cho kính và laser, mảnh đuôi tháo nhanh để vệ sinh. Nhẹ đầu nòng và cân bằng hơn bộ Zenitco B-30 + B-33.",
       "tdoll_note": "Không có chính chủ (phụ kiện cho dòng AK). Trạng thái: không có chính chủ trên tàu Elmo.",
-      "clear_stage": true
+      "clear_stage": true,
+      "bgm_cmd": "switch:refitting",
+      "sfx": "metal_clang_heavy"
     },
     {
       "type": "dialogue",
       "chapter": "w7",
       "speaker": "koleda",
       "expr": "smug",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
       "action": "nhấc bộ khung nhôm lên, cười khúc khích",
       "text": "Fufu~ Cứ tưởng bộ Zenitco hôm trước đã là kịch trần của giới độ AK rồi, ai ngờ dàn SAG này còn cao tay hơn hẳn một bậc."
@@ -1069,18 +1221,19 @@
       "type": "dialogue",
       "chapter": "w7",
       "speaker": "koleda",
-      "expr": "neutral",
-      "slot": "left",
+      "expr": "laughing",
+      "slot": "right",
       "motion": "nod",
       "action": "lắc nhẹ đầu nòng cảm nhận trọng tâm",
-      "text": "Nòng thả nổi đúng nghĩa, bỏ được khúc sắt nặng chúi mũi mà kính ngắm vẫn giữ zero cứng ngắc — gắn lên thì đúng là hổ mọc thêm cánh!"
+      "text": "Nòng thả nổi đúng nghĩa, bỏ được khúc sắt nặng chúi mũi mà kính ngắm vẫn giữ zero cứng ngắc — gắn lên thì đúng là hổ mọc thêm cánh!",
+      "sfx": "safety_click"
     },
     {
       "type": "dialogue",
       "chapter": "w7",
       "speaker": "tololo",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "happy",
+      "slot": "left",
       "motion": "nod",
       "action": "vuốt dọc thanh ray CNC mượt tay",
       "text": "Bên trong vẫn là lõi Kalashnikov, nhưng khung mảnh và cân tay hơn hẳn — chung tư duy với khẩu AK-Alfa của tôi, rất đáng đem trang bị đại trà."
@@ -1089,52 +1242,91 @@
       "type": "dialogue",
       "chapter": "w7",
       "speaker": "voymastina",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
       "action": "xoay súng chuyển hướng gọn lỏn",
-      "text": "Nhẹ đầu nòng. Đổi mục tiêu khi đánh gần nhanh hơn."
+      "text": "Nhẹ đầu nòng. Đổi mục tiêu khi đánh gần nhanh hơn.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "voymastina",
+          "expr": "serious"
+        },
+        {
+          "slot": "right",
+          "speaker": "koleda",
+          "expr": "neutral"
+        }
+      ],
+      "fx": "deadpan"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "jiangyu",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "nod",
+      "expr": "eager",
+      "slot": "left",
+      "motion": "jump",
       "action": "tựa lưng vào Qiongjiu tạo dáng cực ngầu",
       "text": "Chỉ huy nhìn tụi em nè! Tượng sống hai thế hệ súng trường phương Đông luôn nha!",
       "bg": "armory_main",
-      "bg_zoom": 1.0,
-      "bgm_cmd": "switch:your_story",
-      "clear_stage": true
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "jiangyu",
+          "expr": "eager"
+        },
+        {
+          "slot": "right",
+          "speaker": "qiongjiu",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "book_slam",
+      "bgm_cmd": "switch:gfl1_dorm",
+      "bg_zoom": 1.0
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "qiongjiu",
       "expr": "happy",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
       "action": "mỉm cười bất đắc dĩ",
-      "text": "Được rồi, đứng yên cho Chỉ huy chụp đi kẻo lại rung tay."
+      "text": "Được rồi, đứng yên cho Chỉ huy chụp đi kẻo lại rung tay.",
+      "sfx": "sweat_drop"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "mayling",
-      "expr": "happy",
-      "slot": "right",
-      "motion": "bounce",
+      "expr": "angry",
+      "slot": "left",
+      "motion": "nod",
       "action": "dán tờ giấy đỏ to tướng lên nắp hộp M&P9",
-      "text": "Ghi rõ đây nha mọi người: súng lục Mỹ, không phải MP9! Cấm ai xếp nhầm sang hồ sơ chờ Harpsy đấy ạ!"
+      "text": "Ghi rõ đây nha mọi người: súng lục Mỹ, không phải MP9! Cấm ai xếp nhầm sang hồ sơ chờ Harpsy đấy ạ!",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "mayling",
+          "expr": "angry"
+        },
+        {
+          "slot": "right",
+          "speaker": "jiangyu",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "table_slap"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "jiangyu",
-      "expr": "neutral",
-      "slot": "left",
+      "expr": "shy",
+      "slot": "right",
       "motion": "nod",
       "action": "ghé sát tai Chỉ huy thì thầm",
       "text": "À này, Chỉ huy giữ bí mật hộp bánh trung thu em lén tập nướng trong bếp nha, chị hai mà biết là em bị càu nhàu tới sáng luôn đó!"
@@ -1143,29 +1335,42 @@
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "soppo",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "excited",
+      "slot": "left",
       "motion": "nod",
       "action": "rón rén kéo tay áo Koleda, hạ giọng",
-      "text": "Chị Koleda ơi, cho em xin mấy con ốc khóa M-LOK dư được không? Con Dinergate của em đang bị lỏng bánh mất rồi."
+      "text": "Chị Koleda ơi, cho em xin mấy con ốc khóa M-LOK dư được không? Con Dinergate của em đang bị lỏng bánh mất rồi.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "soppo",
+          "expr": "excited"
+        },
+        {
+          "slot": "right",
+          "speaker": "koleda",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "koleda",
-      "expr": "happy",
-      "slot": "left",
+      "expr": "smug",
+      "slot": "right",
       "motion": "nod",
       "action": "dúi nguyên túi ốc vào tay Soppo, cười tinh quái",
-      "text": "Fufu~ Cầm lấy đi. Đua thắng giải nhớ chia phần thưởng cho chị đấy nhé."
+      "text": "Fufu~ Cầm lấy đi. Đua thắng giải nhớ chia phần thưởng cho chị đấy nhé.",
+      "sfx": "safety_click"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "soppo",
-      "expr": "neutral",
-      "slot": "right",
-      "motion": "shake",
+      "expr": "excited",
+      "slot": "left",
+      "motion": "jump",
       "action": "nhét vội túi ốc vào áo rồi chuồn lẹ",
       "text": "Em hứa luôn! Nhớ đừng nói với ai nha chị!"
     }

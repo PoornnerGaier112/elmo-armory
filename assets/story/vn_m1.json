@@ -31,6 +31,11 @@
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
     },
+    "cafe_zucchero": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
     "zucchero_cafe": {
       "label": "Café Zucchero — Sau Giờ Đóng Cửa",
       "path": "assets/bg/vn/zucchero_cafe.webp",
@@ -115,6 +120,18 @@
       "mood": "calm_emotional",
       "title": "[Êm/Kết] Your Story — Rest Room",
       "src": "assets/bgm/calm/your_story.mp3"
+    },
+    "cafe_springfield": {
+      "id": "cafe_springfield",
+      "mood": "main_daily",
+      "title": "[Chính] Café De Springfield — GFL1 OST",
+      "src": "assets/bgm/arcade/bgm_zucchero.mp3"
+    },
+    "vn_banter": {
+      "id": "vn_banter",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Lightleap Pickup — Elmo Lounge",
+      "src": "assets/bgm/vn/elmo_banter_light.mp3"
     }
   },
   "characters": {
@@ -504,37 +521,37 @@
     {
       "id": "w1",
       "label": "01 · AnotherOne CyberOut 77",
-      "step_index": 5
+      "step_index": 6
     },
     {
       "id": "w2",
       "label": "02 · Paladin Sword",
-      "step_index": 11
+      "step_index": 12
     },
     {
       "id": "w3",
       "label": "03 · Claymore Sword",
-      "step_index": 21
+      "step_index": 22
     },
     {
       "id": "w4",
       "label": "04 · Militia Sabre",
-      "step_index": 27
+      "step_index": 28
     },
     {
       "id": "w5",
       "label": "05 · Select Balisong",
-      "step_index": 36
+      "step_index": 37
     },
     {
       "id": "w6",
       "label": "06 · Capital Wasteland Auto Axe",
-      "step_index": 42
+      "step_index": 43
     },
     {
       "id": "outro",
       "label": "Kết màn & Bảng Tổng Hợp M1",
-      "step_index": 48
+      "step_index": 49
     }
   ],
   "steps": [
@@ -543,33 +560,40 @@
       "chapter": "intro",
       "bg": "armory_main",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:zucchero",
+      "bgm_cmd": "switch:vn_banter",
       "tag": "ELMO MELEE FACT · TẬP M1",
       "title": "Elmo Melee Fact — Tập M1: Thép Kỵ Sĩ, Lưỡi Kiếm Tương Lai & Cưa Máy The Pitt",
       "text": "",
-      "clear_stage": true
+      "clear_stage": true,
+      "sfx": "door_kick"
     },
     {
-      "type": "dialogue",
+      "type": "narration",
       "chapter": "intro",
-      "speaker": "krolik",
-      "expr": "smug",
-      "slot": "left",
-      "motion": "bounce",
-      "action": "đạp tung cửa khoang xưởng, hai tai thỏ dựng đứng đầy kiêu hãnh, vung tay lên trời",
-      "text": "Cuối cùng!! Cuối cùng khoang xưởng cũng có một buổi dành riêng cho vũ khí cận chiến! Tôi đợi suốt mấy chục đợt toàn súng đạn với pin nổ xẹt điện chán ngấy rồi!",
-      "sfx": "door_kick",
+      "bg": "armory_main",
+      "text": "Cánh cửa thép khoang xưởng bị đạp bật tung đánh rầm một tiếng vang dội.",
       "screen_shake": true
     },
     {
       "type": "dialogue",
       "chapter": "intro",
+      "speaker": "krolik",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "jump",
+      "action": "đứng ngay ngưỡng cửa, hai tai thỏ dựng đứng kiêu hãnh",
+      "text": "Cuối cùng!! Cuối cùng khoang xưởng cũng có một buổi dành riêng cho vũ khí cận chiến! Tôi đợi suốt mấy chục đợt súng đạn với pin xẹt điện chán ngấy rồi!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
       "speaker": "mayling",
-      "expr": "shy",
+      "expr": "exhausted",
       "slot": "right",
       "motion": "nod",
       "action": "vừa bẻ khóa thùng thép vừa cười khổ giơ tay đầu hàng",
-      "text": "Chị Krolik bình tĩnh đã, chị đạp cửa thêm phát nữa là em tính tiền sửa bản lề vào lương chị đấy! Em thề danh dự hôm nay cất sạch 100% súng ống — sáu món binh khí hôm nay toàn thép lạnh, lưỡi năng lượng với răng cưa hạng nặng. Khui hòm đầu tiên đúng gu chị trước nha!"
+      "text": "Chị Krolik bình tĩnh đã, đạp thêm phát nữa là em trừ tiền bản lề vào lương đấy! Hôm nay cất sạch súng ống — sáu món toàn thép lạnh, lưỡi năng lượng với cưa máy!",
+      "sfx": "sweat_drop"
     },
     {
       "type": "dialogue",
@@ -598,19 +622,20 @@
       "bg_zoom": 1.04,
       "weapon_key": "cyberout_77_thermal",
       "index": 1,
-      "name": "AnotherOne CyberOut 77 — Katana Công Nghệ Cao (AnotherOne)",
-      "subtitle": "CyberOut 77",
-      "source_mod": "CyberOut 77",
+      "name": "AnotherOne CyberOut 77 — Katana Công Nghệ Cao",
+      "subtitle": "Elmo Armory · Kiếm công nghệ cao",
+      "source_mod": "Elmo Armory · Kiếm công nghệ cao",
       "universe": "Cyberpunk 2077",
       "image": "assets/vn_weapons/m1/cyberout_77_thermal.webp",
       "bullets": [
-        "Dòng kiếm Nhật Katana tương lai lấy cảm hứng từ thế giới Cyberpunk 2077: giữ trọn đường cong nhẹ sắc bén (sori) của lưỡi đao đơn Nhật Bản nhưng rèn bằng hợp kim siêu bền tích hợp mạch dẫn năng lượng chạy dọc sống kiếm.",
+        "Dòng kiếm Nhật Katana tương lai giữ trọn đường cong nhẹ sắc bén (sori) của lưỡi đao đơn Nhật Bản nhưng rèn bằng hợp kim siêu bền tích hợp mạch dẫn năng lượng chạy dọc sống kiếm.",
         "Hỗ trợ độ chế 3 lõi nguyên tố: Nhiệt năng (Thermal — nung đỏ cắt ngọt sắt thép), Xung điện từ (Electrical — làm tê liệt robot) và Ăn mòn hóa học (Chemical / Corrosion).",
-        "Nhân sự gắn liền: Hoàn hảo 100% với 🐰 Krolik (Charolic) (kiếm sĩ nhiệt năng chủ lực, đang có mặt trên tàu Elmo). Phiên bản lõi Ăn mòn (Corrosion) khớp tuyệt đối với cặp kiếm sĩ song nhân cách Phaetusa / Sweeper (GFL2 — đã biên chế tàu Elmo, hiện đang đi tuần tra ngoài trạm)."
+        "Nhân sự gắn liền: Không có chính chủ · Hợp Krolik (lõi Nhiệt năng, đang trên Elmo) và cặp Phaetusa / Sweeper (lõi Ăn mòn, đang đi tuần tra ngoài trạm)."
       ],
-      "full_lore": "Dòng kiếm Nhật Katana tương lai lấy cảm hứng từ thế giới Cyberpunk 2077: giữ trọn đường cong nhẹ sắc bén (sori) của lưỡi đao đơn Nhật Bản nhưng rèn bằng hợp kim siêu bền tích hợp mạch dẫn năng lượng chạy dọc sống kiếm. Hỗ trợ độ chế 3 lõi nguyên tố: Nhiệt năng (Thermal — nung đỏ cắt ngọt sắt thép), Xung điện từ (Electrical — làm tê liệt robot) và Ăn mòn hóa học (Chemical / Corrosion).",
-      "tdoll_note": "Hoàn hảo 100% với 🐰 Krolik (Charolic) (kiếm sĩ nhiệt năng chủ lực, đang có mặt trên tàu Elmo). Phiên bản lõi Ăn mòn (Corrosion) khớp tuyệt đối với cặp kiếm sĩ song nhân cách Phaetusa / Sweeper (GFL2 — đã biên chế tàu Elmo, hiện đang đi tuần tra ngoài trạm).",
-      "clear_stage": true
+      "full_lore": "Dòng kiếm Nhật Katana tương lai giữ trọn đường cong nhẹ sắc bén (sori) của lưỡi đao đơn Nhật Bản nhưng rèn bằng hợp kim siêu bền tích hợp mạch dẫn năng lượng chạy dọc sống kiếm. Hỗ trợ độ chế 3 lõi nguyên tố: Nhiệt năng (Thermal — nung đỏ cắt ngọt sắt thép), Xung điện từ (Electrical — làm tê liệt robot) và Ăn mòn hóa học (Chemical / Corrosion).",
+      "tdoll_note": "Không có chính chủ · Hợp Krolik (lõi Nhiệt năng, đang trên Elmo) và cặp Phaetusa / Sweeper (lõi Ăn mòn, đang đi tuần tra ngoài trạm).",
+      "clear_stage": true,
+      "sfx": "crate_latch_open"
     },
     {
       "type": "dialogue",
@@ -619,19 +644,20 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "rút phắt bản lõi Nhiệt năng đỏ rực khỏi vỏ, vung một đường gió rít kêu VÙ cực ngọt, mắt sáng như sao",
-      "text": "Vù! Cân bằng quá! Độ cong sori chuẩn xác, trọng tâm dồn sát đốc kiếm — nhẹ tay hơn hẳn mấy thanh kiếm sắt hàn cẩu thả nặng chuôi ngoài đất hoang! Có mạch gia nhiệt thế này chém giáp Raider cứ như cắt bơ!",
-      "sfx": "sword_slash"
+      "action": "rút phắt bản lõi Nhiệt năng đỏ rực vung một đường gió rít cực ngọt",
+      "text": "Vù! Cân bằng quá! Độ cong sori chuẩn xác, trọng tâm dồn sát đốc kiếm — có mạch gia nhiệt thế này chém giáp Raider cứ như cắt bơ!",
+      "sfx": "sword_draw"
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "mayling",
-      "expr": "serious",
+      "expr": "scared",
       "slot": "right",
       "motion": "recoil",
       "action": "nhảy lùi hai bước, giơ tấm bảng thông số lên chắn trước ngực",
-      "text": "Lõi nhiệt cắt ngọt được cả sắt thép đó chị Krolik ơi, làm ơn đừng thử lưỡi lên cái bàn làm việc của em nha!!"
+      "text": "Lõi nhiệt cắt ngọt được cả sắt thép đó chị Krolik ơi, làm ơn đừng thử lưỡi lên cái bàn làm việc của em nha!!",
+      "sfx": "sweat_drop"
     },
     {
       "type": "dialogue",
@@ -640,18 +666,19 @@
       "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "chống tay lên nắp hòm, liếc thanh Katana ánh xanh lục bên cạnh rồi cười nửa miệng",
-      "text": "Fufu~ Cô nàng tai thỏ khen thật lòng đấy. Mê thanh nhiệt năng rồi thì nhớ cất kỹ thanh lõi Ăn mòn xanh lè này nhé — mai Phaetusa với Sweeper đi tuần tra ngoài trạm về là có quà đúng hệ luôn~"
+      "action": "chống tay lên nắp hòm, liếc thanh Katana ánh xanh lục cười nửa miệng",
+      "text": "Fufu~ Mê thanh nhiệt năng rồi thì nhớ cất kỹ thanh lõi Ăn mòn xanh lè này nhé — mai Phaetusa với Sweeper đi tuần ngoài trạm về là có quà đúng hệ luôn~"
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "krolik",
-      "expr": "neutral",
+      "expr": "angry",
       "slot": "right",
       "motion": "nod",
-      "action": "khựng lại nheo mắt, hừm một tiếng rồi thu kiếm vào vỏ kêu TÁCH gọn gàng",
-      "text": "Sweeper à? Thanh lưỡi xanh này thì cô ta cầm hợp hơn tôi thật. Tôi chỉ dùng lửa thôi!"
+      "action": "khựng lại nheo mắt, thu kiếm vào vỏ kêu tách gọn gàng",
+      "text": "Sweeper à? Thanh lưỡi xanh này thì cô ta cầm hợp hơn tôi thật. Tôi chỉ dùng lửa thôi!",
+      "sfx": "safety_click"
     },
     {
       "type": "dialogue",
@@ -670,18 +697,18 @@
       "bg_zoom": 1.06,
       "weapon_key": "paladin_sword",
       "index": 2,
-      "name": "Paladin Sword — Trường Kiếm Brotherhood of Steel (DegenerateDak)",
-      "subtitle": "Paladin Sword",
-      "source_mod": "Paladin Sword",
+      "name": "Paladin Sword — Trường Kiếm Brotherhood of Steel",
+      "subtitle": "Elmo Armory · Brotherhood of Steel",
+      "source_mod": "Elmo Armory · Brotherhood of Steel",
       "universe": "Medieval / Fantasy",
       "image": "assets/vn_weapons/m1/paladin_sword.webp",
       "bullets": [
-        "Thanh trường kiếm hai cạnh chuẩn quân sự rèn riêng cho cấp bậc Paladin của phe Brotherhood of Steel (khắc nổi biểu tượng bánh răng thép, kết hợp tinh thần hiệp sĩ Trung Cổ với công nghệ hậu tận thế).",
-        "Thân thép dày bản nặng tay, gia cường chịu lực cực lớn để tương thích lực vung khủng khiếp của giáp Power Armor T-60, có thể lắp thêm mô-đun nung nhiệt hoặc phát xung điện dọc lưỡi kiếm phá giáp cực gắt.",
-        "Nhân sự gắn liền: Vũ khí thuần vũ trụ Fallout; đặc biệt phù hợp với lối đánh lực mạnh áp đảo kiểu 🐺 Voymastina (AK-15) (đang có mặt trên tàu Elmo) hoặc nữ kiếm sĩ hạng nặng Ullrid (GFL2 — chưa có mặt trên tàu Elmo)."
+        "Thanh trường kiếm hai cạnh chuẩn quân sự rèn riêng cho cấp bậc Paladin của phe Brotherhood of Steel (khắc nổi biểu tượng bánh răng thép).",
+        "Thân thép dày bản nặng tay, gia cường chịu lực cực lớn để tương thích lực vung khủng khiếp của giáp Power Armor T-60, lắp thêm được mô-đun nung nhiệt hoặc phát xung điện dọc lưỡi kiếm.",
+        "Nhân sự gắn liền: Không có chính chủ · Hợp Voymastina (AK-15, đang trên Elmo) và nữ kiếm sĩ hạng nặng Ullrid (chưa có mặt trên Elmo)."
       ],
-      "full_lore": "Thanh trường kiếm hai cạnh chuẩn quân sự rèn riêng cho cấp bậc Paladin của phe Brotherhood of Steel (khắc nổi biểu tượng bánh răng thép, kết hợp tinh thần hiệp sĩ Trung Cổ với công nghệ hậu tận thế). Thân thép dày bản nặng tay, gia cường chịu lực cực lớn để tương thích lực vung khủng khiếp của giáp Power Armor T-60, có thể lắp thêm mô-đun nung nhiệt hoặc phát xung điện dọc lưỡi kiếm phá giáp cực gắt.",
-      "tdoll_note": "Vũ khí thuần vũ trụ Fallout; đặc biệt phù hợp với lối đánh lực mạnh áp đảo kiểu 🐺 Voymastina (AK-15) (đang có mặt trên tàu Elmo) hoặc nữ kiếm sĩ hạng nặng Ullrid (GFL2 — chưa có mặt trên tàu Elmo).",
+      "full_lore": "Thanh trường kiếm hai cạnh chuẩn quân sự rèn riêng cho cấp bậc Paladin của phe Brotherhood of Steel (khắc nổi biểu tượng bánh răng thép). Thân thép dày bản nặng tay, gia cường chịu lực cực lớn để tương thích lực vung khủng khiếp của giáp Power Armor T-60, lắp thêm được mô-đun nung nhiệt hoặc phát xung điện dọc lưỡi kiếm.",
+      "tdoll_note": "Không có chính chủ · Hợp Voymastina (AK-15, đang trên Elmo) và nữ kiếm sĩ hạng nặng Ullrid (chưa có mặt trên Elmo).",
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_hidden_valley.webp",
       "loc_label": "Boong-ke Hidden Valley · BoS"
@@ -690,32 +717,57 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "krolik",
-      "expr": "neutral",
+      "expr": "angry",
       "slot": "right",
       "motion": "nod",
-      "action": "nhấc thử thanh trường kiếm thép dày cộp lên, hai lông mày lập tức nhíu chặt",
-      "text": "Khục… Nặng quá! Thanh này là cục tạ để mấy gã mặc Power Armor bổ củi chứ đâu phải chém kiếm! Vung chậm rì thế này thì thanh thoát chỗ nào chứ!"
+      "action": "nhấc thử thanh trường kiếm thép dày cộp lên, hai lông mày nhíu chặt",
+      "text": "Khục… Nặng quá! Thanh này là cục tạ để mấy gã mặc Power Armor bổ củi chứ đâu phải chém kiếm! Vung chậm rì thế này thì thanh thoát chỗ nào!"
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "voymastina",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "lặng lẽ bước tới, đưa đúng một bàn tay cầm phắt chuôi kiếm nhấc bổng xoay cổ tay nhẹ tênh như cầm cây thước học sinh",
-      "text": "Nhẹ mà."
+      "action": "lặng lẽ bước tới, đưa đúng một tay nhấc bổng xoay cổ tay nhẹ tênh như thước học sinh",
+      "text": "Nhẹ mà.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "voymastina",
+          "expr": "serious"
+        },
+        {
+          "slot": "right",
+          "speaker": "krolik",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "metal_clang_heavy"
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "krolik",
       "expr": "shock",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "há hốc mồm, hai tai thỏ cứng đơ tại chỗ vài giây",
       "text": "…",
-      "sfx": "glare_chill",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "krolik",
+          "expr": "shock"
+        },
+        {
+          "slot": "right",
+          "speaker": "voymastina",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "awkward_cricket",
       "fx": "deadpan",
       "bgm_cmd": "cut"
     },
@@ -724,18 +776,18 @@
       "chapter": "w2",
       "speaker": "koleda",
       "expr": "happy",
-      "slot": "left",
+      "slot": "right",
       "motion": "bounce",
       "action": "nhắm híp mắt bật cười sảng khoái, vỗ vai Voymastina trêu",
-      "text": "Ha ha ha! Mặt Krolik đơ luôn kìa! Đúng bài lực mạnh của Voymastina với cô nàng Ullrid ngoài kia rồi — vung thêm một đường bật mô-đun xung điện cho cổ khóc luôn đi!",
+      "text": "Ha ha ha! Mặt Krolik đơ luôn kìa! Đúng bài lực mạnh của Voymastina với cô nàng Ullrid rồi — bật mô-đun xung điện vung một đường cho cô ấy khóc luôn đi!",
       "bgm_cmd": "resume"
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "voymastina",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "serious",
+      "slot": "left",
       "motion": "nod",
       "action": "đặt thanh kiếm ngay ngắn xuống đệm mút, giọng đều đều lạnh băng",
       "text": "Không cần. Kiếm này để bổ giáp Deathclaw, không phải đồ chơi."
@@ -744,10 +796,10 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "krolik",
-      "expr": "disdain",
-      "slot": "left",
+      "expr": "shy",
+      "slot": "right",
       "motion": "nod",
-      "action": "lấy lại bình tĩnh, hừm mũi quay mặt đi",
+      "action": "lấy lại bình tĩnh, hừ mũi quay mặt đi",
       "text": "Hừm… chỉ là tôi chưa vận sức thôi! Bao giờ Ullrid lên tàu thì hai người vác cây bổ tạ này đi dạo chung luôn đi!"
     },
     {
@@ -755,26 +807,26 @@
       "chapter": "w2",
       "speaker": "mayling",
       "expr": "happy",
-      "slot": "right",
+      "slot": "left",
       "motion": "bounce",
-      "action": "kéo thùng gỗ sồi thứ hai ra, những lưỡi thép cổ va vào nhau kêu lách cách",
-      "text": "Hết đồ đèn neon công nghệ rồi, giờ tới di sản thép rèn thế kỷ trước! Chị Lee-Enfield với chị Springfield lại gần xem đi ạ!",
+      "action": "kéo thùng gỗ sồi thứ hai ra, những lưỡi thép cổ va vào nhau lách cách",
+      "text": "Hết đồ công nghệ rồi, giờ tới di sản thép rèn thế kỷ trước! Chị Lee-Enfield với chị Springfield lại gần xem đi ạ!",
       "sfx": "crate_latch_open"
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "lee_enfield",
-      "expr": "neutral",
-      "slot": "left",
+      "expr": "happy",
+      "slot": "right",
       "motion": "nod",
-      "action": "tao nhã đặt bàn tay bọc găng trắng lên nắp hòm gỗ thơm mùi dầu bảo quản cổ điển",
+      "action": "tao nhã đặt bàn tay bọc găng trắng lên nắp hòm gỗ thơm mùi dầu cổ điển",
       "text": "Xin mời Chỉ huy và các quý cô chiêm ngưỡng chuẩn mực thực thụ của binh khí lịch sử."
     },
     {
       "type": "narration",
       "chapter": "w2",
-      "bg": "armory_ordnance",
+      "bg": "armory_workbench",
       "bg_zoom": 1.0,
       "tag": "CỤM 2 // DI SẢN KIẾM KHÁCH CỔ ĐIỂN",
       "title": "CỤM 2: DI SẢN KIẾM KHÁCH CỔ ĐIỂN — CAO NGUYÊN SCOTLAND & KỴ BINH MỸ",
@@ -784,122 +836,125 @@
     {
       "type": "weapon_card",
       "chapter": "w3",
-      "bg": "armory_ordnance",
+      "bg": "armory_workbench",
       "bg_zoom": 1.02,
       "weapon_key": "claymore_sword",
       "index": 3,
-      "name": "Claymore Sword — Trọng Kiếm Cao Nguyên Scotland (TheRizzler1)",
-      "subtitle": "Claymore Sword",
-      "source_mod": "Claymore Sword",
+      "name": "Claymore Sword — Trọng Kiếm Cao Nguyên Scotland",
+      "subtitle": "Elmo Armory · Lịch sử Anh–Scotland",
+      "source_mod": "Elmo Armory · Lịch sử Anh–Scotland",
       "universe": "Historical",
       "image": "assets/vn_weapons/m1/claymore_sword.webp",
       "bullets": [
-        "Thanh đại kiếm hai tay huyền thoại của chiến binh Cao nguyên Scotland thế kỷ 15–17 (Claidheamh Mòr — nghĩa là \"Đại Kiếm\"), dài tới ~1,4 mét nhưng thực tế chỉ nặng khoảng 2,2–2,5 kg — nhẹ và linh hoạt hơn hẳn định kiến phim ảnh hay nghĩ trọng kiếm nặng cả chục ký!",
-        "Đặc trưng nhận diện không lẫn vào đâu được là thanh chắn tay hình chữ V dốc xuống về phía mũi kiếm kèm 4 vòng tròn hoa thị (quatrefoil) ở hai đầu, có công dụng thực chiến giúp khóa và bẻ gãy lưỡi kiếm đối phương.",
-        "Nhân sự gắn liền: Vũ khí lịch sử Anh–Scotland (không có T-Doll riêng — liên hệ trực tiếp nguồn gốc quân giới Hoàng gia Anh với 💂‍♀️ Lee-Enfield và sức mạnh cơ bắp của 🐺 Voymastina, cả hai đang có mặt trên tàu Elmo)."
+        "Thanh đại kiếm hai tay huyền thoại của chiến binh Cao nguyên Scotland thế kỷ 15–17 (Claidheamh Mòr), dài tới ~1,4 mét nhưng thực tế chỉ nặng khoảng 2,2–2,5 kg — nhẹ và linh hoạt hơn hẳn định kiến phim ảnh.",
+        "Đặc trưng nhận diện là thanh chắn tay hình chữ V dốc xuống về phía mũi kiếm kèm 4 vòng hoa thị (quatrefoil) ở hai đầu để khóa và bẻ gãy lưỡi kiếm đối phương.",
+        "Nhân sự gắn liền: Không có chính chủ · Liên hệ nguồn gốc Hoàng gia Anh với Lee-Enfield và hợp sức mạnh của Voymastina, đều đang trên Elmo."
       ],
-      "full_lore": "Thanh đại kiếm hai tay huyền thoại của chiến binh Cao nguyên Scotland thế kỷ 15–17 (Claidheamh Mòr — nghĩa là \"Đại Kiếm\"), dài tới ~1,4 mét nhưng thực tế chỉ nặng khoảng 2,2–2,5 kg — nhẹ và linh hoạt hơn hẳn định kiến phim ảnh hay nghĩ trọng kiếm nặng cả chục ký! Đặc trưng nhận diện không lẫn vào đâu được là thanh chắn tay hình chữ V dốc xuống về phía mũi kiếm kèm 4 vòng tròn hoa thị (quatrefoil) ở hai đầu, có công dụng thực chiến giúp khóa và bẻ gãy lưỡi kiếm đối phương.",
-      "tdoll_note": "Vũ khí lịch sử Anh–Scotland (không có T-Doll riêng — liên hệ trực tiếp nguồn gốc quân giới Hoàng gia Anh với 💂‍♀️ Lee-Enfield và sức mạnh cơ bắp của 🐺 Voymastina, cả hai đang có mặt trên tàu Elmo).",
-      "clear_stage": true
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w3",
-      "speaker": "lee_enfield",
-      "expr": "neutral",
-      "slot": "left",
-      "motion": "nod",
-      "action": "nâng thanh đại kiếm bằng hai tay, lướt ngón tay qua bốn vòng hoa thị quatrefoil trên thanh chắn tay chữ V, giọng tao nhã",
-      "text": "Cho phép tôi giải oan một chút nhé Chỉ huy: đại kiếm Claymore dài gần một mét rưỡi nhưng thật sự chỉ nặng hơn hai ký, hoàn toàn không phải cục sắt mười lăm ký như phim ảnh hay đồn. Thanh chắn chữ V kèm bốn vòng hoa thị dùng để khóa bẻ lưỡi kiếm địch mới là tinh hoa của nó."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w3",
-      "speaker": "colphne",
-      "expr": "smug",
-      "slot": "right",
-      "motion": "nod",
-      "action": "chen vào bên cạnh, ôm bụng cười khúc khích đầy ranh mãnh",
-      "text": "Có hơn hai ký thôi á~♡ Zako~ thế thì ai chả vác đi quẩy được~ Chỉ huy ơi, thử vung một đường đi nào~?"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w3",
-      "speaker": "voymastina",
-      "expr": "neutral",
-      "slot": "left",
-      "motion": "nod",
-      "action": "chìa tay nhận lấy thanh kiếm rồi nghiêng vai vung thử một đường chém ngang đầy uy lực — VÚT!! — luồng gió rít mạnh thổi tung tóc mái của cả phòng bạt ngược ra sau",
-      "text": "Đưa đây. Phạm vi quét rộng. Thanh chắn khóa vũ khí rất tốt.",
-      "sfx": "sword_slash"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w3",
-      "speaker": "colphne",
-      "expr": "shock",
-      "slot": "right",
-      "motion": "recoil",
-      "action": "ôm chặt lấy mái tóc rối bù, giật mình lùi liền hai bước kêu oai oái",
-      "text": "Á~ Zako~ nhẹ nhàng thôi chứ chị Voymastina!! Gió gì như bão cấp mười thế, tóc em mới chải xong mà~♡"
+      "full_lore": "Thanh đại kiếm hai tay huyền thoại của chiến binh Cao nguyên Scotland thế kỷ 15–17 (Claidheamh Mòr), dài tới ~1,4 mét nhưng thực tế chỉ nặng khoảng 2,2–2,5 kg — nhẹ và linh hoạt hơn hẳn định kiến phim ảnh. Đặc trưng nhận diện là thanh chắn tay hình chữ V dốc xuống về phía mũi kiếm kèm 4 vòng hoa thị (quatrefoil) ở hai đầu để khóa và bẻ gãy lưỡi kiếm đối phương.",
+      "tdoll_note": "Không có chính chủ · Liên hệ nguồn gốc Hoàng gia Anh với Lee-Enfield và hợp sức mạnh của Voymastina, đều đang trên Elmo.",
+      "clear_stage": true,
+      "bgm_cmd": "switch:cafe_springfield"
     },
     {
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "lee_enfield",
       "expr": "happy",
+      "slot": "right",
+      "motion": "nod",
+      "action": "nâng thanh đại kiếm bằng hai tay, lướt tay qua bốn vòng hoa thị, giọng tao nhã",
+      "text": "Cho phép tôi giải oan nhé Chỉ huy: Claymore dài gần mét rưỡi mà chỉ nặng hơn hai ký thôi. Thanh chắn chữ V kèm bốn vòng hoa thị khóa bẻ kiếm địch mới là tinh hoa."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "colphne",
+      "expr": "smug",
       "slot": "left",
       "motion": "nod",
+      "action": "chen vào bên cạnh, ôm bụng cười khúc khích đầy ranh mãnh",
+      "text": "Có hơn hai ký thôi á~ Zako~ thế thì ai chả vác đi quẩy được~ Chỉ huy ơi, thử vung một đường đi nào~"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "voymastina",
+      "expr": "serious",
+      "slot": "right",
+      "motion": "nod",
+      "action": "nhận lấy kiếm rồi nghiêng vai vung ngang một đường tạo luồng gió thổi bạt tóc mái cả phòng",
+      "text": "Đưa đây. Phạm vi quét rộng. Thanh chắn khóa vũ khí rất tốt.",
+      "sfx": "sword_slash",
+      "screen_shake": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "colphne",
+      "expr": "shock",
+      "slot": "left",
+      "motion": "recoil",
+      "action": "ôm chặt mái tóc rối bù, giật mình lùi liền hai bước kêu oai oái",
+      "text": "Á~ Zako~ nhẹ nhàng thôi chứ chị Voymastina!! Gió gì như bão cấp mười thế, tóc em mới chải xong mà!",
+      "sfx": "sweat_drop"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "lee_enfield",
+      "expr": "smug",
+      "slot": "right",
+      "motion": "nod",
       "action": "thong thả chỉnh lại vành mũ bị thổi lệch, mỉm cười lịch thiệp",
-      "text": "Kiếm chỉ hơn hai ký, nhưng khi người cầm là chiến binh Cao nguyên — hoặc tiểu thư Voymastina — thì sức gió không hề đùa đâu. Lần sau nhớ giữ chặt tóc mái và đừng đứng gần tầm quét nhé, cô Colphne."
+      "text": "Kiếm chỉ hơn hai ký, nhưng vào tay chiến binh Cao nguyên — hay tiểu thư Voymastina — thì sức gió không đùa đâu. Lần sau nhớ đừng đứng gần tầm quét nhé, cô Colphne."
     },
     {
       "type": "weapon_card",
       "chapter": "w4",
-      "bg": "armory_ordnance",
+      "bg": "armory_workbench",
       "bg_zoom": 1.04,
       "weapon_key": "militia_sabre",
       "index": 4,
-      "name": "Militia Sabre — Kiếm Cong Kỵ Binh & Dân Quân Minutemen (DegenerateDak)",
-      "subtitle": "Militia Sabre",
-      "source_mod": "Militia Sabre",
+      "name": "Militia Sabre — Kiếm Cong Kỵ Binh & Dân Quân Minutemen",
+      "subtitle": "Elmo Armory · Springfield Armory / Minutemen",
+      "source_mod": "Elmo Armory · Springfield Armory / Minutemen",
       "universe": "Historical",
       "image": "assets/vn_weapons/m1/militia_sabre.webp",
       "bullets": [
-        "Thanh kiếm cong một lưỡi (Sabre) biểu tượng của sĩ quan, kỵ binh và dân quân Mỹ thời Cách mạng & Nội chiến, trang bị vòng bảo vệ tay bằng đồng thau uốn cong che trọn khớp ngón tay; lưỡi cong tối ưu cho cú chém lướt ngọt từ trên lưng ngựa hoặc khi xung phong cận chiến.",
-        "Trong lịch sử quân giới Mỹ, chính Xưởng Quốc doanh Springfield Armory từng là nơi rèn ra những dòng kiếm kỵ binh danh giá bậc nhất như M1860 Light Cavalry Saber và M1913 Patton Saber — song hành cùng khẩu M1903 gắn lưỡi kiếm lê M1905 dài tới 40 cm!",
-        "Nhân sự gắn liền: Vũ khí biểu tượng của Minutemen và lịch sử Springfield Armory (gắn liền không khí với ☕ Springfield và 🦅 M1 Garand, cả hai đang có mặt trên tàu Elmo)."
+        "Thanh kiếm cong một lưỡi (Sabre) biểu tượng của sĩ quan, kỵ binh và dân quân Mỹ thời Cách mạng & Nội chiến, trang bị vòng đồng thau bảo vệ khớp ngón tay; lưỡi cong tối ưu cho cú chém lướt trên lưng ngựa.",
+        "Xưởng Springfield Armory từng rèn cả những dòng kiếm kỵ binh danh giá như M1860 và M1913 Patton Saber — song hành cùng khẩu M1903 gắn lưỡi kiếm lê M1905 dài 40 cm.",
+        "Nhân sự gắn liền: Không có chính chủ · Gắn liền lịch sử Springfield Armory với Springfield và M1 Garand, đều đang trên Elmo."
       ],
-      "full_lore": "Thanh kiếm cong một lưỡi (Sabre) biểu tượng của sĩ quan, kỵ binh và dân quân Mỹ thời Cách mạng & Nội chiến, trang bị vòng bảo vệ tay bằng đồng thau uốn cong che trọn khớp ngón tay; lưỡi cong tối ưu cho cú chém lướt ngọt từ trên lưng ngựa hoặc khi xung phong cận chiến. Trong lịch sử quân giới Mỹ, chính Xưởng Quốc doanh Springfield Armory từng là nơi rèn ra những dòng kiếm kỵ binh danh giá bậc nhất như M1860 Light Cavalry Saber và M1913 Patton Saber — song hành cùng khẩu M1903 gắn lưỡi kiếm lê M1905 dài tới 40 cm!",
-      "tdoll_note": "Vũ khí biểu tượng của Minutemen và lịch sử Springfield Armory (gắn liền không khí với ☕ Springfield và 🦅 M1 Garand, cả hai đang có mặt trên tàu Elmo).",
+      "full_lore": "Thanh kiếm cong một lưỡi (Sabre) biểu tượng của sĩ quan, kỵ binh và dân quân Mỹ thời Cách mạng & Nội chiến, trang bị vòng đồng thau bảo vệ khớp ngón tay; lưỡi cong tối ưu cho cú chém lướt trên lưng ngựa. Xưởng Springfield Armory từng rèn cả những dòng kiếm kỵ binh danh giá như M1860 và M1913 Patton Saber — song hành cùng khẩu M1903 gắn lưỡi kiếm lê M1905 dài 40 cm.",
+      "tdoll_note": "Không có chính chủ · Gắn liền lịch sử Springfield Armory với Springfield và M1 Garand, đều đang trên Elmo.",
       "clear_stage": true
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "springfield",
-      "expr": "smug",
-      "slot": "right",
+      "expr": "happy",
+      "slot": "left",
       "motion": "nod",
       "action": "nâng thanh kiếm cong sáng bóng lên, đứng thẳng đầy phong thái quý phái",
-      "text": "Ara ara~ Đặt chân giữa mảnh đất Boston quê hương Minutemen mà cầm thanh Sabre này thật sự làm tôi nhớ quê nhà. Nhiều người cứ nghĩ Xưởng Springfield ngày xưa chỉ đúc súng trường, chứ họ từng rèn cả những dòng kiếm kỵ binh lừng danh như M1860 với M1913 Patton Saber nữa đấy."
+      "text": "Ara ara~ Giữa đất Boston quê hương Minutemen mà cầm thanh Sabre này làm tôi nhớ quê quá. Xưởng Springfield xưa từng rèn cả M1860 với M1913 Patton Saber đấy."
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "m1_garand",
-      "expr": "smug",
-      "slot": "left",
+      "expr": "neutral",
+      "slot": "right",
       "motion": "bounce",
       "action": "cười khà khà hào sảng, vỗ đùi đầy tự hào",
-      "text": "Chị khoe kiếm kỵ binh, thế còn cái lưỡi kiếm lê M1905 dài tận bốn mươi phân cắm trên đầu nòng súng ngày xưa thì sao?! Lắp lê lên xung phong cũng oai phong chẳng kém gì kỵ sĩ cầm Sabre đâu nhé!"
+      "text": "Chị khoe kiếm kỵ binh, thế còn cái lưỡi kiếm lê M1905 dài tận bốn mươi phân cắm trên đầu nòng súng ngày xưa thì sao?! Lắp lê lên xung phong oai phong chẳng kém kỵ sĩ đâu nhé!"
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "krolik",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "angry",
+      "slot": "left",
       "motion": "nod",
       "action": "đứng khoanh tay bên cạnh, liếc thanh kiếm cong đầy vẻ đánh giá",
       "text": "Lưỡi cong một cạnh thì tôi công nhận chém lướt tốt, nhưng cái vòng đồng thau che tay kia nhìn rườm rà quá."
@@ -908,8 +963,8 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "springfield",
-      "expr": "happy",
-      "slot": "left",
+      "expr": "smug",
+      "slot": "right",
       "motion": "bounce",
       "action": "che miệng bật cười dịu dàng, hạ mũi kiếm xuống",
       "text": "Rườm rà nhưng che kín trọn khớp ngón tay khi giao kiếm trên lưng ngựa đấy — không như ai đó vung kiếm lửa mà để trần cả bàn tay đâu nhé~"
@@ -919,17 +974,18 @@
       "chapter": "w4",
       "speaker": "krolik",
       "expr": "shy",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "đỏ mặt giật nhẹ tai thỏ, quay ngoắt đi",
-      "text": "Hừm! Kiếm sĩ Nhật Bản coi trọng tốc độ xoay cổ tay, ai cần cái lồng sắt đó chứ!"
+      "text": "Hừm! Kiếm sĩ Nhật Bản coi trọng tốc độ xoay cổ tay, ai cần cái lồng sắt đó chứ!",
+      "sfx": "sweat_drop"
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "lee_enfield",
-      "expr": "happy",
-      "slot": "left",
+      "expr": "smug",
+      "slot": "right",
       "motion": "nod",
       "action": "khẽ nhấp một ngụm trà, mỉm cười hòa nhã",
       "text": "Miễn là hai quý cô nước Mỹ đừng vung kiếm kỵ binh lên rồi lại nhắc chuyện cảng trà Boston là khoang xưởng hôm nay yên bình lắm rồi."
@@ -939,10 +995,11 @@
       "chapter": "w4",
       "speaker": "mayling",
       "expr": "happy",
-      "slot": "right",
+      "slot": "left",
       "motion": "shake",
-      "action": "kéo kiện hàng cuối cùng ra giữa sàn, bên trong vọng ra tiếng máy ngầm lẫn mùi dầu ô tô hắc nồng",
-      "text": "Hai món chốt sổ: một món im lặng tuyệt đối, một món hung hăng đinh tai! Chị Leva lên trước đi, món im lặng vừa thấy chị rút ra xoay vèo vèo rồi kìa!"
+      "action": "kéo kiện hàng cuối ra giữa sàn, bên trong vọng tiếng máy ngầm lẫn mùi dầu hắc",
+      "text": "Hai món chốt sổ: một món im lặng tuyệt đối, một món hung hăng đinh tai! Chị Leva lên trước đi, món im lặng vừa thấy chị rút ra xoay vèo vèo rồi kìa!",
+      "sfx": "crate_latch_open"
     },
     {
       "type": "narration",
@@ -961,65 +1018,70 @@
       "bg_zoom": 1.06,
       "weapon_key": "select_balisong",
       "index": 5,
-      "name": "Select Balisong — Dao Bướm Cận Chiến (Neeher)",
-      "subtitle": "Select Balisong",
-      "source_mod": "Select Balisong",
+      "name": "Select Balisong — Dao Bướm Cận Chiến",
+      "subtitle": "Elmo Armory · Cổ điển Batangas",
+      "source_mod": "Elmo Armory · Cổ điển Batangas",
       "universe": "Modern",
       "image": "assets/vn_weapons/m1/select_balisong.webp",
       "bullets": [
-        "Dòng dao gập hai cán xoay 180 độ (Balisong / Butterfly Knife) trứ danh bắt nguồn từ vùng Batangas (Philippines), nổi tiếng nhờ độ chắc chắn đáng kinh ngạc khi mở khóa (hai cán thép kẹp chặt sống dao gần như không thể gập ngược đứt tay như dao bấm giá rẻ) và khả năng múa xoay bung lưỡi bằng một tay chớp nhoáng để hù dọa đối thủ hoặc tung đòn bất ngờ ở cự ly siêu gần.",
-        "Nhân sự gắn liền: Vũ khí cận chiến giấu kín chuẩn đặc vụ (không có T-Doll riêng — hợp tuyệt đối phong cách của 🦊 Leva, 🕵️‍♀️ Welrod và độ nghịch ngợm của 💉 Colphne, cả ba đang có mặt trên tàu Elmo)."
+        "Dòng dao gập hai cán xoay 180 độ (Balisong / Butterfly Knife) bắt nguồn từ vùng Batangas (Philippines), nổi tiếng nhờ độ chắc chắn khi mở khóa (hai cán thép kẹp chặt sống dao gần như không thể gập ngược đứt tay như dao bấm giá rẻ) và khả năng xoay bung lưỡi bằng một tay chớp nhoáng ở cự ly siêu gần.",
+        "Nhân sự gắn liền: Không có chính chủ · Hợp phong cách đặc vụ của Leva (UMP45), Welrod và độ nghịch ngợm của Colphne, đều đang trên Elmo."
       ],
-      "full_lore": "Dòng dao gập hai cán xoay 180 độ (Balisong / Butterfly Knife) trứ danh bắt nguồn từ vùng Batangas (Philippines), nổi tiếng nhờ độ chắc chắn đáng kinh ngạc khi mở khóa (hai cán thép kẹp chặt sống dao gần như không thể gập ngược đứt tay như dao bấm giá rẻ) và khả năng múa xoay bung lưỡi bằng một tay chớp nhoáng để hù dọa đối thủ hoặc tung đòn bất ngờ ở cự ly siêu gần.",
-      "tdoll_note": "Vũ khí cận chiến giấu kín chuẩn đặc vụ (không có T-Doll riêng — hợp tuyệt đối phong cách của 🦊 Leva, 🕵️‍♀️ Welrod và độ nghịch ngợm của 💉 Colphne, cả ba đang có mặt trên tàu Elmo).",
-      "clear_stage": true
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w5",
-      "speaker": "leva",
-      "expr": "neutral",
-      "slot": "left",
-      "motion": "nod",
-      "action": "kẹp con dao giữa mấy ngón tay cơ khí, tung một đường xoay liên hoàn mượt như lụa rồi khóa cứng lưỡi thép sát chóp mũi",
-      "text": "Cạch—xoẹt—tách. Nhỏ gọn, giấu trong tay áo không ai biết, mở ra là hai cán kẹp chết sống dao cứng như dao lưỡi cố định. Thế nào, ông chủ?"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w5",
-      "speaker": "colphne",
-      "expr": "excited",
-      "slot": "right",
-      "motion": "bounce",
-      "action": "mắt sáng rực vồ ngay lấy con dao trên tay Leva, vừa cười tít mắt vung tay múa thử trước mặt Chỉ huy thì cán thép trơn tuột khỏi tay rơi thẳng xuống sát mũi chân",
-      "text": "Ồ ô đỉnh quá~♡ Cho em múa thử trêu ông chú Chỉ huy một phen coi~ Zako~ Chỉ huy chắc sợ run—Á Á Á TRƠN QUÁ!!"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w5",
-      "speaker": "welrod",
-      "expr": "neutral",
-      "slot": "left",
-      "motion": "nod",
-      "action": "nhanh như cắt vươn tay đỡ gọn con dao giữa không trung chỉ cách mũi giày Colphne hai phân, thong thả gấp gọn hai cán lại bằng ánh mắt nghiêm nghị",
-      "text": "Phù… Dao gập Balisong là binh khí ám sát tầm siêu gần, không phải đạo cụ làm xiếc tạp kỹ đâu cô Colphne. Muốn xoay mượt không tự cắt trúng chân mình thì phải tập bằng dao lưỡi cùn trước đã."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w5",
-      "speaker": "colphne",
-      "expr": "uneasy",
-      "slot": "right",
-      "motion": "nod",
-      "action": "lè lưỡi ôm cánh tay Chỉ huy trốn sau lưng cười trừ",
-      "text": "Hihi~ suýt thôi mà chị Welrod~♡ Tại cái cán thép bóng quá chứ bộ!"
+      "full_lore": "Dòng dao gập hai cán xoay 180 độ (Balisong / Butterfly Knife) bắt nguồn từ vùng Batangas (Philippines), nổi tiếng nhờ độ chắc chắn khi mở khóa (hai cán thép kẹp chặt sống dao gần như không thể gập ngược đứt tay như dao bấm giá rẻ) và khả năng xoay bung lưỡi bằng một tay chớp nhoáng ở cự ly siêu gần.",
+      "tdoll_note": "Không có chính chủ · Hợp phong cách đặc vụ của Leva (UMP45), Welrod và độ nghịch ngợm của Colphne, đều đang trên Elmo.",
+      "clear_stage": true,
+      "bgm_cmd": "switch:refitting"
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "leva",
       "expr": "smug",
+      "slot": "right",
+      "motion": "nod",
+      "action": "kẹp con dao giữa mấy ngón tay cơ khí, xoay liên hoàn mượt như lụa rồi khóa cứng lưỡi thép",
+      "text": "Cạch—xoẹt—tách. Nhỏ gọn, giấu trong tay áo không ai biết, mở ra là hai cán kẹp chết sống dao cứng như dao cố định. Thế nào, ông chủ?",
+      "sfx": "sword_draw"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "colphne",
+      "expr": "shock",
       "slot": "left",
+      "motion": "recoil",
+      "action": "vồ lấy con dao vung múa thử trước mặt Chỉ huy thì cán thép trơn tuột rơi thẳng xuống sát mũi chân",
+      "text": "Ồ ô đỉnh quá~ Cho em múa thử trêu ông chú một phen coi~ Zako~ Chỉ huy chắc sợ run—Á Á Á TRƠN QUÁ!!",
+      "sfx": "record_cut"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "welrod",
+      "expr": "serious",
+      "slot": "right",
+      "motion": "nod",
+      "action": "nhanh như cắt đỡ gọn con dao giữa không trung cách mũi giày hai phân, gấp lại nghiêm nghị",
+      "text": "Phù… Dao Balisong là binh khí ám sát tầm siêu gần, không phải đạo cụ làm xiếc đâu cô Colphne. Muốn xoay mượt không đứt chân thì tập bằng dao lưỡi cùn trước đã.",
+      "sfx": "safety_click"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "colphne",
+      "expr": "tentative",
+      "slot": "left",
+      "motion": "nod",
+      "action": "lè lưỡi ôm cánh tay Chỉ huy trốn sau lưng cười trừ",
+      "text": "Hihi~ suýt thôi mà chị Welrod~ Tại cái cán thép bóng quá chứ bộ!",
+      "sfx": "sweat_drop"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "leva",
+      "expr": "smug",
+      "slot": "right",
       "motion": "nod",
       "action": "nhận lại con dao từ tay Welrod, cười nửa miệng đầy ẩn ý",
       "text": "Fufu~ 'Suýt' là chưa đủ đâu cô bác sĩ ạ. Cầm cho chắc vào rồi nhờ Welrod chỉ thêm bài giấu dao đi đã."
@@ -1031,19 +1093,18 @@
       "bg_zoom": 1.02,
       "weapon_key": "cw_auto_axe",
       "index": 6,
-      "name": "Capital Wasteland Auto Axe — Cưa Đĩa Công Nghiệp The Pitt (GrilledTurkey / CW Team)",
-      "subtitle": "Capital Wasteland Auto-Axe",
-      "source_mod": "Capital Wasteland Auto-Axe",
+      "name": "Capital Wasteland Auto Axe — Cưa Đĩa Công Nghiệp The Pitt",
+      "subtitle": "Elmo Armory · The Pitt",
+      "source_mod": "Elmo Armory · The Pitt",
       "universe": "FO3 · The Pitt",
       "image": "assets/vn_weapons/m1/cw_auto_axe.webp",
       "bullets": [
-        "Món vũ khí cận chiến tàn bạo khét tiếng nhất bước ra từ Fallout 3: The Pitt — vốn là máy cắt thép công nghiệp của công nhân nhà máy luyện kim Pittsburgh.",
-        "Sau Đại Chiến, nô lệ và Raider đã tự tay hàn thêm động cơ ô tô cùng cụm lưỡi cưa răng cưa xoay tốc độ cao chuyên xé nát cả da thịt lẫn lớp giáp thép Power Armor (kèm bản nâng cấp khét tiếng Mauler lưỡi cưa đôi bốc khói).",
-        "Nặng nề, ồn ào, phun tia lửa tung tóe — không hề tao nhã nhưng mức độ sát thương liên tục thì thuộc hàng quái vật!",
-        "Nhân sự gắn liền: Vũ khí thuần vũ trụ Fallout 3 (The Pitt) (hợp tuyệt đối với tính cách hừng hực của 🐾 Soppo (M4 SOPMOD II) và dân cơ khí 🔧 Balthilde (LS/26), kèm 🧹 Centaureissi (G36) canh giữ sàn tàu — cả ba đang có mặt trên tàu Elmo)."
+        "Món vũ khí cận chiến tàn bạo bước ra từ khu luyện kim The Pitt — vốn là máy cắt thép công nghiệp được nô lệ và Raider hàn thêm động cơ ô tô cùng cụm lưỡi cưa răng cưa xoay tốc độ cao chuyên xé nát cả lớp giáp Power Armor (kèm bản nâng cấp Mauler lưỡi cưa đôi bốc khói).",
+        "Nặng nề, ồn ào, phun tia lửa nhưng sát thương liên tục thuộc hàng quái vật.",
+        "Nhân sự gắn liền: Không có chính chủ · Hợp tính cách hừng hực của Soppo (M4 SOPMOD II) và Balthilde (LS/26), có Centaureissi (G36) canh sàn tàu."
       ],
-      "full_lore": "Món vũ khí cận chiến tàn bạo khét tiếng nhất bước ra từ Fallout 3: The Pitt — vốn là máy cắt thép công nghiệp của công nhân nhà máy luyện kim Pittsburgh. Sau Đại Chiến, nô lệ và Raider đã tự tay hàn thêm động cơ ô tô cùng cụm lưỡi cưa răng cưa xoay tốc độ cao chuyên xé nát cả da thịt lẫn lớp giáp thép Power Armor (kèm bản nâng cấp khét tiếng Mauler lưỡi cưa đôi bốc khói). Nặng nề, ồn ào, phun tia lửa tung tóe — không hề tao nhã nhưng mức độ sát thương liên tục thì thuộc hàng quái vật!",
-      "tdoll_note": "Vũ khí thuần vũ trụ Fallout 3 (The Pitt) (hợp tuyệt đối với tính cách hừng hực của 🐾 Soppo (M4 SOPMOD II) và dân cơ khí 🔧 Balthilde (LS/26), kèm 🧹 Centaureissi (G36) canh giữ sàn tàu — cả ba đang có mặt trên tàu Elmo).",
+      "full_lore": "Món vũ khí cận chiến tàn bạo bước ra từ khu luyện kim The Pitt — vốn là máy cắt thép công nghiệp được nô lệ và Raider hàn thêm động cơ ô tô cùng cụm lưỡi cưa răng cưa xoay tốc độ cao chuyên xé nát cả lớp giáp Power Armor (kèm bản nâng cấp Mauler lưỡi cưa đôi bốc khói). Nặng nề, ồn ào, phun tia lửa nhưng sát thương liên tục thuộc hàng quái vật.",
+      "tdoll_note": "Không có chính chủ · Hợp tính cách hừng hực của Soppo (M4 SOPMOD II) và Balthilde (LS/26), có Centaureissi (G36) canh sàn tàu.",
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_mdpl13.webp",
       "loc_label": "Thủ Đô Hoang Tàn · Capital Wasteland"
@@ -1052,28 +1113,30 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "soppo",
-      "expr": "crazy",
-      "slot": "right",
-      "motion": "nod",
-      "action": "nhào tới ôm chầm lấy cỗ máy sắt, không thèm hỏi ai đã nắm dây đề giật phắt một phát làm động cơ nổ vang rền tóe tia lửa",
-      "text": "RÈÈÈÈ—!! Chị Balthilde ơi, nó chạy rồi nè!! Nghe tiếng máy nổ sướng tai chưa?! Em vác đi xẻ xác lũ robot địch thành sắt vụn trong ba giây được không?!"
+      "expr": "excited",
+      "slot": "left",
+      "motion": "jump",
+      "action": "nhào tới ôm lấy cỗ máy sắt giật phắt dây đề làm động cơ nổ vang tóe tia lửa",
+      "text": "RÈÈÈÈ—!! Chị Balthilde ơi, nó chạy rồi nè!! Nghe tiếng máy nổ sướng tai chưa?! Em vác đi xẻ xác lũ robot địch thành sắt vụn trong ba giây được không?!",
+      "sfx": "chainsaw_rev",
+      "screen_shake": true
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "balthilde",
       "expr": "happy",
-      "slot": "left",
+      "slot": "right",
       "motion": "bounce",
-      "action": "vỗ đùi cười ha hả cực kỳ khoái chí, ghé sát mắt ngắm bộ truyền động xích bên hông lưỡi cưa đôi",
-      "text": "Ha ha!! Đúng chất dân cơ khí nặng đô lấy máy cắt thép nhà máy luyện kim hàn động cơ ô tô đi chặt quái! Thô mà chịu đòn cực đỉnh — để chị chỉnh lại bộ chế hòa khí cho lưỡi cưa quay nhanh thêm hai mươi phần trăm nữa nha Soppo!"
+      "action": "vỗ đùi cười ha hả, ghé sát ngắm bộ truyền động xích bên hông lưỡi cưa đôi",
+      "text": "Ha ha!! Lấy máy cắt thép nhà máy luyện kim hàn động cơ ô tô đi chặt quái! Thô mà chịu đòn cực đỉnh — để chị chỉnh chế hòa khí cho quay nhanh thêm hai mươi phần trăm nha!"
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "mayling",
-      "expr": "exhausted",
-      "slot": "right",
+      "expr": "scared",
+      "slot": "left",
       "motion": "nod",
       "action": "bịt chặt hai tai la lớn át tiếng động cơ",
       "text": "Tắt máy đi hai chị ơi!! Lưỡi cưa răng cưa quay thế này rung cả khoang xưởng, em sợ nó xé thủng luôn cả sàn thép bây giờ!!"
@@ -1082,34 +1145,64 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "centaureissi",
-      "expr": "happy",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "bước tới với nụ cười hiền hậu chuẩn mực, nhưng trên tay lại đang cầm chắc cây chổi lau sàn bằng thép tỏa ra luồng áp suất lạnh lẽo",
-      "text": "Chủ nhân nhớ nhắc tiểu thư Soppo và tiểu thư Balthilde đừng để lưỡi cưa làm văng dầu hay xước dù chỉ một đường lên mặt sàn sáng bóng này nhé. Vết cưa lau khó lắm — và tối nay tôi sẽ rất sẵn lòng mở lớp phụ đạo lau sàn tới nửa đêm đấy ạ."
+      "action": "bước tới với nụ cười hiền hậu chuẩn mực, tay cầm chắc cây chổi lau sàn bằng thép",
+      "text": "Chủ nhân nhắc hai tiểu thư đừng để văng dầu hay xước một đường nào lên mặt sàn nhé. Vết cưa lau khó lắm — tối nay tôi rất sẵn lòng mở lớp phụ đạo lau sàn tới nửa đêm đấy ạ.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "centaureissi",
+          "expr": "serious"
+        },
+        {
+          "slot": "right",
+          "speaker": "soppo",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "glare_chill",
+      "fx": "deadpan",
+      "bgm_cmd": "cut"
     },
     {
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "soppo",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "panic",
+      "slot": "left",
       "motion": "recoil",
-      "action": "vội vàng bấm tắt công tắc động cơ đánh CẠCH im phăng phắc, ngoan ngoãn ôm máy rụt rè",
-      "text": "Dạ… em tắt liền đây chị Centaureissi ơi! Em chỉ cưa robot thôi, không cưa sàn đâu… hôm nay!"
+      "action": "vội bấm tắt công tắc động cơ đánh cạch im phăng phắc, ngoan ngoãn ôm máy rụt rè",
+      "text": "Dạ… em tắt liền đây chị Centaureissi ơi! Em chỉ cưa robot thôi, không cưa sàn đâu… hôm nay!",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "soppo",
+          "expr": "panic"
+        },
+        {
+          "slot": "right",
+          "speaker": "centaureissi",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "safety_click",
+      "bgm_cmd": "resume"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "krolik",
       "expr": "smug",
-      "slot": "left",
+      "slot": "right",
       "motion": "bounce",
-      "action": "ôm thanh Katana lõi nhiệt cài ngang hông, hất cằm đầy kiêu hãnh",
+      "action": "ôm thanh Katana lõi nhiệt cài ngang hông, hất cằm kiêu hãnh",
       "text": "Hừm! Xem hết sáu món từ cổ chí kim rồi, tôi vẫn khẳng định thanh Katana lõi nhiệt của tôi là đỉnh nhất cái khoang này!",
-      "bg": "armory_ordnance",
-      "bg_zoom": 1.0,
+      "bg": "armory_main",
+      "sfx": "sword_draw",
       "bgm_cmd": "switch:your_story",
+      "bg_zoom": 1.0,
       "clear_stage": true
     },
     {
@@ -1117,7 +1210,7 @@
       "chapter": "outro",
       "speaker": "koleda",
       "expr": "smug",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "chống cằm, nhắm híp mắt cười tủm tỉm khịa nhẹ",
       "text": "Nhất á? Cô vừa đơ mặt không nói nên lời vì thấy Voymastina cầm cây bổ tạ Paladin bằng một tay xong đấy nha, quên nhanh thế?"
@@ -1126,8 +1219,8 @@
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "voymastina",
-      "expr": "neutral",
-      "slot": "left",
+      "expr": "serious",
+      "slot": "right",
       "motion": "nod",
       "action": "không ngẩng đầu, tay vẫn cẩn thận lau dầu lên lưỡi thanh Paladin Sword",
       "text": "Không có gì để nói."
@@ -1136,28 +1229,29 @@
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "colphne",
-      "expr": "smug",
-      "slot": "right",
-      "motion": "bounce",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "jump",
       "action": "chèn vào giữa, nhảy tung tung chọc ghẹo",
-      "text": "Zako~ Krolik bị nói trúng tim đen giận rồi kìa~♡"
+      "text": "Zako~ Krolik bị nói trúng tim đen giận rồi kìa~"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "krolik",
-      "expr": "shy",
-      "slot": "left",
+      "expr": "angry",
+      "slot": "right",
       "motion": "shake",
       "action": "đỏ bừng mặt, hai tai dựng thẳng tắp thét lên",
-      "text": "Ai giận!! Tôi chỉ… đang tính ngày mai sẽ cầm thử cái thanh bổ tạ đó tỷ thí một hiệp xem sao thôi!!"
+      "text": "Ai giận!! Tôi chỉ… đang tính ngày mai sẽ cầm thử cái thanh bổ tạ đó tỷ thí một hiệp xem sao thôi!!",
+      "sfx": "sweat_drop"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "voymastina",
-      "expr": "neutral",
-      "slot": "right",
+      "expr": "serious",
+      "slot": "left",
       "motion": "nod",
       "action": "liếc sang đúng một giây, khẽ gật đầu",
       "text": "Cứ thử."
@@ -1167,20 +1261,21 @@
       "chapter": "outro",
       "speaker": "centaureissi",
       "expr": "happy",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
-      "action": "đứng chắn khung cửa khoang khí tài với cây chổi lau sàn cầm ngang như trường thương, mỉm cười dịu dàng",
-      "text": "Ngày mai các tiểu thư muốn tỷ thí kiếm nặng hay cưa đĩa thì cứ tự nhiên — nhưng xin mời bước hẳn ra bãi đất trống cách thân tàu Elmo tối thiểu năm mươi mét nhé."
+      "action": "đứng chắn khung cửa cầm ngang cây chổi thép như trường thương, mỉm cười dịu dàng",
+      "text": "Ngày mai các tiểu thư muốn tỷ thí kiếm nặng hay cưa đĩa thì cứ tự nhiên — nhưng xin mời bước hẳn ra bãi đất trống cách thân tàu Elmo tối thiểu năm mươi mét nhé.",
+      "sfx": "table_slap"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "mayling",
       "expr": "exhausted",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
-      "action": "ngồi phịch xuống chiếc thùng gỗ rỗng, chống hai tay lên má thở dài thườn thượt",
-      "text": "Haiz… Cứ tưởng đổi gió sang kiểm kê binh khí lạnh khỏi lo vỏ đạn với mắt xích đầy sàn thì được nghỉ khỏe, ai dè chuyển sang lo bị chém bay cửa sổ với cưa thủng sàn tàu… Chỉ huy ơi, đợt sau làm ơn đừng vác thêm búa tạ phản lực về nữa nha!!"
+      "action": "ngồi phịch xuống thùng gỗ rỗng, chống hai tay lên má thở dài",
+      "text": "Haiz… Cứ tưởng đổi gió sang binh khí lạnh khỏi lo vỏ đạn, ai ngờ phải canh nguyên cái sàn thép! Mà ngoài kia còn bảy thùng đồ rèn với dao săn đang chờ khui tiếp nữa đấy ạ!"
     }
   ],
   "summary_table": {
@@ -1196,63 +1291,63 @@
     "rows": [
       {
         "stt": "1",
-        "weapon": "CyberOut 77 Katana",
+        "weapon": "AnotherOne CyberOut 77",
         "image": "assets/vn_weapons/m1/cyberout_77_thermal.webp",
-        "mod": "AnotherOne",
+        "mod": "Kiếm công nghệ cao",
         "feature": "Katana tương lai (3 lõi Nhiệt / Điện / Ăn mòn)",
-        "personnel": "Krolik (Nhiệt); Phaetusa / Sweeper (Ăn mòn)",
-        "on_elmo": "Krolik: Có / Phaetusa & Sweeper: Đang đi tuần",
-        "jump_step": 5
+        "personnel": "Krolik; Phaetusa / Sweeper",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 6
       },
       {
         "stt": "2",
         "weapon": "Paladin Sword",
         "image": "assets/vn_weapons/m1/paladin_sword.webp",
-        "mod": "DegenerateDak",
-        "feature": "Trường kiếm BoS (chuẩn Power Armor, Nhiệt/Điện)",
-        "personnel": "Voymastina; Ullrid (GFL2)",
-        "on_elmo": "Voymastina: Có / Ullrid: Chưa",
-        "jump_step": 11
+        "mod": "Brotherhood of Steel",
+        "feature": "Trường kiếm BoS (chuẩn Power Armor, Nhiệt / Điện)",
+        "personnel": "Voymastina; Ullrid",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 12
       },
       {
         "stt": "3",
         "weapon": "Claymore Sword",
         "image": "assets/vn_weapons/m1/claymore_sword.webp",
-        "mod": "TheRizzler1",
+        "mod": "Lịch sử Anh–Scotland",
         "feature": "Đại kiếm Scotland (~1,4m, ~2,3kg, chắn chữ V)",
         "personnel": "Lee-Enfield; Voymastina",
-        "on_elmo": "Có",
-        "jump_step": 21
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 22
       },
       {
         "stt": "4",
         "weapon": "Militia Sabre",
         "image": "assets/vn_weapons/m1/militia_sabre.webp",
-        "mod": "DegenerateDak",
+        "mod": "Springfield Armory / Minutemen",
         "feature": "Kiếm cong kỵ binh (vòng chắn đồng thau)",
         "personnel": "Springfield; M1 Garand",
-        "on_elmo": "Có",
-        "jump_step": 27
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 28
       },
       {
         "stt": "5",
         "weapon": "Select Balisong",
         "image": "assets/vn_weapons/m1/select_balisong.webp",
-        "mod": "Neeher",
-        "feature": "Dao bướm Batangas (khóa 2 cán chắc, mở 1 tay)",
+        "mod": "Cổ điển Batangas",
+        "feature": "Dao bướm (khóa 2 cán chắc, mở 1 tay)",
         "personnel": "Leva; Welrod; Colphne",
-        "on_elmo": "Có",
-        "jump_step": 36
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 37
       },
       {
         "stt": "6",
-        "weapon": "CW Auto Axe",
+        "weapon": "Capital Wasteland Auto Axe",
         "image": "assets/vn_weapons/m1/cw_auto_axe.webp",
-        "mod": "GrilledTurkey / CW Team",
-        "feature": "Cưa đĩa động cơ ô tô The Pitt (bản Mauler)",
+        "mod": "The Pitt",
+        "feature": "Cưa đĩa động cơ ô tô (bản Mauler lưỡi cưa đôi)",
         "personnel": "Soppo; Balthilde; Centaureissi",
-        "on_elmo": "Có",
-        "jump_step": 42
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 43
       }
     ]
   }

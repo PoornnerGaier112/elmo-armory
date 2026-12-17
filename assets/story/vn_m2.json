@@ -30,9 +30,14 @@
       "position": "50% 50%"
     },
     "elmo_deck_outside": {
-      "label": "Boong Sau Tàu Elmo",
+      "label": "Mạn Tàu Elmo — Ngoại Cảnh Commonwealth",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
+    },
+    "cafe_zucchero": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
     },
     "zucchero_cafe": {
       "label": "Café Zucchero — Sau Giờ Đóng Cửa",
@@ -45,12 +50,12 @@
       "position": "50% 46%"
     },
     "vault111_outside": {
-      "label": "Sườn Đồi Vault 111",
+      "label": "Sườn Đồi Vault 111 — Commonwealth",
       "path": "assets/bg/vn/vault111_outside.webp",
       "position": "50% 48%"
     },
     "firing_range": {
-      "label": "Bãi Bắn Ngoài Trời — Mạn Elmo",
+      "label": "Bãi Bắn Ngoại Ô Sanctuary Hills — Commonwealth",
       "path": "assets/bg/vn/firing_range.webp",
       "position": "50% 45%"
     },
@@ -58,6 +63,11 @@
       "label": "Khoang Lab & Máy Chủ Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
     }
   },
   "sfx": {
@@ -85,7 +95,9 @@
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
     "laser_charge": "assets/sfx/vn/laser_charge.mp3",
-    "shell_drop": "assets/sfx/vn/shell_drop.mp3"
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
   },
   "bgm": {
     "gfl1_base": {
@@ -111,6 +123,24 @@
       "mood": "calm_emotional",
       "title": "[Êm/Kết] GFL1 — Dormitory / Café Calm",
       "src": "assets/bgm/story/story_gfl1_dorm.mp3"
+    },
+    "refitting": {
+      "id": "refitting",
+      "mood": "tech_mystery",
+      "title": "[Công Nghệ] Refitting Room — Elmo Armory",
+      "src": "assets/bgm/refitting_room.mp3"
+    },
+    "vn_banter": {
+      "id": "vn_banter",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Lightleap Pickup — Elmo Lounge",
+      "src": "assets/bgm/vn/elmo_banter_light.mp3"
+    },
+    "your_story": {
+      "id": "your_story",
+      "mood": "calm_emotional",
+      "title": "[Êm/Kết] Your Story — Rest Room",
+      "src": "assets/bgm/calm/your_story.mp3"
     }
   },
   "characters": {
@@ -548,7 +578,8 @@
       "tag": "ELMO MELEE FACT · TẬP M2",
       "title": "Elmo Melee Fact — Tập M2: Dao Săn Biên Giới & Xưởng Rèn Đồng Nát Đất Hoang",
       "text": "",
-      "clear_stage": true
+      "clear_stage": true,
+      "sfx": "crate_latch_open"
     },
     {
       "type": "dialogue",
@@ -558,7 +589,7 @@
       "slot": "left",
       "motion": "bounce",
       "action": "vỗ hai tay lên nắp thùng gỗ, thở ra một hơi dài nhẹ nhõm",
-      "text": "Xong sáu món hồi nãy, còn đúng bảy kiện cận chiến cuối! Chị Balthilde yên tâm, lần này em không khóc đâu — toàn đồ sinh tồn với hàng rèn xưởng sắt thôi, mà mấy chị như Faye hay Ullrid thì vẫn chưa có mặt trên tàu, còn chị Phaetusa với Sweeper thì vẫn đang đi tuần ngoài trạm nhé!"
+      "text": "Xong sáu món hồi nãy, giờ khui tiếp bảy kiện đồ rèn đợt này! Mấy chị như Faye hay Ullrid vẫn vắng mặt, còn chị Phaetusa với Sweeper đang đi tuần ngoài trạm nhé!"
     },
     {
       "type": "dialogue",
@@ -568,7 +599,8 @@
       "slot": "right",
       "motion": "bounce",
       "action": "vác cây xà beng gõ cốp cốp lên nắp thùng, cười ha hả",
-      "text": "Đồ gỉ với đồ rèn thì đúng gu chị. Mở lẹ đi, mùi dầu mỡ với mùi sắt thế này mới là hàng thật, không phải đồ sưu tầm trưng tủ kính đâu!"
+      "text": "Đồ gỉ với đồ rèn thì đúng gu chị. Mở lẹ đi, mùi dầu mỡ với mùi sắt thế này mới là hàng thật, không phải đồ sưu tầm trưng tủ kính đâu!",
+      "sfx": "metal_clang_heavy"
     },
     {
       "type": "dialogue",
@@ -578,7 +610,7 @@
       "slot": "left",
       "motion": "recoil",
       "action": "giật mình lùi lại một bước",
-      "text": "Chị gõ nhẹ tay thôi, trong thùng đầu tiên có dao sắc đó!"
+      "text": "Chị gõ nhẹ tay thôi, trong thùng đầu tiên toàn dao sắc đấy!"
     },
     {
       "type": "dialogue",
@@ -607,32 +639,31 @@
       "bg_zoom": 1.04,
       "weapon_key": "bowie_knife",
       "index": 1,
-      "name": "The Bowie Knife — Dao Săn Biên Giới Mỹ (DegenerateDak)",
-      "subtitle": "Bowie Knife",
-      "source_mod": "Bowie Knife",
+      "name": "The Bowie Knife — Dao Săn Biên Giới Mỹ",
+      "subtitle": "Elmo Armory · Cổ điển biên giới Mỹ / The Divide",
+      "source_mod": "Elmo Armory · Cổ điển biên giới Mỹ / The Divide",
       "universe": "FNV · Lonesome Road",
       "image": "assets/vn_weapons/m2/bowie_knife.webp",
       "bullets": [
-        "Mẫu dao chiến đấu và đi rừng huyền thoại nước Mỹ thế kỷ 19, gắn liền tên tuổi Jim Bowie (nổi danh từ trận đấu dao Sandbar Fight năm 1827 và pháo đài Alamo).",
-        "Đặc trưng bởi lưỡi bản rộng dày dặn có mũi vát lõm (clip point) sắc lẹm hai cạnh ở đầu mũi chuyên đâm xuyên sâu, kèm thanh chắn tay bằng đồng thau cực kỳ chắc chắn.",
-        "Trong vũ trụ Fallout: New Vegas (Lonesome Road), dòng dao này còn gắn liền với con dao độc bản Blood-Nap cắm trên cột đèn!",
-        "Nhân sự gắn liền: Vũ khí CQC kinh điển (không có T-Doll riêng — hợp hoàn hảo với lối đánh dao găm kẹp súng lục cự ly gần của 🐺 Voymastina (AK-15) và khả năng sinh tồn thực chiến của 🗡️ Asteria (ST AR-15), cả hai đang có mặt trên tàu Elmo)."
+        "Mẫu dao chiến đấu và đi rừng huyền thoại nước Mỹ thế kỷ 19, gắn liền tên tuổi Jim Bowie (nổi danh từ trận Sandbar Fight năm 1827 và pháo đài Alamo).",
+        "Đặc trưng bởi lưỡi bản rộng dày dặn có mũi vát lõm (clip point) sắc lẹm hai cạnh chuyên đâm xuyên sâu, kèm thanh chắn tay bằng đồng thau cực chắc — cũng là phom gốc của con dao độc bản Blood-Nap tại The Divide.",
+        "Nhân sự gắn liền: Không có chính chủ · Hợp lối đánh dao găm kẹp súng lục của Voymastina (AK-15) và Asteria (ST AR-15), đều đang trên Elmo."
       ],
-      "full_lore": "Mẫu dao chiến đấu và đi rừng huyền thoại nước Mỹ thế kỷ 19, gắn liền tên tuổi Jim Bowie (nổi danh từ trận đấu dao Sandbar Fight năm 1827 và pháo đài Alamo). Đặc trưng bởi lưỡi bản rộng dày dặn có mũi vát lõm (clip point) sắc lẹm hai cạnh ở đầu mũi chuyên đâm xuyên sâu, kèm thanh chắn tay bằng đồng thau cực kỳ chắc chắn. Trong vũ trụ Fallout: New Vegas (Lonesome Road), dòng dao này còn gắn liền với con dao độc bản Blood-Nap cắm trên cột đèn!",
-      "tdoll_note": "Vũ khí CQC kinh điển (không có T-Doll riêng — hợp hoàn hảo với lối đánh dao găm kẹp súng lục cự ly gần của 🐺 Voymastina (AK-15) và khả năng sinh tồn thực chiến của 🗡️ Asteria (ST AR-15), cả hai đang có mặt trên tàu Elmo).",
+      "full_lore": "Mẫu dao chiến đấu và đi rừng huyền thoại nước Mỹ thế kỷ 19, gắn liền tên tuổi Jim Bowie (nổi danh từ trận Sandbar Fight năm 1827 và pháo đài Alamo). Đặc trưng bởi lưỡi bản rộng dày dặn có mũi vát lõm (clip point) sắc lẹm hai cạnh chuyên đâm xuyên sâu, kèm thanh chắn tay bằng đồng thau cực chắc — cũng là phom gốc của con dao độc bản Blood-Nap tại The Divide.",
+      "tdoll_note": "Không có chính chủ · Hợp lối đánh dao găm kẹp súng lục của Voymastina (AK-15) và Asteria (ST AR-15), đều đang trên Elmo.",
       "clear_stage": true,
-      "loc_bg": "assets/bg/vn/loc_freeside.webp",
-      "loc_label": "Sa Mạc Mojave · Fallout: New Vegas"
+      "bgm_cmd": "switch:refitting"
     },
     {
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "voymastina",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "right",
       "motion": "nod",
-      "action": "rút con dao Bowie cầm ngược lưỡi, kẹp song song với khẩu súng lục bên tay kia xoay thử một vòng",
-      "text": "Lưỡi dày, chịu lực cạy và đâm xuyên tốt. Hợp đi kèm súng phụ lúc hết đạn ở cự ly gần."
+      "action": "rút con dao Bowie cầm ngược lưỡi, kẹp song song khẩu súng lục xoay thử",
+      "text": "Lưỡi dày, chịu lực cạy và đâm xuyên tốt. Hợp đi kèm súng phụ lúc hết đạn ở cự ly gần.",
+      "sfx": "sword_draw"
     },
     {
       "type": "dialogue",
@@ -648,11 +679,12 @@
       "type": "dialogue",
       "chapter": "w1",
       "speaker": "voymastina",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "right",
       "motion": "nod",
       "action": "liếc sang, gương mặt lạnh băng không đổi sắc",
-      "text": "Không phải 'coi như'. Chắc chắn."
+      "text": "Không phải 'coi như'. Chắc chắn.",
+      "fx": "deadpan"
     },
     {
       "type": "dialogue",
@@ -661,8 +693,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "cầm con dao lên nghiêng đầu ngắm phần mũi clip point hai cạnh sắc lẹm, gật gù công nhận",
-      "text": "Phần mũi clip point bản dày này đa năng lắm. Đâm xuyên được, rạch dây, nạy hòm đạn đều gọn — ngoài đất hoang thiếu gì việc cần tới nó."
+      "action": "cầm con dao nghiêng đầu ngắm mũi clip point hai cạnh sắc lẹm, gật gù",
+      "text": "Mũi clip point bản dày này đa năng lắm — đâm xuyên được, rạch dây, nạy hòm đạn đều gọn, ngoài đất hoang thiếu gì việc cần tới nó."
     },
     {
       "type": "weapon_card",
@@ -671,21 +703,19 @@
       "bg_zoom": 1.06,
       "weapon_key": "fire_axe",
       "index": 2,
-      "name": "Fire Axe — Rìu Cứu Hỏa Tiền Chiến (Standalone)",
-      "subtitle": "Fire Axe",
-      "source_mod": "Fire Axe",
+      "name": "Fire Axe — Rìu Cứu Hỏa Tiền Chiến",
+      "subtitle": "Elmo Armory · Tiền chiến / Camp Searchlight",
+      "source_mod": "Elmo Armory · Tiền chiến / Camp Searchlight",
       "universe": "FNV",
       "image": "assets/vn_weapons/m2/fire_axe.webp",
       "bullets": [
         "Cây rìu cứu hỏa đầu nhọn (Pickhead Fire Axe) sơn đỏ đặc trưng dài ~90 cm, nặng 3–4 kg.",
-        "Một mặt là lưỡi búa bản rộng chuyên bổ tung cửa gỗ và khung thép kẹt, mặt sau là mũi móc nhọn cong chuyên nạy bản lề, móc khóa và chọc thủng lớp giáp dày — đồng thời là nguyên mẫu của cây rìu độc bản huyền thoại Knock-Knock tại trạm cứu hỏa Camp Searchlight trong Fallout: New Vegas!",
-        "Nhân sự gắn liền: Công cụ phá cửa & cận chiến hạng nặng (không có T-Doll riêng — hợp phong cách thực dụng của 🔥 Vector và 🔧 Balthilde (LS/26), cả hai đang có mặt trên tàu Elmo)."
+        "Một mặt là lưỡi búa bản rộng chuyên bổ tung cửa gỗ và khung thép kẹt, mặt sau là mũi móc nhọn cong chuyên nạy bản lề, móc khóa và chọc thủng giáp dày — cũng là nguyên mẫu của cây rìu độc bản Knock-Knock tại trạm cứu hỏa Camp Searchlight.",
+        "Nhân sự gắn liền: Không có chính chủ · Hợp phong cách thực dụng của Vector và Balthilde (LS/26), đều đang trên Elmo."
       ],
-      "full_lore": "Cây rìu cứu hỏa đầu nhọn (Pickhead Fire Axe) sơn đỏ đặc trưng dài ~90 cm, nặng 3–4 kg. Một mặt là lưỡi búa bản rộng chuyên bổ tung cửa gỗ và khung thép kẹt, mặt sau là mũi móc nhọn cong chuyên nạy bản lề, móc khóa và chọc thủng lớp giáp dày — đồng thời là nguyên mẫu của cây rìu độc bản huyền thoại Knock-Knock tại trạm cứu hỏa Camp Searchlight trong Fallout: New Vegas!",
-      "tdoll_note": "Công cụ phá cửa & cận chiến hạng nặng (không có T-Doll riêng — hợp phong cách thực dụng của 🔥 Vector và 🔧 Balthilde (LS/26), cả hai đang có mặt trên tàu Elmo).",
-      "clear_stage": true,
-      "loc_bg": "assets/bg/vn/loc_freeside.webp",
-      "loc_label": "Sa Mạc Mojave · Fallout: New Vegas"
+      "full_lore": "Cây rìu cứu hỏa đầu nhọn (Pickhead Fire Axe) sơn đỏ đặc trưng dài ~90 cm, nặng 3–4 kg. Một mặt là lưỡi búa bản rộng chuyên bổ tung cửa gỗ và khung thép kẹt, mặt sau là mũi móc nhọn cong chuyên nạy bản lề, móc khóa và chọc thủng giáp dày — cũng là nguyên mẫu của cây rìu độc bản Knock-Knock tại trạm cứu hỏa Camp Searchlight.",
+      "tdoll_note": "Không có chính chủ · Hợp phong cách thực dụng của Vector và Balthilde (LS/26), đều đang trên Elmo.",
+      "clear_stage": true
     },
     {
       "type": "dialogue",
@@ -701,11 +731,12 @@
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "mayling",
-      "expr": "vigilant",
+      "expr": "scared",
       "slot": "left",
       "motion": "recoil",
       "action": "ôm chặt bình chữa cháy góc tường, lùi hẳn ra sau lưng Balthilde",
-      "text": "Chị Vector đừng nói kiểu đó!! Rìu cứu hỏa là để dập lửa cứu người mà — cái bình chữa cháy này em ôm sẵn từ nãy rồi đó!!"
+      "text": "Chị Vector đừng nói kiểu đó!! Rìu cứu hỏa là để dập lửa cứu người mà — cái bình chữa cháy này em ôm sẵn từ nãy rồi đó!!",
+      "sfx": "sweat_drop"
     },
     {
       "type": "dialogue",
@@ -714,24 +745,25 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "bật cười ha hả, lật ngược cây rìu ngắm phần mũi móc nhọn phía sau",
-      "text": "Mũi móc sau gáy này nạy bản lề cửa với bẩy két sắt thì ngọt hơn cả xà beng! Nghe nói cây Knock-Knock lừng danh ở Camp Searchlight cũng từ loại rìu này mà ra."
+      "action": "bật cười ha hả, lật ngược cây rìu ngắm mũi móc nhọn phía sau",
+      "text": "Mũi móc sau gáy này nạy bản lề cửa với bẩy két sắt ngọt hơn cả xà beng! Nghe nói cây Knock-Knock ở Camp Searchlight cũng từ loại rìu này mà ra."
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "vector",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
       "motion": "nod",
       "action": "khẽ gật đầu một nhịp",
-      "text": "Cứu hỏa, suy cho cùng, cũng là một cách quản lý ngọn lửa."
+      "text": "Cứu hỏa, suy cho cùng, cũng là một cách quản lý ngọn lửa.",
+      "fx": "deadpan"
     },
     {
       "type": "dialogue",
       "chapter": "w2",
       "speaker": "mayling",
-      "expr": "vigilant",
+      "expr": "scared",
       "slot": "right",
       "motion": "nod",
       "action": "rùng mình ôm chặt bình cứu hỏa hơn nữa",
@@ -744,18 +776,18 @@
       "bg_zoom": 1.02,
       "weapon_key": "hatchet_redux",
       "index": 3,
-      "name": "The Hatchet (REDUX) — Rìu Tay & Tomahawk Chiến Thuật (DegenerateDak)",
-      "subtitle": "Hatchet Redux",
-      "source_mod": "Hatchet Redux",
+      "name": "The Hatchet (REDUX) — Rìu Tay & Tomahawk Chiến Thuật",
+      "subtitle": "Elmo Armory · Khí tài chiến thuật",
+      "source_mod": "Elmo Armory · Khí tài chiến thuật",
       "universe": "Wasteland",
       "image": "assets/vn_weapons/m2/hatchet_redux.webp",
       "bullets": [
-        "Làm lại dòng rìu một tay gọn nhẹ, từ bản rìu cán gỗ cắm trại cổ điển cho tới bản Tactical Tomahawk đầu thép đen tích hợp rãnh cắt dây và đầu búa/gai nhọn sau gáy.",
+        "Dòng rìu một tay gọn nhẹ từ bản cán gỗ cắm trại cổ điển tới bản Tactical Tomahawk đầu thép đen tích hợp rãnh cắt dây và đầu gai nhọn sau gáy.",
         "Tốc độ vung cực nhanh, trọng lượng nhẹ dễ gài ngang hông làm vũ khí dự phòng hoặc ném tầm trung kết liễu mục tiêu trong chớp mắt.",
-        "Nhân sự gắn liền: Gắn liền trực tiếp với sở trường ném rìu chiến thuật của 🪓 Faye (CZ75) (Đội Monsoon — chưa có mặt trên tàu Elmo) và pha kết liễu cự ly gần cực gắt của 🍀 Klukai (HK416) (đang có mặt trên tàu Elmo)."
+        "Nhân sự gắn liền: Không có chính chủ · Gợi nhớ sở trường ném rìu của Faye (CZ75 — chưa có mặt trên Elmo) và hợp tay Klukai (HK416, đang trên Elmo)."
       ],
-      "full_lore": "Làm lại dòng rìu một tay gọn nhẹ, từ bản rìu cán gỗ cắm trại cổ điển cho tới bản Tactical Tomahawk đầu thép đen tích hợp rãnh cắt dây và đầu búa/gai nhọn sau gáy. Tốc độ vung cực nhanh, trọng lượng nhẹ dễ gài ngang hông làm vũ khí dự phòng hoặc ném tầm trung kết liễu mục tiêu trong chớp mắt.",
-      "tdoll_note": "Gắn liền trực tiếp với sở trường ném rìu chiến thuật của 🪓 Faye (CZ75) (Đội Monsoon — chưa có mặt trên tàu Elmo) và pha kết liễu cự ly gần cực gắt của 🍀 Klukai (HK416) (đang có mặt trên tàu Elmo).",
+      "full_lore": "Dòng rìu một tay gọn nhẹ từ bản cán gỗ cắm trại cổ điển tới bản Tactical Tomahawk đầu thép đen tích hợp rãnh cắt dây và đầu gai nhọn sau gáy. Tốc độ vung cực nhanh, trọng lượng nhẹ dễ gài ngang hông làm vũ khí dự phòng hoặc ném tầm trung kết liễu mục tiêu trong chớp mắt.",
+      "tdoll_note": "Không có chính chủ · Gợi nhớ sở trường ném rìu của Faye (CZ75 — chưa có mặt trên Elmo) và hợp tay Klukai (HK416, đang trên Elmo).",
       "clear_stage": true
     },
     {
@@ -765,8 +797,9 @@
       "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "xoay gọn chiếc Tomahawk thép đen trên đầu ngón tay, cười nhạt đầy tự tin",
-      "text": "Thép đen, rãnh cắt dây, gáy gai nhọn. Gặp đối thủ mặc giáp mà áp sát được thì một cú này là đủ xuyên mũ kết liễu."
+      "action": "xoay gọn chiếc Tomahawk thép đen trên đầu ngón tay, cười nhạt tự tin",
+      "text": "Thép đen, rãnh cắt dây, gáy gai nhọn. Gặp đối thủ mặc giáp mà áp sát được thì một cú này là đủ xuyên mũ kết liễu.",
+      "sfx": "sword_draw"
     },
     {
       "type": "dialogue",
@@ -774,7 +807,7 @@
       "speaker": "soppo",
       "expr": "excited",
       "slot": "right",
-      "motion": "bounce",
+      "motion": "jump",
       "action": "mắt sáng rực như đèn pha, nhảy tưng tưng đòi mượn",
       "text": "Em muốn thử ném!! Giống tuyệt kỹ của chị Faye em nghe chị Jiangyu kể hôm bữa đó! Chị Klukai cho em mượn một cây đi mà!"
     },
@@ -782,7 +815,7 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "klukai",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
       "action": "giơ cao cây Tomahawk lên quá tầm với của Soppo",
@@ -796,18 +829,7 @@
       "slot": "right",
       "motion": "nod",
       "action": "chặn ngang, giơ một ngón tay cơ khí lên cảnh báo",
-      "text": "Fufu~ Cấm tuyệt đối ném vào vách tường chịu lực của tàu Elmo nhé SOPMOD II. Em ném lệch một phát là Mayling khóc lụt khoang xưởng cả tuần đấy."
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w3",
-      "speaker": "balthilde",
-      "expr": "neutral",
-      "slot": "left",
-      "motion": "nod",
-      "action": "kéo lê dãy thùng sắt thô kệch kêu rầm rầm ra giữa bàn, đá bật chốt khóa",
-      "text": "Ba món đầu còn là đồ có tên có tuổi. Từ đây trở đi là hàng rèn đồng nát của dân Raider với công nhân thợ mỏ — ai yếu tim hay chuộng đẹp thì đứng xa ra nhé!",
-      "sfx": "crate_latch_open"
+      "text": "Fufu~ Cấm tuyệt đối ném vào vách tường chịu lực của tàu Elmo nhé Soppo. Em ném lệch một phát là Mayling khóc lụt khoang xưởng cả tuần đấy."
     },
     {
       "type": "narration",
@@ -817,7 +839,20 @@
       "tag": "CỤM 2 // ĐỒ RÈN ĐỒNG NÁT ĐẤT HOANG",
       "title": "CỤM 2: ĐỒ RÈN ĐỒNG NÁT ĐẤT HOANG — BỘ TỨ RAIDER & CÔNG NHÂN",
       "text": "",
-      "clear_stage": true
+      "clear_stage": true,
+      "bgm_cmd": "switch:vn_banter",
+      "sfx": "metal_clang_heavy"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "balthilde",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "kéo lê dãy thùng sắt thô kệch kêu rầm rầm ra giữa bàn, đá bật chốt khóa",
+      "text": "Ba món đầu còn là đồ có tên có tuổi. Từ đây trở đi là hàng rèn đồng nát của dân Raider với công nhân thợ mỏ — ai yếu tim hay chuộng đẹp thì đứng xa ra nhé!",
+      "sfx": "crate_latch_open"
     },
     {
       "type": "weapon_card",
@@ -826,45 +861,47 @@
       "bg_zoom": 1.04,
       "weapon_key": "the_chopper",
       "index": 4,
-      "name": "The Chopper — Đại Đao Nhíp Xe Raider (DegenerateDak)",
-      "subtitle": "The Chopper",
-      "source_mod": "The Chopper",
+      "name": "The Chopper — Đại Đao Nhíp Xe Raider",
+      "subtitle": "Elmo Armory · Xưởng rèn Raider",
+      "source_mod": "Elmo Armory · Xưởng rèn Raider",
       "universe": "FNV",
       "image": "assets/vn_weapons/m2/the_chopper.webp",
       "bullets": [
-        "Lưỡi đại đao bản siêu rộng theo kiểu dao chặt thịt phóng đại của lũ Raider đất hoang, rèn thủ công từ lá thép nhíp xe tải tiền chiến (thép lò xo chịu đàn hồi và va đập cực cao), quấn giẻ rách làm tay cầm.",
-        "Xấu xí, mất cân bằng về phía đầu mũi, nhưng chính cái đầu nặng đó tạo ra lực bổ dọc cực kỳ tàn bạo đủ sức chém nát xương cốt lẫn khiên gỗ.",
-        "Nhân sự gắn liền: Vũ khí tự chế đặc trưng Raider Fallout (không có T-Doll riêng — hợp để 🐺 Voymastina thử lực phá khiên)."
+        "Lưỡi đại đao bản siêu rộng kiểu dao chặt thịt phóng đại của lũ Raider đất hoang, rèn thủ công từ lá thép nhíp xe tải tiền chiến (thép lò xo chịu đàn hồi và va đập cực cao), quấn giẻ rách làm tay cầm.",
+        "Xấu xí, mất cân bằng về đầu mũi nhưng tạo lực bổ dọc cực tàn bạo đủ chém nát xương cốt lẫn khiên gỗ.",
+        "Nhân sự gắn liền: Không có chính chủ · Hợp để Voymastina (AK-15) thử lực phá khiên và Krolik (Charolic) chê bai, đều đang trên Elmo."
       ],
-      "full_lore": "Lưỡi đại đao bản siêu rộng theo kiểu dao chặt thịt phóng đại của lũ Raider đất hoang, rèn thủ công từ lá thép nhíp xe tải tiền chiến (thép lò xo chịu đàn hồi và va đập cực cao), quấn giẻ rách làm tay cầm. Xấu xí, mất cân bằng về phía đầu mũi, nhưng chính cái đầu nặng đó tạo ra lực bổ dọc cực kỳ tàn bạo đủ sức chém nát xương cốt lẫn khiên gỗ.",
-      "tdoll_note": "Vũ khí tự chế đặc trưng Raider Fallout (không có T-Doll riêng — hợp để 🐺 Voymastina thử lực phá khiên).",
+      "full_lore": "Lưỡi đại đao bản siêu rộng kiểu dao chặt thịt phóng đại của lũ Raider đất hoang, rèn thủ công từ lá thép nhíp xe tải tiền chiến (thép lò xo chịu đàn hồi và va đập cực cao), quấn giẻ rách làm tay cầm. Xấu xí, mất cân bằng về đầu mũi nhưng tạo lực bổ dọc cực tàn bạo đủ chém nát xương cốt lẫn khiên gỗ.",
+      "tdoll_note": "Không có chính chủ · Hợp để Voymastina (AK-15) thử lực phá khiên và Krolik (Charolic) chê bai, đều đang trên Elmo.",
       "clear_stage": true
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "krolik",
-      "expr": "neutral",
+      "expr": "angry",
       "slot": "right",
       "motion": "nod",
-      "action": "nhăn tít mũi, chỉ dùng đúng hai ngón tay nhấc lưỡi đao lên chê bai",
+      "action": "nhăn tít mũi, chỉ dùng đúng hai ngón tay nhấc lưỡi đao lên chê",
       "text": "Thô kệch. Mất trọng tâm hoàn toàn. Đầu nặng thế này thì vung chém sao cho đẹp được — thua xa mấy thanh kiếm rèn chuẩn hồi nãy!"
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "voymastina",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "cầm lấy lưỡi đao, bổ nhẹ một đường thẳng xuống khối sắt thử lực trên bàn kêu KENG rúng động",
-      "text": "Thép nhíp xe tải. Rất lì đòn, không mẻ lưỡi. Phá khiên Raider được việc."
+      "action": "cầm lấy lưỡi đao, bổ nhẹ một đường xuống khối sắt thử lực kêu keng rúng động",
+      "text": "Thép nhíp xe tải. Rất lì đòn, không mẻ lưỡi. Phá khiên Raider được việc.",
+      "sfx": "metal_clang_heavy",
+      "screen_shake": true
     },
     {
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "krolik",
-      "expr": "neutral",
+      "expr": "angry",
       "slot": "right",
       "motion": "nod",
       "action": "hừ lạnh khoanh tay",
@@ -874,11 +911,12 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "voymastina",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
       "action": "đặt đao xuống đệm mút, giọng tỉnh bơ",
-      "text": "Vậy là đúng công dụng."
+      "text": "Vậy là đúng công dụng.",
+      "fx": "deadpan"
     },
     {
       "type": "dialogue",
@@ -897,35 +935,36 @@
       "bg_zoom": 1.06,
       "weapon_key": "makeshift_baton",
       "index": 5,
-      "name": "Makeshift Baton — Dùi Cui Chữ T (Tonfa Tự Chế) (DegenerateDak)",
-      "subtitle": "Makeshift Baton",
-      "source_mod": "Makeshift Baton",
+      "name": "Makeshift Baton — Dùi Cui Chữ T (Tonfa Tự Chế)",
+      "subtitle": "Elmo Armory · Đồ tự chế Commonwealth",
+      "source_mod": "Elmo Armory · Đồ tự chế Commonwealth",
       "universe": "Wasteland",
       "image": "assets/vn_weapons/m2/makeshift_baton.webp",
       "bullets": [
-        "Cây dùi cui chữ T (Tonfa) hàn từ ống sắt dẫn nước và phụ kiện khớp ren tiền chiến.",
+        "Cây dùi cui chữ T (Tonfa) hàn từ ống sắt dẫn nước và khớp ren tiền chiến.",
         "Học theo nguyên lý vũ khí phòng thân Okinawa và dùi cui cảnh sát chống bạo động: tay cầm vuông góc giúp kẹp dọc cẳng tay đỡ đòn gậy hoặc dao cực chắc, đồng thời xoay trục đánh vụt đầu ống sắt với tốc độ và lực ly tâm cao.",
-        "Nhân sự gắn liền: Phong cách cảnh sát trị an chuẩn Sở An Ninh POL-03, gắn liền với 👵⭐️ Nagant (M1895) và 🥟 Papasha (PPSh-41) (cả hai đang có mặt trên tàu Elmo)."
+        "Nhân sự gắn liền: Không có chính chủ · Phong cách trị an chuẩn Sở An Ninh POL-03 của Nagant (M1895) và Papasha (PPSh-41), đều đang trên Elmo."
       ],
-      "full_lore": "Cây dùi cui chữ T (Tonfa) hàn từ ống sắt dẫn nước và phụ kiện khớp ren tiền chiến. Học theo nguyên lý vũ khí phòng thân Okinawa và dùi cui cảnh sát chống bạo động: tay cầm vuông góc giúp kẹp dọc cẳng tay đỡ đòn gậy hoặc dao cực chắc, đồng thời xoay trục đánh vụt đầu ống sắt với tốc độ và lực ly tâm cao.",
-      "tdoll_note": "Phong cách cảnh sát trị an chuẩn Sở An Ninh POL-03, gắn liền với 👵⭐️ Nagant (M1895) và 🥟 Papasha (PPSh-41) (cả hai đang có mặt trên tàu Elmo).",
+      "full_lore": "Cây dùi cui chữ T (Tonfa) hàn từ ống sắt dẫn nước và khớp ren tiền chiến. Học theo nguyên lý vũ khí phòng thân Okinawa và dùi cui cảnh sát chống bạo động: tay cầm vuông góc giúp kẹp dọc cẳng tay đỡ đòn gậy hoặc dao cực chắc, đồng thời xoay trục đánh vụt đầu ống sắt với tốc độ và lực ly tâm cao.",
+      "tdoll_note": "Không có chính chủ · Phong cách trị an chuẩn Sở An Ninh POL-03 của Nagant (M1895) và Papasha (PPSh-41), đều đang trên Elmo.",
       "clear_stage": true
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "papasha",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
-      "action": "cầm cây Tonfa ống nước lên kẹp dọc cẳng tay, xoay trục một vòng cực kỳ thuần thục",
-      "text": "Hàn từ ống nước mà dáng vẫn chuẩn bài trấn áp Sở An Ninh POL-03 luôn đó tiền bối Nagant ơi! Tay cầm vuông góc kẹp dọc cẳng tay đỡ đòn tốt lắm!"
+      "motion": "bounce",
+      "action": "cầm cây Tonfa ống nước kẹp dọc cẳng tay, xoay trục một vòng cực thuần thục",
+      "text": "Hàn từ ống nước mà dáng vẫn chuẩn bài trấn áp Sở An Ninh POL-03 luôn đó tiền bối Nagant ơi! Tay cầm vuông góc kẹp dọc cẳng tay đỡ đòn tốt lắm!",
+      "sfx": "sword_slash"
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "nagant",
-      "expr": "neutral",
+      "expr": "smile",
       "slot": "right",
       "motion": "nod",
       "action": "nheo mắt gật gù đầy phong thái sĩ quan lão luyện",
@@ -939,17 +978,17 @@
       "slot": "left",
       "motion": "bounce",
       "action": "mắt sáng rỡ quay sang Chỉ huy đề xuất",
-      "text": "Phát cho đội dân quân canh cổng Sanctuary Hills đi Chỉ huy! Gặp bọn say rượu gây rối cứ kẹp tay khống chế cho ngoan, khỏi cần nổ súng cho ồn ào!"
+      "text": "Phát cho đội dân quân canh cổng Sanctuary Hills đi Chỉ huy! Gặp bọn say rượu gây rối cứ kẹp tay khống chế cho ngoan, khỏi nổ súng cho ồn ào!"
     },
     {
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "nagant",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "right",
       "motion": "nod",
       "action": "giơ một ngón tay lên răn đe",
-      "text": "Được thôi, miễn là nhờ Balthilde mài nhẵn mấy mối hàn xì cho đỡ xước tay, rồi dạy cách cầm xoay cho đúng đã — không thì dân quân lại tự đập trúng cùi chỏ mình đấy."
+      "text": "Được thôi, miễn là nhờ Balthilde mài nhẵn mối hàn cho đỡ xước tay rồi dạy cách xoay cho đúng — không thì dân quân lại tự đập trúng cùi chỏ mình đấy."
     },
     {
       "type": "weapon_card",
@@ -958,18 +997,18 @@
       "bg_zoom": 1.02,
       "weapon_key": "the_pickaxe",
       "index": 6,
-      "name": "The Pickaxe — Cuốc Chim Đào Mỏ (DegenerateDak)",
-      "subtitle": "The Pickaxe",
-      "source_mod": "The Pickaxe",
+      "name": "The Pickaxe — Cuốc Chim Đào Mỏ",
+      "subtitle": "Elmo Armory · Công cụ thợ mỏ",
+      "source_mod": "Elmo Armory · Công cụ thợ mỏ",
       "universe": "Wasteland",
       "image": "assets/vn_weapons/m2/the_pickaxe.webp",
       "bullets": [
-        "Cây cuốc chim hai đầu cổ điển của thợ mỏ (một đầu nhọn hoắt chuyên bổ vỡ đá cứng, một đầu lưỡi dẹt chuyên bẩy đất).",
-        "Khi mang ra chiến trường đất hoang, toàn bộ xung lực vung hai tay dồn tập trung vào một điểm mũi thép nhọn duy nhất, khiến nó hoạt động y hệt cây búa mỏ quạ (War Pick) thời Trung Cổ — cực kỳ hiệu quả trong việc đục thủng vỏ giáp kim loại và mai cứng của cua Mirelurk!",
-        "Nhân sự gắn liền: Công cụ lao động hóa thành vũ khí phá giáp (không có T-Doll riêng — được thợ máy 🔧 Balthilde (LS/26) đánh giá cao)."
+        "Cây cuốc chim hai đầu cổ điển của thợ mỏ (một đầu nhọn hoắt bổ đá cứng, một đầu lưỡi dẹt bẩy đất).",
+        "Khi mang ra chiến trường đất hoang, toàn bộ xung lực vung hai tay dồn vào một điểm mũi thép nhọn duy nhất hệt búa mỏ quạ (War Pick) thời Trung Cổ — cực hiệu quả khi đục thủng vỏ giáp kim loại và mai cứng của cua Mirelurk.",
+        "Nhân sự gắn liền: Không có chính chủ · Công cụ lao động hóa vũ khí phá giáp được Balthilde (LS/26) đánh giá cao, đang trên Elmo."
       ],
-      "full_lore": "Cây cuốc chim hai đầu cổ điển của thợ mỏ (một đầu nhọn hoắt chuyên bổ vỡ đá cứng, một đầu lưỡi dẹt chuyên bẩy đất). Khi mang ra chiến trường đất hoang, toàn bộ xung lực vung hai tay dồn tập trung vào một điểm mũi thép nhọn duy nhất, khiến nó hoạt động y hệt cây búa mỏ quạ (War Pick) thời Trung Cổ — cực kỳ hiệu quả trong việc đục thủng vỏ giáp kim loại và mai cứng của cua Mirelurk!",
-      "tdoll_note": "Công cụ lao động hóa thành vũ khí phá giáp (không có T-Doll riêng — được thợ máy 🔧 Balthilde (LS/26) đánh giá cao).",
+      "full_lore": "Cây cuốc chim hai đầu cổ điển của thợ mỏ (một đầu nhọn hoắt bổ đá cứng, một đầu lưỡi dẹt bẩy đất). Khi mang ra chiến trường đất hoang, toàn bộ xung lực vung hai tay dồn vào một điểm mũi thép nhọn duy nhất hệt búa mỏ quạ (War Pick) thời Trung Cổ — cực hiệu quả khi đục thủng vỏ giáp kim loại và mai cứng của cua Mirelurk.",
+      "tdoll_note": "Không có chính chủ · Công cụ lao động hóa vũ khí phá giáp được Balthilde (LS/26) đánh giá cao, đang trên Elmo.",
       "clear_stage": true
     },
     {
@@ -979,8 +1018,9 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "xoay cây cuốc chim trên tay, gõ cờ-lê vào đầu mũi thép nhọn hoắt đầy hào hứng",
-      "text": "Dồn toàn bộ lực vào một mũi nhọn duy nhất kiểu War Pick Trung Cổ — bổ xuống mai cứng của lũ cua Mirelurk ngoài bờ biển là xuyên ngọt xớt! Vật lý thực dụng đấy, em hiểu chưa Mayling?"
+      "action": "xoay cây cuốc chim trên tay, gõ cờ-lê vào mũi thép nhọn hào hứng",
+      "text": "Dồn toàn bộ lực vào một mũi nhọn kiểu War Pick Trung Cổ — bổ xuống mai lũ cua Mirelurk là xuyên ngọt xớt! Vật lý thực dụng đấy, hiểu chưa Mayling?",
+      "sfx": "metal_clang_heavy"
     },
     {
       "type": "dialogue",
@@ -1006,11 +1046,14 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "mayling",
-      "expr": "surprised",
+      "expr": "shock",
       "slot": "right",
-      "motion": "nod",
-      "action": "khựng lại chớp mắt hai cái",
-      "text": "Chị tốt bụng ghê… khoan đã, thế nghĩa là em vẫn phải đi đào quặng, không có quyền từ chối đúng không?!"
+      "motion": "recoil",
+      "action": "khựng lại chớp mắt hai cái, mặt cứng đơ",
+      "text": "Chị tốt bụng ghê… khoan đã, thế nghĩa là em vẫn phải đi đào quặng, không có quyền từ chối đúng không?!",
+      "sfx": "awkward_cricket",
+      "fx": "deadpan",
+      "bgm_cmd": "cut"
     },
     {
       "type": "weapon_card",
@@ -1019,18 +1062,18 @@
       "bg_zoom": 1.04,
       "weapon_key": "rebar_axe",
       "index": 7,
-      "name": "The Rebar Axe — Rìu Sắt Cốt Bê-Tông (DegenerateDak)",
-      "subtitle": "Rebar Axe",
-      "source_mod": "Rebar Axe",
+      "name": "The Rebar Axe — Rìu Sắt Cốt Bê-Tông",
+      "subtitle": "Elmo Armory · Đất hoang hậu tận thế",
+      "source_mod": "Elmo Armory · Đất hoang hậu tận thế",
       "universe": "FNV",
       "image": "assets/vn_weapons/m2/rebar_axe.webp",
       "bullets": [
-        "Vũ khí hai tay hạng nặng chuẩn chất hậu tận thế (gợi nhớ cây Rebar Club khét tiếng của đám Super Mutant trong Fallout: New Vegas): lấy thẳng những thanh thép gân cốt bê-tông (Rebar) bện xoắn làm cán siêu cứng, hàn chết vào lưỡi rìu cắt từ tấm thép phế liệu dày cộp.",
-        "Nặng kinh khủng, vung chậm nhưng một cú bổ trúng là đủ san phẳng cả đám Raider lẫn Ghoul.",
-        "Nhân sự gắn liền: Vũ khí hạng nặng của đất hoang (không có T-Doll riêng — chỉ có người sức trâu như 🐺 Voymastina (AK-15) hoặc giáp Power Armor mới vung gọn!)."
+        "Vũ khí hai tay hạng nặng chuẩn hậu tận thế (gợi nhớ cây Rebar Club khét tiếng của đám Super Mutant vùng Mojave): lấy thẳng những thanh thép gân cốt bê-tông (Rebar) bện xoắn làm cán siêu cứng, hàn chết vào lưỡi rìu cắt từ tấm thép phế liệu dày cộp.",
+        "Nặng kinh khủng, vung chậm nhưng một cú bổ trúng đủ san phẳng cả đám Raider.",
+        "Nhân sự gắn liền: Không có chính chủ · Chỉ người sức trâu như Voymastina (AK-15) mới vung gọn, đang trên Elmo."
       ],
-      "full_lore": "Vũ khí hai tay hạng nặng chuẩn chất hậu tận thế (gợi nhớ cây Rebar Club khét tiếng của đám Super Mutant trong Fallout: New Vegas): lấy thẳng những thanh thép gân cốt bê-tông (Rebar) bện xoắn làm cán siêu cứng, hàn chết vào lưỡi rìu cắt từ tấm thép phế liệu dày cộp. Nặng kinh khủng, vung chậm nhưng một cú bổ trúng là đủ san phẳng cả đám Raider lẫn Ghoul.",
-      "tdoll_note": "Vũ khí hạng nặng của đất hoang (không có T-Doll riêng — chỉ có người sức trâu như 🐺 Voymastina (AK-15) hoặc giáp Power Armor mới vung gọn!).",
+      "full_lore": "Vũ khí hai tay hạng nặng chuẩn hậu tận thế (gợi nhớ cây Rebar Club khét tiếng của đám Super Mutant vùng Mojave): lấy thẳng những thanh thép gân cốt bê-tông (Rebar) bện xoắn làm cán siêu cứng, hàn chết vào lưỡi rìu cắt từ tấm thép phế liệu dày cộp. Nặng kinh khủng, vung chậm nhưng một cú bổ trúng đủ san phẳng cả đám Raider.",
+      "tdoll_note": "Không có chính chủ · Chỉ người sức trâu như Voymastina (AK-15) mới vung gọn, đang trên Elmo.",
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_freeside.webp",
       "loc_label": "Sa Mạc Mojave · Fallout: New Vegas"
@@ -1039,87 +1082,112 @@
       "type": "dialogue",
       "chapter": "w7",
       "speaker": "peritya",
-      "expr": "serious",
+      "expr": "confused",
       "slot": "left",
       "motion": "nod",
-      "action": "tò mò nhấc cây rìu lên, giữ được đúng hai giây rồi đặt phịch xuống sàn kêu RẦM, ngáp dài",
-      "text": "Ngáp… nặng như cối đá thế này ai mà vác đi đánh nhau nổi. Nhường sân cho chị Voymastina đấy."
+      "action": "tò mò nhấc cây rìu lên, giữ đúng hai giây rồi đặt phịch xuống sàn, ngáp dài",
+      "text": "Ngáp… nặng như cối đá thế này ai mà vác đi đánh nhau nổi. Nhường sân cho chị Voymastina đấy.",
+      "sfx": "metal_clang_heavy",
+      "bgm_cmd": "resume"
     },
     {
       "type": "dialogue",
       "chapter": "w7",
       "speaker": "voymastina",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "right",
       "motion": "nod",
-      "action": "bước lên nhấc bổng cây rìu cốt bê-tông gác gọn lên vai bằng một tay, mặt không đổi sắc",
+      "action": "bước lên nhấc bổng cây rìu cốt bê-tông gác gọn lên vai bằng một tay",
       "text": "Nhẹ."
     },
     {
       "type": "dialogue",
       "chapter": "w7",
       "speaker": "peritya",
-      "expr": "neutral",
+      "expr": "shock",
       "slot": "left",
       "motion": "nod",
       "action": "mắt tròn xoe, hai tai mèo dựng thẳng đứng nhìn xuống dưới chân",
-      "text": "Chị bảo 'nhẹ' mà em vừa nghe rõ tiếng tấm sàn thép dưới chân chị kêu cọt kẹt đó…"
+      "text": "Chị bảo 'nhẹ' mà em vừa nghe rõ tiếng tấm sàn thép dưới chân chị kêu cọt kẹt đó…",
+      "sfx": "sweat_drop"
     },
     {
       "type": "dialogue",
       "chapter": "w7",
       "speaker": "voymastina",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "right",
       "motion": "nod",
-      "action": "liếc xuống mặt sàn, rồi quay sang nhìn Mayling tỉnh bơ",
-      "text": "Sàn kêu là việc của sàn."
+      "action": "liếc xuống mặt sàn rồi quay sang nhìn Mayling tỉnh bơ",
+      "text": "Sàn kêu là việc của sàn.",
+      "fx": "deadpan"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "mayling",
-      "expr": "angry",
+      "expr": "happy",
       "slot": "left",
-      "motion": "nod",
-      "action": "chống nạnh nhìn giá súng rồi quay sang nhìn trọn bộ 13 món binh khí lạnh của cả buổi hôm nay đang nằm la liệt trên bàn",
-      "text": "Quyết định rồi Chỉ huy! Em sẽ đóng riêng một giá trưng bày 'Binh Khí Lạnh' thật to đặt đối diện với giá súng bên kia cho cân xứng khoang khí tài — ai cần gì thì cứ ra lấy!",
-      "sfx": "table_slap",
-      "screen_shake": true,
-      "bg": "armory_ordnance",
+      "motion": "bounce",
+      "action": "chống nạnh nhìn trọn bộ mười ba món binh khí lạnh từ nãy tới giờ",
+      "text": "Quyết định rồi Chỉ huy! Em sẽ đóng riêng một giá trưng bày 'Binh Khí Lạnh' thật to đặt đối diện giá súng bên kia cho cân xứng khoang khí tài!",
+      "bg": "armory_main",
+      "sfx": "book_slam",
+      "bgm_cmd": "switch:your_story",
       "bg_zoom": 1.0,
-      "bgm_cmd": "switch:gfl1_dorm",
       "clear_stage": true
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "krolik",
-      "expr": "smug",
+      "expr": "angry",
       "slot": "right",
-      "motion": "bounce",
+      "motion": "nod",
       "action": "khoanh tay hất cằm, hai tai thỏ dựng đứng đầy nguyên tắc",
-      "text": "Thanh Katana lõi nhiệt của tôi phải đặt chính giữa, ngang tầm mắt. Không bàn cãi — và cấm tuyệt đối xếp mấy cục sắt rèn từ nhíp xe với ống nước kia nằm chung một tầng với kiếm đạo!"
+      "text": "Thanh Katana lõi nhiệt của tôi phải đặt chính giữa, ngang tầm mắt. Cấm tuyệt đối xếp mấy cục sắt nhíp xe với ống nước kia nằm chung tầng với kiếm đạo!"
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "voymastina",
-      "expr": "neutral",
+      "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "gài gọn con dao Bowie ngang thắt lưng rồi vác cây Rebar Axe lên vai, đứng chắn trước khung giá",
+      "action": "gài gọn con dao Bowie ngang thắt lưng rồi vác cây Rebar Axe lên vai",
       "text": "Cây này đặt gần cửa. Dễ lấy. Lúc cần là rút ra dùng ngay."
     },
     {
       "type": "dialogue",
       "chapter": "outro",
       "speaker": "balthilde",
-      "expr": "smug",
+      "expr": "happy",
       "slot": "right",
       "motion": "bounce",
       "action": "ngáp một cái, vác cây cuốc chim lên vai cười khà khà",
-      "text": "Thôi khỏi cãi nhau, để chị tự hàn cho cái giá thép hai tầng: tầng trên bày kiếm đẹp của cô thỏ, tầng dưới bày đồ rèn đồng nát của dân cơ khí. Ai không hài lòng thì tự đóng lấy!"
+      "text": "Thôi khỏi cãi nhau, để chị hàn nguyên cái giá thép chữ I dày cộp cho khỏi sập. À mà 15, cậu định vác túi đồ nghề đi đâu nữa đấy?"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "voymastina",
+      "expr": "serious",
+      "slot": "left",
+      "motion": "nod",
+      "action": "dừng ngay ngưỡng cửa, đáp ngắn gọn",
+      "text": "Ngoài bãi xác Vertibird còn một lá cánh quạt còn nguyên. Tôi đi bẻ về.",
+      "sfx": "door_kick"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "mayling",
+      "expr": "shock",
+      "slot": "right",
+      "motion": "recoil",
+      "action": "ôm đầu chạy đuổi theo ra cửa",
+      "text": "Khoan đã chị Voymastina ơi, sàn khoang vừa mới kêu cọt kẹt xong mà!!",
+      "sfx": "sweat_drop"
     }
   ],
   "summary_table": {
@@ -1137,70 +1205,70 @@
         "stt": "1",
         "weapon": "The Bowie Knife",
         "image": "assets/vn_weapons/m2/bowie_knife.webp",
-        "mod": "DegenerateDak",
+        "mod": "Biên giới Mỹ / The Divide",
         "feature": "Dao săn biên giới (mũi clip point 2 cạnh, gợi Blood-Nap)",
-        "personnel": "Voymastina; Asteria",
-        "on_elmo": "Có",
+        "personnel": "Voymastina, Asteria",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 6
       },
       {
         "stt": "2",
         "weapon": "Fire Axe",
         "image": "assets/vn_weapons/m2/fire_axe.webp",
-        "mod": "Standalone",
-        "feature": "Rìu cứu hỏa đầu nhọn (~3–4kg, gợi Knock-Knock)",
-        "personnel": "Vector; Balthilde",
-        "on_elmo": "Có",
+        "mod": "Tiền chiến / Camp Searchlight",
+        "feature": "Rìu cứu hỏa đầu nhọn (~3–4 kg, gợi Knock-Knock)",
+        "personnel": "Vector, Balthilde",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 11
       },
       {
         "stt": "3",
         "weapon": "The Hatchet (REDUX)",
         "image": "assets/vn_weapons/m2/hatchet_redux.webp",
-        "mod": "DegenerateDak",
+        "mod": "Khí tài chiến thuật",
         "feature": "Rìu tay / Tactical Tomahawk (ném tầm trung)",
-        "personnel": "Klukai; Faye (CZ75)",
-        "on_elmo": "Klukai: Có / Faye: Chưa",
+        "personnel": "Klukai, Soppo, Faye (CZ75)",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 17
       },
       {
         "stt": "4",
         "weapon": "The Chopper",
         "image": "assets/vn_weapons/m2/the_chopper.webp",
-        "mod": "DegenerateDak",
+        "mod": "Xưởng rèn Raider",
         "feature": "Đại đao rèn từ lá nhíp xe tải (lực bổ dọc lớn)",
-        "personnel": "Krolik; Voymastina",
-        "on_elmo": "Có",
+        "personnel": "Krolik, Voymastina, Balthilde",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 24
       },
       {
         "stt": "5",
         "weapon": "Makeshift Baton",
         "image": "assets/vn_weapons/m2/makeshift_baton.webp",
-        "mod": "DegenerateDak",
-        "feature": "Dùi cui chữ T Tonfa hàn từ ống nước (trị an)",
-        "personnel": "Papasha; Nagant (M1895)",
-        "on_elmo": "Có",
+        "mod": "Đồ tự chế Commonwealth",
+        "feature": "Dùi cui chữ T Tonfa hàn từ ống nước (trị an POL-03)",
+        "personnel": "Papasha, Nagant",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 30
       },
       {
         "stt": "6",
         "weapon": "The Pickaxe",
         "image": "assets/vn_weapons/m2/the_pickaxe.webp",
-        "mod": "DegenerateDak",
+        "mod": "Công cụ thợ mỏ",
         "feature": "Cuốc chim đào mỏ (đục giáp kiểu War Pick)",
-        "personnel": "Balthilde; Mayling Shen",
-        "on_elmo": "Có",
+        "personnel": "Balthilde, Mayling Shen",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 35
       },
       {
         "stt": "7",
         "weapon": "The Rebar Axe",
         "image": "assets/vn_weapons/m2/rebar_axe.webp",
-        "mod": "DegenerateDak",
+        "mod": "Đất hoang hậu tận thế",
         "feature": "Rìu 2 tay cán thép cốt bê-tông (hạng siêu nặng)",
-        "personnel": "Voymastina; Peritya",
-        "on_elmo": "Có",
+        "personnel": "Voymastina, Peritya",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 40
       }
     ]
