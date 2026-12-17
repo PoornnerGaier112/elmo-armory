@@ -1,0 +1,1007 @@
+{
+  "id": "vn_ep25",
+  "episode": "25",
+  "series": "Elmo Gun Fact",
+  "short_tag": "TẬP 25 // CỤ TỔ MẤT NGÔI VÀ TẤM HUY CHƯƠNG",
+  "title": "Mùa 3 — Tập 25: Cụ Tổ Mất Ngôi Và Tấm Huy Chương Mang Tên Sequoia",
+  "subtitle": "",
+  "prev_ep": {
+    "key": "ep24",
+    "label": "Tập 24"
+  },
+  "next_ep": {
+    "key": "ep26",
+    "label": "Tập 26"
+  },
+  "backgrounds": {
+    "armory_main": {
+      "label": "Khoang Khí Tài Tàu Elmo",
+      "path": "assets/bg/vn/armory_main.webp",
+      "position": "50% 48%"
+    },
+    "armory_workbench": {
+      "label": "Bàn Cơ Khí — Xưởng Kiểm Kê",
+      "path": "assets/bg/vn/armory_workbench.webp",
+      "position": "50% 52%"
+    },
+    "armory_ordnance": {
+      "label": "Khu Khí Tài Đặc Chủng",
+      "path": "assets/bg/vn/armory_ordnance.webp",
+      "position": "50% 50%"
+    },
+    "elmo_deck_outside": {
+      "label": "Mạn Tàu Elmo — Ngoại Cảnh Commonwealth",
+      "path": "assets/bg/vn/elmo_deck_outside.webp",
+      "position": "50% 45%"
+    },
+    "zucchero_cafe": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
+    "sanctuary_hills": {
+      "label": "Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/sanctuary_hills.webp",
+      "position": "50% 46%"
+    },
+    "vault111_outside": {
+      "label": "Sườn Đồi Vault 111 — Commonwealth",
+      "path": "assets/bg/vn/vault111_outside.webp",
+      "position": "50% 48%"
+    },
+    "firing_range": {
+      "label": "Bãi Bắn Ngoại Ô Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/firing_range.webp",
+      "position": "50% 45%"
+    },
+    "elmo_lab": {
+      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "path": "assets/bg/vn/elmo_lab.webp",
+      "position": "50% 50%"
+    }
+  },
+  "sfx": {
+    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
+    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
+    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
+    "book_slam": "assets/sfx/vn/book_slam.mp3",
+    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
+    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3",
+    "door_kick": "assets/sfx/vn/door_kick.mp3",
+    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
+    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
+    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
+    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
+    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
+    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
+    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
+    "record_cut": "assets/sfx/vn/record_cut.mp3",
+    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
+    "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
+    "table_slap": "assets/sfx/vn/table_slap.mp3",
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
+    "safety_click": "assets/sfx/vn/safety_click.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
+  },
+  "bgm": {
+    "cafe_springfield": {
+      "id": "cafe_springfield",
+      "mood": "main_daily",
+      "title": "[Chính] Café De Springfield — GFL1 OST",
+      "src": "assets/bgm/arcade/bgm_zucchero.mp3"
+    },
+    "refitting": {
+      "id": "refitting",
+      "mood": "tech_mystery",
+      "title": "[Công Nghệ] Refitting Room — Elmo Armory",
+      "src": "assets/bgm/refitting_room.mp3"
+    },
+    "vn_tension": {
+      "id": "vn_tension",
+      "mood": "tension_climax",
+      "title": "[Cao Trào] Enemies at Hand — Tactical Tension",
+      "src": "assets/bgm/vn/elmo_tension_beat.mp3"
+    },
+    "kalina_shop": {
+      "id": "kalina_shop",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Kalina's Shop — GFL1 OST",
+      "src": "assets/bgm/arcade/bgm_quiz.mp3"
+    },
+    "gfl1_base": {
+      "id": "gfl1_base",
+      "mood": "main_daily",
+      "title": "[Chính] GFL1 — Base / Logistics Ambient",
+      "src": "assets/bgm/story/story_gfl1_base.mp3"
+    },
+    "your_story": {
+      "id": "your_story",
+      "mood": "calm_emotional",
+      "title": "[Êm/Kết] Your Story — Rest Room",
+      "src": "assets/bgm/calm/your_story.mp3"
+    }
+  },
+  "characters": {
+    "colphne": {
+      "id": "colphne",
+      "name": "Colphne",
+      "short": "Colphne",
+      "faction": "Elmo Core",
+      "faction_tag": "ELMO MEDICAL",
+      "color": "#f07c24",
+      "scale": 0.9,
+      "offsetY": 36,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/colphne_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/colphne/EMO_Colphne_N_Idle_01.webp",
+        "neutral": "assets/vn_sprites/colphne/EMO_Colphne_N_Idle_01.webp",
+        "cry": "assets/vn_sprites/colphne/EMO_Colphne_N_Cry_01.webp",
+        "sad": "assets/vn_sprites/colphne/EMO_Colphne_N_Cry_01.webp",
+        "pain": "assets/vn_sprites/colphne/EMO_Colphne_N_Pain_01.webp",
+        "rage": "assets/vn_sprites/colphne/EMO_Colphne_N_Rage_01.webp",
+        "angry": "assets/vn_sprites/colphne/EMO_Colphne_N_Rage_01.webp",
+        "tear": "assets/vn_sprites/colphne/EMO_Colphne_N_Tear_01.webp",
+        "smile": "assets/vn_sprites/colphne/EMO_Colphne_N_Smile_01.webp",
+        "happy": "assets/vn_sprites/colphne/EMO_Colphne_N_Smile_01.webp",
+        "think": "assets/vn_sprites/colphne/EMO_Colphne_N_Think_01.webp",
+        "serious": "assets/vn_sprites/colphne/EMO_Colphne_N_Think_01.webp",
+        "upset": "assets/vn_sprites/colphne/EMO_Colphne_N_Upset_01.webp",
+        "pain02": "assets/vn_sprites/colphne/EMO_Colphne_N_Pain02_01.webp",
+        "silent": "assets/vn_sprites/colphne/EMO_Colphne_N_Silent_01.webp",
+        "tender": "assets/vn_sprites/colphne/EMO_Colphne_N_Tender_01.webp",
+        "uneasy": "assets/vn_sprites/colphne/EMO_Colphne_N_Uneasy_01.webp",
+        "dislike": "assets/vn_sprites/colphne/EMO_Colphne_N_Dislike_01.webp",
+        "excited": "assets/vn_sprites/colphne/EMO_Colphne_N_Excited_01.webp",
+        "complain": "assets/vn_sprites/colphne/EMO_Colphne_N_Complain_01.webp",
+        "pleasant": "assets/vn_sprites/colphne/EMO_Colphne_N_Pleasant_01.webp",
+        "ridicule": "assets/vn_sprites/colphne/EMO_Colphne_N_Ridicule_01.webp",
+        "smug": "assets/vn_sprites/colphne/EMO_Colphne_N_Ridicule_01.webp",
+        "surprised": "assets/vn_sprites/colphne/EMO_Colphne_N_Surprised_01.webp",
+        "shock": "assets/vn_sprites/colphne/EMO_Colphne_N_Surprised_01.webp",
+        "tentative": "assets/vn_sprites/colphne/EMO_Colphne_N_Tentative_01.webp",
+        "pain_02": "assets/vn_sprites/colphne/EMO_Colphne_N_Pain02_01.webp"
+      }
+    },
+    "lee_enfield": {
+      "id": "lee_enfield",
+      "name": "Lee-Enfield",
+      "short": "Lee-Enfield",
+      "faction": "Griffin Legacy",
+      "faction_tag": "GRIFFIN LEGACY",
+      "color": "#d97706",
+      "scale": 0.98,
+      "offsetY": 6,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/lee_enfield_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/lee_enfield/Whole.webp",
+        "neutral": "assets/vn_sprites/lee_enfield/Whole.webp",
+        "serious": "assets/vn_sprites/lee_enfield/Whole.webp",
+        "happy": "assets/vn_sprites/lee_enfield/Whole.webp",
+        "angry": "assets/vn_sprites/lee_enfield/Whole.webp",
+        "smug": "assets/vn_sprites/lee_enfield/Whole.webp",
+        "shock": "assets/vn_sprites/lee_enfield/Whole.webp",
+        "sad": "assets/vn_sprites/lee_enfield/Whole.webp",
+        "shy": "assets/vn_sprites/lee_enfield/Whole.webp"
+      }
+    },
+    "mayling": {
+      "id": "mayling",
+      "name": "Mayling Shen",
+      "short": "Mayling",
+      "faction": "Elmo Core",
+      "faction_tag": "ELMO ENGINEERING",
+      "color": "#f07c24",
+      "scale": 0.91,
+      "offsetY": 26,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/mayling_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Idle_01.webp",
+        "neutral": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Idle_01.webp",
+        "cry": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Cry_01.webp",
+        "sad": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Cry_01.webp",
+        "shy": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Shy_01.webp",
+        "angry": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Angry_01.webp",
+        "drunk": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Drunk_01.webp",
+        "smile": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Smile_01.webp",
+        "happy": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Smile_01.webp",
+        "scared": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Scared_01.webp",
+        "shock": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Scared_01.webp",
+        "serious": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Serious_01.webp",
+        "vigilant": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Vigilant_01.webp",
+        "exhausted": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Exhausted_01.webp",
+        "surprised": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Surprised_01.webp",
+        "tentative": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Tentative_01.webp"
+      }
+    },
+    "nagant": {
+      "id": "nagant",
+      "name": "Nagant (M1895)",
+      "short": "Nagant",
+      "faction": "Satellite City Police",
+      "faction_tag": "SATELLITE POLICE",
+      "color": "#f59e0b",
+      "scale": 0.97,
+      "offsetY": 20,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/nagant_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/nagant/EMO_Nagant_Idle_01.webp",
+        "neutral": "assets/vn_sprites/nagant/EMO_Nagant_Idle_01.webp",
+        "shy": "assets/vn_sprites/nagant/EMO_Nagant_Shy_01.webp",
+        "angry": "assets/vn_sprites/nagant/EMO_Nagant_Angry_01.webp",
+        "smile": "assets/vn_sprites/nagant/EMO_Nagant_Smile_01.webp",
+        "happy": "assets/vn_sprites/nagant/EMO_Nagant_Smile_01.webp",
+        "excited": "assets/vn_sprites/nagant/EMO_Nagant_Excited_01.webp",
+        "nervous": "assets/vn_sprites/nagant/EMO_Nagant_Nervous_01.webp",
+        "serious": "assets/vn_sprites/nagant/EMO_Nagant_Serious_01.webp",
+        "helpless": "assets/vn_sprites/nagant/EMO_Nagant_Helpless_01.webp",
+        "surprised": "assets/vn_sprites/nagant/EMO_Nagant_Surprised_01.webp",
+        "shock": "assets/vn_sprites/nagant/EMO_Nagant_Surprised_01.webp"
+      }
+    },
+    "peritya": {
+      "id": "peritya",
+      "name": "Peritya",
+      "short": "Peritya",
+      "faction": "Elmo Squad",
+      "faction_tag": "ELMO SQUAD",
+      "color": "#f07c24",
+      "scale": 1.19,
+      "offsetY": 6,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/peritya_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/peritya/EMO_Peritya_Idle_01.webp",
+        "neutral": "assets/vn_sprites/peritya/EMO_Peritya_Idle_01.webp",
+        "shy": "assets/vn_sprites/peritya/EMO_Peritya_Shy_01.webp",
+        "smile": "assets/vn_sprites/peritya/EMO_Peritya_Smile_01.webp",
+        "happy": "assets/vn_sprites/peritya/EMO_Peritya_Smile_01.webp",
+        "think": "assets/vn_sprites/peritya/EMO_Peritya_Think_01.webp",
+        "serious": "assets/vn_sprites/peritya/EMO_Peritya_Think_01.webp",
+        "tender": "assets/vn_sprites/peritya/EMO_Peritya_Tender_01.webp",
+        "confused": "assets/vn_sprites/peritya/EMO_Peritya_Confused_01.webp",
+        "surprised": "assets/vn_sprites/peritya/EMO_Peritya_Surprised_01.webp",
+        "shock": "assets/vn_sprites/peritya/EMO_Peritya_Surprised_01.webp",
+        "serious_02": "assets/vn_sprites/peritya/EMO_Peritya_Serious_02.webp"
+      }
+    },
+    "springfield": {
+      "id": "springfield",
+      "name": "Springfield",
+      "short": "Springfield",
+      "faction": "Zucchero Café",
+      "faction_tag": "ZUCCHERO CAFÉ",
+      "color": "#eab308",
+      "scale": 0.99,
+      "offsetY": 2,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/springfield_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/springfield/EMO_Springfield_Idle_01.webp",
+        "neutral": "assets/vn_sprites/springfield/EMO_Springfield_Idle_01.webp",
+        "wink": "assets/vn_sprites/springfield/EMO_Springfield_Wink_01.webp",
+        "smug": "assets/vn_sprites/springfield/EMO_Springfield_Wink_01.webp",
+        "happy": "assets/vn_sprites/springfield/EMO_Springfield_happy_01.webp",
+        "smirk": "assets/vn_sprites/springfield/EMO_Springfield_Smirk_01.webp",
+        "solemn": "assets/vn_sprites/springfield/EMO_Springfield_Solemn_01.webp",
+        "serious": "assets/vn_sprites/springfield/EMO_Springfield_Solemn_01.webp",
+        "helpless": "assets/vn_sprites/springfield/EMO_Springfield_Helpless_01.webp",
+        "thinking": "assets/vn_sprites/springfield/EMO_Springfield_Thinking_01.webp",
+        "surprised": "assets/vn_sprites/springfield/EMO_Springfield_Surprised_01.webp",
+        "shock": "assets/vn_sprites/springfield/EMO_Springfield_Surprised_01.webp"
+      }
+    },
+    "welrod": {
+      "id": "welrod",
+      "name": "Welrod",
+      "short": "Welrod",
+      "faction": "Elmo / Intelligence",
+      "faction_tag": "H.I.D.E. 404 · INTELLIGENCE",
+      "color": "#4ea8de",
+      "scale": 1.19,
+      "offsetY": 6,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/welrod_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/welrod/EMO_Welrod_Idle_01.webp",
+        "neutral": "assets/vn_sprites/welrod/EMO_Welrod_Idle_01.webp",
+        "shy": "assets/vn_sprites/welrod/EMO_Welrod_Shy_01.webp",
+        "angry": "assets/vn_sprites/welrod/EMO_Welrod_Angry_01.webp",
+        "bored": "assets/vn_sprites/welrod/EMO_Welrod_Bored_01.webp",
+        "smile": "assets/vn_sprites/welrod/EMO_Welrod_Smile_01.webp",
+        "happy": "assets/vn_sprites/welrod/EMO_Welrod_Smile_01.webp",
+        "sorrow": "assets/vn_sprites/welrod/EMO_Welrod_Sorrow_01.webp",
+        "sad": "assets/vn_sprites/welrod/EMO_Welrod_Sorrow_01.webp",
+        "serious": "assets/vn_sprites/welrod/EMO_Welrod_Serious_01.webp",
+        "ridicule": "assets/vn_sprites/welrod/EMO_Welrod_Ridicule_01.webp",
+        "smug": "assets/vn_sprites/welrod/EMO_Welrod_Ridicule_01.webp",
+        "surprised": "assets/vn_sprites/welrod/EMO_Welrod_Surprised_01.webp",
+        "shock": "assets/vn_sprites/welrod/EMO_Welrod_Surprised_01.webp"
+      }
+    }
+  },
+  "chapters": [
+    {
+      "id": "intro",
+      "label": "Mở màn — Tập 25",
+      "step_index": 0
+    },
+    {
+      "id": "w1",
+      "label": "01 · Remington New Army Revolver and Carbine",
+      "step_index": 6
+    },
+    {
+      "id": "w2",
+      "label": "02 · Alex's .357 Cattleman Revolver",
+      "step_index": 11
+    },
+    {
+      "id": "w3",
+      "label": "03 · Vanguard MP40",
+      "step_index": 16
+    },
+    {
+      "id": "w4",
+      "label": "04 · Sterling SMG",
+      "step_index": 20
+    },
+    {
+      "id": "w5",
+      "label": "05 · RPD Machine Gun",
+      "step_index": 25
+    },
+    {
+      "id": "w6",
+      "label": "06 · BOCW AK",
+      "step_index": 29
+    },
+    {
+      "id": "w7",
+      "label": "07 · Hunting Revolver and Ranger Sequoia",
+      "step_index": 34
+    },
+    {
+      "id": "outro",
+      "label": "Kết màn & Bảng Tổng Hợp 25",
+      "step_index": 39
+    }
+  ],
+  "steps": [
+    {
+      "type": "narration",
+      "chapter": "intro",
+      "bg": "armory_main",
+      "bg_zoom": 1.0,
+      "bgm_cmd": "switch:cafe_springfield",
+      "tag": "ELMO GUN FACT · TẬP 25",
+      "title": "Mùa 3 — Tập 25: Cụ Tổ Mất Ngôi Và Tấm Huy Chương Mang Tên Sequoia",
+      "text": "",
+      "clear_stage": true,
+      "sfx": "crate_latch_open"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "mayling",
+      "expr": "shock",
+      "slot": "left",
+      "motion": "nod",
+      "action": "lắc máy tính bảng, hốt hoảng",
+      "text": "Trời ơi, trục thời gian nhảy loạn từ 1858 tới tận 2281! Cách nhau 423 năm mà nằm chung một bàn nè!",
+      "sfx": "sweat_drop"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "nagant",
+      "expr": "smile",
+      "slot": "right",
+      "motion": "nod",
+      "action": "chống nạnh, hắng giọng đầy vẻ lão làng",
+      "text": "Hàng cổ thì phải để tiền bối ra tay. Trong cái khoang này, còn ai già dặn hơn ta nữa nào?"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "colphne",
+      "expr": "smug",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "đứng sát Chỉ huy, cười khúc khích",
+      "text": "Khui nhanh đi Mayling! Em hóng xem bà cụ còn giữ nổi ngôi cụ tổ được mấy phút nữa~"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "nod",
+      "action": "lướt danh sách, gãi đầu",
+      "text": "Bảy khẩu, không chính chủ nào đang trên tàu. Năm chị hồi ở Griffin thì chưa có tin, hai khẩu còn lại vô chủ ạ."
+    },
+    {
+      "type": "narration",
+      "chapter": "intro",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 1 // TỪ THUỐC ĐEN TỚI MIỀN TÂY HOANG DÃ",
+      "title": "CỤM 1: TỪ THUỐC ĐEN TỚI MIỀN TÂY HOANG DÃ",
+      "text": "",
+      "clear_stage": true
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w1",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep25_remington_new_army_revolver_and_",
+      "index": 1,
+      "name": "Remington New Army Revolver and Carbine",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "Súng lục",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/45/New_model_Army_IMG_3544.jpg",
+      "bullets": [
+        "Ổ xoay 6 viên nạp thuốc đen hạt nổ cỡ .44 (1858–1863), khung đỉnh liền cứng cáp, tháo được cả ổ để thay ổ nạp sẵn, sau này có ổ chuyển đổi bắn .45 Colt.",
+        "Bản Carbine nòng dài có nguy cơ cháy lan buồng đạn và khí nóng ở khe ổ xoay có thể làm bỏng tay đỡ.",
+        "Nhân sự gắn liền: Không có chính chủ · Chung hãng Remington với M870 (chưa có trên Elmo)"
+      ],
+      "full_lore": "Ổ xoay 6 viên nạp thuốc đen hạt nổ cỡ .44 (1858–1863), khung đỉnh liền cứng cáp, tháo được cả ổ để thay ổ nạp sẵn, sau này có ổ chuyển đổi bắn .45 Colt. Bản Carbine nòng dài có nguy cơ cháy lan buồng đạn và khí nóng ở khe ổ xoay có thể làm bỏng tay đỡ.",
+      "tdoll_note": "Không có chính chủ · Chung hãng Remington với M870 (chưa có trên Elmo)",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w1",
+      "speaker": "nagant",
+      "expr": "shock",
+      "slot": "left",
+      "motion": "recoil",
+      "action": "đứng hình, trợn tròn mắt",
+      "text": "K-khoan đã, 1858 á? Khẩu M1895 của tiền bối nhỏ hơn cái thứ nạp thuốc đen này gần bốn mươi tuổi sao?",
+      "sfx": "record_cut"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w1",
+      "speaker": "colphne",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "jump",
+      "action": "ôm bụng cười, chỉ thẳng mặt Nagant",
+      "text": "Á há há! Bà cụ bị lột chức cụ cố tổ rồi nha, giáng xuống làm đàn em luôn~ Zako~"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w1",
+      "speaker": "springfield",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "nâng bản carbine, cười dịu dàng",
+      "text": "Đừng trêu chị ấy nữa nào. Khung liền với ổ thay sẵn thế này là bước tiến lớn thời Nội chiến đấy."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w1",
+      "speaker": "springfield",
+      "expr": "serious",
+      "slot": "left",
+      "motion": "nod",
+      "action": "nhắc Chỉ huy, giọng ân cần",
+      "text": "Nếu ai muốn thử bản carbine thì nhớ để cả hai tay phía sau vòng cò nhé, kẻo bỏng mất."
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w2",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.06,
+      "weapon_key": "ep25_alex_s_357_cattleman_revolver",
+      "index": 2,
+      "name": "Alex's .357 Cattleman Revolver",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/74/%22Peacemaker%22_Colt_Single-Action_Army_Revolver%2C_serial_no._4519_MET_59.143.4_169744_jan2015.jpg",
+      "bullets": [
+        "Hậu duệ của Colt \"Peacemaker\" 1873, hoạt động đơn, nạp và đẩy vỏ từng viên qua cửa bên phải, gia cố để bắn .357 Magnum và .38 Special thay cho .45 Colt nguyên bản.",
+        "Kiểu búa gắn kim hỏa không có chặn an toàn nên chỉ nên nạp 5 viên, chừa trống buồng dưới búa.",
+        "Nhân sự gắn liền: Colt Revolver (SAA) (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo"
+      ],
+      "full_lore": "Hậu duệ của Colt \"Peacemaker\" 1873, hoạt động đơn, nạp và đẩy vỏ từng viên qua cửa bên phải, gia cố để bắn .357 Magnum và .38 Special thay cho .45 Colt nguyên bản. Kiểu búa gắn kim hỏa không có chặn an toàn nên chỉ nên nạp 5 viên, chừa trống buồng dưới búa.",
+      "tdoll_note": "Colt Revolver (SAA) (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/a/a3/Colt_Revolver_S.png",
+      "tdoll_name": "Colt Revolver",
+      "tdoll_ver": "GFL1"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w2",
+      "speaker": "springfield",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "xoay ổ đạn, nghe bốn nấc lên búa",
+      "text": "Tiếng này hoài niệm quá. Cô bé Colt SAA mà thấy máy bán Nuka-Cola đủ màu chắc hét ầm lên vì sướng mất.",
+      "sfx": "revolver_spin"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w2",
+      "speaker": "nagant",
+      "expr": "angry",
+      "slot": "right",
+      "motion": "nod",
+      "action": "kéo vành mũ che vẻ cay cú",
+      "text": "Năm 1873, lại hơn ta hai mươi hai tuổi! Nhưng cơ cấu kín khí của M1895 vẫn hiện đại hơn hai cụ này nhé.",
+      "sfx": "sweat_drop"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w2",
+      "speaker": "colphne",
+      "expr": "smug",
+      "slot": "left",
+      "motion": "nod",
+      "action": "nghiêng đầu, nhe răng cười",
+      "text": "Vâng vâng, tiền bối hạng ba của phòng kho nhé~"
+    },
+    {
+      "type": "narration",
+      "chapter": "w2",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 2 // THẾ CHIẾN VÀ ĐẦU CHIẾN TRANH LẠNH",
+      "title": "CỤM 2: THẾ CHIẾN VÀ ĐẦU CHIẾN TRANH LẠNH",
+      "text": "",
+      "clear_stage": true
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w3",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.02,
+      "weapon_key": "ep25_vanguard_mp40",
+      "index": 3,
+      "name": "Vanguard MP40",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/MP_40_AYF_2.JPG",
+      "bullets": [
+        "Tiểu liên 9×19mm năm 1940 do Heinrich Vollmer thiết kế tại ERMA Werke (không phải Schmeisser), thân thép dập, báng gập, băng 32 viên.",
+        "Lò xo hồi bọc ống lồng giữ nhịp 500–550 phát/phút rất êm, nhưng nắm tay vào thân băng đạn dễ gây kẹt.",
+        "Nhân sự gắn liền: MP40 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo"
+      ],
+      "full_lore": "Tiểu liên 9×19mm năm 1940 do Heinrich Vollmer thiết kế tại ERMA Werke (không phải Schmeisser), thân thép dập, báng gập, băng 32 viên. Lò xo hồi bọc ống lồng giữ nhịp 500–550 phát/phút rất êm, nhưng nắm tay vào thân băng đạn dễ gây kẹt.",
+      "tdoll_note": "MP40 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/6/69/MP40_S.png",
+      "tdoll_name": "MP40",
+      "tdoll_ver": "GFL1",
+      "bgm_cmd": "switch:gfl1_base"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "lee_enfield",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "nhìn túi phụ kiện độ chế, bật cười",
+      "text": "Lạy Nữ hoàng, cả chục món kỳ quái thế này. Cô nàng MP40 mà thấy thì bắt người lắp đứng chép kỷ luật cả đêm mất."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "colphne",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "lắc miếng ốp báng dị hợm, cười lăn",
+      "text": "Cắt nòng rồi đắp thêm mớ sắt vụn này thì y chang đồ Raider chế ấy ông chú~ Để nguyên cho đẹp đi!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "welrod",
+      "expr": "serious",
+      "slot": "right",
+      "motion": "nod",
+      "action": "chỉ vào cổ hộp băng, giọng điềm tĩnh",
+      "text": "Dặn đội tuần tra cầm ở phần cổ Bakelite. Nắm vào băng đạn lúc đang bắn là tự chuốc lấy kẹt đạn đấy."
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w4",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep25_sterling_smg",
+      "index": 4,
+      "name": "Sterling SMG",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Submachine_Gun%2C_9mm%2C_L2A3%2C_Sterling%2C_British%2C_S-N_UF57A5347_%28NHHC_2002-11-2%29.jpg",
+      "bullets": [
+        "Tiểu liên 9×19mm của George Patchett, biên chế Anh 1953–1994 với mã L2A3, nhịp khoảng 550 phát/phút, có bản giảm thanh liền nòng L34A1.",
+        "Băng cong 34 viên dùng con lăn đẩy đạn và rãnh xoắn trên khóa nòng tự gạt bùn cát, khắc phục tật kẹt của Sten MkII.",
+        "Nhân sự gắn liền: Sterling (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo"
+      ],
+      "full_lore": "Tiểu liên 9×19mm của George Patchett, biên chế Anh 1953–1994 với mã L2A3, nhịp khoảng 550 phát/phút, có bản giảm thanh liền nòng L34A1. Băng cong 34 viên dùng con lăn đẩy đạn và rãnh xoắn trên khóa nòng tự gạt bùn cát, khắc phục tật kẹt của Sten MkII.",
+      "tdoll_note": "Sterling (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/d/dd/Sterling_S.png",
+      "tdoll_name": "Sterling",
+      "tdoll_ver": "GFL1"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "welrod",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "nod",
+      "action": "đón súng bằng hai tay, mắt ánh tự hào",
+      "text": "Người kế nhiệm của Sten đây rồi. Cô bé Sten đáng yêu mà hay kẹt đạn, còn Sterling thì sửa sạch mọi tật ấy."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "welrod",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "nhìn ống bọc nòng, gật gù",
+      "text": "Kiếm thêm được bản L34A1 thì độ yên tĩnh chẳng thua khẩu của tôi bao nhiêu đâu."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "lee_enfield",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "chớp mắt đọc ghi chú cuối hồ sơ",
+      "text": "Khoan đã Mayling, sao lại có dòng 'phim viễn tưởng ngoài vũ trụ' ở đây thế?"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "hào hứng phóng to ảnh",
+      "text": "Dân làm phim tiền chiến gắn thêm ống ngắm với mấy thanh nhựa lên nó, thế là thành súng laser cho lính giáp trắng đó chị!"
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w5",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.06,
+      "weapon_key": "ep25_rpd_machine_gun",
+      "index": 5,
+      "name": "RPD Machine Gun",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/LMG-RPD-44_noBG.png",
+      "bullets": [
+        "Trung liên của Degtyaryov (1944), tiên phong dùng dây đạn cỡ trung gian 7.62×39mm, khóa cánh kế thừa DP-28, nhịp 650–750 phát/phút, hộp trống 100 viên treo dưới bụng.",
+        "Biệt kích MACV-SOG từng săn chiến lợi phẩm này rồi cưa ngắn nòng cho gọn.",
+        "Nhân sự gắn liền: RPD (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo"
+      ],
+      "full_lore": "Trung liên của Degtyaryov (1944), tiên phong dùng dây đạn cỡ trung gian 7.62×39mm, khóa cánh kế thừa DP-28, nhịp 650–750 phát/phút, hộp trống 100 viên treo dưới bụng. Biệt kích MACV-SOG từng săn chiến lợi phẩm này rồi cưa ngắn nòng cho gọn.",
+      "tdoll_note": "RPD (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/2/26/RPD_S.png",
+      "tdoll_name": "RPD",
+      "tdoll_ver": "GFL1"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "peritya",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "bật dậy khỏi hòm đạn, tai mèo vểnh lên",
+      "text": "Ồ, súng của cô bạn tóc hồng mê đọc sách kìa. Hiền vậy mà vác dây đạn chạy ầm ầm không than một câu~"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "peritya",
+      "expr": "smile",
+      "slot": "left",
+      "motion": "nod",
+      "action": "gõ nhẹ hộp trống, cười lười",
+      "text": "Lính trinh sát Mỹ còn lén cưa ngắn đem đi càn rừng, đủ biết nó được việc cỡ nào rồi nha."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "nagant",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "gật đầu đầy tự hào",
+      "text": "Bác Degtyaryov giữ khóa cánh chắc nịch của DP-28 rồi hạ xuống dùng đạn trung gian. Nhẹ, dễ ghìm, xả trăm viên liền tù tì!"
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w6",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.02,
+      "weapon_key": "ep25_bocw_ak_47",
+      "index": 6,
+      "name": "BOCW AK-47",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/65/AK-47_type_II_noBG.png",
+      "bullets": [
+        "AK-47 thân phay thép nguyên khối đời Type 2 và Type 3 (1951–1959), nặng khoảng 4,3 kg chưa đạn, rãnh chữ nhật dài trên hai sườn, đầu nòng chỉ có đai bảo vệ ren.",
+        "Cứng vững hơn hẳn AKM thân dập, bản trong hòm kèm thanh ray và phụ kiện kiểu thập niên 80.",
+        "Nhân sự gắn liền: AK-47 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo"
+      ],
+      "full_lore": "AK-47 thân phay thép nguyên khối đời Type 2 và Type 3 (1951–1959), nặng khoảng 4,3 kg chưa đạn, rãnh chữ nhật dài trên hai sườn, đầu nòng chỉ có đai bảo vệ ren. Cứng vững hơn hẳn AKM thân dập, bản trong hòm kèm thanh ray và phụ kiện kiểu thập niên 80.",
+      "tdoll_note": "AK-47 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/2/22/AK-47_S.png",
+      "tdoll_name": "AK-47",
+      "tdoll_ver": "GFL1"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w6",
+      "speaker": "nagant",
+      "expr": "excited",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "vỗ vào rãnh phay, cười sảng khoái",
+      "text": "Hàng gốc của bà chị mê Vodka đây rồi! Hôm trước khui lô phụ kiện Zenitco, mọi người cứ nhắc mãi chẳng biết chị ấy đâu.",
+      "sfx": "gun_rack"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w6",
+      "speaker": "nagant",
+      "expr": "serious",
+      "slot": "right",
+      "motion": "nod",
+      "action": "chỉ rãnh chữ nhật trên thân súng",
+      "text": "Nhìn cho kỹ nhé: rãnh phay dài thế này mới là AK-47. Vết lõm bầu dục với đinh tán là AKM đấy."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w6",
+      "speaker": "peritya",
+      "expr": "confused",
+      "slot": "left",
+      "motion": "nod",
+      "action": "nhấc thử rồi đặt xuống ngay",
+      "text": "Nặng muốn bằng trung liên. Phụ kiện thập niên 80 đắp lên nhìn hơi lệch thời, cơ mà bền thế này thì khỏi lo hỏng~"
+    },
+    {
+      "type": "narration",
+      "chapter": "w6",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 3 // ĐẠI BÁC Ổ XOAY KHÉP VÒNG THỜI GIAN",
+      "title": "CỤM 3: ĐẠI BÁC Ổ XOAY KHÉP VÒNG THỜI GIAN",
+      "text": "",
+      "clear_stage": true
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w7",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep25_hunting_revolver_and_ranger_sequ",
+      "index": 7,
+      "name": "Hunting Revolver and Ranger Sequoia",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "Fallout: New Vegas",
+      "image": "https://static.wikia.nocookie.net/fallout/images/4/43/HuntingRevolver.png/revision/latest",
+      "bullets": [
+        "Ổ xoay 5 viên hoạt động đơn nặng gần 2 kg, gốc từ Magnum Research BFR đầu thập niên 2000, bắn đạn súng trường .45-70 Government đầu đạn 300–405 grain.",
+        "Hunting Revolver có ống ngắm cho thợ săn Mojave, Ranger Sequoia là bản danh dự NCR trao cho Ranger phụng sự đủ 20 năm.",
+        "Nhân sự gắn liền: Không có chính chủ · Chung hãng Magnum Research với Desert Eagle (chưa có trên Elmo)"
+      ],
+      "full_lore": "Ổ xoay 5 viên hoạt động đơn nặng gần 2 kg, gốc từ Magnum Research BFR đầu thập niên 2000, bắn đạn súng trường .45-70 Government đầu đạn 300–405 grain. Hunting Revolver có ống ngắm cho thợ săn Mojave, Ranger Sequoia là bản danh dự NCR trao cho Ranger phụng sự đủ 20 năm.",
+      "tdoll_note": "Không có chính chủ · Chung hãng Magnum Research với Desert Eagle (chưa có trên Elmo)",
+      "clear_stage": true,
+      "loc_bg": "assets/bg/vn/loc_freeside.webp",
+      "loc_label": "Sa Mạc Mojave · Fallout: New Vegas",
+      "bgm_cmd": "switch:your_story"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "nagant",
+      "expr": "shock",
+      "slot": "right",
+      "motion": "nod",
+      "action": "đặt viên .45-70 cạnh ổ đạn, há hốc",
+      "text": "Nhét đạn săn bò rừng vào súng ngắn? Hãng đẻ ra Desert Eagle đúng là điên thật, bắn một phát bay luôn mũ ta!",
+      "sfx": "sweat_drop"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "nagant",
+      "expr": "serious",
+      "slot": "right",
+      "motion": "nod",
+      "action": "ước lượng Hunting Revolver, gật gù thán phục",
+      "text": "Deathclaw lao tới mà rút con này bắn trúng đầu là lật ngược thế cờ ngay."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "springfield",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "nâng Ranger Sequoia, lướt tay qua chữ khắc",
+      "text": "For Honorable Service', 'Against All Tyrants' — Phụng sự trong danh dự, chống lại mọi bạo chúa. Câu khắc đẹp thật đấy."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "springfield",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "quay sang Chỉ huy, giọng trang trọng",
+      "text": "Hai mươi năm mới đổi được một khẩu. Đây là huân chương đấy ạ, mình cất ở chỗ trang trọng nhất nhé."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "nagant",
+      "expr": "serious",
+      "slot": "right",
+      "motion": "nod",
+      "action": "nạp 5 viên đạn tập, chừa một buồng, tra bao",
+      "text": "Nhóc Colphne, tuổi tác đo bằng tốc độ tay! Đứng vào vạch, tiền bối cho nhóc biết thế nào là rút súng!",
+      "bg": "armory_main",
+      "sfx": "revolver_spin",
+      "bgm_cmd": "switch:kalina_shop",
+      "bg_zoom": 1.0,
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "colphne",
+      "expr": "smug",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "nhận kèo ngay, nháy mắt tinh nghịch",
+      "text": "Tiền bối máu thì em chiều tới bến~ Đừng rút hăng quá mà rớt mũ xuống đất nha!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "lee_enfield",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "đặt Sterling lên giá, nghiêng đầu ngây thơ",
+      "text": "Thưa Chỉ huy, khẩu súng chuẩn xác thế này, sao lên phim thì đám lính giáp trắng cầm nó toàn bắn trượt ạ?",
+      "sfx": "awkward_cricket",
+      "fx": "deadpan",
+      "bgm_cmd": "cut"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "mayling",
+      "expr": "scared",
+      "slot": "left",
+      "motion": "recoil",
+      "action": "ôm đầu giữa tiếng kéo búa lách cách",
+      "text": "Câu đó khó hơn cả kiểm kê 423 năm! Chỉ huy trả lời đi, em xin đầu hàng!",
+      "sfx": "sweat_drop",
+      "bgm_cmd": "resume"
+    }
+  ],
+  "summary_table": {
+    "title": "BẢNG TỔNG HỢP KIỂM KÊ KHÍ TÀI (ELMO GUN FACT — TẬP 25)",
+    "columns": [
+      "STT",
+      "Khí tài",
+      "Nguồn / Mod",
+      "Chủng loại / Tính năng",
+      "Nhân sự liên quan",
+      "Trên Elmo?"
+    ],
+    "rows": [
+      {
+        "stt": "1",
+        "weapon": "Remington New Army Revolver and Carbine",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/4/45/New_model_Army_IMG_3544.jpg",
+        "mod": "Elmo Armory · Mỹ 1858",
+        "feature": "Ổ xoay thuốc đen .44 và bản carbine",
+        "personnel": "Nagant, Colphne, Springfield",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 6
+      },
+      {
+        "stt": "2",
+        "weapon": "Alex's .357 Cattleman Revolver",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/7/74/%22Peacemaker%22_Colt_Single-Action_Army_Revolver%2C_serial_no._4519_MET_59.143.4_169744_jan2015.jpg",
+        "mod": "Elmo Armory · Mỹ, dòng 1873",
+        "feature": "Ổ xoay hoạt động đơn .357 Magnum / .38 Special",
+        "personnel": "Springfield, Nagant",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 11
+      },
+      {
+        "stt": "3",
+        "weapon": "Vanguard MP40",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/MP_40_AYF_2.JPG",
+        "mod": "Elmo Armory · Đức 1940",
+        "feature": "Tiểu liên 9×19mm, báng gập, băng 32 viên",
+        "personnel": "Lee-Enfield, Colphne, Welrod",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 16
+      },
+      {
+        "stt": "4",
+        "weapon": "Sterling SMG",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Submachine_Gun%2C_9mm%2C_L2A3%2C_Sterling%2C_British%2C_S-N_UF57A5347_%28NHHC_2002-11-2%29.jpg",
+        "mod": "Elmo Armory · Anh 1953",
+        "feature": "Tiểu liên 9×19mm, băng con lăn 34 viên",
+        "personnel": "Welrod, Lee-Enfield",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 20
+      },
+      {
+        "stt": "5",
+        "weapon": "RPD Machine Gun",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/LMG-RPD-44_noBG.png",
+        "mod": "Elmo Armory · Liên Xô 1944",
+        "feature": "Trung liên 7.62×39mm, dây đạn 100 viên",
+        "personnel": "Peritya, Mosin-Nagant",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 25
+      },
+      {
+        "stt": "6",
+        "weapon": "BOCW AK-47",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/6/65/AK-47_type_II_noBG.png",
+        "mod": "Elmo Armory · Liên Xô 1947",
+        "feature": "Súng trường 7.62×39mm, thân phay",
+        "personnel": "Mosin-Nagant, Peritya",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 29
+      },
+      {
+        "stt": "7",
+        "weapon": "Hunting Revolver and Ranger Sequoia",
+        "image": "https://static.wikia.nocookie.net/fallout/images/4/43/HuntingRevolver.png/revision/latest",
+        "mod": "Elmo Armory · Mỹ / NCR",
+        "feature": "Ổ xoay .45-70 Government, 5 viên",
+        "personnel": "Nagant, Mosin-Nagant, Springfield",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 34
+      }
+    ]
+  }
+}

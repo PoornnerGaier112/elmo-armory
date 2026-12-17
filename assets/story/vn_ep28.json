@@ -1,0 +1,1283 @@
+{
+  "id": "vn_ep28",
+  "episode": "28",
+  "series": "Elmo Gun Fact",
+  "short_tag": "TẬP 28 // ĐẠN 12.7, ĐĨA 177 VIÊN VÀ HÒM SÓC",
+  "title": "Mùa 3 — Tập 28: Đạn 12.7, Đĩa 177 Viên Và Hòm Sóc Bỉ Ngoài Hành Lang",
+  "subtitle": "",
+  "prev_ep": {
+    "key": "ep27",
+    "label": "Tập 27"
+  },
+  "next_ep": {
+    "key": "ep29",
+    "label": "Tập 29"
+  },
+  "backgrounds": {
+    "armory_main": {
+      "label": "Khoang Khí Tài Tàu Elmo",
+      "path": "assets/bg/vn/armory_main.webp",
+      "position": "50% 48%"
+    },
+    "armory_workbench": {
+      "label": "Bàn Cơ Khí — Xưởng Kiểm Kê",
+      "path": "assets/bg/vn/armory_workbench.webp",
+      "position": "50% 52%"
+    },
+    "armory_ordnance": {
+      "label": "Khu Khí Tài Đặc Chủng",
+      "path": "assets/bg/vn/armory_ordnance.webp",
+      "position": "50% 50%"
+    },
+    "elmo_deck_outside": {
+      "label": "Mạn Tàu Elmo — Ngoại Cảnh Commonwealth",
+      "path": "assets/bg/vn/elmo_deck_outside.webp",
+      "position": "50% 45%"
+    },
+    "zucchero_cafe": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
+    "sanctuary_hills": {
+      "label": "Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/sanctuary_hills.webp",
+      "position": "50% 46%"
+    },
+    "vault111_outside": {
+      "label": "Sườn Đồi Vault 111 — Commonwealth",
+      "path": "assets/bg/vn/vault111_outside.webp",
+      "position": "50% 48%"
+    },
+    "firing_range": {
+      "label": "Bãi Bắn Ngoại Ô Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/firing_range.webp",
+      "position": "50% 45%"
+    },
+    "elmo_lab": {
+      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "path": "assets/bg/vn/elmo_lab.webp",
+      "position": "50% 50%"
+    }
+  },
+  "sfx": {
+    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
+    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
+    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
+    "book_slam": "assets/sfx/vn/book_slam.mp3",
+    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
+    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3",
+    "door_kick": "assets/sfx/vn/door_kick.mp3",
+    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
+    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
+    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
+    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
+    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
+    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
+    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
+    "record_cut": "assets/sfx/vn/record_cut.mp3",
+    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
+    "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
+    "table_slap": "assets/sfx/vn/table_slap.mp3",
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
+    "safety_click": "assets/sfx/vn/safety_click.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
+  },
+  "bgm": {
+    "refitting": {
+      "id": "refitting",
+      "mood": "tech_mystery",
+      "title": "[Công Nghệ] Refitting Room — Elmo Armory",
+      "src": "assets/bgm/refitting_room.mp3"
+    },
+    "gfl2_lounge": {
+      "id": "gfl2_lounge",
+      "mood": "tension_climax",
+      "title": "[Cao Trào] GFL2 — Elmo Lounge / Tactical",
+      "src": "assets/bgm/story/story_gfl2_lounge.mp3"
+    },
+    "vn_tension": {
+      "id": "vn_tension",
+      "mood": "tension_climax",
+      "title": "[Cao Trào] Enemies at Hand — Tactical Tension",
+      "src": "assets/bgm/vn/elmo_tension_beat.mp3"
+    },
+    "your_story": {
+      "id": "your_story",
+      "mood": "calm_emotional",
+      "title": "[Êm/Kết] Your Story — Rest Room",
+      "src": "assets/bgm/calm/your_story.mp3"
+    },
+    "vn_banter": {
+      "id": "vn_banter",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Lightleap Pickup — Elmo Lounge",
+      "src": "assets/bgm/vn/elmo_banter_light.mp3"
+    }
+  },
+  "characters": {
+    "asteria": {
+      "id": "asteria",
+      "name": "Asteria (ST AR-15)",
+      "short": "Asteria",
+      "faction": "AR Team",
+      "faction_tag": "AR TEAM",
+      "color": "#4ea8de",
+      "scale": 1.19,
+      "offsetY": 10,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/asteria_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/asteria/EMO_Asteria_Idle_01.webp",
+        "neutral": "assets/vn_sprites/asteria/EMO_Asteria_Idle_01.webp",
+        "sad": "assets/vn_sprites/asteria/EMO_Asteria_Sad_01.webp",
+        "pain": "assets/vn_sprites/asteria/EMO_Asteria_Pain_01.webp",
+        "angry": "assets/vn_sprites/asteria/EMO_Asteria_Angry_01.webp",
+        "happy": "assets/vn_sprites/asteria/EMO_Asteria_Happy_01.webp",
+        "smile": "assets/vn_sprites/asteria/EMO_Asteria_Smile_01.webp",
+        "think": "assets/vn_sprites/asteria/EMO_Asteria_Think_01.webp",
+        "serious": "assets/vn_sprites/asteria/EMO_Asteria_Think_01.webp",
+        "worry": "assets/vn_sprites/asteria/EMO_Asteria_Worry_01.webp",
+        "vigilan": "assets/vn_sprites/asteria/EMO_Asteria_Vigilan_01.webp",
+        "surprised": "assets/vn_sprites/asteria/EMO_Asteria_Surprised_01.webp",
+        "shock": "assets/vn_sprites/asteria/EMO_Asteria_Surprised_01.webp",
+        "embarrassed": "assets/vn_sprites/asteria/EMO_Asteria_Embarrassed_01.webp",
+        "shy": "assets/vn_sprites/asteria/EMO_Asteria_Embarrassed_01.webp",
+        "vigilant": "assets/vn_sprites/asteria/EMO_Asteria_Vigilan_01.webp"
+      }
+    },
+    "centaureissi": {
+      "id": "centaureissi",
+      "name": "Centaureissi (G36)",
+      "short": "Centaureissi",
+      "faction": "Zucchero Café",
+      "faction_tag": "ZUCCHERO CAFÉ",
+      "color": "#eab308",
+      "scale": 1.23,
+      "offsetY": 6,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/centaureissi_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/centaureissi/EMO_Centaureissi_Idle_01.webp",
+        "neutral": "assets/vn_sprites/centaureissi/EMO_Centaureissi_Idle_01.webp",
+        "happy": "assets/vn_sprites/centaureissi/EMO_Centaureissi_Happy_01.webp",
+        "solemn": "assets/vn_sprites/centaureissi/EMO_Centaureissi_Solemn_01.webp",
+        "serious": "assets/vn_sprites/centaureissi/EMO_Centaureissi_Solemn_01.webp",
+        "worried": "assets/vn_sprites/centaureissi/EMO_Centaureissi_Worried_01.webp",
+        "confused": "assets/vn_sprites/centaureissi/EMO_Centaureissi_Confused_01.webp",
+        "surprised": "assets/vn_sprites/centaureissi/EMO_Centaureissi_Surprised_01.webp",
+        "shock": "assets/vn_sprites/centaureissi/EMO_Centaureissi_Surprised_01.webp",
+        "embarrassed": "assets/vn_sprites/centaureissi/EMO_Centaureissi_Embarrassed_01.webp",
+        "shy": "assets/vn_sprites/centaureissi/EMO_Centaureissi_Embarrassed_01.webp",
+        "sad": "assets/vn_sprites/centaureissi/EMO_Centaureissi_Worried_01.webp"
+      }
+    },
+    "cheeta": {
+      "id": "cheeta",
+      "name": "Cheeta (MP7)",
+      "short": "Cheeta",
+      "faction": "Frostfall Squad",
+      "faction_tag": "FROSTFALL SQUAD",
+      "color": "#2fa87c",
+      "scale": 0.92,
+      "offsetY": 18,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/cheeta_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/cheeta/EMO_Cheeta_Idle_01.webp",
+        "neutral": "assets/vn_sprites/cheeta/EMO_Cheeta_Idle_01.webp",
+        "sad": "assets/vn_sprites/cheeta/EMO_Cheeta_Sad_01.webp",
+        "shy": "assets/vn_sprites/cheeta/EMO_Cheeta_Shy_01.webp",
+        "angry": "assets/vn_sprites/cheeta/EMO_Cheeta_Angry_01.webp",
+        "bored": "assets/vn_sprites/cheeta/EMO_Cheeta_Bored_01.webp",
+        "happy": "assets/vn_sprites/cheeta/EMO_Cheeta_Happy_01.webp",
+        "proud": "assets/vn_sprites/cheeta/EMO_Cheeta_Proud_01.webp",
+        "smug": "assets/vn_sprites/cheeta/EMO_Cheeta_Proud_01.webp",
+        "think": "assets/vn_sprites/cheeta/EMO_Cheeta_Think_01.webp",
+        "serious": "assets/vn_sprites/cheeta/EMO_Cheeta_Think_01.webp",
+        "surprised": "assets/vn_sprites/cheeta/EMO_Cheeta_Surprised_01.webp",
+        "shock": "assets/vn_sprites/cheeta/EMO_Cheeta_Surprised_01.webp"
+      }
+    },
+    "colphne": {
+      "id": "colphne",
+      "name": "Colphne",
+      "short": "Colphne",
+      "faction": "Elmo Core",
+      "faction_tag": "ELMO MEDICAL",
+      "color": "#f07c24",
+      "scale": 0.9,
+      "offsetY": 36,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/colphne_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/colphne/EMO_Colphne_N_Idle_01.webp",
+        "neutral": "assets/vn_sprites/colphne/EMO_Colphne_N_Idle_01.webp",
+        "cry": "assets/vn_sprites/colphne/EMO_Colphne_N_Cry_01.webp",
+        "sad": "assets/vn_sprites/colphne/EMO_Colphne_N_Cry_01.webp",
+        "pain": "assets/vn_sprites/colphne/EMO_Colphne_N_Pain_01.webp",
+        "rage": "assets/vn_sprites/colphne/EMO_Colphne_N_Rage_01.webp",
+        "angry": "assets/vn_sprites/colphne/EMO_Colphne_N_Rage_01.webp",
+        "tear": "assets/vn_sprites/colphne/EMO_Colphne_N_Tear_01.webp",
+        "smile": "assets/vn_sprites/colphne/EMO_Colphne_N_Smile_01.webp",
+        "happy": "assets/vn_sprites/colphne/EMO_Colphne_N_Smile_01.webp",
+        "think": "assets/vn_sprites/colphne/EMO_Colphne_N_Think_01.webp",
+        "serious": "assets/vn_sprites/colphne/EMO_Colphne_N_Think_01.webp",
+        "upset": "assets/vn_sprites/colphne/EMO_Colphne_N_Upset_01.webp",
+        "pain02": "assets/vn_sprites/colphne/EMO_Colphne_N_Pain02_01.webp",
+        "silent": "assets/vn_sprites/colphne/EMO_Colphne_N_Silent_01.webp",
+        "tender": "assets/vn_sprites/colphne/EMO_Colphne_N_Tender_01.webp",
+        "uneasy": "assets/vn_sprites/colphne/EMO_Colphne_N_Uneasy_01.webp",
+        "dislike": "assets/vn_sprites/colphne/EMO_Colphne_N_Dislike_01.webp",
+        "excited": "assets/vn_sprites/colphne/EMO_Colphne_N_Excited_01.webp",
+        "complain": "assets/vn_sprites/colphne/EMO_Colphne_N_Complain_01.webp",
+        "pleasant": "assets/vn_sprites/colphne/EMO_Colphne_N_Pleasant_01.webp",
+        "ridicule": "assets/vn_sprites/colphne/EMO_Colphne_N_Ridicule_01.webp",
+        "smug": "assets/vn_sprites/colphne/EMO_Colphne_N_Ridicule_01.webp",
+        "surprised": "assets/vn_sprites/colphne/EMO_Colphne_N_Surprised_01.webp",
+        "shock": "assets/vn_sprites/colphne/EMO_Colphne_N_Surprised_01.webp",
+        "tentative": "assets/vn_sprites/colphne/EMO_Colphne_N_Tentative_01.webp",
+        "pain_02": "assets/vn_sprites/colphne/EMO_Colphne_N_Pain02_01.webp"
+      }
+    },
+    "koleda": {
+      "id": "koleda",
+      "name": "Koleda (AK-12)",
+      "short": "Koleda",
+      "faction": "DEFY",
+      "faction_tag": "TASK FORCE DEFY",
+      "color": "#d9534f",
+      "scale": 0.99,
+      "offsetY": 4,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/koleda_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/koleda/EMO_Koleda_Idle_01.webp",
+        "neutral": "assets/vn_sprites/koleda/EMO_Koleda_Idle_01.webp",
+        "cry": "assets/vn_sprites/koleda/EMO_Koleda_Cry_01.webp",
+        "sad": "assets/vn_sprites/koleda/EMO_Koleda_Cry_01.webp",
+        "shy": "assets/vn_sprites/koleda/EMO_Koleda_Shy_01.webp",
+        "angry": "assets/vn_sprites/koleda/EMO_Koleda_Angry_01.webp",
+        "happy": "assets/vn_sprites/koleda/EMO_Koleda_Happy_01.webp",
+        "panic": "assets/vn_sprites/koleda/EMO_Koleda_Panic_01.webp",
+        "shock": "assets/vn_sprites/koleda/EMO_Koleda_Panic_01.webp",
+        "proud": "assets/vn_sprites/koleda/EMO_Koleda_Proud_01.webp",
+        "smug": "assets/vn_sprites/koleda/EMO_Koleda_Proud_01.webp",
+        "smile": "assets/vn_sprites/koleda/EMO_Koleda_Smile_01.webp",
+        "think": "assets/vn_sprites/koleda/EMO_Koleda_Think_01.webp",
+        "serious": "assets/vn_sprites/koleda/EMO_Koleda_Think_01.webp",
+        "worry": "assets/vn_sprites/koleda/EMO_Koleda_Worry_01.webp",
+        "injury": "assets/vn_sprites/koleda/EMO_Koleda_Injury_01.webp",
+        "laughing": "assets/vn_sprites/koleda/EMO_Koleda_laughing_01.webp",
+        "surprised": "assets/vn_sprites/koleda/EMO_Koleda_Surprised_01.webp",
+        "embarrassed": "assets/vn_sprites/koleda/EMO_Koleda_Embarrassed_01.webp",
+        "panic_02": "assets/vn_sprites/koleda/EMO_Koleda_Panic_02.webp",
+        "worry_02": "assets/vn_sprites/koleda/EMO_Koleda_Worry_02.webp"
+      }
+    },
+    "mayling": {
+      "id": "mayling",
+      "name": "Mayling Shen",
+      "short": "Mayling",
+      "faction": "Elmo Core",
+      "faction_tag": "ELMO ENGINEERING",
+      "color": "#f07c24",
+      "scale": 0.91,
+      "offsetY": 26,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/mayling_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Idle_01.webp",
+        "neutral": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Idle_01.webp",
+        "cry": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Cry_01.webp",
+        "sad": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Cry_01.webp",
+        "shy": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Shy_01.webp",
+        "angry": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Angry_01.webp",
+        "drunk": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Drunk_01.webp",
+        "smile": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Smile_01.webp",
+        "happy": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Smile_01.webp",
+        "scared": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Scared_01.webp",
+        "shock": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Scared_01.webp",
+        "serious": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Serious_01.webp",
+        "vigilant": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Vigilant_01.webp",
+        "exhausted": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Exhausted_01.webp",
+        "surprised": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Surprised_01.webp",
+        "tentative": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Tentative_01.webp"
+      }
+    },
+    "nagant": {
+      "id": "nagant",
+      "name": "Nagant (M1895)",
+      "short": "Nagant",
+      "faction": "Satellite City Police",
+      "faction_tag": "SATELLITE POLICE",
+      "color": "#f59e0b",
+      "scale": 0.97,
+      "offsetY": 20,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/nagant_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/nagant/EMO_Nagant_Idle_01.webp",
+        "neutral": "assets/vn_sprites/nagant/EMO_Nagant_Idle_01.webp",
+        "shy": "assets/vn_sprites/nagant/EMO_Nagant_Shy_01.webp",
+        "angry": "assets/vn_sprites/nagant/EMO_Nagant_Angry_01.webp",
+        "smile": "assets/vn_sprites/nagant/EMO_Nagant_Smile_01.webp",
+        "happy": "assets/vn_sprites/nagant/EMO_Nagant_Smile_01.webp",
+        "excited": "assets/vn_sprites/nagant/EMO_Nagant_Excited_01.webp",
+        "nervous": "assets/vn_sprites/nagant/EMO_Nagant_Nervous_01.webp",
+        "serious": "assets/vn_sprites/nagant/EMO_Nagant_Serious_01.webp",
+        "helpless": "assets/vn_sprites/nagant/EMO_Nagant_Helpless_01.webp",
+        "surprised": "assets/vn_sprites/nagant/EMO_Nagant_Surprised_01.webp",
+        "shock": "assets/vn_sprites/nagant/EMO_Nagant_Surprised_01.webp"
+      }
+    },
+    "ntw_20": {
+      "id": "ntw_20",
+      "name": "NTW-20",
+      "short": "NTW-20",
+      "group": "gfl1_guest",
+      "doll_id": "gfl1_ntw_20",
+      "faction": "Griffin Legacy",
+      "faction_tag": "GRIFFIN LEGACY",
+      "color": "#d97706",
+      "episodes": [
+        "EP37",
+        "EP38",
+        "EP39",
+        "EP40",
+        "EP41",
+        "EP42",
+        "EP43",
+        "EP44"
+      ],
+      "source": "gfl1_iop_wiki",
+      "model_id": "gfl1_ntw_20",
+      "paste_y": 130,
+      "crop_lock": {
+        "crop_x0": 175,
+        "crop_y0": 31,
+        "crop_x1": 908,
+        "crop_y1": 544,
+        "scale": 1.3444318325135578,
+        "out_w": 1009,
+        "paste_x": 12,
+        "paste_y": 130,
+        "face_y_pct": 35.0,
+        "face_h_px": 156.7,
+        "shoulder_w_px": 743.6,
+        "recommended_scale": 0.88,
+        "recommended_offset_y": 17
+      },
+      "scale": 1.11,
+      "offsetY": 4,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/ntw_20_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/ntw_20/Whole.webp",
+        "neutral": "assets/vn_sprites/ntw_20/Whole.webp",
+        "serious": "assets/vn_sprites/ntw_20/Whole.webp",
+        "happy": "assets/vn_sprites/ntw_20/Whole.webp",
+        "angry": "assets/vn_sprites/ntw_20/Whole.webp",
+        "smug": "assets/vn_sprites/ntw_20/Whole.webp",
+        "shock": "assets/vn_sprites/ntw_20/Whole.webp",
+        "sad": "assets/vn_sprites/ntw_20/Whole.webp",
+        "shy": "assets/vn_sprites/ntw_20/Whole.webp"
+      },
+      "sprite_files": {
+        "Whole.webp": {
+          "file": "assets/vn_sprites/ntw_20/Whole.webp",
+          "nuance": "whole",
+          "raw_expression": "NTW-20_Whole",
+          "suggested_tag": "neutral",
+          "source": "gfl1_iop_wiki",
+          "model_id": "gfl1_ntw_20",
+          "width": 1009,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 117.7
+        }
+      }
+    },
+    "vepley": {
+      "id": "vepley",
+      "name": "Vepley",
+      "short": "Vepley",
+      "faction": "Elmo Core",
+      "faction_tag": "ELMO CORE",
+      "color": "#f07c24",
+      "scale": 1.08,
+      "offsetY": 18,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/vepley_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/vepley/EMO_Vepley_Idle_01.webp",
+        "neutral": "assets/vn_sprites/vepley/EMO_Vepley_Idle_01.webp",
+        "proud": "assets/vn_sprites/vepley/EMO_Vepley_Proud_01.webp",
+        "smug": "assets/vn_sprites/vepley/EMO_Vepley_Proud_01.webp",
+        "smile": "assets/vn_sprites/vepley/EMO_Vepley_Smile_01.webp",
+        "happy": "assets/vn_sprites/vepley/EMO_Vepley_Smile_01.webp",
+        "think": "assets/vn_sprites/vepley/EMO_Vepley_Think_01.webp",
+        "serious": "assets/vn_sprites/vepley/EMO_Vepley_Think_01.webp",
+        "excited": "assets/vn_sprites/vepley/EMO_Vepley_Excited_01.webp",
+        "confused": "assets/vn_sprites/vepley/EMO_Vepley_Confused_01.webp",
+        "diffident": "assets/vn_sprites/vepley/EMO_Vepley_Diffident_01.webp",
+        "starryeye": "assets/vn_sprites/vepley/EMO_Vepley_Starryeye_01.webp",
+        "surprised": "assets/vn_sprites/vepley/EMO_Vepley_Surprised_01.webp",
+        "shock": "assets/vn_sprites/vepley/EMO_Vepley_Surprised_01.webp",
+        "depression": "assets/vn_sprites/vepley/EMO_Vepley_Depression_01.webp",
+        "sad": "assets/vn_sprites/vepley/EMO_Vepley_Depression_01.webp",
+        "dissatisfied": "assets/vn_sprites/vepley/EMO_Vepley_Dissatisfied_01.webp",
+        "shy": "assets/vn_sprites/vepley/EMO_Vepley_Diffident_01.webp"
+      }
+    },
+    "voymastina": {
+      "id": "voymastina",
+      "name": "Voymastina (AK-15)",
+      "short": "Voymastina",
+      "faction": "DEFY",
+      "faction_tag": "TASK FORCE DEFY",
+      "color": "#d9534f",
+      "scale": 1.03,
+      "offsetY": 0,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/voymastina_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/voymastina/EMO_Voymastina_Idle_01.webp",
+        "neutral": "assets/vn_sprites/voymastina/EMO_Voymastina_Idle_01.webp",
+        "eager": "assets/vn_sprites/voymastina/EMO_Voymastina_Eager_01.webp",
+        "think": "assets/vn_sprites/voymastina/EMO_Voymastina_Think_01.webp",
+        "serious": "assets/vn_sprites/voymastina/EMO_Voymastina_Think_01.webp",
+        "astonish": "assets/vn_sprites/voymastina/EMO_Voymastina_Astonish_01.webp",
+        "shock": "assets/vn_sprites/voymastina/EMO_Voymastina_Astonish_01.webp",
+        "disagree": "assets/vn_sprites/voymastina/EMO_Voymastina_Disagree_01.webp",
+        "supperss": "assets/vn_sprites/voymastina/EMO_Voymastina_Supperss_01.webp",
+        "satisfied": "assets/vn_sprites/voymastina/EMO_Voymastina_Satisfied_01.webp",
+        "surprised": "assets/vn_sprites/voymastina/EMO_Voymastina_Surprised_01.webp",
+        "happy": "assets/vn_sprites/voymastina/EMO_Voymastina_Satisfied_01.webp",
+        "suppress": "assets/vn_sprites/voymastina/EMO_Voymastina_Supperss_01.webp"
+      }
+    }
+  },
+  "chapters": [
+    {
+      "id": "intro",
+      "label": "Mở màn — Tập 28",
+      "step_index": 0
+    },
+    {
+      "id": "w1",
+      "label": "01 · ASh",
+      "step_index": 6
+    },
+    {
+      "id": "w2",
+      "label": "02 · Izhmash SV",
+      "step_index": 11
+    },
+    {
+      "id": "w3",
+      "label": "03 · Makarov PM",
+      "step_index": 16
+    },
+    {
+      "id": "w4",
+      "label": "04 · Makarov PMM",
+      "step_index": 17
+    },
+    {
+      "id": "w5",
+      "label": "05 · PB (6P9)",
+      "step_index": 18
+    },
+    {
+      "id": "w6",
+      "label": "06 · PL",
+      "step_index": 23
+    },
+    {
+      "id": "w7",
+      "label": "07 · Tankgewehr M1918",
+      "step_index": 28
+    },
+    {
+      "id": "w8",
+      "label": "08 · American 180",
+      "step_index": 32
+    },
+    {
+      "id": "w9",
+      "label": "09 · Mk 12 SPR",
+      "step_index": 36
+    },
+    {
+      "id": "w10",
+      "label": "10 · SIG SG 550",
+      "step_index": 37
+    },
+    {
+      "id": "outro",
+      "label": "Kết màn & Bảng Tổng Hợp 28",
+      "step_index": 42
+    }
+  ],
+  "steps": [
+    {
+      "type": "narration",
+      "chapter": "intro",
+      "bg": "armory_main",
+      "bg_zoom": 1.0,
+      "bgm_cmd": "switch:refitting",
+      "tag": "ELMO GUN FACT · TẬP 28",
+      "title": "Mùa 3 — Tập 28: Đạn 12.7, Đĩa 177 Viên Và Hòm Sóc Bỉ Ngoài Hành Lang",
+      "text": "",
+      "clear_stage": true,
+      "sfx": "door_kick"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "mayling",
+      "expr": "scared",
+      "slot": "left",
+      "motion": "nod",
+      "action": "đá hòm P90 ra hành lang, đóng sập cửa",
+      "text": "Phù, thoát nạn! Để chị tóc hồng nào đó thấy con sóc Bỉ là khỏi kiểm kê luôn.",
+      "sfx": "sweat_drop"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "koleda",
+      "expr": "smug",
+      "slot": "right",
+      "motion": "nod",
+      "action": "tựa bàn, híp mắt cười",
+      "text": "Giấu kỹ ghê ha. Thôi mở hàng Nga trước đi, tôi ngửi thấy có món khiến 15 ngồi không yên rồi~"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "voymastina",
+      "expr": "serious",
+      "slot": "left",
+      "motion": "nod",
+      "action": "khoanh tay, đeo Grach với RSh-12 hai bên",
+      "text": "Mở hòm. Đang chờ."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "chiếu danh sách, giơ ngón tay đếm",
+      "text": "Mười thẻ súng — tính gọn tám dòng vì ba anh em nhà Makarov chung một hòm ạ! Chính chủ đang trên tàu vẫn là số không tròn trĩnh!"
+    },
+    {
+      "type": "narration",
+      "chapter": "intro",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 1 // HỎA LỰC ĐẶC NHIỆM NGA VÀ XẠ THỦ OL",
+      "title": "CỤM 1: HỎA LỰC ĐẶC NHIỆM NGA VÀ XẠ THỦ OLYMPIC",
+      "text": "",
+      "clear_stage": true
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w1",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep28_ash_12_7_battle_rifle",
+      "index": 1,
+      "name": "ASh-12.7 Battle Rifle",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/b2/ASh-12_Bullpup_assault_rifle.png",
+      "bullets": [
+        "Súng trường bullpup cận chiến do TsKIB SOO (Tula) làm cho FSB khoảng năm 2010, giật nòng ngắn khóa nòng xoay, thân trên nhôm phay, lắp được ống giảm thanh lớn.",
+        "Dùng đạn 12.7×55mm STs-130 chung với RSh-12, băng 10 hoặc 20 viên, có loại xuyên giáp 76 gram và đạn hai đầu.",
+        "Nhân sự gắn liền: ASh-12.7 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo"
+      ],
+      "full_lore": "Súng trường bullpup cận chiến do TsKIB SOO (Tula) làm cho FSB khoảng năm 2010, giật nòng ngắn khóa nòng xoay, thân trên nhôm phay, lắp được ống giảm thanh lớn. Dùng đạn 12.7×55mm STs-130 chung với RSh-12, băng 10 hoặc 20 viên, có loại xuyên giáp 76 gram và đạn hai đầu.",
+      "tdoll_note": "ASh-12.7 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/5/5a/ASh-12.7_S.png",
+      "tdoll_name": "ASh-12.7",
+      "tdoll_ver": "GFL1"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w1",
+      "speaker": "koleda",
+      "expr": "smug",
+      "slot": "left",
+      "motion": "nod",
+      "action": "chỉ sang bao súng bên hông Voymastina",
+      "text": "Vừa ôm RSh-12 về, giờ chị em ruột của nó rơi xuống luôn. Cô nàng ASh chắc đang tức anh ách vì súng đi trước người~"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w1",
+      "speaker": "voymastina",
+      "expr": "serious",
+      "slot": "right",
+      "motion": "nod",
+      "action": "vác súng lên vai, soi ống giảm thanh",
+      "text": "Cùng đạn RSh. Dừng mục tiêu tốt. Một cặp. Tôi giữ.",
+      "sfx": "gun_rack"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w1",
+      "speaker": "asteria",
+      "expr": "serious",
+      "slot": "left",
+      "motion": "nod",
+      "action": "gõ vào băng đạn, giọng điềm tĩnh",
+      "text": "Đạn nặng bay cận âm nên mất lực nhanh, đỡ xuyên qua nhiều tường. Hợp đánh trong phố, đừng đem bắn xa."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w1",
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "ghi vội, mắt sáng lên",
+      "text": "May mà khuôn đúc 12.7×55mm chuẩn hóa xong rồi, một mẻ nuôi được cả hai khẩu luôn!"
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w2",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.06,
+      "weapon_key": "ep28_izhmash_sv_98_sniper_rifle",
+      "index": 2,
+      "name": "Izhmash SV-98 Sniper Rifle",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/62/SV-98_Engineering_technologies_-_2010.jpg",
+      "bullets": [
+        "Súng bắn tỉa 7.62×54mmR của Vladimir Stronsky (1998) phát triển từ súng bắn bia Record-CISM, khóa nòng 3 vấu, băng 10 viên, có dải vải chống ảo ảnh nhiệt.",
+        "Báng gỗ ép đời đầu dễ trương nước chạm nòng, dẫn tới bản SV-98M khung nhôm.",
+        "Nhân sự gắn liền: SV-98 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo"
+      ],
+      "full_lore": "Súng bắn tỉa 7.62×54mmR của Vladimir Stronsky (1998) phát triển từ súng bắn bia Record-CISM, khóa nòng 3 vấu, băng 10 viên, có dải vải chống ảo ảnh nhiệt. Báng gỗ ép đời đầu dễ trương nước chạm nòng, dẫn tới bản SV-98M khung nhôm.",
+      "tdoll_note": "SV-98 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/8/80/SV-98_S.png",
+      "tdoll_name": "SV-98",
+      "tdoll_ver": "GFL1"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w2",
+      "speaker": "nagant",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "đón súng bằng hai tay, cười ấm áp",
+      "text": "Nhìn báng xanh là nhớ cô hậu bối chỉn chu ngay. Lại ăn chung đạn với Mosin của tôi nữa chứ."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w2",
+      "speaker": "nagant",
+      "expr": "serious",
+      "slot": "left",
+      "motion": "nod",
+      "action": "dặn Mayling, giọng nghiêm túc",
+      "text": "Nhớ cất ngăn chống ẩm nhé. Báng mà ngấm mưa phồng lên chạm nòng là hỏng hết độ chuẩn đấy."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w2",
+      "speaker": "ntw_20",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "soi khe nòng thả nổi, gật đầu",
+      "text": "Chỉ cần giữ khô ráo thì ở tầm tám trăm tới một nghìn mét, khẩu này rất đáng tin cậy đấy."
+    },
+    {
+      "type": "narration",
+      "chapter": "w2",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 2 // TIẾN HÓA SÚNG NGẮN NGA",
+      "title": "CỤM 2: TIẾN HÓA SÚNG NGẮN NGA",
+      "text": "",
+      "clear_stage": true
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w3",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.02,
+      "weapon_key": "ep28_makarov_pm",
+      "index": 3,
+      "name": "Makarov PM",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%D0%9F%D0%B8%D1%81%D1%82%D0%BE%D0%BB%D0%B5%D1%82_%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%B2%D0%B0.png",
+      "bullets": [
+        "Súng ngắn 9×18mm của Nikolay Makarov (1951) thay TT-33, lùi khóa tự do, nòng cố định học từ Walther PP/PPK, băng 8 viên.",
+        "Chỉ có 27 chi tiết, một lá lò xo kiêm luôn ba việc: búa, cò và chốt giữ băng.",
+        "Nhân sự gắn liền: Makarov (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo"
+      ],
+      "full_lore": "Súng ngắn 9×18mm của Nikolay Makarov (1951) thay TT-33, lùi khóa tự do, nòng cố định học từ Walther PP/PPK, băng 8 viên. Chỉ có 27 chi tiết, một lá lò xo kiêm luôn ba việc: búa, cò và chốt giữ băng.",
+      "tdoll_note": "Makarov (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/1/10/Makarov_S.png",
+      "tdoll_name": "Makarov",
+      "tdoll_ver": "GFL1",
+      "bgm_cmd": "switch:gfl2_lounge"
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w4",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep28_makarov_pmm",
+      "index": 4,
+      "name": "Makarov PMM",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%D0%9F%D0%B8%D1%81%D1%82%D0%BE%D0%BB%D0%B5%D1%82_%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%B2%D0%B0.png",
+      "bullets": [
+        "Bản hiện đại hóa năm 1994 với ốp đen phình rộng chứa băng hai hàng 12 viên.",
+        "Buồng đạn xẻ 3 rãnh xoắn nông để hãm khóa trượt, nhờ đó chịu được đạn tăng áp 9×18mm PMM dùng chung với PP-9 Klin.",
+        "Nhân sự gắn liền: Không có hồ sơ riêng · Cùng nhà Makarov (chưa có trên Elmo)"
+      ],
+      "full_lore": "Bản hiện đại hóa năm 1994 với ốp đen phình rộng chứa băng hai hàng 12 viên. Buồng đạn xẻ 3 rãnh xoắn nông để hãm khóa trượt, nhờ đó chịu được đạn tăng áp 9×18mm PMM dùng chung với PP-9 Klin.",
+      "tdoll_note": "Không có hồ sơ riêng · Cùng nhà Makarov (chưa có trên Elmo)",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/1/10/Makarov_S.png",
+      "tdoll_name": "Makarov",
+      "tdoll_ver": "GFL1"
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w5",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.06,
+      "weapon_key": "ep28_pb_6p9",
+      "index": 5,
+      "name": "PB (6P9)",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%D0%9F%D0%B8%D1%81%D1%82%D0%BE%D0%BB%D0%B5%D1%82_%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%B2%D0%B0.png",
+      "bullets": [
+        "Súng ngắn giảm thanh của A.A.",
+        "Deryagin (1967) cho KGB và Spetsnaz, dựa trên lõi Makarov, ống giảm thanh hai khúc với lưới đồng tiêu âm.",
+        "Lò xo hồi được đặt trong tay cầm và nối lên khóa trượt bằng đòn bẩy, khúc trước tháo rời cất bao.",
+        "Nhân sự gắn liền: Không có chính chủ riêng · Cùng nhà Makarov (chưa có trên Elmo)"
+      ],
+      "full_lore": "Súng ngắn giảm thanh của A.A. Deryagin (1967) cho KGB và Spetsnaz, dựa trên lõi Makarov, ống giảm thanh hai khúc với lưới đồng tiêu âm. Lò xo hồi được đặt trong tay cầm và nối lên khóa trượt bằng đòn bẩy, khúc trước tháo rời cất bao.",
+      "tdoll_note": "Không có chính chủ riêng · Cùng nhà Makarov (chưa có trên Elmo)",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/1/10/Makarov_S.png",
+      "tdoll_name": "Makarov",
+      "tdoll_ver": "GFL1"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "koleda",
+      "expr": "smug",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "nhấc khẩu PM ốp nâu lên, cười tinh quái",
+      "text": "Người quen kìa 15! Cái bàn tay hộ pháp của cậu kẹp em bé tám viên này nhăn nhó mấy tuần liền còn gì~"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "voymastina",
+      "expr": "serious",
+      "slot": "right",
+      "motion": "nod",
+      "action": "cầm PMM, nắm thử",
+      "text": "Tay cầm dày hơn. Đỡ lọt thỏm. Đạt."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "voymastina",
+      "expr": "serious",
+      "slot": "right",
+      "motion": "nod",
+      "action": "soi lưới đồng khẩu PB",
+      "text": "Giảm thanh tốt. Xâm nhập im lặng. Giao trinh sát."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "koleda",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "chống cằm, giọng kéo dài",
+      "text": "Cô sĩ quan Makarov mà thấy cậu chê súng bé thì bắt đứng nghe thuyết giáo nửa tiếng đấy nhé."
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w6",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.02,
+      "weapon_key": "ep28_pl_14_lebedev",
+      "index": 6,
+      "name": "PL-14 'Lebedev'",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "Súng lục",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/%D0%9F%D0%9B%D0%9A21.jpg",
+      "bullets": [
+        "Súng ngắn 9×19mm của Dmitry Lebedev (Kalashnikov), ra mắt tại Army-2015, phát triển tiếp thành PL-15 và MPL, chịu được đạn 7N21, băng 14–16 viên.",
+        "Trục nòng rất thấp, khóa trượt mỏng 21 mm, thao tác hai tay và có chốt báo đạn sau đuôi trượt.",
+        "Nhân sự gắn liền: Không có chính chủ · Kế nhiệm dòng Makarov PM và MP-443 Grach"
+      ],
+      "full_lore": "Súng ngắn 9×19mm của Dmitry Lebedev (Kalashnikov), ra mắt tại Army-2015, phát triển tiếp thành PL-15 và MPL, chịu được đạn 7N21, băng 14–16 viên. Trục nòng rất thấp, khóa trượt mỏng 21 mm, thao tác hai tay và có chốt báo đạn sau đuôi trượt.",
+      "tdoll_note": "Không có chính chủ · Kế nhiệm dòng Makarov PM và MP-443 Grach",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w6",
+      "speaker": "koleda",
+      "expr": "laughing",
+      "slot": "left",
+      "motion": "nod",
+      "action": "xếp PM, Grach, PL-14 thành hàng",
+      "text": "Từ cục thép hai mươi bảy chi tiết tới em mảnh mai chuẩn vận động viên, nhìn tiến hóa mà đã cả mắt!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w6",
+      "speaker": "voymastina",
+      "expr": "serious",
+      "slot": "right",
+      "motion": "nod",
+      "action": "ngắm qua thước ngắm thấp",
+      "text": "Ít hất nòng. Gọn hơn Grach. Súng phụ tiêu chuẩn. Được."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w6",
+      "speaker": "centaureissi",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "sờ chốt báo đạn, gật gù",
+      "text": "Trong bóng tối chỉ cần quẹt ngón cái là biết đã lên đạn. Chu đáo thật đấy ạ."
+    },
+    {
+      "type": "narration",
+      "chapter": "w6",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 3 // HAI THÁI CỰC ĐIÊN RỒ VÀ HAI MẪU KI",
+      "title": "CỤM 3: HAI THÁI CỰC ĐIÊN RỒ VÀ HAI MẪU KIỂM NHANH",
+      "text": "",
+      "clear_stage": true
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w7",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep28_tankgewehr_m1918",
+      "index": 7,
+      "name": "Tankgewehr M1918",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "Bắn tỉa & Bán tự động",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Mauser_Tank-Gewehr_M1918.jpg",
+      "bullets": [
+        "Súng trường chống tăng chuyên dụng đầu tiên, Mauser làm năm 1918 bằng cách phóng to Gewehr 98, nạp từng viên 13.2×92mm TuF, xuyên khoảng 20 mm thép ở 100 m.",
+        "Dài gần 1,7 m, nặng 18,5 kg, không loa bù giật, không đệm báng.",
+        "Nhân sự gắn liền: Không có chính chủ · Cụ tổ phân khúc của NTW-20 (đang trên Elmo); không phải M1918 BAR"
+      ],
+      "full_lore": "Súng trường chống tăng chuyên dụng đầu tiên, Mauser làm năm 1918 bằng cách phóng to Gewehr 98, nạp từng viên 13.2×92mm TuF, xuyên khoảng 20 mm thép ở 100 m. Dài gần 1,7 m, nặng 18,5 kg, không loa bù giật, không đệm báng.",
+      "tdoll_note": "Không có chính chủ · Cụ tổ phân khúc của NTW-20 (đang trên Elmo); không phải M1918 BAR",
+      "clear_stage": true,
+      "bgm_cmd": "switch:vn_banter"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "ntw_20",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "nhấc khẩu súng dài ngang tầm mắt",
+      "text": "Cụ tổ cùng ngành với tôi đây rồi. Không giảm giật thủy lực, không đệm cao su — chẳng hiểu mấy người lính năm ấy chịu đựng kiểu gì luôn.",
+      "sfx": "metal_clang_heavy"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "nagant",
+      "expr": "shock",
+      "slot": "left",
+      "motion": "nod",
+      "action": "sờ đế báng ốp sắt, rùng mình",
+      "text": "Người ta bảo M44 nòng ngắn giật đau vai. So với cụ này thì nó là máy mát-xa đấy, đồng chí Chỉ huy.",
+      "sfx": "sweat_drop"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "ntw_20",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "liếc Chỉ huy, giọng nghiêm",
+      "text": "Xạ thủ xưa bắn vài phát đã phải đổi vai rồi. Ngài đừng có dại mà đòi bắn thử đấy nhé."
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w8",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.06,
+      "weapon_key": "ep28_american_180",
+      "index": 8,
+      "name": "American 180",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "Tiểu liên / PDW",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/American-180.jpg",
+      "bullets": [
+        "Tiểu liên .22 LR do Richard Casull thiết kế cuối thập niên 1960, đĩa đạn nằm ngang 177 viên (có loại 220 và 275), khóa nòng mở, 1.200–1.500 phát/phút, gần như không giật.",
+        "Loạt đạn dồn một điểm có thể khoét thủng gạch và giáp mềm.",
+        "Nhân sự gắn liền: Không có chính chủ · Cùng lối xả .22 LR với Calico M100 / M950A (chưa có trên Elmo)"
+      ],
+      "full_lore": "Tiểu liên .22 LR do Richard Casull thiết kế cuối thập niên 1960, đĩa đạn nằm ngang 177 viên (có loại 220 và 275), khóa nòng mở, 1.200–1.500 phát/phút, gần như không giật. Loạt đạn dồn một điểm có thể khoét thủng gạch và giáp mềm.",
+      "tdoll_note": "Không có chính chủ · Cùng lối xả .22 LR với Calico M100 / M950A (chưa có trên Elmo)",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w8",
+      "speaker": "colphne",
+      "expr": "smug",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "ôm bụng cười, chỉ Chỉ huy",
+      "text": "Á há! Ông chú đang bắn ké bằng ống trăm viên, giờ được lên đĩa một trăm bảy mươi bảy viên luôn nè~"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w8",
+      "speaker": "vepley",
+      "expr": "starryeye",
+      "slot": "right",
+      "motion": "nod",
+      "action": "áp mặt vào đĩa đạn, mắt long lanh",
+      "text": "Y hệt đĩa nhạc DJ luôn! Có điều nhồi tay hết chỗ này chắc chuột rút mười đầu ngón tay mất."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w8",
+      "speaker": "mayling",
+      "expr": "shock",
+      "slot": "left",
+      "motion": "nod",
+      "action": "nhẩm tính, méo mặt",
+      "text": "Một phút phun cả nghìn mấy viên, khẩu này ăn đạn còn khỏe hơn em ăn vặt đó trời!",
+      "sfx": "sweat_drop"
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w9",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.02,
+      "weapon_key": "ep28_mk_12_spr",
+      "index": 9,
+      "name": "Mk 12 SPR",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3a/SPRCrane.jpg",
+      "bullets": [
+        "Súng trường chính xác 5.56mm nòng 18 inch của Mỹ với các cấu hình Mod 0 và Mod 1, đi kèm ống giảm thanh trùm nòng Ops Inc.",
+        "đặc trưng.",
+        "Bản thu hồi lần này được gia công rất sắc sảo.",
+        "Nhân sự gắn liền: Mk 12 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo"
+      ],
+      "full_lore": "Súng trường chính xác 5.56mm nòng 18 inch của Mỹ với các cấu hình Mod 0 và Mod 1, đi kèm ống giảm thanh trùm nòng Ops Inc. đặc trưng. Bản thu hồi lần này được gia công rất sắc sảo.",
+      "tdoll_note": "Mk 12 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/9/90/Mk_12_S.png",
+      "tdoll_name": "Mk 12",
+      "tdoll_ver": "GFL1"
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w10",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep28_sig_sg_550",
+      "index": 10,
+      "name": "SIG SG 550",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "Súng trường",
+      "image": "custom_images/weapon_160_sig_sg550.jpg",
+      "bullets": [
+        "Súng trường tiêu chuẩn Thụy Sĩ cỡ 5.56mm, mã quân đội Stgw 90, nòng dài 528 mm.",
+        "Lô này kèm trọn bộ phụ kiện cho biến thể bắn tỉa.",
+        "Nhân sự gắn liền: Hậu duệ SIG-556 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo"
+      ],
+      "full_lore": "Súng trường tiêu chuẩn Thụy Sĩ cỡ 5.56mm, mã quân đội Stgw 90, nòng dài 528 mm. Lô này kèm trọn bộ phụ kiện cho biến thể bắn tỉa.",
+      "tdoll_note": "Hậu duệ SIG-556 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w10",
+      "speaker": "asteria",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "kiểm ống giảm thanh Mk 12",
+      "text": "Gia công sắc nét, đủ cả hai cấu hình luôn. Khách quen khỏi cần mổ xẻ lại, cho lên giá được rồi."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w10",
+      "speaker": "centaureissi",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "lau nhẹ thân SG 550",
+      "text": "Chuẩn mực Thụy Sĩ, phụ kiện cũng đầy đủ. Tôi rất hài lòng ạ."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w10",
+      "speaker": "asteria",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "trao đổi ánh mắt, đặt súng lên giá",
+      "text": "Vậy cứ xếp hai khẩu cạnh nhau đi, tổ bắn tỉa thích cây nào cứ ký sổ mà lấy."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w10",
+      "speaker": "centaureissi",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "ghi thẻ tên ngay ngắn",
+      "text": "Để tôi dán nhãn luôn, kẻo lát nữa lại có người lấy nhầm."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "voymastina",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "lau bóng PM, cất vào hộp nhung",
+      "text": "Súng nhỏ. Ngày đầu ở đây. Giữ lại.",
+      "bg": "armory_main",
+      "bgm_cmd": "switch:your_story",
+      "bg_zoom": 1.0,
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "ntw_20",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "dán giấy đỏ lên báng Tankgewehr",
+      "text": "Ghi rõ đây nhé: chỉ dành cho khung cơ khí T-Doll thôi, Chỉ huy mà bắn thử là gãy xương quai xanh đấy.",
+      "sfx": "book_slam"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "colphne",
+      "expr": "smug",
+      "slot": "right",
+      "motion": "nod",
+      "action": "ấn đĩa đạn vào ngực Chỉ huy",
+      "text": "Quà cho ông chú đi quẹt phụ hỏa lực nha~ Nhớ tự ngồi nhồi đạn đấy, Zako~"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "cheeta",
+      "expr": "angry",
+      "slot": "left",
+      "motion": "jump",
+      "action": "gào ngoài hành lang, cửa thép rung bần bật",
+      "text": "Này Người Chăm Sóc! Ai đẩy hòm con sóc Bỉ ra trước cửa phòng tôi hả?! Mayling ra đây ngay!!",
+      "sfx": "door_kick",
+      "screen_shake": true,
+      "bgm_cmd": "cut"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "mayling",
+      "expr": "shock",
+      "slot": "right",
+      "motion": "nod",
+      "action": "đang trốn sau màn hình, chợt sững lại",
+      "text": "Khoan đã, tín hiệu hôm nọ quay lại rồi! Mạnh hơn hẳn, đã vào sát vành đai ngoài của tàu Elmo!",
+      "sfx": "shock_boom",
+      "bgm_cmd": "switch:vn_tension"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "voymastina",
+      "expr": "serious",
+      "slot": "left",
+      "motion": "nod",
+      "action": "đóng ngăn kéo, vác ASh-12.7 lên vai",
+      "text": "Báo cự ly. Nội dung.",
+      "sfx": "gun_rack"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "mayling",
+      "expr": "scared",
+      "slot": "right",
+      "motion": "nod",
+      "action": "bấm tai nghe, nuốt nước bọt",
+      "text": "Chỉ lọc được mấy chữ: 'đã khóa vị trí mục tiêu'. Chỉ huy ơi, họ đang tìm ai trên tàu mình vậy?"
+    }
+  ],
+  "summary_table": {
+    "title": "BẢNG TỔNG HỢP KIỂM KÊ KHÍ TÀI (ELMO GUN FACT — TẬP 28)",
+    "columns": [
+      "STT",
+      "Khí tài",
+      "Nguồn / Mod",
+      "Chủng loại / Tính năng",
+      "Nhân sự liên quan",
+      "Trên Elmo?"
+    ],
+    "rows": [
+      {
+        "stt": "1",
+        "weapon": "ASh-12.7 Battle Rifle",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/b/b2/ASh-12_Bullpup_assault_rifle.png",
+        "mod": "Elmo Armory · Nga",
+        "feature": "Bullpup 12.7×55mm",
+        "personnel": "Voymastina, Koleda, Asteria",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 6
+      },
+      {
+        "stt": "2",
+        "weapon": "Izhmash SV-98 Sniper Rifle",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/6/62/SV-98_Engineering_technologies_-_2010.jpg",
+        "mod": "Elmo Armory · Nga",
+        "feature": "Bắn tỉa 7.62×54mmR",
+        "personnel": "Mosin-Nagant, NTW-20",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 11
+      },
+      {
+        "stt": "3",
+        "weapon": "Makarov PM",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%D0%9F%D0%B8%D1%81%D1%82%D0%BE%D0%BB%D0%B5%D1%82_%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%B2%D0%B0.png",
+        "mod": "Elmo Armory · Liên Xô",
+        "feature": "Súng ngắn 9×18mm, băng 8 viên",
+        "personnel": "Koleda, Voymastina",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 16
+      },
+      {
+        "stt": "4",
+        "weapon": "Makarov PMM",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%D0%9F%D0%B8%D1%81%D1%82%D0%BE%D0%BB%D0%B5%D1%82_%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%B2%D0%B0.png",
+        "mod": "Elmo Armory · Nga",
+        "feature": "Súng ngắn 9×18mm PMM, băng 12 viên",
+        "personnel": "Voymastina",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 17
+      },
+      {
+        "stt": "5",
+        "weapon": "PB (6P9)",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%D0%9F%D0%B8%D1%81%D1%82%D0%BE%D0%BB%D0%B5%D1%82_%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%B2%D0%B0.png",
+        "mod": "Elmo Armory · Liên Xô",
+        "feature": "Súng ngắn giảm thanh liền",
+        "personnel": "Voymastina",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 18
+      },
+      {
+        "stt": "6",
+        "weapon": "PL-14 'Lebedev'",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/%D0%9F%D0%9B%D0%9A21.jpg",
+        "mod": "Elmo Armory · Nga",
+        "feature": "Súng ngắn 9×19mm trục nòng thấp",
+        "personnel": "Koleda, Voymastina, Centaureissi",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 23
+      },
+      {
+        "stt": "7",
+        "weapon": "Tankgewehr M1918",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Mauser_Tank-Gewehr_M1918.jpg",
+        "mod": "Elmo Armory · Đức",
+        "feature": "Chống tăng 13.2×92mm",
+        "personnel": "NTW-20, Mosin-Nagant",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 28
+      },
+      {
+        "stt": "8",
+        "weapon": "American 180",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/American-180.jpg",
+        "mod": "Elmo Armory · Mỹ",
+        "feature": "Tiểu liên .22 LR, đĩa 177 viên",
+        "personnel": "Colphne, Vepley",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 32
+      },
+      {
+        "stt": "9",
+        "weapon": "Mk 12 SPR",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/3/3a/SPRCrane.jpg",
+        "mod": "Elmo Armory · Mỹ",
+        "feature": "Súng trường chính xác 5.56mm",
+        "personnel": "Asteria",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 36
+      },
+      {
+        "stt": "10",
+        "weapon": "SIG SG 550",
+        "image": "custom_images/weapon_160_sig_sg550.jpg",
+        "mod": "Elmo Armory · Thụy Sĩ",
+        "feature": "Súng trường 5.56mm, Stgw 90",
+        "personnel": "Centaureissi",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 37
+      }
+    ]
+  }
+}

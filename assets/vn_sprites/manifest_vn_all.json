@@ -9,7 +9,7 @@
     "batch2_catalog": "assets/vn_sprites_catalog/catalog_batch2.json"
   },
   "summary": {
-    "characters_count": 54,
+    "characters_count": 56,
     "batch2_exported_characters": 1,
     "batch2_copied_files": 9,
     "unique_files_count": 524,
@@ -8876,6 +8876,110 @@
           "height": 820,
           "face_y_pct": 61.8,
           "size_kb": 32.2
+        }
+      }
+    },
+    "grahm": {
+      "id": "grahm",
+      "name": "Grahm",
+      "short": "Grahm",
+      "group": "fallout76_guest",
+      "doll_id": "npc_grahm",
+      "faction": "Appalachia Merchant",
+      "faction_tag": "APPALACHIA MERCHANT",
+      "color": "#4ade80",
+      "episodes": [
+        "EP23"
+      ],
+      "source": "fallout_wiki",
+      "model_id": "fo76_grahm",
+      "scale": 1.15,
+      "offsetY": -10,
+      "origin": "bottom center",
+      "sprites": {
+        "idle": "assets/vn_sprites/grahm/Idle.webp",
+        "neutral": "assets/vn_sprites/grahm/Idle.webp",
+        "happy": "assets/vn_sprites/grahm/Idle.webp",
+        "smile": "assets/vn_sprites/grahm/Idle.webp",
+        "excited": "assets/vn_sprites/grahm/Idle.webp",
+        "eager": "assets/vn_sprites/grahm/Idle.webp",
+        "smug": "assets/vn_sprites/grahm/Idle.webp",
+        "serious": "assets/vn_sprites/grahm/Idle.webp",
+        "angry": "assets/vn_sprites/grahm/Idle.webp",
+        "annoyed": "assets/vn_sprites/grahm/Idle.webp",
+        "shock": "assets/vn_sprites/grahm/Idle.webp",
+        "surprised": "assets/vn_sprites/grahm/Idle.webp",
+        "scared": "assets/vn_sprites/grahm/Idle.webp",
+        "sad": "assets/vn_sprites/grahm/Idle.webp",
+        "shy": "assets/vn_sprites/grahm/Idle.webp",
+        "tired": "assets/vn_sprites/grahm/Idle.webp",
+        "exhausted": "assets/vn_sprites/grahm/Idle.webp",
+        "bored": "assets/vn_sprites/grahm/Idle.webp",
+        "starryeye": "assets/vn_sprites/grahm/Idle.webp"
+      },
+      "sprite_files": {
+        "Idle.webp": {
+          "file": "assets/vn_sprites/grahm/Idle.webp",
+          "nuance": "idle",
+          "raw_expression": "Grahm_Idle",
+          "suggested_tag": "neutral",
+          "source": "fallout_wiki",
+          "model_id": "fo76_grahm",
+          "width": 808,
+          "height": 820,
+          "size_kb": 95.3
+        }
+      }
+    },
+    "chally": {
+      "id": "chally",
+      "name": "Chally the Moo-Moo",
+      "short": "Chally",
+      "group": "fallout76_guest",
+      "doll_id": "npc_chally",
+      "faction": "Grahm's Brahmin",
+      "faction_tag": "GRAHM'S BRAHMIN",
+      "color": "#a3e635",
+      "episodes": [
+        "EP23"
+      ],
+      "source": "fallout_wiki",
+      "model_id": "fo76_chally",
+      "scale": 0.92,
+      "offsetY": 20,
+      "origin": "bottom center",
+      "sprites": {
+        "idle": "assets/vn_sprites/chally/Idle.webp",
+        "neutral": "assets/vn_sprites/chally/Idle.webp",
+        "happy": "assets/vn_sprites/chally/Idle.webp",
+        "smile": "assets/vn_sprites/chally/Idle.webp",
+        "excited": "assets/vn_sprites/chally/Idle.webp",
+        "eager": "assets/vn_sprites/chally/Idle.webp",
+        "smug": "assets/vn_sprites/chally/Idle.webp",
+        "serious": "assets/vn_sprites/chally/Idle.webp",
+        "angry": "assets/vn_sprites/chally/Idle.webp",
+        "annoyed": "assets/vn_sprites/chally/Idle.webp",
+        "shock": "assets/vn_sprites/chally/Idle.webp",
+        "surprised": "assets/vn_sprites/chally/Idle.webp",
+        "scared": "assets/vn_sprites/chally/Idle.webp",
+        "sad": "assets/vn_sprites/chally/Idle.webp",
+        "shy": "assets/vn_sprites/chally/Idle.webp",
+        "tired": "assets/vn_sprites/chally/Idle.webp",
+        "exhausted": "assets/vn_sprites/chally/Idle.webp",
+        "bored": "assets/vn_sprites/chally/Idle.webp",
+        "starryeye": "assets/vn_sprites/chally/Idle.webp"
+      },
+      "sprite_files": {
+        "Idle.webp": {
+          "file": "assets/vn_sprites/chally/Idle.webp",
+          "nuance": "idle",
+          "raw_expression": "Chally_Idle",
+          "suggested_tag": "neutral",
+          "source": "fallout_wiki",
+          "model_id": "fo76_chally",
+          "width": 653,
+          "height": 820,
+          "size_kb": 73.2
         }
       }
     }

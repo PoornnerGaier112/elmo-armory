@@ -543,6 +543,9 @@
   .sprite-img-wrap.motion-bounce {
     animation: charBounce 0.42s cubic-bezier(0.25, 1.35, 0.5, 1);
   }
+  .sprite-img-wrap.motion-jump {
+    animation: charJump 0.44s cubic-bezier(0.22, 1.38, 0.45, 1);
+  }
   .sprite-img-wrap.motion-shake {
     animation: charShake 0.4s ease-in-out;
   }
@@ -559,6 +562,13 @@
     35% { transform: translateY(-14px); }
     65% { transform: translateY(2px); }
     100% { transform: translateY(0); }
+  }
+  @keyframes charJump {
+    0% { transform: translateY(0) scaleY(1); }
+    18% { transform: translateY(4px) scaleY(0.97); }
+    48% { transform: translateY(-22px) scaleY(1.02); }
+    78% { transform: translateY(2px) scaleY(0.99); }
+    100% { transform: translateY(0) scaleY(1); }
   }
   @keyframes charShake {
     0%, 100% { transform: translateX(0); }
@@ -2089,11 +2099,13 @@
   'use strict';
 
   const MELEE_EPISODES = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'];
+  const GUNFACT_S3_EPISODES = ['ep23', 'ep24', 'ep25', 'ep26', 'ep27', 'ep28', 'ep29', 'ep30'];
   const GUNFACT_S4_EPISODES = ['ep31', 'ep32', 'ep33', 'ep34', 'ep35', 'ep36'];
   const GUNFACT_S56_EPISODES = ['ep37', 'ep38', 'ep39', 'ep40', 'ep41', 'ep42', 'ep43', 'ep44'];
 
   const DEFAULT_SFX = {
     awkward_cricket: 'assets/sfx/vn/awkward_cricket.mp3',
+    bbq_sizzle: 'assets/sfx/vn/bbq_sizzle.mp3',
     beam_ignite: 'assets/sfx/vn/beam_ignite.mp3',
     book_slam: 'assets/sfx/vn/book_slam.mp3',
     bow_draw: 'assets/sfx/vn/bow_draw.mp3',
@@ -2549,7 +2561,7 @@
   }
 
   function applySpriteMotion(wrapEl, motion) {
-    wrapEl.classList.remove('motion-bounce', 'motion-shake', 'motion-nod', 'motion-recoil');
+    wrapEl.classList.remove('motion-bounce', 'motion-jump', 'motion-shake', 'motion-nod', 'motion-recoil');
     if (!motion || motion === 'none') return;
     void wrapEl.offsetWidth;
     wrapEl.classList.add('motion-' + motion);
@@ -3064,6 +3076,20 @@
       meleeRow.appendChild(a);
     });
     els.tocEpBar.appendChild(meleeRow);
+
+    const gunS3Row = document.createElement('div');
+    gunS3Row.className = 'toc-ep-row';
+    gunS3Row.innerHTML = '<span class="toc-ep-label">Mùa 3</span>';
+    GUNFACT_S3_EPISODES.forEach(ep => {
+      const num = ep.replace(/^ep/i, '');
+      const a = document.createElement('a');
+      a.href = `vn_player.html?ep=${ep}`;
+      a.className = 'toc-ep-chip sm' + (EP_KEY === ep ? ' current' : '');
+      a.textContent = num;
+      a.title = `Mở Tập ${num}`;
+      gunS3Row.appendChild(a);
+    });
+    els.tocEpBar.appendChild(gunS3Row);
 
     const gunS4Row = document.createElement('div');
     gunS4Row.className = 'toc-ep-row';

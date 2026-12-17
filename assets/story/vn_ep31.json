@@ -5,7 +5,10 @@
   "short_tag": "TẬP 31 // ĐẠI HỘI SHOTGUN VÀ RPG-7",
   "title": "Mùa 4 — Tập 31: Sân Khấu Của Vepley — Đại Hội Shotgun và RPG-7",
   "subtitle": "",
-  "prev_ep": null,
+  "prev_ep": {
+    "key": "ep30",
+    "label": "Tập 30"
+  },
   "next_ep": {
     "key": "ep32",
     "label": "Tập 32"
