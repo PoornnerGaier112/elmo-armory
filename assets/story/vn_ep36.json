@@ -58,6 +58,11 @@
       "label": "Khoang Lab & Máy Chủ Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
     }
   },
   "sfx": {
@@ -85,7 +90,9 @@
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
     "laser_charge": "assets/sfx/vn/laser_charge.mp3",
-    "shell_drop": "assets/sfx/vn/shell_drop.mp3"
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
   },
   "bgm": {
     "kalina_shop": {
@@ -462,20 +469,21 @@
       "faction": "Griffin Legacy",
       "faction_tag": "GRIFFIN LEGACY",
       "color": "#d97706",
-      "scale": 0.98,
-      "offsetY": 6,
+      "scale": 0.99,
+      "offsetY": 4,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/lee_enfield_daily01.mp3",
       "sprites": {
-        "idle": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "neutral": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "serious": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "happy": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "angry": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "smug": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "shock": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "sad": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "shy": "assets/vn_sprites/lee_enfield/Whole.webp"
+        "idle": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "neutral": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "happy": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "smile": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "smug": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "shy": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "serious": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "sad": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "angry": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "shock": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp"
       }
     },
     "m1_garand": {
@@ -1512,7 +1520,7 @@
       "chapter": "w7",
       "bg": "armory_ordnance",
       "bg_zoom": 1.04,
-      "weapon_key": "ep36_bolt_actions_of_the_wasteland",
+      "weapon_key": "ep36_kar98k_b_n_c_l_p",
       "index": 7,
       "name": "Kar98k bản độc lập",
       "subtitle": "Kiện tái xuất (DiaRifles & BFV)",
@@ -1567,7 +1575,7 @@
       "chapter": "w8",
       "bg": "armory_ordnance",
       "bg_zoom": 1.06,
-      "weapon_key": "ep36_cw_marine_anti_materiel_rifle_ba",
+      "weapon_key": "ep36_barrett_m107",
       "index": 8,
       "name": "Barrett M107",
       "subtitle": "Kiện tái xuất (DiaRifles & BFV)",
@@ -1621,7 +1629,7 @@
       "chapter": "w9",
       "bg": "armory_ordnance",
       "bg_zoom": 1.02,
-      "weapon_key": "ep36_steyr_aug_a1",
+      "weapon_key": "ep36_steyr_aug",
       "index": 9,
       "name": "Steyr AUG",
       "subtitle": "Kiện tái xuất (DiaRifles & BFV)",
@@ -1675,7 +1683,7 @@
       "chapter": "w10",
       "bg": "armory_ordnance",
       "bg_zoom": 1.04,
-      "weapon_key": "ep36_m16a1_car_15_service_rifle",
+      "weapon_key": "ep36_m16",
       "index": 10,
       "name": "M16",
       "subtitle": "Kiện tái xuất (DiaRifles & BFV)",
@@ -1729,7 +1737,7 @@
       "chapter": "w11",
       "bg": "armory_ordnance",
       "bg_zoom": 1.06,
-      "weapon_key": "ep36_diap90_fn_p90",
+      "weapon_key": "ep36_fn_p90",
       "index": 11,
       "name": "FN P90",
       "subtitle": "Kiện tái xuất (DiaRifles & BFV)",

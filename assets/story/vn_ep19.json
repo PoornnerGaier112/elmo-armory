@@ -1,0 +1,1473 @@
+{
+  "id": "vn_ep19",
+  "episode": "19",
+  "series": "Elmo Gun Fact",
+  "short_tag": "TẬP 19 // KỲ QUAN CƠ KHÍ VÀ MA THUẬT NHỰA",
+  "title": "Mùa 2 — Tập 19: Kỳ Quan Cơ Khí Và Ma Thuật Nhựa Hộp Thập Niên 80",
+  "subtitle": "",
+  "prev_ep": {
+    "key": "ep18",
+    "label": "Tập 18"
+  },
+  "next_ep": {
+    "key": "ep20",
+    "label": "Tập 20"
+  },
+  "backgrounds": {
+    "armory_main": {
+      "label": "Khoang Khí Tài Tàu Elmo",
+      "path": "assets/bg/vn/armory_main.webp",
+      "position": "50% 48%"
+    },
+    "armory_workbench": {
+      "label": "Bàn Cơ Khí — Xưởng Kiểm Kê",
+      "path": "assets/bg/vn/armory_workbench.webp",
+      "position": "50% 52%"
+    },
+    "armory_ordnance": {
+      "label": "Khu Khí Tài Đặc Chủng",
+      "path": "assets/bg/vn/armory_ordnance.webp",
+      "position": "50% 50%"
+    },
+    "elmo_deck_outside": {
+      "label": "Mạn Tàu Elmo — Ngoại Cảnh Commonwealth",
+      "path": "assets/bg/vn/elmo_deck_outside.webp",
+      "position": "50% 45%"
+    },
+    "zucchero_cafe": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
+    "sanctuary_hills": {
+      "label": "Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/sanctuary_hills.webp",
+      "position": "50% 46%"
+    },
+    "vault111_outside": {
+      "label": "Sườn Đồi Vault 111 — Commonwealth",
+      "path": "assets/bg/vn/vault111_outside.webp",
+      "position": "50% 48%"
+    },
+    "firing_range": {
+      "label": "Bãi Bắn Ngoại Ô Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/firing_range.webp",
+      "position": "50% 45%"
+    },
+    "elmo_lab": {
+      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "path": "assets/bg/vn/elmo_lab.webp",
+      "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
+    }
+  },
+  "sfx": {
+    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
+    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
+    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
+    "book_slam": "assets/sfx/vn/book_slam.mp3",
+    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
+    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3",
+    "door_kick": "assets/sfx/vn/door_kick.mp3",
+    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
+    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
+    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
+    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
+    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
+    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
+    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
+    "record_cut": "assets/sfx/vn/record_cut.mp3",
+    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
+    "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
+    "table_slap": "assets/sfx/vn/table_slap.mp3",
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
+    "safety_click": "assets/sfx/vn/safety_click.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
+  },
+  "bgm": {
+    "refitting": {
+      "id": "refitting",
+      "mood": "tech_mystery",
+      "title": "[Công Nghệ] Refitting Room — Elmo Armory",
+      "src": "assets/bgm/refitting_room.mp3"
+    },
+    "science_secrecy": {
+      "id": "science_secrecy",
+      "mood": "tech_mystery",
+      "title": "[Công Nghệ] Science & Secrecy — Fallout 4 OST",
+      "src": "assets/bgm/arcade/bgm_robco.mp3"
+    },
+    "synthesis_catalyst": {
+      "id": "synthesis_catalyst",
+      "mood": "tech_mystery",
+      "title": "[Công Nghệ] Synthesis Catalyst — Neural Cloud",
+      "src": "assets/bgm/arcade/bgm_weapon_quiz.mp3"
+    },
+    "vn_banter": {
+      "id": "vn_banter",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Lightleap Pickup — Elmo Lounge",
+      "src": "assets/bgm/vn/elmo_banter_light.mp3"
+    },
+    "kalina_shop": {
+      "id": "kalina_shop",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Kalina's Shop — GFL1 OST",
+      "src": "assets/bgm/arcade/bgm_quiz.mp3"
+    }
+  },
+  "characters": {
+    "asteria": {
+      "id": "asteria",
+      "name": "Asteria (ST AR-15)",
+      "short": "Asteria",
+      "faction": "AR Team",
+      "faction_tag": "AR TEAM",
+      "color": "#4ea8de",
+      "scale": 1.19,
+      "offsetY": 10,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/asteria_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/asteria/EMO_Asteria_Idle_01.webp",
+        "neutral": "assets/vn_sprites/asteria/EMO_Asteria_Idle_01.webp",
+        "sad": "assets/vn_sprites/asteria/EMO_Asteria_Sad_01.webp",
+        "pain": "assets/vn_sprites/asteria/EMO_Asteria_Pain_01.webp",
+        "angry": "assets/vn_sprites/asteria/EMO_Asteria_Angry_01.webp",
+        "happy": "assets/vn_sprites/asteria/EMO_Asteria_Happy_01.webp",
+        "smile": "assets/vn_sprites/asteria/EMO_Asteria_Smile_01.webp",
+        "think": "assets/vn_sprites/asteria/EMO_Asteria_Think_01.webp",
+        "serious": "assets/vn_sprites/asteria/EMO_Asteria_Think_01.webp",
+        "worry": "assets/vn_sprites/asteria/EMO_Asteria_Worry_01.webp",
+        "vigilan": "assets/vn_sprites/asteria/EMO_Asteria_Vigilan_01.webp",
+        "surprised": "assets/vn_sprites/asteria/EMO_Asteria_Surprised_01.webp",
+        "shock": "assets/vn_sprites/asteria/EMO_Asteria_Surprised_01.webp",
+        "embarrassed": "assets/vn_sprites/asteria/EMO_Asteria_Embarrassed_01.webp",
+        "shy": "assets/vn_sprites/asteria/EMO_Asteria_Embarrassed_01.webp",
+        "vigilant": "assets/vn_sprites/asteria/EMO_Asteria_Vigilan_01.webp"
+      }
+    },
+    "cheeta": {
+      "id": "cheeta",
+      "name": "Cheeta (MP7)",
+      "short": "Cheeta",
+      "faction": "Frostfall Squad",
+      "faction_tag": "FROSTFALL SQUAD",
+      "color": "#2fa87c",
+      "scale": 0.92,
+      "offsetY": 18,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/cheeta_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/cheeta/EMO_Cheeta_Idle_01.webp",
+        "neutral": "assets/vn_sprites/cheeta/EMO_Cheeta_Idle_01.webp",
+        "sad": "assets/vn_sprites/cheeta/EMO_Cheeta_Sad_01.webp",
+        "shy": "assets/vn_sprites/cheeta/EMO_Cheeta_Shy_01.webp",
+        "angry": "assets/vn_sprites/cheeta/EMO_Cheeta_Angry_01.webp",
+        "bored": "assets/vn_sprites/cheeta/EMO_Cheeta_Bored_01.webp",
+        "happy": "assets/vn_sprites/cheeta/EMO_Cheeta_Happy_01.webp",
+        "proud": "assets/vn_sprites/cheeta/EMO_Cheeta_Proud_01.webp",
+        "smug": "assets/vn_sprites/cheeta/EMO_Cheeta_Proud_01.webp",
+        "think": "assets/vn_sprites/cheeta/EMO_Cheeta_Think_01.webp",
+        "serious": "assets/vn_sprites/cheeta/EMO_Cheeta_Think_01.webp",
+        "surprised": "assets/vn_sprites/cheeta/EMO_Cheeta_Surprised_01.webp",
+        "shock": "assets/vn_sprites/cheeta/EMO_Cheeta_Surprised_01.webp"
+      }
+    },
+    "lenna": {
+      "id": "lenna",
+      "name": "Lenna (UMP9)",
+      "short": "Lenna",
+      "group": "gfl2_live2d",
+      "doll_id": "doll_lenna",
+      "faction": "H.I.D.E. 404",
+      "faction_tag": "H.I.D.E. 404",
+      "color": "#4ea8de",
+      "episodes": [
+        "EP37",
+        "EP38",
+        "EP39",
+        "EP40",
+        "EP41",
+        "EP42",
+        "EP43",
+        "EP44"
+      ],
+      "source": "live2d_0x795e69d8",
+      "model_id": "Lenna SSR",
+      "paste_y": 50,
+      "crop_lock": {
+        "crop_x0": 344,
+        "crop_y0": 61,
+        "crop_x1": 1270,
+        "crop_y1": 1025,
+        "scale": 0.7986215163320348,
+        "out_w": 764,
+        "paste_x": 12,
+        "paste_y": 50,
+        "face_y_pct": 35.0,
+        "face_h_px": 154.0,
+        "shoulder_w_px": 416.8,
+        "recommended_scale": 0.88,
+        "recommended_offset_y": 17
+      },
+      "scale": 0.95,
+      "offsetY": 10,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/lenna_daily01.mp3",
+      "sprites": {
+        "neutral": "assets/vn_sprites/lenna/EMO_Lenna_Idle_01.webp",
+        "happy": "assets/vn_sprites/lenna/EMO_Lenna_Smile_01.webp",
+        "smug": "assets/vn_sprites/lenna/EMO_Lenna_Smirk_01.webp",
+        "shock": "assets/vn_sprites/lenna/EMO_Lenna_Surprised_01.webp",
+        "serious": "assets/vn_sprites/lenna/EMO_Lenna_Serious_01.webp",
+        "sad": "assets/vn_sprites/lenna/EMO_Lenna_Cry_01.webp",
+        "cry": "assets/vn_sprites/lenna/EMO_Lenna_Cry_01.webp",
+        "dissatisfied": "assets/vn_sprites/lenna/EMO_Lenna_Dissatisfied_01.webp",
+        "panic": "assets/vn_sprites/lenna/EMO_Lenna_Panic_01.webp",
+        "smile": "assets/vn_sprites/lenna/EMO_Lenna_Smile_01.webp",
+        "smirk": "assets/vn_sprites/lenna/EMO_Lenna_Smirk_01.webp",
+        "surprised": "assets/vn_sprites/lenna/EMO_Lenna_Surprised_01.webp",
+        "think": "assets/vn_sprites/lenna/EMO_Lenna_Think_01.webp",
+        "worry": "assets/vn_sprites/lenna/EMO_Lenna_Worry_01.webp"
+      },
+      "sprite_files": {
+        "EMO_Lenna_Idle_01.webp": {
+          "file": "assets/vn_sprites/lenna/EMO_Lenna_Idle_01.webp",
+          "nuance": "idle",
+          "raw_expression": "EMO_Lenna_Idle_01",
+          "suggested_tag": "neutral",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Lenna SSR",
+          "width": 764,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 73.1
+        },
+        "EMO_Lenna_Cry_01.webp": {
+          "file": "assets/vn_sprites/lenna/EMO_Lenna_Cry_01.webp",
+          "nuance": "cry",
+          "raw_expression": "EMO_Lenna_Cry_01",
+          "suggested_tag": "sad",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Lenna SSR",
+          "width": 764,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 73.2
+        },
+        "EMO_Lenna_Panic_01.webp": {
+          "file": "assets/vn_sprites/lenna/EMO_Lenna_Panic_01.webp",
+          "nuance": "panic",
+          "raw_expression": "EMO_Lenna_Panic_01",
+          "suggested_tag": "shock",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Lenna SSR",
+          "width": 764,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 73.4
+        },
+        "EMO_Lenna_Smile_01.webp": {
+          "file": "assets/vn_sprites/lenna/EMO_Lenna_Smile_01.webp",
+          "nuance": "smile",
+          "raw_expression": "EMO_Lenna_Smile_01",
+          "suggested_tag": "happy",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Lenna SSR",
+          "width": 764,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 72.7
+        },
+        "EMO_Lenna_Smirk_01.webp": {
+          "file": "assets/vn_sprites/lenna/EMO_Lenna_Smirk_01.webp",
+          "nuance": "smirk",
+          "raw_expression": "EMO_Lenna_Smirk_01",
+          "suggested_tag": "smug",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Lenna SSR",
+          "width": 764,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 73.1
+        },
+        "EMO_Lenna_Think_01.webp": {
+          "file": "assets/vn_sprites/lenna/EMO_Lenna_Think_01.webp",
+          "nuance": "think",
+          "raw_expression": "EMO_Lenna_Think_01",
+          "suggested_tag": "serious",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Lenna SSR",
+          "width": 764,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 73.1
+        },
+        "EMO_Lenna_Worry_01.webp": {
+          "file": "assets/vn_sprites/lenna/EMO_Lenna_Worry_01.webp",
+          "nuance": "worry",
+          "raw_expression": "EMO_Lenna_Worry_01",
+          "suggested_tag": "serious",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Lenna SSR",
+          "width": 764,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 73.2
+        },
+        "EMO_Lenna_Serious_01.webp": {
+          "file": "assets/vn_sprites/lenna/EMO_Lenna_Serious_01.webp",
+          "nuance": "serious",
+          "raw_expression": "EMO_Lenna_Serious_01",
+          "suggested_tag": "serious",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Lenna SSR",
+          "width": 764,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 73.3
+        },
+        "EMO_Lenna_Surprised_01.webp": {
+          "file": "assets/vn_sprites/lenna/EMO_Lenna_Surprised_01.webp",
+          "nuance": "surprised",
+          "raw_expression": "EMO_Lenna_Surprised_01",
+          "suggested_tag": "shock",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Lenna SSR",
+          "width": 764,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 73.4
+        },
+        "EMO_Lenna_Dissatisfied_01.webp": {
+          "file": "assets/vn_sprites/lenna/EMO_Lenna_Dissatisfied_01.webp",
+          "nuance": "dissatisfied",
+          "raw_expression": "EMO_Lenna_Dissatisfied_01",
+          "suggested_tag": null,
+          "source": "live2d_0x795e69d8",
+          "model_id": "Lenna SSR",
+          "width": 764,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 73.2
+        }
+      }
+    },
+    "leva": {
+      "id": "leva",
+      "name": "Leva (UMP45)",
+      "short": "Leva",
+      "faction": "H.I.D.E. 404",
+      "faction_tag": "H.I.D.E. 404",
+      "color": "#4ea8de",
+      "scale": 0.95,
+      "offsetY": 10,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/leva_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/leva/EMO_Levva_Idle_01.webp",
+        "neutral": "assets/vn_sprites/leva/EMO_Levva_Idle_01.webp",
+        "cry": "assets/vn_sprites/leva/EMO_Levva_Cry_01.webp",
+        "sad": "assets/vn_sprites/leva/EMO_Levva_Cry_01.webp",
+        "angry": "assets/vn_sprites/leva/EMO_Levva_Angry_01.webp",
+        "happy": "assets/vn_sprites/leva/EMO_Levva_Happy_01.webp",
+        "smirk": "assets/vn_sprites/leva/EMO_Levva_Smirk_01.webp",
+        "smug": "assets/vn_sprites/leva/EMO_Levva_Smirk_01.webp",
+        "solemn": "assets/vn_sprites/leva/EMO_Levva_Solemn_01.webp",
+        "serious": "assets/vn_sprites/leva/EMO_Levva_Solemn_01.webp",
+        "tender": "assets/vn_sprites/leva/EMO_Levva_Tender_01.webp",
+        "suspect": "assets/vn_sprites/leva/EMO_Levva_Suspect_01.webp",
+        "helpless": "assets/vn_sprites/leva/EMO_Levva_Helpless_01.webp",
+        "ridicule": "assets/vn_sprites/leva/EMO_Levva_Ridicule_01.webp",
+        "surprised": "assets/vn_sprites/leva/EMO_Levva_Surprised_01.webp",
+        "shock": "assets/vn_sprites/leva/EMO_Levva_Surprised_01.webp",
+        "determined": "assets/vn_sprites/leva/EMO_Levva_Determined_01.webp"
+      }
+    },
+    "mayling": {
+      "id": "mayling",
+      "name": "Mayling Shen",
+      "short": "Mayling",
+      "faction": "Elmo Core",
+      "faction_tag": "ELMO ENGINEERING",
+      "color": "#f07c24",
+      "scale": 0.91,
+      "offsetY": 26,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/mayling_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Idle_01.webp",
+        "neutral": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Idle_01.webp",
+        "cry": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Cry_01.webp",
+        "sad": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Cry_01.webp",
+        "shy": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Shy_01.webp",
+        "angry": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Angry_01.webp",
+        "drunk": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Drunk_01.webp",
+        "smile": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Smile_01.webp",
+        "happy": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Smile_01.webp",
+        "scared": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Scared_01.webp",
+        "shock": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Scared_01.webp",
+        "serious": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Serious_01.webp",
+        "vigilant": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Vigilant_01.webp",
+        "exhausted": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Exhausted_01.webp",
+        "surprised": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Surprised_01.webp",
+        "tentative": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Tentative_01.webp"
+      }
+    },
+    "mechty": {
+      "id": "mechty",
+      "name": "Mechty (G11)",
+      "short": "Mechty",
+      "group": "gfl2_live2d",
+      "doll_id": "gfl2_mechty",
+      "faction": "H.I.D.E. 404",
+      "faction_tag": "H.I.D.E. 404",
+      "color": "#4ea8de",
+      "episodes": [
+        "EP37",
+        "EP38",
+        "EP39",
+        "EP40",
+        "EP41",
+        "EP42",
+        "EP43",
+        "EP44"
+      ],
+      "source": "live2d_0x795e69d8",
+      "model_id": "Mechty SSR",
+      "paste_y": 50,
+      "crop_lock": {
+        "crop_x0": 289,
+        "crop_y0": 61,
+        "crop_x1": 1321,
+        "crop_y1": 1394,
+        "scale": 0.577480430130827,
+        "out_w": 620,
+        "paste_x": 12,
+        "paste_y": 50,
+        "face_y_pct": 35.0,
+        "face_h_px": 111.9,
+        "shoulder_w_px": 482.8,
+        "recommended_scale": 1.14,
+        "recommended_offset_y": -8
+      },
+      "scale": 0.92,
+      "offsetY": 22,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/mechty_daily01.mp3",
+      "sprites": {
+        "neutral": "assets/vn_sprites/mechty/EMO_Mechty_Idle_01.webp",
+        "happy": "assets/vn_sprites/mechty/EMO_Mechty_Happy_01.webp",
+        "angry": "assets/vn_sprites/mechty/EMO_Mechty_Angry_01.webp",
+        "shock": "assets/vn_sprites/mechty/EMO_Mechty_Surprised_01.webp",
+        "serious": "assets/vn_sprites/mechty/EMO_Mechty_Serious_01.webp",
+        "sad": "assets/vn_sprites/mechty/EMO_Mechty_Cry_01.webp",
+        "complain": "assets/vn_sprites/mechty/EMO_Mechty_Complain_01.webp",
+        "cry": "assets/vn_sprites/mechty/EMO_Mechty_Cry_01.webp",
+        "mutter": "assets/vn_sprites/mechty/EMO_Mechty_Mutter_01.webp",
+        "pain": "assets/vn_sprites/mechty/EMO_Mechty_Pain_01.webp",
+        "panic": "assets/vn_sprites/mechty/EMO_Mechty_Panic_01.webp",
+        "sleep": "assets/vn_sprites/mechty/EMO_Mechty_Sleep_01.webp",
+        "surprised": "assets/vn_sprites/mechty/EMO_Mechty_Surprised_01.webp",
+        "worried": "assets/vn_sprites/mechty/EMO_Mechty_Worried_01.webp",
+        "yawn": "assets/vn_sprites/mechty/EMO_Mechty_Yawn_01.webp"
+      },
+      "sprite_files": {
+        "EMO_Mechty_Idle_01.webp": {
+          "file": "assets/vn_sprites/mechty/EMO_Mechty_Idle_01.webp",
+          "nuance": "idle",
+          "raw_expression": "EMO_Mechty_Idle_01",
+          "suggested_tag": "neutral",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Mechty SSR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 75.0
+        },
+        "EMO_Mechty_Cry_01.webp": {
+          "file": "assets/vn_sprites/mechty/EMO_Mechty_Cry_01.webp",
+          "nuance": "cry",
+          "raw_expression": "EMO_Mechty_Cry_01",
+          "suggested_tag": "sad",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Mechty SSR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 75.1
+        },
+        "EMO_Mechty_Pain_01.webp": {
+          "file": "assets/vn_sprites/mechty/EMO_Mechty_Pain_01.webp",
+          "nuance": "pain",
+          "raw_expression": "EMO_Mechty_Pain_01",
+          "suggested_tag": "sad",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Mechty SSR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 75.0
+        },
+        "EMO_Mechty_Yawn_01.webp": {
+          "file": "assets/vn_sprites/mechty/EMO_Mechty_Yawn_01.webp",
+          "nuance": "yawn",
+          "raw_expression": "EMO_Mechty_Yawn_01",
+          "suggested_tag": null,
+          "source": "live2d_0x795e69d8",
+          "model_id": "Mechty SSR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 74.9
+        },
+        "EMO_Mechty_Angry_01.webp": {
+          "file": "assets/vn_sprites/mechty/EMO_Mechty_Angry_01.webp",
+          "nuance": "angry",
+          "raw_expression": "EMO_Mechty_Angry_01",
+          "suggested_tag": "angry",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Mechty SSR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 75.0
+        },
+        "EMO_Mechty_Happy_01.webp": {
+          "file": "assets/vn_sprites/mechty/EMO_Mechty_Happy_01.webp",
+          "nuance": "happy",
+          "raw_expression": "EMO_Mechty_Happy_01",
+          "suggested_tag": "happy",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Mechty SSR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 75.1
+        },
+        "EMO_Mechty_Panic_01.webp": {
+          "file": "assets/vn_sprites/mechty/EMO_Mechty_Panic_01.webp",
+          "nuance": "panic",
+          "raw_expression": "EMO_Mechty_Panic_01",
+          "suggested_tag": "shock",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Mechty SSR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 75.0
+        },
+        "EMO_Mechty_Sleep_01.webp": {
+          "file": "assets/vn_sprites/mechty/EMO_Mechty_Sleep_01.webp",
+          "nuance": "sleep",
+          "raw_expression": "EMO_Mechty_Sleep_01",
+          "suggested_tag": null,
+          "source": "live2d_0x795e69d8",
+          "model_id": "Mechty SSR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 74.9
+        },
+        "EMO_Mechty_Mutter_01.webp": {
+          "file": "assets/vn_sprites/mechty/EMO_Mechty_Mutter_01.webp",
+          "nuance": "mutter",
+          "raw_expression": "EMO_Mechty_Mutter_01",
+          "suggested_tag": null,
+          "source": "live2d_0x795e69d8",
+          "model_id": "Mechty SSR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 75.2
+        },
+        "EMO_Mechty_Serious_01.webp": {
+          "file": "assets/vn_sprites/mechty/EMO_Mechty_Serious_01.webp",
+          "nuance": "serious",
+          "raw_expression": "EMO_Mechty_Serious_01",
+          "suggested_tag": "serious",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Mechty SSR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 75.0
+        },
+        "EMO_Mechty_Worried_01.webp": {
+          "file": "assets/vn_sprites/mechty/EMO_Mechty_Worried_01.webp",
+          "nuance": "worried",
+          "raw_expression": "EMO_Mechty_Worried_01",
+          "suggested_tag": null,
+          "source": "live2d_0x795e69d8",
+          "model_id": "Mechty SSR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 75.1
+        },
+        "EMO_Mechty_Complain_01.webp": {
+          "file": "assets/vn_sprites/mechty/EMO_Mechty_Complain_01.webp",
+          "nuance": "complain",
+          "raw_expression": "EMO_Mechty_Complain_01",
+          "suggested_tag": null,
+          "source": "live2d_0x795e69d8",
+          "model_id": "Mechty SSR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 75.2
+        },
+        "EMO_Mechty_Surprised_01.webp": {
+          "file": "assets/vn_sprites/mechty/EMO_Mechty_Surprised_01.webp",
+          "nuance": "surprised",
+          "raw_expression": "EMO_Mechty_Surprised_01",
+          "suggested_tag": "shock",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Mechty SSR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 75.0
+        }
+      }
+    },
+    "persica": {
+      "id": "persica",
+      "name": "Tiến sĩ Persica",
+      "short": "Persica",
+      "faction": "16LAB",
+      "faction_tag": "16LAB · RESEARCH",
+      "color": "#c084fc",
+      "scale": 1.18,
+      "offsetY": 12,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/persica_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/persica/EMO_Persicaria_Idle_01.webp",
+        "neutral": "assets/vn_sprites/persica/EMO_Persicaria_Idle_01.webp",
+        "sad": "assets/vn_sprites/persica/EMO_Persicaria_Sad_01.webp",
+        "happy": "assets/vn_sprites/persica/EMO_Persicaria_Happy_01.webp",
+        "smile": "assets/vn_sprites/persica/EMO_Persicaria_Smile_01.webp",
+        "think": "assets/vn_sprites/persica/EMO_Persicaria_Think_01.webp",
+        "serious": "assets/vn_sprites/persica/EMO_Persicaria_Think_01.webp",
+        "ridicule": "assets/vn_sprites/persica/EMO_Persicaria_Ridicule_01.webp",
+        "smug": "assets/vn_sprites/persica/EMO_Persicaria_Ridicule_01.webp",
+        "surprised": "assets/vn_sprites/persica/EMO_Persicaria_Surprised_01.webp",
+        "shock": "assets/vn_sprites/persica/EMO_Persicaria_Surprised_01.webp"
+      }
+    },
+    "soppo": {
+      "id": "soppo",
+      "name": "Soppo (M4 SOPMOD II)",
+      "short": "Soppo",
+      "faction": "AR Team",
+      "faction_tag": "AR TEAM",
+      "color": "#4ea8de",
+      "scale": 0.97,
+      "offsetY": 8,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/soppo_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/soppo/EMO_Soppo_02_Idle_01.webp",
+        "neutral": "assets/vn_sprites/soppo/EMO_Soppo_02_Idle_01.webp",
+        "cry": "assets/vn_sprites/soppo/EMO_Soppo_02_Cry_01.webp",
+        "sad": "assets/vn_sprites/soppo/EMO_Soppo_02_Cry_01.webp",
+        "angry": "assets/vn_sprites/soppo/EMO_Soppo_02_Angry_01.webp",
+        "crazy": "assets/vn_sprites/soppo/EMO_Soppo_02_Crazy_01.webp",
+        "happy": "assets/vn_sprites/soppo/EMO_Soppo_02_Happy_01.webp",
+        "panic": "assets/vn_sprites/soppo/EMO_Soppo_02_Panic_01.webp",
+        "shock": "assets/vn_sprites/soppo/EMO_Soppo_02_Panic_01.webp",
+        "excited": "assets/vn_sprites/soppo/EMO_Soppo_02_Excited_01.webp",
+        "furious": "assets/vn_sprites/soppo/EMO_Soppo_02_Furious_01.webp",
+        "serious": "assets/vn_sprites/soppo/EMO_Soppo_02_Serious_01.webp",
+        "confused": "assets/vn_sprites/soppo/EMO_Soppo_02_Confused_01.webp",
+        "dissatisfied": "assets/vn_sprites/soppo/EMO_Soppo_02_Dissatisfied_01.webp"
+      }
+    },
+    "vepley": {
+      "id": "vepley",
+      "name": "Vepley",
+      "short": "Vepley",
+      "faction": "Elmo Core",
+      "faction_tag": "ELMO CORE",
+      "color": "#f07c24",
+      "scale": 1.08,
+      "offsetY": 18,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/vepley_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/vepley/EMO_Vepley_Idle_01.webp",
+        "neutral": "assets/vn_sprites/vepley/EMO_Vepley_Idle_01.webp",
+        "proud": "assets/vn_sprites/vepley/EMO_Vepley_Proud_01.webp",
+        "smug": "assets/vn_sprites/vepley/EMO_Vepley_Proud_01.webp",
+        "smile": "assets/vn_sprites/vepley/EMO_Vepley_Smile_01.webp",
+        "happy": "assets/vn_sprites/vepley/EMO_Vepley_Smile_01.webp",
+        "think": "assets/vn_sprites/vepley/EMO_Vepley_Think_01.webp",
+        "serious": "assets/vn_sprites/vepley/EMO_Vepley_Think_01.webp",
+        "excited": "assets/vn_sprites/vepley/EMO_Vepley_Excited_01.webp",
+        "confused": "assets/vn_sprites/vepley/EMO_Vepley_Confused_01.webp",
+        "diffident": "assets/vn_sprites/vepley/EMO_Vepley_Diffident_01.webp",
+        "starryeye": "assets/vn_sprites/vepley/EMO_Vepley_Starryeye_01.webp",
+        "surprised": "assets/vn_sprites/vepley/EMO_Vepley_Surprised_01.webp",
+        "shock": "assets/vn_sprites/vepley/EMO_Vepley_Surprised_01.webp",
+        "depression": "assets/vn_sprites/vepley/EMO_Vepley_Depression_01.webp",
+        "sad": "assets/vn_sprites/vepley/EMO_Vepley_Depression_01.webp",
+        "dissatisfied": "assets/vn_sprites/vepley/EMO_Vepley_Dissatisfied_01.webp",
+        "shy": "assets/vn_sprites/vepley/EMO_Vepley_Diffident_01.webp"
+      }
+    },
+    "welrod": {
+      "id": "welrod",
+      "name": "Welrod",
+      "short": "Welrod",
+      "faction": "Elmo / Intelligence",
+      "faction_tag": "H.I.D.E. 404 · INTELLIGENCE",
+      "color": "#4ea8de",
+      "scale": 1.19,
+      "offsetY": 6,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/welrod_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/welrod/EMO_Welrod_Idle_01.webp",
+        "neutral": "assets/vn_sprites/welrod/EMO_Welrod_Idle_01.webp",
+        "shy": "assets/vn_sprites/welrod/EMO_Welrod_Shy_01.webp",
+        "angry": "assets/vn_sprites/welrod/EMO_Welrod_Angry_01.webp",
+        "bored": "assets/vn_sprites/welrod/EMO_Welrod_Bored_01.webp",
+        "smile": "assets/vn_sprites/welrod/EMO_Welrod_Smile_01.webp",
+        "happy": "assets/vn_sprites/welrod/EMO_Welrod_Smile_01.webp",
+        "sorrow": "assets/vn_sprites/welrod/EMO_Welrod_Sorrow_01.webp",
+        "sad": "assets/vn_sprites/welrod/EMO_Welrod_Sorrow_01.webp",
+        "serious": "assets/vn_sprites/welrod/EMO_Welrod_Serious_01.webp",
+        "ridicule": "assets/vn_sprites/welrod/EMO_Welrod_Ridicule_01.webp",
+        "smug": "assets/vn_sprites/welrod/EMO_Welrod_Ridicule_01.webp",
+        "surprised": "assets/vn_sprites/welrod/EMO_Welrod_Surprised_01.webp",
+        "shock": "assets/vn_sprites/welrod/EMO_Welrod_Surprised_01.webp"
+      }
+    }
+  },
+  "chapters": [
+    {
+      "id": "intro",
+      "label": "Mở màn — Tập 19",
+      "step_index": 0
+    },
+    {
+      "id": "w1",
+      "label": "01 · HK CAWS",
+      "step_index": 6
+    },
+    {
+      "id": "w2",
+      "label": "02 · Pancor Jackhammer",
+      "step_index": 11
+    },
+    {
+      "id": "w3",
+      "label": "03 · Webley",
+      "step_index": 17
+    },
+    {
+      "id": "w4",
+      "label": "04 · Wildey Survivor",
+      "step_index": 22
+    },
+    {
+      "id": "w5",
+      "label": "05 · AMAC",
+      "step_index": 28
+    },
+    {
+      "id": "w6",
+      "label": "06 · Remington Model Eight",
+      "step_index": 32
+    },
+    {
+      "id": "w7",
+      "label": "07 · MAS",
+      "step_index": 37
+    },
+    {
+      "id": "outro",
+      "label": "Kết màn & Bảng Tổng Hợp 19",
+      "step_index": 42
+    }
+  ],
+  "steps": [
+    {
+      "type": "narration",
+      "chapter": "intro",
+      "bg": "armory_main",
+      "bg_zoom": 1.0,
+      "bgm_cmd": "switch:synthesis_catalyst",
+      "tag": "ELMO GUN FACT · TẬP 19",
+      "title": "Mùa 2 — Tập 19: Kỳ Quan Cơ Khí Và Ma Thuật Nhựa Hộp Thập Niên 80",
+      "text": "",
+      "clear_stage": true,
+      "sfx": "crate_latch_open"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "persica",
+      "expr": "sad",
+      "slot": "left",
+      "motion": "nod",
+      "action": "lê dép lạch bạch vào xưởng, tay ôm cốc cà phê sứt miệng",
+      "text": "Nửa lọ đường viên, đủ tỉnh rồi. Nghe nói hôm nay đội lụm rác vớ được mấy món dị lắm hả?"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "mayling",
+      "expr": "shock",
+      "slot": "right",
+      "motion": "nod",
+      "action": "bật đèn quét, mắt tròn xoe",
+      "text": "Không bình thường chút nào luôn ạ! Bảy hòm toàn nguyên mẫu quái dị, em xem bản vẽ mà hoa cả mắt."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "soppo",
+      "expr": "excited",
+      "slot": "left",
+      "motion": "jump",
+      "action": "xoay cờ-lê, nhảy chân sáo quanh đống hòm",
+      "text": "Khui đi khui đi! Cái nào nổ được thì cho Soppo xem trước nha!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "leva",
+      "expr": "smug",
+      "slot": "right",
+      "motion": "nod",
+      "action": "tựa bàn, cười nửa miệng",
+      "text": "Fufu~ Cứ từ từ mà khui. Giờ tư vấn của 404 bắt đầu tính từ lúc này đấy, Chỉ huy."
+    },
+    {
+      "type": "narration",
+      "chapter": "intro",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 1 // MA THUẬT NHỰA HỘP THẬP NIÊN 80",
+      "title": "CỤM 1: MA THUẬT NHỰA HỘP THẬP NIÊN 80",
+      "text": "",
+      "clear_stage": true
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w1",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep19_hk_caws",
+      "index": 1,
+      "name": "HK CAWS",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/bc/HK_CAWS.jpg",
+      "bullets": [
+        "Shotgun bullpup tự động do Heckler & Koch hợp tác Winchester/Olin phát triển thập niên 1980 cho chương trình CAWS của quân đội Mỹ; giật nòng ngắn, đệm giảm giật thẳng trục, băng 10 viên, khoảng 240 phát/phút.",
+        "Dùng đạn riêng 18.5×76mmR có đai để không nạp nhầm vào súng 12-gauge thường, bắn bi vonfram hoặc mũi tên thép tới 100–150 m.",
+        "Nhân sự gắn liền: CAWS (GFL1, SG 5 sao) ➔ GFL2: chưa ra mắt. Chưa có mặt trên tàu Elmo."
+      ],
+      "full_lore": "Shotgun bullpup tự động do Heckler & Koch hợp tác Winchester/Olin phát triển thập niên 1980 cho chương trình CAWS của quân đội Mỹ; giật nòng ngắn, đệm giảm giật thẳng trục, băng 10 viên, khoảng 240 phát/phút. Dùng đạn riêng 18.5×76mmR có đai để không nạp nhầm vào súng 12-gauge thường, bắn bi vonfram hoặc mũi tên thép tới 100–150 m.",
+      "tdoll_note": "CAWS (GFL1, SG 5 sao) ➔ GFL2: chưa ra mắt. Chưa có mặt trên tàu Elmo.",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/e/ee/CAWS_S.png",
+      "tdoll_name": "CAWS",
+      "tdoll_ver": "GFL1"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w1",
+      "speaker": "mechty",
+      "expr": "sleep",
+      "slot": "left",
+      "motion": "nod",
+      "action": "hé một mắt, ôm chặt gối",
+      "text": "Ủa… cái hộp vuông chành chạnh này giống G11 của em bị bơm phồng lên gấp rưỡi vậy. Em họ nhà H&K hả…"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w1",
+      "speaker": "persica",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "gõ nhẹ viên đạn có đai",
+      "text": "Người Đức làm chốt chống nạp nhầm rất chuẩn. Tiếc là chương trình bị hủy vì quá đắt, không thì mấy khẩu shotgun bơm nghỉ hưu sớm rồi."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w1",
+      "speaker": "vepley",
+      "expr": "starryeye",
+      "slot": "left",
+      "motion": "nod",
+      "action": "mắt sáng lấp lánh, nhón chân ngó",
+      "text": "Oa! Y như đạo cụ MV chiến binh vũ trụ luôn á! Bắn ra cả mưa phi tiêu thép thì ngầu bá cháy luôn!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w1",
+      "speaker": "mechty",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "nod",
+      "action": "kéo túi ngủ lại gần, sờ lưng súng",
+      "text": "Chị CAWS thích mấy con vật xứ tuyết chắc không phiền đâu nhỉ… Lưng súng phẳng thế này kê đầu êm lắm."
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w2",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.06,
+      "weapon_key": "ep19_pancor_jackhammer",
+      "index": 2,
+      "name": "Pancor Jackhammer",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/46/Jackhammer_blow.jpg",
+      "bullets": [
+        "Shotgun bullpup 12-gauge do John Anderson thiết kế năm 1984, hộp ổ xoay “Ammo Cassette” 10 viên, khoảng 240 phát/phút; khí thuốc đẩy nòng trượt về trước, rãnh zíc-zắc xoay ổ, và hộp đạn tháo ra có thể gắn kíp đạp thành mìn “Bear Trap”.",
+        "Nổi danh trong truyền thuyết bờ Tây, nhưng chỉ có 3 nguyên mẫu hoạt động được (nay còn 1) và thay đạn quá chậm để ra trận.",
+        "Nhân sự gắn liền: MK3A1 (GFL1, SG 5 sao) ➔ GFL2: chưa ra mắt. Chưa có mặt trên tàu Elmo."
+      ],
+      "full_lore": "Shotgun bullpup 12-gauge do John Anderson thiết kế năm 1984, hộp ổ xoay “Ammo Cassette” 10 viên, khoảng 240 phát/phút; khí thuốc đẩy nòng trượt về trước, rãnh zíc-zắc xoay ổ, và hộp đạn tháo ra có thể gắn kíp đạp thành mìn “Bear Trap”. Nổi danh trong truyền thuyết bờ Tây, nhưng chỉ có 3 nguyên mẫu hoạt động được (nay còn 1) và thay đạn quá chậm để ra trận.",
+      "tdoll_note": "MK3A1 (GFL1, SG 5 sao) ➔ GFL2: chưa ra mắt. Chưa có mặt trên tàu Elmo.",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/3/36/MK3A1_S.png",
+      "tdoll_name": "MK3A1",
+      "tdoll_ver": "GFL1"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w2",
+      "speaker": "persica",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "bật cười, lắc nhẹ cốc cà phê",
+      "text": "Nhớ con bé MK3A1 ghê. Suốt ngày cầm cờ-lê đập cửa phòng nghiên cứu đòi làm trợ lý, hết đòi độ tay giả lại đòi xây pháo đài cho Chỉ huy."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w2",
+      "speaker": "soppo",
+      "expr": "excited",
+      "slot": "right",
+      "motion": "jump",
+      "action": "hai mắt đỏ rực, ôm chầm hộp đạn",
+      "text": "Khoan!! Gắn kíp vào là mười phát nổ cùng lúc á? Thiên tài! Cho Soppo giữ nha, em hứa chỉ đặt ngoài bãi rác!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w2",
+      "speaker": "persica",
+      "expr": "smug",
+      "slot": "left",
+      "motion": "nod",
+      "action": "chỉ vào ốp súng phía trước",
+      "text": "Nhưng thay cái băng này giữa trận thì địch ăn xong bữa tối quay lại, em vẫn chưa lắp xong đâu."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w2",
+      "speaker": "vepley",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "vỗ tay rào rào",
+      "text": "Cả thế giới còn đúng một khẩu mà rơi trúng kho mình! Hàng hiếm bậc nhất luôn đó Chỉ huy ơi!"
+    },
+    {
+      "type": "narration",
+      "chapter": "w2",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 2 // DỊ NHÂN SÚNG NGẮN",
+      "title": "CỤM 2: DỊ NHÂN SÚNG NGẮN",
+      "text": "",
+      "clear_stage": true
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w3",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.02,
+      "weapon_key": "ep19_webley_fosbery_autorevolver",
+      "index": 3,
+      "name": "Webley-Fosbery Autorevolver",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "Súng lục",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Webley-Fosbery_Handgun.jpg",
+      "bullets": [
+        "Do Trung tá George Fosbery phát minh, Webley & Scott sản xuất 1901–1924 khoảng 4.750 khẩu; lực giật đẩy cả cụm nòng và ổ đạn lùi trên ray, chốt chạy trong rãnh zíc-zắc xoay ổ và tự lên búa.",
+        "Có bản .455 Webley (6 viên) và .38 ACP (8 viên); cò nhẹ, bắn nhanh, nhưng phải cầm thật chắc và rất sợ bùn chiến hào.",
+        "Nhân sự gắn liền: Không có chính chủ. Webley (GFL1, khẩu Mk VI cùng xưởng) chưa có mặt trên tàu Elmo."
+      ],
+      "full_lore": "Do Trung tá George Fosbery phát minh, Webley & Scott sản xuất 1901–1924 khoảng 4.750 khẩu; lực giật đẩy cả cụm nòng và ổ đạn lùi trên ray, chốt chạy trong rãnh zíc-zắc xoay ổ và tự lên búa. Có bản .455 Webley (6 viên) và .38 ACP (8 viên); cò nhẹ, bắn nhanh, nhưng phải cầm thật chắc và rất sợ bùn chiến hào.",
+      "tdoll_note": "Không có chính chủ. Webley (GFL1, khẩu Mk VI cùng xưởng) chưa có mặt trên tàu Elmo.",
+      "clear_stage": true,
+      "bgm_cmd": "switch:kalina_shop"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "welrod",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "nâng súng soi dấu khắc Birmingham",
+      "text": "Đúng chất quý ông Anh: thanh lịch, cầu kỳ và hơi lập dị. Nhìn khung bẻ nòng này, tôi lại nhớ đồng hương Webley.",
+      "sfx": "revolver_spin"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "persica",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "shake",
+      "action": "đập bàn cái rầm",
+      "text": "Khoan! Rãnh cam zíc-zắc! Ý tưởng xoay ổ kiểu này đúng là cụ tổ của khẩu Jackhammer hòm bên cạnh. Cách nhau hơn tám mươi năm đấy!",
+      "sfx": "table_slap"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "mechty",
+      "expr": "shock",
+      "slot": "left",
+      "motion": "recoil",
+      "action": "giật mình ôm gối, mắt nhắm tịt",
+      "text": "Tiến sĩ… toán học thì để lúc em thức hẳn rồi hãy hét…"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "leva",
+      "expr": "smug",
+      "slot": "right",
+      "motion": "nod",
+      "action": "liếc đường ray hở bên hông súng",
+      "text": "Đẹp thì đẹp, gặp bão cát với bùn đầm lầy là bắn hai phát thành búa gõ đinh. Bán cho đám nhà giàu Diamond City thì hơn."
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w4",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep19_wildey_survivor",
+      "index": 4,
+      "name": "Wildey Survivor",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "Súng lục",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/72/Wildey_IMG_6827-8.jpg",
+      "bullets": [
+        "Súng ngắn thép không gỉ của Wildey J.",
+        "Moore, trích khí quanh nòng kèm van chỉnh áp, khóa nòng xoay 3 vấu; dùng .45 Winchester Magnum hoặc .475 Wildey Magnum (băng 7 viên), nặng khoảng 1,8–2,1 kg.",
+        "Bộ phim Death Wish 3 (1985) với Charles Bronson khiến đơn hàng tăng vọt, góp phần cứu hãng khỏi phá sản.",
+        "Nhân sự gắn liền: Không có chính chủ. Desert Eagle (GFL1, HG 5 sao), “đồng nghiệp” cùng phân khúc, chưa có mặt trên tàu Elmo."
+      ],
+      "full_lore": "Súng ngắn thép không gỉ của Wildey J. Moore, trích khí quanh nòng kèm van chỉnh áp, khóa nòng xoay 3 vấu; dùng .45 Winchester Magnum hoặc .475 Wildey Magnum (băng 7 viên), nặng khoảng 1,8–2,1 kg. Bộ phim Death Wish 3 (1985) với Charles Bronson khiến đơn hàng tăng vọt, góp phần cứu hãng khỏi phá sản.",
+      "tdoll_note": "Không có chính chủ. Desert Eagle (GFL1, HG 5 sao), “đồng nghiệp” cùng phân khúc, chưa có mặt trên tàu Elmo.",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "lenna",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "giơ súng bằng hai tay, tạo dáng phim hành động",
+      "text": "Chị 45 nhìn nè! Y như anh họ của Desert Eagle mà dài hơn, bóng hơn, ngầu hơn luôn!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "lenna",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "xoay thử vòng van đầu nòng",
+      "text": "Lại còn vặn chỉnh được khí thuốc như súng trường nữa. Súng ngắn gì mà tham lam ghê á!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "leva",
+      "expr": "helpless",
+      "slot": "right",
+      "motion": "nod",
+      "action": "nhấc viên .475 to đùng, xoa thái dương",
+      "text": "Lên phim nhìn oai thế thôi em. Riêng tiền đồng với thuốc phóng để Mayling đúc đạn cũng đủ thủng đáy quỹ Caps rồi."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "leva",
+      "expr": "smug",
+      "slot": "right",
+      "motion": "nod",
+      "action": "liếc sang Chỉ huy, cười tủm tỉm",
+      "text": "Trừ khi ngài muốn vào vai người hùng trừ gian, xách súng ngắn đi săn gấu Yao Guai."
+    },
+    {
+      "type": "narration",
+      "chapter": "w4",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 3 // BA HUYỀN THOẠI TRÁI KHOÁY",
+      "title": "CỤM 3: BA HUYỀN THOẠI TRÁI KHOÁY",
+      "text": "",
+      "clear_stage": true
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w5",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.06,
+      "weapon_key": "ep19_amac_1500",
+      "index": 5,
+      "name": "AMAC-1500",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "Bắn tỉa & Bán tự động",
+      "image": "assets/weapons/amac1500.jpg",
+      "bullets": [
+        "Súng bắn tỉa .50 BMG (12.7×99mm) phát một, phát triển từ RAI Model 500 đầu thập niên 1980 cho lính đặc nhiệm Mỹ, sau được Iver Johnson sản xuất; báng rút, chân chống, loa giảm giật, nặng khoảng 13–14 kg.",
+        "Mỗi phát phải tháo hẳn khóa nòng để cài đạn rồi lắp lại, đổi tốc độ lấy thân ống kín, cứng vững và chính xác.",
+        "Nhân sự gắn liền: Không có chính chủ. M82A1, M99 và TAC-50 (GFL1) cùng phân khúc đều chưa có mặt trên tàu Elmo."
+      ],
+      "full_lore": "Súng bắn tỉa .50 BMG (12.7×99mm) phát một, phát triển từ RAI Model 500 đầu thập niên 1980 cho lính đặc nhiệm Mỹ, sau được Iver Johnson sản xuất; báng rút, chân chống, loa giảm giật, nặng khoảng 13–14 kg. Mỗi phát phải tháo hẳn khóa nòng để cài đạn rồi lắp lại, đổi tốc độ lấy thân ống kín, cứng vững và chính xác.",
+      "tdoll_note": "Không có chính chủ. M82A1, M99 và TAC-50 (GFL1) cùng phân khúc đều chưa có mặt trên tàu Elmo.",
+      "clear_stage": true,
+      "bgm_cmd": "switch:refitting"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "asteria",
+      "expr": "serious",
+      "slot": "left",
+      "motion": "nod",
+      "action": "rút cả cụm khóa nòng rồi đẩy vào cạch một tiếng",
+      "text": "Tối giản đến mức tàn nhẫn thật — bỏ hẳn khe nạp băng nên thân ống cứng hơn hẳn, từng viên .50 đi cực chuẩn.",
+      "sfx": "gun_rack"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "asteria",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "áp mắt vào kính ngắm",
+      "text": "Chậm hơn M82A1, nhưng cần đúng một phát xuyên buồng lái Vertibird từ cây số rưỡi thì tôi tin khẩu này."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "mayling",
+      "expr": "scared",
+      "slot": "right",
+      "motion": "nod",
+      "action": "hí hoáy ghi vào sổ",
+      "text": "Phải ghi đỏ mới được: đánh rơi cục khóa nòng vào bụi rậm là nguyên cây súng thành ống nước luôn đó ạ!",
+      "sfx": "sweat_drop"
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w6",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.02,
+      "weapon_key": "ep19_remington_model_eight",
+      "index": 6,
+      "name": "Remington Model Eight",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "Bắn tỉa & Bán tự động",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/69/Remington_Model_8_Semiauto_Rifle-NMAH-AHB2015q114741.jpg",
+      "bullets": [
+        "Súng trường bán tự động giật nòng dài của John Browning (bằng sáng chế 1900), Remington sản xuất 1905–1936, nòng thật giấu trong ống bọc cùng lò xo hồi vị, nổi tiếng với đạn .35 Remington.",
+        "Bản tiêu chuẩn có hộp đạn cố định 5 viên; một khẩu độ băng 15 viên cho cảnh sát đã theo cựu Texas Ranger Frank Hamer trong trận phục kích Bonnie và Clyde năm 1934.",
+        "Nhân sự gắn liền: Không có chính chủ. Chauchat (cùng nguyên lý giật nòng dài) và M870 (cùng hãng) chưa có mặt trên tàu Elmo."
+      ],
+      "full_lore": "Súng trường bán tự động giật nòng dài của John Browning (bằng sáng chế 1900), Remington sản xuất 1905–1936, nòng thật giấu trong ống bọc cùng lò xo hồi vị, nổi tiếng với đạn .35 Remington. Bản tiêu chuẩn có hộp đạn cố định 5 viên; một khẩu độ băng 15 viên cho cảnh sát đã theo cựu Texas Ranger Frank Hamer trong trận phục kích Bonnie và Clyde năm 1934.",
+      "tdoll_note": "Không có chính chủ. Chauchat (cùng nguyên lý giật nòng dài) và M870 (cùng hãng) chưa có mặt trên tàu Elmo.",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w6",
+      "speaker": "persica",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "gõ móng tay lên ống nòng dày cộp",
+      "text": "Đố biết sao nó phình thế này? Bên trong là nguyên cái nòng thật trượt tới trượt lui cùng lò xo đấy. Cụ Browning đúng là quái vật."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w6",
+      "speaker": "persica",
+      "expr": "sad",
+      "slot": "left",
+      "motion": "shake",
+      "action": "nhấp cà phê, lắc đầu",
+      "text": "Chauchat cũng giật nòng dài y vậy, mỗi tội gia công ẩu quá, làm con bé hồi ở Griffin mang tiếng kẹt đạn mãi."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w6",
+      "speaker": "welrod",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "lôi băng 15 viên từ ngăn phụ, mắt sáng lên",
+      "text": "Bản cảnh sát từng theo Frank Hamer phục kích Bonnie và Clyde này! À, Remington cũng từng làm cả loạt M1903 đấy, lát nhớ kể Springfield nghe."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w6",
+      "speaker": "asteria",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "đo độ dày lớp ống bọc",
+      "text": "Vỏ bọc bảo vệ nòng khỏi va đập, nòng trượt bên trong mà đường đạn vẫn ổn định — với công nghệ năm 1905 thì đúng là đáng nể thật."
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w7",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep19_mas_38_submachine_gun",
+      "index": 7,
+      "name": "MAS-38 Submachine Gun",
+      "subtitle": "Elmo Armory",
+      "source_mod": "Elmo Armory",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/74/MAS-38.jpg",
+      "bullets": [
+        "Tiểu liên Pháp của xưởng Saint-Étienne (1938–1949), đạn 7.65×20mm Longue, băng 32 viên, khoảng 600–700 phát/phút, giật rất nhẹ.",
+        "Khóa nòng trượt chéo vào báng khiến thân súng trông gãy góc, cò gập về trước làm chốt an toàn; du kích Ý được cho là đã dùng nó xử tử Mussolini tháng 4/1945.",
+        "Nhân sự gắn liền: MAS-38 (GFL1, SMG 3 sao) ➔ GFL2: chưa ra mắt. Chưa có mặt trên tàu Elmo."
+      ],
+      "full_lore": "Tiểu liên Pháp của xưởng Saint-Étienne (1938–1949), đạn 7.65×20mm Longue, băng 32 viên, khoảng 600–700 phát/phút, giật rất nhẹ. Khóa nòng trượt chéo vào báng khiến thân súng trông gãy góc, cò gập về trước làm chốt an toàn; du kích Ý được cho là đã dùng nó xử tử Mussolini tháng 4/1945.",
+      "tdoll_note": "MAS-38 (GFL1, SMG 3 sao) ➔ GFL2: chưa ra mắt. Chưa có mặt trên tàu Elmo.",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/b/b0/MAS-38_S.png",
+      "tdoll_name": "MAS-38",
+      "tdoll_ver": "GFL1"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "mayling",
+      "expr": "shock",
+      "slot": "right",
+      "motion": "nod",
+      "action": "đặt súng lên bàn rồi nghiêng đầu ba mươi độ",
+      "text": "Chỉ huy ơi… khẩu này bị xe bọc thép cán cong, hay nó vốn vẹo sườn thế này thật ạ?!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "lenna",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "ôm bụng cười ngặt nghẽo",
+      "text": "Đặc sản Pháp đó! MAS-38 lãng mạn hay cười, đội vương miện, giắt bốn thanh kiếm, mà súng thì cong queo mắc cười muốn xỉu!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "asteria",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "gập cò về trước kêu tách, nhướng mày",
+      "text": "Trông như phế phẩm, nhưng khóa nòng đâm chéo vào báng để ghìm nòng thì khéo thật. Chỉ tội đạn yếu, lại khó kiếm.",
+      "sfx": "safety_click"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "leva",
+      "expr": "serious",
+      "slot": "left",
+      "motion": "nod",
+      "action": "gõ ngón tay lên thân súng cong, hạ giọng",
+      "text": "Đạn yếu nhưng đừng khinh nó. Mussolini được cho là đã đi đời vì một khẩu vẹo sườn y thế này đấy."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "persica",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "nod",
+      "action": "vẽ kín bảng trắng, mắt thâm quầng sáng rực",
+      "text": "Góc cam ba mươi độ, thêm hợp kim nhẹ… Con bé MK3A1 mà rơi xuống đây, hai cô trò tháo tung cái khoang này mất.",
+      "bg": "armory_main",
+      "bgm_cmd": "switch:vn_banter",
+      "bg_zoom": 1.0,
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "leva",
+      "expr": "smug",
+      "slot": "left",
+      "motion": "nod",
+      "action": "đẩy máy tính bảng trượt tới trước ngực Chỉ huy",
+      "text": "Phí tư vấn kỹ thuật kiêm dịch thuật đồ cổ, 350 Caps. Tôi ghi nợ sẵn rồi, không cần cảm ơn đâu~"
+    },
+    {
+      "type": "narration",
+      "chapter": "outro",
+      "bg": "armory_main",
+      "text": "Chỉ huy lặng lẽ nhìn tờ hóa đơn, liếc sang Mechty đang ngủ ngon lành trong túi ngủ rồi nhìn hình mìn Soppo vẽ trộm, cạn lời hoàn toàn.",
+      "bgm_cmd": "cut",
+      "fx": "deadpan",
+      "sfx": "awkward_cricket"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "mayling",
+      "expr": "shock",
+      "slot": "right",
+      "motion": "nod",
+      "action": "cúi sát màn hình radar, bỗng giật mình",
+      "text": "Khoan đã Chỉ huy ơi, radar bị nhiễu tĩnh điện ozone lạ lắm! Lỗ giun dạo này toàn ném ra nguyên mẫu quái dị thôi.",
+      "sfx": "electric_zap",
+      "bgm_cmd": "switch:science_secrecy"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "cheeta",
+      "expr": "smug",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "ôm mấy cuộn tụ cao áp, mái tóc hồng san hô lấp ló, rón rén lỉnh về bàn kỹ thuật",
+      "text": "Suỵt, em mượn tạm thôi mà. Để không thì phí, em có ý này hay lắm!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "mayling",
+      "expr": "angry",
+      "slot": "right",
+      "motion": "jump",
+      "action": "ngẩng phắt lên, hốt hoảng",
+      "text": "Cheeta! Mấy cuộn đó là tụ cao áp đấy, không phải kẹo đâu! Đứng lại ngay cho em!!",
+      "sfx": "sweat_drop"
+    }
+  ],
+  "summary_table": {
+    "title": "BẢNG TỔNG HỢP KIỂM KÊ KHÍ TÀI (ELMO GUN FACT — TẬP 19)",
+    "columns": [
+      "STT",
+      "Khí tài",
+      "Nguồn / Mod",
+      "Chủng loại / Tính năng",
+      "Nhân sự liên quan",
+      "Trên Elmo?"
+    ],
+    "rows": [
+      {
+        "stt": "1",
+        "weapon": "HK CAWS",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/b/bc/HK_CAWS.jpg",
+        "mod": "Elmo Armory / Đức – Mỹ",
+        "feature": "Shotgun bullpup tự động, 18.5×76mmR",
+        "personnel": "Mechty, Persica, Vepley, CAWS",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 6
+      },
+      {
+        "stt": "2",
+        "weapon": "Pancor Jackhammer",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/4/46/Jackhammer_blow.jpg",
+        "mod": "Elmo Armory / Mỹ",
+        "feature": "Shotgun bullpup tự động, 12-gauge, nòng trượt tới",
+        "personnel": "Persica, Soppo, Vepley, MK3A1",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 11
+      },
+      {
+        "stt": "3",
+        "weapon": "Webley-Fosbery Autorevolver",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Webley-Fosbery_Handgun.jpg",
+        "mod": "Elmo Armory / Anh",
+        "feature": "Ổ xoay bán tự động, .455 / .38 ACP",
+        "personnel": "Welrod, Persica, Leva",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 17
+      },
+      {
+        "stt": "4",
+        "weapon": "Wildey Survivor",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/7/72/Wildey_IMG_6827-8.jpg",
+        "mod": "Elmo Armory / Mỹ",
+        "feature": "Súng ngắn trích khí, .475 Wildey Magnum",
+        "personnel": "Lenna, Leva",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 22
+      },
+      {
+        "stt": "5",
+        "weapon": "AMAC-1500",
+        "image": "assets/weapons/amac1500.jpg",
+        "mod": "Elmo Armory / Mỹ",
+        "feature": "Súng bắn tỉa phát một, .50 BMG",
+        "personnel": "Asteria, Mayling Shen",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 28
+      },
+      {
+        "stt": "6",
+        "weapon": "Remington Model Eight",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/6/69/Remington_Model_8_Semiauto_Rifle-NMAH-AHB2015q114741.jpg",
+        "mod": "Elmo Armory / Mỹ",
+        "feature": "Súng trường bán tự động giật nòng dài, .35 Remington",
+        "personnel": "Persica, Welrod, Asteria",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 32
+      },
+      {
+        "stt": "7",
+        "weapon": "MAS-38 Submachine Gun",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/7/74/MAS-38.jpg",
+        "mod": "Elmo Armory / Pháp",
+        "feature": "Tiểu liên, 7.65×20mm Longue",
+        "personnel": "Mayling Shen, Lenna, Asteria, Leva",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 37
+      }
+    ]
+  }
+}

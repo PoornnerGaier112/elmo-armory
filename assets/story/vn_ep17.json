@@ -1,0 +1,1593 @@
+{
+  "id": "vn_ep17",
+  "episode": "17",
+  "series": "Elmo Gun Fact",
+  "short_tag": "TẬP 17 // BÁNH RĂNG TRIỆT GIẬT, SÚNG BOLTER",
+  "title": "Mùa 2 — Tập 17: Bánh Răng Triệt Giật, Súng Bolter Đời Thực Và Hội Đồng Cứu Dạ Dày",
+  "subtitle": "",
+  "prev_ep": {
+    "key": "ep16",
+    "label": "Tập 16"
+  },
+  "next_ep": {
+    "key": "ep18",
+    "label": "Tập 18"
+  },
+  "backgrounds": {
+    "armory_main": {
+      "label": "Khoang Khí Tài Tàu Elmo",
+      "path": "assets/bg/vn/armory_main.webp",
+      "position": "50% 48%"
+    },
+    "armory_workbench": {
+      "label": "Bàn Cơ Khí — Xưởng Kiểm Kê",
+      "path": "assets/bg/vn/armory_workbench.webp",
+      "position": "50% 52%"
+    },
+    "armory_ordnance": {
+      "label": "Khu Khí Tài Đặc Chủng",
+      "path": "assets/bg/vn/armory_ordnance.webp",
+      "position": "50% 50%"
+    },
+    "elmo_deck_outside": {
+      "label": "Mạn Tàu Elmo — Ngoại Cảnh Commonwealth",
+      "path": "assets/bg/vn/elmo_deck_outside.webp",
+      "position": "50% 45%"
+    },
+    "zucchero_cafe": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
+    "sanctuary_hills": {
+      "label": "Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/sanctuary_hills.webp",
+      "position": "50% 46%"
+    },
+    "vault111_outside": {
+      "label": "Sườn Đồi Vault 111 — Commonwealth",
+      "path": "assets/bg/vn/vault111_outside.webp",
+      "position": "50% 48%"
+    },
+    "firing_range": {
+      "label": "Bãi Bắn Ngoại Ô Sanctuary Hills — Commonwealth",
+      "path": "assets/bg/vn/firing_range.webp",
+      "position": "50% 45%"
+    },
+    "elmo_lab": {
+      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "path": "assets/bg/vn/elmo_lab.webp",
+      "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
+    }
+  },
+  "sfx": {
+    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
+    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
+    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
+    "book_slam": "assets/sfx/vn/book_slam.mp3",
+    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
+    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3",
+    "door_kick": "assets/sfx/vn/door_kick.mp3",
+    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
+    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
+    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
+    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
+    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
+    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
+    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
+    "record_cut": "assets/sfx/vn/record_cut.mp3",
+    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
+    "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
+    "table_slap": "assets/sfx/vn/table_slap.mp3",
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
+    "safety_click": "assets/sfx/vn/safety_click.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
+  },
+  "bgm": {
+    "gfl1_base": {
+      "id": "gfl1_base",
+      "mood": "main_daily",
+      "title": "[Chính] GFL1 — Base / Logistics Ambient",
+      "src": "assets/bgm/story/story_gfl1_base.mp3"
+    },
+    "refitting": {
+      "id": "refitting",
+      "mood": "tech_mystery",
+      "title": "[Công Nghệ] Refitting Room — Elmo Armory",
+      "src": "assets/bgm/refitting_room.mp3"
+    },
+    "vn_tension": {
+      "id": "vn_tension",
+      "mood": "tension_climax",
+      "title": "[Cao Trào] Enemies at Hand — Tactical Tension",
+      "src": "assets/bgm/vn/elmo_tension_beat.mp3"
+    },
+    "whisper": {
+      "id": "whisper",
+      "mood": "calm_emotional",
+      "title": "[Êm/Kết] Whisper — Rest Room",
+      "src": "assets/bgm/calm/whisper.mp3"
+    },
+    "kalina_shop": {
+      "id": "kalina_shop",
+      "mood": "banter_comedy",
+      "title": "[Vui/Hài] Kalina's Shop — GFL1 OST",
+      "src": "assets/bgm/arcade/bgm_quiz.mp3"
+    }
+  },
+  "characters": {
+    "alva": {
+      "id": "alva",
+      "name": "Alva (AN-94)",
+      "short": "Alva",
+      "group": "gfl2_live2d",
+      "doll_id": "gfl2_alva",
+      "faction": "DEFY",
+      "faction_tag": "TASK FORCE DEFY",
+      "color": "#d9534f",
+      "episodes": [
+        "EP37",
+        "EP38",
+        "EP39",
+        "EP40",
+        "EP41",
+        "EP42",
+        "EP43",
+        "EP44"
+      ],
+      "source": "live2d_0x795e69d8",
+      "model_id": "Alva SSR",
+      "paste_y": 164,
+      "crop_lock": {
+        "crop_x0": 284,
+        "crop_y0": 71,
+        "crop_x1": 1322,
+        "crop_y1": 1378,
+        "scale": 0.5020206212269719,
+        "out_w": 545,
+        "paste_x": 12,
+        "paste_y": 164,
+        "face_y_pct": 35.0,
+        "face_h_px": 171.9,
+        "shoulder_w_px": 367.5,
+        "recommended_scale": 0.88,
+        "recommended_offset_y": 17
+      },
+      "scale": 1.17,
+      "offsetY": 4,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/alva_daily01.mp3",
+      "sprites": {
+        "neutral": "assets/vn_sprites/alva/EMO_Alf_Idle_01.webp",
+        "happy": "assets/vn_sprites/alva/EMO_Alf_Smile_01.webp",
+        "angry": "assets/vn_sprites/alva/EMO_Alf_Angry_01.webp",
+        "shock": "assets/vn_sprites/alva/EMO_Alf_Shock_01.webp",
+        "serious": "assets/vn_sprites/alva/EMO_Alf_Vigilant_01.webp",
+        "sad": "assets/vn_sprites/alva/EMO_Alf_Sad_01.webp",
+        "happiness": "assets/vn_sprites/alva/EMO_Alf_Happiness_01.webp",
+        "nervous": "assets/vn_sprites/alva/EMO_Alf_Nervous_01.webp",
+        "pain": "assets/vn_sprites/alva/EMO_Alf_Pain_01.webp",
+        "smile": "assets/vn_sprites/alva/EMO_Alf_Smile_01.webp",
+        "vigilant": "assets/vn_sprites/alva/EMO_Alf_Vigilant_01.webp"
+      },
+      "sprite_files": {
+        "EMO_Alf_Idle_01.webp": {
+          "file": "assets/vn_sprites/alva/EMO_Alf_Idle_01.webp",
+          "nuance": "idle",
+          "raw_expression": "EMO_Alf_Idle_01",
+          "suggested_tag": "neutral",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Alva SSR",
+          "width": 545,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 48.1
+        },
+        "EMO_Alf_Sad_01.webp": {
+          "file": "assets/vn_sprites/alva/EMO_Alf_Sad_01.webp",
+          "nuance": "sad",
+          "raw_expression": "EMO_Alf_Sad_01",
+          "suggested_tag": "sad",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Alva SSR",
+          "width": 545,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 48.1
+        },
+        "EMO_Alf_Pain_01.webp": {
+          "file": "assets/vn_sprites/alva/EMO_Alf_Pain_01.webp",
+          "nuance": "pain",
+          "raw_expression": "EMO_Alf_Pain_01",
+          "suggested_tag": "sad",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Alva SSR",
+          "width": 545,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 48.1
+        },
+        "EMO_Alf_Angry_01.webp": {
+          "file": "assets/vn_sprites/alva/EMO_Alf_Angry_01.webp",
+          "nuance": "angry",
+          "raw_expression": "EMO_Alf_Angry_01",
+          "suggested_tag": "angry",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Alva SSR",
+          "width": 545,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 48.1
+        },
+        "EMO_Alf_Shock_01.webp": {
+          "file": "assets/vn_sprites/alva/EMO_Alf_Shock_01.webp",
+          "nuance": "shock",
+          "raw_expression": "EMO_Alf_Shock_01",
+          "suggested_tag": "shock",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Alva SSR",
+          "width": 545,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 48.1
+        },
+        "EMO_Alf_Smile_01.webp": {
+          "file": "assets/vn_sprites/alva/EMO_Alf_Smile_01.webp",
+          "nuance": "smile",
+          "raw_expression": "EMO_Alf_Smile_01",
+          "suggested_tag": "happy",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Alva SSR",
+          "width": 545,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 48.2
+        },
+        "EMO_Alf_Nervous_01.webp": {
+          "file": "assets/vn_sprites/alva/EMO_Alf_Nervous_01.webp",
+          "nuance": "nervous",
+          "raw_expression": "EMO_Alf_Nervous_01",
+          "suggested_tag": null,
+          "source": "live2d_0x795e69d8",
+          "model_id": "Alva SSR",
+          "width": 545,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 48.2
+        },
+        "EMO_Alf_Vigilant_01.webp": {
+          "file": "assets/vn_sprites/alva/EMO_Alf_Vigilant_01.webp",
+          "nuance": "vigilant",
+          "raw_expression": "EMO_Alf_Vigilant_01",
+          "suggested_tag": null,
+          "source": "live2d_0x795e69d8",
+          "model_id": "Alva SSR",
+          "width": 545,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 48.1
+        },
+        "EMO_Alf_Happiness_01.webp": {
+          "file": "assets/vn_sprites/alva/EMO_Alf_Happiness_01.webp",
+          "nuance": "happiness",
+          "raw_expression": "EMO_Alf_Happiness_01",
+          "suggested_tag": null,
+          "source": "live2d_0x795e69d8",
+          "model_id": "Alva SSR",
+          "width": 545,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 48.1
+        }
+      }
+    },
+    "groza": {
+      "id": "groza",
+      "name": "Groza (OTs-14)",
+      "short": "Groza",
+      "group": "gfl2_live2d",
+      "doll_id": "gfl2_groza",
+      "faction": "Elmo Core",
+      "faction_tag": "ELMO SQUAD LEADER",
+      "color": "#f07c24",
+      "episodes": [
+        "EP37",
+        "EP38",
+        "EP39",
+        "EP40",
+        "EP41",
+        "EP42",
+        "EP43",
+        "EP44"
+      ],
+      "source": "live2d_0x795e69d8",
+      "model_id": "Groza SR",
+      "paste_y": 204,
+      "crop_lock": {
+        "crop_x0": 340,
+        "crop_y0": 74,
+        "crop_x1": 1193,
+        "crop_y1": 956,
+        "scale": 0.6982151629277877,
+        "out_w": 620,
+        "paste_x": 12,
+        "paste_y": 204,
+        "face_y_pct": 35.0,
+        "face_h_px": 172.0,
+        "shoulder_w_px": 305.8,
+        "recommended_scale": 0.88,
+        "recommended_offset_y": 17
+      },
+      "scale": 1.23,
+      "offsetY": 4,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/groza_daily01.mp3",
+      "sprites": {
+        "neutral": "assets/vn_sprites/groza/EMO_Groza_R_Idle_01.webp",
+        "happy": "assets/vn_sprites/groza/EMO_Groza_R_Smile_01.webp",
+        "angry": "assets/vn_sprites/groza/EMO_Groza_R_Angry_01.webp",
+        "shock": "assets/vn_sprites/groza/EMO_Groza_R_Surprised_01.webp",
+        "serious": "assets/vn_sprites/groza/EMO_Groza_R_Serious_01.webp",
+        "sad": "assets/vn_sprites/groza/EMO_Groza_R_Cry_01.webp",
+        "angry_02": "assets/vn_sprites/groza/EMO_Groza_R_Angry_02.webp",
+        "controlled": "assets/vn_sprites/groza/EMO_Groza_R_Controlled_01.webp",
+        "cry": "assets/vn_sprites/groza/EMO_Groza_R_Cry_01.webp",
+        "cry_02": "assets/vn_sprites/groza/EMO_Groza_R_Cry_02.webp",
+        "cry_03": "assets/vn_sprites/groza/EMO_Groza_R_Cry_03.webp",
+        "helpless": "assets/vn_sprites/groza/EMO_Groza_R_Helpless_01.webp",
+        "jealous": "assets/vn_sprites/groza/EMO_Groza_R_Jealous_01.webp",
+        "pain": "assets/vn_sprites/groza/EMO_Groza_R_Pain_01.webp",
+        "serious_02": "assets/vn_sprites/groza/EMO_Groza_R_Serious_02.webp",
+        "smile": "assets/vn_sprites/groza/EMO_Groza_R_Smile_01.webp",
+        "surprised": "assets/vn_sprites/groza/EMO_Groza_R_Surprised_01.webp",
+        "tender": "assets/vn_sprites/groza/EMO_Groza_R_Tender_01.webp",
+        "think": "assets/vn_sprites/groza/EMO_Groza_R_Think_01.webp",
+        "uneasy": "assets/vn_sprites/groza/EMO_Groza_R_Uneasy_01.webp",
+        "uneasy_02": "assets/vn_sprites/groza/EMO_Groza_R_Uneasy_02.webp",
+        "vigilant": "assets/vn_sprites/groza/EMO_Groza_R_Vigilant_01.webp",
+        "worry": "assets/vn_sprites/groza/EMO_Groza_R_Worry_01.webp"
+      },
+      "sprite_files": {
+        "EMO_Groza_R_Idle_01.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Idle_01.webp",
+          "nuance": "idle",
+          "raw_expression": "EMO_Groza_R_Idle_01",
+          "suggested_tag": "neutral",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.9
+        },
+        "EMO_Groza_R_Cry_01.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Cry_01.webp",
+          "nuance": "cry",
+          "raw_expression": "EMO_Groza_R_Cry_01",
+          "suggested_tag": "sad",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.9
+        },
+        "EMO_Groza_R_Cry_02.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Cry_02.webp",
+          "nuance": "cry_02",
+          "raw_expression": "EMO_Groza_R_Cry_02",
+          "suggested_tag": "sad",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 47.1
+        },
+        "EMO_Groza_R_Cry_03.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Cry_03.webp",
+          "nuance": "cry_03",
+          "raw_expression": "EMO_Groza_R_Cry_03",
+          "suggested_tag": "sad",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 47.2
+        },
+        "EMO_Groza_R_Pain_01.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Pain_01.webp",
+          "nuance": "pain",
+          "raw_expression": "EMO_Groza_R_Pain_01",
+          "suggested_tag": "sad",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.9
+        },
+        "EMO_Groza_R_Angry_01.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Angry_01.webp",
+          "nuance": "angry",
+          "raw_expression": "EMO_Groza_R_Angry_01",
+          "suggested_tag": "angry",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.8
+        },
+        "EMO_Groza_R_Angry_02.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Angry_02.webp",
+          "nuance": "angry_02",
+          "raw_expression": "EMO_Groza_R_Angry_02",
+          "suggested_tag": "angry",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.7
+        },
+        "EMO_Groza_R_Smile_01.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Smile_01.webp",
+          "nuance": "smile",
+          "raw_expression": "EMO_Groza_R_Smile_01",
+          "suggested_tag": "happy",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.9
+        },
+        "EMO_Groza_R_Think_01.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Think_01.webp",
+          "nuance": "think",
+          "raw_expression": "EMO_Groza_R_Think_01",
+          "suggested_tag": "serious",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.9
+        },
+        "EMO_Groza_R_Worry_01.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Worry_01.webp",
+          "nuance": "worry",
+          "raw_expression": "EMO_Groza_R_Worry_01",
+          "suggested_tag": "serious",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.9
+        },
+        "EMO_Groza_R_Tender_01.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Tender_01.webp",
+          "nuance": "tender",
+          "raw_expression": "EMO_Groza_R_Tender_01",
+          "suggested_tag": null,
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.6
+        },
+        "EMO_Groza_R_Uneasy_01.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Uneasy_01.webp",
+          "nuance": "uneasy",
+          "raw_expression": "EMO_Groza_R_Uneasy_01",
+          "suggested_tag": null,
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.9
+        },
+        "EMO_Groza_R_Uneasy_02.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Uneasy_02.webp",
+          "nuance": "uneasy_02",
+          "raw_expression": "EMO_Groza_R_Uneasy_02",
+          "suggested_tag": null,
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.8
+        },
+        "EMO_Groza_R_Jealous_01.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Jealous_01.webp",
+          "nuance": "jealous",
+          "raw_expression": "EMO_Groza_R_Jealous_01",
+          "suggested_tag": null,
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.8
+        },
+        "EMO_Groza_R_Serious_01.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Serious_01.webp",
+          "nuance": "serious",
+          "raw_expression": "EMO_Groza_R_Serious_01",
+          "suggested_tag": "serious",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.9
+        },
+        "EMO_Groza_R_Serious_02.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Serious_02.webp",
+          "nuance": "serious_02",
+          "raw_expression": "EMO_Groza_R_Serious_02",
+          "suggested_tag": "serious",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.8
+        },
+        "EMO_Groza_R_Helpless_01.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Helpless_01.webp",
+          "nuance": "helpless",
+          "raw_expression": "EMO_Groza_R_Helpless_01",
+          "suggested_tag": null,
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.9
+        },
+        "EMO_Groza_R_Vigilant_01.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Vigilant_01.webp",
+          "nuance": "vigilant",
+          "raw_expression": "EMO_Groza_R_Vigilant_01",
+          "suggested_tag": null,
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.9
+        },
+        "EMO_Groza_R_Surprised_01.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Surprised_01.webp",
+          "nuance": "surprised",
+          "raw_expression": "EMO_Groza_R_Surprised_01",
+          "suggested_tag": "shock",
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.9
+        },
+        "EMO_Groza_R_Controlled_01.webp": {
+          "file": "assets/vn_sprites/groza/EMO_Groza_R_Controlled_01.webp",
+          "nuance": "controlled",
+          "raw_expression": "EMO_Groza_R_Controlled_01",
+          "suggested_tag": null,
+          "source": "live2d_0x795e69d8",
+          "model_id": "Groza SR",
+          "width": 620,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 46.8
+        }
+      }
+    },
+    "koleda": {
+      "id": "koleda",
+      "name": "Koleda (AK-12)",
+      "short": "Koleda",
+      "faction": "DEFY",
+      "faction_tag": "TASK FORCE DEFY",
+      "color": "#d9534f",
+      "scale": 0.99,
+      "offsetY": 4,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/koleda_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/koleda/EMO_Koleda_Idle_01.webp",
+        "neutral": "assets/vn_sprites/koleda/EMO_Koleda_Idle_01.webp",
+        "cry": "assets/vn_sprites/koleda/EMO_Koleda_Cry_01.webp",
+        "sad": "assets/vn_sprites/koleda/EMO_Koleda_Cry_01.webp",
+        "shy": "assets/vn_sprites/koleda/EMO_Koleda_Shy_01.webp",
+        "angry": "assets/vn_sprites/koleda/EMO_Koleda_Angry_01.webp",
+        "happy": "assets/vn_sprites/koleda/EMO_Koleda_Happy_01.webp",
+        "panic": "assets/vn_sprites/koleda/EMO_Koleda_Panic_01.webp",
+        "shock": "assets/vn_sprites/koleda/EMO_Koleda_Panic_01.webp",
+        "proud": "assets/vn_sprites/koleda/EMO_Koleda_Proud_01.webp",
+        "smug": "assets/vn_sprites/koleda/EMO_Koleda_Proud_01.webp",
+        "smile": "assets/vn_sprites/koleda/EMO_Koleda_Smile_01.webp",
+        "think": "assets/vn_sprites/koleda/EMO_Koleda_Think_01.webp",
+        "serious": "assets/vn_sprites/koleda/EMO_Koleda_Think_01.webp",
+        "worry": "assets/vn_sprites/koleda/EMO_Koleda_Worry_01.webp",
+        "injury": "assets/vn_sprites/koleda/EMO_Koleda_Injury_01.webp",
+        "laughing": "assets/vn_sprites/koleda/EMO_Koleda_laughing_01.webp",
+        "surprised": "assets/vn_sprites/koleda/EMO_Koleda_Surprised_01.webp",
+        "embarrassed": "assets/vn_sprites/koleda/EMO_Koleda_Embarrassed_01.webp",
+        "panic_02": "assets/vn_sprites/koleda/EMO_Koleda_Panic_02.webp",
+        "worry_02": "assets/vn_sprites/koleda/EMO_Koleda_Worry_02.webp"
+      }
+    },
+    "lee_enfield": {
+      "id": "lee_enfield",
+      "name": "Lee-Enfield",
+      "short": "Lee-Enfield",
+      "faction": "Griffin Legacy",
+      "faction_tag": "GRIFFIN LEGACY",
+      "color": "#d97706",
+      "scale": 0.99,
+      "offsetY": 4,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/lee_enfield_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "neutral": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "happy": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "smile": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "smug": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "shy": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "serious": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "sad": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "angry": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "shock": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp"
+      }
+    },
+    "m1_garand": {
+      "id": "m1_garand",
+      "name": "M1 Garand",
+      "short": "M1 Garand",
+      "faction": "Griffin Legacy",
+      "faction_tag": "GRIFFIN LEGACY",
+      "color": "#d97706",
+      "scale": 0.97,
+      "offsetY": 8,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/m1_garand_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/m1_garand/Whole.webp",
+        "neutral": "assets/vn_sprites/m1_garand/Whole.webp",
+        "serious": "assets/vn_sprites/m1_garand/Whole.webp",
+        "happy": "assets/vn_sprites/m1_garand/Whole.webp",
+        "angry": "assets/vn_sprites/m1_garand/Whole.webp",
+        "smug": "assets/vn_sprites/m1_garand/Whole.webp",
+        "shock": "assets/vn_sprites/m1_garand/Whole.webp",
+        "sad": "assets/vn_sprites/m1_garand/Whole.webp",
+        "shy": "assets/vn_sprites/m1_garand/Whole.webp"
+      }
+    },
+    "mayling": {
+      "id": "mayling",
+      "name": "Mayling Shen",
+      "short": "Mayling",
+      "faction": "Elmo Core",
+      "faction_tag": "ELMO ENGINEERING",
+      "color": "#f07c24",
+      "scale": 0.91,
+      "offsetY": 26,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/mayling_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Idle_01.webp",
+        "neutral": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Idle_01.webp",
+        "cry": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Cry_01.webp",
+        "sad": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Cry_01.webp",
+        "shy": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Shy_01.webp",
+        "angry": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Angry_01.webp",
+        "drunk": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Drunk_01.webp",
+        "smile": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Smile_01.webp",
+        "happy": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Smile_01.webp",
+        "scared": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Scared_01.webp",
+        "shock": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Scared_01.webp",
+        "serious": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Serious_01.webp",
+        "vigilant": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Vigilant_01.webp",
+        "exhausted": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Exhausted_01.webp",
+        "surprised": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Surprised_01.webp",
+        "tentative": "assets/vn_sprites/mayling/EMO_Mayling_NPC_Tentative_01.webp"
+      }
+    },
+    "ntw_20": {
+      "id": "ntw_20",
+      "name": "NTW-20",
+      "short": "NTW-20",
+      "group": "gfl1_guest",
+      "doll_id": "gfl1_ntw_20",
+      "faction": "Griffin Legacy",
+      "faction_tag": "GRIFFIN LEGACY",
+      "color": "#d97706",
+      "episodes": [
+        "EP37",
+        "EP38",
+        "EP39",
+        "EP40",
+        "EP41",
+        "EP42",
+        "EP43",
+        "EP44"
+      ],
+      "source": "gfl1_iop_wiki",
+      "model_id": "gfl1_ntw_20",
+      "paste_y": 130,
+      "crop_lock": {
+        "crop_x0": 175,
+        "crop_y0": 31,
+        "crop_x1": 908,
+        "crop_y1": 544,
+        "scale": 1.3444318325135578,
+        "out_w": 1009,
+        "paste_x": 12,
+        "paste_y": 130,
+        "face_y_pct": 35.0,
+        "face_h_px": 156.7,
+        "shoulder_w_px": 743.6,
+        "recommended_scale": 0.88,
+        "recommended_offset_y": 17
+      },
+      "scale": 1.11,
+      "offsetY": 4,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/ntw_20_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/ntw_20/Whole.webp",
+        "neutral": "assets/vn_sprites/ntw_20/Whole.webp",
+        "serious": "assets/vn_sprites/ntw_20/Whole.webp",
+        "happy": "assets/vn_sprites/ntw_20/Whole.webp",
+        "angry": "assets/vn_sprites/ntw_20/Whole.webp",
+        "smug": "assets/vn_sprites/ntw_20/Whole.webp",
+        "shock": "assets/vn_sprites/ntw_20/Whole.webp",
+        "sad": "assets/vn_sprites/ntw_20/Whole.webp",
+        "shy": "assets/vn_sprites/ntw_20/Whole.webp"
+      },
+      "sprite_files": {
+        "Whole.webp": {
+          "file": "assets/vn_sprites/ntw_20/Whole.webp",
+          "nuance": "whole",
+          "raw_expression": "NTW-20_Whole",
+          "suggested_tag": "neutral",
+          "source": "gfl1_iop_wiki",
+          "model_id": "gfl1_ntw_20",
+          "width": 1009,
+          "height": 820,
+          "face_y_pct": 35.0,
+          "size_kb": 117.7
+        }
+      }
+    },
+    "papasha": {
+      "id": "papasha",
+      "name": "Papasha (PPSh-41)",
+      "short": "Papasha",
+      "faction": "Doll Community",
+      "faction_tag": "DOLL COMMUNITY",
+      "color": "#38bdf8",
+      "scale": 1.1,
+      "offsetY": 22,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/papasha_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/papasha/EMO_Papasha_Idle_01.webp",
+        "neutral": "assets/vn_sprites/papasha/EMO_Papasha_Idle_01.webp",
+        "sad": "assets/vn_sprites/papasha/EMO_Papasha_Sad_01.webp",
+        "happy": "assets/vn_sprites/papasha/EMO_Papasha_Happy_01.webp",
+        "think": "assets/vn_sprites/papasha/EMO_Papasha_Think_01.webp",
+        "serious": "assets/vn_sprites/papasha/EMO_Papasha_Think_01.webp",
+        "nervous": "assets/vn_sprites/papasha/EMO_Papasha_Nervous_01.webp",
+        "surprised": "assets/vn_sprites/papasha/EMO_Papasha_Surprised_01.webp",
+        "shock": "assets/vn_sprites/papasha/EMO_Papasha_Surprised_01.webp",
+        "embarrassed": "assets/vn_sprites/papasha/EMO_Papasha_Embarrassed_01.webp",
+        "shy": "assets/vn_sprites/papasha/EMO_Papasha_Embarrassed_01.webp"
+      }
+    },
+    "persica": {
+      "id": "persica",
+      "name": "Tiến sĩ Persica",
+      "short": "Persica",
+      "faction": "16LAB",
+      "faction_tag": "16LAB · RESEARCH",
+      "color": "#c084fc",
+      "scale": 1.18,
+      "offsetY": 12,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/persica_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/persica/EMO_Persicaria_Idle_01.webp",
+        "neutral": "assets/vn_sprites/persica/EMO_Persicaria_Idle_01.webp",
+        "sad": "assets/vn_sprites/persica/EMO_Persicaria_Sad_01.webp",
+        "happy": "assets/vn_sprites/persica/EMO_Persicaria_Happy_01.webp",
+        "smile": "assets/vn_sprites/persica/EMO_Persicaria_Smile_01.webp",
+        "think": "assets/vn_sprites/persica/EMO_Persicaria_Think_01.webp",
+        "serious": "assets/vn_sprites/persica/EMO_Persicaria_Think_01.webp",
+        "ridicule": "assets/vn_sprites/persica/EMO_Persicaria_Ridicule_01.webp",
+        "smug": "assets/vn_sprites/persica/EMO_Persicaria_Ridicule_01.webp",
+        "surprised": "assets/vn_sprites/persica/EMO_Persicaria_Surprised_01.webp",
+        "shock": "assets/vn_sprites/persica/EMO_Persicaria_Surprised_01.webp"
+      }
+    },
+    "soppo": {
+      "id": "soppo",
+      "name": "Soppo (M4 SOPMOD II)",
+      "short": "Soppo",
+      "faction": "AR Team",
+      "faction_tag": "AR TEAM",
+      "color": "#4ea8de",
+      "scale": 0.97,
+      "offsetY": 8,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/soppo_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/soppo/EMO_Soppo_02_Idle_01.webp",
+        "neutral": "assets/vn_sprites/soppo/EMO_Soppo_02_Idle_01.webp",
+        "cry": "assets/vn_sprites/soppo/EMO_Soppo_02_Cry_01.webp",
+        "sad": "assets/vn_sprites/soppo/EMO_Soppo_02_Cry_01.webp",
+        "angry": "assets/vn_sprites/soppo/EMO_Soppo_02_Angry_01.webp",
+        "crazy": "assets/vn_sprites/soppo/EMO_Soppo_02_Crazy_01.webp",
+        "happy": "assets/vn_sprites/soppo/EMO_Soppo_02_Happy_01.webp",
+        "panic": "assets/vn_sprites/soppo/EMO_Soppo_02_Panic_01.webp",
+        "shock": "assets/vn_sprites/soppo/EMO_Soppo_02_Panic_01.webp",
+        "excited": "assets/vn_sprites/soppo/EMO_Soppo_02_Excited_01.webp",
+        "furious": "assets/vn_sprites/soppo/EMO_Soppo_02_Furious_01.webp",
+        "serious": "assets/vn_sprites/soppo/EMO_Soppo_02_Serious_01.webp",
+        "confused": "assets/vn_sprites/soppo/EMO_Soppo_02_Confused_01.webp",
+        "dissatisfied": "assets/vn_sprites/soppo/EMO_Soppo_02_Dissatisfied_01.webp"
+      }
+    },
+    "springfield": {
+      "id": "springfield",
+      "name": "Springfield",
+      "short": "Springfield",
+      "faction": "Zucchero Café",
+      "faction_tag": "ZUCCHERO CAFÉ",
+      "color": "#eab308",
+      "scale": 0.99,
+      "offsetY": 2,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/springfield_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/springfield/EMO_Springfield_Idle_01.webp",
+        "neutral": "assets/vn_sprites/springfield/EMO_Springfield_Idle_01.webp",
+        "wink": "assets/vn_sprites/springfield/EMO_Springfield_Wink_01.webp",
+        "smug": "assets/vn_sprites/springfield/EMO_Springfield_Wink_01.webp",
+        "happy": "assets/vn_sprites/springfield/EMO_Springfield_happy_01.webp",
+        "smirk": "assets/vn_sprites/springfield/EMO_Springfield_Smirk_01.webp",
+        "solemn": "assets/vn_sprites/springfield/EMO_Springfield_Solemn_01.webp",
+        "serious": "assets/vn_sprites/springfield/EMO_Springfield_Solemn_01.webp",
+        "helpless": "assets/vn_sprites/springfield/EMO_Springfield_Helpless_01.webp",
+        "thinking": "assets/vn_sprites/springfield/EMO_Springfield_Thinking_01.webp",
+        "surprised": "assets/vn_sprites/springfield/EMO_Springfield_Surprised_01.webp",
+        "shock": "assets/vn_sprites/springfield/EMO_Springfield_Surprised_01.webp"
+      }
+    },
+    "voymastina": {
+      "id": "voymastina",
+      "name": "Voymastina (AK-15)",
+      "short": "Voymastina",
+      "faction": "DEFY",
+      "faction_tag": "TASK FORCE DEFY",
+      "color": "#d9534f",
+      "scale": 1.03,
+      "offsetY": 0,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/voymastina_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/voymastina/EMO_Voymastina_Idle_01.webp",
+        "neutral": "assets/vn_sprites/voymastina/EMO_Voymastina_Idle_01.webp",
+        "eager": "assets/vn_sprites/voymastina/EMO_Voymastina_Eager_01.webp",
+        "think": "assets/vn_sprites/voymastina/EMO_Voymastina_Think_01.webp",
+        "serious": "assets/vn_sprites/voymastina/EMO_Voymastina_Think_01.webp",
+        "astonish": "assets/vn_sprites/voymastina/EMO_Voymastina_Astonish_01.webp",
+        "shock": "assets/vn_sprites/voymastina/EMO_Voymastina_Astonish_01.webp",
+        "disagree": "assets/vn_sprites/voymastina/EMO_Voymastina_Disagree_01.webp",
+        "supperss": "assets/vn_sprites/voymastina/EMO_Voymastina_Supperss_01.webp",
+        "satisfied": "assets/vn_sprites/voymastina/EMO_Voymastina_Satisfied_01.webp",
+        "surprised": "assets/vn_sprites/voymastina/EMO_Voymastina_Surprised_01.webp",
+        "happy": "assets/vn_sprites/voymastina/EMO_Voymastina_Satisfied_01.webp",
+        "suppress": "assets/vn_sprites/voymastina/EMO_Voymastina_Supperss_01.webp"
+      }
+    }
+  },
+  "chapters": [
+    {
+      "id": "intro",
+      "label": "Mở màn — Tập 17",
+      "step_index": 0
+    },
+    {
+      "id": "w1",
+      "label": "01 · AM",
+      "step_index": 7
+    },
+    {
+      "id": "w2",
+      "label": "02 · AMB",
+      "step_index": 8
+    },
+    {
+      "id": "w3",
+      "label": "03 · Kovrov AEK",
+      "step_index": 13
+    },
+    {
+      "id": "w4",
+      "label": "04 · 6P62",
+      "step_index": 19
+    },
+    {
+      "id": "w5",
+      "label": "05 · RGM",
+      "step_index": 24
+    },
+    {
+      "id": "w6",
+      "label": "06 · SKS Type 56",
+      "step_index": 29
+    },
+    {
+      "id": "w7",
+      "label": "07 · PPS",
+      "step_index": 33
+    },
+    {
+      "id": "outro",
+      "label": "Kết màn & Bảng Tổng Hợp 17",
+      "step_index": 38
+    }
+  ],
+  "steps": [
+    {
+      "type": "narration",
+      "chapter": "intro",
+      "bg": "armory_main",
+      "bg_zoom": 1.0,
+      "bgm_cmd": "switch:kalina_shop",
+      "tag": "ELMO GUN FACT · TẬP 17",
+      "title": "Mùa 2 — Tập 17: Bánh Răng Triệt Giật, Súng Bolter Đời Thực Và Hội Đồng Cứu Dạ Dày",
+      "text": "",
+      "clear_stage": true,
+      "sfx": "sweat_drop"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "mayling",
+      "expr": "scared",
+      "slot": "left",
+      "motion": "recoil",
+      "action": "chạy hộc tốc vào kho, thì thầm toát mồ hôi",
+      "text": "Chỉ huy ơi nguy to rồi! Chị Groza với chị OTs-14 đang ôm cân tiểu ly lùng khắp kho gia vị để tái đấu kìa!"
+    },
+    {
+      "type": "narration",
+      "chapter": "intro",
+      "bg": "armory_main",
+      "text": "Chỉ huy khẽ ôm bụng theo phản xạ rồi ra hiệu cầu cứu khẩn cấp về phía quầy pha trà."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "springfield",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "nod",
+      "action": "mỉm cười hiền hậu, xắn tay áo",
+      "text": "Hiểu ý ngài rồi ạ~ Vậy mình lập Hội đồng Bảo vệ Dạ dày Chỉ huy nhé, bếp lửa cứ để tôi canh cho."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "lee_enfield",
+      "expr": "smug",
+      "slot": "left",
+      "motion": "nod",
+      "action": "đặt tách trà xuống đĩa cạch gọn",
+      "text": "Tôi xin nhận ghế giám sát. Toàn bộ gia vị sẽ được niêm phong cho tới tận giờ trà trưa mai.",
+      "sfx": "book_slam"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "thở phào bật máy quét",
+      "text": "Đúng là cứu tinh đây rồi! Giờ mình kiểm bảy khẩu mới nha, cơ mà chính chủ thì không có ai ở kho hết ạ.",
+      "sfx": "crate_latch_open"
+    },
+    {
+      "type": "narration",
+      "chapter": "intro",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 1 // THOÁT XÁC AK VÀ BÁNH RĂNG TRIỆT GI",
+      "title": "CỤM 1: THOÁT XÁC AK VÀ BÁNH RĂNG TRIỆT GIẬT",
+      "text": "",
+      "clear_stage": true
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w1",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep17_am_17",
+      "index": 1,
+      "name": "AM-17",
+      "subtitle": "Elmo Armory · Hàng Kalashnikov đời mới",
+      "source_mod": "Elmo Armory · Hàng Kalashnikov đời mới",
+      "universe": "Súng trường",
+      "image": "assets/weapons/am17.jpg",
+      "bullets": [
+        "Kalashnikov Concern công bố tại Army-2017, hồi sinh mẫu MA thập niên 1970 của Yevgeny Dragunov; thân trên bản lề giữ ray liền và điểm ngắm, pít-tông ngắn, khóa nòng xoay, điều khiển hai tay.",
+        "Đạn 5.45×39mm, băng AK-74, khoảng 2,5 kg, gập còn chừng 490 mm, thay vai trò AKS-74U.",
+        "Nhân sự gắn liền: Không có chính chủ"
+      ],
+      "full_lore": "Kalashnikov Concern công bố tại Army-2017, hồi sinh mẫu MA thập niên 1970 của Yevgeny Dragunov; thân trên bản lề giữ ray liền và điểm ngắm, pít-tông ngắn, khóa nòng xoay, điều khiển hai tay. Đạn 5.45×39mm, băng AK-74, khoảng 2,5 kg, gập còn chừng 490 mm, thay vai trò AKS-74U.",
+      "tdoll_note": "Không có chính chủ",
+      "clear_stage": true,
+      "bgm_cmd": "switch:refitting"
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w2",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.06,
+      "weapon_key": "ep17_amb_17",
+      "index": 2,
+      "name": "AMB-17",
+      "subtitle": "Elmo Armory · Hàng Kalashnikov đời mới",
+      "source_mod": "Elmo Armory · Hàng Kalashnikov đời mới",
+      "universe": "Súng trường",
+      "image": "assets/weapons/amb17.jpg",
+      "bullets": [
+        "Bản giảm thanh liền nòng cùng khung thân, bắn đạn cận âm 9×39mm SP-5/SP-6/SPP, dùng băng 20/30 viên của AS Val / VSS.",
+        "Sinh ra để kế nhiệm cả hai dòng này, cự ly 50 m chủ yếu nghe tiếng khóa nòng.",
+        "Nhân sự gắn liền: Không có chính chủ (AS Val chưa có mặt trên Elmo)"
+      ],
+      "full_lore": "Bản giảm thanh liền nòng cùng khung thân, bắn đạn cận âm 9×39mm SP-5/SP-6/SPP, dùng băng 20/30 viên của AS Val / VSS. Sinh ra để kế nhiệm cả hai dòng này, cự ly 50 m chủ yếu nghe tiếng khóa nòng.",
+      "tdoll_note": "Không có chính chủ (AS Val chưa có mặt trên Elmo)",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w2",
+      "speaker": "groza",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "miễn cưỡng đặt lọ tiêu bị tịch thu xuống, nhấc AMB-17",
+      "text": "Cùng đạn 9×39 với OTs-14, mà thân trên đóng kín nên chẳng còn khe phụt khí cay xè vào mặt.",
+      "sfx": "gun_rack"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w2",
+      "speaker": "koleda",
+      "expr": "smug",
+      "slot": "right",
+      "motion": "nod",
+      "action": "xoay khẩu AM-17 bằng một tay",
+      "text": "Mẫu bị loại của cụ Dragunov, bốn chục năm sau lại lôi ra làm súng tương lai. Quay xe gắt thật đấy."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w2",
+      "speaker": "alva",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "lắc thử chốt bản lề",
+      "text": "Thân trên chịu lực ghép thân dưới polymer, nhẹ mà vẫn cứng cáp — rất hợp để đột kích từ khoang tàu bay."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w2",
+      "speaker": "groza",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "nod",
+      "action": "nhìn dọc đường ray",
+      "text": "Đường ngắm thấp và chuẩn hơn hẳn. Cô bạn AS Val mà có mặt ở đây chắc muốn so độ êm lắm."
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w3",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.02,
+      "weapon_key": "ep17_kovrov_aek_971_a_545",
+      "index": 3,
+      "name": "Kovrov AEK-971 / A-545",
+      "subtitle": "Elmo Armory · Bản gắn phụ kiện Zenitco",
+      "source_mod": "Elmo Armory · Bản gắn phụ kiện Zenitco",
+      "universe": "Súng trường",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/bf/AEK-97110-copy.jpg",
+      "bullets": [
+        "Súng của nhà máy Kovrov, kỹ sư Sergey Koksharov; AEK-971 từng đấu AN-94 ở dự án Abakan, A-545 đấu AK-12 trong Ratnik rồi vào đặc nhiệm.",
+        "Cơ cấu BARS dùng đối trọng chạy ngược nhờ bánh răng – thanh răng, khoảng 900 phát/phút rất ổn định, nhưng sợ bùn cát và thiếu dầu.",
+        "Nhân sự gắn liền: Không có chính chủ (khác AEK-999, chưa có mặt trên Elmo)"
+      ],
+      "full_lore": "Súng của nhà máy Kovrov, kỹ sư Sergey Koksharov; AEK-971 từng đấu AN-94 ở dự án Abakan, A-545 đấu AK-12 trong Ratnik rồi vào đặc nhiệm. Cơ cấu BARS dùng đối trọng chạy ngược nhờ bánh răng – thanh răng, khoảng 900 phát/phút rất ổn định, nhưng sợ bùn cát và thiếu dầu.",
+      "tdoll_note": "Không có chính chủ (khác AEK-999, chưa có mặt trên Elmo)",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "koleda",
+      "expr": "smug",
+      "slot": "left",
+      "motion": "nod",
+      "action": "gõ nhẹ ống trích khí, cười híp mắt",
+      "text": "Alva ơi, đối thủ truyền kiếp của cậu với tôi chui tận vào kho nhà mình rồi này.",
+      "sfx": "safety_click"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "alva",
+      "expr": "serious",
+      "slot": "right",
+      "motion": "nod",
+      "action": "soi cụm bánh răng",
+      "text": "Hai triết lý khác nhau mà. Súng của tôi ăn tiền ở hai viên đầu, còn khẩu này lại rất ổn định khi xả loạt dài."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "koleda",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "cười tinh quái",
+      "text": "Đứng im như đóng đinh thì nể đấy. Nhưng lội bùn mà không chùi răng cưa là kẹt trước tôi liền thôi."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "mayling",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "ghi sổ lia lịa, méo mặt",
+      "text": "Hết dây cáp ròng rọc giờ thêm bánh răng! Em lạy hai khẩu đừng có hỏng cùng một tuần nha.",
+      "sfx": "sweat_drop"
+    },
+    {
+      "type": "narration",
+      "chapter": "w3",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 2 // HỎA LỰC QUÁI VẬT VÀ LỰU ĐẠN NHẢY C",
+      "title": "CỤM 2: HỎA LỰC QUÁI VẬT VÀ LỰU ĐẠN NHẢY CÓC",
+      "text": "",
+      "clear_stage": true
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w4",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep17_6p62",
+      "index": 4,
+      "name": "6P62",
+      "subtitle": "Elmo Armory · Nguyên mẫu hạng nặng",
+      "source_mod": "Elmo Armory · Nguyên mẫu hạng nặng",
+      "universe": "GFL1",
+      "image": "assets/weapons/6p62.jpg",
+      "bullets": [
+        "Súng chống vật liệu liên thanh có thật của Nga, lộ diện khoảng 2006–2007, đạn đại liên 12.7×108mm, nặng 15 kg rỗng, khoảng 18,5 kg kèm băng 14 viên.",
+        "Bắn 400–500 phát/phút, đạn B-32 xuyên 20 mm thép ở 100 m; nặng và giật quá mức nên dừng ở nguyên mẫu.",
+        "Nhân sự gắn liền: GFL1: 6P62 ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo"
+      ],
+      "full_lore": "Súng chống vật liệu liên thanh có thật của Nga, lộ diện khoảng 2006–2007, đạn đại liên 12.7×108mm, nặng 15 kg rỗng, khoảng 18,5 kg kèm băng 14 viên. Bắn 400–500 phát/phút, đạn B-32 xuyên 20 mm thép ở 100 m; nặng và giật quá mức nên dừng ở nguyên mẫu.",
+      "tdoll_note": "GFL1: 6P62 ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/b/bf/6P62_S.png",
+      "tdoll_name": "6P62",
+      "tdoll_ver": "GFL1",
+      "bgm_cmd": "switch:vn_tension"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "voymastina",
+      "expr": "serious",
+      "slot": "left",
+      "motion": "nod",
+      "action": "nhấc một tay nhẹ tênh",
+      "text": "Súng lục mười hai ly bảy. Giờ súng trường mười hai ly bảy. Tốt.",
+      "sfx": "metal_clang_heavy"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "ntw_20",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "xem chụp bù giật",
+      "text": "Sơ năng từng phát chưa bằng đạn 20 ly của tôi, nhưng xả liên thanh 12.7×108 từ vai thế này thì quá đáng sợ."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "ntw_20",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "cười nhẹ",
+      "text": "Cô bé 6P62 hồi ở Griffin trông hay ngơ ngơ vậy, thế mà vác khẩu này nhẹ như ôm búp bê đấy."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w4",
+      "speaker": "koleda",
+      "expr": "shock",
+      "slot": "left",
+      "motion": "recoil",
+      "action": "lùi nửa bước, toát mồ hôi",
+      "text": "Thôi xong, đúng nghĩa khẩu Bolter đời thực rồi — Deathclaw nào đụng phải 15 lúc này chắc chẳng còn mảnh xương cho Soppo nhặt đâu.",
+      "sfx": "sweat_drop"
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w5",
+      "bg": "armory_ordnance",
+      "bg_zoom": 1.06,
+      "weapon_key": "ep17_rgm_40_kastet",
+      "index": 5,
+      "name": "RGM-40 Kastet",
+      "subtitle": "Elmo Armory · Hàng cảnh sát Nga",
+      "source_mod": "Elmo Armory · Hàng cảnh sát Nga",
+      "universe": "Súng máy & Hạng nặng",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/06/GP-25_at_Tula_State_Museum_of_Weapons.jpg",
+      "bullets": [
+        "Phóng lựu 40mm của TsKIB SOO và Izhmash cuối thập niên 1990, tách từ GP-30 thêm tay cầm và báng dây thép, khoảng 2,5 kg.",
+        "Nạp từ đầu nòng đạn không vỏ VOG-25, bắn được VOG-25P nảy lên 0,5–1,5 m rồi mới nổ.",
+        "Nhân sự gắn liền: Không có chính chủ (tách từ cụm phóng lựu của OTs-14)"
+      ],
+      "full_lore": "Phóng lựu 40mm của TsKIB SOO và Izhmash cuối thập niên 1990, tách từ GP-30 thêm tay cầm và báng dây thép, khoảng 2,5 kg. Nạp từ đầu nòng đạn không vỏ VOG-25, bắn được VOG-25P nảy lên 0,5–1,5 m rồi mới nổ.",
+      "tdoll_note": "Không có chính chủ (tách từ cụm phóng lựu của OTs-14)",
+      "clear_stage": true
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "soppo",
+      "expr": "excited",
+      "slot": "right",
+      "motion": "jump",
+      "action": "mắt đỏ sáng rực, vác cờ-lê lao tới",
+      "text": "Lựu đạn đập đất nhảy lên ngang mặt mới nổ hả?! Cho em hàn hai khẩu này thành hai nòng đi mà!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "groza",
+      "expr": "angry",
+      "slot": "left",
+      "motion": "recoil",
+      "action": "kéo vội súng ra xa cờ-lê",
+      "text": "Không hàn nối gì cả, Soppo. Đừng có biến nó thành quả bom tự nổ ngay giữa xưởng chứ."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "groza",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "xoay báng dây thép",
+      "text": "Thiết kế không vỏ đạn nên chẳng bao giờ lo kẹt lúc hất vỏ — trong hành lang hẹp thì nạp nhanh hơn M79 nhiều.",
+      "sfx": "safety_click"
+    },
+    {
+      "type": "narration",
+      "chapter": "w5",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.0,
+      "tag": "CỤM 3 // DI SẢN THÉP CHIẾN TRANH LẠNH",
+      "title": "CỤM 3: DI SẢN THÉP CHIẾN TRANH LẠNH",
+      "text": "",
+      "clear_stage": true
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w6",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.02,
+      "weapon_key": "ep17_sks_type_56",
+      "index": 6,
+      "name": "SKS Type 56",
+      "subtitle": "Elmo Armory · Hàng dân quân",
+      "source_mod": "Elmo Armory · Hàng dân quân",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/83/Simonow_SKS_45_noBG.jpg",
+      "bullets": [
+        "Bản SKS-45 của Simonov do Trung Quốc sản xuất từ 1956, ở Việt Nam quen gọi CKC / K56; đạn 7.62×39mm, khóa nòng nghiêng, băng liền 10 viên nạp bằng kẹp, khoảng 3,85 kg.",
+        "Lê ba cạnh gập, nòng mạ crôm; kim hỏa thả tự do phải lau sạch mỡ để tránh cướp cò.",
+        "Nhân sự gắn liền: GFL1: Type 56R & Simonov ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo"
+      ],
+      "full_lore": "Bản SKS-45 của Simonov do Trung Quốc sản xuất từ 1956, ở Việt Nam quen gọi CKC / K56; đạn 7.62×39mm, khóa nòng nghiêng, băng liền 10 viên nạp bằng kẹp, khoảng 3,85 kg. Lê ba cạnh gập, nòng mạ crôm; kim hỏa thả tự do phải lau sạch mỡ để tránh cướp cò.",
+      "tdoll_note": "GFL1: Type 56R & Simonov ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/2/22/Simonov_S.png",
+      "tdoll_name": "Simonov",
+      "tdoll_ver": "GFL1",
+      "bgm_cmd": "switch:gfl1_base"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w6",
+      "speaker": "m1_garand",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "nod",
+      "action": "bật lưỡi lê sáng loáng",
+      "text": "Kẹp mười viên trơn tuột luôn! Không kêu ping giòn tai như nhà tôi, nhưng lính mới cầm khỏi lo đánh rơi băng.",
+      "sfx": "gun_rack"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w6",
+      "speaker": "alva",
+      "expr": "serious",
+      "slot": "left",
+      "motion": "nod",
+      "action": "chỉ vào rãnh khóa nòng",
+      "text": "Nhớ lau kỹ rãnh kim hỏa trước khi giao nhé, kẹt cặn là nó xả sạch cả mười viên trong đúng một giây đấy."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w6",
+      "speaker": "persica",
+      "expr": "sad",
+      "slot": "right",
+      "motion": "nod",
+      "action": "nhấp ngụm cà phê đen",
+      "text": "Nửa đầu toàn công nghệ như phim viễn tưởng, nửa sau lại gỗ với thép. Mà ngoài vùng đất hoang thì thứ sau mới sống thọ."
+    },
+    {
+      "type": "weapon_card",
+      "chapter": "w7",
+      "bg": "armory_workbench",
+      "bg_zoom": 1.04,
+      "weapon_key": "ep17_pps_43",
+      "index": 7,
+      "name": "PPS-43",
+      "subtitle": "Elmo Armory · Hàng Leningrad",
+      "source_mod": "Elmo Armory · Hàng Leningrad",
+      "universe": "GFL1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/PPS-43_noBG.png",
+      "bullets": [
+        "Sudayev thiết kế giữa vòng vây Leningrad, hơn 2 triệu khẩu, được nhiều sử gia xem là tiểu liên đại trà hàng đầu Thế chiến II.",
+        "Đạn 7.62×25mm, thép dập, báng gập, khoảng 3,04 kg, dưới 3 giờ công, băng cong 35 viên, 600–700 phát/phút.",
+        "Nhân sự gắn liền: GFL1: PPS-43 ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo"
+      ],
+      "full_lore": "Sudayev thiết kế giữa vòng vây Leningrad, hơn 2 triệu khẩu, được nhiều sử gia xem là tiểu liên đại trà hàng đầu Thế chiến II. Đạn 7.62×25mm, thép dập, báng gập, khoảng 3,04 kg, dưới 3 giờ công, băng cong 35 viên, 600–700 phát/phút.",
+      "tdoll_note": "GFL1: PPS-43 ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo",
+      "clear_stage": true,
+      "tdoll_image": "https://iopwiki.com/images/f/fb/PPS-43_S.png",
+      "tdoll_name": "PPS-43",
+      "tdoll_ver": "GFL1"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "papasha",
+      "expr": "serious",
+      "slot": "left",
+      "motion": "nod",
+      "action": "phồng má dỗi",
+      "text": "Bé PPS-43 hồi xưa hay lẽo đẽo gọi tôi là tiền bối đấy, mà sao ai cũng khen em ấy hơn tôi vậy?"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "m1_garand",
+      "expr": "neutral",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "vỗ vai cười khà",
+      "text": "Chị lớn có chất riêng mà! Cơ mà làm được khẩu này giữa vòng vây thiếu thốn thì đúng là bậc thầy thiết kế đấy."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "papasha",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "ôm súng, hừ nhẹ",
+      "text": "Thế nhưng băng trống 71 viên của tôi xả vẫn sướng tay hơn, đúng không Chỉ huy?"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "gõ nốt dòng cuối sổ",
+      "text": "Không có báng gỗ để mục hay nứt khi dầm mưa nữa, bảo quản khỏe re luôn ạ!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "bounce",
+      "action": "xếp gọn sổ niêm phong, ngáp khẽ",
+      "text": "Tạm chốt hết rồi ạ! Chị Springfield với chị Lee-Enfield hẹn trưa mai mang trà châu Âu ra phân xử cho hai chị Groza luôn.",
+      "bg": "armory_main",
+      "bgm_cmd": "switch:whisper",
+      "bg_zoom": 1.0,
+      "clear_stage": true
+    },
+    {
+      "type": "narration",
+      "chapter": "outro",
+      "bg": "armory_main",
+      "text": "Quá nửa đêm, đèn trần tắt dần, chỉ còn ngọn đèn bàn hắt lên đống bánh răng BARS."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "alva",
+      "expr": "neutral",
+      "slot": "left",
+      "motion": "nod",
+      "action": "tỉ mỉ lau từng kẽ răng cưa",
+      "text": "Cậu còn chưa đi ngủ sao?"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "koleda",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "nod",
+      "action": "chống cằm, mở hé một bên mắt",
+      "text": "Ngồi ngắm đối thủ cũ một lát. Nó xứng đáng được lau kỹ thế đấy."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "voymastina",
+      "expr": "serious",
+      "slot": "left",
+      "motion": "nod",
+      "action": "xách khẩu 6P62 bước ra cửa",
+      "text": "Hai súng mười hai ly bảy. Đêm nay ngủ ngon."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "outro",
+      "speaker": "soppo",
+      "expr": "excited",
+      "slot": "right",
+      "motion": "nod",
+      "action": "ló đầu từ sau hòm gỗ, thì thầm",
+      "text": "Chỉ huy ơi, sáng mai cho em ra bãi bắn thử khẩu Kastet phát một đó đúng một phát thôi nha...",
+      "sfx": "record_cut"
+    },
+    {
+      "type": "narration",
+      "chapter": "outro",
+      "bg": "armory_main",
+      "text": "Cửa chống nổ thủy lực sập cái rầm, cắt cụt lời năn nỉ.",
+      "bgm_cmd": "cut",
+      "sfx": "door_kick",
+      "screen_shake": true
+    }
+  ],
+  "summary_table": {
+    "title": "BẢNG TỔNG HỢP KIỂM KÊ KHÍ TÀI (ELMO GUN FACT — TẬP 17)",
+    "columns": [
+      "STT",
+      "Khí tài",
+      "Nguồn / Mod",
+      "Chủng loại / Tính năng",
+      "Nhân sự liên quan",
+      "Trên Elmo?"
+    ],
+    "rows": [
+      {
+        "stt": "1",
+        "weapon": "AM-17",
+        "image": "assets/weapons/am17.jpg",
+        "mod": "Nga",
+        "feature": "Carbine 5.45mm",
+        "personnel": "Koleda, Alva",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 7
+      },
+      {
+        "stt": "2",
+        "weapon": "AMB-17",
+        "image": "assets/weapons/amb17.jpg",
+        "mod": "Nga",
+        "feature": "Giảm thanh liền 9×39mm",
+        "personnel": "Groza",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 8
+      },
+      {
+        "stt": "3",
+        "weapon": "AEK-971 / A-545",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/b/bf/AEK-97110-copy.jpg",
+        "mod": "Nga",
+        "feature": "Cân bằng giật BARS",
+        "personnel": "Koleda, Alva",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 13
+      },
+      {
+        "stt": "4",
+        "weapon": "6P62",
+        "image": "assets/weapons/6p62.jpg",
+        "mod": "Nga",
+        "feature": "Chống vật liệu liên thanh",
+        "personnel": "Voymastina, NTW-20",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 19
+      },
+      {
+        "stt": "5",
+        "weapon": "RGM-40 Kastet",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/0/06/GP-25_at_Tula_State_Museum_of_Weapons.jpg",
+        "mod": "Nga",
+        "feature": "Phóng lựu 40mm nạp đầu nòng",
+        "personnel": "Soppo, Groza",
+        "on_elmo": "Khí tài: Có · Chính chủ: Không có",
+        "jump_step": 24
+      },
+      {
+        "stt": "6",
+        "weapon": "SKS Type 56",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/8/83/Simonow_SKS_45_noBG.jpg",
+        "mod": "Trung Quốc",
+        "feature": "Carbine bán tự động",
+        "personnel": "M1 Garand, Alva",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 29
+      },
+      {
+        "stt": "7",
+        "weapon": "PPS-43",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/PPS-43_noBG.png",
+        "mod": "Liên Xô",
+        "feature": "Tiểu liên thép dập",
+        "personnel": "Papasha, M1 Garand",
+        "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
+        "jump_step": 33
+      }
+    ]
+  }
+}

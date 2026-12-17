@@ -27,7 +27,7 @@
       "position": "50% 50%"
     },
     "elmo_deck_outside": {
-      "label": "Boong Sau Tàu Elmo",
+      "label": "Mạn Tàu Elmo — Ngoại Cảnh Commonwealth",
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
     },
@@ -42,12 +42,12 @@
       "position": "50% 46%"
     },
     "vault111_outside": {
-      "label": "Sườn Đồi Vault 111",
+      "label": "Sườn Đồi Vault 111 — Commonwealth",
       "path": "assets/bg/vn/vault111_outside.webp",
       "position": "50% 48%"
     },
     "firing_range": {
-      "label": "Bãi Bắn Ngoài Trời — Mạn Elmo",
+      "label": "Bãi Bắn Ngoại Ô Sanctuary Hills — Commonwealth",
       "path": "assets/bg/vn/firing_range.webp",
       "position": "50% 45%"
     },
@@ -55,6 +55,11 @@
       "label": "Khoang Lab & Máy Chủ Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
     }
   },
   "sfx": {
@@ -82,7 +87,9 @@
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
     "laser_charge": "assets/sfx/vn/laser_charge.mp3",
-    "shell_drop": "assets/sfx/vn/shell_drop.mp3"
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
   },
   "bgm": {
     "zucchero": {
@@ -277,20 +284,21 @@
       "faction": "Griffin Legacy",
       "faction_tag": "GRIFFIN LEGACY",
       "color": "#d97706",
-      "scale": 0.98,
-      "offsetY": 6,
+      "scale": 0.99,
+      "offsetY": 4,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/lee_enfield_daily01.mp3",
       "sprites": {
-        "idle": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "neutral": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "serious": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "happy": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "angry": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "smug": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "shock": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "sad": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "shy": "assets/vn_sprites/lee_enfield/Whole.webp"
+        "idle": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "neutral": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "happy": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "smile": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "smug": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "shy": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "serious": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "sad": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "angry": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "shock": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp"
       }
     },
     "leva": {
@@ -839,7 +847,7 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "lee_enfield",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
       "motion": "nod",
       "action": "thong thả chỉnh lại vành mũ bị thổi lệch, mỉm cười lịch thiệp",
@@ -880,7 +888,7 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "m1_garand",
-      "expr": "neutral",
+      "expr": "smug",
       "slot": "left",
       "motion": "bounce",
       "action": "cười khà khà hào sảng, vỗ đùi đầy tự hào",
@@ -920,7 +928,7 @@
       "type": "dialogue",
       "chapter": "w4",
       "speaker": "lee_enfield",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "left",
       "motion": "nod",
       "action": "khẽ nhấp một ngụm trà, mỉm cười hòa nhã",

@@ -58,6 +58,11 @@
       "label": "Khoang Lab & Máy Chủ Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
     }
   },
   "sfx": {
@@ -86,6 +91,7 @@
     "safety_click": "assets/sfx/vn/safety_click.mp3",
     "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
     "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
   },
   "bgm": {
@@ -175,20 +181,21 @@
       "faction": "Griffin Legacy",
       "faction_tag": "GRIFFIN LEGACY",
       "color": "#d97706",
-      "scale": 0.98,
-      "offsetY": 6,
+      "scale": 0.99,
+      "offsetY": 4,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/lee_enfield_daily01.mp3",
       "sprites": {
-        "idle": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "neutral": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "serious": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "happy": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "angry": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "smug": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "shock": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "sad": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "shy": "assets/vn_sprites/lee_enfield/Whole.webp"
+        "idle": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "neutral": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "happy": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "smile": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "smug": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "shy": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "serious": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "sad": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "angry": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "shock": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp"
       }
     },
     "mayling": {
@@ -596,7 +603,7 @@
       "type": "dialogue",
       "chapter": "w3",
       "speaker": "lee_enfield",
-      "expr": "neutral",
+      "expr": "happy",
       "slot": "right",
       "motion": "bounce",
       "action": "nhìn túi phụ kiện độ chế, bật cười",

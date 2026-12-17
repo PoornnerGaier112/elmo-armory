@@ -5,7 +5,10 @@
   "short_tag": "TẬP 23 // MƯA ĐẠN SÁU NÒNG VÀ TIỆC THỊT CỦA",
   "title": "Mùa 3 — Tập 23: Mưa Đạn Sáu Nòng Và Tiệc Thịt Của Gã Grahm",
   "subtitle": "",
-  "prev_ep": null,
+  "prev_ep": {
+    "key": "ep22",
+    "label": "Tập 22"
+  },
   "next_ep": {
     "key": "ep24",
     "label": "Tập 24"
@@ -55,6 +58,11 @@
       "label": "Khoang Lab & Máy Chủ Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
     }
   },
   "sfx": {
@@ -83,6 +91,7 @@
     "safety_click": "assets/sfx/vn/safety_click.mp3",
     "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
     "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
   },
   "bgm": {

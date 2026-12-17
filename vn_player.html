@@ -2099,9 +2099,23 @@
   'use strict';
 
   const MELEE_EPISODES = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'];
+  const GUNFACT_S2_EPISODES = ['ep13', 'ep14', 'ep15', 'ep16', 'ep17', 'ep18', 'ep19', 'ep20', 'ep21', 'ep22'];
   const GUNFACT_S3_EPISODES = ['ep23', 'ep24', 'ep25', 'ep26', 'ep27', 'ep28', 'ep29', 'ep30'];
   const GUNFACT_S4_EPISODES = ['ep31', 'ep32', 'ep33', 'ep34', 'ep35', 'ep36'];
   const GUNFACT_S56_EPISODES = ['ep37', 'ep38', 'ep39', 'ep40', 'ep41', 'ep42', 'ep43', 'ep44'];
+
+  const DEFAULT_BACKGROUNDS = {
+    armory_main: { label: 'Khoang Khí Tài Tàu Elmo', path: 'assets/bg/vn/armory_main.webp', position: '50% 48%' },
+    armory_workbench: { label: 'Bàn Cơ Khí — Xưởng Kiểm Kê', path: 'assets/bg/vn/armory_workbench.webp', position: '50% 52%' },
+    armory_ordnance: { label: 'Khu Khí Tài Đặc Chủng', path: 'assets/bg/vn/armory_ordnance.webp', position: '50% 50%' },
+    elmo_deck_outside: { label: 'Mạn Tàu Elmo — Ngoại Cảnh Commonwealth', path: 'assets/bg/vn/elmo_deck_outside.webp', position: '50% 45%' },
+    zucchero_cafe: { label: 'Café Zucchero — Sau Giờ Đóng Cửa', path: 'assets/bg/vn/zucchero_cafe.webp', position: '50% 50%' },
+    sanctuary_hills: { label: 'Sanctuary Hills — Commonwealth', path: 'assets/bg/vn/sanctuary_hills.webp', position: '50% 46%' },
+    vault111_outside: { label: 'Sườn Đồi Vault 111 — Commonwealth', path: 'assets/bg/vn/vault111_outside.webp', position: '50% 48%' },
+    firing_range: { label: 'Bãi Bắn Ngoại Ô Sanctuary Hills — Commonwealth', path: 'assets/bg/vn/firing_range.webp', position: '50% 45%' },
+    elmo_lab: { label: 'Khoang Lab & Máy Chủ Tàu Elmo', path: 'assets/bg/vn/elmo_lab.webp', position: '50% 50%' },
+    wasteland_camp_sunset: { label: 'Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại', path: 'assets/bg/vn/wasteland_camp_sunset.webp', position: '50% 48%' },
+  };
 
   const DEFAULT_SFX = {
     awkward_cricket: 'assets/sfx/vn/awkward_cricket.mp3',
@@ -2109,6 +2123,7 @@
     beam_ignite: 'assets/sfx/vn/beam_ignite.mp3',
     book_slam: 'assets/sfx/vn/book_slam.mp3',
     bow_draw: 'assets/sfx/vn/bow_draw.mp3',
+    campfire_crackle: 'assets/sfx/vn/campfire_crackle.mp3',
     chainsaw_rev: 'assets/sfx/vn/chainsaw_rev.mp3',
     crate_latch_open: 'assets/sfx/vn/crate_latch_open.mp3',
     door_kick: 'assets/sfx/vn/door_kick.mp3',
@@ -2525,7 +2540,7 @@
   }
 
   function setBackground(bgKey, zoom) {
-    const bgObj = STORY && STORY.backgrounds && STORY.backgrounds[bgKey];
+    const bgObj = (STORY && STORY.backgrounds && STORY.backgrounds[bgKey]) || DEFAULT_BACKGROUNDS[bgKey];
     if (!bgObj) return;
     const z = typeof zoom === 'number' ? zoom : 1.0;
     els.hudSceneLoc.textContent = bgObj.label || '';
@@ -3076,6 +3091,20 @@
       meleeRow.appendChild(a);
     });
     els.tocEpBar.appendChild(meleeRow);
+
+    const gunS2Row = document.createElement('div');
+    gunS2Row.className = 'toc-ep-row';
+    gunS2Row.innerHTML = '<span class="toc-ep-label">Mùa 2</span>';
+    GUNFACT_S2_EPISODES.forEach(ep => {
+      const num = ep.replace(/^ep/i, '');
+      const a = document.createElement('a');
+      a.href = `vn_player.html?ep=${ep}`;
+      a.className = 'toc-ep-chip sm' + (EP_KEY === ep ? ' current' : '');
+      a.textContent = num;
+      a.title = `Mở Tập ${num}`;
+      gunS2Row.appendChild(a);
+    });
+    els.tocEpBar.appendChild(gunS2Row);
 
     const gunS3Row = document.createElement('div');
     gunS3Row.className = 'toc-ep-row';

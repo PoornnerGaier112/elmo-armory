@@ -4280,45 +4280,66 @@
       "episodes": [
         "M1"
       ],
-      "scale": 1.15,
-      "offsetY": -8,
+      "scale": 0.99,
+      "offsetY": 4,
       "origin": "bottom center",
       "voice_daily": "assets/voices/vn/lee_enfield_daily01.mp3",
       "sprites": {
-        "neutral": "assets/vn_sprites/lee_enfield/Whole.webp",
-        "serious": "assets/vn_sprites/lee_enfield/D.webp",
-        "damaged": "assets/vn_sprites/lee_enfield/D.webp"
+        "idle": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "neutral": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "happy": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "smile": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "smug": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "shy": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+        "serious": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "sad": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "angry": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+        "shock": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp"
       },
       "sprite_files": {
-        "Whole.webp": {
-          "file": "assets/vn_sprites/lee_enfield/Whole.webp",
-          "nuance": "whole",
-          "raw_expression": "Lee-Enfield_Whole",
+        "EMO_Enfield_Idle_01.webp": {
+          "file": "assets/vn_sprites/lee_enfield/EMO_Enfield_Idle_01.webp",
+          "nuance": "idle",
+          "raw_expression": "EMO_Enfield_Idle_01",
           "suggested_tag": "neutral",
-          "source": "gfl1_iop_wiki",
-          "model_id": "gfl1_lee_enfield",
-          "width": 788,
+          "source": "live2d_srpg",
+          "model_id": "CHA_Enfield_01",
+          "width": 729,
           "height": 820,
           "face_y_pct": 35.0,
-          "size_kb": 100.0
+          "size_kb": 49.8
         },
-        "D.webp": {
-          "file": "assets/vn_sprites/lee_enfield/D.webp",
-          "nuance": "damaged",
-          "raw_expression": "Lee-Enfield_D",
-          "suggested_tag": "serious",
-          "source": "gfl1_iop_wiki",
-          "model_id": "gfl1_lee_enfield",
-          "width": 616,
+        "EMO_Enfield_Smile.webp": {
+          "file": "assets/vn_sprites/lee_enfield/EMO_Enfield_Smile.webp",
+          "nuance": "smile",
+          "raw_expression": "EMO_Enfield_Smile",
+          "suggested_tag": "happy",
+          "source": "live2d_srpg",
+          "model_id": "CHA_Enfield_01",
+          "width": 729,
           "height": 820,
           "face_y_pct": 35.0,
-          "size_kb": 113.2
+          "size_kb": 49.7
         }
       },
-      "paste_y": 14,
+      "paste_y": 50,
       "crop_lock": {
-        "paste_y": 14
-      }
+        "crop_x0": 562,
+        "crop_y0": 225,
+        "crop_x1": 1058,
+        "crop_y1": 767,
+        "scale": 1.4205638612418274,
+        "out_w": 729,
+        "paste_x": 12,
+        "paste_y": 50,
+        "face_y_pct": 35.0,
+        "face_h_px": 161.6,
+        "shoulder_w_px": 443.2,
+        "recommended_scale": 0.88,
+        "recommended_offset_y": 17
+      },
+      "source": "live2d_srpg",
+      "model_id": "CHA_Enfield_01"
     },
     "m1_garand": {
       "id": "m1_garand",
@@ -7518,7 +7539,9 @@
         "depression": "assets/vn_sprites/cheyanne/EMO_Cheyanne_Depression_01.webp",
         "smile": "assets/vn_sprites/cheyanne/EMO_Cheyanne_Smile_01.webp",
         "surprised": "assets/vn_sprites/cheyanne/EMO_Cheyanne_Surprised_01.webp",
-        "think": "assets/vn_sprites/cheyanne/EMO_Cheyanne_Think_01.webp"
+        "think": "assets/vn_sprites/cheyanne/EMO_Cheyanne_Think_01.webp",
+        "idle": "assets/vn_sprites/cheyanne/EMO_Cheyanne_Idle_01.webp",
+        "smug": "assets/vn_sprites/cheyanne/EMO_Cheyanne_Smile_01.webp"
       },
       "sprite_files": {
         "EMO_Cheyanne_Idle_01.webp": {
@@ -8539,7 +8562,10 @@
         "emo_ots_14_wedding_tender": "assets/vn_sprites/ots14s/EMO_OTs-14_Wedding_Tender_01.webp",
         "emo_ots_14_wedding_think": "assets/vn_sprites/ots14s/EMO_OTs-14_Wedding_Think_01.webp",
         "emo_ots_14_wedding_uneasy": "assets/vn_sprites/ots14s/EMO_OTs-14_Wedding_Uneasy_01.webp",
-        "emo_ots_14_wedding_worried": "assets/vn_sprites/ots14s/EMO_OTs-14_Wedding_Worried_01.webp"
+        "emo_ots_14_wedding_worried": "assets/vn_sprites/ots14s/EMO_OTs-14_Wedding_Worried_01.webp",
+        "idle": "assets/vn_sprites/ots14s/EMO_OTs-14_Wedding_Idle_01.webp",
+        "smile": "assets/vn_sprites/ots14s/EMO_OTs-14_Wedding_Smile_01.webp",
+        "smug": "assets/vn_sprites/ots14s/EMO_OTs-14_Wedding_Smile_01.webp"
       },
       "sprite_files": {
         "EMO_OTs-14_Wedding_Idle_01.webp": {
@@ -8818,7 +8844,12 @@
           "face_y_pct": 35.0,
           "size_kb": 79.5
         }
-      }
+      },
+      "aliases": [
+        "OTs-14",
+        "OTs-14s",
+        "Black Groza"
+      ]
     },
     "doro": {
       "id": "doro",
