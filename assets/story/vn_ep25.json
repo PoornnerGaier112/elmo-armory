@@ -528,7 +528,7 @@
       "full_lore": "Hậu duệ của Colt \"Peacemaker\" 1873, hoạt động đơn, nạp và đẩy vỏ từng viên qua cửa bên phải, gia cố để bắn .357 Magnum và .38 Special thay cho .45 Colt nguyên bản. Kiểu búa gắn kim hỏa không có chặn an toàn nên chỉ nên nạp 5 viên, chừa trống buồng dưới búa.",
       "tdoll_note": "Colt Revolver (SAA) (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/a/a3/Colt_Revolver_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_colt_revolver.webp",
       "tdoll_name": "Colt Revolver",
       "tdoll_ver": "GFL1"
     },
@@ -594,7 +594,7 @@
       "full_lore": "Tiểu liên 9×19mm năm 1940 do Heinrich Vollmer thiết kế tại ERMA Werke (không phải Schmeisser), thân thép dập, báng gập, băng 32 viên. Lò xo hồi bọc ống lồng giữ nhịp 500–550 phát/phút rất êm, nhưng nắm tay vào thân băng đạn dễ gây kẹt.",
       "tdoll_note": "MP40 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/6/69/MP40_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_mp40.webp",
       "tdoll_name": "MP40",
       "tdoll_ver": "GFL1",
       "bgm_cmd": "switch:gfl1_base"
@@ -649,7 +649,7 @@
       "full_lore": "Tiểu liên 9×19mm của George Patchett, biên chế Anh 1953–1994 với mã L2A3, nhịp khoảng 550 phát/phút, có bản giảm thanh liền nòng L34A1. Băng cong 34 viên dùng con lăn đẩy đạn và rãnh xoắn trên khóa nòng tự gạt bùn cát, khắc phục tật kẹt của Sten MkII.",
       "tdoll_note": "Sterling (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/d/dd/Sterling_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_sterling.webp",
       "tdoll_name": "Sterling",
       "tdoll_ver": "GFL1"
     },
@@ -713,7 +713,7 @@
       "full_lore": "Trung liên của Degtyaryov (1944), tiên phong dùng dây đạn cỡ trung gian 7.62×39mm, khóa cánh kế thừa DP-28, nhịp 650–750 phát/phút, hộp trống 100 viên treo dưới bụng. Biệt kích MACV-SOG từng săn chiến lợi phẩm này rồi cưa ngắn nòng cho gọn.",
       "tdoll_note": "RPD (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/2/26/RPD_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_rpd.webp",
       "tdoll_name": "RPD",
       "tdoll_ver": "GFL1"
     },
@@ -767,7 +767,7 @@
       "full_lore": "AK-47 thân phay thép nguyên khối đời Type 2 và Type 3 (1951–1959), nặng khoảng 4,3 kg chưa đạn, rãnh chữ nhật dài trên hai sườn, đầu nòng chỉ có đai bảo vệ ren. Cứng vững hơn hẳn AKM thân dập, bản trong hòm kèm thanh ray và phụ kiện kiểu thập niên 80.",
       "tdoll_note": "AK-47 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/2/22/AK-47_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_ak_47.webp",
       "tdoll_name": "AK-47",
       "tdoll_ver": "GFL1"
     },

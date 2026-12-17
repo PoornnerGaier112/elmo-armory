@@ -983,7 +983,7 @@
       "full_lore": "Súng lục Tiệp Khắc của anh em Kratochvíl, làm khoảng 200.000 khẩu giai đoạn 1952–1954 tại Strakonice, băng 8 viên. Bắn đạn 7.62×25mm M48 sơ tốc gần 500 m/s, xuyên giáp mềm cấp IIA/II nhờ khóa nòng con lăn kiểu MG 42. Kim hỏa giòn khi bóp cò khô, chốt hạ búa dễ mòn gây cướp cò, lẫy tháo băng dưới gót báng.",
       "tdoll_note": "GFL1: CZ52 ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/5/5c/CZ52_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_cz52.webp",
       "tdoll_name": "CZ52",
       "tdoll_ver": "GFL1"
     },
@@ -1431,9 +1431,9 @@
       "full_lore": "Khách mời dưới đáy hòm, đi kèm trọn bộ Match Kit có khối đối trọng đầu nòng giúp ghìm giật. Bộ Tactical Kit gồm nòng ren gắn giảm thanh và thước ngắm cao.",
       "tdoll_note": "GFL1: USP Compact ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "assets/tdolls/gfl2_basti_full.webp",
-      "tdoll_name": "Basti",
-      "tdoll_ver": "GFL2"
+      "tdoll_image": "assets/vn_tdolls/gfl1_usp_compact.webp",
+      "tdoll_name": "USP Compact",
+      "tdoll_ver": "GFL1"
     },
     {
       "type": "dialogue",

@@ -1173,10 +1173,7 @@
       ],
       "full_lore": "Bản bán tự động cho thị trường dân sự, tương tự đàn anh Steyr SPP. Bỏ tay cầm dọc đúc liền, thay bằng đoạn ray ngắn dưới nòng.",
       "tdoll_note": "Không có chính chủ riêng (cùng gốc TMP)",
-      "clear_stage": true,
-      "tdoll_image": "assets/tdolls/gfl2_harpsy_full.webp",
-      "tdoll_name": "Harpsy",
-      "tdoll_ver": "GFL2"
+      "clear_stage": true
     },
     {
       "type": "dialogue",

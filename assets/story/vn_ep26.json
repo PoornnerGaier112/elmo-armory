@@ -1178,7 +1178,7 @@
       "full_lore": "Súng ngắn Đức năm 1931 của Carl Walther cho cảnh sát chìm, lùi khóa nòng tự do, nòng cố định, cò DA/SA, dùng .32 ACP (7–8 viên) hoặc .380 ACP (6–7 viên). Gọn và thanh lịch nhưng có tật \"slide bite\" cắn vào kẽ tay người bàn tay lớn.",
       "tdoll_note": "PPK (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/0/0e/PPK_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_ppk.webp",
       "tdoll_name": "PPK",
       "tdoll_ver": "GFL1"
     },
@@ -1315,7 +1315,7 @@
       "full_lore": "\"Chiếc Kèn Đồng\" 5.56mm của Pháp biên chế từ 1978, lùi hãm chậm bằng đòn bẩy, không trích khí, nhịp 900–1.100 phát/phút, phóng được lựu đầu nòng. Bản F1 dùng băng thẳng 25 viên và đạn vỏ thép, bản G2 nhận băng STANAG 30 viên cùng đạn NATO vỏ đồng.",
       "tdoll_note": "FAMAS (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/5/53/FAMAS_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_famas.webp",
       "tdoll_name": "FAMAS",
       "tdoll_ver": "GFL1"
     },
@@ -1380,7 +1380,7 @@
       "full_lore": "Bản gọn cải tiến từ TAR-21 của IWI, súng trường tiêu chuẩn của quân đội Israel, pít-tông hành trình dài, nút thả băng dời lên trước ngang tầm ngón trỏ. Thay bộ kit để chuyển giữa 5.56mm, .300 AAC Blackout và 9×19mm, bản 9mm là lý do cô nàng X95 thuộc lớp SMG.",
       "tdoll_note": "X95 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/9/98/X95_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_x95.webp",
       "tdoll_name": "X95",
       "tdoll_ver": "GFL1"
     },
@@ -1444,7 +1444,7 @@
       "full_lore": "Carbine nòng 10,3 inch (262 mm) do NSWC Crane phát triển cho đội lục soát tàu và Navy SEALs, Mod 0 dùng ray KAC, Mod 1 dùng ray Daniel Defense RIS II. Nòng ngắn gây quá áp khí, chớp lửa to và mòn linh kiện nhanh nên thường gắn giảm thanh.",
       "tdoll_note": "Mk.18 / Sofya (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/d/d0/Mk.18_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_mk_18.webp",
       "tdoll_name": "Mk.18",
       "tdoll_ver": "GFL1",
       "bgm_cmd": "switch:vn_tension"
@@ -1520,7 +1520,7 @@
       "full_lore": "Súng bắn tỉa .338 Lapua Magnum của PGW Defence Technologies, được quân đội Canada đặt mua năm 2005, khóa nòng chắc, nòng nặng xẻ rãnh thả nổi và loa giảm giật hai khoang. Các bản tiêu chuẩn hóa về sau dùng băng đạn chuẩn AICS của Accuracy International.",
       "tdoll_note": "C14 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/e/e2/C14_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_c14.webp",
       "tdoll_name": "C14",
       "tdoll_ver": "GFL1"
     },

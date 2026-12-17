@@ -708,7 +708,7 @@
       "full_lore": "Tên Bren ghép từ BRno (Tiệp Khắc, nơi Václav Holek tạo nguyên mẫu ZB vz. 26) và ENfield (xưởng Hoàng gia Anh, biên chế 1938). Trích khí hành trình dài, khóa nòng nghiêng, khoảng 500–520 phát/phút cỡ .303 British, thay nòng nóng chỉ bằng một cú gạt chốt. Băng cong 30 viên cắm trên lưng vì vành đáy .303 quá lớn (lính Anh chỉ nạp 28–29 viên), nổi tiếng gần như không kẹt và bị chê… bắn quá chụm.",
       "tdoll_note": "Bren (GFL1) ➔ GFL2: chưa ra mắt — CHƯA CÓ MẶT trên tàu Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/e/e9/Bren_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_bren.webp",
       "tdoll_name": "Bren",
       "tdoll_ver": "GFL1"
     },
@@ -889,7 +889,7 @@
       "full_lore": "Mắt xích giữa Borchardt C93 (1893) và Walther P.38 (1938): Georg Luger giấu lò xo đẩy về vào tay cầm, nghiêng góc báng cho đầu ruồi tự bắt vào mắt ngắm, vẫn giữ khóa khớp khuỷu (toggle-lock). Ông nong miệng vỏ đạn cổ chai 7.65mm thành hình trụ, khai sinh 9×19mm Parabellum (\"Si vis pacem, para bellum\"), thống trị hơn 120 năm. Gia công phay thép như đồng hồ nên đắt, khớp khuỷu phơi trần sợ bùn chiến hào nên Đức đổi sang P.38 năm 1938.",
       "tdoll_note": "P08 (GFL1) ➔ GFL2: chưa ra mắt — CHƯA CÓ MẶT trên tàu Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/a/a2/P08_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_p08.webp",
       "tdoll_name": "P08",
       "tdoll_ver": "GFL1"
     },

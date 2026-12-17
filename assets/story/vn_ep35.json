@@ -58,6 +58,11 @@
       "label": "Khoang Lab & Máy Chủ Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
     }
   },
   "sfx": {
@@ -85,7 +90,9 @@
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
     "laser_charge": "assets/sfx/vn/laser_charge.mp3",
-    "shell_drop": "assets/sfx/vn/shell_drop.mp3"
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
   },
   "bgm": {
     "zucchero": {
@@ -742,7 +749,7 @@
       "full_lore": "Colt Model 1847 do Samuel Colt cùng Đại úy Texas Ranger Samuel Walker thiết kế, ổ 6 viên cỡ .44, nhồi tới 60 grain thuốc đen. Dài gần 40 cm, nặng khoảng 2 kg, là súng ngắn mạnh nhất quân đội Mỹ từng biên chế. Cần nén đạn hay tự bật gây kẹt, nhồi quá tay có thể nổ ổ.",
       "tdoll_note": "Colt Walker (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/1/11/Colt_Walker_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_colt_walker.webp",
       "tdoll_name": "Colt Walker",
       "tdoll_ver": "GFL1"
     },
@@ -1098,7 +1105,7 @@
       "full_lore": "Mỹ, 2017, súng ngắn 9×19mm giảm thanh liền thân, dùng băng Glock, nòng cố định, lùi có hãm bằng con lăn. Vách tiêu âm dạng mô-đun tháo bớt được, vẫn vừa bao đeo hông. Tên vinh danh Hiram Percy Maxim, người làm ra ống giảm thanh thương mại đầu tiên.",
       "tdoll_note": "Maxim 9 (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/e/ef/Maxim_9_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_maxim_9.webp",
       "tdoll_name": "Maxim 9",
       "tdoll_ver": "GFL1"
     },

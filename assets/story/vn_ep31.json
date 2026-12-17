@@ -58,6 +58,11 @@
       "label": "Khoang Lab & Máy Chủ Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
     }
   },
   "sfx": {
@@ -85,7 +90,9 @@
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
     "laser_charge": "assets/sfx/vn/laser_charge.mp3",
-    "shell_drop": "assets/sfx/vn/shell_drop.mp3"
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
   },
   "bgm": {
     "miss_courier": {
@@ -810,7 +817,7 @@
       "full_lore": "Carbine đặc chủng 23mm do TsNIITochMash thiết kế thập niên 1970, TOZ chế tạo cho Bộ Nội vụ Liên Xô; nòng cắt từ nòng pháo 23mm lỗi dung sai nên có sẵn khương tuyến. Đạn 23×75mmR (xấp xỉ 4-Gauge), ống 3+1 viên, có biến thể bullpup KS-23K băng rời 7 viên. Đạn gồm Shrapnel-10/25, Zvezda, Cheremukha-7, Volna-R và đầu thép Barrikada phá máy xe ở 100 m.",
       "tdoll_note": "KS-23 (3★ SG, GFL1) ➔ GFL2 chưa ra mắt. Trạng thái: chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/0/09/KS-23_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_ks_23.webp",
       "tdoll_name": "KS-23",
       "tdoll_ver": "GFL1"
     },

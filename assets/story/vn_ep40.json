@@ -58,6 +58,11 @@
       "label": "Khoang Lab & Máy Chủ Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
     }
   },
   "sfx": {
@@ -85,7 +90,9 @@
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
     "laser_charge": "assets/sfx/vn/laser_charge.mp3",
-    "shell_drop": "assets/sfx/vn/shell_drop.mp3"
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
   },
   "bgm": {
     "zucchero": {
@@ -804,7 +811,7 @@
       "chapter": "w1",
       "bg": "armory_workbench",
       "bg_zoom": 1.04,
-      "weapon_key": "ep40_hk_xm8_assault_rifle",
+      "weapon_key": "ep40_hk_xm8_assault_rifle_nexus_60638",
       "index": 1,
       "name": "HK XM8 — Assault Rifle (Nexus #60638)",
       "subtitle": "MarcoTheGrey",
@@ -820,7 +827,7 @@
       "full_lore": "Huyền thoại \"Cá mập không gian\" (Space Fish) của chương trình hợp tác Mỹ–Đức (ATK và Heckler & Koch, đầu thập niên 2000) nhằm thay thế M16/M4. Bên trong giữ gần như nguyên vẹn hệ pít-tông hành trình ngắn và khóa nòng xoay siêu bền của HK G36, nhưng bọc ngoài bằng vỏ polymer liền mạch kiểu tương lai, loại bỏ ray Picatinny để dùng hệ lỗ gá độc quyền PCAP và cho phép thay nòng biến hình nhanh giữa Carbine, Compact, Sharpshooter lẫn bản trung liên. Từng đứng đầu các bài test chịu bụi cát, nhưng dự án bị Mỹ hủy một phần vì tranh cãi ngân sách và tai tiếng ốp tay polymer bị chảy nhựa khi bắn liên thanh cường độ cực cao (về sau vẫn được đặc nhiệm Hải quân Malaysia — PASKAL tin dùng).",
       "tdoll_note": "XM8 (GFL1 — 4★ AR, chưa lên GFL2; cô hầu gái tóc vàng năng nổ, hoạt bát, chung dòng máu cơ khí G36 với Centaureissi — chưa có mặt trên tàu Elmo).",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/a/ae/XM8_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_xm8.webp",
       "tdoll_name": "XM8",
       "tdoll_ver": "GFL1"
     },
@@ -900,7 +907,7 @@
       "chapter": "w2",
       "bg": "armory_workbench",
       "bg_zoom": 1.06,
-      "weapon_key": "ep40_hs_produkt_vhs_2_rifle",
+      "weapon_key": "ep40_hs_produkt_vhs_2_rifle_nexus_488",
       "index": 2,
       "name": "HS Produkt VHS-2 Rifle (Nexus #48889)",
       "subtitle": "Subleader100",
@@ -916,7 +923,7 @@
       "full_lore": "Tuyệt tác Bullpup 5.56×45mm NATO của hãng HS Produkt (Croatia), ra mắt năm 2013 để khắc phục sạch nhược điểm đời đầu VHS-1. Ngoại hình hầm hố như con lai giữa FAMAS và G36, tay kéo khóa nòng đặt chính giữa đỉnh thân thuận cả hai tay, cửa hất vỏ đạn đảo nhanh trái/phải, đổi hốc băng sang chuẩn STANAG hoặc G36. Điểm ăn tiền hiếm có nhất trong thế giới Bullpup là báng rút điều chỉnh chiều dài 5 nấc — giải quyết bài toán khó chịu cố hữu của Bullpup là chiều dài kéo cò cứng nhắc.",
       "tdoll_note": "VHS (GFL1 — 5★ AR, chưa lên GFL2; cô nàng sống nội tâm, giỏi quan sát và sao chép kỹ năng chiến đấu, là bạn thân hiếm hoi của FAMAS và có nét cực kỳ dễ thương là hay giấu bộ móng tay sơn nhũ vàng sao đen dưới ống tay áo dài — chưa có mặt trên tàu Elmo).",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/b/b2/VHS_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_vhs.webp",
       "tdoll_name": "VHS",
       "tdoll_ver": "GFL1"
     },
@@ -975,7 +982,7 @@
       "chapter": "w3",
       "bg": "armory_workbench",
       "bg_zoom": 1.02,
-      "weapon_key": "ep40_sig_mcx_assault_rifle",
+      "weapon_key": "ep40_sig_mcx_assault_rifle_nexus_5269",
       "index": 3,
       "name": "SIG MCX — Assault Rifle (Nexus #52697)",
       "subtitle": "Subleader100",
@@ -991,7 +998,7 @@
       "full_lore": "Sát thủ chiến thuật thế hệ mới của SIG Sauer (ra mắt năm 2015 — chính là nền tảng khai sinh dòng MCX SPEAR / XM7 trúng thầu Quân đội Mỹ). Giữ nguyên hệ nút điều khiển quen thuộc như AR-15, nhưng ruột máy nâng cấp lên pít-tông hành trình ngắn kèm cặp lò xo hồi vị kép nằm gọn phía trên bệ khóa nòng — xóa sổ hoàn toàn ống lò xo trong báng (buffer tube) của AR-15 (tiến hóa vượt trội so với nguyên mẫu LR-300 đã lên sổ trước đây). Nhờ vậy súng gập gọn báng 100% sang hông mà vẫn bắn ngon lành, và thay nòng chuyển nhanh giữa 5.56mm, .300 AAC Blackout lẫn 7.62×39mm.",
       "tdoll_note": "SIG MCX (GFL1 — 5★ AR #338, chưa lên GFL2; cô nàng đặc nhiệm năng động, thông minh, rất thích tự nghĩ ra mấy trò chơi bài lá để rủ Chỉ huy chơi cùng — chưa có mặt trên tàu Elmo).",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/b/bd/SIG_MCX_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_sig_mcx.webp",
       "tdoll_name": "SIG MCX",
       "tdoll_ver": "GFL1"
     },
@@ -1100,7 +1107,7 @@
       "chapter": "w4",
       "bg": "armory_ordnance",
       "bg_zoom": 1.04,
-      "weapon_key": "ep40_wwii_soviet_dp_28_lmg",
+      "weapon_key": "ep40_wwii_soviet_dp_28_lmg_nexus_8337",
       "index": 4,
       "name": "WWII — Soviet DP-28 LMG (Nexus #83370)",
       "subtitle": "POVcombat",
@@ -1116,7 +1123,7 @@
       "full_lore": "Khẩu trung liên bộ binh kinh điển Degtyaryov DP-27 / DP-28 của Liên Xô (1928), nổi danh toàn cầu với biệt danh \"Đĩa Hát\" (Record Player) nhờ chiếc băng đạn đĩa dẹt 47 viên nằm úp ngang quay tròn ngay trên đỉnh thân súng. Bắn đạn trường có vành uy lực 7.62×54mmR (dùng chung kho đạn với Mosin-Nagant, SVD và SVU), cấu trúc khóa nòng cánh gạt đối xứng siêu đơn giản chịu bùn tuyết cực lì. Nhược điểm đời đầu là lò xo hồi vị nằm ngay dưới nòng nên bắn nóng lâu dễ nhão (đời sau DPM phải dời lò xo ra ống sau báng).",
       "tdoll_note": "DP28 (GFL1 — 2★ MG, chưa lên GFL2; chị đại hiền hậu, điềm đạm như người mẹ luôn bảo bọc đồng đội, được cộng đồng yêu mến gắn liền với biệt danh huyền thoại \"Lord Tachanka\" — chưa có mặt trên tàu Elmo).",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/a/a2/DP28_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_dp28.webp",
       "tdoll_name": "DP28",
       "tdoll_ver": "GFL1"
     },
@@ -1187,7 +1194,7 @@
       "chapter": "w5",
       "bg": "armory_ordnance",
       "bg_zoom": 1.06,
-      "weapon_key": "ep40_beretta_px4_storm",
+      "weapon_key": "ep40_beretta_px4_storm_nexus_27681",
       "index": 5,
       "name": "Beretta PX4 Storm (Nexus #27681)",
       "subtitle": "GaigeStorm",
@@ -1202,7 +1209,7 @@
       "full_lore": "Súng lục bán tự động hiện đại của hãng Beretta (Ý, ra mắt 2004), khung polymer bo cong mượt mà như súng khoa học viễn tưởng, cỡ đạn 9×19mm (17 viên, kèm bản .40 S&W và .45 ACP). Điểm độc lạ khiến dân chơi súng mê tít nằm ở cơ chế nòng xoay khóa nòng (Rotating Barrel) kế thừa từ dòng Beretta 8000 Cougar: thay vì đuôi nòng hạ nghiêng xuống kiểu Browning, cả ống nòng tự xoay quanh trục để mở khóa, triệt tiêu đáng kể lực hất đầu nòng giúp bắn liên tiếp cực êm và đầm tay.",
       "tdoll_note": "Px4 Storm (GFL1 — 5★ HG, chưa lên GFL2; quý cô thông minh, sắc sảo, cực kỳ thực dụng và giỏi tính toán từng đồng lợi nhuận — chưa có mặt trên tàu Elmo).",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/c/ce/Px4_Storm_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_px4_storm.webp",
       "tdoll_name": "Px4 Storm",
       "tdoll_ver": "GFL1"
     },
@@ -1292,7 +1299,7 @@
       "chapter": "w6",
       "bg": "armory_ordnance",
       "bg_zoom": 1.02,
-      "weapon_key": "ep40_dsr_50_high_power_sniper_rifle",
+      "weapon_key": "ep40_dsr_50_high_power_sniper_rifle_n",
       "index": 6,
       "name": "DSR-50 — High Power Sniper Rifle (Nexus #37872)",
       "subtitle": "Geffx",

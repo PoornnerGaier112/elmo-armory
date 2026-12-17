@@ -58,6 +58,11 @@
       "label": "Khoang Lab & Máy Chủ Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
     }
   },
   "sfx": {
@@ -85,7 +90,9 @@
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
     "laser_charge": "assets/sfx/vn/laser_charge.mp3",
-    "shell_drop": "assets/sfx/vn/shell_drop.mp3"
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
   },
   "bgm": {
     "gfl1_base": {
@@ -1283,7 +1290,7 @@
       "full_lore": "Minebea (hậu thân công nghiệp của Nambu Arms) sản xuất từ 1999 cho kíp xe tăng, pháo binh, sĩ quan và vận tải JSDF; thực chất là Mini Uzi theo giấy phép (9×19mm, băng thẳng 25 viên, khóa nòng mở bọc trùm nòng). Nhật cắt hẳn báng gập, thay bằng tay cầm dọc cố định và loa che lửa kiêm bù giật lớn ở đầu nòng. Nặng ~2,8 kg, ~1.100 phát/phút mà không có báng tì vai nên đầu nòng giật tung; JSDF phàn nàn và đặt mua HK MP5, MP7 cho đơn vị tinh nhuệ.",
       "tdoll_note": "PM-9 (GFL1) ➔ GFL2: chưa ra mắt — CHƯA CÓ MẶT trên tàu Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/b/b8/PM-9_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_pm_9.webp",
       "tdoll_name": "PM-9",
       "tdoll_ver": "GFL1"
     },
@@ -1348,7 +1355,7 @@
       "full_lore": "\"Em họ ruột\" của G36 và HK416 từ cụ tổ AR-18: Howa từng mua giấy phép sản xuất ArmaLite AR-18 trước khi tự phát triển Type 89 thay Type 64 (7.62mm), nên có pít-tông hành trình ngắn và khóa nòng xoay đa vấu. Cỡ 5.56×45mm NATO, băng STANAG 20/30 viên (băng Nhật có lỗ đếm đạn), chân chống hai càng tháo nhanh, loa bù giật triệt ~60% xung lực cho khẩu ~3,5 kg. Cần chọn chế độ khắc Katakana ア (an toàn) – レ (liên thanh) – 3 (điểm xạ 3 viên) – タ (bán tự động); cơ cấu điểm xạ 3 viên độc lập luôn bắn đủ 3 viên, chỉ có chốt báng gập bản lính dù 89-F hơi lỏng.",
       "tdoll_note": "Howa Type 89 (GFL1) ➔ GFL2: chưa ra mắt — CHƯA CÓ MẶT trên tàu Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/7/7b/Howa_Type_89_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_howa_type_89.webp",
       "tdoll_name": "Howa Type 89",
       "tdoll_ver": "GFL1"
     },

@@ -1209,7 +1209,7 @@
       "full_lore": "FN Herstal phát triển từ 2004 cho đặc nhiệm Mỹ (Mk 17 Mod 0), đạn 7.62×51mm, băng 20 viên, trích khí hành trình ngắn, thân trên nhôm liền khối, đổi nhanh nòng 13/16/20 inch. Nổi tiếng với báng “giày bốt UGG”, giật gắt làm hỏng kính rẻ tiền, và tay kéo khóa chạy theo bệ khóa trên đời đầu dễ đập vào ngón cái.",
       "tdoll_note": "SCAR-H “Amaris” (GFL1, RF 5 sao) ➔ GFL2: chưa ra mắt. Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/f/f1/SCAR-H_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_scar_h.webp",
       "tdoll_name": "SCAR-H",
       "tdoll_ver": "GFL1",
       "bgm_cmd": "switch:vn_banter"
@@ -1234,7 +1234,7 @@
       "full_lore": "Bản hạng nhẹ Mk 16 Mod 0 dùng 5.56×45mm và băng STANAG 30 viên, thao tác đồng bộ với SCAR-H. Vượt tốt các bài thử bùn cát nhưng bị USSOCOM hủy mua đại trà năm 2010 vì đắt mà không hơn M4A1 đủ nhiều; đặc nhiệm giữ SCAR-H, cần thì lắp kit đổi sang 5.56mm.",
       "tdoll_note": "SCAR-L “Aliana” (GFL1, AR 5 sao) ➔ GFL2: chưa ra mắt. Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/6/68/SCAR-L_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_scar_l.webp",
       "tdoll_name": "SCAR-L",
       "tdoll_ver": "GFL1"
     },
@@ -1308,7 +1308,7 @@
       "full_lore": "Súng trường 7.62×51mm của Tây Đức từ 1959, kế thừa CETME (gốc StG 45(M)), thân thép dập, hãm lùi bằng con lăn, là nền tảng cho MP5, PSG1 và HK21. Buồng đạn khoét rãnh giúp rút vỏ, để lại vệt đen và hất vỏ rất xa; khóa nòng được nạp bằng cú vỗ “HK Slap”.",
       "tdoll_note": "G3 (GFL1, AR 2 sao, có bản nâng cấp) ➔ GFL2: chưa ra mắt. Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/7/78/G3_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_g3.webp",
       "tdoll_name": "G3",
       "tdoll_ver": "GFL1"
     },

@@ -545,7 +545,7 @@
       "full_lore": "Heckler & Koch giới thiệu năm 2017 để tranh suất thay G36 trong quân đội Đức: trích khí hành trình ngắn, tay kéo khóa trước không chạy theo bệ khóa, báng gập rút chỉnh được và cụm điều khiển thuận hai tay kiểu AR-15. Bắn 5.56×45mm bằng băng STANAG, thân trên nhôm liền ray, thay nòng nhanh; bản anh em HK437 cỡ .300 Blackout được cảnh sát Đức đặt mua.",
       "tdoll_note": "HK433 (GFL1, AR 5 sao) ➔ GFL2: chưa ra mắt. Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/c/c5/HK433_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_hk433.webp",
       "tdoll_name": "HK433",
       "tdoll_ver": "GFL1"
     },
@@ -736,7 +736,7 @@
       "full_lore": "Bản hiện đại hóa dòng Galil do IWI (Israel) phát triển: thân dưới polymer giảm nặng, tay kéo khóa chuyển sang trái kèm nắp chắn cát, ray Picatinny chạy dọc thân. Có nhiều cỡ nòng, trong đó ACE 32 dùng đạn 7.62×39mm uy lực.",
       "tdoll_note": "Galil (GFL1; bản nâng cấp hiện đại hóa chuyển từ Galil ARM sang ACE) ➔ GFL2: chưa ra mắt. Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/f/f4/Galil_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_galil.webp",
       "tdoll_name": "Galil",
       "tdoll_ver": "GFL1"
     },

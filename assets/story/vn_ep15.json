@@ -1417,9 +1417,9 @@
       "full_lore": "Súng trường chuẩn của Nga từ 1991, đạn 5.45×39mm, ốp và báng nhựa gia cố sợi thủy tinh, báng gập hông, ray đuôi én bên trái. Đắp đủ bộ Zenitco kiểu \"Alpha AK\" của đặc nhiệm FSB thì rất cứng vững nhưng nặng đầu nòng.",
       "tdoll_note": "GFL1: AK-74M ➔ GFL2: Chưa xuất hiện · Chưa có mặt trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "assets/tdolls/gfl2_koleda_full.webp",
-      "tdoll_name": "Koleda",
-      "tdoll_ver": "GFL2"
+      "tdoll_image": "assets/vn_tdolls/gfl1_ak_74m.webp",
+      "tdoll_name": "AK-74M",
+      "tdoll_ver": "GFL1"
     },
     {
       "type": "weapon_card",
@@ -1580,7 +1580,7 @@
       "full_lore": "Súng ngắn của Yarygin (Izhevsk), biên chế năm 2003 thay Makarov, giật nòng ngắn, DA/SA, băng 18 viên (đời đầu 17). Bản PYa khung thép nặng gần 950 g, chịu được đạn xuyên giáp áp suất cao 9×19mm 7N21.",
       "tdoll_note": "GFL1: MP-443 ➔ GFL2: Chưa xuất hiện · Chưa có mặt trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/a/ac/MP-443_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_mp_443.webp",
       "tdoll_name": "MP-443",
       "tdoll_ver": "GFL1"
     },

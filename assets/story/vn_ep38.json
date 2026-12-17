@@ -58,6 +58,11 @@
       "label": "Khoang Lab & Máy Chủ Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
     }
   },
   "sfx": {
@@ -85,7 +90,9 @@
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
     "laser_charge": "assets/sfx/vn/laser_charge.mp3",
-    "shell_drop": "assets/sfx/vn/shell_drop.mp3"
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
   },
   "bgm": {
     "vn_banter": {
@@ -1335,7 +1342,7 @@
       "chapter": "w1",
       "bg": "armory_workbench",
       "bg_zoom": 1.04,
-      "weapon_key": "ep38_springfield_armory_m1a",
+      "weapon_key": "ep38_springfield_armory_m1a_fx0x01_qu",
       "index": 1,
       "name": "Springfield Armory M1A (FX0x01 — Quest Lv 25)",
       "subtitle": "FX0x01",
@@ -1397,7 +1404,7 @@
       "chapter": "w2",
       "bg": "armory_workbench",
       "bg_zoom": 1.06,
-      "weapon_key": "ep38_ots_03_svu_bullpup_dragunov",
+      "weapon_key": "ep38_ots_03_svu_bullpup_dragunov_russ",
       "index": 2,
       "name": "OTs-03 SVU — Bullpup Dragunov (Russian Recon Pack — FX0x01)",
       "subtitle": "FX0x01",
@@ -1459,7 +1466,7 @@
       "chapter": "w3",
       "bg": "armory_workbench",
       "bg_zoom": 1.02,
-      "weapon_key": "ep38_fostech_origin_12",
+      "weapon_key": "ep38_fostech_origin_12_utherien",
       "index": 3,
       "name": "Fostech Origin 12 (Utherien)",
       "subtitle": "Utherien",
@@ -1475,7 +1482,7 @@
       "full_lore": "Khẩu shotgun chiến thuật nạp băng hiện đại của hãng Fostech Outdoors (Mỹ), phát triển dựa trên hệ máy trích khí AK cải tiến sâu từ Saiga-12. Súng nổi danh nhờ tốc độ xả đạn bán tự động cực nhanh, thân trên polymer siêu nhẹ cho phép tháo rời đổi nòng ngắn/dài chớp nhoáng, và tương thích mượt mà với chiếc ống giảm thanh hình hộp vuông SilencerCo Salvo-12. Trong kiện hàng của Utherien, súng đi kèm hệ tùy biến đồ sộ lên tới 17 kiểu Receiver (bao gồm cả bản xả tự động), dùng băng hộp 8 viên hoặc băng trống 20 viên càn quét tầm gần kinh hoàng.",
       "tdoll_note": "Chính chủ GFL1 là FO-12 (5★ SG, #350 — chưa có mặt trên tàu Elmo; cô nàng luôn sát cánh cùng chú chó chiến đấu Jack và có thói quen cực kỳ khó đỡ là hay dắt Jack tới sát mấy chị Shotgun giáp nặng để cho Jack cắn thử độ cứng của khiên, khiến khiên ai cũng in chi chít dấu răng!).",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/1/1b/FO-12_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_fo_12.webp",
       "tdoll_name": "FO-12",
       "tdoll_ver": "GFL1"
     },
@@ -1544,7 +1551,7 @@
       "chapter": "w4",
       "bg": "armory_ordnance",
       "bg_zoom": 1.04,
-      "weapon_key": "ep38_m60_m60e3_the_pig",
+      "weapon_key": "ep38_m60_m60e3_the_pig_nadie2283",
       "index": 4,
       "name": "M60 & M60E3 \"The Pig\" (Nadie2283)",
       "subtitle": "Nadie2283",
@@ -1560,7 +1567,7 @@
       "full_lore": "Khẩu súng máy đa năng (GPMG) cỡ 7.62×51mm NATO biểu tượng của Quân đội Mỹ từ năm 1957, mang biệt danh \"The Pig\" (Con Heo) vì thân hình nặng nề cồng kềnh (~10,5 kg chưa đạn) và ngốn đạn như hạm. Về cơ khí, M60 là \"đứa con lai\" tinh hoa từ hai huyền thoại Đức Thế chiến II: mượn khóa nòng xoay và hệ thống trích khí của FG 42 kết hợp với cơ cấu nắp hộp kéo dây đạn của MG 42. Bản M60 đời đầu (thời Việt Nam) mắc lỗi thiết kế dở khóc dở cười khi chân chống hai càng gắn chết lên nòng súng, khiến mỗi lần thay nòng nóng đỏ xạ thủ phải đeo găng amiăng vác nguyên khúc nòng dính cả cụm chân chống lẫn ống khí! Tới đời M60E3 thập niên 1980, hãng mới cắt giảm mạnh trọng lượng, dời chân chống về thân súng và bổ sung tay cầm dọc phía trước. Điểm ăn tiền trong kiện hàng này là chuẩn đạn riêng 7.62×51 - LINKED — mỗi khi xả đạn sẽ bắn văng lách cách cả vỏ đồng lẫn hàng trăm mắt xích dây băng kim loại tự tách (disintegrating links) đầy sàn!",
       "tdoll_note": "Chính chủ GFL1 là M60 (4★ MG — cựu binh trung liên Mỹ dày dạn trận mạc, điềm tĩnh và đáng tin cậy — chưa có mặt trên tàu Elmo).",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/4/4d/M60_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_m60.webp",
       "tdoll_name": "M60",
       "tdoll_ver": "GFL1"
     },

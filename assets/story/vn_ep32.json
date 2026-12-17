@@ -58,6 +58,11 @@
       "label": "Khoang Lab & Máy Chủ Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
     }
   },
   "sfx": {
@@ -85,7 +90,9 @@
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
     "laser_charge": "assets/sfx/vn/laser_charge.mp3",
-    "shell_drop": "assets/sfx/vn/shell_drop.mp3"
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
   },
   "bgm": {
     "oasis": {
@@ -849,7 +856,7 @@
       "full_lore": "Biên chế từ 1979 cho Cảnh sát Vũ trang và SWAT Trung Quốc; đạn 7,62×25mm, băng 20 viên, thép dập khoảng 1,9 kg, báng gập lên đỉnh. Hiếm có với tiểu liên: pít-tông hành trình ngắn, khóa nòng xoay, bắn từ khóa đóng, phát một chính xác ở 50–100 m nhưng liên thanh tới khoảng 1.000 phát/phút. Trào lưu độ \"Ma cải 79\" bọc ray nhôm bốn mặt, gắn chấm đỏ và báng rút.",
       "tdoll_note": "Type 79 (GFL1) ➔ GFL2 chưa ra mắt. Trạng thái: chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/1/1d/Type_79_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_type_79.webp",
       "tdoll_name": "Type 79",
       "tdoll_ver": "GFL1"
     },

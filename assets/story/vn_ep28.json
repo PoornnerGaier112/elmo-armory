@@ -58,6 +58,11 @@
       "label": "Khoang Lab & Máy Chủ Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
     }
   },
   "sfx": {
@@ -86,6 +91,7 @@
     "safety_click": "assets/sfx/vn/safety_click.mp3",
     "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
     "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
   },
   "bgm": {
@@ -609,7 +615,7 @@
       "full_lore": "Súng trường bullpup cận chiến do TsKIB SOO (Tula) làm cho FSB khoảng năm 2010, giật nòng ngắn khóa nòng xoay, thân trên nhôm phay, lắp được ống giảm thanh lớn. Dùng đạn 12.7×55mm STs-130 chung với RSh-12, băng 10 hoặc 20 viên, có loại xuyên giáp 76 gram và đạn hai đầu.",
       "tdoll_note": "ASh-12.7 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/5/5a/ASh-12.7_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_ash_12_7.webp",
       "tdoll_name": "ASh-12.7",
       "tdoll_ver": "GFL1"
     },
@@ -674,7 +680,7 @@
       "full_lore": "Súng bắn tỉa 7.62×54mmR của Vladimir Stronsky (1998) phát triển từ súng bắn bia Record-CISM, khóa nòng 3 vấu, băng 10 viên, có dải vải chống ảo ảnh nhiệt. Báng gỗ ép đời đầu dễ trương nước chạm nòng, dẫn tới bản SV-98M khung nhôm.",
       "tdoll_note": "SV-98 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/8/80/SV-98_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_sv_98.webp",
       "tdoll_name": "SV-98",
       "tdoll_ver": "GFL1"
     },
@@ -738,7 +744,7 @@
       "full_lore": "Súng ngắn 9×18mm của Nikolay Makarov (1951) thay TT-33, lùi khóa tự do, nòng cố định học từ Walther PP/PPK, băng 8 viên. Chỉ có 27 chi tiết, một lá lò xo kiêm luôn ba việc: búa, cò và chốt giữ băng.",
       "tdoll_note": "Makarov (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/1/10/Makarov_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_makarov.webp",
       "tdoll_name": "Makarov",
       "tdoll_ver": "GFL1",
       "bgm_cmd": "switch:gfl2_lounge"
@@ -762,10 +768,7 @@
       ],
       "full_lore": "Bản hiện đại hóa năm 1994 với ốp đen phình rộng chứa băng hai hàng 12 viên. Buồng đạn xẻ 3 rãnh xoắn nông để hãm khóa trượt, nhờ đó chịu được đạn tăng áp 9×18mm PMM dùng chung với PP-9 Klin.",
       "tdoll_note": "Không có hồ sơ riêng · Cùng nhà Makarov (chưa có trên Elmo)",
-      "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/1/10/Makarov_S.png",
-      "tdoll_name": "Makarov",
-      "tdoll_ver": "GFL1"
+      "clear_stage": true
     },
     {
       "type": "weapon_card",
@@ -787,10 +790,7 @@
       ],
       "full_lore": "Súng ngắn giảm thanh của A.A. Deryagin (1967) cho KGB và Spetsnaz, dựa trên lõi Makarov, ống giảm thanh hai khúc với lưới đồng tiêu âm. Lò xo hồi được đặt trong tay cầm và nối lên khóa trượt bằng đòn bẩy, khúc trước tháo rời cất bao.",
       "tdoll_note": "Không có chính chủ riêng · Cùng nhà Makarov (chưa có trên Elmo)",
-      "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/1/10/Makarov_S.png",
-      "tdoll_name": "Makarov",
-      "tdoll_ver": "GFL1"
+      "clear_stage": true
     },
     {
       "type": "dialogue",
@@ -1020,7 +1020,7 @@
       "full_lore": "Súng trường chính xác 5.56mm nòng 18 inch của Mỹ với các cấu hình Mod 0 và Mod 1, đi kèm ống giảm thanh trùm nòng Ops Inc. đặc trưng. Bản thu hồi lần này được gia công rất sắc sảo.",
       "tdoll_note": "Mk 12 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/9/90/Mk_12_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_mk_12.webp",
       "tdoll_name": "Mk 12",
       "tdoll_ver": "GFL1"
     },

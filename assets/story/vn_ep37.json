@@ -58,6 +58,11 @@
       "label": "Khoang Lab & Máy Chủ Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
     }
   },
   "sfx": {
@@ -85,7 +90,9 @@
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
     "laser_charge": "assets/sfx/vn/laser_charge.mp3",
-    "shell_drop": "assets/sfx/vn/shell_drop.mp3"
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
   },
   "bgm": {
     "gfl1_base": {
@@ -1079,7 +1086,7 @@
       "chapter": "w1",
       "bg": "armory_workbench",
       "bg_zoom": 1.04,
-      "weapon_key": "ep37_cz_75b_standalone_pistol",
+      "weapon_key": "ep37_cz_75b_standalone_pistol_iconocl",
       "index": 1,
       "name": "CZ 75B — Standalone Pistol (iconoclastts) — #283",
       "subtitle": "iconoclastts",
@@ -1124,7 +1131,7 @@
       "chapter": "w2",
       "bg": "armory_workbench",
       "bg_zoom": 1.06,
-      "weapon_key": "ep37_tt_33_tokarev",
+      "weapon_key": "ep37_tt_33_tokarev_combined_arms_mode",
       "index": 2,
       "name": "TT-33 Tokarev (Combined Arms — Modern Weapon Pack) — #284",
       "subtitle": "Combined Arms",
@@ -1140,7 +1147,7 @@
       "full_lore": "Súng lục quân dụng tiêu chuẩn của Hồng quân Liên Xô, do kỹ sư Fedor Tokarev thiết kế giai đoạn 1930 – 1933 (bản cải tiến 1933 đơn giản hóa sản xuất hàng loạt). Sử dụng cỡ đạn cổ chai sơ tốc cao 7.62×25mm Tokarev có khả năng xuyên giáp chống đạn mềm cực gắt, nạp băng đơn 8 viên. Về cơ chế, Tokarev học hỏi trực tiếp hệ thống lùi nòng ngắn nghiêng nòng của Browning M1911 nhưng tối giản hóa cụm búa đập thành một khối tháo rời nguyên cụm dễ bảo dưỡng—và nổi tiếng với sự tối giản đến rợn người là BỎ LUÔN CHỐT AN TOÀN GẠT TAY, chỉ chừa duy nhất nấc búa nửa hành trình (half-cock) để khóa cò và khóa trượt!",
       "tdoll_note": "Tokarev (GFL1 — 3★ HG; quý cô đeo kính thanh lịch, cực kỳ mê đồ ngọt và có niềm đam mê sưu tập những bộ váy thật đẹp) | Trạng thái: Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/7/7f/Tokarev_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_tokarev.webp",
       "tdoll_name": "Tokarev",
       "tdoll_ver": "GFL1"
     },
@@ -1171,7 +1178,7 @@
       "chapter": "w3",
       "bg": "armory_workbench",
       "bg_zoom": 1.02,
-      "weapon_key": "ep37_pl_15_lebedev",
+      "weapon_key": "ep37_pl_15_lebedev_combined_arms_mode",
       "index": 3,
       "name": "PL-15 Lebedev (Combined Arms — Modern Weapon Pack) — #285",
       "subtitle": "Combined Arms",
@@ -1213,7 +1220,7 @@
       "chapter": "w4",
       "bg": "armory_workbench",
       "bg_zoom": 1.04,
-      "weapon_key": "ep37_heckler_koch_g36k",
+      "weapon_key": "ep37_heckler_koch_g36k_combined_arms_",
       "index": 4,
       "name": "Heckler & Koch G36K (Combined Arms — Modern Weapon Pack) — #286",
       "subtitle": "Combined Arms",
@@ -1277,7 +1284,7 @@
       "chapter": "w5",
       "bg": "armory_workbench",
       "bg_zoom": 1.06,
-      "weapon_key": "ep37_fn_m249_saw_minimi",
+      "weapon_key": "ep37_fn_m249_saw_minimi_combined_arms",
       "index": 5,
       "name": "FN M249 SAW / Minimi (Combined Arms — Modern Weapon Pack) — #287",
       "subtitle": "Combined Arms",
@@ -1293,7 +1300,7 @@
       "full_lore": "Khẩu trung liên nhẹ cấp tiểu đội huyền thoại cỡ đạn 5.56×45mm NATO của hãng FN Herstal (Bỉ) (phát triển năm 1974 với tên Minimi, được Quân đội Mỹ chính thức biên chế năm 1984 dưới định danh M249 SAW — Squad Automatic Weapon). Vận hành trích khí hành trình dài, khóa nòng xoay bắn từ khóa nòng mở (~750 – 850 phát/phút), nòng tháo thay nóng nhanh. Danh tiếng lớn nhất của nó nằm ở hệ thống tiếp đạn kép (Dual-Feed): vừa kéo dây băng đạn liên kết từ hộp 100 / 200 viên, vừa có sẵn khe cắm thẳng băng đạn rời STANAG 30 viên của M16/M4 ngay bên hông trái trong tình huống khẩn cấp! Tuy nhiên, thực tế chiến trường lại cực kỳ phũ phàng: khi cắm băng STANAG vào M249 thì súng RẤT HAY KẸT ĐẠN, bởi tốc độ chu kỳ giật của khóa nòng trung liên quá nhanh vượt xa tốc độ lò xo đẩy đạn lên của một chiếc băng súng trường thông thường!",
       "tdoll_note": "M249 SAW (GFL1 — 3★ MG; cô nàng hiền lành, có chút hậu đậu dễ thương và đặc biệt đam mê vẽ manga / truyện tranh) | Trạng thái: Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/3/3a/M249_SAW_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_m249_saw.webp",
       "tdoll_name": "M249 SAW",
       "tdoll_ver": "GFL1"
     },
@@ -1343,7 +1350,7 @@
       "chapter": "w6",
       "bg": "armory_ordnance",
       "bg_zoom": 1.02,
-      "weapon_key": "ep37_mba_gyrojet_mark_i_pistol",
+      "weapon_key": "ep37_mba_gyrojet_mark_i_pistol_pig_s_",
       "index": 6,
       "name": "MBA Gyrojet Mark I Pistol (Pig's Gyrojet Pistol) — #288",
       "subtitle": "Pig",
@@ -1364,7 +1371,7 @@
       "type": "dialogue",
       "chapter": "w6",
       "speaker": "cheeta",
-      "expr": "sad",
+      "expr": "shock",
       "slot": "left",
       "motion": "shake",
       "action": "Đọc tờ thông số thử nghiệm của MBAssociates mà đứng chết trân trên ghế, hai tay ôm đầu cạn lời",

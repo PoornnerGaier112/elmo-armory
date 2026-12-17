@@ -1207,7 +1207,7 @@
       "full_lore": "Súng chống vật liệu liên thanh có thật của Nga, lộ diện khoảng 2006–2007, đạn đại liên 12.7×108mm, nặng 15 kg rỗng, khoảng 18,5 kg kèm băng 14 viên. Bắn 400–500 phát/phút, đạn B-32 xuyên 20 mm thép ở 100 m; nặng và giật quá mức nên dừng ở nguyên mẫu.",
       "tdoll_note": "GFL1: 6P62 ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/b/bf/6P62_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_6p62.webp",
       "tdoll_name": "6P62",
       "tdoll_ver": "GFL1",
       "bgm_cmd": "switch:vn_tension"
@@ -1336,8 +1336,8 @@
       "full_lore": "Bản SKS-45 của Simonov do Trung Quốc sản xuất từ 1956, ở Việt Nam quen gọi CKC / K56; đạn 7.62×39mm, khóa nòng nghiêng, băng liền 10 viên nạp bằng kẹp, khoảng 3,85 kg. Lê ba cạnh gập, nòng mạ crôm; kim hỏa thả tự do phải lau sạch mỡ để tránh cướp cò.",
       "tdoll_note": "GFL1: Type 56R & Simonov ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/2/22/Simonov_S.png",
-      "tdoll_name": "Simonov",
+      "tdoll_image": "assets/vn_tdolls/gfl1_type_56r.webp",
+      "tdoll_name": "Type 56R",
       "tdoll_ver": "GFL1",
       "bgm_cmd": "switch:gfl1_base"
     },
@@ -1392,7 +1392,7 @@
       "full_lore": "Sudayev thiết kế giữa vòng vây Leningrad, hơn 2 triệu khẩu, được nhiều sử gia xem là tiểu liên đại trà hàng đầu Thế chiến II. Đạn 7.62×25mm, thép dập, báng gập, khoảng 3,04 kg, dưới 3 giờ công, băng cong 35 viên, 600–700 phát/phút.",
       "tdoll_note": "GFL1: PPS-43 ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/f/fb/PPS-43_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_pps_43.webp",
       "tdoll_name": "PPS-43",
       "tdoll_ver": "GFL1"
     },

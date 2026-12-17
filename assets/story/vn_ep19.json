@@ -886,7 +886,7 @@
       "full_lore": "Shotgun bullpup tự động do Heckler & Koch hợp tác Winchester/Olin phát triển thập niên 1980 cho chương trình CAWS của quân đội Mỹ; giật nòng ngắn, đệm giảm giật thẳng trục, băng 10 viên, khoảng 240 phát/phút. Dùng đạn riêng 18.5×76mmR có đai để không nạp nhầm vào súng 12-gauge thường, bắn bi vonfram hoặc mũi tên thép tới 100–150 m.",
       "tdoll_note": "CAWS (GFL1, SG 5 sao) ➔ GFL2: chưa ra mắt. Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/e/ee/CAWS_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_caws.webp",
       "tdoll_name": "CAWS",
       "tdoll_ver": "GFL1"
     },
@@ -950,7 +950,7 @@
       "full_lore": "Shotgun bullpup 12-gauge do John Anderson thiết kế năm 1984, hộp ổ xoay “Ammo Cassette” 10 viên, khoảng 240 phát/phút; khí thuốc đẩy nòng trượt về trước, rãnh zíc-zắc xoay ổ, và hộp đạn tháo ra có thể gắn kíp đạp thành mìn “Bear Trap”. Nổi danh trong truyền thuyết bờ Tây, nhưng chỉ có 3 nguyên mẫu hoạt động được (nay còn 1) và thay đạn quá chậm để ra trận.",
       "tdoll_note": "MK3A1 (GFL1, SG 5 sao) ➔ GFL2: chưa ra mắt. Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/3/36/MK3A1_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_mk3a1.webp",
       "tdoll_name": "MK3A1",
       "tdoll_ver": "GFL1"
     },
@@ -1275,7 +1275,7 @@
       "full_lore": "Tiểu liên Pháp của xưởng Saint-Étienne (1938–1949), đạn 7.65×20mm Longue, băng 32 viên, khoảng 600–700 phát/phút, giật rất nhẹ. Khóa nòng trượt chéo vào báng khiến thân súng trông gãy góc, cò gập về trước làm chốt an toàn; du kích Ý được cho là đã dùng nó xử tử Mussolini tháng 4/1945.",
       "tdoll_note": "MAS-38 (GFL1, SMG 3 sao) ➔ GFL2: chưa ra mắt. Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/b/b0/MAS-38_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_mas_38.webp",
       "tdoll_name": "MAS-38",
       "tdoll_ver": "GFL1"
     },

@@ -58,6 +58,11 @@
       "label": "Khoang Lab & Máy Chủ Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
     }
   },
   "sfx": {
@@ -85,7 +90,9 @@
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
     "laser_charge": "assets/sfx/vn/laser_charge.mp3",
-    "shell_drop": "assets/sfx/vn/shell_drop.mp3"
+    "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
   },
   "bgm": {
     "oasis": {
@@ -1747,7 +1754,7 @@
       "chapter": "w5",
       "bg": "armory_ordnance",
       "bg_zoom": 1.06,
-      "weapon_key": "ep39_f4nv_classic_recharger_rifle",
+      "weapon_key": "ep39_f4nv_classic_recharger_rifle_pro",
       "index": 5,
       "name": "F4NV Classic Recharger Rifle (Project F4NV)",
       "subtitle": "ShimSham",
@@ -1913,7 +1920,7 @@
       "chapter": "w7",
       "bg": "armory_ordnance",
       "bg_zoom": 1.04,
-      "weapon_key": "ep39_fn_502_tactical",
+      "weapon_key": "ep39_fn_502_tactical_ardent117",
       "index": 7,
       "name": "FN 502 Tactical (Ardent117)",
       "subtitle": "Ardent117",
@@ -1974,7 +1981,7 @@
       "chapter": "w8",
       "bg": "armory_ordnance",
       "bg_zoom": 1.06,
-      "weapon_key": "ep39_mw2022_9mm_daemon",
+      "weapon_key": "ep39_mw2022_9mm_daemon_staccato_p_201",
       "index": 8,
       "name": "MW2022 — 9mm Daemon (Staccato-P 2011)",
       "subtitle": "BlueeeenMoonEater",
@@ -2036,7 +2043,7 @@
       "chapter": "w9",
       "bg": "armory_ordnance",
       "bg_zoom": 1.02,
-      "weapon_key": "ep39_mwiii_bp50",
+      "weapon_key": "ep39_mwiii_bp50_fn_f2000",
       "index": 9,
       "name": "MWIII — BP50 (FN F2000)",
       "subtitle": "MarcoTheGrey",
@@ -2052,7 +2059,7 @@
       "full_lore": "Khẩu súng trường tấn công Bullpup FN F2000 (5.56×45mm NATO, băng STANAG 30 viên), ra mắt năm 2001 của FN Herstal (Bỉ), nổi tiếng với ngoại hình polymer bo tròn như \"Cá ngừ chiến thuật\" (Tactical Tuna). Kỳ quan cơ khí ăn tiền nhất của nó là cơ chế hất vỏ đạn ra phía trước (Forward Ejection): vỏ đạn bắn xong không bay ngang qua mặt xạ thủ mà được đẩy chạy dọc qua một đường ống nằm trên nòng rồi rơi nhẹ ra tận mũi súng, giải quyết triệt để điểm yếu chết người của súng Bullpup và cho phép bắn thuận cả tay trái lẫn tay phải 100%! Phiên bản MWIII (BP50) còn kèm bộ kit chuyển đổi sang tiểu liên 9mm (JAK Revenger).",
       "tdoll_note": "Chính chủ GFL1 là F2000 (2★ AR #57 — cô bé tính tình dịu dàng, hay xấu hổ đỏ mặt và thích viết thơ/nhật ký — chưa có mặt trên tàu Elmo).",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/f/fd/F2000_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_f2000.webp",
       "tdoll_name": "F2000",
       "tdoll_ver": "GFL1"
     },

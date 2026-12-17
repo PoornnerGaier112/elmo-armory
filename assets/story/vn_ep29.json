@@ -58,6 +58,11 @@
       "label": "Khoang Lab & Máy Chủ Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
     }
   },
   "sfx": {
@@ -86,6 +91,7 @@
     "safety_click": "assets/sfx/vn/safety_click.mp3",
     "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
     "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
   },
   "bgm": {
@@ -1042,7 +1048,7 @@
       "full_lore": "Yevgeny Dragunov thiết kế năm 1963: trông giống AK phóng to nhưng dùng trích khí hành trình ngắn tách rời, khóa xoay 3 vấu và thân thép phay nguyên khối, bắn 7.62×54mmR (băng 10 viên), có van chỉnh khí 2 nấc. Kính PSO-1 (4×24) tích hợp thang đo cự ly theo bóng người 1,7 m cho tầm 200–1.000 m, là mẫu DMR cấp tiểu đội đầu tiên trên thế giới.",
       "tdoll_note": "Chính chủ GFL1: SVD (4★ RF) ➔ GFL2: Chưa ra mắt · Trạng thái trên Elmo: Chưa có mặt",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/3/3e/SVD_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_svd.webp",
       "tdoll_name": "SVD",
       "tdoll_ver": "GFL1"
     },
@@ -1097,7 +1103,7 @@
       "full_lore": "Ra đời năm 1993 tại Izhmash do Victor Kalashnikov và Alexei Dragunov hợp tác thiết kế cho MVD, dùng khoảng 60% linh kiện AKS-74U nhưng chạy lùi khóa tự do. Đặc trưng bởi ống băng xoắn ốc nhôm 64 viên 9×18mm treo dưới nòng (bản 9×19mm chứa 53 viên); dễ nặng mũi và kẹt nếu móp vỏ nên sau đó nhường chỗ cho PP-19-01 Vityaz.",
       "tdoll_note": "Chính chủ GFL1: PP-19 (4★ SMG, khác em gái PP-19-01 Vityaz) ➔ GFL2: Chưa ra mắt · Trạng thái trên Elmo: Chưa có mặt",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/0/0b/PP-19_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_pp_19.webp",
       "tdoll_name": "PP-19",
       "tdoll_ver": "GFL1"
     },
@@ -1258,7 +1264,7 @@
       "full_lore": "Shotgun 12-Gauge dựng trên cơ chế trích khí của AK, đã mổ xẻ kỹ hôm trước nên chỉ lướt nhanh. Bản trong kiện hàng Nga lần này được độ lại tay cầm súng lục, báng gập và bộ ốp ray phụ kiện chiến thuật theo dáng AK-12 đời mới, đồng bộ với bộ quân phục Special Forces Fatigues.",
       "tdoll_note": "Chính chủ GFL1: Saiga-12 (5★ SG) ➔ GFL2: Chưa ra mắt · Trạng thái trên Elmo: Chưa có mặt",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/9/99/Saiga-12_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_saiga_12.webp",
       "tdoll_name": "Saiga-12",
       "tdoll_ver": "GFL1"
     },
@@ -1444,7 +1450,7 @@
       "full_lore": "Bản thiện xạ DMR nòng nặng thả nổi ~21,7 inch (550 mm), chân chống hai càng cùng băng dài hoặc băng trống, chính xác tới 800 m mà vẫn giữ chế độ liên thanh. Cả hệ có chốt chọn thuận hai tay và lẫy thả băng kéo dài; trong hòm còn kèm một bản thuận tay trái khắc chữ \"L\".",
       "tdoll_note": "Chính chủ GFL1: QBU-191 (5★ RF) ➔ GFL2: Chưa ra mắt · Trạng thái trên Elmo: Chưa có mặt",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/c/c9/QBU-191_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_qbu_191.webp",
       "tdoll_name": "QBU-191",
       "tdoll_ver": "GFL1"
     },

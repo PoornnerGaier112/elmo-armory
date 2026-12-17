@@ -1480,7 +1480,7 @@
       "full_lore": "Súng trường bullpup do nhóm kỹ sư Ba Lan của Stefan Janson (Kazimierz Januszewski) phát triển tại RSAF Enfield, dài khoảng 89 cm mà nòng vẫn 623 mm, khóa cánh trích khí, kính ngắm 1× tích hợp trong quai xách, đạn trung gian .280 British (7×43mm). Được phê duyệt ngày 25/4/1951 để thay Lee-Enfield, rồi bị hủy vài tháng sau khi Churchill trở lại nắm quyền và chịu sức ép chuẩn hóa đạn 7.62×51mm của Mỹ trong NATO.",
       "tdoll_note": "EM-2 (GFL1, AR 4 sao) ➔ GFL2: chưa ra mắt. Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/f/f3/EM-2_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_em_2.webp",
       "tdoll_name": "EM-2",
       "tdoll_ver": "GFL1"
     },
@@ -1617,7 +1617,7 @@
       "full_lore": "Bản hiện đại hóa (2006) của Ak 5, khẩu FN FNC được Thụy Điển “Bắc Cực hóa” từ 1986 với vành cò lớn, tay kéo khóa to và lớp sơn xanh chống ăn mòn, bỏ điểm xạ 3 viên. Đạn 5.56×45mm, nòng 350 mm, ray Picatinny, báng gập chỉnh dài, băng 30 viên trong suốt; rất bền trong băng tuyết nhưng nặng khoảng 3,8–4,0 kg khi chưa nạp đạn.",
       "tdoll_note": "Ak 5 (GFL1, AR 4 sao) ➔ GFL2: chưa ra mắt. Chưa có mặt trên tàu Elmo; FNC, “mẹ đẻ” của khẩu súng, cũng chưa có mặt.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/0/06/Ak_5_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_ak_5.webp",
       "tdoll_name": "Ak 5",
       "tdoll_ver": "GFL1"
     },

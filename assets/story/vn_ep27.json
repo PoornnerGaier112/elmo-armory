@@ -58,6 +58,11 @@
       "label": "Khoang Lab & Máy Chủ Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
+    },
+    "wasteland_camp_sunset": {
+      "label": "Đồi Thông Phía Nam — Hoàng Hôn Cắm Trại",
+      "path": "assets/bg/vn/wasteland_camp_sunset.webp",
+      "position": "50% 48%"
     }
   },
   "sfx": {
@@ -86,6 +91,7 @@
     "safety_click": "assets/sfx/vn/safety_click.mp3",
     "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "shell_drop": "assets/sfx/vn/shell_drop.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
     "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
   },
   "bgm": {
@@ -1303,7 +1309,7 @@
       "full_lore": "Súng ngắn 9×19mm năm 1938 của Carl Walther thay Luger P08, cò DA/SA có cần hạ búa, khóa trượt hở nóc, giật nòng ngắn với khối khóa rơi, băng 8 viên. Kiến trúc này về sau được Beretta kế thừa trên dòng 92 / M9.",
       "tdoll_note": "P38 (GFL1) ➔ Chưa rõ tung tích · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/d/db/P38_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_p38.webp",
       "tdoll_name": "P38",
       "tdoll_ver": "GFL1",
       "bgm_cmd": "switch:cafe_springfield"
@@ -1359,7 +1365,7 @@
       "full_lore": "Bản gọn .45 ACP của Heckler & Koch từ chương trình Joint Combat Pistol, có góp ý của Larry Vickers và Ken Hackathorn, giật nòng ngắn, vòng O-ring, khung kiểu P2000. Nhận băng 8 viên hoặc 10 viên \"chân voi\", được DEVGRU biên chế với tên Mk 24 Mod 0.",
       "tdoll_note": "HK45 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/7/7e/HK45_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_hk45.webp",
       "tdoll_name": "HK45",
       "tdoll_ver": "GFL1"
     },
@@ -1434,7 +1440,7 @@
       "full_lore": "Bullpup 5.56mm của Áo (StG 77, năm 1977), băng polymer trong 30 hoặc 42 viên, kính 1.5× Swarovski liền quai xách với vòng ngắm \"Donut\". Cò hai nấc chọn phát một hay liên thanh, thay nòng trong vài giây thành carbine hoặc trung liên HBAR, đảo được cho tay trái.",
       "tdoll_note": "AUG (GFL1) ➔ Chưa rõ tung tích · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/e/e7/AUG_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_aug.webp",
       "tdoll_name": "AUG",
       "tdoll_ver": "GFL1"
     },
@@ -1499,7 +1505,7 @@
       "full_lore": "Đại liên MG 42 (1942) do Werner Gruner, kỹ sư dập kim loại, thiết kế lại cho rẻ và bền hơn MG 34, đạn 7.92×57mm, giật nòng ngắn khóa con lăn, 1.200–1.500 phát/phút. Thay nòng vài giây; có gá Dezetgerät gương tiềm vọng để bắn từ chỗ núp.",
       "tdoll_note": "MG42 (GFL1) ➔ Chưa ra mắt GFL2 · Chưa có trên Elmo",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/e/ef/MG42_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_mg42.webp",
       "tdoll_name": "MG42",
       "tdoll_ver": "GFL1",
       "bgm_cmd": "switch:vn_tension"

@@ -1529,7 +1529,7 @@
       "full_lore": "TsNIITochMash SR-2 / SR-2M (Nga, giữa thập niên 1990) làm cho FSB và FSO: PDW đạn 9×21mm Gyurza (SP-10 xuyên giáp), ~900 phát/phút, băng 20 hoặc 30 viên. Trích khí pít-tông, khóa nòng xoay 6 vấu lấy từ dòng SR-3 Vikhr, dài chỉ 36,7 cm khi gập báng. Bản SR-2M thêm tay cầm trước có gờ chắn tay.",
       "tdoll_note": "Chính chủ GFL1: SR-2 ➔ GFL2: Chưa ra mắt · Trạng thái trên Elmo: Chưa có mặt",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/2/29/SR-2_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_sr_2.webp",
       "tdoll_name": "SR-2",
       "tdoll_ver": "GFL1",
       "bgm_cmd": "switch:science_secrecy"

@@ -1128,7 +1128,7 @@
       "full_lore": "Bản quân dụng .45 ACP của Auto-Ordnance, 700–800 phát/phút, loa bù giật Cutts, dùng cả băng thẳng lẫn băng trống 50–100 viên. Khóa Blish gần như vô tác dụng, súng nặng khoảng 4,9 kg. Phay thép đắt đỏ, giá hơn 200 USD, nên Mỹ đơn giản hóa thành M1/M1A1.",
       "tdoll_note": "Thompson (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/5/5d/Thompson_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_thompson.webp",
       "tdoll_name": "Thompson",
       "tdoll_ver": "GFL1"
     },
@@ -1255,7 +1255,7 @@
       "full_lore": "Bullpup 5.56×45mm của Anh, biên chế 1985, kính SUSAT 4×, pít-tông ngắn gốc AR-18. L85A1 kẹt đạn, gãy kim hỏa, tự rơi băng, ốp nhựa chảy vì thuốc chống muỗi. Heckler & Koch đại tu gần 100 triệu bảng thành L85A2 rất tin cậy, vẫn không bắn được vai trái.",
       "tdoll_note": "L85A1 (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/8/86/L85A1_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_l85a1.webp",
       "tdoll_name": "L85A1",
       "tdoll_ver": "GFL1"
     },
@@ -1330,7 +1330,7 @@
       "full_lore": "Sullivan và Ruger thu nhỏ khóa nòng xoay kiểu Garand/M14 để bắn 5.56 mm, ra mắt 1973, pít-tông cố định tự làm sạch. AC-556 thêm điểm xạ, liên thanh khoảng 750 phát/phút và báng thép gập. Nòng mảnh đời đầu nóng là tản đạn, đến 580-series mới khắc phục.",
       "tdoll_note": "Mini-14 (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/2/2b/Mini-14_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_mini_14.webp",
       "tdoll_name": "Mini-14",
       "tdoll_ver": "GFL1"
     },
@@ -1395,7 +1395,7 @@
       "full_lore": "G43/K43 bắn 7.92×57mm Mauser, băng rời 10 viên, khóa hai cánh gạt của Walther ghép pít-tông ngắn học từ SVT-40. Nó thay G41 rườm rà với bẫy khí đầu nòng. Trích khí quá áp nặng, đạn mạnh dễ làm nứt hộp khóa nếu thiếu van giảm áp.",
       "tdoll_note": "G43 (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/b/b3/G43_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_g43.webp",
       "tdoll_name": "G43",
       "tdoll_ver": "GFL1"
     },
@@ -1460,7 +1460,7 @@
       "full_lore": "Hugo Schmeisser thiết kế tại Haenel, đạn trung gian 7.92×33mm, băng 30 viên, 500–600 phát/phút, mở đường cho súng trường tấn công. Khóa nòng nghiêng, thân dập mở bản lề, lò xo nằm trong báng nên không gập được. Có cả nòng cong Krummlauf bắn qua góc tường.",
       "tdoll_note": "StG44 (GFL1) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/b/bc/StG44_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_stg44.webp",
       "tdoll_name": "StG44",
       "tdoll_ver": "GFL1"
     },
@@ -1590,7 +1590,7 @@
       "full_lore": "Súng bắn tỉa công phá bán tự động của Mỹ, cỡ .50 BMG, băng 10 viên, giật nòng ngắn. Đã kiểm kỹ trong lô bắn tỉa trước, lần này chỉ soát nòng và chốt.",
       "tdoll_note": "M82A1 (GFL1, 5★ RF) ➔ GFL2: Chưa ra mắt. Trên Elmo: CHƯA CÓ.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/0/03/M82A1_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_m82a1.webp",
       "tdoll_name": "M82A1",
       "tdoll_ver": "GFL1"
     },
@@ -1644,7 +1644,7 @@
       "full_lore": "Bullpup 5.56×45mm của Áo, biên chế cuối thập niên 1970, kính quang học tích hợp và băng nhựa trong. Đã mổ xẻ kỹ trong lô súng Đức–Áo.",
       "tdoll_note": "AUG (GFL1). Trên Elmo: CHƯA CÓ.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/e/e7/AUG_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_aug.webp",
       "tdoll_name": "AUG",
       "tdoll_ver": "GFL1"
     },
@@ -1698,7 +1698,7 @@
       "full_lore": "Súng trường 5.56×45mm của Mỹ từ thập niên 1960, trích khí trực tiếp, khóa nòng xoay. Là khẩu mẹ của dòng AR, đã kiểm trong lô súng trường trước.",
       "tdoll_note": "M16A1 (GFL1, nhánh mẹ AR Team). Trên Elmo: CHƯA CÓ.",
       "clear_stage": true,
-      "tdoll_image": "https://iopwiki.com/images/7/7e/M16A1_S.png",
+      "tdoll_image": "assets/vn_tdolls/gfl1_m16a1.webp",
       "tdoll_name": "M16A1",
       "tdoll_ver": "GFL1"
     },
