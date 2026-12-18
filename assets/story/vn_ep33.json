@@ -60,7 +60,7 @@
       "position": "50% 45%"
     },
     "elmo_lab": {
-      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "label": "Khoang Lab Dã Chiến — Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
     },
@@ -71,33 +71,72 @@
     }
   },
   "sfx": {
-    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
-    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
-    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
-    "book_slam": "assets/sfx/vn/book_slam.mp3",
-    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
-    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3",
-    "door_kick": "assets/sfx/vn/door_kick.mp3",
-    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
-    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
-    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
-    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
-    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
-    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
-    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
-    "record_cut": "assets/sfx/vn/record_cut.mp3",
-    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
     "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
-    "table_slap": "assets/sfx/vn/table_slap.mp3",
-    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
+    "book_slam": "assets/sfx/vn/book_slam.mp3",
+    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
+    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
+    "door_kick": "assets/sfx/vn/door_kick.mp3",
+    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
+    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
     "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
+    "record_cut": "assets/sfx/vn/record_cut.mp3",
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
-    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "shell_drop": "assets/sfx/vn/shell_drop.mp3",
-    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
-    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
+    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
+    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
+    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
+    "table_slap": "assets/sfx/vn/table_slap.mp3",
+    "balisong_flip": "assets/sfx/vn/balisong_flip.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3",
+    "body_pat": "assets/sfx/vn/body_pat.mp3",
+    "cafe_bell": "assets/sfx/vn/cafe_bell.mp3",
+    "camera_shutter": "assets/sfx/vn/camera_shutter.mp3",
+    "candy_crunch": "assets/sfx/vn/candy_crunch.mp3",
+    "cart_screech": "assets/sfx/vn/cart_screech.mp3",
+    "chainsaw_stop": "assets/sfx/vn/chainsaw_stop.mp3",
+    "crate_slide": "assets/sfx/vn/crate_slide.mp3",
+    "door_hydraulic": "assets/sfx/vn/door_hydraulic.mp3",
+    "door_slam": "assets/sfx/vn/door_slam.mp3",
+    "footsteps_run": "assets/sfx/vn/footsteps_run.mp3",
+    "footsteps_walk": "assets/sfx/vn/footsteps_walk.mp3",
+    "garand_ping": "assets/sfx/vn/garand_ping.mp3",
+    "gunshot_burst": "assets/sfx/vn/gunshot_burst.mp3",
+    "gunshot_rifle": "assets/sfx/vn/gunshot_rifle.mp3",
+    "gunshot_shotgun": "assets/sfx/vn/gunshot_shotgun.mp3",
+    "gunshot_sniper": "assets/sfx/vn/gunshot_sniper.mp3",
+    "hand_clap": "assets/sfx/vn/hand_clap.mp3",
+    "head_bonk": "assets/sfx/vn/head_bonk.mp3",
+    "holster_snap": "assets/sfx/vn/holster_snap.mp3",
+    "item_drop": "assets/sfx/vn/item_drop.mp3",
+    "keyboard_type": "assets/sfx/vn/keyboard_type.mp3",
+    "mag_release": "assets/sfx/vn/mag_release.mp3",
+    "metal_creak": "assets/sfx/vn/metal_creak.mp3",
+    "metal_tap": "assets/sfx/vn/metal_tap.mp3",
+    "minigun_spin": "assets/sfx/vn/minigun_spin.mp3",
+    "page_turn": "assets/sfx/vn/page_turn.mp3",
+    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
+    "radio_static": "assets/sfx/vn/radio_static.mp3",
+    "revolver_break": "assets/sfx/vn/revolver_break.mp3",
+    "scanner_beep": "assets/sfx/vn/scanner_beep.mp3",
+    "soda_pop": "assets/sfx/vn/soda_pop.mp3",
+    "suppressor_twist": "assets/sfx/vn/suppressor_twist.mp3",
+    "tea_pour": "assets/sfx/vn/tea_pour.mp3",
+    "teacup_clink": "assets/sfx/vn/teacup_clink.mp3",
+    "ui_beep": "assets/sfx/vn/ui_beep.mp3",
+    "weapon_thud": "assets/sfx/vn/weapon_thud.mp3",
+    "weapon_whoosh": "assets/sfx/vn/weapon_whoosh.mp3",
+    "windup_ratchet": "assets/sfx/vn/windup_ratchet.mp3",
+    "wood_thud": "assets/sfx/vn/wood_thud.mp3",
+    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3"
   },
   "bgm": {
     "cafe_springfield": {
@@ -648,20 +687,7 @@
       "tag": "ELMO GUN FACT · TẬP 33",
       "title": "Mùa 4 — Tập 33: Sương Mù London & Kèo Hỏa Mai Anh–Mỹ",
       "text": "",
-      "clear_stage": true,
-      "sfx": "crate_latch_open",
-      "stage": [
-        {
-          "slot": "left",
-          "speaker": "mayling",
-          "expr": "neutral"
-        },
-        {
-          "slot": "right",
-          "speaker": "lee_enfield",
-          "expr": "neutral"
-        }
-      ]
+      "clear_stage": true
     },
     {
       "type": "dialogue",
@@ -672,7 +698,19 @@
       "motion": "bounce",
       "action": "bật khóa hòm đầu tiên, mắt sáng rỡ",
       "text": "Báo cáo Chỉ huy! Lô hôm nay đậm chất châu Âu luôn ạ: ba huyền thoại Anh Quốc, một mảnh ghép gia phả Đức, một khẩu bắn đạn tam giác với cả một cây hỏa mai!",
-      "sfx": "laser_charge"
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "mayling",
+          "expr": "happy"
+        },
+        {
+          "slot": "right",
+          "speaker": "lee_enfield",
+          "expr": "neutral"
+        }
+      ],
+      "sfx": "crate_latch_open"
     },
     {
       "type": "dialogue",
@@ -682,7 +720,8 @@
       "slot": "left",
       "motion": "nod",
       "action": "gõ máy quét dọc sáu hòm",
-      "text": "Điểm danh chính chủ thì 0 trên 6 có mặt trên tàu ạ: chị Bren, chị Lewis với P08 đang vắng, còn ba khẩu kia đều không có ai đứng tên."
+      "text": "Điểm danh chính chủ thì 0 trên 6 có mặt trên tàu ạ: chị Bren, chị Lewis với P08 đang vắng, còn ba khẩu kia đều không có ai đứng tên.",
+      "sfx": "scanner_beep"
     },
     {
       "type": "dialogue",
@@ -761,8 +800,7 @@
       "tdoll_image": "assets/vn_tdolls/gfl1_bren.webp",
       "tdoll_name": "Bren",
       "tdoll_ver": "GFL1",
-      "bgm_cmd": "switch:cafe_springfield",
-      "sfx": "gun_rack"
+      "bgm_cmd": "switch:cafe_springfield"
     },
     {
       "type": "dialogue",
@@ -773,7 +811,7 @@
       "motion": "nod",
       "action": "đặt tay lên băng cong 30 viên, mỉm cười hoài niệm",
       "text": "Nhìn khẩu này lại nhớ cô bạn Bren bên tổ Anh quá. Hồi xưa cô ấy chấm rớt điểm Sten chỉ vì nhận người giúp, làm tôi với L85A1 phải mang trà sang dỗ Sten mãi.",
-      "sfx": "mag_insert"
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
@@ -783,7 +821,8 @@
       "slot": "left",
       "motion": "nod",
       "action": "đặt khẩu trung liên về giá, giọng dịu hẳn",
-      "text": "Nguyên tắc khắt khe thế thôi, chứ hễ ra chiến trường thì từng loạt bắn của cô ấy chuẩn từng phân — đồng đội chưa bao giờ phải lo."
+      "text": "Nguyên tắc khắt khe thế thôi, chứ hễ ra chiến trường thì từng loạt bắn của cô ấy chuẩn từng phân — đồng đội chưa bao giờ phải lo.",
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
@@ -839,7 +878,8 @@
       "slot": "left",
       "motion": "nod",
       "action": "kiểm tra hộp dây cót dưới khóa nòng, gật gù hài lòng",
-      "text": "Vừa dùng chung đạn .303 với Bren và chị, lại có lò xo dây cót vặn chỉnh khéo thế này — bộ ba Hoàng gia Anh thời cũ cuối cùng cũng tề tựu đủ mặt."
+      "text": "Vừa dùng chung đạn .303 với Bren và chị, lại có lò xo dây cót vặn chỉnh khéo thế này — bộ ba Hoàng gia Anh thời cũ cuối cùng cũng tề tựu đủ mặt.",
+      "sfx": "safety_click"
     },
     {
       "type": "dialogue",
@@ -962,8 +1002,7 @@
       "tdoll_image": "assets/vn_tdolls/gfl1_p08.webp",
       "tdoll_name": "P08",
       "tdoll_ver": "GFL1",
-      "bgm_cmd": "switch:refitting",
-      "sfx": "crate_latch_open"
+      "bgm_cmd": "switch:refitting"
     },
     {
       "type": "dialogue",
@@ -974,7 +1013,7 @@
       "motion": "bounce",
       "action": "đặt khẩu Luger vào giữa hai hòm Borchardt C93 và Walther P.38",
       "text": "C93 năm 1893, Luger P08 năm 1908 rồi Walther P.38 năm 1938 — gia phả súng ngắn Đức trên tàu Elmo cuối cùng cũng đủ bộ rồi!",
-      "sfx": "safety_click"
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
@@ -994,7 +1033,8 @@
       "slot": "left",
       "motion": "nod",
       "action": "gập mở khớp khuỷu nghe tiếng tách giòn, gật gù",
-      "text": "Gia công đạt tới tầm nghệ thuật, góc báng lại cực kỳ thuận tay. Chỉ nhớ đừng mang ra đầm lầy Commonwealth kẻo bùn chui vào khớp khuỷu thì uổng lắm ạ."
+      "text": "Gia công đạt tới tầm nghệ thuật, góc báng lại cực kỳ thuận tay. Chỉ nhớ đừng mang ra đầm lầy Commonwealth kẻo bùn chui vào khớp khuỷu thì uổng lắm ạ.",
+      "sfx": "safety_click"
     },
     {
       "type": "weapon_card",
@@ -1125,8 +1165,7 @@
       "full_lore": "Nòng trơn không rãnh khương tuyến, bắn đạn chì cầu cỡ .69–.75 inch (~17,5–19 mm) bằng thuốc súng đen; đá lửa đập tấm thép mồi, tia lửa châm thuốc mồi trên chảo rồi nổ buồng thuốc chính. Nạp từng phát (cắn giấy, đổ mồi, nện đạn bằng que thông nòng) chỉ đạt 3–4 phát/phút, chính xác kém quá 50–75 mét nên bộ binh phải dàn hàng bắn loạt rồi xung phong lưỡi lê ống ba cạnh, gây vết thương tam giác cực khó khâu.",
       "tdoll_note": "Không có chính chủ — KHÔNG CÓ trên tàu Elmo",
       "clear_stage": true,
-      "bgm_cmd": "switch:vn_banter",
-      "sfx": "gun_rack"
+      "bgm_cmd": "switch:vn_banter"
     },
     {
       "type": "dialogue",
@@ -1148,7 +1187,7 @@
       "motion": "bounce",
       "action": "cười khà khà, lắp lưỡi lê ba cạnh vào mũi nòng giơ lên",
       "text": "Trùng hợp ghê chưa! Tàu Elmo đang đậu sát vách Lexington với Concord, nơi mấy cây hỏa mai này nổ phát súng năm 1775 đấy!",
-      "sfx": "safety_click"
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
@@ -1262,7 +1301,8 @@
           "speaker": "mayling",
           "expr": "neutral"
         }
-      ]
+      ],
+      "sfx": "page_turn"
     },
     {
       "type": "dialogue",
@@ -1306,8 +1346,7 @@
       "slot": "right",
       "motion": "shake",
       "action": "liếc quanh rồi nhét cuộn lò xo vào tay Soppo",
-      "text": "Cầm lấy đi, đừng để Persica biết đấy. Đua xong nhớ trả lại cái cờ-lê cho chị.",
-      "sfx": "safety_click"
+      "text": "Cầm lấy đi, đừng để Persica biết đấy. Đua xong nhớ trả lại cái cờ-lê cho chị."
     },
     {
       "type": "dialogue",
@@ -1317,7 +1356,8 @@
       "slot": "left",
       "motion": "jump",
       "action": "ôm cuộn lò xo chạy biến",
-      "text": "Giải Đua Dinergate, em tới đây!!"
+      "text": "Giải Đua Dinergate, em tới đây!!",
+      "sfx": "footsteps_run"
     }
   ],
   "summary_table": {

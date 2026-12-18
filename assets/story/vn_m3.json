@@ -60,7 +60,7 @@
       "position": "50% 45%"
     },
     "elmo_lab": {
-      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "label": "Khoang Lab Dã Chiến — Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
     },
@@ -71,33 +71,72 @@
     }
   },
   "sfx": {
-    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
-    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
-    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
-    "book_slam": "assets/sfx/vn/book_slam.mp3",
-    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
-    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3",
-    "door_kick": "assets/sfx/vn/door_kick.mp3",
-    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
-    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
-    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
-    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
-    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
-    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
-    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
-    "record_cut": "assets/sfx/vn/record_cut.mp3",
-    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
     "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
-    "table_slap": "assets/sfx/vn/table_slap.mp3",
-    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
+    "book_slam": "assets/sfx/vn/book_slam.mp3",
+    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
+    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
+    "door_kick": "assets/sfx/vn/door_kick.mp3",
+    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
+    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
     "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
+    "record_cut": "assets/sfx/vn/record_cut.mp3",
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
-    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "shell_drop": "assets/sfx/vn/shell_drop.mp3",
-    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
-    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
+    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
+    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
+    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
+    "table_slap": "assets/sfx/vn/table_slap.mp3",
+    "balisong_flip": "assets/sfx/vn/balisong_flip.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3",
+    "body_pat": "assets/sfx/vn/body_pat.mp3",
+    "cafe_bell": "assets/sfx/vn/cafe_bell.mp3",
+    "camera_shutter": "assets/sfx/vn/camera_shutter.mp3",
+    "candy_crunch": "assets/sfx/vn/candy_crunch.mp3",
+    "cart_screech": "assets/sfx/vn/cart_screech.mp3",
+    "chainsaw_stop": "assets/sfx/vn/chainsaw_stop.mp3",
+    "crate_slide": "assets/sfx/vn/crate_slide.mp3",
+    "door_hydraulic": "assets/sfx/vn/door_hydraulic.mp3",
+    "door_slam": "assets/sfx/vn/door_slam.mp3",
+    "footsteps_run": "assets/sfx/vn/footsteps_run.mp3",
+    "footsteps_walk": "assets/sfx/vn/footsteps_walk.mp3",
+    "garand_ping": "assets/sfx/vn/garand_ping.mp3",
+    "gunshot_burst": "assets/sfx/vn/gunshot_burst.mp3",
+    "gunshot_rifle": "assets/sfx/vn/gunshot_rifle.mp3",
+    "gunshot_shotgun": "assets/sfx/vn/gunshot_shotgun.mp3",
+    "gunshot_sniper": "assets/sfx/vn/gunshot_sniper.mp3",
+    "hand_clap": "assets/sfx/vn/hand_clap.mp3",
+    "head_bonk": "assets/sfx/vn/head_bonk.mp3",
+    "holster_snap": "assets/sfx/vn/holster_snap.mp3",
+    "item_drop": "assets/sfx/vn/item_drop.mp3",
+    "keyboard_type": "assets/sfx/vn/keyboard_type.mp3",
+    "mag_release": "assets/sfx/vn/mag_release.mp3",
+    "metal_creak": "assets/sfx/vn/metal_creak.mp3",
+    "metal_tap": "assets/sfx/vn/metal_tap.mp3",
+    "minigun_spin": "assets/sfx/vn/minigun_spin.mp3",
+    "page_turn": "assets/sfx/vn/page_turn.mp3",
+    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
+    "radio_static": "assets/sfx/vn/radio_static.mp3",
+    "revolver_break": "assets/sfx/vn/revolver_break.mp3",
+    "scanner_beep": "assets/sfx/vn/scanner_beep.mp3",
+    "soda_pop": "assets/sfx/vn/soda_pop.mp3",
+    "suppressor_twist": "assets/sfx/vn/suppressor_twist.mp3",
+    "tea_pour": "assets/sfx/vn/tea_pour.mp3",
+    "teacup_clink": "assets/sfx/vn/teacup_clink.mp3",
+    "ui_beep": "assets/sfx/vn/ui_beep.mp3",
+    "weapon_thud": "assets/sfx/vn/weapon_thud.mp3",
+    "weapon_whoosh": "assets/sfx/vn/weapon_whoosh.mp3",
+    "windup_ratchet": "assets/sfx/vn/windup_ratchet.mp3",
+    "wood_thud": "assets/sfx/vn/wood_thud.mp3",
+    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3"
   },
   "bgm": {
     "miss_courier": {
@@ -567,14 +606,15 @@
       "tag": "ELMO MELEE FACT · TẬP M3",
       "title": "Elmo Melee Fact — Tập M3: Đại Kiếm Cánh Quạt, Cưa Máy & Cổ Vật Đất Hoang",
       "text": "",
-      "clear_stage": true,
-      "sfx": "metal_clang_heavy"
+      "clear_stage": true
     },
     {
       "type": "narration",
       "chapter": "intro",
       "bg": "armory_main",
+      "tag": "Khoang Khí Tài Tàu Elmo",
       "text": "Một lá cánh quạt rotor dài hơn hai mét vừa bị khiêng thẳng vào khoang, đập xuống sàn thép làm cả dãy kệ dụng cụ lẫn cốc trà trên bàn rung bần bật.",
+      "sfx": "metal_clang_heavy",
       "screen_shake": true
     },
     {
@@ -596,7 +636,8 @@
       "slot": "right",
       "motion": "nod",
       "action": "một tay nhấc bổng lá cánh quạt lên vai, gõ nhẹ mép thép ngân vang",
-      "text": "Tôi nhặt về. Hợp kim hàng không. Đập vỡ được giáp T-60."
+      "text": "Tôi nhặt về. Hợp kim hàng không. Đập vỡ được giáp T-60.",
+      "sfx": "metal_tap"
     },
     {
       "type": "dialogue",
@@ -606,7 +647,8 @@
       "slot": "left",
       "motion": "bounce",
       "action": "vác thùng đồ nghề bước theo sau, cười toe vỗ thân cánh quạt",
-      "text": "Bẻ cánh, quấn đai thép làm chuôi, mài sắc một mép là xong cây đại đao. Bình tĩnh đi cô bé, nó có tự chạy đâu mà sợ!"
+      "text": "Bẻ cánh, quấn đai thép làm chuôi, mài sắc một mép là xong cây đại đao. Bình tĩnh đi cô bé, nó có tự chạy đâu mà sợ!",
+      "sfx": "metal_tap"
     },
     {
       "type": "dialogue",
@@ -617,7 +659,7 @@
       "motion": "nod",
       "action": "thở hắt ra, lật sang trang sổ mới",
       "text": "Được rồi… ghi sổ! Hôm nay có tám món cận chiến độc lập toàn hàng kinh điển đất hoang — mở màn từ con 'khủng long' này trước vậy!",
-      "sfx": "crate_latch_open"
+      "sfx": "page_turn"
     },
     {
       "type": "narration",
@@ -854,7 +896,7 @@
           "expr": "neutral"
         }
       ],
-      "sfx": "safety_click",
+      "sfx": "chainsaw_stop",
       "bgm_cmd": "resume"
     },
     {
@@ -871,9 +913,10 @@
       "type": "narration",
       "chapter": "w3",
       "bg": "armory_workbench",
+      "tag": "Bàn Cơ Khí — Xưởng Kiểm Kê",
       "text": "Cả khoang vừa kịp hạ tay khỏi tai thì Mayling kéo lê một chiếc thùng gỗ lớn lên giữa bàn, bụi tiền chiến tung mù mịt.",
       "bgm_cmd": "switch:vn_banter",
-      "sfx": "crate_latch_open"
+      "sfx": "crate_slide"
     },
     {
       "type": "dialogue",
@@ -916,7 +959,7 @@
       "motion": "jump",
       "action": "đón lấy cây gậy gỗ, đứng tấn chuẩn cầu thủ rồi vung cú đánh gió đầy khí thế",
       "text": "Vút!! Home run~! Thấy tư thế chuẩn sân vận động của Vepley chưa nè Chỉ huy?!",
-      "sfx": "sword_slash"
+      "sfx": "weapon_whoosh"
     },
     {
       "type": "dialogue",
@@ -970,7 +1013,8 @@
       "slot": "right",
       "motion": "nod",
       "action": "nhấc cây gậy golf sắt số 9 lên, đứng thế đánh golf tao nhã vung nhẹ một đường",
-      "text": "Fufu~ Đúng là đồ chơi yêu thích của giới tài phiệt trước tận thế. Bây giờ đem đi đập đám Raider lại thấy hợp lý một cách kỳ lạ đấy chứ."
+      "text": "Fufu~ Đúng là đồ chơi yêu thích của giới tài phiệt trước tận thế. Bây giờ đem đi đập đám Raider lại thấy hợp lý một cách kỳ lạ đấy chứ.",
+      "sfx": "weapon_whoosh"
     },
     {
       "type": "dialogue",
@@ -980,7 +1024,8 @@
       "slot": "left",
       "motion": "bounce",
       "action": "bật cười dịu dàng, đặt tách trà xuống bàn",
-      "text": "Ara ara~ Nhìn cây gậy sắt này tự nhiên tôi lại thấy hơi rợn sống lưng, cứ bất giác nhớ mấy câu kiểu 'Một kẻ nô lệ phải phục tùng' thế nào ấy~ Cô Leva cất gọn lên giá nhé."
+      "text": "Ara ara~ Nhìn cây gậy sắt này tự nhiên tôi lại thấy hơi rợn sống lưng, cứ bất giác nhớ mấy câu kiểu 'Một kẻ nô lệ phải phục tùng' thế nào ấy~ Cô Leva cất gọn lên giá nhé.",
+      "sfx": "teacup_clink"
     },
     {
       "type": "weapon_card",
@@ -1124,6 +1169,7 @@
       "type": "narration",
       "chapter": "w7",
       "bg": "armory_workbench",
+      "tag": "Bàn Cơ Khí — Xưởng Kiểm Kê",
       "text": "Mayling thò tay xuống đáy thùng lục lọi trong lớp xốp dày — ngay khi công tắc chạm bật, ánh đèn trần khoang xưởng chợt dịu đi vì thứ bên dưới tỏa sáng đỏ-xanh chói lòa.",
       "bgm_cmd": "switch:miss_courier",
       "sfx": "electric_zap"
@@ -1169,7 +1215,8 @@
       "slot": "left",
       "motion": "jump",
       "action": "hai mắt lấp lánh như hai ngôi sao, chạy vọt lại sát vỗ tay reo lên",
-      "text": "Waaa đẹp quá đi mất!! Chỉ huy ơi cho Vepley trưng cây Nuka-Breaker này lên làm đèn sân khấu tối nay đi! Vừa sáng đỏ-xanh vừa phóng tia sét xanh, khán giả mê chết luôn!"
+      "text": "Waaa đẹp quá đi mất!! Chỉ huy ơi cho Vepley trưng cây Nuka-Breaker này lên làm đèn sân khấu tối nay đi! Vừa sáng đỏ-xanh vừa phóng tia sét xanh, khán giả mê chết luôn!",
+      "sfx": "footsteps_run"
     },
     {
       "type": "dialogue",

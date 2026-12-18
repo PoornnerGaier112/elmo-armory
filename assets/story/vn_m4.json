@@ -60,7 +60,7 @@
       "position": "50% 45%"
     },
     "elmo_lab": {
-      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "label": "Khoang Lab Dã Chiến — Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
     },
@@ -71,33 +71,72 @@
     }
   },
   "sfx": {
-    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
-    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
-    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
-    "book_slam": "assets/sfx/vn/book_slam.mp3",
-    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
-    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3",
-    "door_kick": "assets/sfx/vn/door_kick.mp3",
-    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
-    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
-    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
-    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
-    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
-    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
-    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
-    "record_cut": "assets/sfx/vn/record_cut.mp3",
-    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
     "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
-    "table_slap": "assets/sfx/vn/table_slap.mp3",
-    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
+    "book_slam": "assets/sfx/vn/book_slam.mp3",
+    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
+    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
+    "door_kick": "assets/sfx/vn/door_kick.mp3",
+    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
+    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
     "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
+    "record_cut": "assets/sfx/vn/record_cut.mp3",
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
-    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "shell_drop": "assets/sfx/vn/shell_drop.mp3",
-    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
-    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
+    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
+    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
+    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
+    "table_slap": "assets/sfx/vn/table_slap.mp3",
+    "balisong_flip": "assets/sfx/vn/balisong_flip.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3",
+    "body_pat": "assets/sfx/vn/body_pat.mp3",
+    "cafe_bell": "assets/sfx/vn/cafe_bell.mp3",
+    "camera_shutter": "assets/sfx/vn/camera_shutter.mp3",
+    "candy_crunch": "assets/sfx/vn/candy_crunch.mp3",
+    "cart_screech": "assets/sfx/vn/cart_screech.mp3",
+    "chainsaw_stop": "assets/sfx/vn/chainsaw_stop.mp3",
+    "crate_slide": "assets/sfx/vn/crate_slide.mp3",
+    "door_hydraulic": "assets/sfx/vn/door_hydraulic.mp3",
+    "door_slam": "assets/sfx/vn/door_slam.mp3",
+    "footsteps_run": "assets/sfx/vn/footsteps_run.mp3",
+    "footsteps_walk": "assets/sfx/vn/footsteps_walk.mp3",
+    "garand_ping": "assets/sfx/vn/garand_ping.mp3",
+    "gunshot_burst": "assets/sfx/vn/gunshot_burst.mp3",
+    "gunshot_rifle": "assets/sfx/vn/gunshot_rifle.mp3",
+    "gunshot_shotgun": "assets/sfx/vn/gunshot_shotgun.mp3",
+    "gunshot_sniper": "assets/sfx/vn/gunshot_sniper.mp3",
+    "hand_clap": "assets/sfx/vn/hand_clap.mp3",
+    "head_bonk": "assets/sfx/vn/head_bonk.mp3",
+    "holster_snap": "assets/sfx/vn/holster_snap.mp3",
+    "item_drop": "assets/sfx/vn/item_drop.mp3",
+    "keyboard_type": "assets/sfx/vn/keyboard_type.mp3",
+    "mag_release": "assets/sfx/vn/mag_release.mp3",
+    "metal_creak": "assets/sfx/vn/metal_creak.mp3",
+    "metal_tap": "assets/sfx/vn/metal_tap.mp3",
+    "minigun_spin": "assets/sfx/vn/minigun_spin.mp3",
+    "page_turn": "assets/sfx/vn/page_turn.mp3",
+    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
+    "radio_static": "assets/sfx/vn/radio_static.mp3",
+    "revolver_break": "assets/sfx/vn/revolver_break.mp3",
+    "scanner_beep": "assets/sfx/vn/scanner_beep.mp3",
+    "soda_pop": "assets/sfx/vn/soda_pop.mp3",
+    "suppressor_twist": "assets/sfx/vn/suppressor_twist.mp3",
+    "tea_pour": "assets/sfx/vn/tea_pour.mp3",
+    "teacup_clink": "assets/sfx/vn/teacup_clink.mp3",
+    "ui_beep": "assets/sfx/vn/ui_beep.mp3",
+    "weapon_thud": "assets/sfx/vn/weapon_thud.mp3",
+    "weapon_whoosh": "assets/sfx/vn/weapon_whoosh.mp3",
+    "windup_ratchet": "assets/sfx/vn/windup_ratchet.mp3",
+    "wood_thud": "assets/sfx/vn/wood_thud.mp3",
+    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3"
   },
   "bgm": {
     "oasis": {
@@ -639,47 +678,47 @@
     {
       "id": "w1",
       "label": "01 · Chinese Officer Sword",
-      "step_index": 8
+      "step_index": 9
     },
     {
       "id": "w2",
       "label": "02 · Katana",
-      "step_index": 12
+      "step_index": 13
     },
     {
       "id": "w3",
       "label": "03 · Shishkebab",
-      "step_index": 16
+      "step_index": 17
     },
     {
       "id": "w4",
       "label": "04 · Gehenna",
-      "step_index": 21
+      "step_index": 22
     },
     {
       "id": "w5",
       "label": "05 · BER2 'Laser Sword'",
-      "step_index": 31
+      "step_index": 32
     },
     {
       "id": "w6",
       "label": "06 · Plasma Katana",
-      "step_index": 35
+      "step_index": 36
     },
     {
       "id": "w7",
       "label": "07 · Crucible Blade",
-      "step_index": 44
+      "step_index": 45
     },
     {
       "id": "w8",
       "label": "08 · Plasma",
-      "step_index": 48
+      "step_index": 49
     },
     {
       "id": "outro",
       "label": "Kết màn & Bảng Tổng Hợp M4",
-      "step_index": 54
+      "step_index": 55
     }
   ],
   "steps": [
@@ -691,8 +730,15 @@
       "bgm_cmd": "switch:gfl1_base",
       "tag": "ELMO MELEE FACT · TẬP M4",
       "title": "Elmo Melee Fact — Tập M4: Kiếm Cổ, Lửa Địa Ngục & Tứ Đại Siêu Đao Năng Lượng",
+      "text": "",
+      "clear_stage": true
+    },
+    {
+      "type": "narration",
+      "chapter": "intro",
+      "bg": "armory_main",
+      "tag": "Khoang Khí Tài Tàu Elmo",
       "text": "Tiếng rút kiếm vang lanh lảnh khắp khoang xưởng, ánh thép sắc lạnh phản chiếu lên đôi mắt rực sáng của Krolik.",
-      "clear_stage": true,
       "sfx": "sword_draw"
     },
     {
@@ -713,7 +759,8 @@
       "slot": "right",
       "motion": "jump",
       "action": "ôm cuốn sổ kiểm kê chạy vọt tới, dậm chân kêu oai oái",
-      "text": "Chị Krolik!! Hộp còn chưa khui xong mà chị đã rút kiếm ra rồi! Kiểm kê trước, múa sau ạ!!"
+      "text": "Chị Krolik!! Hộp còn chưa khui xong mà chị đã rút kiếm ra rồi! Kiểm kê trước, múa sau ạ!!",
+      "sfx": "footsteps_run"
     },
     {
       "type": "dialogue",
@@ -744,7 +791,7 @@
       "motion": "nod",
       "action": "miễn cưỡng tra kiếm vào vỏ kêu tách, hừ mũi",
       "text": "Hừ… Tôi chỉ thử độ sắc thôi, đã chém ai đâu!",
-      "sfx": "safety_click"
+      "sfx": "holster_snap"
     },
     {
       "type": "dialogue",
@@ -755,7 +802,7 @@
       "motion": "bounce",
       "action": "lật trang sổ mới, thở phào nhẹ nhõm",
       "text": "Được rồi, ghi sổ! Buổi kiểm kê hôm nay là tám tuyệt phẩm lưỡi kiếm độc lập — mở hàng hòm đầu tiên từ hộp thép cổ điển và lửa địa ngục trước nha!",
-      "sfx": "crate_latch_open"
+      "sfx": "page_turn"
     },
     {
       "type": "narration",
@@ -863,7 +910,8 @@
       "slot": "left",
       "motion": "nod",
       "action": "mỉm cười hiền hậu rót tách trà nóng đặt ngay bên cạnh cô",
-      "text": "Ara ara~ Hiếm khi nào thấy em giữ được phong thái điềm tĩnh và tao nhã thế này đó, Krolik. Uống chút trà ấm rồi hãy ngắm tiếp nhé~"
+      "text": "Ara ara~ Hiếm khi nào thấy em giữ được phong thái điềm tĩnh và tao nhã thế này đó, Krolik. Uống chút trà ấm rồi hãy ngắm tiếp nhé~",
+      "sfx": "tea_pour"
     },
     {
       "type": "dialogue",
@@ -907,7 +955,8 @@
       "slot": "left",
       "motion": "bounce",
       "action": "cười khoái chí vỗ bốp lên vai Vector, chỉ vào cụm tay phanh nối ống xăng",
-      "text": "Ha ha!! Lưỡi máy cắt cỏ ghép tay phanh xe máy ra cây kiếm lửa! Tay kỹ sư nào nghĩ ra đúng là thiên tài thực dụng — hỏng chỗ nào ra bãi phế liệu nhặt đồ thay chỗ đó!"
+      "text": "Ha ha!! Lưỡi máy cắt cỏ ghép tay phanh xe máy ra cây kiếm lửa! Tay kỹ sư nào nghĩ ra đúng là thiên tài thực dụng — hỏng chỗ nào ra bãi phế liệu nhặt đồ thay chỗ đó!",
+      "sfx": "body_pat"
     },
     {
       "type": "dialogue",
@@ -1035,6 +1084,7 @@
       "type": "narration",
       "chapter": "w4",
       "bg": "armory_workbench",
+      "tag": "Bàn Cơ Khí — Xưởng Kiểm Kê",
       "text": "Mayling gập hộp kiếm cổ điển, Balthilde dập tàn lửa Gehenna rồi kéo lên bàn bộ va-li hợp kim đen lạnh toát tỏa ánh sáng xanh tím qua khe nắp.",
       "bgm_cmd": "switch:synthesis_catalyst",
       "sfx": "crate_latch_open"
@@ -1063,6 +1113,7 @@
       "type": "narration",
       "chapter": "w4",
       "bg": "armory_workbench",
+      "tag": "Bàn Cơ Khí — Xưởng Kiểm Kê",
       "text": "Cánh cửa trượt khoang khí tài khẽ mở — Phaetusa vừa xong chuyến tuần tra dài ngày bước vào, bên hông đeo gọn thanh CyberOut 77 lõi Ăn mòn xanh lục.",
       "bgm_cmd": "switch:oasis",
       "sfx": "door_kick"
@@ -1366,7 +1417,8 @@
       "slot": "right",
       "motion": "nod",
       "action": "gài một bộ vào dây đeo chiến thuật trước ngực rồi liếc xéo sang phía sau",
-      "text": "Gọn, im lặng và hiệu quả. Còn Soppo, đừng có hòng mượn bộ này ném bừa trong khoang tàu nhé!"
+      "text": "Gọn, im lặng và hiệu quả. Còn Soppo, đừng có hòng mượn bộ này ném bừa trong khoang tàu nhé!",
+      "sfx": "holster_snap"
     },
     {
       "type": "dialogue",
@@ -1387,7 +1439,8 @@
       "slot": "right",
       "motion": "nod",
       "action": "cất gọn bộ phi đao vào bao, giọng nhẹ tênh",
-      "text": "Một con cũng là một vụ nổ nhỏ rồi, nhóc."
+      "text": "Một con cũng là một vụ nổ nhỏ rồi, nhóc.",
+      "sfx": "holster_snap"
     },
     {
       "type": "dialogue",
@@ -1412,7 +1465,8 @@
       "slot": "right",
       "motion": "nod",
       "action": "cài chặt thanh Gehenna lên giá riêng cạnh lối ra, giọng phẳng lặng",
-      "text": "Thứ tự ưa thích của tôi: lửa xanh, lửa cam, rồi mới tới mấy món còn lại. Hôm nào dọn tổ quái vật phía Nam sẽ mang thanh lửa xanh theo kiểm thử."
+      "text": "Thứ tự ưa thích của tôi: lửa xanh, lửa cam, rồi mới tới mấy món còn lại. Hôm nào dọn tổ quái vật phía Nam sẽ mang thanh lửa xanh theo kiểm thử.",
+      "sfx": "weapon_thud"
     },
     {
       "type": "dialogue",
@@ -1443,7 +1497,8 @@
       "slot": "left",
       "motion": "bounce",
       "action": "rót thêm cốc cà phê đen bốc khói đặt cạnh Persica rồi liếc thùng hàng tiếp theo",
-      "text": "Chị Persica uống tạm tỉnh táo nha — còn cả lô quyền giáp khí nén nặng trịch chờ chị Voymastina khui ở đợt kế tiếp nữa đấy ạ!"
+      "text": "Chị Persica uống tạm tỉnh táo nha — còn cả lô quyền giáp khí nén nặng trịch chờ chị Voymastina khui ở đợt kế tiếp nữa đấy ạ!",
+      "sfx": "tea_pour"
     }
   ],
   "summary_table": {
@@ -1465,7 +1520,7 @@
         "feature": "Kiếm sĩ quan phương Đông (mỏng nhẹ, chém lia nhanh)",
         "personnel": "Jiangyu, Qiongjiu",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 8
+        "jump_step": 9
       },
       {
         "stt": "2",
@@ -1475,7 +1530,7 @@
         "feature": "Kiếm Nhật thuần thép truyền thống (xuất chiêu nhanh, chí mạng cao)",
         "personnel": "Krolik, Springfield",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 12
+        "jump_step": 13
       },
       {
         "stt": "3",
@@ -1485,7 +1540,7 @@
         "feature": "Kiếm lửa tự chế (lưỡi máy cắt cỏ + tay phanh + bình xăng)",
         "personnel": "Vector, Balthilde",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 16
+        "jump_step": 17
       },
       {
         "stt": "4",
@@ -1495,7 +1550,7 @@
         "feature": "Kiếm lửa địa ngục độc bản (lửa xanh dương nhiệt độ cực cao)",
         "personnel": "Vector, Krolik",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 21
+        "jump_step": 22
       },
       {
         "stt": "5",
@@ -1505,7 +1560,7 @@
         "feature": "Kiếm Laser cải biên từ máy tỉa hàng rào (+lực vung)",
         "personnel": "Cheeta, Persica, Leva",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 31
+        "jump_step": 32
       },
       {
         "stt": "6",
@@ -1515,7 +1570,7 @@
         "feature": "Katana tinh thể Plasma kết tinh (siêu bén, cực đắt)",
         "personnel": "Krolik, Phaetusa / Sweeper, Persica, Qiongjiu",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 35
+        "jump_step": 36
       },
       {
         "stt": "7",
@@ -1525,7 +1580,7 @@
         "feature": "Đại kiếm lò luyện thuần rèn (đổi thế 1 tay / 2 tay)",
         "personnel": "Voymastina, Balthilde (gợi Ullrid)",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 44
+        "jump_step": 45
       },
       {
         "stt": "8",
@@ -1535,7 +1590,7 @@
         "feature": "Phi đao tẩm tinh thể Plasma (nổ xung nhiệt khi găm trúng)",
         "personnel": "Asteria, Welrod, Klukai, Soppo",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 48
+        "jump_step": 49
       }
     ]
   }

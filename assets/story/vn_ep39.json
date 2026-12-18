@@ -60,7 +60,7 @@
       "position": "50% 45%"
     },
     "elmo_lab": {
-      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "label": "Khoang Lab Dã Chiến — Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
     },
@@ -71,33 +71,72 @@
     }
   },
   "sfx": {
-    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
-    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
-    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
-    "book_slam": "assets/sfx/vn/book_slam.mp3",
-    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
-    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3",
-    "door_kick": "assets/sfx/vn/door_kick.mp3",
-    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
-    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
-    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
-    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
-    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
-    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
-    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
-    "record_cut": "assets/sfx/vn/record_cut.mp3",
-    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
     "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
-    "table_slap": "assets/sfx/vn/table_slap.mp3",
-    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
+    "book_slam": "assets/sfx/vn/book_slam.mp3",
+    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
+    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
+    "door_kick": "assets/sfx/vn/door_kick.mp3",
+    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
+    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
     "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
+    "record_cut": "assets/sfx/vn/record_cut.mp3",
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
-    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "shell_drop": "assets/sfx/vn/shell_drop.mp3",
-    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
-    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
+    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
+    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
+    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
+    "table_slap": "assets/sfx/vn/table_slap.mp3",
+    "balisong_flip": "assets/sfx/vn/balisong_flip.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3",
+    "body_pat": "assets/sfx/vn/body_pat.mp3",
+    "cafe_bell": "assets/sfx/vn/cafe_bell.mp3",
+    "camera_shutter": "assets/sfx/vn/camera_shutter.mp3",
+    "candy_crunch": "assets/sfx/vn/candy_crunch.mp3",
+    "cart_screech": "assets/sfx/vn/cart_screech.mp3",
+    "chainsaw_stop": "assets/sfx/vn/chainsaw_stop.mp3",
+    "crate_slide": "assets/sfx/vn/crate_slide.mp3",
+    "door_hydraulic": "assets/sfx/vn/door_hydraulic.mp3",
+    "door_slam": "assets/sfx/vn/door_slam.mp3",
+    "footsteps_run": "assets/sfx/vn/footsteps_run.mp3",
+    "footsteps_walk": "assets/sfx/vn/footsteps_walk.mp3",
+    "garand_ping": "assets/sfx/vn/garand_ping.mp3",
+    "gunshot_burst": "assets/sfx/vn/gunshot_burst.mp3",
+    "gunshot_rifle": "assets/sfx/vn/gunshot_rifle.mp3",
+    "gunshot_shotgun": "assets/sfx/vn/gunshot_shotgun.mp3",
+    "gunshot_sniper": "assets/sfx/vn/gunshot_sniper.mp3",
+    "hand_clap": "assets/sfx/vn/hand_clap.mp3",
+    "head_bonk": "assets/sfx/vn/head_bonk.mp3",
+    "holster_snap": "assets/sfx/vn/holster_snap.mp3",
+    "item_drop": "assets/sfx/vn/item_drop.mp3",
+    "keyboard_type": "assets/sfx/vn/keyboard_type.mp3",
+    "mag_release": "assets/sfx/vn/mag_release.mp3",
+    "metal_creak": "assets/sfx/vn/metal_creak.mp3",
+    "metal_tap": "assets/sfx/vn/metal_tap.mp3",
+    "minigun_spin": "assets/sfx/vn/minigun_spin.mp3",
+    "page_turn": "assets/sfx/vn/page_turn.mp3",
+    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
+    "radio_static": "assets/sfx/vn/radio_static.mp3",
+    "revolver_break": "assets/sfx/vn/revolver_break.mp3",
+    "scanner_beep": "assets/sfx/vn/scanner_beep.mp3",
+    "soda_pop": "assets/sfx/vn/soda_pop.mp3",
+    "suppressor_twist": "assets/sfx/vn/suppressor_twist.mp3",
+    "tea_pour": "assets/sfx/vn/tea_pour.mp3",
+    "teacup_clink": "assets/sfx/vn/teacup_clink.mp3",
+    "ui_beep": "assets/sfx/vn/ui_beep.mp3",
+    "weapon_thud": "assets/sfx/vn/weapon_thud.mp3",
+    "weapon_whoosh": "assets/sfx/vn/weapon_whoosh.mp3",
+    "windup_ratchet": "assets/sfx/vn/windup_ratchet.mp3",
+    "wood_thud": "assets/sfx/vn/wood_thud.mp3",
+    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3"
   },
   "bgm": {
     "oasis": {
@@ -1422,14 +1461,15 @@
       "tag": "ELMO GUN FACT · TẬP 39",
       "title": "Mùa 5 — Tập 39: Khoang Khí Tài Tàu Elmo — Từ Bụi Đỏ Thủ Đô Đến 'Cá Ngừ Chiến Thuật'",
       "text": "",
-      "clear_stage": true,
-      "sfx": "crate_latch_open"
+      "clear_stage": true
     },
     {
       "type": "narration",
       "chapter": "intro",
       "bg": "armory_main",
+      "tag": "Khoang Khí Tài Tàu Elmo",
       "text": "KÉT—RẦM! Nắp thùng đầu tiên bật tung giữa khoang khí tài.",
+      "sfx": "crate_latch_open",
       "screen_shake": true
     },
     {
@@ -1583,7 +1623,8 @@
       "slot": "right",
       "motion": "bounce",
       "action": "cầm cây Colonel Autumn's 10mm lên, gõ cờ-lê vào thân súng cười khà khà",
-      "text": "Cây này còn ít gỉ hơn mấy cây kia. Cứ để hai đứa cãi nhau đi, chị lau dầu cho nó xong thì đứa nào cũng muốn xin."
+      "text": "Cây này còn ít gỉ hơn mấy cây kia. Cứ để hai đứa cãi nhau đi, chị lau dầu cho nó xong thì đứa nào cũng muốn xin.",
+      "sfx": "metal_clang_heavy"
     },
     {
       "type": "weapon_card",
@@ -1737,7 +1778,8 @@
           "speaker": "colphne",
           "expr": "neutral"
         }
-      ]
+      ],
+      "sfx": "head_bonk"
     },
     {
       "type": "dialogue",
@@ -1777,6 +1819,7 @@
       "type": "narration",
       "chapter": "w3",
       "bg": "armory_workbench",
+      "tag": "Bàn Cơ Khí — Xưởng Kiểm Kê",
       "text": "Nghe tới mùi pin năng lượng, Cheeta (MP7) lập tức bỏ ngang ly nước ngọt, lao vọt tới vỗ cái BỘP! lên nắp hòm đầu tiên.",
       "sfx": "table_slap"
     },
@@ -1853,7 +1896,8 @@
       "slot": "right",
       "motion": "nod",
       "action": "gấp tờ thông số lại, giọng trầm lạnh thực dụng",
-      "text": "Năm viên Energy Cell mỗi phát, mục tiêu hóa thành tro. Hiệu quả. Chi phí không phải việc của tôi."
+      "text": "Năm viên Energy Cell mỗi phát, mục tiêu hóa thành tro. Hiệu quả. Chi phí không phải việc của tôi.",
+      "sfx": "page_turn"
     },
     {
       "type": "dialogue",
@@ -1910,7 +1954,8 @@
       "slot": "right",
       "motion": "nod",
       "action": "áp tai vào cuộn tụ đồng, gõ cờ-lê cộc cộc hai cái",
-      "text": "Nghe tiếng lò tự sạc chưa? Kết cấu bọc kín ít chi tiết chuyển động, nồi đồng cối đá, chị nể. Nhưng mừng vừa thôi, hỏa lực không khủng đâu nhé."
+      "text": "Nghe tiếng lò tự sạc chưa? Kết cấu bọc kín ít chi tiết chuyển động, nồi đồng cối đá, chị nể. Nhưng mừng vừa thôi, hỏa lực không khủng đâu nhé.",
+      "sfx": "metal_clang_heavy"
     },
     {
       "type": "dialogue",
@@ -2026,7 +2071,8 @@
       "slot": "left",
       "motion": "bounce",
       "action": "quẳng vỏ thùng giấy cuối cùng xuống sàn, nháy mắt tinh nghịch",
-      "text": "Toàn hàng đời thực sắc lẹm đấy chị Klukai — mà hình như trong đống này còn có… một con cá nữa cơ!"
+      "text": "Toàn hàng đời thực sắc lẹm đấy chị Klukai — mà hình như trong đống này còn có… một con cá nữa cơ!",
+      "sfx": "item_drop"
     },
     {
       "type": "narration",
@@ -2343,7 +2389,7 @@
       "action": "ôm chặt khẩu Classic Recharger Rifle vào ngực như báu vật quốc gia, mắt sáng rỡ nhìn Chỉ huy",
       "text": "Chỉ huy ký duyệt nhanh tờ lệnh cấp phát lô súng tự sạc này cho dân làng Sanctuary Hills đi ạ!! Từ tháng sau ngân sách mua đạn phòng thủ giảm xuống còn 0 nắp chai, em cuối cùng cũng được ngủ đủ tám tiếng một ngày rồi!!",
       "bg": "armory_main",
-      "sfx": "book_slam",
+      "sfx": "crate_latch_open",
       "bgm_cmd": "switch:your_story",
       "bg_zoom": 1.0,
       "clear_stage": true
@@ -2356,7 +2402,8 @@
       "slot": "right",
       "motion": "jump",
       "action": "nhảy lách qua giữa hai thùng gỗ, hai tay xoay cặp song súng 9mm Daemon trong khi nách kẹp luôn con cá ngừ F2000",
-      "text": "Khoan ký đã Chỉ huy ơi!! Xem em biểu diễn tuyệt kỹ Akimbo song súng kết hợp kẹp nách con 'Cá ngừ' xả đạn không văng vỏ vào mặt nè — Pằng! Pằng! Pằng!"
+      "text": "Khoan ký đã Chỉ huy ơi!! Xem em biểu diễn tuyệt kỹ Akimbo song súng kết hợp kẹp nách con 'Cá ngừ' xả đạn không văng vỏ vào mặt nè — Pằng! Pằng! Pằng!",
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
@@ -2367,7 +2414,6 @@
       "motion": "nod",
       "action": "nhanh như cắt giữ rịt cổ tay Soppo lại, tay kia túm luôn cổ áo Cheeta đang lén ôm hộp MF Hyperbreeder Alpha chuồn ra cửa",
       "text": "Đứng yên cả hai đứa! Một đứa đòi múa song súng trong phòng kho, một đứa định tuồn súng tự sạc ra bàn thí nghiệm làm nổ cầu dao — hai cô muốn tối nay ngồi viết bản kiểm điểm chung với Qiongjiu không hả?!",
-      "sfx": "table_slap",
       "bgm_cmd": "switch:kalina_shop"
     },
     {
@@ -2379,6 +2425,7 @@
       "motion": "bounce",
       "action": "ngay giữa lúc khoang tàu đang ồn ào liền lao ngược từ ngoài hành lang vào, tay ôm gọn đống vỏ thùng gỗ vừa dọn sạch, hai tai dựng đứng vẫy tít",
       "text": "Chỉ huy ơi! Em khuân hết sạch đống vỏ thùng ra bãi giúp chị Mayling rồi nè! Homete!",
+      "sfx": "footsteps_run",
       "bgm_cmd": "switch:your_story"
     },
     {
@@ -2443,8 +2490,7 @@
           "speaker": "faelynn",
           "expr": "neutral"
         }
-      ],
-      "sfx": "safety_click"
+      ]
     },
     {
       "type": "dialogue",

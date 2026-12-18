@@ -60,7 +60,7 @@
       "position": "50% 45%"
     },
     "elmo_lab": {
-      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "label": "Khoang Lab Dã Chiến — Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
     },
@@ -71,33 +71,72 @@
     }
   },
   "sfx": {
-    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
-    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
-    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
-    "book_slam": "assets/sfx/vn/book_slam.mp3",
-    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
-    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3",
-    "door_kick": "assets/sfx/vn/door_kick.mp3",
-    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
-    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
-    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
-    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
-    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
-    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
-    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
-    "record_cut": "assets/sfx/vn/record_cut.mp3",
-    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
     "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
-    "table_slap": "assets/sfx/vn/table_slap.mp3",
-    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
+    "book_slam": "assets/sfx/vn/book_slam.mp3",
+    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
+    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
+    "door_kick": "assets/sfx/vn/door_kick.mp3",
+    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
+    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
     "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
+    "record_cut": "assets/sfx/vn/record_cut.mp3",
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
-    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "shell_drop": "assets/sfx/vn/shell_drop.mp3",
-    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
-    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
+    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
+    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
+    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
+    "table_slap": "assets/sfx/vn/table_slap.mp3",
+    "balisong_flip": "assets/sfx/vn/balisong_flip.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3",
+    "body_pat": "assets/sfx/vn/body_pat.mp3",
+    "cafe_bell": "assets/sfx/vn/cafe_bell.mp3",
+    "camera_shutter": "assets/sfx/vn/camera_shutter.mp3",
+    "candy_crunch": "assets/sfx/vn/candy_crunch.mp3",
+    "cart_screech": "assets/sfx/vn/cart_screech.mp3",
+    "chainsaw_stop": "assets/sfx/vn/chainsaw_stop.mp3",
+    "crate_slide": "assets/sfx/vn/crate_slide.mp3",
+    "door_hydraulic": "assets/sfx/vn/door_hydraulic.mp3",
+    "door_slam": "assets/sfx/vn/door_slam.mp3",
+    "footsteps_run": "assets/sfx/vn/footsteps_run.mp3",
+    "footsteps_walk": "assets/sfx/vn/footsteps_walk.mp3",
+    "garand_ping": "assets/sfx/vn/garand_ping.mp3",
+    "gunshot_burst": "assets/sfx/vn/gunshot_burst.mp3",
+    "gunshot_rifle": "assets/sfx/vn/gunshot_rifle.mp3",
+    "gunshot_shotgun": "assets/sfx/vn/gunshot_shotgun.mp3",
+    "gunshot_sniper": "assets/sfx/vn/gunshot_sniper.mp3",
+    "hand_clap": "assets/sfx/vn/hand_clap.mp3",
+    "head_bonk": "assets/sfx/vn/head_bonk.mp3",
+    "holster_snap": "assets/sfx/vn/holster_snap.mp3",
+    "item_drop": "assets/sfx/vn/item_drop.mp3",
+    "keyboard_type": "assets/sfx/vn/keyboard_type.mp3",
+    "mag_release": "assets/sfx/vn/mag_release.mp3",
+    "metal_creak": "assets/sfx/vn/metal_creak.mp3",
+    "metal_tap": "assets/sfx/vn/metal_tap.mp3",
+    "minigun_spin": "assets/sfx/vn/minigun_spin.mp3",
+    "page_turn": "assets/sfx/vn/page_turn.mp3",
+    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
+    "radio_static": "assets/sfx/vn/radio_static.mp3",
+    "revolver_break": "assets/sfx/vn/revolver_break.mp3",
+    "scanner_beep": "assets/sfx/vn/scanner_beep.mp3",
+    "soda_pop": "assets/sfx/vn/soda_pop.mp3",
+    "suppressor_twist": "assets/sfx/vn/suppressor_twist.mp3",
+    "tea_pour": "assets/sfx/vn/tea_pour.mp3",
+    "teacup_clink": "assets/sfx/vn/teacup_clink.mp3",
+    "ui_beep": "assets/sfx/vn/ui_beep.mp3",
+    "weapon_thud": "assets/sfx/vn/weapon_thud.mp3",
+    "weapon_whoosh": "assets/sfx/vn/weapon_whoosh.mp3",
+    "windup_ratchet": "assets/sfx/vn/windup_ratchet.mp3",
+    "wood_thud": "assets/sfx/vn/wood_thud.mp3",
+    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3"
   },
   "bgm": {
     "zucchero": {
@@ -1448,37 +1487,37 @@
     {
       "id": "w1",
       "label": "01 · Daewoo K2",
-      "step_index": 17
+      "step_index": 18
     },
     {
       "id": "w2",
       "label": "02 · FN Five",
-      "step_index": 26
+      "step_index": 27
     },
     {
       "id": "w3",
       "label": "03 · Benelli M4 Super 90 / M1014",
-      "step_index": 35
+      "step_index": 36
     },
     {
       "id": "w4",
       "label": "04 · Rheinmetall MG3 & Mẫu Thử T24",
-      "step_index": 41
+      "step_index": 42
     },
     {
       "id": "w5",
       "label": "05 · Heckler & Koch G36C",
-      "step_index": 52
+      "step_index": 53
     },
     {
       "id": "w6",
       "label": "06 · CZ Scorpion EVO 3 A1",
-      "step_index": 57
+      "step_index": 58
     },
     {
       "id": "outro",
       "label": "Kết màn & Bảng Tổng Hợp 43",
-      "step_index": 63
+      "step_index": 64
     }
   ],
   "steps": [
@@ -1490,9 +1529,16 @@
       "bgm_cmd": "switch:zucchero",
       "tag": "ELMO GUN FACT · TẬP 43",
       "title": "Mùa 6 — Tập 43: Tam Chị Em Nhà G36, Huyền Thoại A.R.G.O. & Dàn Chiến Binh Sáu Quốc Gia",
+      "text": "",
+      "clear_stage": true
+    },
+    {
+      "type": "narration",
+      "chapter": "intro",
+      "bg": "cafe_zucchero",
+      "tag": "Café Zucchero",
       "text": "Keng… Chuông cửa Café Zucchero khẽ ngân dưới ánh đèn vàng ấm cúng sau khi tấm biển 'Đóng cửa' được lật lại.",
-      "clear_stage": true,
-      "sfx": "safety_click"
+      "sfx": "cafe_bell"
     },
     {
       "type": "dialogue",
@@ -1502,7 +1548,8 @@
       "slot": "left",
       "motion": "nod",
       "action": "rót tách trà Bá Tước thảo mộc bốc khói, đẩy nhẹ về phía Chỉ huy dưới ánh đèn vàng ấm cúng sau khi lật tấm biển 'Đóng cửa'",
-      "text": "Mời ngài ngồi. Giờ này quán đã đóng cửa, chỉ còn người nhà thôi — hương trà với bánh nóng ngài cứ thong thả thưởng thức nhé~"
+      "text": "Mời ngài ngồi. Giờ này quán đã đóng cửa, chỉ còn người nhà thôi — hương trà với bánh nóng ngài cứ thong thả thưởng thức nhé~",
+      "sfx": "teacup_clink"
     },
     {
       "type": "dialogue",
@@ -1512,7 +1559,8 @@
       "slot": "right",
       "motion": "nod",
       "action": "đang lau dọn quầy bar, khẽ nghiêng đầu dặn dò chuẩn mực",
-      "text": "Thưa Chủ nhân, xin ngài ngồi ghế đệm bên trái ạ. Ghế bên phải vừa mới thay chân, em chưa lau sạch xong phần sàn gỗ phía dưới."
+      "text": "Thưa Chủ nhân, xin ngài ngồi ghế đệm bên trái ạ. Ghế bên phải vừa mới thay chân, em chưa lau sạch xong phần sàn gỗ phía dưới.",
+      "sfx": "teacup_clink"
     },
     {
       "type": "dialogue",
@@ -1523,7 +1571,7 @@
       "motion": "nod",
       "action": "đẩy chiếc xe chở ba kiện gỗ bọc chống ẩm sạch tinh tươm lăn lọc cọc qua cửa, thở hổn hển",
       "text": "Xin lỗi làm phiền giờ nghỉ của mọi người ạ! Ba kiện này sạch sẽ, không dính một giọt dầu mỡ nào, em thề! Khoang kỹ thuật bên dưới đang chật cứng kệ sau đợt hàng Bắc Âu hôm trước, nên em đẩy thẳng lên đây.",
-      "sfx": "crate_latch_open"
+      "sfx": "crate_slide"
     },
     {
       "type": "dialogue",
@@ -1544,7 +1592,8 @@
       "slot": "left",
       "motion": "nod",
       "action": "đặt ấm trà xuống bàn, nụ cười vẫn dịu dàng nhưng ánh mắt chợt sắc lại",
-      "text": "Đúng là dấu của chúng ta. Vậy ra đây không phải hàng thu hồi thông thường."
+      "text": "Đúng là dấu của chúng ta. Vậy ra đây không phải hàng thu hồi thông thường.",
+      "sfx": "teacup_clink"
     },
     {
       "type": "dialogue",
@@ -1565,7 +1614,7 @@
       "motion": "jump",
       "action": "đẩy bung cánh cửa gỗ bằng cả người, đuôi tóc tung tẩy đầy năng lượng",
       "text": "Em nghe thấy tiếng bánh xe đẩy rồi nha!! Hàng mới phải không, hàng ký gửi hả Chỉ huy ơi?! Chị Sharkry, mau lại đây xem cùng em đi!",
-      "sfx": "door_kick",
+      "sfx": "cafe_bell",
       "bgm_cmd": "switch:vn_banter"
     },
     {
@@ -1643,6 +1692,7 @@
       "type": "narration",
       "chapter": "intro",
       "bg": "cafe_zucchero",
+      "tag": "Café Zucchero",
       "text": "Nghe tiếng xe đẩy lọc cọc, tiếng Vepley hò reo lẫn mùi bánh nướng lan ra ngoài hành lang, nhóm vừa tan ca trực đêm cùng vài gương mặt quen dưới khoang xưởng — Asteria, Koleda, Leva, Lenna, Welrod, Colphne, Negev, Balthilde và Peritya — cũng lục tục đẩy cửa ghé mua trà khuya rồi kéo ghế ngồi kín mấy bàn sau, ngay cạnh góc bàn nơi Makiatto đang ngồi nán lại."
     },
     {
@@ -1679,8 +1729,7 @@
       "tdoll_image": "assets/tdolls/gfl2_yoohee_portrait.webp",
       "tdoll_name": "Yoohee",
       "tdoll_ver": "GFL2",
-      "bgm_cmd": "switch:vn_banter",
-      "sfx": "crate_latch_open"
+      "bgm_cmd": "switch:vn_banter"
     },
     {
       "type": "dialogue",
@@ -1977,8 +2026,7 @@
       "tdoll_image": "assets/tdolls/gfl1_m1014_portrait.webp",
       "tdoll_name": "M1014",
       "tdoll_ver": "GFL1",
-      "bgm_cmd": "switch:cafe_springfield",
-      "sfx": "crate_latch_open"
+      "bgm_cmd": "switch:cafe_springfield"
     },
     {
       "type": "dialogue",
@@ -2150,7 +2198,7 @@
       "motion": "nod",
       "action": "đứng dậy từ bàn góc đẩy chiếc kiện gỗ nhỏ gọn cuối cùng trượt lại sát quầy trà, khoanh tay giả vờ chẳng mảy may quan tâm",
       "text": "Thùng cuối cùng đấy. Đừng hiểu lầm — tôi chỉ thấy nó chắn lối đi của chị Centaureissi thôi.",
-      "sfx": "crate_latch_open"
+      "sfx": "teacup_clink"
     },
     {
       "type": "narration",
@@ -2287,7 +2335,7 @@
       "motion": "nod",
       "action": "nhấc khẩu tiểu liên nhẹ tênh lên gõ nhẹ vào băng đạn polymer trong suốt, nhếch môi cười cáo già",
       "text": "Fufu~ Bắn 9mm mà xả hơn một nghìn một trăm phát mỗi phút, thân toàn polymer nhẹ bẫng chưa tới ba ký lại đảo được tay kéo trái–phải. Đúng chất hậu bối hiện đại của bé Skorpion rồi đấy~",
-      "sfx": "mag_insert",
+      "sfx": "metal_tap",
       "bgm_cmd": "switch:gfl2_lounge"
     },
     {
@@ -2417,7 +2465,7 @@
         "feature": "5.56×45mm NATO (Pít-tông AK + thân AR, van 4 nấc, báng gập)",
         "personnel": "Yoohee (K2)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 17
+        "jump_step": 18
       },
       {
         "stt": "2",
@@ -2427,7 +2475,7 @@
         "feature": "5.7×28mm (20v, ~610g polymer, xuyên giáp mềm)",
         "personnel": "Five-seveN (cặp Mityl / P90)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 26
+        "jump_step": 27
       },
       {
         "stt": "3",
@@ -2437,7 +2485,7 @@
         "feature": "12-Gauge (Hệ A.R.G.O. 2 pít-tông tự xả khí, 5+1 đến 7+1v)",
         "personnel": "M1014",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 35
+        "jump_step": 36
       },
       {
         "stt": "4",
@@ -2447,7 +2495,7 @@
         "feature": "7.62×51mm NATO (1000–1300 RPM; kèm mẫu thử lỗi T24 .30-06)",
         "personnel": "MG3 (hậu duệ MG42)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 41
+        "jump_step": 42
       },
       {
         "stt": "5",
@@ -2457,7 +2505,7 @@
         "feature": "5.56×45mm NATO (Nòng 228mm, ray phẳng bỏ quai xách, báng gập)",
         "personnel": "Cecilia (G36C) — em gái Centaureissi",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 52
+        "jump_step": 53
       },
       {
         "stt": "6",
@@ -2467,7 +2515,7 @@
         "feature": "9×19mm (Băng trong 20/30v, ~1150 RPM, ~2,77 kg, tay kéo đảo)",
         "personnel": "EVO 3 (hậu bối Skorpion)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 57
+        "jump_step": 58
       }
     ]
   }

@@ -60,7 +60,7 @@
       "position": "50% 45%"
     },
     "elmo_lab": {
-      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "label": "Khoang Lab Dã Chiến — Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
     },
@@ -71,33 +71,72 @@
     }
   },
   "sfx": {
-    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
-    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
-    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
-    "book_slam": "assets/sfx/vn/book_slam.mp3",
-    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
-    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3",
-    "door_kick": "assets/sfx/vn/door_kick.mp3",
-    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
-    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
-    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
-    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
-    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
-    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
-    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
-    "record_cut": "assets/sfx/vn/record_cut.mp3",
-    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
     "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
-    "table_slap": "assets/sfx/vn/table_slap.mp3",
-    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
+    "book_slam": "assets/sfx/vn/book_slam.mp3",
+    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
+    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
+    "door_kick": "assets/sfx/vn/door_kick.mp3",
+    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
+    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
     "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
+    "record_cut": "assets/sfx/vn/record_cut.mp3",
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
-    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "shell_drop": "assets/sfx/vn/shell_drop.mp3",
-    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
-    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
+    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
+    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
+    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
+    "table_slap": "assets/sfx/vn/table_slap.mp3",
+    "balisong_flip": "assets/sfx/vn/balisong_flip.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3",
+    "body_pat": "assets/sfx/vn/body_pat.mp3",
+    "cafe_bell": "assets/sfx/vn/cafe_bell.mp3",
+    "camera_shutter": "assets/sfx/vn/camera_shutter.mp3",
+    "candy_crunch": "assets/sfx/vn/candy_crunch.mp3",
+    "cart_screech": "assets/sfx/vn/cart_screech.mp3",
+    "chainsaw_stop": "assets/sfx/vn/chainsaw_stop.mp3",
+    "crate_slide": "assets/sfx/vn/crate_slide.mp3",
+    "door_hydraulic": "assets/sfx/vn/door_hydraulic.mp3",
+    "door_slam": "assets/sfx/vn/door_slam.mp3",
+    "footsteps_run": "assets/sfx/vn/footsteps_run.mp3",
+    "footsteps_walk": "assets/sfx/vn/footsteps_walk.mp3",
+    "garand_ping": "assets/sfx/vn/garand_ping.mp3",
+    "gunshot_burst": "assets/sfx/vn/gunshot_burst.mp3",
+    "gunshot_rifle": "assets/sfx/vn/gunshot_rifle.mp3",
+    "gunshot_shotgun": "assets/sfx/vn/gunshot_shotgun.mp3",
+    "gunshot_sniper": "assets/sfx/vn/gunshot_sniper.mp3",
+    "hand_clap": "assets/sfx/vn/hand_clap.mp3",
+    "head_bonk": "assets/sfx/vn/head_bonk.mp3",
+    "holster_snap": "assets/sfx/vn/holster_snap.mp3",
+    "item_drop": "assets/sfx/vn/item_drop.mp3",
+    "keyboard_type": "assets/sfx/vn/keyboard_type.mp3",
+    "mag_release": "assets/sfx/vn/mag_release.mp3",
+    "metal_creak": "assets/sfx/vn/metal_creak.mp3",
+    "metal_tap": "assets/sfx/vn/metal_tap.mp3",
+    "minigun_spin": "assets/sfx/vn/minigun_spin.mp3",
+    "page_turn": "assets/sfx/vn/page_turn.mp3",
+    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
+    "radio_static": "assets/sfx/vn/radio_static.mp3",
+    "revolver_break": "assets/sfx/vn/revolver_break.mp3",
+    "scanner_beep": "assets/sfx/vn/scanner_beep.mp3",
+    "soda_pop": "assets/sfx/vn/soda_pop.mp3",
+    "suppressor_twist": "assets/sfx/vn/suppressor_twist.mp3",
+    "tea_pour": "assets/sfx/vn/tea_pour.mp3",
+    "teacup_clink": "assets/sfx/vn/teacup_clink.mp3",
+    "ui_beep": "assets/sfx/vn/ui_beep.mp3",
+    "weapon_thud": "assets/sfx/vn/weapon_thud.mp3",
+    "weapon_whoosh": "assets/sfx/vn/weapon_whoosh.mp3",
+    "windup_ratchet": "assets/sfx/vn/windup_ratchet.mp3",
+    "wood_thud": "assets/sfx/vn/wood_thud.mp3",
+    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3"
   },
   "bgm": {
     "kalina_shop": {
@@ -1748,47 +1787,47 @@
     {
       "id": "w1",
       "label": "01 · BAS",
-      "step_index": 7
+      "step_index": 8
     },
     {
       "id": "w2",
       "label": "02 · KATT",
-      "step_index": 11
+      "step_index": 12
     },
     {
       "id": "w3",
       "label": "03 · Pulemyot 762",
-      "step_index": 15
+      "step_index": 16
     },
     {
       "id": "w4",
       "label": "04 · Walther Q5 Match SF",
-      "step_index": 21
+      "step_index": 22
     },
     {
       "id": "w5",
       "label": "05 · Bryson 800",
-      "step_index": 25
+      "step_index": 26
     },
     {
       "id": "w6",
       "label": "06 · Bryson 890",
-      "step_index": 28
+      "step_index": 29
     },
     {
       "id": "w7",
       "label": "07 · MW Minigun",
-      "step_index": 34
+      "step_index": 35
     },
     {
       "id": "w8",
       "label": "08 · M32 MGL",
-      "step_index": 38
+      "step_index": 39
     },
     {
       "id": "outro",
       "label": "Kết màn & Bảng Tổng Hợp 41",
-      "step_index": 44
+      "step_index": 45
     }
   ],
   "steps": [
@@ -1800,9 +1839,16 @@
       "bgm_cmd": "switch:your_story",
       "tag": "ELMO GUN FACT · TẬP 41",
       "title": "Mùa 5 — Tập 41: Hội Ngộ Bên Hầm Đạn — Từ Xạ Thủ Đồi Thông Đến Siêu Hỏa Lực Hiện Đại",
+      "text": "",
+      "clear_stage": true
+    },
+    {
+      "type": "narration",
+      "chapter": "intro",
+      "bg": "armory_main",
+      "tag": "Khoang Khí Tài Tàu Elmo",
       "text": "XÌ—KÉT! Cửa thủy lực khoang xưởng trượt mở.",
-      "clear_stage": true,
-      "sfx": "door_kick"
+      "sfx": "door_hydraulic"
     },
     {
       "type": "dialogue",
@@ -1866,7 +1912,8 @@
       "slot": "left",
       "motion": "nod",
       "action": "rót sẵn tách trà nóng, ân cần đặt vào tay Cheyanne",
-      "text": "Chào mừng em về nhà. Đường xa vất vả rồi nhỉ — uống chút trà cho ấm người đã nhé."
+      "text": "Chào mừng em về nhà. Đường xa vất vả rồi nhỉ — uống chút trà cho ấm người đã nhé.",
+      "sfx": "teacup_clink"
     },
     {
       "type": "dialogue",
@@ -1877,7 +1924,7 @@
       "motion": "bounce",
       "action": "đẩy ba chiếc xe thùng kêu lọc cọc vào khoang, hớn hở vẫy tay",
       "text": "Đúng lúc quá chị Cheyanne ơi!! Đón thành viên mới xong là khai trương khui hàng luôn — ba kiện này có tới tám mẫu vũ khí hiện đại em vừa nhập kho đó mọi người!!",
-      "sfx": "crate_latch_open"
+      "sfx": "crate_slide"
     },
     {
       "type": "narration",
@@ -1972,8 +2019,7 @@
       "slot": "right",
       "motion": "recoil",
       "action": "rụt rè bước lên chạm nhẹ đầu ngón tay vào hộp tiếp đạn 5 viên cắm ngang sườn trái, mắt sáng lên nhưng vẫn đỏ mặt siết dây balo gấu cá mập",
-      "text": "Cắm băng ngang hông thế này lạ mà hay thật ạ… Đạn .50 BMG công phá mạnh hơn đạn .408 của em nhiều, nhưng em vẫn quen chắt bóp từng viên một để giữ đường đạn tầm xa hơn một chút ạ.",
-      "sfx": "mag_insert"
+      "text": "Cắm băng ngang hông thế này lạ mà hay thật ạ… Đạn .50 BMG công phá mạnh hơn đạn .408 của em nhiều, nhưng em vẫn quen chắt bóp từng viên một để giữ đường đạn tầm xa hơn một chút ạ."
     },
     {
       "type": "dialogue",
@@ -2025,10 +2071,10 @@
       "speaker": "peritya",
       "expr": "shock",
       "slot": "left",
-      "motion": "nod",
+      "motion": "jump",
       "action": "đang nằm dài ngáp ngắn ngáp dài trên thùng đạn bỗng bật dậy chớp mắt liên hồi khi thấy báng gỗ gắn trên thân PKP",
       "text": "Ơ… ai lại lấy báng gỗ của đàn chị PKM lắp sang thân PKP của tôi, rồi thay cả dây đạn liền 25 viên thành mắt xích thép tự bung thế này?! Dân độ súng vùng này nghịch ngợm thật đấy…",
-      "sfx": "shell_drop"
+      "sfx": "shock_boom"
     },
     {
       "type": "dialogue",
@@ -2051,6 +2097,7 @@
       "motion": "nod",
       "action": "gật đầu ngắn gọn, đầu ngón tay gõ nhẹ lên nắp hộp khóa nòng",
       "text": "Lai tạp. Nhưng có sẵn ray trên nắp máy với ống trích khí. Gắn kính ngắm vẫn tiện.",
+      "sfx": "metal_tap",
       "bgm_cmd": "resume"
     },
     {
@@ -2062,7 +2109,7 @@
       "motion": "bounce",
       "action": "kéo kiện hàng thứ hai bóng loáng ra giữa bàn, vỗ vỗ lên nắp",
       "text": "Xong mấy cây đại bác với trung liên rồi nhé, giờ tới phần tinh tế hơn! Kiện này toàn hàng chế tạo bên Đức với hàng hiệu bên Mỹ — ai thích chơi tinh xảo thì lại gần xem đi ạ!",
-      "sfx": "crate_latch_open"
+      "sfx": "crate_slide"
     },
     {
       "type": "narration",
@@ -2116,7 +2163,7 @@
       "motion": "nod",
       "action": "nhấc súng lên xoay nhẹ trên đầu ngón tay, cười lả lơi liếc sang Chỉ huy",
       "text": "Chiếc cò xanh lam này nhạy đến mức chỉ cần bóp nhẹ một cái là tim Chỉ huy đập loạn nhịp ngay luôn~ Em có nên giữ làm phụ kiện khám bệnh không nhỉ?",
-      "sfx": "safety_click"
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
@@ -2302,7 +2349,8 @@
       "slot": "right",
       "motion": "bounce",
       "action": "cười khà khà, gõ cờ-lê kiểm tra bộ truyền động điện tử 24V",
-      "text": "Bộ truyền động điện gọn gàng hơn hẳn đám Minigun cồng kềnh năm 2077! Đem về bàn nguội xưởng cơ khí bảo dưỡng lại là chạy êm ru!"
+      "text": "Bộ truyền động điện gọn gàng hơn hẳn đám Minigun cồng kềnh năm 2077! Đem về bàn nguội xưởng cơ khí bảo dưỡng lại là chạy êm ru!",
+      "sfx": "metal_tap"
     },
     {
       "type": "weapon_card",
@@ -2334,8 +2382,7 @@
       "slot": "left",
       "motion": "nod",
       "action": "khẽ mỉm cười hiếm hoi khi nhận ra con dấu đồng hương Nam Phi trên thân ổ xoay",
-      "text": "Milkor của quê hương tôi. Ổ xoay sáu quả lựu 40mm lên dây cót — hỏa lực yểm trợ tầm trung cực kỳ tin cậy.",
-      "sfx": "revolver_spin"
+      "text": "Milkor của quê hương tôi. Ổ xoay sáu quả lựu 40mm lên dây cót — hỏa lực yểm trợ tầm trung cực kỳ tin cậy."
     },
     {
       "type": "dialogue",
@@ -2378,7 +2425,7 @@
           "expr": "neutral"
         }
       ],
-      "sfx": "table_slap"
+      "sfx": "footsteps_run"
     },
     {
       "type": "dialogue",
@@ -2468,7 +2515,7 @@
         "feature": "6.8×51mm (.277 Fury, 80k psi; tinh chỉnh ốp tay & ray)",
         "personnel": "Chưa có (phả hệ SIG MCX)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 7
+        "jump_step": 8
       },
       {
         "stt": "2",
@@ -2478,7 +2525,7 @@
         "feature": ".50 BMG (Bolt-action, băng rời 5v cắm ngang trái)",
         "personnel": "Chưa có (hãng Steyr — AUG)",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 11
+        "jump_step": 12
       },
       {
         "stt": "3",
@@ -2488,7 +2535,7 @@
         "feature": "7.62×54mmR (Báng gỗ PKM, ray, dây xích thép tự rã)",
         "personnel": "Peritya (PKP-SP); PKP gốc",
         "on_elmo": "Khí tài: Có · Chính chủ: Có",
-        "jump_step": 15
+        "jump_step": 16
       },
       {
         "stt": "4",
@@ -2498,7 +2545,7 @@
         "feature": "9×19mm (15–17v, khung thép CNC, cò xanh QDT)",
         "personnel": "Makiatto / PPK / P38 (nhà Walther)",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 21
+        "jump_step": 22
       },
       {
         "stt": "5",
@@ -2508,7 +2555,7 @@
         "feature": "12-Gauge (Ống đạn dưới nòng 6–8v chuẩn quân sự)",
         "personnel": "M590",
         "on_elmo": "Khí tài: Có · Chính chủ: Có",
-        "jump_step": 25
+        "jump_step": 26
       },
       {
         "stt": "6",
@@ -2518,7 +2565,7 @@
         "feature": "12-Gauge (Băng rời 5/8/12v, ổ cắm dáng Vepr-12)",
         "personnel": "M590 (gợi ổ băng Vepley)",
         "on_elmo": "Khí tài: Có · Chính chủ: Có",
-        "jump_step": 28
+        "jump_step": 29
       },
       {
         "stt": "7",
@@ -2528,7 +2575,7 @@
         "feature": "7.62×51mm NATO (6 nòng điện 24V, 2000–4000+ RPM)",
         "personnel": "Voymastina, Negev, Balthilde",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 34
+        "jump_step": 35
       },
       {
         "stt": "8",
@@ -2538,7 +2585,7 @@
         "feature": "40×46mm (Ổ xoay dây cót 6 quả, xả 6 phát/3 giây)",
         "personnel": "NTW-20, Soppo, Florence",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 38
+        "jump_step": 39
       }
     ]
   }

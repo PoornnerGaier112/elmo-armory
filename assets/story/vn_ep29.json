@@ -34,6 +34,11 @@
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
     },
+    "cafe_zucchero": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
     "zucchero_cafe": {
       "label": "Café Zucchero — Sau Giờ Đóng Cửa",
       "path": "assets/bg/vn/zucchero_cafe.webp",
@@ -55,7 +60,7 @@
       "position": "50% 45%"
     },
     "elmo_lab": {
-      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "label": "Khoang Lab Dã Chiến — Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
     },
@@ -66,33 +71,72 @@
     }
   },
   "sfx": {
-    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
-    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
-    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
-    "book_slam": "assets/sfx/vn/book_slam.mp3",
-    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
-    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3",
-    "door_kick": "assets/sfx/vn/door_kick.mp3",
-    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
-    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
-    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
-    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
-    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
-    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
-    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
-    "record_cut": "assets/sfx/vn/record_cut.mp3",
-    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
     "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
-    "table_slap": "assets/sfx/vn/table_slap.mp3",
-    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
+    "book_slam": "assets/sfx/vn/book_slam.mp3",
+    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
+    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
+    "door_kick": "assets/sfx/vn/door_kick.mp3",
+    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
+    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
     "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
+    "record_cut": "assets/sfx/vn/record_cut.mp3",
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
-    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "shell_drop": "assets/sfx/vn/shell_drop.mp3",
-    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
-    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
+    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
+    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
+    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
+    "table_slap": "assets/sfx/vn/table_slap.mp3",
+    "balisong_flip": "assets/sfx/vn/balisong_flip.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3",
+    "body_pat": "assets/sfx/vn/body_pat.mp3",
+    "cafe_bell": "assets/sfx/vn/cafe_bell.mp3",
+    "camera_shutter": "assets/sfx/vn/camera_shutter.mp3",
+    "candy_crunch": "assets/sfx/vn/candy_crunch.mp3",
+    "cart_screech": "assets/sfx/vn/cart_screech.mp3",
+    "chainsaw_stop": "assets/sfx/vn/chainsaw_stop.mp3",
+    "crate_slide": "assets/sfx/vn/crate_slide.mp3",
+    "door_hydraulic": "assets/sfx/vn/door_hydraulic.mp3",
+    "door_slam": "assets/sfx/vn/door_slam.mp3",
+    "footsteps_run": "assets/sfx/vn/footsteps_run.mp3",
+    "footsteps_walk": "assets/sfx/vn/footsteps_walk.mp3",
+    "garand_ping": "assets/sfx/vn/garand_ping.mp3",
+    "gunshot_burst": "assets/sfx/vn/gunshot_burst.mp3",
+    "gunshot_rifle": "assets/sfx/vn/gunshot_rifle.mp3",
+    "gunshot_shotgun": "assets/sfx/vn/gunshot_shotgun.mp3",
+    "gunshot_sniper": "assets/sfx/vn/gunshot_sniper.mp3",
+    "hand_clap": "assets/sfx/vn/hand_clap.mp3",
+    "head_bonk": "assets/sfx/vn/head_bonk.mp3",
+    "holster_snap": "assets/sfx/vn/holster_snap.mp3",
+    "item_drop": "assets/sfx/vn/item_drop.mp3",
+    "keyboard_type": "assets/sfx/vn/keyboard_type.mp3",
+    "mag_release": "assets/sfx/vn/mag_release.mp3",
+    "metal_creak": "assets/sfx/vn/metal_creak.mp3",
+    "metal_tap": "assets/sfx/vn/metal_tap.mp3",
+    "minigun_spin": "assets/sfx/vn/minigun_spin.mp3",
+    "page_turn": "assets/sfx/vn/page_turn.mp3",
+    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
+    "radio_static": "assets/sfx/vn/radio_static.mp3",
+    "revolver_break": "assets/sfx/vn/revolver_break.mp3",
+    "scanner_beep": "assets/sfx/vn/scanner_beep.mp3",
+    "soda_pop": "assets/sfx/vn/soda_pop.mp3",
+    "suppressor_twist": "assets/sfx/vn/suppressor_twist.mp3",
+    "tea_pour": "assets/sfx/vn/tea_pour.mp3",
+    "teacup_clink": "assets/sfx/vn/teacup_clink.mp3",
+    "ui_beep": "assets/sfx/vn/ui_beep.mp3",
+    "weapon_thud": "assets/sfx/vn/weapon_thud.mp3",
+    "weapon_whoosh": "assets/sfx/vn/weapon_whoosh.mp3",
+    "windup_ratchet": "assets/sfx/vn/windup_ratchet.mp3",
+    "wood_thud": "assets/sfx/vn/wood_thud.mp3",
+    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3"
   },
   "bgm": {
     "gfl1_base": {
@@ -974,8 +1018,7 @@
       "tag": "ELMO GUN FACT · TẬP 29",
       "title": "Mùa 3 — Tập 29: Frostfall Đánh Úp, Sổ Kiểm Toán Gọi Tên Cheeta",
       "text": "",
-      "clear_stage": true,
-      "sfx": "crate_latch_open"
+      "clear_stage": true
     },
     {
       "type": "dialogue",
@@ -985,7 +1028,8 @@
       "slot": "left",
       "motion": "bounce",
       "action": "gõ phím bật máy quét, ánh xanh lục lướt qua hai kiện hàng",
-      "text": "Báo cáo Chỉ huy! Hôm nay có lô đặc nhiệm Nga năm khẩu kèm bộ quân phục Special Forces Fatigues, chốt sổ bằng khẩu Remington Model 700 nguyên bản nha!"
+      "text": "Báo cáo Chỉ huy! Hôm nay có lô đặc nhiệm Nga năm khẩu kèm bộ quân phục Special Forces Fatigues, chốt sổ bằng khẩu Remington Model 700 nguyên bản nha!",
+      "sfx": "scanner_beep"
     },
     {
       "type": "dialogue",
@@ -1016,7 +1060,8 @@
       "slot": "right",
       "motion": "bounce",
       "action": "đẩy khay dầu lau súng sang một bên, gõ nhẹ lên nắp hòm",
-      "text": "Vậy thì khỏi chờ nữa, mở hòm đầu tiên đi. Ta đang tò mò khẩu thiện xạ Nga kia lắm đấy!"
+      "text": "Vậy thì khỏi chờ nữa, mở hòm đầu tiên đi. Ta đang tò mò khẩu thiện xạ Nga kia lắm đấy!",
+      "sfx": "wood_thud"
     },
     {
       "type": "narration",
@@ -1081,7 +1126,8 @@
       "slot": "left",
       "motion": "bounce",
       "action": "gõ nhanh vào sổ, mắt sáng rỡ",
-      "text": "Dạ rõ, em ghi luôn! Đưa bóng lính cao 1,7 mét vào thang đo của PSO-1 là đọc ra ngay cự ly, khỏi phải đoán mò ạ!"
+      "text": "Dạ rõ, em ghi luôn! Đưa bóng lính cao 1,7 mét vào thang đo của PSO-1 là đọc ra ngay cự ly, khỏi phải đoán mò ạ!",
+      "sfx": "keyboard_type"
     },
     {
       "type": "weapon_card",
@@ -1115,7 +1161,8 @@
       "slot": "right",
       "motion": "bounce",
       "action": "tháo thử ống băng 64 viên xoay trên tay, nhướng mày",
-      "text": "Con trai bác Kalashnikov bắt tay con trai bác Dragunov làm tiểu liên trên khung AKS-74U — đúng chuẩn con nhà nòi nước Nga luôn nhé!"
+      "text": "Con trai bác Kalashnikov bắt tay con trai bác Dragunov làm tiểu liên trên khung AKS-74U — đúng chuẩn con nhà nòi nước Nga luôn nhé!",
+      "sfx": "mag_release"
     },
     {
       "type": "dialogue",
@@ -1136,7 +1183,8 @@
       "slot": "right",
       "motion": "bounce",
       "action": "gõ nốt dòng cảnh báo lên màn hình",
-      "text": "Dạ, em ghi chú rõ PP-19 Bizon băng xoắn khác hẳn cô em Vityaz băng cong, để sổ kho khỏi lộn hồ sơ ạ!"
+      "text": "Dạ, em ghi chú rõ PP-19 Bizon băng xoắn khác hẳn cô em Vityaz băng cong, để sổ kho khỏi lộn hồ sơ ạ!",
+      "sfx": "keyboard_type"
     },
     {
       "type": "weapon_card",
@@ -1180,7 +1228,8 @@
       "slot": "right",
       "motion": "nod",
       "action": "cười tinh quái, gõ ngón tay lên nắp hòm",
-      "text": "Chắc Ksenia đang cày tăng ca ở POL-03 chưa kịp sang, nên gửi khẩu súng tới giữ chỗ trước đấy, tiền bối Nagant cẩn thận nhé~"
+      "text": "Chắc Ksenia đang cày tăng ca ở POL-03 chưa kịp sang, nên gửi khẩu súng tới giữ chỗ trước đấy, tiền bối Nagant cẩn thận nhé~",
+      "sfx": "wood_thud"
     },
     {
       "type": "dialogue",
@@ -1222,7 +1271,7 @@
       "motion": "bounce",
       "action": "bẻ gập nóc khẩu REX nghe cạch—tách, mắt sáng rực",
       "text": "Ồ! Bẻ nòng một cái là sáu vỏ .357 Magnum văng ra cùng lúc. Cơ chế bẻ nóc mà chịu nổi áp suất Magnum thì xưởng Izhevsk đúng là không phải dạng vừa!",
-      "sfx": "revolver_spin"
+      "sfx": "revolver_break"
     },
     {
       "type": "dialogue",
@@ -1242,7 +1291,8 @@
       "slot": "left",
       "motion": "nod",
       "action": "gõ nốt cảnh báo phân biệt lên màn hình",
-      "text": "Em in đậm luôn ạ: MP-412 REX hoàn toàn vô chủ, không phải chị em Rex Zero 1 hay Rex Alpha bên Slovenia đâu nha!"
+      "text": "Em in đậm luôn ạ: MP-412 REX hoàn toàn vô chủ, không phải chị em Rex Zero 1 hay Rex Alpha bên Slovenia đâu nha!",
+      "sfx": "keyboard_type"
     },
     {
       "type": "weapon_card",
@@ -1312,10 +1362,11 @@
       "type": "narration",
       "chapter": "w5",
       "bg": "armory_main",
+      "tag": "Khoang Khí Tài Tàu Elmo",
       "text": "Mayling vừa phủi tay định mở chiếc hòm súng săn Mỹ cuối cùng thì cửa khoang trượt thủy lực xì một tiếng, mở toang.",
       "clear_stage": true,
       "bgm_cmd": "cut",
-      "sfx": "door_kick",
+      "sfx": "door_hydraulic",
       "screen_shake": true
     },
     {
@@ -1493,7 +1544,8 @@
       "slot": "right",
       "motion": "bounce",
       "action": "gõ lạch cạch cập nhật sổ kho, giơ ngón cái",
-      "text": "Em ghi QBZ-192 là biến thể carbine cùng hệ, không có T-Doll riêng nha! Khẩu QBU-191 cứ giao em bảo quản đúng quy chuẩn ạ!"
+      "text": "Em ghi QBZ-192 là biến thể carbine cùng hệ, không có T-Doll riêng nha! Khẩu QBU-191 cứ giao em bảo quản đúng quy chuẩn ạ!",
+      "sfx": "keyboard_type"
     },
     {
       "type": "narration",
@@ -1535,7 +1587,8 @@
       "slot": "right",
       "motion": "bounce",
       "action": "lật nhanh trang sổ, chỉ vào khẩu Remington bóng loáng",
-      "text": "Hôm trước tụi mình mới nhắc ké dòng này qua khung M24 SWS, nên hôm nay mổ xẻ nguyên mẫu Model 700 cho tử tế luôn nha!"
+      "text": "Hôm trước tụi mình mới nhắc ké dòng này qua khung M24 SWS, nên hôm nay mổ xẻ nguyên mẫu Model 700 cho tử tế luôn nha!",
+      "sfx": "page_turn"
     },
     {
       "type": "dialogue",
@@ -1546,7 +1599,7 @@
       "motion": "nod",
       "action": "lạnh lùng rút con Obrez cưa cụt từ thùng phế liệu, đặt cốp bên cạnh",
       "text": "Nhân chứng lịch sử đây: bị cưa nòng, chặt báng, tay kéo khóa nòng còn bị lật ngược sang sườn trái.",
-      "sfx": "table_slap"
+      "sfx": "weapon_thud"
     },
     {
       "type": "dialogue",
@@ -1589,7 +1642,7 @@
       "action": "đặt tách trà đen sì bốc khói trước mặt Cheeta, lật cuốn sổ kiểm toán dày cộp",
       "text": "Chào mừng về lại đội hình. Khoản vượt ngân sách 35% quý trước với đống linh kiện hôm nay, tối nay hai em uống hết tách trà này rồi viết tường trình nhé.",
       "bg": "armory_main",
-      "sfx": "book_slam",
+      "sfx": "teacup_clink",
       "bgm_cmd": "switch:your_story",
       "bg_zoom": 1.0,
       "clear_stage": true

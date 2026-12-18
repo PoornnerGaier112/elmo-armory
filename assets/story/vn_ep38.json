@@ -60,7 +60,7 @@
       "position": "50% 45%"
     },
     "elmo_lab": {
-      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "label": "Khoang Lab Dã Chiến — Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
     },
@@ -71,33 +71,72 @@
     }
   },
   "sfx": {
-    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
-    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
-    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
-    "book_slam": "assets/sfx/vn/book_slam.mp3",
-    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
-    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3",
-    "door_kick": "assets/sfx/vn/door_kick.mp3",
-    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
-    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
-    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
-    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
-    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
-    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
-    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
-    "record_cut": "assets/sfx/vn/record_cut.mp3",
-    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
     "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
-    "table_slap": "assets/sfx/vn/table_slap.mp3",
-    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
+    "book_slam": "assets/sfx/vn/book_slam.mp3",
+    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
+    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
+    "door_kick": "assets/sfx/vn/door_kick.mp3",
+    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
+    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
     "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
+    "record_cut": "assets/sfx/vn/record_cut.mp3",
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
-    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "shell_drop": "assets/sfx/vn/shell_drop.mp3",
-    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
-    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
+    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
+    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
+    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
+    "table_slap": "assets/sfx/vn/table_slap.mp3",
+    "balisong_flip": "assets/sfx/vn/balisong_flip.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3",
+    "body_pat": "assets/sfx/vn/body_pat.mp3",
+    "cafe_bell": "assets/sfx/vn/cafe_bell.mp3",
+    "camera_shutter": "assets/sfx/vn/camera_shutter.mp3",
+    "candy_crunch": "assets/sfx/vn/candy_crunch.mp3",
+    "cart_screech": "assets/sfx/vn/cart_screech.mp3",
+    "chainsaw_stop": "assets/sfx/vn/chainsaw_stop.mp3",
+    "crate_slide": "assets/sfx/vn/crate_slide.mp3",
+    "door_hydraulic": "assets/sfx/vn/door_hydraulic.mp3",
+    "door_slam": "assets/sfx/vn/door_slam.mp3",
+    "footsteps_run": "assets/sfx/vn/footsteps_run.mp3",
+    "footsteps_walk": "assets/sfx/vn/footsteps_walk.mp3",
+    "garand_ping": "assets/sfx/vn/garand_ping.mp3",
+    "gunshot_burst": "assets/sfx/vn/gunshot_burst.mp3",
+    "gunshot_rifle": "assets/sfx/vn/gunshot_rifle.mp3",
+    "gunshot_shotgun": "assets/sfx/vn/gunshot_shotgun.mp3",
+    "gunshot_sniper": "assets/sfx/vn/gunshot_sniper.mp3",
+    "hand_clap": "assets/sfx/vn/hand_clap.mp3",
+    "head_bonk": "assets/sfx/vn/head_bonk.mp3",
+    "holster_snap": "assets/sfx/vn/holster_snap.mp3",
+    "item_drop": "assets/sfx/vn/item_drop.mp3",
+    "keyboard_type": "assets/sfx/vn/keyboard_type.mp3",
+    "mag_release": "assets/sfx/vn/mag_release.mp3",
+    "metal_creak": "assets/sfx/vn/metal_creak.mp3",
+    "metal_tap": "assets/sfx/vn/metal_tap.mp3",
+    "minigun_spin": "assets/sfx/vn/minigun_spin.mp3",
+    "page_turn": "assets/sfx/vn/page_turn.mp3",
+    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
+    "radio_static": "assets/sfx/vn/radio_static.mp3",
+    "revolver_break": "assets/sfx/vn/revolver_break.mp3",
+    "scanner_beep": "assets/sfx/vn/scanner_beep.mp3",
+    "soda_pop": "assets/sfx/vn/soda_pop.mp3",
+    "suppressor_twist": "assets/sfx/vn/suppressor_twist.mp3",
+    "tea_pour": "assets/sfx/vn/tea_pour.mp3",
+    "teacup_clink": "assets/sfx/vn/teacup_clink.mp3",
+    "ui_beep": "assets/sfx/vn/ui_beep.mp3",
+    "weapon_thud": "assets/sfx/vn/weapon_thud.mp3",
+    "weapon_whoosh": "assets/sfx/vn/weapon_whoosh.mp3",
+    "windup_ratchet": "assets/sfx/vn/windup_ratchet.mp3",
+    "wood_thud": "assets/sfx/vn/wood_thud.mp3",
+    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3"
   },
   "bgm": {
     "vn_banter": {
@@ -1302,42 +1341,42 @@
     {
       "id": "w1",
       "label": "01 · Springfield Armory M1A",
-      "step_index": 5
+      "step_index": 6
     },
     {
       "id": "w2",
       "label": "02 · OTs",
-      "step_index": 11
+      "step_index": 12
     },
     {
       "id": "w3",
       "label": "03 · Fostech Origin 12",
-      "step_index": 17
+      "step_index": 18
     },
     {
       "id": "w4",
       "label": "04 · M60 & M60E3 'The Pig'",
-      "step_index": 24
+      "step_index": 25
     },
     {
       "id": "w5",
       "label": "05 · CROSS_RugerMkV",
-      "step_index": 31
+      "step_index": 32
     },
     {
       "id": "w6",
       "label": "06 · M72 Gauss Rifle",
-      "step_index": 35
+      "step_index": 36
     },
     {
       "id": "w7",
       "label": "07 · Archimedes",
-      "step_index": 39
+      "step_index": 40
     },
     {
       "id": "outro",
       "label": "Kết màn & Bảng Tổng Hợp 38",
-      "step_index": 46
+      "step_index": 47
     }
   ],
   "steps": [
@@ -1349,15 +1388,24 @@
       "bgm_cmd": "switch:miss_courier",
       "tag": "ELMO GUN FACT · TẬP 38",
       "title": "Mùa 5 — Tập 38: Khoang Khí Tài Tàu Elmo — Tiệc Ăn Mừng Hoàn Thành Chiến Dịch Phụ",
-      "text": "BỤP! XÌIIII— Tiếng khui nắp chai Nuka-Cola Quantum mát lạnh vang lên giòn tan giữa khoang khí tài treo đầy dây đèn vàng rực rỡ ăn mừng hoàn thành chiến dịch phụ.",
-      "clear_stage": true,
-      "sfx": "metal_clang_heavy"
+      "text": "",
+      "clear_stage": true
     },
     {
       "type": "narration",
       "chapter": "intro",
       "bg": "armory_main",
+      "tag": "Khoang Khí Tài Tàu Elmo",
+      "text": "BỤP! XÌIIII— Tiếng khui nắp chai Nuka-Cola Quantum mát lạnh vang lên giòn tan giữa khoang khí tài treo đầy dây đèn vàng rực rỡ ăn mừng hoàn thành chiến dịch phụ.",
+      "sfx": "soda_pop"
+    },
+    {
+      "type": "narration",
+      "chapter": "intro",
+      "bg": "armory_main",
+      "tag": "Khoang Khí Tài Tàu Elmo",
       "text": "Bánh ngọt còn ấm mùi bơ vừa được bày ra bàn, đám T-Doll đang cụng ly rôm rả thì tiếng sàn nâng hạ xuống đánh RẦM! đẩy lên nguyên một núi thùng gỗ mới tinh. Đứng trước đống kiện hàng phủ bụi đất hoang ấy, Mayling Shen vác cây xà beng lên vai, cười tươi rói đúng kiểu người chưa hề hay biết mình sắp phải bò đi quét sàn tới tận nửa đêm.",
+      "sfx": "metal_clang_heavy",
       "screen_shake": true
     },
     {
@@ -1462,7 +1510,8 @@
       "slot": "left",
       "motion": "nod",
       "action": "gật đầu đầy khí thế, nâng ly Nuka-Cola cụng nhẹ với tách trà của đàn chị",
-      "text": "Nhất trí luôn chị! Để em bảo Mayling để dành riêng một hộc đạn .308 loại tuyển cho em nó!"
+      "text": "Nhất trí luôn chị! Để em bảo Mayling để dành riêng một hộc đạn .308 loại tuyển cho em nó!",
+      "sfx": "teacup_clink"
     },
     {
       "type": "weapon_card",
@@ -1510,6 +1559,7 @@
       "type": "narration",
       "chapter": "w2",
       "bg": "armory_workbench",
+      "tag": "Bàn Cơ Khí — Xưởng Kiểm Kê",
       "text": "Dưới đáy thùng còn lòi ra thêm một khẩu MP-443 Grach gắn thước ngắm dạ quang đã kiểm kê đợt trước; cả khoang chỉ kịp thấy Voymastina lạnh lùng liếc qua một cái, nhặt phắt khẩu súng nhét gọn vào bao dự bị bên hông — giữa khoảng lặng chỉ vang lên đúng một tiếng nút bấm bao súng 'tách' gọn lỏn.",
       "sfx": "safety_click"
     },
@@ -1643,8 +1693,7 @@
       "tdoll_image": "assets/vn_tdolls/gfl1_m60.webp",
       "tdoll_name": "M60",
       "tdoll_ver": "GFL1",
-      "bgm_cmd": "switch:vn_banter",
-      "sfx": "metal_clang_heavy"
+      "bgm_cmd": "switch:vn_banter"
     },
     {
       "type": "dialogue",
@@ -1732,8 +1781,7 @@
       "full_lore": "Khẩu súng lục công nghệ cao phát triển từ dòng Ruger Mark IV (.22 LR, tiếp nối đàn anh Ruger Mk III trước đó): chuyển đổi linh hoạt cỡ đạn .38 ⇄ .22 LR, lắp báng dài hóa Carbine nhỏ gọn, kính Holographic tùy chọn tâm hình trái tim hoặc cỏ bốn lá. Điên rồ nhất là hệ phụ kiện Elemental Infusers bơm thẳng năng lượng Cryo (đóng băng), Lửa hoặc Plasma vào từng viên đạn bé xíu ngay trước khi rời nòng.",
       "tdoll_note": "Không có chính chủ.",
       "clear_stage": true,
-      "bgm_cmd": "switch:science_secrecy",
-      "sfx": "crate_latch_open"
+      "bgm_cmd": "switch:science_secrecy"
     },
     {
       "type": "dialogue",
@@ -1840,7 +1888,8 @@
       "slot": "right",
       "motion": "bounce",
       "action": "đã kịp ôm nguyên bộ đo xung từ trường chạy tới chen vào giữa hai xạ thủ, đôi mắt thâm quầng sáng quắc quên cả cốc cà phê",
-      "text": "Hai cô nhích sang nửa bước cho tôi nhờ một chút nào! Độ đồng bộ đóng ngắt giữa các tầng cuộn cảm tính bằng micro-giây… Tuyệt đối không ai được tháo linh tinh, để tôi đo đạc xong thông số lõi tụ rồi muốn làm gì thì làm!"
+      "text": "Hai cô nhích sang nửa bước cho tôi nhờ một chút nào! Độ đồng bộ đóng ngắt giữa các tầng cuộn cảm tính bằng micro-giây… Tuyệt đối không ai được tháo linh tinh, để tôi đo đạc xong thông số lõi tụ rồi muốn làm gì thì làm!",
+      "sfx": "footsteps_run"
     },
     {
       "type": "weapon_card",
@@ -1953,8 +2002,7 @@
           "speaker": "soppo",
           "expr": "neutral"
         }
-      ],
-      "sfx": "table_slap"
+      ]
     },
     {
       "type": "dialogue",
@@ -1976,17 +2024,19 @@
       "motion": "recoil",
       "action": "khuỵu hẳn hai gối xuống sàn thép, mặt cắt không còn một giọt máu, giọng run bần bật",
       "text": "Chưa hết đâu mấy chị ơi!! Ở chế độ phá khóa nó đốt thẳng nguyên một cục Fusion Core cho MỖI PHÁT BÓP CÒ kìa!! Thứ đó quý hơn vàng để nuôi lò phản ứng chính của tàu Elmo đấy!! Làm ơn khóa ba lớp ổ khóa giùm em ngay đi — Chỉ huy mà bóp liên hoàn ba phát là tháng sau cả tàu tụi mình phải tự đi bộ đẩy chiến xa bằng tay thật luôn đó ạ!!",
+      "sfx": "item_drop",
       "bgm_cmd": "switch:kalina_shop"
     },
     {
       "type": "narration",
       "chapter": "outro",
       "bg": "armory_main",
+      "tag": "Khoang Khí Tài Tàu Elmo",
       "text": "CẠCH—KENG! Chiếc két sắt bọc chì vừa sập cửa khóa chặt ba lớp ổ khóa giam cầm bộ công tắc Orbital Safety Override. Trong lúc Springfield và M1 Garand thong thả cụng ly Nuka-Cola bên bàn tiệc, Voymastina ung dung gài gọn khẩu MP-443 dạ quang mới vào bao dự phòng, còn Faelynn thì mãn nguyện nằm gối đầu lên tay Chỉ huy hưởng phần thưởng xoa đầu 'Homete' — Leva liền tung hứng chiếc chìa khóa thứ hai trên đầu ngón tay, nhếch môi nhìn Chỉ huy đầy ẩn ý.",
       "clear_stage": true,
       "bgm_cmd": "switch:your_story",
       "bg_zoom": 1.0,
-      "sfx": "safety_click"
+      "sfx": "metal_clang_heavy"
     },
     {
       "type": "dialogue",
@@ -2007,7 +2057,7 @@
       "motion": "nod",
       "action": "chống nạnh, ánh mắt sắc như dao nhìn thẳng xuống giữa sàn thép",
       "text": "Khoan hẵng cụng ly chúc mừng nha hai chị ơi! Ai vừa lỡ tay giật dây đạn 7.62×51 - LINKED của khẩu M60 làm văng cả trăm cái mắt xích lọt xuống kẽ sàn thì ngồi xổm xuống nhặt sạch ngay cho em!!",
-      "sfx": "table_slap"
+      "sfx": "glare_chill"
     },
     {
       "type": "dialogue",
@@ -2051,7 +2101,7 @@
         "feature": "7.62×51mm NATO (.308), bán tự động, kính ngắm & giảm thanh",
         "personnel": "M14 (trực hệ · GFL1 3★ RF)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 5
+        "jump_step": 6
       },
       {
         "stt": "2",
@@ -2061,7 +2111,7 @@
         "feature": "7.62×54mmR (Bullpup, giảm giật -40%; cameo MP-443 dạ quang)",
         "personnel": "SVD (trực hệ · GFL1 4★ RF)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 11
+        "jump_step": 12
       },
       {
         "stt": "3",
@@ -2071,7 +2121,7 @@
         "feature": "12-Gauge (17 kiểu thân máy, băng 8 / trống 20v, Salvo-12)",
         "personnel": "FO-12 (GFL1 5★ SG #350)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 17
+        "jump_step": 18
       },
       {
         "stt": "4",
@@ -2081,7 +2131,7 @@
         "feature": "7.62×51mm NATO (dây đạn LINKED mắt xích tự tách)",
         "personnel": "M60 (GFL1 4★ MG)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 24
+        "jump_step": 25
       },
       {
         "stt": "5",
@@ -2091,7 +2141,7 @@
         "feature": ".38 ⇄ .22 LR + Elemental Infusers (Cryo / Lửa / Plasma)",
         "personnel": "Cheeta, Colphne",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 31
+        "jump_step": 32
       },
       {
         "stt": "6",
@@ -2101,7 +2151,7 @@
         "feature": "2mm EC (điện từ xuyên giáp Enclave)",
         "personnel": "Makiatto, NTW-20, Persica",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 35
+        "jump_step": 36
       },
       {
         "stt": "7",
@@ -2111,7 +2161,7 @@
         "feature": "Pháo vệ tinh quỹ đạo (4 chế độ / đốt Fusion Core)",
         "personnel": "Soppo, Vector, Leva, Klukai, Persica",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 39
+        "jump_step": 40
       }
     ]
   }

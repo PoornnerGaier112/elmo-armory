@@ -60,7 +60,7 @@
       "position": "50% 45%"
     },
     "elmo_lab": {
-      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "label": "Khoang Lab Dã Chiến — Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
     },
@@ -71,33 +71,72 @@
     }
   },
   "sfx": {
-    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
-    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
-    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
-    "book_slam": "assets/sfx/vn/book_slam.mp3",
-    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
-    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3",
-    "door_kick": "assets/sfx/vn/door_kick.mp3",
-    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
-    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
-    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
-    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
-    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
-    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
-    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
-    "record_cut": "assets/sfx/vn/record_cut.mp3",
-    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
     "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
-    "table_slap": "assets/sfx/vn/table_slap.mp3",
-    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
+    "book_slam": "assets/sfx/vn/book_slam.mp3",
+    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
+    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
+    "door_kick": "assets/sfx/vn/door_kick.mp3",
+    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
+    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
     "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
+    "record_cut": "assets/sfx/vn/record_cut.mp3",
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
-    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "shell_drop": "assets/sfx/vn/shell_drop.mp3",
-    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
-    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
+    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
+    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
+    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
+    "table_slap": "assets/sfx/vn/table_slap.mp3",
+    "balisong_flip": "assets/sfx/vn/balisong_flip.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3",
+    "body_pat": "assets/sfx/vn/body_pat.mp3",
+    "cafe_bell": "assets/sfx/vn/cafe_bell.mp3",
+    "camera_shutter": "assets/sfx/vn/camera_shutter.mp3",
+    "candy_crunch": "assets/sfx/vn/candy_crunch.mp3",
+    "cart_screech": "assets/sfx/vn/cart_screech.mp3",
+    "chainsaw_stop": "assets/sfx/vn/chainsaw_stop.mp3",
+    "crate_slide": "assets/sfx/vn/crate_slide.mp3",
+    "door_hydraulic": "assets/sfx/vn/door_hydraulic.mp3",
+    "door_slam": "assets/sfx/vn/door_slam.mp3",
+    "footsteps_run": "assets/sfx/vn/footsteps_run.mp3",
+    "footsteps_walk": "assets/sfx/vn/footsteps_walk.mp3",
+    "garand_ping": "assets/sfx/vn/garand_ping.mp3",
+    "gunshot_burst": "assets/sfx/vn/gunshot_burst.mp3",
+    "gunshot_rifle": "assets/sfx/vn/gunshot_rifle.mp3",
+    "gunshot_shotgun": "assets/sfx/vn/gunshot_shotgun.mp3",
+    "gunshot_sniper": "assets/sfx/vn/gunshot_sniper.mp3",
+    "hand_clap": "assets/sfx/vn/hand_clap.mp3",
+    "head_bonk": "assets/sfx/vn/head_bonk.mp3",
+    "holster_snap": "assets/sfx/vn/holster_snap.mp3",
+    "item_drop": "assets/sfx/vn/item_drop.mp3",
+    "keyboard_type": "assets/sfx/vn/keyboard_type.mp3",
+    "mag_release": "assets/sfx/vn/mag_release.mp3",
+    "metal_creak": "assets/sfx/vn/metal_creak.mp3",
+    "metal_tap": "assets/sfx/vn/metal_tap.mp3",
+    "minigun_spin": "assets/sfx/vn/minigun_spin.mp3",
+    "page_turn": "assets/sfx/vn/page_turn.mp3",
+    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
+    "radio_static": "assets/sfx/vn/radio_static.mp3",
+    "revolver_break": "assets/sfx/vn/revolver_break.mp3",
+    "scanner_beep": "assets/sfx/vn/scanner_beep.mp3",
+    "soda_pop": "assets/sfx/vn/soda_pop.mp3",
+    "suppressor_twist": "assets/sfx/vn/suppressor_twist.mp3",
+    "tea_pour": "assets/sfx/vn/tea_pour.mp3",
+    "teacup_clink": "assets/sfx/vn/teacup_clink.mp3",
+    "ui_beep": "assets/sfx/vn/ui_beep.mp3",
+    "weapon_thud": "assets/sfx/vn/weapon_thud.mp3",
+    "weapon_whoosh": "assets/sfx/vn/weapon_whoosh.mp3",
+    "windup_ratchet": "assets/sfx/vn/windup_ratchet.mp3",
+    "wood_thud": "assets/sfx/vn/wood_thud.mp3",
+    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3"
   },
   "bgm": {
     "gfl1_base": {
@@ -1086,20 +1125,7 @@
       "tag": "ELMO GUN FACT · TẬP 34",
       "title": "Mùa 4 — Tập 34: Từ Arisaka Tới Dominator",
       "text": "",
-      "clear_stage": true,
-      "sfx": "crate_latch_open",
-      "stage": [
-        {
-          "slot": "left",
-          "speaker": "mayling",
-          "expr": "neutral"
-        },
-        {
-          "slot": "right",
-          "speaker": "makiatto",
-          "expr": "neutral"
-        }
-      ]
+      "clear_stage": true
     },
     {
       "type": "dialogue",
@@ -1110,6 +1136,18 @@
       "motion": "bounce",
       "action": "gõ phím cho tia laser quét dọc sáu hòm hai tông màu, cười tươi",
       "text": "Báo cáo Chỉ huy! Lô hôm nay đi trọn một vòng Nhật Bản luôn ạ: từ Thế chiến II, qua lực lượng JSDF hiện đại, tới thẳng viễn tưởng Cyberpunk!",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "mayling",
+          "expr": "happy"
+        },
+        {
+          "slot": "right",
+          "speaker": "makiatto",
+          "expr": "neutral"
+        }
+      ],
       "sfx": "laser_charge"
     },
     {
@@ -1209,8 +1247,7 @@
       "full_lore": "Thiết kế năm 1939 thay Type 38 6.5mm bằng đạn mạnh 7.7×58mm Arisaka, hộp đạn liền 5 viên; khóa nòng xoay kiểu Mauser cải tiến thuộc hàng khỏe nhất Thế chiến II, thử nghiệm hậu chiến của Mỹ cho thấy nó chịu được áp suất làm nổ cả Kar98k lẫn M1903. Lô đầu mạ crôm lòng nòng, kèm nắp che bụi, chân chống đơn dây thép và thước ngắm gập hai cánh bắn máy bay thấp. Bản \"Last Ditch\" 1945 bỏ sạch phụ kiện, thước ngắm lỗ hàn chết, báng gỗ chắp vá, đế báng gỗ đóng đinh thép.",
       "tdoll_note": "Không có T-Doll chính thức ra mắt — liên hệ gần nhất: Type 100 ➔ Sakura, Type 4; KHÔNG CÓ trên tàu Elmo",
       "clear_stage": true,
-      "bgm_cmd": "switch:refitting",
-      "sfx": "crate_latch_open"
+      "bgm_cmd": "switch:refitting"
     },
     {
       "type": "dialogue",
@@ -1221,7 +1258,7 @@
       "motion": "nod",
       "action": "bật thử đôi cánh ngắm ngang, gật gù nghiêm túc",
       "text": "Đừng nghe lời đồn mà khinh thường nhé! Lòng nòng mạ crôm chống hơi muối, khóa nòng chịu áp thuộc hàng trâu bò nhất năm 1939 — lô đầu đủ phụ kiện đáng gờm lắm đấy.",
-      "sfx": "gun_rack"
+      "sfx": "crate_latch_open"
     },
     {
       "type": "dialogue",
@@ -1386,8 +1423,7 @@
       "tdoll_image": "assets/vn_tdolls/gfl1_pm_9.webp",
       "tdoll_name": "PM-9",
       "tdoll_ver": "GFL1",
-      "bgm_cmd": "switch:vn_banter",
-      "sfx": "gun_rack"
+      "bgm_cmd": "switch:vn_banter"
     },
     {
       "type": "dialogue",
@@ -1398,7 +1434,7 @@
       "motion": "nod",
       "action": "gãi má cười hì hì",
       "text": "Lô súng ngắn trước em suýt ghi nhầm khẩu Minebea P9 sang chị PM-9, nay hàng thật mới cập bến! Hồi ở Griffin chị ấy thẳng tính lắm, ai chê kén ăn là bị mắng té tát ngay.",
-      "sfx": "sweat_drop"
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
@@ -1420,7 +1456,8 @@
           "speaker": "cheeta",
           "expr": "neutral"
         }
-      ]
+      ],
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
@@ -1498,7 +1535,8 @@
       "slot": "left",
       "motion": "nod",
       "action": "lắc nhẹ chốt gập báng",
-      "text": "Chỉ có mỗi cái chốt báng gập trên bản lính dù 89-F hơi lỏng tay, phải chỉnh lại trước khi nhập kho."
+      "text": "Chỉ có mỗi cái chốt báng gập trên bản lính dù 89-F hơi lỏng tay, phải chỉnh lại trước khi nhập kho.",
+      "sfx": "safety_click"
     },
     {
       "type": "dialogue",
@@ -1563,8 +1601,7 @@
       "full_lore": "Hãng Seburo hư cấu của Shirow Masamune, nhưng bản trong hòm theo logic cơ khí rất thật: bố cục bullpup nén hộp khóa nòng sau tay cầm, thân dài như súng ngắn hạng nặng mà nòng ẩn bên trong dài ngang carbine nên sơ tốc đạn cao. Băng 20 hoặc 40 viên .45 ACP (kèm bộ hoán cải 10mm Auto), đi cùng kính Specter, chấm đỏ Aimpoint, đèn laser LAM, giảm thanh Phantom và bao da riêng. Đắt và kén người dùng nên thất bại ở thị trường đại trà, nhưng trong tay đặc vụ cyborg là vũ khí cận chiến hoàn mỹ.",
       "tdoll_note": "Không có chính chủ (vũ khí vũ trụ Ghost in the Shell) — KHÔNG CÓ trên tàu Elmo",
       "clear_stage": true,
-      "bgm_cmd": "switch:science_secrecy",
-      "sfx": "laser_charge"
+      "bgm_cmd": "switch:science_secrecy"
     },
     {
       "type": "dialogue",
@@ -1574,7 +1611,8 @@
       "slot": "right",
       "motion": "nod",
       "action": "xoay khẩu Seburo CX dưới ánh đèn, nheo mắt sau gọng kính",
-      "text": "Logo ba vòng SEBURO... Nhìn là nhớ ngay chiến dịch Through the Looking-Glass, hồi phối hợp cùng Thiếu tá Motoko Kusanagi, bé Purin Esaki với đám xe tăng nhện Tachikoma."
+      "text": "Logo ba vòng SEBURO... Nhìn là nhớ ngay chiến dịch Through the Looking-Glass, hồi phối hợp cùng Thiếu tá Motoko Kusanagi, bé Purin Esaki với đám xe tăng nhện Tachikoma.",
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
@@ -1595,7 +1633,7 @@
       "motion": "nod",
       "action": "vuốt dọc cụm đèn laser LAM và kính ngắm Specter, mỉm cười",
       "text": "Kiểu bullpup nén nòng dài thông minh ghê, chứa tới 40 viên .45 ACP mà còn đổi sang 10mm được nữa. Đưa tổ đột nhập đêm dùng kèm giảm thanh Phantom thì hết nước chấm.",
-      "sfx": "safety_click"
+      "sfx": "ui_beep"
     },
     {
       "type": "dialogue",
@@ -1662,7 +1700,7 @@
           "expr": "neutral"
         }
       ],
-      "sfx": "electric_zap",
+      "sfx": "ui_beep",
       "screen_shake": true
     },
     {
@@ -1673,7 +1711,8 @@
       "slot": "right",
       "motion": "nod",
       "action": "gõ máy kiểm tra tần số chip trong báng súng",
-      "text": "Đừng coi thường nó thế! Mảng mã hóa sinh trắc và cảm biến quét thần kinh tầm xa bên trong phức tạp cực kỳ — giải mã được là tác chiến điện tử tàu Elmo lên tầm mới luôn đấy."
+      "text": "Đừng coi thường nó thế! Mảng mã hóa sinh trắc và cảm biến quét thần kinh tầm xa bên trong phức tạp cực kỳ — giải mã được là tác chiến điện tử tàu Elmo lên tầm mới luôn đấy.",
+      "sfx": "ui_beep"
     },
     {
       "type": "dialogue",
@@ -1718,7 +1757,7 @@
           "expr": "neutral"
         }
       ],
-      "sfx": "laser_charge",
+      "sfx": "electric_zap",
       "bgm_cmd": "switch:synthesis_catalyst",
       "bg": "elmo_lab",
       "bg_zoom": 1.0
@@ -1779,7 +1818,7 @@
           "expr": "neutral"
         }
       ],
-      "sfx": "crate_latch_open"
+      "sfx": "safety_click"
     },
     {
       "type": "dialogue",
@@ -1822,7 +1861,8 @@
       "slot": "left",
       "motion": "jump",
       "action": "ôm túi mạch đèn chạy biến",
-      "text": "Giải Đua Dinergate, em tới đây!!"
+      "text": "Giải Đua Dinergate, em tới đây!!",
+      "sfx": "footsteps_run"
     }
   ],
   "summary_table": {

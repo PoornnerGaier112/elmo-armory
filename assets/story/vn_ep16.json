@@ -34,6 +34,11 @@
       "path": "assets/bg/vn/elmo_deck_outside.webp",
       "position": "50% 45%"
     },
+    "cafe_zucchero": {
+      "label": "Café Zucchero — Sau Giờ Đóng Cửa",
+      "path": "assets/bg/vn/zucchero_cafe.webp",
+      "position": "50% 50%"
+    },
     "zucchero_cafe": {
       "label": "Café Zucchero — Sau Giờ Đóng Cửa",
       "path": "assets/bg/vn/zucchero_cafe.webp",
@@ -55,7 +60,7 @@
       "position": "50% 45%"
     },
     "elmo_lab": {
-      "label": "Khoang Lab & Máy Chủ Tàu Elmo",
+      "label": "Khoang Lab Dã Chiến — Tàu Elmo",
       "path": "assets/bg/vn/elmo_lab.webp",
       "position": "50% 50%"
     },
@@ -66,33 +71,72 @@
     }
   },
   "sfx": {
-    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
-    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
-    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
-    "book_slam": "assets/sfx/vn/book_slam.mp3",
-    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
-    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3",
-    "door_kick": "assets/sfx/vn/door_kick.mp3",
-    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
-    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
-    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
-    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
-    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
-    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
-    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
-    "record_cut": "assets/sfx/vn/record_cut.mp3",
-    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
     "awkward_cricket": "assets/sfx/vn/awkward_cricket.mp3",
-    "table_slap": "assets/sfx/vn/table_slap.mp3",
-    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "beam_ignite": "assets/sfx/vn/beam_ignite.mp3",
+    "book_slam": "assets/sfx/vn/book_slam.mp3",
+    "bow_draw": "assets/sfx/vn/bow_draw.mp3",
+    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
+    "chainsaw_rev": "assets/sfx/vn/chainsaw_rev.mp3",
+    "crate_latch_open": "assets/sfx/vn/crate_latch_open.mp3",
+    "door_kick": "assets/sfx/vn/door_kick.mp3",
+    "electric_zap": "assets/sfx/vn/electric_zap.mp3",
+    "glare_chill": "assets/sfx/vn/glare_chill.mp3",
     "gun_rack": "assets/sfx/vn/gun_rack.mp3",
+    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "mag_insert": "assets/sfx/vn/mag_insert.mp3",
+    "metal_clang_heavy": "assets/sfx/vn/metal_clang_heavy.mp3",
+    "record_cut": "assets/sfx/vn/record_cut.mp3",
     "revolver_spin": "assets/sfx/vn/revolver_spin.mp3",
     "safety_click": "assets/sfx/vn/safety_click.mp3",
-    "laser_charge": "assets/sfx/vn/laser_charge.mp3",
     "shell_drop": "assets/sfx/vn/shell_drop.mp3",
-    "campfire_crackle": "assets/sfx/vn/campfire_crackle.mp3",
-    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3"
+    "shock_boom": "assets/sfx/vn/shock_boom.mp3",
+    "shotgun_rack": "assets/sfx/vn/shotgun_rack.mp3",
+    "sweat_drop": "assets/sfx/vn/sweat_drop.mp3",
+    "sword_draw": "assets/sfx/vn/sword_draw.mp3",
+    "sword_slash": "assets/sfx/vn/sword_slash.mp3",
+    "table_slap": "assets/sfx/vn/table_slap.mp3",
+    "balisong_flip": "assets/sfx/vn/balisong_flip.mp3",
+    "bbq_sizzle": "assets/sfx/vn/bbq_sizzle.mp3",
+    "body_pat": "assets/sfx/vn/body_pat.mp3",
+    "cafe_bell": "assets/sfx/vn/cafe_bell.mp3",
+    "camera_shutter": "assets/sfx/vn/camera_shutter.mp3",
+    "candy_crunch": "assets/sfx/vn/candy_crunch.mp3",
+    "cart_screech": "assets/sfx/vn/cart_screech.mp3",
+    "chainsaw_stop": "assets/sfx/vn/chainsaw_stop.mp3",
+    "crate_slide": "assets/sfx/vn/crate_slide.mp3",
+    "door_hydraulic": "assets/sfx/vn/door_hydraulic.mp3",
+    "door_slam": "assets/sfx/vn/door_slam.mp3",
+    "footsteps_run": "assets/sfx/vn/footsteps_run.mp3",
+    "footsteps_walk": "assets/sfx/vn/footsteps_walk.mp3",
+    "garand_ping": "assets/sfx/vn/garand_ping.mp3",
+    "gunshot_burst": "assets/sfx/vn/gunshot_burst.mp3",
+    "gunshot_rifle": "assets/sfx/vn/gunshot_rifle.mp3",
+    "gunshot_shotgun": "assets/sfx/vn/gunshot_shotgun.mp3",
+    "gunshot_sniper": "assets/sfx/vn/gunshot_sniper.mp3",
+    "hand_clap": "assets/sfx/vn/hand_clap.mp3",
+    "head_bonk": "assets/sfx/vn/head_bonk.mp3",
+    "holster_snap": "assets/sfx/vn/holster_snap.mp3",
+    "item_drop": "assets/sfx/vn/item_drop.mp3",
+    "keyboard_type": "assets/sfx/vn/keyboard_type.mp3",
+    "mag_release": "assets/sfx/vn/mag_release.mp3",
+    "metal_creak": "assets/sfx/vn/metal_creak.mp3",
+    "metal_tap": "assets/sfx/vn/metal_tap.mp3",
+    "minigun_spin": "assets/sfx/vn/minigun_spin.mp3",
+    "page_turn": "assets/sfx/vn/page_turn.mp3",
+    "pneumatic_hiss": "assets/sfx/vn/pneumatic_hiss.mp3",
+    "radio_static": "assets/sfx/vn/radio_static.mp3",
+    "revolver_break": "assets/sfx/vn/revolver_break.mp3",
+    "scanner_beep": "assets/sfx/vn/scanner_beep.mp3",
+    "soda_pop": "assets/sfx/vn/soda_pop.mp3",
+    "suppressor_twist": "assets/sfx/vn/suppressor_twist.mp3",
+    "tea_pour": "assets/sfx/vn/tea_pour.mp3",
+    "teacup_clink": "assets/sfx/vn/teacup_clink.mp3",
+    "ui_beep": "assets/sfx/vn/ui_beep.mp3",
+    "weapon_thud": "assets/sfx/vn/weapon_thud.mp3",
+    "weapon_whoosh": "assets/sfx/vn/weapon_whoosh.mp3",
+    "windup_ratchet": "assets/sfx/vn/windup_ratchet.mp3",
+    "wood_thud": "assets/sfx/vn/wood_thud.mp3",
+    "ui_click_soft": "assets/sfx/vn/ui_click_soft.mp3"
   },
   "bgm": {
     "gfl1_base": {
@@ -1520,24 +1564,13 @@
       "tag": "ELMO GUN FACT · TẬP 16",
       "title": "Mùa 2 — Tập 16: Đại Bác Ổ Xoay, Súng Hai Mươi Ly Và Kèo Ớt Vỡ Lở",
       "text": "",
-      "clear_stage": true,
-      "stage": [
-        {
-          "slot": "left",
-          "speaker": "ots14s",
-          "expr": "neutral"
-        },
-        {
-          "slot": "right",
-          "speaker": "groza",
-          "expr": "neutral"
-        }
-      ]
+      "clear_stage": true
     },
     {
       "type": "narration",
       "chapter": "intro",
       "bg": "armory_main",
+      "tag": "Khoang Khí Tài Tàu Elmo",
       "text": "OTs-14 gấp gọn chiếc tạp dề vừa tháo đặt lên nắp hòm, cúi sát mặt Chỉ huy, hơi thở kề tai rồi chấm nhẹ môi lên khóe miệng ngài.",
       "stage": [
         {
@@ -1620,7 +1653,7 @@
       "motion": "bounce",
       "action": "vỗ tay đen đét, cười phá lên",
       "text": "Thôi đừng diễn nữa! Trưa nay hai bà hoàng thi nấu thịt hầm, mà cả hai có cảm biến vị giác để nếm đâu!",
-      "sfx": "record_cut",
+      "sfx": "hand_clap",
       "bgm_cmd": "switch:vn_banter"
     },
     {
@@ -1647,12 +1680,12 @@
       "type": "dialogue",
       "chapter": "intro",
       "speaker": "mayling",
-      "expr": "neutral",
+      "expr": "tentative",
       "slot": "right",
       "motion": "nod",
       "action": "ho khan, vỗ bộp vào máy quét",
       "text": "Khụ khụ! Mọi người gác chuyện bếp núc lại đã ạ, còn bảy khẩu mới toanh đang chờ kiểm kê kìa!",
-      "sfx": "table_slap"
+      "sfx": "metal_tap"
     },
     {
       "type": "narration",
@@ -1764,7 +1797,8 @@
       "slot": "left",
       "motion": "nod",
       "action": "vỗ nhẹ vào báng gỗ",
-      "text": "Chuyện đạn yếu không xuyên áo bông ở Triều Tiên oan lắm. Trong tầm 150 mét nó vẫn xuyên ngọt đấy nhé."
+      "text": "Chuyện đạn yếu không xuyên áo bông ở Triều Tiên oan lắm. Trong tầm 150 mét nó vẫn xuyên ngọt đấy nhé.",
+      "sfx": "wood_thud"
     },
     {
       "type": "dialogue",
@@ -2060,7 +2094,8 @@
       "slot": "right",
       "motion": "nod",
       "action": "xoay súng kiểu giang hồ, cười khúc khích",
-      "text": "Hầm hố vậy mà cô nàng chính chủ lại nhút nhát hay đỏ mặt đó nha, đúng là đừng trông mặt bắt hình dong."
+      "text": "Hầm hố vậy mà cô nàng chính chủ lại nhút nhát hay đỏ mặt đó nha, đúng là đừng trông mặt bắt hình dong.",
+      "sfx": "gun_rack"
     },
     {
       "type": "dialogue",
@@ -2087,11 +2122,12 @@
       "type": "narration",
       "chapter": "outro",
       "bg": "armory_main",
+      "tag": "Khoang Khí Tài Tàu Elmo",
       "text": "NTW-20 thản nhiên vác gần ba mươi ký thép lên một vai, còn M1 Garand búng chiếc kẹp đạn rỗng kêu ping trong vắt.",
       "clear_stage": true,
       "bgm_cmd": "switch:your_story",
       "bg_zoom": 1.0,
-      "sfx": "shell_drop"
+      "sfx": "garand_ping"
     },
     {
       "type": "dialogue",
@@ -2101,7 +2137,8 @@
       "slot": "left",
       "motion": "recoil",
       "action": "lưu hồ sơ, hốt hoảng đuổi theo",
-      "text": "Xong bảy khẩu rồi ạ! Chị NTW-20 ơi, từ từ thôi kẻo sập giá sắt của em!"
+      "text": "Xong bảy khẩu rồi ạ! Chị NTW-20 ơi, từ từ thôi kẻo sập giá sắt của em!",
+      "sfx": "footsteps_run"
     },
     {
       "type": "dialogue",
@@ -2112,7 +2149,7 @@
       "motion": "nod",
       "action": "cài khẩu RSh-12 cân đối cạnh MP-443",
       "text": "Hai súng phụ. Vừa tay. Hài lòng.",
-      "sfx": "gun_rack"
+      "sfx": "holster_snap"
     },
     {
       "type": "dialogue",
@@ -2165,7 +2202,7 @@
       "speaker": "mayling",
       "expr": "shock",
       "slot": "right",
-      "motion": "nod",
+      "motion": "jump",
       "action": "nhào tới chắn trước mặt Chỉ huy",
       "text": "Cân chuẩn mà không nếm được thì vẫn chết người đó hai chị ơi!!",
       "sfx": "shock_boom",
