@@ -1004,6 +1004,33 @@
         "surprised": "assets/vn_sprites/springfield/EMO_Springfield_Surprised_01.webp",
         "shock": "assets/vn_sprites/springfield/EMO_Springfield_Surprised_01.webp"
       }
+    },
+    "vector": {
+      "id": "vector",
+      "name": "Vector",
+      "short": "Vector",
+      "faction": "H.I.D.E. 404",
+      "faction_tag": "H.I.D.E. 404 · INCENDIARY",
+      "color": "#4ea8de",
+      "scale": 0.99,
+      "offsetY": 10,
+      "origin": "bottom center",
+      "voice_daily": "assets/voices/vn/vector_daily01.mp3",
+      "sprites": {
+        "idle": "assets/vn_sprites/vector/EMO_Vector_Idle_01.webp",
+        "neutral": "assets/vn_sprites/vector/EMO_Vector_Idle_01.webp",
+        "sad": "assets/vn_sprites/vector/EMO_Vector_Sad_01.webp",
+        "shy": "assets/vn_sprites/vector/EMO_Vector_Shy_01.webp",
+        "angry": "assets/vn_sprites/vector/EMO_Vector_Angry_01.webp",
+        "eager": "assets/vn_sprites/vector/EMO_Vector_Eager_01.webp",
+        "happy": "assets/vn_sprites/vector/EMO_Vector_Happy_01.webp",
+        "upset": "assets/vn_sprites/vector/EMO_Vector_Upset_01.webp",
+        "serious": "assets/vn_sprites/vector/EMO_Vector_Serious_01.webp",
+        "helpless": "assets/vn_sprites/vector/EMO_Vector_Helpless_01.webp",
+        "surprised": "assets/vn_sprites/vector/EMO_Vector_Surprised_01.webp",
+        "shock": "assets/vn_sprites/vector/EMO_Vector_Surprised_01.webp"
+      },
+      "color_secondary": "#e07a32"
     }
   },
   "chapters": [
@@ -1015,52 +1042,52 @@
     {
       "id": "w1",
       "label": "01 · CZ 75B",
-      "step_index": 5
+      "step_index": 7
     },
     {
       "id": "w2",
       "label": "02 · TT",
-      "step_index": 9
+      "step_index": 11
     },
     {
       "id": "w3",
       "label": "03 · PL",
-      "step_index": 12
+      "step_index": 15
     },
     {
       "id": "w4",
       "label": "04 · Heckler & Koch G36K",
-      "step_index": 15
+      "step_index": 19
     },
     {
       "id": "w5",
       "label": "05 · FN M249 SAW / Minimi",
-      "step_index": 20
+      "step_index": 24
     },
     {
       "id": "w6",
       "label": "06 · MBA Gyrojet Mark I Pistol",
-      "step_index": 25
+      "step_index": 30
     },
     {
       "id": "w7",
-      "label": "07 · Henry Homesteader 9mm",
-      "step_index": 29
+      "label": "07 · Homestead Carbine",
+      "step_index": 35
     },
     {
       "id": "w8",
       "label": "08 · China Lake Pump",
-      "step_index": 33
+      "step_index": 40
     },
     {
       "id": "w9",
       "label": "09 · Holorifle",
-      "step_index": 36
+      "step_index": 44
     },
     {
       "id": "outro",
       "label": "Kết màn & Bảng Tổng Hợp 37",
-      "step_index": 40
+      "step_index": 49
     }
   ],
   "steps": [
@@ -1077,14 +1104,17 @@
       "sfx": "crate_latch_open"
     },
     {
-      "type": "dialogue",
+      "type": "narration",
       "chapter": "intro",
-      "speaker": "mayling",
-      "expr": "happy",
-      "slot": "left",
-      "motion": "bounce",
-      "action": "bật máy quét dọc dãy hòm mới, cười tươi rói",
-      "text": "Báo cáo Chỉ huy! Đợt này có chín gương mặt mới tinh — mấy khẩu quen mặt như P90 hay SPAS-12 em đã cất thẳng kho dự trữ rồi ạ!"
+      "bg": "armory_main",
+      "text": "Tách—xoẹt! Tấm bảng điện tử treo trên vách khoang khí tài chiến xa Elmo vừa nhảy xong dấu tích xanh chốt sổ trọn vẹn bốn đợt kiểm kê lớn trước đó của cuốn Bách Khoa Khí Tài, lập tức lật sang một trang danh mục mới tinh.",
+      "sfx": "safety_click"
+    },
+    {
+      "type": "narration",
+      "chapter": "intro",
+      "bg": "armory_main",
+      "text": "Năm kiện hàng gỗ bọc dây đai mới tinh vừa trượt qua cửa thủy lực lên dãy bàn sắt, kéo theo một đội hình thẩm định đông đủ: Jiangyu, Soppo, Nagant, Papasha, bộ đôi Koleda & Alva, nhóm 404 Leva, Klukai & Mechty, Centaureissi, Peritya, Asteria, Springfield, Balthilde, Cheeta, Colphne, Vector và Tiến sĩ Persica."
     },
     {
       "type": "dialogue",
@@ -1093,26 +1123,37 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "lướt danh sách nhân sự, giơ ngón tay đếm",
-      "text": "Chính chủ đứng tại kho là 0 trên 9, nhưng có bốn chị còn vắng là Faye, Tokarev, Andoris và M249 SAW đó ạ!"
+      "action": "đẩy gọng kính, nhanh tay gõ phím khởi động tia quét kiểm kê rồi báo cáo dứt khoát",
+      "text": "Báo cáo Chỉ huy! Mở màn đợt kiểm kê mới hôm nay chúng ta có năm kiện hàng tách thành chín khẩu súng mới toanh ạ!",
+      "sfx": "laser_charge"
     },
     {
       "type": "dialogue",
       "chapter": "intro",
-      "speaker": "jiangyu",
-      "expr": "eager",
-      "slot": "right",
-      "motion": "jump",
-      "action": "nghe tới cái tên đầu tiên liền nhảy phắt tới mép bàn",
-      "text": "Khoan đã Mayling!! Em vừa nghe thấy tên Faye phải không?! Mở hòm đầu tiên ngay đi!!"
+      "speaker": "mayling",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "chỉ vào chiếc thùng khí tài hiện đại siêu to, cười hì hì",
+      "text": "Riêng thùng lớn kia chứa nhiều gương mặt quen như Barrett M82, AS Val, VSS, SV-98, MK18, P90, AUG, MP5, Mk 12 SPR, Desert Eagle và SPAS-12 — em cho robot đẩy hết sang kho dự trữ rồi!"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "intro",
+      "speaker": "mayling",
+      "expr": "smile",
+      "slot": "left",
+      "motion": "nod",
+      "action": "nháy mắt tinh nghịch",
+      "text": "Cho đỡ chật bàn — và cũng để chị Cheeta khỏi lên tăng xông vì thấy thêm cây P90 thứ tư! Hôm nay chỉ bày đúng bốn gương mặt mới hoàn toàn chung với năm món đặc sản còn lại thôi ạ!"
     },
     {
       "type": "narration",
       "chapter": "intro",
       "bg": "armory_workbench",
       "bg_zoom": 1.0,
-      "tag": "CỤM 1 // SÚNG LỤC ĐÔNG ÂU & BỐN GƯƠNG MẶT Q",
-      "title": "CỤM 1: SÚNG LỤC ĐÔNG ÂU & BỐN GƯƠNG MẶT QUÂN GIỚI MỚI",
+      "tag": "CỤM 1 // SÚNG LỤC ĐÔNG ÂU & BỐN GƯƠNG MẶT M",
+      "title": "CỤM 1: SÚNG LỤC ĐÔNG ÂU & BỐN GƯƠNG MẶT MỚI",
       "text": "",
       "clear_stage": true
     },
@@ -1129,12 +1170,12 @@
       "universe": "GFL2",
       "image": "assets/weapons/t37_cz75b.webp",
       "bullets": [
-        "Kiệt tác 9×19mm của anh em nhà Koucký (1975); bản CZ 75B (1993) bổ sung chốt khóa an toàn kim hỏa tự động chống cướp cò khi rơi.",
-        "Khung thép đặc, băng 15–16 viên, DA/SA; nổi danh toàn cầu nhờ thanh trượt nằm lọt bên trong đường ray khung thép (slide-in-frame) hạ trục nòng siêu thấp và chính xác hàng đầu lịch sử.",
-        "Nhân sự gắn liền: GFL1: CZ75 (5★ HG) ➔ GFL2: Faye (Đội Monsoon) · Chưa có mặt trên Elmo."
+        "Kiệt tác súng ngắn 9×19mm Parabellum thiết kế năm 1975 bởi hai anh em kỹ sư Josef và František Koucký tại xưởng Česká zbrojovka (Tiệp Khắc); phiên bản CZ 75B ra mắt năm 1993 bổ sung chốt khóa an toàn kim hỏa tự động (Firing Pin Block) chống cướp cò khi rơi.",
+        "Khung thép đặc, băng đạn hai hàng 15–16 viên, DA/SA; thanh trượt nằm lọt bên trong đường ray khung thép (slide-in-frame) hạ trục nòng cực thấp, giảm mạnh hất nòng và mang lại độ chính xác hàng đầu lịch sử.",
+        "Nhân sự gắn liền: GFL1: CZ75 (5★ HG) ➔ GFL2: Faye (5★ SSR thuộc Đội Monsoon cùng Daiyan, Jiangyu và Zhaohui; nổi danh tuyệt kỹ ném rìu chiến thuật và ghét bị gọi là lùn) · Chưa có mặt trên tàu Elmo."
       ],
-      "full_lore": "Kiệt tác 9×19mm của anh em nhà Koucký (1975); bản CZ 75B (1993) bổ sung chốt khóa an toàn kim hỏa tự động chống cướp cò khi rơi. Khung thép đặc, băng 15–16 viên, DA/SA; nổi danh toàn cầu nhờ thanh trượt nằm lọt bên trong đường ray khung thép (slide-in-frame) hạ trục nòng siêu thấp và chính xác hàng đầu lịch sử.",
-      "tdoll_note": "GFL1: CZ75 (5★ HG) ➔ GFL2: Faye (Đội Monsoon) · Chưa có mặt trên Elmo.",
+      "full_lore": "Kiệt tác súng ngắn 9×19mm Parabellum thiết kế năm 1975 bởi hai anh em kỹ sư Josef và František Koucký tại xưởng Česká zbrojovka (Tiệp Khắc); phiên bản CZ 75B ra mắt năm 1993 bổ sung chốt khóa an toàn kim hỏa tự động (Firing Pin Block) chống cướp cò khi rơi. Khung thép đặc, băng đạn hai hàng 15–16 viên, DA/SA; thanh trượt nằm lọt bên trong đường ray khung thép (slide-in-frame) hạ trục nòng cực thấp, giảm mạnh hất nòng và mang lại độ chính xác hàng đầu lịch sử.",
+      "tdoll_note": "GFL1: CZ75 (5★ HG) ➔ GFL2: Faye (5★ SSR thuộc Đội Monsoon cùng Daiyan, Jiangyu và Zhaohui; nổi danh tuyệt kỹ ném rìu chiến thuật và ghét bị gọi là lùn) · Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/tdolls/doll_faye_full.webp",
       "tdoll_name": "Faye",
@@ -1147,9 +1188,9 @@
       "speaker": "jiangyu",
       "expr": "eager",
       "slot": "right",
-      "motion": "bounce",
-      "action": "mắt sáng rực khi thấy thanh trượt mảnh mai lọt sâu trong khung thép",
-      "text": "Là súng của Faye, đồng đội Đội Monsoon với em, chị hai Daiyan và Zhaohui đây rồi! Thấy khẩu CZ 75B bóng loáng này cứ như điềm báo cả đội sắp đoàn tụ vậy!",
+      "motion": "jump",
+      "action": "thấy dáng thanh trượt mảnh mai lọt sâu trong khung thép liền nhảy phắt tới mép bàn, mắt sáng rực",
+      "text": "Ôi trời ơi Chỉ huy ơi!! Là súng của Faye — đồng đội cùng Đội Monsoon với em, chị hai Daiyan và Zhaohui đây rồi!! Hôm trước mở hòm Type 97 em cứ lo mãi không biết ba người ngoài Vùng Vàng thế nào!",
       "sfx": "gun_rack"
     },
     {
@@ -1159,8 +1200,8 @@
       "expr": "serious",
       "slot": "right",
       "motion": "nod",
-      "action": "hạ giọng nhắc khéo Chỉ huy",
-      "text": "Cơ mà sau này gặp Faye, Chỉ huy tuyệt đối đừng lỡ miệng chê cô ấy lùn nhé — không là cô ấy rút rìu chiến thuật phang thẳng mặt đấy!"
+      "action": "giơ ngón tay nhắc khéo Chỉ huy đầy nghiêm túc",
+      "text": "Thấy khẩu CZ 75B bóng loáng này cứ như điềm báo cả đội sắp đoàn tụ vậy! Cơ mà Chỉ huy nhớ nhé, sau này gặp Faye tuyệt đối đừng lỡ miệng chê cô ấy lùn đấy, không là cô ấy rút rìu chiến thuật phang thẳng mặt không kiêng nể đâu!"
     },
     {
       "type": "dialogue",
@@ -1169,8 +1210,8 @@
       "expr": "excited",
       "slot": "left",
       "motion": "jump",
-      "action": "hai mắt đỏ sáng như đèn pha, nhào sát vào vai Jiangyu",
-      "text": "Hả?! Một cô nàng cầm súng ngắn mà lại có tuyệt kỹ ném rìu chiến thuật á?! Ngầu bá cháy luôn!! Bao giờ Faye lên tàu nhớ cho Soppo bái sư ngay nha!"
+      "action": "nghe thấy ba chữ 'ném rìu chiến thuật', hai mắt đỏ sáng như đèn pha nhào sát vào vai Jiangyu",
+      "text": "Hả?! Một cô nàng cầm súng ngắn mà lại có tuyệt kỹ ném rìu chiến thuật phang thẳng mặt địch á?! Ngầu bá cháy luôn!! Bao giờ Faye lên tàu Elmo chị Jiangyu nhớ giới thiệu cho Soppo bái sư học ném rìu ngay nha — em còn tính gắn thêm lưỡi rìu vào đầu nòng súng nữa kìa!!"
     },
     {
       "type": "weapon_card",
@@ -1180,17 +1221,18 @@
       "weapon_key": "ep37_tt_33_tokarev",
       "index": 2,
       "name": "TT-33 Tokarev",
-      "subtitle": "Elmo Armory · Liên Xô (1933)",
-      "source_mod": "Elmo Armory · Liên Xô (1933)",
+      "subtitle": "Elmo Armory · Liên Xô (1930–1933)",
+      "source_mod": "Elmo Armory · Liên Xô (1930–1933)",
       "universe": "GFL1",
       "image": "assets/weapons/t37_tt33_tokarev.webp",
       "bullets": [
-        "Súng lục tiêu chuẩn Hồng quân Liên Xô do Fedor Tokarev thiết kế (1930–1933), bắn đạn cổ chai 7.62×25mm sơ tốc cao xuyên giáp mềm cực gắt, băng đơn 8 viên.",
-        "Học cơ cấu lùi nòng ngắn của M1911 nhưng tối giản thành cụm búa tháo rời và bỏ hẳn chốt an toàn gạt tay, chỉ chừa nấc búa half-cock.",
-        "Nhân sự gắn liền: GFL1: Tokarev (3★ HG) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo."
+        "Súng lục quân dụng tiêu chuẩn Hồng quân Liên Xô do kỹ sư Fedor Tokarev thiết kế (1930–1933).",
+        "Bắn đạn cổ chai sơ tốc cao 7.62×25mm Tokarev xuyên giáp chống đạn mềm cực gắt, băng đơn 8 viên.",
+        "Học theo hệ lùi nòng ngắn nghiêng nòng của Browning M1911 nhưng tối giản cụm búa thành một khối tháo rời và bỏ luôn chốt an toàn gạt tay, chỉ chừa duy nhất nấc búa half-cock.",
+        "Nhân sự gắn liền: GFL1: Tokarev (3★ HG; quý cô đeo kính thanh lịch, mê đồ ngọt và sưu tập váy đẹp) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên tàu Elmo."
       ],
-      "full_lore": "Súng lục tiêu chuẩn Hồng quân Liên Xô do Fedor Tokarev thiết kế (1930–1933), bắn đạn cổ chai 7.62×25mm sơ tốc cao xuyên giáp mềm cực gắt, băng đơn 8 viên. Học cơ cấu lùi nòng ngắn của M1911 nhưng tối giản thành cụm búa tháo rời và bỏ hẳn chốt an toàn gạt tay, chỉ chừa nấc búa half-cock.",
-      "tdoll_note": "GFL1: Tokarev (3★ HG) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo.",
+      "full_lore": "Súng lục quân dụng tiêu chuẩn Hồng quân Liên Xô do kỹ sư Fedor Tokarev thiết kế (1930–1933). Bắn đạn cổ chai sơ tốc cao 7.62×25mm Tokarev xuyên giáp chống đạn mềm cực gắt, băng đơn 8 viên. Học theo hệ lùi nòng ngắn nghiêng nòng của Browning M1911 nhưng tối giản cụm búa thành một khối tháo rời và bỏ luôn chốt an toàn gạt tay, chỉ chừa duy nhất nấc búa half-cock.",
+      "tdoll_note": "GFL1: Tokarev (3★ HG; quý cô đeo kính thanh lịch, mê đồ ngọt và sưu tập váy đẹp) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/vn_tdolls/gfl1_tokarev.webp",
       "tdoll_name": "Tokarev",
@@ -1203,8 +1245,30 @@
       "expr": "angry",
       "slot": "left",
       "motion": "nod",
-      "action": "chống nạnh xù lông, vẻ mặt bà cụ non cay cú rõ rệt",
-      "text": "Hừm!! Lại lôi đúng kẻ năm 1933 chạy ra cướp ghế súng ngắn tiêu chuẩn Hồng quân của tiền bối ta! Đã thế còn bỏ sạch chốt an toàn gạt tay, liều lĩnh hết chỗ nói!",
+      "action": "thấy khẩu súng lục thép đen mỏng dẹt liền xù lông chống nạnh, vẻ mặt bà cụ non POL-03 cay cú khó giấu",
+      "text": "Hừm!! Nhắc tới ai không nhắc, lại lôi đúng cái kẻ năm 1933 đã chạy ra cướp thẳng ghế súng ngắn tiêu chuẩn Hồng quân của tiền bối Nagant M1895 ta lên bàn thế này!!",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "nagant",
+          "expr": "angry"
+        },
+        {
+          "slot": "right",
+          "speaker": "papasha",
+          "expr": "neutral"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w2",
+      "speaker": "nagant",
+      "expr": "angry",
+      "slot": "left",
+      "motion": "nod",
+      "action": "hừ mũi chỉ vào cụm búa đập",
+      "text": "Đã thế lại còn bỏ cả chốt an toàn gạt tay, để mỗi cái nấc half-cock — quý cô Tokarev ăn mặc váy đẹp đeo kính trông thanh lịch thích ăn bánh ngọt thế thôi chứ cái khẩu súng của cô ta đúng là liều lĩnh hết chỗ nói!",
       "stage": [
         {
           "slot": "left",
@@ -1225,8 +1289,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "ôm lấy hộp đạn cổ chai cười tít mắt, chẳng buồn bận tâm",
-      "text": "Thôi nào tiền bối, chuyện từ năm 1933 rồi mà! Em mừng rơn luôn ấy — TT-33 ăn chung đạn 7.62×25mm với PPSh-41 của em, ra trận san sẻ băng đạn siêu tiện!",
+      "action": "chẳng buồn để tâm nỗi hờn dỗi lịch sử của tiền bối, chạy tới ôm lấy hộp đạn cổ chai cười tít mắt",
+      "text": "Thôi nào tiền bối Nagant ơi, chuyện từ năm 1933 rồi mà! Em là em mừng rơn luôn ấy Chỉ huy — TT-33 Tokarev dùng chung chuẩn 7.62×25mm Tokarev với khẩu PPSh-41 của em luôn!! Mayling đỡ đau đầu chia ngăn kho đạn, ra trận em với chị Tokarev san sẻ băng đạn siêu tiện!",
       "stage": [
         {
           "slot": "left",
@@ -1253,12 +1317,12 @@
       "universe": "Súng lục",
       "image": "assets/weapons/t37_pl15_lebedev.webp",
       "bullets": [
-        "Bản hoàn thiện sản xuất hàng loạt từ nguyên mẫu PL-14 (đã kiểm kê đợt trước) của kỹ sư Dmitry Lebedev, cỡ 9×19mm (chịu được đạn xuyên giáp 7N21), băng 16 viên, thuận hai tay 100%.",
-        "Trục nòng hạ siêu thấp chuẩn thi đấu IPSC, khóa trượt mỏng 21 mm kèm chốt báo đạn ở đuôi trượt để sờ nhận biết trong bóng tối.",
-        "Nhân sự gắn liền: Không có chính chủ riêng (hậu duệ trực tiếp của PL-14 và thế hệ kế nhiệm Makarov PM)."
+        "Phiên bản hoàn thiện sản xuất hàng loạt phát triển trực tiếp từ nguyên mẫu PL-14 (đã kiểm kê đợt trước) của kỹ sư Dmitry Lebedev (Kalashnikov Concern).",
+        "Cỡ đạn 9×19mm (chịu được đạn xuyên giáp siêu áp suất 7N21), băng hai hàng 16 viên, thuận hai tay hoàn toàn, trục nòng hạ siêu thấp chuẩn IPSC triệt tiêu hất nòng; mở rộng thành bản PL-15K và MPL từng bước thay thế Makarov PM.",
+        "Nhân sự gắn liền: Không có chính chủ riêng (bản hoàn thiện của PL-14 và thế hệ kế nhiệm Makarov PM)."
       ],
-      "full_lore": "Bản hoàn thiện sản xuất hàng loạt từ nguyên mẫu PL-14 (đã kiểm kê đợt trước) của kỹ sư Dmitry Lebedev, cỡ 9×19mm (chịu được đạn xuyên giáp 7N21), băng 16 viên, thuận hai tay 100%. Trục nòng hạ siêu thấp chuẩn thi đấu IPSC, khóa trượt mỏng 21 mm kèm chốt báo đạn ở đuôi trượt để sờ nhận biết trong bóng tối.",
-      "tdoll_note": "Không có chính chủ riêng (hậu duệ trực tiếp của PL-14 và thế hệ kế nhiệm Makarov PM).",
+      "full_lore": "Phiên bản hoàn thiện sản xuất hàng loạt phát triển trực tiếp từ nguyên mẫu PL-14 (đã kiểm kê đợt trước) của kỹ sư Dmitry Lebedev (Kalashnikov Concern). Cỡ đạn 9×19mm (chịu được đạn xuyên giáp siêu áp suất 7N21), băng hai hàng 16 viên, thuận hai tay hoàn toàn, trục nòng hạ siêu thấp chuẩn IPSC triệt tiêu hất nòng; mở rộng thành bản PL-15K và MPL từng bước thay thế Makarov PM.",
+      "tdoll_note": "Không có chính chủ riêng (bản hoàn thiện của PL-14 và thế hệ kế nhiệm Makarov PM).",
       "clear_stage": true
     },
     {
@@ -1266,11 +1330,45 @@
       "chapter": "w3",
       "speaker": "koleda",
       "expr": "smug",
-      "slot": "right",
-      "motion": "bounce",
-      "action": "kéo khóa trượt mỏng nhẹ, cười hài lòng",
-      "text": "Bản sản xuất hoàn thiện rồi đây — mượt và gọn hơn hẳn bản nguyên mẫu PL-14 đợt trước. Chốt báo đạn ở đuôi trượt sờ trong bóng tối là biết ngay!",
+      "slot": "left",
+      "motion": "nod",
+      "action": "lấy khẩu PL-14 trên giá đặt cạnh khẩu PL-15 mới tinh, nhắm híp mắt mỉm cười thẩm định",
+      "text": "Fufu~ Nhìn hai anh em nhà Lebedev nằm cạnh nhau mới thấy rõ độ trưởng thành của bản thương mại PL-15 đấy nhé.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "koleda",
+          "expr": "smug"
+        },
+        {
+          "slot": "right",
+          "speaker": "alva",
+          "expr": "neutral"
+        }
+      ],
       "sfx": "gun_rack"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w3",
+      "speaker": "koleda",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "nod",
+      "action": "miết nhẹ đường vát khóa trượt",
+      "text": "So với nguyên mẫu PL-14 hôm trước còn hơi góc cạnh thử nghiệm, bản sản xuất hàng loạt này đã bo gọn đường vát trượt, cải tiến độ bám tay cầm và tinh chỉnh lại cụm cò mượt hơn hẳn — đúng là ứng cử viên hoàn hảo thay thế trọn vẹn kỷ nguyên Makarov cũ kỹ.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "koleda",
+          "expr": "happy"
+        },
+        {
+          "slot": "right",
+          "speaker": "alva",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
@@ -1279,8 +1377,20 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "kiểm tra cần gạt hai bên, giọng điềm tĩnh",
-      "text": "Độ rơ cơ khí giảm rõ rệt, vẫn chịu được đạn xuyên giáp 7N21. Rất phù hợp để nâng cấp dần thành súng phụ tiêu chuẩn cho toàn đội.",
+      "action": "kiểm tra độ rơ khóa trượt và lực bóp cò đôi trên bản PL-15, gật đầu điềm tĩnh",
+      "text": "Trọng tâm ổn định, trục nòng thấp giúp kiểm soát nhịp bắn liên tiếp rất chính xác, lại dùng chung băng 16 viên và chịu được đạn 7N21 cao áp. Đạt chuẩn tác chiến cho các đơn vị đặc nhiệm tuyến đầu.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "alva",
+          "expr": "neutral"
+        },
+        {
+          "slot": "right",
+          "speaker": "koleda",
+          "expr": "neutral"
+        }
+      ],
       "sfx": "safety_click"
     },
     {
@@ -1296,11 +1406,11 @@
       "universe": "GFL2",
       "image": "assets/weapons/t37_hk_g36k.webp",
       "bullets": [
-        "Phiên bản Carbine rút gọn (Kurz) của dòng G36 dành cho đặc nhiệm Đức KSK: rút nòng từ 480 mm xuống 318 mm, ốp lót tay 4 khe thông gió kèm loa che lửa 4 chấu đặc trưng triệt chớp sáng, vẫn giữ nguyên pít-tông ngắn, khóa nòng xoay và thân polymer sợi thủy tinh.",
-        "Nhân sự gắn liền: GFL2: Andoris (Đội B — H.I.D.E. 404) · Chưa có mặt trên Elmo."
+        "Phiên bản Carbine rút gọn (Kurz — Ngắn) của đại gia đình G36 dành cho lực lượng đặc nhiệm Đức (KSK) và đội đột kích cơ giới: rút nòng từ 480 mm xuống 318 mm, cắt gọn ốp lót tay trước từ 6 khe xuống 4 khe thông gió kèm loa che lửa 4 chấu hở đầu đặc trưng triệt chớp sáng, vẫn bảo toàn trọn vẹn pít-tông ngắn, khóa nòng xoay và thân vỏ polymer sợi thủy tinh.",
+        "Nhân sự gắn liền: GFL2: Andoris (5★ SSR Bulwark hệ Điện, tiểu đội B H.I.D.E. 404 cùng Mechty / Vector / Belka; dịu dàng nhưng hay có độ trễ xử lý vài giây, chuyên dựng trụ súng chắn đạn) · Chưa có mặt trên tàu Elmo."
       ],
-      "full_lore": "Phiên bản Carbine rút gọn (Kurz) của dòng G36 dành cho đặc nhiệm Đức KSK: rút nòng từ 480 mm xuống 318 mm, ốp lót tay 4 khe thông gió kèm loa che lửa 4 chấu đặc trưng triệt chớp sáng, vẫn giữ nguyên pít-tông ngắn, khóa nòng xoay và thân polymer sợi thủy tinh.",
-      "tdoll_note": "GFL2: Andoris (Đội B — H.I.D.E. 404) · Chưa có mặt trên Elmo.",
+      "full_lore": "Phiên bản Carbine rút gọn (Kurz — Ngắn) của đại gia đình G36 dành cho lực lượng đặc nhiệm Đức (KSK) và đội đột kích cơ giới: rút nòng từ 480 mm xuống 318 mm, cắt gọn ốp lót tay trước từ 6 khe xuống 4 khe thông gió kèm loa che lửa 4 chấu hở đầu đặc trưng triệt chớp sáng, vẫn bảo toàn trọn vẹn pít-tông ngắn, khóa nòng xoay và thân vỏ polymer sợi thủy tinh.",
+      "tdoll_note": "GFL2: Andoris (5★ SSR Bulwark hệ Điện, tiểu đội B H.I.D.E. 404 cùng Mechty / Vector / Belka; dịu dàng nhưng hay có độ trễ xử lý vài giây, chuyên dựng trụ súng chắn đạn) · Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/tdolls/gfl2_andoris_full.webp",
       "tdoll_name": "Andoris",
@@ -1313,8 +1423,8 @@
       "expr": "sad",
       "slot": "left",
       "motion": "nod",
-      "action": "nhấc khẩu G36K lên, ánh mắt thoáng dịu lại hiếm thấy",
-      "text": "Là G36K của Andoris. Chưa thấy mặt cô ấy với Belka đâu mà súng của cả hai đã rơi vào kho Elmo rồi… Thiếu dàn trụ súng chắn đạn của cô ấy, tuyến đầu 404 vất vả hơn hẳn.",
+      "action": "thấy chiếc loa che lửa 4 chấu và ốp tay 4 khe liền bước lên cầm thử, ánh mắt thoáng mềm lại hiếm thấy",
+      "text": "Là G36K của Andoris. Chưa thấy mặt cô ấy với con nhóc Belka đâu mà súng của cả hai đứa đều đã lần lượt rơi vào kho tàu Elmo rồi… Cũng phải công nhận, không có cái khiên sống với dàn trụ súng chắn đạn của Andoris ở tuyến đầu, đội hình phòng thủ của 404 cũng vất vả hơn hẳn.",
       "stage": [
         {
           "slot": "left",
@@ -1336,8 +1446,8 @@
       "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "gõ nhẹ lên báng gập, cười nửa miệng",
-      "text": "Fufu~ Chẳng biết ngoài kia Andoris có đang đứng giữa đường… lag não mất vài giây vì bộ xử lý trễ nhịp rồi quên đường tìm về chỗ chúng ta không nữa~",
+      "action": "cười nửa miệng gõ nhẹ vào báng gập của khẩu G36K",
+      "text": "Fufu~ Chẳng biết ngoài kia Andoris có đang đứng giữa đường… đứng hình lag não mất vài giây vì bộ xử lý trễ nhịp rồi quên mất đường tới chỗ chúng ta không nữa~",
       "stage": [
         {
           "slot": "left",
@@ -1358,8 +1468,8 @@
       "expr": "sleep",
       "slot": "right",
       "motion": "nod",
-      "action": "ngáp dài lờ đờ từ sau thùng gỗ",
-      "text": "Ngáp… chị Andoris dịu dàng lắm, hay dựng trụ súng che nắng cho em ngủ ké… Chỉ huy tìm chị ấy về mau đi kẻo chị 416 bắt em gác đêm…"
+      "action": "ngáp dài một hơi, lờ đờ nói vọng từ chiếc thùng gỗ sau lưng",
+      "text": "Ngáp… chị Andoris dịu dàng lắm, lúc nào cũng dựng trụ súng che nắng chắn đạn cho em ngủ ké phía sau… Chỉ huy mau tìm chị ấy về đi kẻo chị 416 lại bắt em trực gác đêm…"
     },
     {
       "type": "dialogue",
@@ -1368,8 +1478,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "khẽ cúi đầu chào nhóm 404 rồi nâng khẩu G36K đối chiếu",
-      "text": "Nòng 318 mm xoay trở trong xe bọc thép linh hoạt hơn bản 480 mm của tôi rất nhiều. Nếu tiểu thư Andoris ở đây, chắc chắn cô ấy sẽ rất vui ạ."
+      "action": "khẽ cúi đầu chào nhóm 404 rồi nâng khẩu G36K đối chiếu nhẹ nhàng với khẩu G36 tiêu chuẩn của mình",
+      "text": "Rút ngắn nòng xuống 318 mm giúp xoay trở trong xe bọc thép và hành lang đô thị linh hoạt hơn bản nòng 480 mm của tôi rất nhiều, loa che lửa 4 chấu cũng xử lý chớp sáng rất tốt. Nếu tiểu thư Andoris có mặt ở đây, chắc chắn cô ấy sẽ rất vui khi thấy khẩu súng được bảo dưỡng cẩn thận thế này ạ."
     },
     {
       "type": "weapon_card",
@@ -1384,12 +1494,12 @@
       "universe": "GFL1",
       "image": "assets/weapons/t37_fn_m249_saw.webp",
       "bullets": [
-        "Trung liên nhẹ cấp tiểu đội cỡ 5.56×45mm NATO (1974 / biên chế Mỹ 1984), trích khí hành trình dài, khóa nòng mở (~750–850 phát/phút), thay nóng nòng nhanh.",
-        "Nổi tiếng với hệ tiếp đạn kép Dual-Feed: vừa kéo dây 100–200 viên vừa có khe cắm băng STANAG 30 viên bên hông trái — nhưng thực chiến rất hay kẹt vì tốc độ khóa nòng nhanh vượt lò xo băng rời.",
-        "Nhân sự gắn liền: GFL1: M249 SAW (3★ MG) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo."
+        "Trung liên nhẹ cấp tiểu đội cỡ 5.56×45mm NATO (phát triển năm 1974 với tên Minimi, Mỹ biên chế năm 1984 mã M249 SAW), trích khí hành trình dài, khóa nòng xoay bắn từ khóa nòng mở (~750–850 phát/phút), thay nóng nòng nhanh.",
+        "Nổi tiếng với hệ tiếp đạn kép (Dual-Feed): kéo dây 100/200 viên kèm khe cắm băng STANAG 30 viên bên hông trái — nhưng thực chiến cắm băng rời rất hay kẹt vì khóa nòng giật nhanh vượt tốc độ lò xo băng súng trường.",
+        "Nhân sự gắn liền: GFL1: M249 SAW (3★ MG; hiền lành, hậu đậu dễ thương và đam mê vẽ manga) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên tàu Elmo."
       ],
-      "full_lore": "Trung liên nhẹ cấp tiểu đội cỡ 5.56×45mm NATO (1974 / biên chế Mỹ 1984), trích khí hành trình dài, khóa nòng mở (~750–850 phát/phút), thay nóng nòng nhanh. Nổi tiếng với hệ tiếp đạn kép Dual-Feed: vừa kéo dây 100–200 viên vừa có khe cắm băng STANAG 30 viên bên hông trái — nhưng thực chiến rất hay kẹt vì tốc độ khóa nòng nhanh vượt lò xo băng rời.",
-      "tdoll_note": "GFL1: M249 SAW (3★ MG) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo.",
+      "full_lore": "Trung liên nhẹ cấp tiểu đội cỡ 5.56×45mm NATO (phát triển năm 1974 với tên Minimi, Mỹ biên chế năm 1984 mã M249 SAW), trích khí hành trình dài, khóa nòng xoay bắn từ khóa nòng mở (~750–850 phát/phút), thay nóng nòng nhanh. Nổi tiếng với hệ tiếp đạn kép (Dual-Feed): kéo dây 100/200 viên kèm khe cắm băng STANAG 30 viên bên hông trái — nhưng thực chiến cắm băng rời rất hay kẹt vì khóa nòng giật nhanh vượt tốc độ lò xo băng súng trường.",
+      "tdoll_note": "GFL1: M249 SAW (3★ MG; hiền lành, hậu đậu dễ thương và đam mê vẽ manga) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/vn_tdolls/gfl1_m249_saw.webp",
       "tdoll_name": "M249 SAW",
@@ -1399,12 +1509,22 @@
       "type": "dialogue",
       "chapter": "w5",
       "speaker": "peritya",
+      "expr": "smile",
+      "slot": "right",
+      "motion": "nod",
+      "action": "ngồi vắt vẻo trên nắp hòm đạn liếc xuống hộp đạn 200 viên, tai mèo khẽ giật với vẻ so kè",
+      "text": "Ồ~ Súng máy nhẹ phương Tây dùng đạn 5.56mm có thể kéo dây 200 viên lẫn cắm băng lẻ luôn à… Nhẹ hơn khẩu PKM với dòng PKP 7.62×54mmR của em thật đấy, nhưng xét về uy lực đục xuyên tường bê-tông thì hàng Nga vẫn là chân ái nhé~",
+      "bgm_cmd": "switch:refitting"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w5",
+      "speaker": "peritya",
       "expr": "happy",
       "slot": "right",
       "motion": "nod",
-      "action": "ngồi vắt vẻo trên nắp hòm đạn, tai mèo khẽ giật",
-      "text": "Súng máy nhẹ phương Tây 5.56mm, gọn hơn dòng PKP 7.62×54mmR của em thật. Hồi ở Griffin bé M249 SAW hiền lành mê vẽ truyện tranh lắm, mong em ấy đừng làm rơi hộp đạn nữa.",
-      "bgm_cmd": "switch:refitting"
+      "action": "vẫy đuôi cười dịu lại",
+      "text": "Cơ mà hồi ở Griffin bé M249 SAW hiền lành hay ngồi vẽ truyện tranh dễ thương lắm, mong em ấy đừng có lỡ tay làm rơi hộp đạn nữa."
     },
     {
       "type": "dialogue",
@@ -1413,8 +1533,8 @@
       "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "chỉ thẳng vào khe cắm băng STANAG bên sườn trái",
-      "text": "Đừng tin quảng cáo tiếp đạn kép trên giấy. Khóa nòng giật quá nhanh, cắm băng 30 viên là kẹt vỏ và toét môi băng — cứ dùng dây 200 viên cho lành.",
+      "action": "lạnh lùng chỉ ngón tay vào khe cắm băng STANAG bên sườn trái khẩu súng, giọng cảnh báo đầy kinh nghiệm",
+      "text": "Đừng tin vào lời quảng cáo 'tiếp đạn kép' đó trên giấy tờ, Chỉ huy. Tốc độ khóa nòng M249 giật nhanh hơn lò xo băng M4/M16 nhiều — mỗi lần nó mượn băng STANAG 30 viên của lính bộ binh cắm vào bắn là xác định kẹt vỏ liên hồi và làm toét sạch môi băng đạn! Cứ dùng dây băng 100–200 viên tiêu chuẩn cho lành.",
       "sfx": "mag_insert"
     },
     {
@@ -1424,8 +1544,8 @@
       "expr": "tentative",
       "slot": "right",
       "motion": "nod",
-      "action": "toát mồ hôi ghi vội cảnh báo đỏ vào sổ",
-      "text": "Á… em vừa tưởng tận dụng được đống băng STANAG dư trong kho! Thôi xong, tuần này lại phải ngồi bấm thêm dây băng 5.56mm rồi…",
+      "action": "toát mồ hôi hột ghi vội dòng cảnh báo đỏ vào sổ kho",
+      "text": "Á… em vừa tưởng tận dụng được đống băng STANAG dư trong kho đỡ phải ngồi bấm mắt xích dây đạn chứ! Thôi xong, tuần này lại phải ngồi bấm thêm dây băng 5.56mm rồi…",
       "sfx": "sweat_drop"
     },
     {
@@ -1433,8 +1553,8 @@
       "chapter": "w5",
       "bg": "armory_workbench",
       "bg_zoom": 1.0,
-      "tag": "CỤM 2 // DỊ NHÂN TÊN LỬA MINI & PHONG CÁCH ",
-      "title": "CỤM 2: DỊ NHÂN TÊN LỬA MINI & PHONG CÁCH CỔ ĐIỂN LAI HIỆN ĐẠI",
+      "tag": "CỤM 2 // DỊ NHÂN CÔNG NGHỆ & PHONG CÁCH CỔ ",
+      "title": "CỤM 2: DỊ NHÂN CÔNG NGHỆ & PHONG CÁCH CỔ ĐIỂN LAI HIỆN ĐẠI",
       "text": "",
       "clear_stage": true
     },
@@ -1451,11 +1571,11 @@
       "universe": "Súng lục",
       "image": "custom_images/weapon_288_gyrojet_pistol.jpg",
       "bullets": [
-        "Súng lục kỳ dị bậc nhất thập niên 1960: bắn đạn tên lửa mini tự hành cỡ 13mm (băng cố định 6 viên), 4 lỗ xả nghiêng giúp tự xoay ổn định, gần như không giật và chỉ kêu 'whoosh!' êm ru.",
-        "Nghịch lý chí mạng: ở 1–2m tên lửa chưa kịp tăng tốc nên yếu tới mức lấy ngón tay bịt miệng nòng cũng chặn được; nhưng ra 30m đạt lực mạnh thì bay tản mát trượt sạch, lại dễ tịt ngòi khi gặp ẩm.",
+        "Súng ngắn 'điên rồ' bậc nhất thập niên 1960 của MBAssociates (California): phóng tên lửa mini 13mm (băng cố định 6 viên nạp từ trên), 4 lỗ xả nghiêng giúp tự xoay ổn định, siêu nhẹ, gần như không giật và kêu 'WHOOSH!' như pháo hoa.",
+        "Nghịch lý chí mạng: tên lửa cần 15–20m mới đạt tốc độ tối đa nên cự ly 1–2m yếu tới mức dùng ngón tay chặn miệng nòng cũng giữ lại được; còn ra xa đạt lực mạnh thì bay tản mát loạn xạ, đạn đắt cắt cổ và cực dễ tịt ngòi khi gặp ẩm.",
         "Nhân sự gắn liền: Không có chính chủ."
       ],
-      "full_lore": "Súng lục kỳ dị bậc nhất thập niên 1960: bắn đạn tên lửa mini tự hành cỡ 13mm (băng cố định 6 viên), 4 lỗ xả nghiêng giúp tự xoay ổn định, gần như không giật và chỉ kêu 'whoosh!' êm ru. Nghịch lý chí mạng: ở 1–2m tên lửa chưa kịp tăng tốc nên yếu tới mức lấy ngón tay bịt miệng nòng cũng chặn được; nhưng ra 30m đạt lực mạnh thì bay tản mát trượt sạch, lại dễ tịt ngòi khi gặp ẩm.",
+      "full_lore": "Súng ngắn 'điên rồ' bậc nhất thập niên 1960 của MBAssociates (California): phóng tên lửa mini 13mm (băng cố định 6 viên nạp từ trên), 4 lỗ xả nghiêng giúp tự xoay ổn định, siêu nhẹ, gần như không giật và kêu 'WHOOSH!' như pháo hoa. Nghịch lý chí mạng: tên lửa cần 15–20m mới đạt tốc độ tối đa nên cự ly 1–2m yếu tới mức dùng ngón tay chặn miệng nòng cũng giữ lại được; còn ra xa đạt lực mạnh thì bay tản mát loạn xạ, đạn đắt cắt cổ và cực dễ tịt ngòi khi gặp ẩm.",
       "tdoll_note": "Không có chính chủ.",
       "clear_stage": true,
       "bgm_cmd": "switch:kalina_shop",
@@ -1468,11 +1588,22 @@
       "expr": "shock",
       "slot": "left",
       "motion": "shake",
-      "action": "đọc tờ thông số thử nghiệm mà đứng chết trân ôm đầu",
-      "text": "Khoan đã!! Đứng gần một mét bịt ngón tay là tắc, đứng xa ba mươi mét lại bay trượt sạch?! Kỹ sư thập niên 60 làm khẩu này để làm gì vậy trời?!",
+      "action": "đọc tờ thông số thử nghiệm của MBAssociates mà đứng chết trân trên ghế, hai tay ôm đầu cạn lời",
+      "text": "Khoan đã… để thiên tài Cheeta tổng kết lại xem có bị hoa mắt không nhé: đứng sát một mét thì bắn không chết nổi ai, lấy ngón tay bịt miệng nòng cũng chặn được — còn đứng xa ba mươi mét cho tên lửa tăng tốc đủ mạnh thì lại tản mát bắn không trúng nổi ai?!",
       "sfx": "awkward_cricket",
       "fx": "deadpan",
       "bgm_cmd": "cut"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w6",
+      "speaker": "cheeta",
+      "expr": "angry",
+      "slot": "left",
+      "motion": "jump",
+      "action": "vò đầu bức tóc gào lên",
+      "text": "Thế rốt cuộc mấy ông kỹ sư thập niên 60 làm khẩu súng này ra để làm cái quái gì vậy trời?!",
+      "bgm_cmd": "resume"
     },
     {
       "type": "dialogue",
@@ -1481,9 +1612,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "gõ cờ-lê lên khung hợp kim nhẹ tênh, cười ha hả",
-      "text": "Ý tưởng tên lửa tự xoay thì ngầu đấy, nhưng gặp trời mưa ẩm Commonwealth là tịt ngòi sạch bách — khác gì cầm ống pháo thăng thiên đi đánh Super Mutant!",
-      "bgm_cmd": "resume"
+      "action": "gõ cờ-lê lên khung hợp kim nhẹ tênh, cười ha hả bó tay",
+      "text": "Ý tưởng tên lửa tự xoay qua bốn lỗ phụt xiên thì đúng là viễn tưởng thật đấy, nhưng gặp trời mưa ẩm Commonwealth là tịt ngòi sạch bách — chẳng khác gì mang ống pháo thăng thiên đi đánh Super Mutant!"
     },
     {
       "type": "dialogue",
@@ -1491,28 +1621,28 @@
       "speaker": "colphne",
       "expr": "smug",
       "slot": "left",
-      "motion": "nod",
-      "action": "nhe răng cười khúc khích chọc vào sườn Chỉ huy",
-      "text": "Hì hì~ Không giật, kêu whoosh như pháo hoa, đứng gần không chết đứng xa bắn trượt — đích thị vũ khí thiết kế riêng cho ông chú mang ra boong bắn pháo hoa cuối tuần rồi~ Zako~"
+      "motion": "bounce",
+      "action": "nhe răng cười khúc khích chọc thẳng vào sườn Chỉ huy",
+      "text": "Hì hì~ Không giật, kêu whoosh! như pháo hoa, đứng gần không chết mà đứng xa bắn trượt tùm lum — khẩu Gyrojet này đích thị là vũ khí thiết kế riêng cho ông chú Chỉ huy mang ra boong tàu bắn pháo hoa giải trí cuối tuần rồi còn gì nữa~ Zako~"
     },
     {
       "type": "weapon_card",
       "chapter": "w7",
       "bg": "armory_workbench",
       "bg_zoom": 1.04,
-      "weapon_key": "ep37_henry_homesteader_9mm",
+      "weapon_key": "ep37_homestead_carbine_henry_homestea",
       "index": 7,
-      "name": "Henry Homesteader 9mm",
+      "name": "Homestead Carbine — Henry Homesteader 9mm",
       "subtitle": "Elmo Armory · Mỹ (Henry Repeating Arms, 2023)",
       "source_mod": "Elmo Armory · Mỹ (Henry Repeating Arms, 2023)",
       "universe": "Bắn tỉa & Bán tự động",
       "image": "custom_images/weapon_289_henry_homesteader.jpg",
       "bullets": [
-        "Carbine bán tự động ra mắt năm 2023 của hãng Henry danh tiếng: khoác báng và ốp gỗ óc chó Mỹ cổ điển ấm áp, ruột phản lực trực tiếp có khối đối trọng giảm giật, cỡ 9×19mm, nòng ren sẵn và thuận hai tay.",
-        "Điểm ăn tiền thực dụng là bộ chuyển đổi hốc băng (Magwell Adapters) ăn thẳng băng đạn Glock, SIG P320 và S&W M&P.",
+        "Carbine bán tự động ra mắt năm 2023 của hãng Henry Repeating Arms (Mỹ): khoác báng và ốp lót tay gỗ óc chó Mỹ cổ điển ấm áp, bên trong vận hành phản lực trực tiếp có khối đối trọng giảm giật, bắn đạn 9×19mm Parabellum, nòng 16,37 inch tiện ren gắn giảm thanh và đảo chiều thuận hai tay.",
+        "Điểm ăn tiền là bộ chuyển đổi hốc băng (Magwell Adapters) tháo lắp cực dễ, ăn thẳng băng đạn gốc Henry lẫn Glock, SIG P320 và S&W M&P.",
         "Nhân sự gắn liền: Không có chính chủ."
       ],
-      "full_lore": "Carbine bán tự động ra mắt năm 2023 của hãng Henry danh tiếng: khoác báng và ốp gỗ óc chó Mỹ cổ điển ấm áp, ruột phản lực trực tiếp có khối đối trọng giảm giật, cỡ 9×19mm, nòng ren sẵn và thuận hai tay. Điểm ăn tiền thực dụng là bộ chuyển đổi hốc băng (Magwell Adapters) ăn thẳng băng đạn Glock, SIG P320 và S&W M&P.",
+      "full_lore": "Carbine bán tự động ra mắt năm 2023 của hãng Henry Repeating Arms (Mỹ): khoác báng và ốp lót tay gỗ óc chó Mỹ cổ điển ấm áp, bên trong vận hành phản lực trực tiếp có khối đối trọng giảm giật, bắn đạn 9×19mm Parabellum, nòng 16,37 inch tiện ren gắn giảm thanh và đảo chiều thuận hai tay. Điểm ăn tiền là bộ chuyển đổi hốc băng (Magwell Adapters) tháo lắp cực dễ, ăn thẳng băng đạn gốc Henry lẫn Glock, SIG P320 và S&W M&P.",
       "tdoll_note": "Không có chính chủ.",
       "clear_stage": true
     },
@@ -1523,8 +1653,18 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "vuốt lớp vân gỗ óc chó bóng ấm, mỉm cười ưng ý",
-      "text": "Ara ara~ Đẹp và thanh lịch quá, Chỉ huy ạ! Vẻ ngoài ấm cúng mà ruột là đạn 9mm dễ kiểm soát — đặt sau quầy trà hay cấp cho Sanctuary Hills đều tuyệt."
+      "action": "vuốt ve lớp vân gỗ óc chó bóng ấm áp trên báng súng với nụ cười hiền hậu cực kỳ ưng ý",
+      "text": "Ara ara~ Đẹp và thanh lịch quá đi mất, Chỉ huy ạ! Vẻ ngoài giữ trọn nét cổ điển ấm cúng như những khẩu súng săn truyền thống, nhưng ruột lại là đạn 9mm hiện đại dễ kiểm soát."
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w7",
+      "speaker": "springfield",
+      "expr": "happy",
+      "slot": "right",
+      "motion": "nod",
+      "action": "mỉm cười dịu dàng",
+      "text": "Đặt một khẩu sau quầy Quán trà để phòng thân hoặc cấp phát cho bà con dân quân ở Sanctuary Hills và Trang trại Abernathy tự vệ đầu tuyến thì vừa thân thiện lại vừa đáng tin cậy tuyệt đối."
     },
     {
       "type": "dialogue",
@@ -1533,8 +1673,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "mắt sáng rực ôm ba bộ hốc chuyển đổi băng",
-      "text": "Em đồng ý hai tay hai chân luôn chị ơi!! Xài chung thẳng kho băng Glock với M&P9 chất đống trên tàu — cuối cùng cũng có khẩu thương dân hậu cần rồi!!",
+      "action": "mắt sáng rực khi thấy ba bộ adapter hốc băng đạn đi kèm trong hộp",
+      "text": "Em đồng ý cả hai tay hai chân luôn chị Springfield ơi!! Bắn đạn 9×19mm siêu phổ thông lại còn lắp bộ chuyển đổi xài chung thẳng kho băng đạn Glock và M&P9 đang chất đống sẵn trên tàu Elmo — cuối cùng cũng có một khẩu súng mới thương người làm hậu cần như em rồi!!",
       "sfx": "mag_insert"
     },
     {
@@ -1543,7 +1683,7 @@
       "bg": "armory_ordnance",
       "bg_zoom": 1.0,
       "tag": "CỤM 3 // CẶP ĐÔI HỎA LỰC MOJAVE",
-      "title": "CỤM 3: CẶP ĐÔI HỎA LỰC MOJAVE — BƠM LỰU 40MM & QUANG ẢNH CỨNG",
+      "title": "CỤM 3: CẶP ĐÔI HỎA LỰC MOJAVE — PHÓNG LỰU BƠM & QUANG ẢNH CỨNG",
       "text": "",
       "clear_stage": true
     },
@@ -1560,11 +1700,11 @@
       "universe": "Fallout: New Vegas",
       "image": "custom_images/weapon_290_china_lake.jpg",
       "bullets": [
-        "Khẩu phóng lựu lên đạn kiểu bơm (Pump-action) cỡ 40×46mm huyền thoại chế tạo năm 1968 cho Navy SEALs: chứa 3 viên trong ống cộng 1 viên trong buồng đạn (tổng 4 phát), thân hợp kim nhôm siêu nhẹ.",
-        "Ngoài đời chỉ sản xuất cực hiếm khoảng 20–50 khẩu nhưng trở thành biểu tượng nổ banh nóc khắp sa mạc Mojave.",
+        "Huyền thoại phóng lựu lên đạn kiểu bơm (Pump-action) cỡ 40×46mm do Trung tâm Vũ khí Hải quân Mỹ tại China Lake phát triển năm 1968 cho Navy SEALs, nhanh gấp nhiều lần khẩu bẻ nòng phát một Thumper M79.",
+        "Ống dưới nòng chứa 3 viên + 1 viên sẵn trong buồng (tổng 4 quả 40mm), thân hợp kim nhôm nhẹ bất ngờ (~3,7 kg rỗng); ngoài đời chỉ chế tạo siêu hiếm khoảng 20–50 khẩu nhưng trở thành biểu tượng nổ banh nóc khắp sa mạc Mojave.",
         "Nhân sự gắn liền: Không có chính chủ."
       ],
-      "full_lore": "Khẩu phóng lựu lên đạn kiểu bơm (Pump-action) cỡ 40×46mm huyền thoại chế tạo năm 1968 cho Navy SEALs: chứa 3 viên trong ống cộng 1 viên trong buồng đạn (tổng 4 phát), thân hợp kim nhôm siêu nhẹ. Ngoài đời chỉ sản xuất cực hiếm khoảng 20–50 khẩu nhưng trở thành biểu tượng nổ banh nóc khắp sa mạc Mojave.",
+      "full_lore": "Huyền thoại phóng lựu lên đạn kiểu bơm (Pump-action) cỡ 40×46mm do Trung tâm Vũ khí Hải quân Mỹ tại China Lake phát triển năm 1968 cho Navy SEALs, nhanh gấp nhiều lần khẩu bẻ nòng phát một Thumper M79. Ống dưới nòng chứa 3 viên + 1 viên sẵn trong buồng (tổng 4 quả 40mm), thân hợp kim nhôm nhẹ bất ngờ (~3,7 kg rỗng); ngoài đời chỉ chế tạo siêu hiếm khoảng 20–50 khẩu nhưng trở thành biểu tượng nổ banh nóc khắp sa mạc Mojave.",
       "tdoll_note": "Không có chính chủ.",
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_freeside.webp",
@@ -1579,8 +1719,8 @@
       "expr": "excited",
       "slot": "right",
       "motion": "jump",
-      "action": "nhào tới kéo thử ốp bơm xoạch—cạch, mắt đỏ sáng rực",
-      "text": "Bốn quả lựu đạn 40mm bơm liên tiếp không cần bẻ nòng như khẩu Thumper phát một đợt trước!! Cho Soppo mượn ra sân thử đúng một loạt thôi nha Chỉ huy!!",
+      "action": "thấy chiếc ống bơm nhôm họng nòng 40mm liền phóng vọt tới ôm chầm lấy khẩu súng, kéo bơm ROẠT—CẠCH! cực sướng tai",
+      "text": "Á á á!! Bơm đạn liên hoàn bốn quả lựu 40mm cùng lúc — nhanh gấp bốn lần khẩu Thumper M79 bẻ nòng từng viên đợt trước luôn hả Chỉ huy?! Bắn liên tiếp bốn phát cho nguyên bầy địch bay lên trời cùng một lượt!! Để em nạp thử một quả đạn thật vào test độ nhạy của cò ngay bây giờ—",
       "sfx": "shotgun_rack"
     },
     {
@@ -1590,9 +1730,32 @@
       "expr": "angry",
       "slot": "left",
       "motion": "nod",
-      "action": "chụp gọn cổ tay Soppo giữ lại, giọng lạnh băng",
-      "text": "Đặt xuống ngay. Cả thế giới chỉ có vài chục khẩu, cô mà bơm lựu đạn ngay trong khoang tàu là tôi khóa cổ tay cô vào cột thép đấy.",
+      "action": "lao vọt tới giữ chặt cổ tay cầm cò của Soppo",
+      "text": "Đứng yên đó, SOPMOD II! Cô mà kéo cò quả lựu 40mm trong khoang kín này là Mayling cho cả cô lẫn tôi đi quét dọn đống sắt vụn cả tuần đấy!",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "klukai",
+          "expr": "angry"
+        },
+        {
+          "slot": "right",
+          "speaker": "soppo",
+          "expr": "neutral"
+        }
+      ],
       "sfx": "table_slap"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w8",
+      "speaker": "vector",
+      "expr": "serious",
+      "slot": "right",
+      "motion": "nod",
+      "action": "giật phắt quả lựu đạn 40mm trên tay Soppo lại, lạnh tanh bổ sung",
+      "text": "Muốn thử lửa nổ thì vác ra ngoài bãi trống. Không được đốt hỏng sàn xưởng.",
+      "fx": "deadpan"
     },
     {
       "type": "weapon_card",
@@ -1607,75 +1770,73 @@
       "universe": "Fallout: New Vegas",
       "image": "custom_images/weapon_291_holorifle.png",
       "bullets": [
-        "Siêu vũ khí năng lượng độc bản do cựu Trưởng lão điên loạn Father Elijah chế tạo: lấy khung bơm của chính khẩu China Lake làm bệ đỡ rồi cấy công nghệ máy chiếu ảnh ba chiều tối mật của sòng bạc Sierra Madre.",
-        "Chạy pin Microfusion Cell (4 phát), nén ánh sáng thành khối quang ảnh cứng (Hard-light) vừa đập nát vật lý vừa thiêu đốt phân rã theo thời gian.",
+        "Siêu vũ khí năng lượng độc bản do cựu Trưởng lão Brotherhood of Steel điên loạn Father Elijah tự tay chế tạo: lấy khung cơ khí lên đạn bơm của khẩu phóng lựu China Lake làm bệ đỡ, cấy ghép trực tiếp công nghệ máy chiếu ảnh ba chiều (Hologram) tối mật của sòng bạc Sierra Madre.",
+        "Chạy pin Microfusion Cell (4 phát), nén ánh sáng thành khối quang ảnh cứng (Hard-light) vừa tạo động năng đập nát ngang đạn đặc vừa thiêu đốt phân rã vật chất theo thời gian.",
         "Nhân sự gắn liền: Không có chính chủ."
       ],
-      "full_lore": "Siêu vũ khí năng lượng độc bản do cựu Trưởng lão điên loạn Father Elijah chế tạo: lấy khung bơm của chính khẩu China Lake làm bệ đỡ rồi cấy công nghệ máy chiếu ảnh ba chiều tối mật của sòng bạc Sierra Madre. Chạy pin Microfusion Cell (4 phát), nén ánh sáng thành khối quang ảnh cứng (Hard-light) vừa đập nát vật lý vừa thiêu đốt phân rã theo thời gian.",
+      "full_lore": "Siêu vũ khí năng lượng độc bản do cựu Trưởng lão Brotherhood of Steel điên loạn Father Elijah tự tay chế tạo: lấy khung cơ khí lên đạn bơm của khẩu phóng lựu China Lake làm bệ đỡ, cấy ghép trực tiếp công nghệ máy chiếu ảnh ba chiều (Hologram) tối mật của sòng bạc Sierra Madre. Chạy pin Microfusion Cell (4 phát), nén ánh sáng thành khối quang ảnh cứng (Hard-light) vừa tạo động năng đập nát ngang đạn đặc vừa thiêu đốt phân rã vật chất theo thời gian.",
       "tdoll_note": "Không có chính chủ.",
-      "clear_stage": true
+      "clear_stage": true,
+      "loc_bg": "assets/bg/vn/loc_hidden_valley.webp",
+      "loc_label": "Boong-ke Hidden Valley · BoS"
     },
     {
       "type": "dialogue",
       "chapter": "w9",
       "speaker": "persica",
       "expr": "happy",
-      "slot": "right",
-      "motion": "bounce",
-      "action": "bỏ vội cốc cà phê, ghé sát soi chùm lăng kính xanh lam",
-      "text": "Không thể tin nổi… Dùng khung phóng lựu bơm nén photon thành khối vật chất rắn! Công nghệ Sierra Madre ngang ngửa dị vật Công nghệ Sụp Đổ đấy!",
+      "slot": "left",
+      "motion": "nod",
+      "action": "đẩy vội gọng kính, bỏ cả cốc cà phê xuống bàn để ghé sát mắt soi chùm lăng kính xanh lam phát sáng mờ dọc thân súng",
+      "text": "Không thể tin nổi… Hoán cải từ khung một khẩu phóng lựu bơm năm 1968 để cấy ghép máy chiếu ảnh ba chiều, rồi nén hạt photon ánh sáng thành khối vật chất rắn (hard-light) có động năng va đập vật lý lẫn hiệu ứng phân rã tế bào…",
       "sfx": "laser_charge"
+    },
+    {
+      "type": "dialogue",
+      "chapter": "w9",
+      "speaker": "persica",
+      "expr": "happy",
+      "slot": "left",
+      "motion": "bounce",
+      "action": "mắt sáng quắc sau gọng kính",
+      "text": "Công nghệ của sòng bạc Sierra Madre này thực sự ngang ngửa những dị vật khoa học viễn tưởng thời đại Công nghệ Sụp Đổ (Collapse Technology) ở thế giới chúng ta đấy!"
     },
     {
       "type": "dialogue",
       "chapter": "w9",
       "speaker": "cheeta",
       "expr": "happy",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
-      "action": "chống cằm nhìn lăng kính nhấp nháy đầy thán phục",
-      "text": "Lão Elijah tuy điên nhưng tay nghề đúng tầm quái vật — giá mà thiên tài được tháo cụm quang ảnh này soi chung với Dominator trong khoang lab nhỉ…"
+      "action": "chống cằm nhìn lăng kính xanh lam nhấp nháy đầy thán phục",
+      "text": "Gã lão già Father Elijah kia tuy bị điên nhưng tay nghề độ chế công nhận ở tầm quái vật thật — giá mà thiên tài Cheeta được tháo thử cụm tụ phóng quang ảnh này ra nghiên cứu chung với khẩu Dominator trong khoang lab dã chiến trên tàu nhỉ…"
     },
     {
       "type": "dialogue",
       "chapter": "w9",
       "speaker": "leva",
       "expr": "smug",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
-      "action": "mỉm cười nửa miệng chặn ngay ý định của Cheeta",
-      "text": "Fufu~ Bỏ ý định đó đi Cheeta, kẻo Tiến sĩ Persica lại cấm túc năm mét nữa đấy. Cơ mà có Holorifle là tụi mình thêm át chủ bài trị giáp nặng rồi."
+      "action": "mỉm cười nửa miệng chặn ngay ý định tháo đồ của Cheeta",
+      "text": "Fufu~ Thôi bỏ ngay ý định đó đi Cheeta, không là Tiến sĩ Persica lại ném thêm một lệnh cấm túc bán kính năm mét nữa đấy. Cơ mà nói thật nhé Chỉ huy, có khẩu Holorifle này trong tay thì tụi mình có thêm con át chủ bài cực dị khi đối đầu giáp nặng rồi."
     },
     {
       "type": "narration",
       "chapter": "outro",
       "bg": "armory_main",
-      "text": "Persica cẩn thận bọc chống tĩnh điện khẩu Holorifle mang sang bàn đo quang phổ, còn Balthilde lẳng lặng mở chiếc tủ kính đặc biệt sát vách xưởng — nơi khẩu Obrez tay trái cưa cụt đang nằm một mình.",
+      "text": "Cạch! Ngay sau khi Tiến sĩ Persica cẩn thận bọc chống tĩnh điện khẩu Holorifle mang thẳng sang bàn đo quang phổ và Springfield xếp gọn khẩu Henry Homesteader vào giá hậu cần, Mayling Shen cùng Balthilde (LS/26) lại lẳng lặng tiến về phía chiếc tủ kính trưng bày đặc biệt đặt sát vách xưởng — nơi khẩu Obrez tay trái cưa cụt huyền thoại của Suomi đang nằm chễm chệ một mình suốt từ đợt kiểm kê trước.",
       "clear_stage": true,
       "bgm_cmd": "switch:your_story",
       "bg_zoom": 1.0,
       "sfx": "safety_click"
     },
     {
-      "type": "dialogue",
+      "type": "narration",
       "chapter": "outro",
-      "speaker": "balthilde",
-      "expr": "happy",
-      "slot": "left",
-      "motion": "bounce",
-      "action": "đặt hộp nhung khẩu Gyrojet nằm song song cạnh con Obrez, cười khà khà",
-      "text": "Xong! Khẩu Obrez tật nguyền từ nay hết cô đơn rồi nhé — có thêm ông anh tên lửa bịt ngón tay là tắc nằm bầu bạn luôn!",
+      "bg": "armory_main",
+      "text": "Mở nhẹ cánh cửa kính, Balthilde đặt ngay ngắn chiếc hộp nhung chứa khẩu MBA Gyrojet Mark I nằm song song cạnh con Obrez tật nguyền, trong khi Mayling nhanh tay dán thêm một mảnh giấy chú thích viết chữ nắn nót ngay bên dưới: [BẢO TÀNG KỲ QUAN NGƯỢC TÀU ELMO — KHU TRƯNG BÀY 02: SÚNG PHÓNG TÊN LỬA BỊT NGÓN TAY LÀ TẮC — ĐỨNG GẦN KHÔNG CHẾT, ĐỨNG XA KHÔNG TRÚNG].",
       "sfx": "book_slam"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "outro",
-      "speaker": "mayling",
-      "expr": "happy",
-      "slot": "right",
-      "motion": "bounce",
-      "action": "dán ngay mảnh giấy viết chữ nắn nót dưới tủ kính, tự hào chống nạnh",
-      "text": "Khu Trưng Bày số 2 của Bảo Tàng Kỳ Quan Ngược chính thức khai trương: Đứng gần không chết, đứng xa không trúng!!"
     },
     {
       "type": "dialogue",
@@ -1684,18 +1845,8 @@
       "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "vỗ nhẹ vai Chỉ huy, nhếch môi cười đầy ẩn ý",
-      "text": "Cứ đà lụm rác này thì hết mùa, cái tủ kính đồ dị của Mayling chắc còn đông khách tham quan hơn cả kho vũ khí chính đấy ông chủ ạ~"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "outro",
-      "speaker": "mayling",
-      "expr": "happy",
-      "slot": "right",
-      "motion": "bounce",
-      "action": "chợt reo lên khi thấy thùng đá Nuka-Cola Quantum đẩy vào cửa",
-      "text": "À quên, chiến dịch phụ xong rồi! Mai tụi mình mở tiệc ăn mừng kèm khui bảy hòm hàng tuyển mới tinh luôn nhé mọi người!!"
+      "action": "đứng ngay sau lưng hai cô thợ máy, khẽ nhếch môi cười đầy ẩn ý rồi vỗ nhẹ vai Chỉ huy",
+      "text": "Cứ đà lụm rác này thì hết tháng này, cái tủ kính trưng bày đồ dị của Mayling chắc còn đông khách tham quan hơn cả kho vũ khí chính đấy ông chủ ạ~"
     }
   ],
   "summary_table": {
@@ -1714,90 +1865,90 @@
         "weapon": "CZ 75B — Standalone Pistol",
         "image": "assets/weapons/t37_cz75b.webp",
         "mod": "Tiệp Khắc (Česká zbrojovka)",
-        "feature": "Súng lục 9×19mm (15–16v, slide-in-frame, chốt 75B)",
-        "personnel": "Jiangyu, Soppo, Faye (CZ75)",
+        "feature": "9×19mm (15–16v, slide-in-frame trục thấp, chốt kim hỏa 75B)",
+        "personnel": "CZ75 ➔ Faye (Monsoon)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 5
+        "jump_step": 7
       },
       {
         "stt": "2",
         "weapon": "TT-33 Tokarev",
         "image": "assets/weapons/t37_tt33_tokarev.webp",
         "mod": "Liên Xô (1933)",
-        "feature": "Súng lục 7.62×25mm (8v, bỏ chốt an toàn gạt tay)",
-        "personnel": "Nagant, Papasha, Tokarev",
+        "feature": "7.62×25mm (8v, xuyên giáp mềm, bỏ chốt an toàn gạt tay)",
+        "personnel": "Tokarev (3★ HG)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 9
+        "jump_step": 11
       },
       {
         "stt": "3",
         "weapon": "PL-15 Lebedev",
         "image": "assets/weapons/t37_pl15_lebedev.webp",
         "mod": "Nga (Kalashnikov Concern)",
-        "feature": "Súng lục 9×19mm (16v, trục thấp IPSC, bản hoàn thiện PL-14)",
+        "feature": "9×19mm (16v, trục siêu thấp IPSC; bản hoàn thiện PL-14)",
         "personnel": "Koleda, Alva",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 12
+        "jump_step": 15
       },
       {
         "stt": "4",
         "weapon": "Heckler & Koch G36K",
         "image": "assets/weapons/t37_hk_g36k.webp",
         "mod": "Đức (Heckler & Koch)",
-        "feature": "Carbine KSK 5.56mm (nòng 318 mm, loa 4 chấu)",
-        "personnel": "Klukai, Leva, Mechty, Centaureissi, Andoris",
+        "feature": "5.56×45mm (Carbine KSK nòng 318mm, loa 4 chấu, pít-tông ngắn)",
+        "personnel": "Andoris (404 Đội B)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 15
+        "jump_step": 19
       },
       {
         "stt": "5",
         "weapon": "FN M249 SAW / Minimi",
         "image": "assets/weapons/t37_fn_m249_saw.webp",
         "mod": "Bỉ (FN Herstal)",
-        "feature": "Trung liên 5.56mm (Dual-feed dây 200v + STANAG hay kẹt)",
-        "personnel": "Peritya, Asteria, Mayling, M249 SAW",
+        "feature": "5.56×45mm (Dual-feed: dây 100/200v + STANAG 30v hay kẹt)",
+        "personnel": "M249 SAW (3★ MG)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 20
+        "jump_step": 24
       },
       {
         "stt": "6",
         "weapon": "MBA Gyrojet Mark I Pistol",
         "image": "custom_images/weapon_288_gyrojet_pistol.jpg",
         "mod": "Mỹ (MBAssociates, 1960s)",
-        "feature": "Súng lục tên lửa mini 13mm (không giật, gần yếu – xa trượt)",
+        "feature": "Tên lửa mini 13mm (Không giật, whoosh!; gần yếu – xa trượt)",
         "personnel": "Cheeta, Balthilde, Colphne",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 25
+        "jump_step": 30
       },
       {
         "stt": "7",
         "weapon": "Henry Homesteader 9mm",
         "image": "custom_images/weapon_289_henry_homesteader.jpg",
         "mod": "Mỹ (Henry Repeating Arms)",
-        "feature": "Carbine 9×19mm báng gỗ óc chó, đổi băng Glock/P320/M&P",
+        "feature": "9×19mm (Gỗ óc chó cổ điển, Magwell đổi băng Glock/P320/M&P)",
         "personnel": "Springfield, Mayling",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 29
+        "jump_step": 35
       },
       {
         "stt": "8",
         "weapon": "China Lake 40mm",
         "image": "custom_images/weapon_290_china_lake.jpg",
         "mod": "Mỹ (China Lake / Mojave)",
-        "feature": "Phóng lựu bơm 40×46mm (3+1v, nhôm nhẹ, siêu hiếm)",
-        "personnel": "Soppo, Klukai",
+        "feature": "40×46mm (Pump-action 3+1v, nhôm nhẹ, cực hiếm 20–50 khẩu)",
+        "personnel": "Soppo, Klukai, Vector",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 33
+        "jump_step": 40
       },
       {
         "stt": "9",
         "weapon": "Holorifle",
         "image": "custom_images/weapon_291_holorifle.png",
         "mod": "Sa mạc Mojave (Sierra Madre)",
-        "feature": "Súng quang ảnh cứng Hard-light (khung China Lake, pin MFC)",
+        "feature": "Microfusion Cell (Khung China Lake bắn quang ảnh cứng Hard-light)",
         "personnel": "Persica, Cheeta, Leva",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
-        "jump_step": 36
+        "jump_step": 44
       }
     ]
   }

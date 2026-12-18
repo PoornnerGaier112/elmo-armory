@@ -1458,27 +1458,27 @@
     {
       "id": "w3",
       "label": "03 · Benelli M4 Super 90 / M1014",
-      "step_index": 36
+      "step_index": 35
     },
     {
       "id": "w4",
       "label": "04 · Rheinmetall MG3 & Mẫu Thử T24",
-      "step_index": 42
+      "step_index": 41
     },
     {
       "id": "w5",
       "label": "05 · Heckler & Koch G36C",
-      "step_index": 53
+      "step_index": 52
     },
     {
       "id": "w6",
       "label": "06 · CZ Scorpion EVO 3 A1",
-      "step_index": 59
+      "step_index": 57
     },
     {
       "id": "outro",
       "label": "Kết màn & Bảng Tổng Hợp 43",
-      "step_index": 65
+      "step_index": 63
     }
   ],
   "steps": [
@@ -1490,7 +1490,7 @@
       "bgm_cmd": "switch:zucchero",
       "tag": "ELMO GUN FACT · TẬP 43",
       "title": "Mùa 6 — Tập 43: Tam Chị Em Nhà G36, Huyền Thoại A.R.G.O. & Dàn Chiến Binh Sáu Quốc Gia",
-      "text": "Chuông cửa Café Zucchero khẽ ngân một tiếng dịu nhẹ sau khi tấm biển 'Đóng cửa' được lật lại dưới ánh đèn vàng ấm áp.",
+      "text": "Keng… Chuông cửa Café Zucchero khẽ ngân dưới ánh đèn vàng ấm cúng sau khi tấm biển 'Đóng cửa' được lật lại.",
       "clear_stage": true,
       "sfx": "safety_click"
     },
@@ -1501,7 +1501,7 @@
       "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "rót tách trà Bá Tước thảo mộc bốc khói, đẩy nhẹ về phía Chỉ huy",
+      "action": "rót tách trà Bá Tước thảo mộc bốc khói, đẩy nhẹ về phía Chỉ huy dưới ánh đèn vàng ấm cúng sau khi lật tấm biển 'Đóng cửa'",
       "text": "Mời ngài ngồi. Giờ này quán đã đóng cửa, chỉ còn người nhà thôi — hương trà với bánh nóng ngài cứ thong thả thưởng thức nhé~"
     },
     {
@@ -1511,7 +1511,7 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "đang lau quầy bar, khẽ nghiêng đầu dặn chuẩn mực",
+      "action": "đang lau dọn quầy bar, khẽ nghiêng đầu dặn dò chuẩn mực",
       "text": "Thưa Chủ nhân, xin ngài ngồi ghế đệm bên trái ạ. Ghế bên phải vừa mới thay chân, em chưa lau sạch xong phần sàn gỗ phía dưới."
     },
     {
@@ -1521,8 +1521,8 @@
       "expr": "exhausted",
       "slot": "left",
       "motion": "nod",
-      "action": "đẩy xe chở ba kiện gỗ chống ẩm tinh tươm vào cửa, thở hổn hển",
-      "text": "Xin lỗi làm phiền giờ nghỉ ạ! Ba kiện này sạch tinh không giọt dầu nào, em thề! Khoang kỹ thuật bên dưới chật cứng sau đợt hàng Bắc Âu hôm trước nên em đẩy lên đây.",
+      "action": "đẩy chiếc xe chở ba kiện gỗ bọc chống ẩm sạch tinh tươm lăn lọc cọc qua cửa, thở hổn hển",
+      "text": "Xin lỗi làm phiền giờ nghỉ của mọi người ạ! Ba kiện này sạch sẽ, không dính một giọt dầu mỡ nào, em thề! Khoang kỹ thuật bên dưới đang chật cứng kệ sau đợt hàng Bắc Âu hôm trước, nên em đẩy thẳng lên đây.",
       "sfx": "crate_latch_open"
     },
     {
@@ -1532,7 +1532,7 @@
       "expr": "serious",
       "slot": "right",
       "motion": "nod",
-      "action": "đặt khăn lau xuống quầy, bàn tay đeo găng trắng khẽ siết lại trước dấu sáp",
+      "action": "đặt khăn lau xuống quầy, ánh mắt dừng hẳn trên dấu sáp niêm phong nắp gỗ, bàn tay đeo găng trắng khẽ siết lại",
       "text": "Chủ nhân… dấu niêm phong này em nhận ra. Đây là mật hiệu ký gửi của mạng lưới liên lạc cũ — trạm trung chuyển Zucchero thời Griffin.",
       "bgm_cmd": "switch:gfl2_lounge"
     },
@@ -1543,7 +1543,7 @@
       "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "đặt ấm trà xuống bàn, nụ cười dịu dàng nhưng ánh mắt chợt sắc lại",
+      "action": "đặt ấm trà xuống bàn, nụ cười vẫn dịu dàng nhưng ánh mắt chợt sắc lại",
       "text": "Đúng là dấu của chúng ta. Vậy ra đây không phải hàng thu hồi thông thường."
     },
     {
@@ -1585,7 +1585,7 @@
       "expr": "excited",
       "slot": "left",
       "motion": "bounce",
-      "action": "ngậm nửa chiếc bánh quy mới ra lò, ló đầu sau lưng M590 mắt sáng rực",
+      "action": "ngậm nửa chiếc bánh quy mới ra lò, ló đầu ra từ sau lưng M590 mắt sáng rực",
       "text": "Ba hòm gỗ lận! Trong đó có đồ ăn không ạ? À… chắc là không rồi. Thôi, vừa ăn khuya vừa xem hàng sạch không ám mùi dầu súng cũng tuyệt vời!"
     },
     {
@@ -1605,7 +1605,7 @@
       "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "mỉm cười hiền hậu phẩy tay mời mọi người ngồi quanh bàn lớn",
+      "action": "mỉm cười hiền hậu phẩy tay mời mọi người ngồi xuống quanh bàn lớn",
       "text": "Không sao đâu, M590. Vào cả đi — hàng ký gửi của trạm Zucchero cũng là chuyện của người nhà mà."
     },
     {
@@ -1625,7 +1625,7 @@
       "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "trải tấm khăn lót sạch dưới ba kiện hàng rồi giơ một ngón tay lên",
+      "action": "trải tấm khăn lót sạch dưới ba kiện hàng rồi giơ một ngón tay lên, giọng nghiêm khắc tuyệt đối",
       "text": "Ai làm rơi dù chỉ một mẩu dăm gỗ vào tách trà hay làm trầy mặt bàn, người đó chịu trách nhiệm rửa sạch tách cả quán tối nay.",
       "sfx": "glare_chill"
     },
@@ -1636,14 +1636,14 @@
       "expr": "happy",
       "slot": "right",
       "motion": "nod",
-      "action": "đặt xà beng nhỏ cạnh nắp kiện đầu tiên, rót thêm trà nóng cho Chỉ huy",
+      "action": "đặt chiếc xà beng nhỏ cạnh nắp kiện đầu tiên, rót thêm trà nóng cho Chỉ huy",
       "text": "Vậy mời ngài. Chúng ta mở từng kiện một nhé."
     },
     {
       "type": "narration",
       "chapter": "intro",
       "bg": "cafe_zucchero",
-      "text": "Tiếng hò reo lẫn mùi bánh nướng lan ra hành lang, kéo thêm cả nhóm vừa tan ca trực đêm lục tục ghé mua trà khuya rồi ngồi kín mấy bàn sau, ngay cạnh góc bàn Makiatto đang nán lại."
+      "text": "Nghe tiếng xe đẩy lọc cọc, tiếng Vepley hò reo lẫn mùi bánh nướng lan ra ngoài hành lang, nhóm vừa tan ca trực đêm cùng vài gương mặt quen dưới khoang xưởng — Asteria, Koleda, Leva, Lenna, Welrod, Colphne, Negev, Balthilde và Peritya — cũng lục tục đẩy cửa ghé mua trà khuya rồi kéo ghế ngồi kín mấy bàn sau, ngay cạnh góc bàn nơi Makiatto đang ngồi nán lại."
     },
     {
       "type": "narration",
@@ -1668,12 +1668,13 @@
       "universe": "GFL2",
       "image": "assets/weapons/t43_daewoo_k2.webp",
       "bullets": [
-        "Súng trường tiêu chuẩn Hàn Quốc biên chế năm 1984, đạn 5.56×45mm NATO (băng STANAG), kết hợp pít-tông hành trình dài van 4 nấc kiểu AK với khóa nòng xoay, thân nhôm nhẹ kiểu AR-15 và báng gập ngang bỏ ống đệm.",
-        "Kẹt trong hòm còn có tờ thực đơn ăn kiêng gạch xóa nhoe nhoét ghi: 'Tuyệt đối không được ăn bánh kem, chỉ đứng ngoài cửa ngửi mùi thôi!'",
-        "Nhân sự gắn liền: GFL1: K2 ➔ GFL2: Yoohee · Chưa có mặt trên Elmo."
+        "Mẫu súng trường tiêu chuẩn do Cơ quan Phát triển Quốc phòng Hàn Quốc (ADD) và Daewoo Precision Industries (nay là SNT Motiv) phát triển, biên chế năm 1984, cỡ đạn 5.56×45mm NATO (dùng chung băng STANAG chuẩn M16/M4).",
+        "Kết hợp pít-tông hành trình dài van chỉnh khí 4 nấc kiểu AK-47 với khóa nòng xoay nhiều vấu, thân hợp kim nhôm nhẹ kiểu AR-15 và báng gập ngang bỏ ống đệm.",
+        "Kỷ vật kẹt trong hòm: một tờ ghi chú thực đơn ăn kiêng bị gạch xóa nhoe nhoét, kèm dòng tự nhủ nắn nót: 'Tuyệt đối không được ăn bánh kem, chỉ đứng ngoài cửa ngửi mùi thôi!'.",
+        "Nhân sự gắn liền: GFL1: K2 ➔ GFL2: Yoohee (idol kiêm vũ công siêu kỷ luật nhưng nghiện mùi bánh ngọt và cực kỳ ngưỡng mộ Vepley cùng Sharkry) · Chưa có mặt trên tàu Elmo."
       ],
-      "full_lore": "Súng trường tiêu chuẩn Hàn Quốc biên chế năm 1984, đạn 5.56×45mm NATO (băng STANAG), kết hợp pít-tông hành trình dài van 4 nấc kiểu AK với khóa nòng xoay, thân nhôm nhẹ kiểu AR-15 và báng gập ngang bỏ ống đệm. Kẹt trong hòm còn có tờ thực đơn ăn kiêng gạch xóa nhoe nhoét ghi: 'Tuyệt đối không được ăn bánh kem, chỉ đứng ngoài cửa ngửi mùi thôi!'",
-      "tdoll_note": "GFL1: K2 ➔ GFL2: Yoohee · Chưa có mặt trên Elmo.",
+      "full_lore": "Mẫu súng trường tiêu chuẩn do Cơ quan Phát triển Quốc phòng Hàn Quốc (ADD) và Daewoo Precision Industries (nay là SNT Motiv) phát triển, biên chế năm 1984, cỡ đạn 5.56×45mm NATO (dùng chung băng STANAG chuẩn M16/M4). Kết hợp pít-tông hành trình dài van chỉnh khí 4 nấc kiểu AK-47 với khóa nòng xoay nhiều vấu, thân hợp kim nhôm nhẹ kiểu AR-15 và báng gập ngang bỏ ống đệm. Kỷ vật kẹt trong hòm: một tờ ghi chú thực đơn ăn kiêng bị gạch xóa nhoe nhoét, kèm dòng tự nhủ nắn nót: 'Tuyệt đối không được ăn bánh kem, chỉ đứng ngoài cửa ngửi mùi thôi!'.",
+      "tdoll_note": "GFL1: K2 ➔ GFL2: Yoohee (idol kiêm vũ công siêu kỷ luật nhưng nghiện mùi bánh ngọt và cực kỳ ngưỡng mộ Vepley cùng Sharkry) · Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/tdolls/gfl2_yoohee_portrait.webp",
       "tdoll_name": "Yoohee",
@@ -1688,8 +1689,8 @@
       "expr": "starryeye",
       "slot": "left",
       "motion": "jump",
-      "action": "nhặt tờ giấy ăn kiêng lên, nhảy cẫng reo ầm cả quán",
-      "text": "Nét chữ này! Kiểu gạch xóa này! Là súng của Yoohee, hậu bối idol nhà em rồi!! Chị Springfield nướng ngay khay bánh kem bơ đặt ngoài cửa nhử cô bé về chung nhóm đi ạ!!"
+      "action": "nhặt tờ giấy ăn kiêng lên, mắt tròn xoe nhảy cẫng reo ầm cả quán",
+      "text": "Nét chữ này! Kiểu gạch xóa này! Là súng của Yoohee, hậu bối idol nhà em rồi!! Chị Springfield ơi, chị nướng ngay một khay bánh kem bơ thật thơm đặt ngoài cửa quán để nhử cô bé chạy về chung nhóm đi ạ!!"
     },
     {
       "type": "dialogue",
@@ -1708,8 +1709,8 @@
       "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "che miệng cười khúc khích, chọc vai Vepley rồi nháy mắt sang Chỉ huy",
-      "text": "Cô bé đó mới đứng ngoài cửa hít mùi bánh thôi đã mém gục rồi~ Chị Springfield nướng bánh thêm em pha ly trà sữa nữa là em cá Yoohee đầu hàng trong ba giây luôn~"
+      "action": "che miệng cười khúc khích, chọc nhẹ vào vai Vepley rồi nháy mắt sang Chỉ huy",
+      "text": "Cô bé đó mới đứng ngoài cửa hít mùi bánh thôi đã mém gục rồi~ Chị Springfield nướng bánh cộng thêm em pha ly trà sữa nữa là em cá Yoohee đầu hàng trong ba giây luôn~"
     },
     {
       "type": "dialogue",
@@ -1728,7 +1729,7 @@
       "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "bước lên nhấc khẩu K2, kéo khóa nòng và gõ nhẹ thân nhôm",
+      "action": "bước từ bàn sau lên nhấc khẩu K2, kéo thử khóa nòng và gõ nhẹ vào thân nhôm",
       "text": "Khóa nòng xoay nhiều vấu, thân hợp kim nhôm nhẹ, bỏ hẳn ống đệm nên báng gập ngang gọn gàng. Thiết kế rất thực dụng — tôi khen thật lòng.",
       "stage": [
         {
@@ -1751,7 +1752,7 @@
       "expr": "smug",
       "slot": "left",
       "motion": "bounce",
-      "action": "tựa lưng ghế nhắm híp mắt bật cười thích thú",
+      "action": "tựa lưng ghế nhắm híp mắt bật cười đầy thích thú",
       "text": "Fufu~ Ruột pít-tông hành trình dài đúng chất nhà AK, khoác thêm vỏ ngoài gọn gàng kiểu Mỹ. Thảo nào cô bé K2 hồi trước xả đạn hăng tới mức nóng ran cả ốp lót tay!",
       "stage": [
         {
@@ -1795,7 +1796,7 @@
       "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "nhún vai cười tủm tỉm tinh quái",
+      "action": "nhún vai cười tủm tỉm đầy tinh quái",
       "text": "Họ hàng xa thôi. Quan trọng là cái ruột nồi đồng cối đá bên trong — vỏ ngoài chỉ là bộ đồ đi tiệc.",
       "stage": [
         {
@@ -1823,12 +1824,12 @@
       "universe": "GFL1",
       "image": "assets/weapons/t43_fn_fiveseven.webp",
       "bullets": [
-        "Súng lục chiến thuật của FN Herstal đi cặp đồng bộ với FN P90, bắn đạn mũi nhọn 5.7×28mm xuyên áo giáp mềm tầm ngắn.",
-        "Khung và vỏ trượt polymer siêu nhẹ (~610 g rỗng), hãm lùi bằng đòn bẩy, chứa 20 viên tiêu chuẩn (30 viên băng dài); bản Mk2 cải tiến khóa trượt liền khối có rãnh kéo trước và chốt đen thực dụng.",
-        "Nhân sự gắn liền: GFL1: Five-seveN ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo."
+        "Tuyệt phẩm súng lục chiến thuật của FN Herstal (Bỉ), thiết kế đi thành một cặp đồng bộ với tiểu liên FN P90, bắn chung cỡ đạn mũi nhọn tốc độ cao 5.7×28mm.",
+        "Vỏ bọc khóa trượt và khung thân polymer siêu nhẹ (~610 g rỗng), cơ chế lùi khóa nòng hãm chậm bằng đòn bẩy, chứa 20 viên tiêu chuẩn (30 viên băng dài) bắn xuyên áo giáp mềm tầm ngắn; bản Mk2 cải tiến khóa trượt liền khối có rãnh kéo trước và chốt gạt đen thực dụng.",
+        "Nhân sự gắn liền: GFL1: Five-seveN (cô nàng kiêu kỳ, lém lỉnh gắn với hình tượng chồn sương, cặp bài trùng của Mityl / P90) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên tàu Elmo."
       ],
-      "full_lore": "Súng lục chiến thuật của FN Herstal đi cặp đồng bộ với FN P90, bắn đạn mũi nhọn 5.7×28mm xuyên áo giáp mềm tầm ngắn. Khung và vỏ trượt polymer siêu nhẹ (~610 g rỗng), hãm lùi bằng đòn bẩy, chứa 20 viên tiêu chuẩn (30 viên băng dài); bản Mk2 cải tiến khóa trượt liền khối có rãnh kéo trước và chốt đen thực dụng.",
-      "tdoll_note": "GFL1: Five-seveN ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo.",
+      "full_lore": "Tuyệt phẩm súng lục chiến thuật của FN Herstal (Bỉ), thiết kế đi thành một cặp đồng bộ với tiểu liên FN P90, bắn chung cỡ đạn mũi nhọn tốc độ cao 5.7×28mm. Vỏ bọc khóa trượt và khung thân polymer siêu nhẹ (~610 g rỗng), cơ chế lùi khóa nòng hãm chậm bằng đòn bẩy, chứa 20 viên tiêu chuẩn (30 viên băng dài) bắn xuyên áo giáp mềm tầm ngắn; bản Mk2 cải tiến khóa trượt liền khối có rãnh kéo trước và chốt gạt đen thực dụng.",
+      "tdoll_note": "GFL1: Five-seveN (cô nàng kiêu kỳ, lém lỉnh gắn với hình tượng chồn sương, cặp bài trùng của Mityl / P90) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/tdolls/gfl1_fiveseven_portrait.webp",
       "tdoll_name": "Five-seveN",
@@ -1841,8 +1842,8 @@
       "expr": "shock",
       "slot": "left",
       "motion": "jump",
-      "action": "vừa đẩy cửa vào đòi đồ uống siêu chua, thấy băng 5.7×28mm liền dựng tóc gáy",
-      "text": "Lại là đạn 5.7×28mm!! Thứ đạn nhà FN đi cạnh tranh truyền kiếp với 4.6×30mm của thiên tài này! Hôm trước mới bị một khẩu khung AR chôm đạn còn chưa đòi xong hóa đơn!!",
+      "action": "vừa đẩy cửa bước vào đòi ly đồ uống cực chua, thấy băng đạn 5.7×28mm liền dựng cả tóc gáy",
+      "text": "Lại là đạn 5.7×28mm!! Thứ đạn nhà FN đi cạnh tranh truyền kiếp với 4.6×30mm của thiên tài này! Hôm trước mới bị một khẩu khung AR-15 chôm đạn hóa đơn còn chưa đòi xong, giờ lại vác cả súng lục nhà FN lên bàn trà — Người Chăm Sóc đừng có bị cô nàng chồn sương kia dụ dỗ đấy nhé!!",
       "stage": [
         {
           "slot": "left",
@@ -1860,34 +1861,12 @@
     {
       "type": "dialogue",
       "chapter": "w2",
-      "speaker": "cheeta",
-      "expr": "angry",
-      "slot": "left",
-      "motion": "nod",
-      "action": "chỉ thẳng tay sang khẩu súng, phồng má gắt",
-      "text": "Giờ lại vác cả súng lục nhà FN lên bàn trà nữa — Người Chăm Sóc đừng có bị cô nàng chồn sương kia dụ dỗ đấy nhé!!",
-      "stage": [
-        {
-          "slot": "left",
-          "speaker": "cheeta",
-          "expr": "angry"
-        },
-        {
-          "slot": "right",
-          "speaker": "leva",
-          "expr": "neutral"
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w2",
       "speaker": "leva",
       "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "xoay khẩu súng siêu nhẹ trên mấy ngón tay cơ khí, cười cáo già",
-      "text": "Fufu~ Hai chục viên, nặng nhỉnh hơn sáu trăm gam một chút, xuyên gọn áo giáp mềm. Cô thiên tài cứ xù lông đi — giấu dưới vạt áo làm súng phụ phá giáp là chuẩn bài nhất~",
+      "action": "xoay khẩu súng siêu nhẹ một vòng mượt mà trên mấy ngón tay cơ khí, nhếch môi cười cáo già",
+      "text": "Fufu~ Hai chục viên, nặng chỉ nhỉnh hơn sáu trăm gam một chút, xuyên gọn áo giáp mềm. Cô thiên tài cứ xù lông đi — tôi thì thấy giấu dưới vạt áo khoác làm súng phụ phá giáp là chuẩn bài nhất~",
       "stage": [
         {
           "slot": "left",
@@ -1930,7 +1909,7 @@
       "expr": "smug",
       "slot": "right",
       "motion": "nod",
-      "action": "chống cằm cạnh quầy, cười khúc khích ranh mãnh",
+      "action": "chống cằm ngồi cạnh quầy, cười khúc khích đầy ranh mãnh",
       "text": "Chưa tới hai ngày mà thiên tài Cheeta nhà mình xù lông hai lần liên tiếp rồi kìa~ Zako~ dễ bị chọc ghê~"
     },
     {
@@ -1951,7 +1930,7 @@
       "expr": "happy",
       "slot": "right",
       "motion": "nod",
-      "action": "chuyền đĩa bánh quy bơ mới nướng về giữa bàn, châm thêm trà nóng",
+      "action": "chuyền đĩa bánh quy bơ mới nướng về giữa bàn, châm thêm nước trà nóng",
       "text": "Bánh vừa ra lò còn ấm. Ngài và các em nếm thử chút đồ ngọt trước khi mở kiện tiếp theo nhé."
     },
     {
@@ -1961,7 +1940,7 @@
       "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "dùng khăn nhỏ gạt gọn vụn gỗ khỏi bàn, ánh mắt nghiêm khắc",
+      "action": "dùng khăn nhỏ gạt gọn mấy mẩu vụn gỗ khỏi mặt bàn, ánh mắt nghiêm khắc lướt qua từng người",
       "text": "Vụn gỗ phải cách tách trà tối thiểu một gang tay. Ai làm rơi vào trà, tôi nhìn thấy hết đấy."
     },
     {
@@ -1987,13 +1966,13 @@
       "universe": "GFL1",
       "image": "assets/weapons/t43_benelli_m4.webp",
       "bullets": [
-        "Shotgun bán tự động 12-Gauge của Benelli (Ý) trúng thầu Thủy quân Lục chiến Mỹ năm 1999 (mã M1014), nạp ống 5+1 tới 7+1 viên kèm báng rút.",
-        "Điểm huyền thoại là hệ trích khí A.R.G.O.",
-        "hai pít-tông thép không gỉ tự động xả khí thừa cho đạn mạnh và giữ áp cho đạn nhẹ, chạy cực bền trong bùn cát không cần chỉnh van tay (khác hệ quán tính của Benelli M2).",
-        "Nhân sự gắn liền: GFL1: M1014 ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo."
+        "Đỉnh cao shotgun chiến đấu bán tự động của hãng Benelli Armi (Ý), trúng thầu Thủy quân Lục chiến Mỹ năm 1999 dưới mã M1014, đạn 12-Gauge nạp ống 5+1 đến 7+1 viên kèm báng rút chiến thuật.",
+        "Trái tim là hệ thống A.R.G.O.",
+        "hai pít-tông thép không gỉ hành trình ngắn tự xả khí thừa cho đạn nặng và giữ đủ áp cho đạn nhẹ, chạy bền bỉ trong bùn cát không cần chỉnh van tay (khác hệ quán tính trên Benelli M2).",
+        "Nhân sự gắn liền: GFL1: M1014 ➔ GFL2: Chưa ra mắt · Chưa có mặt trên tàu Elmo."
       ],
-      "full_lore": "Shotgun bán tự động 12-Gauge của Benelli (Ý) trúng thầu Thủy quân Lục chiến Mỹ năm 1999 (mã M1014), nạp ống 5+1 tới 7+1 viên kèm báng rút. Điểm huyền thoại là hệ trích khí A.R.G.O. hai pít-tông thép không gỉ tự động xả khí thừa cho đạn mạnh và giữ áp cho đạn nhẹ, chạy cực bền trong bùn cát không cần chỉnh van tay (khác hệ quán tính của Benelli M2).",
-      "tdoll_note": "GFL1: M1014 ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo.",
+      "full_lore": "Đỉnh cao shotgun chiến đấu bán tự động của hãng Benelli Armi (Ý), trúng thầu Thủy quân Lục chiến Mỹ năm 1999 dưới mã M1014, đạn 12-Gauge nạp ống 5+1 đến 7+1 viên kèm báng rút chiến thuật. Trái tim là hệ thống A.R.G.O. hai pít-tông thép không gỉ hành trình ngắn tự xả khí thừa cho đạn nặng và giữ đủ áp cho đạn nhẹ, chạy bền bỉ trong bùn cát không cần chỉnh van tay (khác hệ quán tính trên Benelli M2).",
+      "tdoll_note": "GFL1: M1014 ➔ GFL2: Chưa ra mắt · Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/tdolls/gfl1_m1014_portrait.webp",
       "tdoll_name": "M1014",
@@ -2008,8 +1987,8 @@
       "expr": "excited",
       "slot": "right",
       "motion": "bounce",
-      "action": "nhai nốt miếng bánh, mắt sáng rực chộp lấy khẩu Benelli khoe đồng hương",
-      "text": "Hàng Ý nhà Benelli nè mọi người ơi!! Hai pít-tông tự xả khí thế này khỏi lo kẹt đạn nhẹ như hồi em bấm chuyển chế độ trên SPAS-12! Ăn xong ra sân so kè nha chị M590!",
+      "action": "vừa nhai nốt miếng bánh ngọt vừa mắt sáng rực chộp ngay khẩu Benelli khoe đồng hương",
+      "text": "Ôi hàng Ý nhà Benelli nè mọi người ơi!! Có hai pít-tông tự xả khí thế này thì khỏi lo kẹt đạn nhẹ như hồi em bấm chuyển chế độ trên SPAS-12! Chị M590 ơi, ăn xong khay bánh này ra sân bắn so kè giữa bơm tay với bán tự động luôn đi ạ!",
       "sfx": "shotgun_rack"
     },
     {
@@ -2019,8 +1998,8 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "mỉm cười nghiêm trang đầy tự hào, đặt tay vững chãi lên thân M1014",
-      "text": "Nhận lời ngay, Sabrina. Dù Thủy quân Lục chiến chuẩn hóa khẩu M1014 xuất sắc này, họ vẫn chưa bao giờ ngừng đặt mua dòng M590 bơm tay của tôi — mỗi cơ chế đều có vị thế riêng."
+      "action": "mỉm cười nghiêm trang nhưng đầy tự hào, đặt bàn tay vững chãi lên thân khẩu M1014",
+      "text": "Nhận lời ngay, Sabrina. Dù năm xưa Thủy quân Lục chiến Mỹ chính thức chuẩn hóa khẩu M1014 xuất sắc này, họ vẫn chưa bao giờ ngừng đặt mua dòng M590 bơm tay của tôi — mỗi cơ chế đều có vị thế không thể thay thế."
     },
     {
       "type": "dialogue",
@@ -2067,12 +2046,12 @@
       "universe": "GFL1",
       "image": "assets/weapons/t43_mg3.webp",
       "bullets": [
-        "Bản hiện đại hóa MG42 của Tây Đức cuối thập niên 1950–1960: giữ khóa con lăn và thay nóng nòng 3–5 giây, đổi sang đạn 7.62×51mm NATO (~1.000–1.300 phát/phút), dây M13 tự rã hoặc DM1 liền.",
-        "Kẹp chung thùng có mẫu thử T24 (Mỹ, Thế chiến II) sao chép MG42 sang đạn .30-06 nhưng tính sót chiều dài hành trình khi đổi mm sang inch nên kẹt cứng và bị xếp xó vĩnh viễn.",
-        "Nhân sự gắn liền: GFL1: MG3 ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo."
+        "Phiên bản hiện đại hóa sau Thế chiến II của huyền thoại MG42 do Tây Đức (Rheinmetall) phát triển cuối thập niên 1950–1960: giữ khóa nòng con lăn và thay nóng nòng trong 3–5 giây, đổi sang đạn chuẩn 7.62×51mm NATO (~1.000–1.300 phát/phút), dùng dây M13 tự rã hoặc DM1 liền.",
+        "Kẹp chung thùng là mẫu thử T24 Prototype (Saginaw Steering Gear, Mỹ) sao chép MG42 sang đạn .30-06 nhưng tính sót chiều dài hành trình khi quy đổi mm sang inch khiến súng kẹt cứng và bị xếp xó vĩnh viễn.",
+        "Nhân sự gắn liền: GFL1: MG3 (hậu duệ nhiệt huyết của đàn chị MG42) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên tàu Elmo."
       ],
-      "full_lore": "Bản hiện đại hóa MG42 của Tây Đức cuối thập niên 1950–1960: giữ khóa con lăn và thay nóng nòng 3–5 giây, đổi sang đạn 7.62×51mm NATO (~1.000–1.300 phát/phút), dây M13 tự rã hoặc DM1 liền. Kẹp chung thùng có mẫu thử T24 (Mỹ, Thế chiến II) sao chép MG42 sang đạn .30-06 nhưng tính sót chiều dài hành trình khi đổi mm sang inch nên kẹt cứng và bị xếp xó vĩnh viễn.",
-      "tdoll_note": "GFL1: MG3 ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo.",
+      "full_lore": "Phiên bản hiện đại hóa sau Thế chiến II của huyền thoại MG42 do Tây Đức (Rheinmetall) phát triển cuối thập niên 1950–1960: giữ khóa nòng con lăn và thay nóng nòng trong 3–5 giây, đổi sang đạn chuẩn 7.62×51mm NATO (~1.000–1.300 phát/phút), dùng dây M13 tự rã hoặc DM1 liền. Kẹp chung thùng là mẫu thử T24 Prototype (Saginaw Steering Gear, Mỹ) sao chép MG42 sang đạn .30-06 nhưng tính sót chiều dài hành trình khi quy đổi mm sang inch khiến súng kẹt cứng và bị xếp xó vĩnh viễn.",
+      "tdoll_note": "GFL1: MG3 (hậu duệ nhiệt huyết của đàn chị MG42) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/tdolls/gfl1_mg3_portrait.webp",
       "tdoll_name": "MG3",
@@ -2085,7 +2064,7 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "mắt sáng rực vuốt dọc thân súng và gạt thử lẫy thay nòng thần tốc",
+      "action": "mắt sáng rực khi vuốt dọc thân súng và gạt thử lẫy thay nòng thần tốc",
       "text": "Một nghìn hai trăm phát mỗi phút chuẩn 7.62 NATO, thay nóng nòng trong ba giây! Tôi nhất định phải mang khẩu MG3 này ra bãi bắn thử một loạt!",
       "sfx": "gun_rack"
     },
@@ -2096,8 +2075,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "lôi mẫu thử T24 soi khoang khóa nòng rồi vỗ đùi cười vang quán",
-      "text": "Ha ha ha!! Đổi bản vẽ từ milimet sang inch mà quên đo chiều dài đạn .30-06, làm khóa nòng đâm đầu kẹt cứng! Đúng truyền thuyết sai một ly đi cả khẩu đại liên!",
+      "action": "lôi khẩu mẫu thử T24 ra soi khoang khóa nòng rồi vỗ đùi cười vang dội cả quán cà phê",
+      "text": "Ha ha ha!! Đổi bản vẽ từ milimet sang inch mà quên đo chiều dài viên đạn .30-06, làm khóa nòng đâm đầu kẹt cứng! Đúng là truyền thuyết 'sai một ly đi cả khẩu đại liên' của đám kỹ sư thời xưa — dân cơ khí nhìn cái này chỉ biết cười chảy nước mắt!",
       "sfx": "table_slap"
     },
     {
@@ -2127,7 +2106,7 @@
       "expr": "confused",
       "slot": "left",
       "motion": "nod",
-      "action": "nằm dài trên ghế đệm ngáp nhẹ, lười biếng gật gù",
+      "action": "nằm dài trên ghế đệm ngáp nhẹ một cái, lười biếng gật gù",
       "text": "Ừm… MG3 chuẩn Đức trông gọn gàng tử tế hơn hẳn bản sao lỗi kia nhiều. Ít ra nó không tự khóa chết khóa nòng."
     },
     {
@@ -2137,7 +2116,7 @@
       "expr": "scared",
       "slot": "right",
       "motion": "shake",
-      "action": "vừa nghe tới dây đạn mắt xích tự rã liền ôm đầu rên rỉ",
+      "action": "vừa nghe tới cụm dây đạn mắt xích tự rã liền ôm đầu rên rỉ",
       "text": "Một nghìn hai trăm phát mỗi phút… tức là một nghìn hai trăm mắt xích thép rơi xuống sàn mỗi phút… ai sẽ là người đi quét đây trời ơi…",
       "sfx": "sweat_drop"
     },
@@ -2169,7 +2148,7 @@
       "expr": "shy",
       "slot": "left",
       "motion": "nod",
-      "action": "đứng dậy từ bàn góc đẩy kiện gỗ nhỏ cuối cùng trượt sát quầy trà, khoanh tay",
+      "action": "đứng dậy từ bàn góc đẩy chiếc kiện gỗ nhỏ gọn cuối cùng trượt lại sát quầy trà, khoanh tay giả vờ chẳng mảy may quan tâm",
       "text": "Thùng cuối cùng đấy. Đừng hiểu lầm — tôi chỉ thấy nó chắn lối đi của chị Centaureissi thôi.",
       "sfx": "crate_latch_open"
     },
@@ -2196,12 +2175,13 @@
       "universe": "GFL2",
       "image": "assets/weapons/t43_hk_g36c.webp",
       "bullets": [
-        "Phiên bản Compact ra mắt năm 2001, em út gọn nhất nhà G36 (5.56×45mm NATO, pít-tông ngắn, báng polymer gập ngang, nòng rút ngắn còn 228 mm cho CQB/SWAT).",
-        "Bỏ hẳn quai xách tích hợp ống ngắm cao thay bằng ray Picatinny phẳng chạy dọc lưng súng; móc dây đeo còn buộc một chiếc móc khóa hình chuột lang nước (capybara) nhỏ xíu.",
-        "Nhân sự gắn liền: GFL1: G36C ➔ GFL2: Cecilia (em gái ruột Centaureissi) · Chưa có mặt trên Elmo."
+        "Ra mắt năm 2001 bởi Heckler & Koch (Đức) — cô em út nhỏ gọn nhất đại gia đình G36 (5.56×45mm NATO, pít-tông ngắn, báng polymer gập ngang, nòng rút ngắn còn 228 mm cho CQB / SWAT).",
+        "Bỏ hẳn quai xách tích hợp ống ngắm cao thay bằng thanh ray Picatinny phẳng chạy dọc lưng súng.",
+        "Kỷ vật kẹt trên súng: một chiếc móc khóa hình chuột lang nước (capybara) nhỏ xíu buộc khéo léo ở móc dây đeo súng.",
+        "Nhân sự gắn liền: GFL1: G36C ➔ GFL2: Cecilia (em gái ruột Centaureissi, nhà đàm phán sắc sảo, tự tin, mê chuột lang nước) · Chưa có mặt trên tàu Elmo."
       ],
-      "full_lore": "Phiên bản Compact ra mắt năm 2001, em út gọn nhất nhà G36 (5.56×45mm NATO, pít-tông ngắn, báng polymer gập ngang, nòng rút ngắn còn 228 mm cho CQB/SWAT). Bỏ hẳn quai xách tích hợp ống ngắm cao thay bằng ray Picatinny phẳng chạy dọc lưng súng; móc dây đeo còn buộc một chiếc móc khóa hình chuột lang nước (capybara) nhỏ xíu.",
-      "tdoll_note": "GFL1: G36C ➔ GFL2: Cecilia (em gái ruột Centaureissi) · Chưa có mặt trên Elmo.",
+      "full_lore": "Ra mắt năm 2001 bởi Heckler & Koch (Đức) — cô em út nhỏ gọn nhất đại gia đình G36 (5.56×45mm NATO, pít-tông ngắn, báng polymer gập ngang, nòng rút ngắn còn 228 mm cho CQB / SWAT). Bỏ hẳn quai xách tích hợp ống ngắm cao thay bằng thanh ray Picatinny phẳng chạy dọc lưng súng. Kỷ vật kẹt trên súng: một chiếc móc khóa hình chuột lang nước (capybara) nhỏ xíu buộc khéo léo ở móc dây đeo súng.",
+      "tdoll_note": "GFL1: G36C ➔ GFL2: Cecilia (em gái ruột Centaureissi, nhà đàm phán sắc sảo, tự tin, mê chuột lang nước) · Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/tdolls/gfl2_cecilia_portrait.webp",
       "tdoll_name": "Cecilia",
@@ -2215,30 +2195,8 @@
       "expr": "sad",
       "slot": "left",
       "motion": "nod",
-      "action": "khựng bước đặt khay trà xuống quầy, nâng khẩu G36C bằng cả hai tay rồi chạm khẽ chiếc móc khóa capybara",
-      "text": "Thưa Chủ nhân… sau khẩu G36K của cô Andoris hôm trước, cuối cùng vũ khí của em gái em — Cecilia — cũng tìm đường về tới tận quán Zucchero rồi.",
-      "stage": [
-        {
-          "slot": "left",
-          "speaker": "centaureissi",
-          "expr": "sad"
-        },
-        {
-          "slot": "right",
-          "speaker": "springfield",
-          "expr": "neutral"
-        }
-      ]
-    },
-    {
-      "type": "dialogue",
-      "chapter": "w5",
-      "speaker": "centaureissi",
-      "expr": "sad",
-      "slot": "left",
-      "motion": "nod",
-      "action": "ánh mắt thoáng chút bùi ngùi",
-      "text": "Năm đó em đành lòng không cho con bé theo để nó học tự lập… không biết giờ cô em hay làm nũng xưa đã thành nhà đàm phán sắc sảo tới mức nào rồi.",
+      "action": "đang bưng khay trà bỗng khựng bước, nhẹ nhàng đặt khay xuống quầy rồi nâng khẩu G36C lên bằng cả hai tay; ngón tay bọc găng trắng khẽ chạm vào chiếc móc khóa capybara nhỏ xíu",
+      "text": "Thưa Chủ nhân… sau khẩu G36K của cô Andoris hôm trước, cuối cùng vũ khí của em gái em — Cecilia — cũng tìm đường về tới tận quán Zucchero rồi. Năm đó em nhẫn tâm không cho con bé đi theo để nó học cách tự đứng trên đôi chân mình… không biết giờ cô em hay làm nũng ngày xưa đã trở thành nhà đàm phán sắc sảo hay ranh mãnh tới mức nào rồi nữa.",
       "stage": [
         {
           "slot": "left",
@@ -2281,7 +2239,7 @@
       "expr": "shy",
       "slot": "right",
       "motion": "nod",
-      "action": "khoanh tay quay mặt đi giấu vẻ xúc động, lẳng lặng đẩy đĩa bánh ngọt tới gần",
+      "action": "khoanh tay quay mặt đi giấu vẻ xúc động, lẳng lặng đẩy thêm đĩa bánh ngọt tới gần Centaureissi",
       "text": "Hừ… thiết kế ray phẳng bỏ quai xách cao của bên H&K cũng tinh tế đấy. Tôi chỉ khen kỹ thuật thôi, đừng hiểu lầm. Ăn miếng bánh đi kẻo trà nguội hết bây giờ.",
       "sfx": "sweat_drop"
     },
@@ -2308,13 +2266,13 @@
       "universe": "GFL1",
       "image": "assets/weapons/t43_cz_scorpion_evo3.webp",
       "bullets": [
-        "Tiểu liên hiện đại ra mắt năm 2009 dựa trên nguyên mẫu Laugo, kế thừa tên huyền thoại Škorpion vz.",
+        "Mẫu tiểu liên hiện đại của hãng Česká zbrojovka Uherský Brod (Cộng hòa Séc), ra mắt năm 2009 dựa trên nguyên mẫu đột phá Laugo, mang tên kế thừa Škorpion vz.",
         "61 nhưng lột xác hoàn toàn.",
-        "Bắn 9×19mm từ băng polymer trong suốt 20/30 viên, khóa nòng đóng lùi tự do tốc độ tới ~1.150 phát/phút, thân polymer sợi thủy tinh siêu nhẹ (~2,77 kg), báng gập rút và tay kéo đảo hai bên.",
-        "Nhân sự gắn liền: GFL1: EVO 3 ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo."
+        "Bắn đạn 9×19mm từ băng polymer trong suốt 20 hoặc 30 viên, khóa nòng lùi tự do đóng tốc độ tới ~1.150 phát/phút, thân polymer sợi thủy tinh siêu nhẹ (~2,77 kg), báng gập kiêm kéo rút và tay kéo tĩnh đảo trái–phải.",
+        "Nhân sự gắn liền: GFL1: EVO 3 (hậu bối tinh thần của Skorpion vz. 61 và đồng hương Séc với Faye) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên tàu Elmo."
       ],
-      "full_lore": "Tiểu liên hiện đại ra mắt năm 2009 dựa trên nguyên mẫu Laugo, kế thừa tên huyền thoại Škorpion vz. 61 nhưng lột xác hoàn toàn. Bắn 9×19mm từ băng polymer trong suốt 20/30 viên, khóa nòng đóng lùi tự do tốc độ tới ~1.150 phát/phút, thân polymer sợi thủy tinh siêu nhẹ (~2,77 kg), báng gập rút và tay kéo đảo hai bên.",
-      "tdoll_note": "GFL1: EVO 3 ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo.",
+      "full_lore": "Mẫu tiểu liên hiện đại của hãng Česká zbrojovka Uherský Brod (Cộng hòa Séc), ra mắt năm 2009 dựa trên nguyên mẫu đột phá Laugo, mang tên kế thừa Škorpion vz. 61 nhưng lột xác hoàn toàn. Bắn đạn 9×19mm từ băng polymer trong suốt 20 hoặc 30 viên, khóa nòng lùi tự do đóng tốc độ tới ~1.150 phát/phút, thân polymer sợi thủy tinh siêu nhẹ (~2,77 kg), báng gập kiêm kéo rút và tay kéo tĩnh đảo trái–phải.",
+      "tdoll_note": "GFL1: EVO 3 (hậu bối tinh thần của Skorpion vz. 61 và đồng hương Séc với Faye) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/tdolls/gfl1_evo3_portrait.webp",
       "tdoll_name": "EVO 3",
@@ -2327,8 +2285,8 @@
       "expr": "smug",
       "slot": "right",
       "motion": "nod",
-      "action": "nhấc khẩu tiểu liên gõ lên băng polymer trong suốt, cười cáo già",
-      "text": "Fufu~ Bắn 9mm xả hơn nghìn một trăm phát mỗi phút, thân polymer chưa tới ba ký lại đảo tay kéo trái–phải. Đúng hậu bối hiện đại của bé Skorpion đấy~",
+      "action": "nhấc khẩu tiểu liên nhẹ tênh lên gõ nhẹ vào băng đạn polymer trong suốt, nhếch môi cười cáo già",
+      "text": "Fufu~ Bắn 9mm mà xả hơn một nghìn một trăm phát mỗi phút, thân toàn polymer nhẹ bẫng chưa tới ba ký lại đảo được tay kéo trái–phải. Đúng chất hậu bối hiện đại của bé Skorpion rồi đấy~",
       "sfx": "mag_insert",
       "bgm_cmd": "switch:gfl2_lounge"
     },
@@ -2349,7 +2307,7 @@
       "expr": "serious",
       "slot": "right",
       "motion": "nod",
-      "action": "nhấp ngụm trà Bá Tước thanh lịch, khe khẽ nhắc nhở",
+      "action": "nhấp ngụm trà Bá Tước thanh lịch, giọng khe khẽ nhắc nhở",
       "text": "Nhớ gạt sẵn sang nấc điểm xạ ba viên đấy, cô Lenna. Nếu không, cô sẽ thổi bay sạch cả băng ba mươi viên trong chưa đầy hai giây.",
       "sfx": "safety_click"
     },
@@ -2380,7 +2338,7 @@
       "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "cẩn thận tháo chiếc móc khóa chuột lang nước bọc vào khăn tay trắng rồi cất trang trọng vào túi tạp dề",
+      "action": "cẩn thận tháo chiếc móc khóa chuột lang nước khỏi dây đeo, bọc vào chiếc khăn tay trắng sạch rồi cất trang trọng vào túi tạp dề",
       "text": "Chiếc móc khóa này em xin phép giữ lại, thưa Chủ nhân — cho tới ngày Cecilia tự tay trở về nhận.",
       "sfx": "safety_click",
       "bgm_cmd": "switch:zucchero",
@@ -2405,7 +2363,7 @@
       "expr": "starryeye",
       "slot": "left",
       "motion": "nod",
-      "action": "giơ cao tờ ghi chú ăn kiêng, mắt sáng lấp lánh như sao",
+      "action": "giơ cao tờ ghi chú ăn kiêng, hai mắt sáng lấp lánh như sao",
       "text": "Chị Springfield ơi, sáng mai nhớ nướng một khay bánh kem thật to thật thơm đặt ngay cửa quán nha!! Em hứa sẽ đứng canh bé Yoohee không cho ăn quá ba miếng đâu!"
     },
     {
@@ -2415,7 +2373,7 @@
       "expr": "excited",
       "slot": "right",
       "motion": "bounce",
-      "action": "kéo tay áo M590 cười toe toét, khóe miệng còn dính vụn bánh quy",
+      "action": "kéo tay áo M590 cười toe toét, khóe miệng vẫn còn dính vụn bánh quy",
       "text": "Chị M590, sáng mai sáu giờ đúng ra sân bắn nhé! Em mang bánh, chị mang súng, bơm tay đấu bán tự động A.R.G.O. — ai thua bao bánh buổi trưa nha!"
     },
     {
@@ -2434,21 +2392,10 @@
       "speaker": "mayling",
       "expr": "happy",
       "slot": "right",
-      "motion": "nod",
-      "action": "gập cuốn sổ kiểm kê, nhìn sàn gỗ quán trà sạch bóng rồi thở phào sung sướng",
-      "text": "Cuối cùng cũng có buổi khui hàng thơm mùi bánh ngọt mà không có sợi mắt xích nào văng đầy sàn… Chỉ huy ơi, hay từ mai chuyển hẳn bàn kiểm kê lên Café Zucchero luôn nhé?"
-    },
-    {
-      "type": "dialogue",
-      "chapter": "outro",
-      "speaker": "centaureissi",
-      "expr": "happy",
-      "slot": "left",
-      "motion": "nod",
-      "action": "đặt tách trà xuống đĩa cạch nhẹ, nở nụ cười chuẩn mực",
-      "text": "Chỉ khi nào cô ký cam kết không để lọt một giọt dầu máy nào qua ngưỡng cửa thôi, Mayling.",
-      "sfx": "book_slam",
-      "fx": "deadpan"
+      "motion": "bounce",
+      "action": "gập cuốn sổ kiểm kê lại, nhìn xuống mặt sàn gỗ quán trà sạch bóng rồi ôm ngực thở phào sung sướng",
+      "text": "Cuối cùng cũng có một buổi khui hàng thơm mùi bánh ngọt mà không có sợi mắt xích thép nào văng đầy sàn… Chỉ huy ơi, hay từ mai cho em chuyển hẳn văn phòng kiểm kê lên Café Zucchero luôn đi ạ!!",
+      "sfx": "book_slam"
     }
   ],
   "summary_table": {
@@ -2467,8 +2414,8 @@
         "weapon": "Daewoo K2",
         "image": "assets/weapons/t43_daewoo_k2.webp",
         "mod": "Hàn Quốc (ADD & Daewoo, 1984)",
-        "feature": "Súng trường 5.56mm (pít-tông AK + thân AR, van 4 nấc, báng gập)",
-        "personnel": "Vepley, Sharkry, Asteria, Koleda, Yoohee",
+        "feature": "5.56×45mm NATO (Pít-tông AK + thân AR, van 4 nấc, báng gập)",
+        "personnel": "Yoohee (K2)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
         "jump_step": 17
       },
@@ -2477,8 +2424,8 @@
         "weapon": "FN Five-seveN Mk2",
         "image": "assets/weapons/t43_fn_fiveseven.webp",
         "mod": "Bỉ (FN Herstal)",
-        "feature": "Súng lục 5.7×28mm (20v, ~610 g polymer, xuyên giáp mềm)",
-        "personnel": "Cheeta, Leva, Colphne, Five-seveN",
+        "feature": "5.7×28mm (20v, ~610g polymer, xuyên giáp mềm)",
+        "personnel": "Five-seveN (cặp Mityl / P90)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
         "jump_step": 26
       },
@@ -2487,40 +2434,40 @@
         "weapon": "Benelli M4 / M1014",
         "image": "assets/weapons/t43_benelli_m4.webp",
         "mod": "Ý (Benelli Armi, 1999)",
-        "feature": "Shotgun 12-Gauge (hệ A.R.G.O. 2 pít-tông tự xả khí, 5+1–7+1v)",
-        "personnel": "Sabrina, M590, Helen, M1014",
+        "feature": "12-Gauge (Hệ A.R.G.O. 2 pít-tông tự xả khí, 5+1 đến 7+1v)",
+        "personnel": "M1014",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 36
+        "jump_step": 35
       },
       {
         "stt": "4",
         "weapon": "Rheinmetall MG3 & Mẫu Thử T24",
         "image": "assets/weapons/t43_mg3.webp",
-        "mod": "Tây Đức (Rheinmetall) & Mỹ",
-        "feature": "Đại liên 7.62×51mm NATO (1.000–1.300 RPM; kèm T24 .30-06)",
-        "personnel": "Negev, Balthilde, Peritya, MG3",
+        "mod": "Tây Đức (Rheinmetall) & Mỹ (Saginaw)",
+        "feature": "7.62×51mm NATO (1000–1300 RPM; kèm mẫu thử lỗi T24 .30-06)",
+        "personnel": "MG3 (hậu duệ MG42)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 42
+        "jump_step": 41
       },
       {
         "stt": "5",
         "weapon": "Heckler & Koch G36C",
         "image": "assets/weapons/t43_hk_g36c.webp",
         "mod": "Đức (Heckler & Koch, 2001)",
-        "feature": "Carbine CQB 5.56mm (nòng 228 mm, ray phẳng bỏ quai xách)",
-        "personnel": "Centaureissi, Springfield, Makiatto, Cecilia",
+        "feature": "5.56×45mm NATO (Nòng 228mm, ray phẳng bỏ quai xách, báng gập)",
+        "personnel": "Cecilia (G36C) — em gái Centaureissi",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 53
+        "jump_step": 52
       },
       {
         "stt": "6",
         "weapon": "CZ Scorpion EVO 3 A1",
         "image": "assets/weapons/t43_cz_scorpion_evo3.webp",
         "mod": "Séc (Česká zbrojovka, 2009)",
-        "feature": "Tiểu liên 9×19mm (băng trong 20/30v, ~1.150 RPM, ~2,77 kg)",
-        "personnel": "Leva, Lenna, Welrod, EVO 3",
+        "feature": "9×19mm (Băng trong 20/30v, ~1150 RPM, ~2,77 kg, tay kéo đảo)",
+        "personnel": "EVO 3 (hậu bối Skorpion)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
-        "jump_step": 59
+        "jump_step": 57
       }
     ]
   }

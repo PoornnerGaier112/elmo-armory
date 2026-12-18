@@ -3,7 +3,7 @@
   "episode": "39",
   "series": "Elmo Gun Fact",
   "short_tag": "TẬP 39 // TỪ BỤI ĐỎ THỦ ĐÔ ĐẾN 'CÁ NGỪ",
-  "title": "Mùa 5 — Tập 39: Từ Bụi Đỏ Thủ Đô Đến 'Cá Ngừ Chiến Thuật'",
+  "title": "Mùa 5 — Tập 39: Khoang Khí Tài Tàu Elmo — Từ Bụi Đỏ Thủ Đô Đến 'Cá Ngừ Chiến Thuật'",
   "subtitle": "",
   "prev_ep": {
     "key": "ep38",
@@ -1420,7 +1420,7 @@
       "bg_zoom": 1.0,
       "bgm_cmd": "switch:vn_banter",
       "tag": "ELMO GUN FACT · TẬP 39",
-      "title": "Mùa 5 — Tập 39: Từ Bụi Đỏ Thủ Đô Đến 'Cá Ngừ Chiến Thuật'",
+      "title": "Mùa 5 — Tập 39: Khoang Khí Tài Tàu Elmo — Từ Bụi Đỏ Thủ Đô Đến 'Cá Ngừ Chiến Thuật'",
       "text": "",
       "clear_stage": true,
       "sfx": "crate_latch_open"
@@ -1429,7 +1429,7 @@
       "type": "narration",
       "chapter": "intro",
       "bg": "armory_main",
-      "text": "Nắp thùng gỗ bật tung đánh rầm giữa khoang xưởng, kéo theo làn bụi đỏ nồng mùi sắt gỉ của Thủ đô Hoang tàn.",
+      "text": "KÉT—RẦM! Nắp thùng đầu tiên bật tung giữa khoang khí tài.",
       "screen_shake": true
     },
     {
@@ -1439,8 +1439,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "giơ cờ-lê lên đầy khí thế",
-      "text": "Khui hàng! Chín khẩu mới, em thề hôm nay không khẩu nào xả mắt xích đầy sàn đâu! Chính chủ ở tàu là 0 trên 9, chỉ có F2000 với M1911 còn vắng thôi!"
+      "action": "đạp tung nắp thùng đầu tiên, giơ cờ-lê lên như cầm cờ chiến thắng",
+      "text": "Khui hàng! Tám kiện hàng tách chuẩn thành chín khẩu súng, và em thề hôm nay không khẩu nào xả mắt xích dây đạn đầy sàn đâu! À, báo nhanh sổ I.O.P cho Chỉ huy luôn: đợt này 0 trên 9 chính chủ đích danh đang đứng tại tàu — chỉ có F2000 và tiền bối M1911 đang vắng mặt thôi!"
     },
     {
       "type": "dialogue",
@@ -1449,8 +1449,8 @@
       "expr": "smug",
       "slot": "right",
       "motion": "nod",
-      "action": "đặt thùng thứ hai xuống bàn đánh rầm, ngoáy tai",
-      "text": "Em thề câu đó từ hôm bữa rồi. Mở lẹ đi, thùng này nồng mùi bụi đỏ Thủ đô, chị ngửi là biết toàn hàng cổ.",
+      "action": "vác thùng gỗ thứ hai đặt cái rầm lên bàn, ngoáy tai",
+      "text": "Em thề câu đó từ hôm bữa rồi. Thôi mở lẹ đi, thùng này nồng mùi bụi đỏ với gỉ sét Thủ đô, chị ngửi là biết toàn hàng cổ.",
       "sfx": "metal_clang_heavy"
     },
     {
@@ -1460,8 +1460,8 @@
       "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "khoanh tay liếc dãy thùng cũ, giọng lạnh băng",
-      "text": "Thủ đô Hoang tàn à? Cô chắc chắn bên trong không lại lòi ra cục gạch 10mm phì đại hay súng săn khóa nòng tay trái như đất Boston đấy chứ?"
+      "action": "khoanh tay liếc xuống dãy thùng gỗ cũ kỹ đầu bàn, giọng lạnh băng đầy cảnh giác",
+      "text": "Thủ đô Hoang tàn à? Mayling, cô chắc chắn trong mấy cái hòm đó không lại lòi ra khẩu súng lục 10mm phì đại như cục gạch với khẩu súng săn khóa nòng tay trái tật nguyền như ở cái đất Boston này đấy chứ?"
     },
     {
       "type": "dialogue",
@@ -1496,11 +1496,12 @@
       "universe": "Fallout 3",
       "image": "custom_images/p2_t39_cw_10mm.png",
       "bullets": [
-        "Khẩu súng lục quân dụng N99 10mm kinh điển biên chế Quân đội Mỹ từ năm 2051 thay cho N80, siêu bền và dễ tháo lắp giữa bão bụi phóng xạ.",
-        "Vóc dáng vuông vức gọn gàng, cân đối hơn hẳn 'cục gạch 10mm' phì đại ngoài Commonwealth; kiện hàng kèm hai bản độc bản Colonel Autumn's 10mm và Weathered 10mm.",
+        "Khẩu súng lục quân dụng N99 10mm kinh điển của Thủ đô Hoang tàn và Mojave, chính thức biên chế Quân đội Mỹ từ năm 2051 thay cho N80, nổi tiếng siêu bền và dễ tháo lắp bảo dưỡng giữa bão bụi phóng xạ.",
+        "Vóc dáng vuông vức, gọn gàng và cân đối hơn hẳn khẩu 'cục gạch 10mm' phì đại của vùng Commonwealth.",
+        "Gói hàng có kèm hai biến thể độc bản nức tiếng là Colonel Autumn's 10mm và Weathered 10mm.",
         "Nhân sự gắn liền: Không có chính chủ."
       ],
-      "full_lore": "Khẩu súng lục quân dụng N99 10mm kinh điển biên chế Quân đội Mỹ từ năm 2051 thay cho N80, siêu bền và dễ tháo lắp giữa bão bụi phóng xạ. Vóc dáng vuông vức gọn gàng, cân đối hơn hẳn 'cục gạch 10mm' phì đại ngoài Commonwealth; kiện hàng kèm hai bản độc bản Colonel Autumn's 10mm và Weathered 10mm.",
+      "full_lore": "Khẩu súng lục quân dụng N99 10mm kinh điển của Thủ đô Hoang tàn và Mojave, chính thức biên chế Quân đội Mỹ từ năm 2051 thay cho N80, nổi tiếng siêu bền và dễ tháo lắp bảo dưỡng giữa bão bụi phóng xạ. Vóc dáng vuông vức, gọn gàng và cân đối hơn hẳn khẩu 'cục gạch 10mm' phì đại của vùng Commonwealth. Gói hàng có kèm hai biến thể độc bản nức tiếng là Colonel Autumn's 10mm và Weathered 10mm.",
       "tdoll_note": "Không có chính chủ.",
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_mdpl13.webp",
@@ -1514,8 +1515,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "nhấc súng lên cân nhẹ trên tay rồi thở phào",
-      "text": "Ơn trời… Cuối cùng cũng có một khẩu 10mm đất hoang ra hình ra dáng! Không còn cái cục gạch phì đại như đám hàng bản địa ngoài Commonwealth nữa!",
+      "action": "thò đầu nhìn khẩu súng, nhấc lên cân nhẹ trên lòng bàn tay rồi thở phào dài như vừa gỡ được tảng đá trong bụng",
+      "text": "Ơn trời… Cuối cùng cũng có một khẩu 10mm đất hoang ra hình ra dáng! Không còn cái cục gạch ba-banh phì đại như mấy khẩu bản địa ngoài Commonwealth nữa!",
       "stage": [
         {
           "slot": "left",
@@ -1537,8 +1538,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "rút Mark 23 khỏi bao giơ ngang, nép vào tay Chỉ huy làm nũng",
-      "text": "Nyaa~ Chị Asteria nói cục gạch thì nhìn khẩu của em đi nè Darling! Mark 23 cỡ .45 ACP mới gọi là ngầu, cây gỉ sét này chỉ đáng đem nhóm bếp thôi~",
+      "action": "rút Mark 23 khỏi bao, giơ ngang cây Weathered 10mm rồi nép vào tay Chỉ huy làm nũng",
+      "text": "Nyaa~ Chị Asteria nói cục gạch thì nhìn khẩu của em đi nè Darling! To thì to, nhưng Mark 23 với sức dừng .45 ACP mới gọi là ngầu. Cây gỉ sét này đứng cạnh em chỉ đáng đem đi nhóm bếp thôi~",
       "stage": [
         {
           "slot": "left",
@@ -1560,7 +1561,7 @@
       "slot": "left",
       "motion": "nod",
       "action": "liếc cây Mark 23 rồi hừ mũi đáp gọn",
-      "text": "Ít ra khẩu N99 này đút vừa bao tiêu chuẩn mà không nặng như đeo tạ — còn của em to thật nhưng đâu giả vờ làm 10mm rồi lòi ra dáng gạch xây nhà.",
+      "text": "Ít ra khẩu N99 này đút vừa bao da tiêu chuẩn mà không nặng như đeo cục tạ bên hông — còn của em to thật, nhưng không giả vờ làm súng 10mm rồi lòi ra cái dáng gạch xây nhà. Hai chuyện khác nhau hoàn toàn nhé.",
       "stage": [
         {
           "slot": "left",
@@ -1581,8 +1582,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "cầm cây Colonel Autumn's 10mm lên gõ cờ-lê, cười khà khà",
-      "text": "Cây này còn ít gỉ hơn mấy cây kia. Cứ để hai đứa cãi nhau đi, chị lau dầu xong là đứa nào cũng đòi xin ngay."
+      "action": "cầm cây Colonel Autumn's 10mm lên, gõ cờ-lê vào thân súng cười khà khà",
+      "text": "Cây này còn ít gỉ hơn mấy cây kia. Cứ để hai đứa cãi nhau đi, chị lau dầu cho nó xong thì đứa nào cũng muốn xin."
     },
     {
       "type": "weapon_card",
@@ -1597,11 +1598,12 @@
       "universe": "Fallout 3",
       "image": "custom_images/p2_t39_cw_hunting.png",
       "bullets": [
-        "Súng trường săn lên đạn tay cổ điển của Thủ đô Hoang tàn, dùng đạn .32 hoặc .308, thân gỗ chắp vá nẹp sắt hậu tận thế.",
-        "Điểm ăn tiền khiến giới thợ súng thở phào: chốt khóa nòng và cửa hất vỏ nằm đúng bên PHẢI chuẩn người thuận tay phải, chấm dứt thảm họa hất vỏ nóng vào mặt ở Boston; kèm bản độc bản hoàn mỹ Ol' Painless của gã tự xưng 'Tổng thống Dave'.",
+        "Khẩu súng trường săn lên đạn tay cổ điển của Thủ đô Hoang tàn, bản độc lập tái hiện nguyên bản (dùng đạn .32 hoặc .308, thân gỗ chắp vá nẹp sắt hậu tận thế).",
+        "Điểm ăn tiền khiến giới thợ súng rơi nước mắt xúc động: chốt khóa nòng và cửa hất vỏ nằm đúng bên PHẢI chuẩn người thuận tay phải, chấm dứt hoàn toàn thảm họa khóa nòng tay trái tự hất vỏ nóng vào mặt ở Commonwealth!",
+        "Hòm hàng còn kèm bản độc bản hoàn mỹ không một vết xước Ol' Painless của gã tự xưng 'Tổng thống Dave'.",
         "Nhân sự gắn liền: Không có chính chủ."
       ],
-      "full_lore": "Súng trường săn lên đạn tay cổ điển của Thủ đô Hoang tàn, dùng đạn .32 hoặc .308, thân gỗ chắp vá nẹp sắt hậu tận thế. Điểm ăn tiền khiến giới thợ súng thở phào: chốt khóa nòng và cửa hất vỏ nằm đúng bên PHẢI chuẩn người thuận tay phải, chấm dứt thảm họa hất vỏ nóng vào mặt ở Boston; kèm bản độc bản hoàn mỹ Ol' Painless của gã tự xưng 'Tổng thống Dave'.",
+      "full_lore": "Khẩu súng trường săn lên đạn tay cổ điển của Thủ đô Hoang tàn, bản độc lập tái hiện nguyên bản (dùng đạn .32 hoặc .308, thân gỗ chắp vá nẹp sắt hậu tận thế). Điểm ăn tiền khiến giới thợ súng rơi nước mắt xúc động: chốt khóa nòng và cửa hất vỏ nằm đúng bên PHẢI chuẩn người thuận tay phải, chấm dứt hoàn toàn thảm họa khóa nòng tay trái tự hất vỏ nóng vào mặt ở Commonwealth! Hòm hàng còn kèm bản độc bản hoàn mỹ không một vết xước Ol' Painless của gã tự xưng 'Tổng thống Dave'.",
       "tdoll_note": "Không có chính chủ.",
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_mdpl13.webp",
@@ -1614,7 +1616,7 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "xoay thử chốt khóa nòng một nhịp êm ru, mắt sáng lên nhẹ nhõm",
+      "action": "xoay thử chốt khóa nòng một nhịp êm ru, mắt sáng rực nhẹ nhõm",
       "text": "Chốt khóa nòng nằm bên phải, đúng chuẩn người thuận tay phải! Chỉ cần đặt đúng bên thôi mà đã nhân văn gấp trăm lần rồi.",
       "sfx": "gun_rack"
     },
@@ -1625,8 +1627,8 @@
       "expr": "excited",
       "slot": "right",
       "motion": "bounce",
-      "action": "gật đầu lia lịa, vỗ đùi đồng cảm",
-      "text": "Chuẩn không cần chỉnh! Mỗi lần nhìn con Obrez lật trái trong tủ kính bảo tàng là cổ tay tôi lại nhức nhối — súng săn đất Boston hất vỏ vào mặt xạ thủ, tức thay!"
+      "action": "gật đầu lia lịa, vỗ đùi đầy đồng cảm",
+      "text": "Chuẩn không cần chỉnh! Chứ mỗi lần nhìn con Obrez lật trái nằm trong tủ kính bảo tàng kia là cổ tay tôi lại thấy nhức nhối — đám súng săn bản địa ngoài Boston cứ hất vỏ nóng vào mặt xạ thủ, tôi nhìn mà tức thay!"
     },
     {
       "type": "dialogue",
@@ -1646,7 +1648,7 @@
       "expr": "smug",
       "slot": "right",
       "motion": "nod",
-      "action": "chống cằm nhìn khẩu Ol' Painless không tì vết, cười khẩy châm biếm",
+      "action": "chống cằm nhìn khẩu Ol' Painless sạch tinh tươm không tì vết, cười khẩy đầy châm biếm",
       "text": "Fufu~ Khẩu này từng thuộc về một gã tự xưng 'Tổng thống' ở cái xóm có đúng năm căn nhà tôn rách ngoài Thủ đô đấy. Tổng thống năm căn nhà, nghe oai chưa?"
     },
     {
@@ -1657,7 +1659,7 @@
       "slot": "left",
       "motion": "nod",
       "action": "nín cười, khẽ che miệng bằng tách trà",
-      "text": "Năm căn nhà… vậy cả nước của ông ấy còn nhỏ hơn trường bắn trên tàu mình. Cơ mà tay đó giữ súng kỹ thật, khẩu Ol' Painless này bắn êm miễn chê."
+      "text": "Năm căn nhà… vậy cả cái nước của ông ấy còn nhỏ hơn khu tập bắn trên tàu chúng ta. Nhưng mà tay đó giữ súng kỹ thật, khẩu Ol' Painless này bắn êm miễn chê."
     },
     {
       "type": "weapon_card",
@@ -1672,11 +1674,11 @@
       "universe": "Fallout 3",
       "image": "custom_images/p2_t39_cw_32.png",
       "bullets": [
-        "Súng lục ổ xoay 5 viên cỡ .32 tiền chiến gỉ sét dáng khung nhỏ kiểu Smith & Wesson / Iver Johnson, dùng chung đạn .32 với Hunting Rifle Thủ đô (khác hẳn khẩu .32 tự chế của đám Raider).",
-        "Sát thương khá khiêm tốn, đi vào huyền thoại là vũ khí khởi đầu của cư dân Vault 101 chuyên dùng bắn gián Radroach.",
+        "Khẩu súng lục ổ xoay 5 viên cỡ .32 tiền chiến gỉ sét (dáng cổ điển khung nhỏ kiểu Smith & Wesson / Iver Johnson, dùng chung đạn .32 với Hunting Rifle Thủ đô — khác hẳn khẩu .32 Makeshift tự chế của đám Raider).",
+        "Sát thương khá khiêm tốn, đi vào huyền thoại là vũ khí khởi đầu thân thuộc của cư dân Vault 101 chuyên dùng đi bắn gián Radroach.",
         "Nhân sự gắn liền: Không có chính chủ."
       ],
-      "full_lore": "Súng lục ổ xoay 5 viên cỡ .32 tiền chiến gỉ sét dáng khung nhỏ kiểu Smith & Wesson / Iver Johnson, dùng chung đạn .32 với Hunting Rifle Thủ đô (khác hẳn khẩu .32 tự chế của đám Raider). Sát thương khá khiêm tốn, đi vào huyền thoại là vũ khí khởi đầu của cư dân Vault 101 chuyên dùng bắn gián Radroach.",
+      "full_lore": "Khẩu súng lục ổ xoay 5 viên cỡ .32 tiền chiến gỉ sét (dáng cổ điển khung nhỏ kiểu Smith & Wesson / Iver Johnson, dùng chung đạn .32 với Hunting Rifle Thủ đô — khác hẳn khẩu .32 Makeshift tự chế của đám Raider). Sát thương khá khiêm tốn, đi vào huyền thoại là vũ khí khởi đầu thân thuộc của cư dân Vault 101 chuyên dùng đi bắn gián Radroach.",
       "tdoll_note": "Không có chính chủ.",
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_mdpl13.webp",
@@ -1689,8 +1691,8 @@
       "expr": "smile",
       "slot": "right",
       "motion": "shake",
-      "action": "xoay thử ổ đạn kêu cọt kẹt, lắc đầu kiêu hãnh",
-      "text": "Năm viên, lại còn gỉ sét hở khe thế này. Khẩu của tiền bối ta có tận bảy viên cơ chế đẩy tiến kín khí, bóp cò phát nào chắc phát ấy, chẳng rò hơi nào.",
+      "action": "xoay thử ổ đạn kêu lách cách cọt kẹt, lắc đầu thở dài đầy vẻ kiêu hãnh của bậc tiền bối",
+      "text": "Năm viên, lại còn gỉ sét hở khe thế này. Khẩu của tiền bối ta có tận bảy viên cơ chế đẩy tiến kín khí, bóp cò là một phát ra một phát, chẳng rò hơi nào.",
       "sfx": "revolver_spin"
     },
     {
@@ -1700,8 +1702,8 @@
       "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "chen sát bên Chỉ huy, nháy mắt cười ranh mãnh",
-      "text": "Ôi chao, bà cụ Nagant chê hàng kìa~ Chỉ huy cầm khẩu này dắt túi đi dọa gián Radroach quanh tàu cho đỡ tốn đạn xịn đi mà~ Zako~ gián còn chả thèm sợ đâu~",
+      "action": "chen vào bên cạnh Chỉ huy, nháy mắt cười tít ranh mãnh",
+      "text": "Ôi chao, bà cụ Nagant chê hàng kìa~ Chỉ huy ơi, cầm khẩu này dắt túi đi dọa gián Radroach quanh tàu cho đỡ tốn đạn xịn đi mà~ Zako~ gián còn chẳng thèm sợ đâu~",
       "stage": [
         {
           "slot": "left",
@@ -1745,7 +1747,7 @@
       "slot": "left",
       "motion": "recoil",
       "action": "ôm đầu, lè lưỡi cười khúc khích",
-      "text": "Á~ đau~ Zako~ xin lỗi cả tiền bối lẫn cái ổ xoay rỉ sét nha~",
+      "text": "Á~ đau~ Zako~ xin lỗi cả tiền bối lẫn cái ổ xoay rỉ sét~",
       "stage": [
         {
           "slot": "left",
@@ -1767,7 +1769,7 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "kéo thùng sắt mới lên, ánh sáng xanh hắt ra qua khe tản nhiệt",
+      "action": "kéo thùng sắt mới lên, thổi bụi để lộ ánh sáng xanh lờ mờ hắt ra từ khe tản nhiệt",
       "text": "Hết đồ cổ Thủ đô rồi, giờ tới đồ phát sáng Mojave. Đứng lùi lại chút nhé, thùng này nồng mùi pin Energy Cell đó!",
       "sfx": "crate_latch_open"
     },
@@ -1775,7 +1777,7 @@
       "type": "narration",
       "chapter": "w3",
       "bg": "armory_workbench",
-      "text": "Nghe tới mùi pin năng lượng, Cheeta lập tức bỏ ngang ly nước ngọt, lao vọt tới vỗ cái bộp lên nắp hòm đầu tiên.",
+      "text": "Nghe tới mùi pin năng lượng, Cheeta (MP7) lập tức bỏ ngang ly nước ngọt, lao vọt tới vỗ cái BỘP! lên nắp hòm đầu tiên.",
       "sfx": "table_slap"
     },
     {
@@ -1801,11 +1803,11 @@
       "universe": "Fallout: New Vegas",
       "image": "custom_images/p2_t39_aep7.png",
       "bullets": [
-        "Súng lục laser AEP-7 góc cạnh sắc nét chuẩn tiền chiến dùng pin Energy Cell, gọn gàng thực dụng hơn khối Laser Pistol vuông cồng kềnh ở Boston.",
-        "Kèm độc bản huyền thoại Pew-Pew (phần thưởng đổi 50 nắp chai sao Sunset Sarsaparilla ngoài Mojave): mỗi phát đốt liền 5 viên Energy Cell (chỉ bắn được 2 phát mỗi băng) nhưng chí mạng đủ thiêu mục tiêu thành tro tàn.",
+        "Khẩu súng lục laser AEP-7 góc cạnh sắc nét chuẩn tiền chiến vùng Thủ đô và Mojave (dùng pin Energy Cell, gọn gàng thực dụng hơn hẳn khối Laser Pistol vuông cồng kềnh ở Commonwealth).",
+        "Đi kèm siêu phẩm độc bản huyền thoại Pew-Pew, phần thưởng đổi 50 nắp chai sao Sunset Sarsaparilla ở Mojave: mỗi phát bóp cò đốt liền 5 viên Energy Cell (một băng chỉ bắn được vỏn vẹn 2 phát!) nhưng đổi lại cú bắn chí mạng thiêu rụi mục tiêu thành một đống tro tàn!",
         "Nhân sự gắn liền: Không có chính chủ."
       ],
-      "full_lore": "Súng lục laser AEP-7 góc cạnh sắc nét chuẩn tiền chiến dùng pin Energy Cell, gọn gàng thực dụng hơn khối Laser Pistol vuông cồng kềnh ở Boston. Kèm độc bản huyền thoại Pew-Pew (phần thưởng đổi 50 nắp chai sao Sunset Sarsaparilla ngoài Mojave): mỗi phát đốt liền 5 viên Energy Cell (chỉ bắn được 2 phát mỗi băng) nhưng chí mạng đủ thiêu mục tiêu thành tro tàn.",
+      "full_lore": "Khẩu súng lục laser AEP-7 góc cạnh sắc nét chuẩn tiền chiến vùng Thủ đô và Mojave (dùng pin Energy Cell, gọn gàng thực dụng hơn hẳn khối Laser Pistol vuông cồng kềnh ở Commonwealth). Đi kèm siêu phẩm độc bản huyền thoại Pew-Pew, phần thưởng đổi 50 nắp chai sao Sunset Sarsaparilla ở Mojave: mỗi phát bóp cò đốt liền 5 viên Energy Cell (một băng chỉ bắn được vỏn vẹn 2 phát!) nhưng đổi lại cú bắn chí mạng thiêu rụi mục tiêu thành một đống tro tàn!",
       "tdoll_note": "Không có chính chủ.",
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_freeside.webp",
@@ -1819,8 +1821,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "jump",
-      "action": "đọc tấm nhãn bản độc bản, ôm bụng cười lăn",
-      "text": "Pew-Pew! Hahaha! Ai đời lùng khắp sa mạc gom tận năm mươi nắp chai nước ngọt hình ngôi sao, chỉ để đổi lấy khẩu súng bắn hai phát là hết sạch pin?!"
+      "action": "đọc tấm nhãn đính kèm bản độc bản, ôm bụng cười lăn",
+      "text": "Pew-Pew! Hahaha! Ai đời lùng sục khắp sa mạc thu gom tận 50 cái nắp chai nước ngọt hình ngôi sao, chỉ để đổi lấy khẩu súng tên Pew-Pew bắn hai phát là hết pin?!"
     },
     {
       "type": "dialogue",
@@ -1829,7 +1831,7 @@
       "expr": "serious",
       "slot": "right",
       "motion": "nod",
-      "action": "khoanh tay đứng bên cạnh, lạnh lùng đọc dòng sát thương không ngẩng đầu",
+      "action": "khoanh tay đứng bên cạnh, lạnh lùng đọc dòng thông số sát thương mà không ngẩng đầu",
       "text": "Hai phát là đủ.",
       "fx": "deadpan"
     },
@@ -1878,11 +1880,11 @@
       "universe": "Fallout: New Vegas",
       "image": "custom_images/p2_t39_recharger_rifle.png",
       "bullets": [
-        "Súng trường năng lượng tự hồi điện kinh điển vùng Mojave: kết hợp báng gỗ cổ điển với lò phát điện vi mô (Microfusion Breeder) tự sạc 7 phát liên tục mà không cần mang theo viên đạn nào.",
-        "Hỏa lực vừa phải nhưng vô hạn đạn, cực kỳ lý tưởng cho dân định cư hoặc lính tuần tra giữ chốt dài ngày.",
+        "Khẩu súng trường năng lượng tự hồi điện kinh điển vùng Mojave: thân kết hợp báng gỗ cổ điển với lò phát điện vi mô (Microfusion Breeder) tự sạc 7 phát liên tục mà hoàn toàn không cần mang theo một viên đạn nào!",
+        "Hỏa lực không quá khủng nhưng vô hạn đạn, cực kỳ lý tưởng cho dân định cư hoặc lính tuần tra giữ chốt dài ngày.",
         "Nhân sự gắn liền: Không có chính chủ."
       ],
-      "full_lore": "Súng trường năng lượng tự hồi điện kinh điển vùng Mojave: kết hợp báng gỗ cổ điển với lò phát điện vi mô (Microfusion Breeder) tự sạc 7 phát liên tục mà không cần mang theo viên đạn nào. Hỏa lực vừa phải nhưng vô hạn đạn, cực kỳ lý tưởng cho dân định cư hoặc lính tuần tra giữ chốt dài ngày.",
+      "full_lore": "Khẩu súng trường năng lượng tự hồi điện kinh điển vùng Mojave: thân kết hợp báng gỗ cổ điển với lò phát điện vi mô (Microfusion Breeder) tự sạc 7 phát liên tục mà hoàn toàn không cần mang theo một viên đạn nào! Hỏa lực không quá khủng nhưng vô hạn đạn, cực kỳ lý tưởng cho dân định cư hoặc lính tuần tra giữ chốt dài ngày.",
       "tdoll_note": "Không có chính chủ.",
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_freeside.webp",
@@ -1943,10 +1945,10 @@
       "universe": "Fallout: New Vegas",
       "image": "custom_images/p2_t39_recharger_pistol.png",
       "bullets": [
-        "Phiên bản súng lục gọn nhẹ dùng chung lò tự phát điện vùng Mojave, nổi tiếng với biến thể độc bản siêu đắt giá MF Hyperbreeder Alpha: tháo bỏ giới hạn bắn chậm, chuyển thẳng sang chế độ liên thanh tốc độ cao kết hợp bộ tụ tự sạc siêu tốc, biến nó thành súng phụ năng lượng cận chiến đáng sợ bậc nhất đất hoang.",
+        "Phiên bản súng lục gọn nhẹ dùng chung công nghệ lò tự phát điện vùng Mojave, đặc biệt nổi tiếng với biến thể độc bản siêu đắt giá MF Hyperbreeder Alpha: tháo bỏ hoàn toàn giới hạn bắn chậm, chuyển thẳng sang chế độ bắn liên thanh tốc độ cao kết hợp bộ tụ tự sạc điện siêu tốc, trở thành một trong những khẩu súng phụ năng lượng cận chiến đáng sợ nhất vùng đất hoang!",
         "Nhân sự gắn liền: Không có chính chủ."
       ],
-      "full_lore": "Phiên bản súng lục gọn nhẹ dùng chung lò tự phát điện vùng Mojave, nổi tiếng với biến thể độc bản siêu đắt giá MF Hyperbreeder Alpha: tháo bỏ giới hạn bắn chậm, chuyển thẳng sang chế độ liên thanh tốc độ cao kết hợp bộ tụ tự sạc siêu tốc, biến nó thành súng phụ năng lượng cận chiến đáng sợ bậc nhất đất hoang.",
+      "full_lore": "Phiên bản súng lục gọn nhẹ dùng chung công nghệ lò tự phát điện vùng Mojave, đặc biệt nổi tiếng với biến thể độc bản siêu đắt giá MF Hyperbreeder Alpha: tháo bỏ hoàn toàn giới hạn bắn chậm, chuyển thẳng sang chế độ bắn liên thanh tốc độ cao kết hợp bộ tụ tự sạc điện siêu tốc, trở thành một trong những khẩu súng phụ năng lượng cận chiến đáng sợ nhất vùng đất hoang!",
       "tdoll_note": "Không có chính chủ.",
       "clear_stage": true,
       "loc_bg": "assets/bg/vn/loc_freeside.webp",
@@ -1959,8 +1961,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "chui nửa người vào thùng, tay lăm lăm máy đo xung điện",
-      "text": "Bộ tụ sạc siêu tốc của MF Hyperbreeder Alpha! Bỏ giới hạn bắn chậm mà còn tự sạc liên tục — mang thẳng về khoang lab dã chiến để tôi đo tản nhiệt ngay!",
+      "action": "đã chui nửa người vào thùng, tay lăm lăm ống đo xung điện",
+      "text": "Bộ tụ sạc siêu tốc của MF Hyperbreeder Alpha! Tháo giới hạn bắn chậm mà còn tự sạc liên tục, thứ này vi phạm mấy định luật tôi biết đấy — mang thẳng về khoang lab dã chiến trên tàu để tôi đo tản nhiệt ngay!",
       "sfx": "laser_charge"
     },
     {
@@ -1971,7 +1973,7 @@
       "slot": "right",
       "motion": "jump",
       "action": "kéo vạt áo blouse trắng của Persica đòi chia phần",
-      "text": "Đưa thiên tài Cheeta tháo xem ké với!! Lắp cái lõi tự sạc liên thanh này lên drone là tụi mình có nguyên đội bay xả tia vô hạn luôn đấy!!"
+      "text": "Đưa thiên tài Cheeta tháo ra xem ké với!! Lắp được cái lõi tự sạc liên thanh này lên drone tự hành là tụi mình có nguyên đội bay xả tia năng lượng vô hạn luôn đấy!!"
     },
     {
       "type": "dialogue",
@@ -1990,7 +1992,7 @@
       "expr": "sleep",
       "slot": "right",
       "motion": "nod",
-      "action": "mắt nhắm mắt mở thò đầu dậy từ sau nắp hòm rồi gục xuống ngủ tiếp",
+      "action": "mắt nhắm mắt mở thò đầu dậy từ sau nắp hòm, giọng lơ mơ rồi gục thẳng xuống ngủ tiếp",
       "text": "Ngáp… không cần nạp đạn… đỡ tốn công mang mấy ký băng dự phòng… tuyệt vời… khò…",
       "sfx": "awkward_cricket",
       "fx": "deadpan"
@@ -2012,7 +2014,7 @@
       "expr": "serious",
       "slot": "right",
       "motion": "nod",
-      "action": "hắng giọng bước tới ba chiếc va-li nhựa đen bóng ở cuối bàn, bật mạnh từng chốt thép",
+      "action": "khẽ hắng giọng bước tới ba chiếc va-li nhựa đen bóng ở cuối bàn, bật mạnh từng chốt thép sang hai bên",
       "text": "Đủ mấy món năng lượng đất hoang rồi — tới lúc xem hàng quân sự hiện đại thực thụ đi thôi.",
       "sfx": "crate_latch_open"
     },
@@ -2023,7 +2025,7 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "quẳng vỏ thùng giấy xuống sàn, nháy mắt tinh nghịch",
+      "action": "quẳng vỏ thùng giấy cuối cùng xuống sàn, nháy mắt tinh nghịch",
       "text": "Toàn hàng đời thực sắc lẹm đấy chị Klukai — mà hình như trong đống này còn có… một con cá nữa cơ!"
     },
     {
@@ -2049,12 +2051,12 @@
       "universe": "Súng lục",
       "image": "custom_images/p2_t39_fn502.png",
       "bullets": [
-        "Súng lục bán tự động cỡ .22 LR (băng 10–15 viên, cò Single-Action búa lộ) của FN America ra mắt năm 2021.",
-        "Nổi danh là khẩu súng lục .22 LR đầu tiên phay sẵn bệ lắp kính Red Dot từ nhà máy, mang trọn phom hầm hố của đàn anh chiến thuật FN 509 Tactical kèm nòng tiện ren gắn giảm thanh sẵn.",
-        "Nhân sự gắn liền: Không có chính chủ riêng (chung hãng FN với Five-seveN, FAL, FNC, P90, SCAR)."
+        "Súng lục bán tự động cỡ đạn .22 LR (băng 10–15 viên, cò Single-Action búa lộ) của FN America (ra mắt năm 2021, hợp tác chế tạo cùng Umarex).",
+        "Nổi danh là khẩu súng lục .22 LR đầu tiên trong ngành được phay sẵn bệ lắp kính ngắm Red Dot (Optics-Ready) ngay từ nhà máy, ngoại hình lấy nguyên phom hầm hố của đàn anh chiến thuật FN 509 Tactical kèm nòng tiện ren gắn giảm thanh sẵn.",
+        "Nhân sự gắn liền: Không có chính chủ riêng (chung nhà FN Herstal / FN America với Five-seveN, FAL, FNC, P90, SCAR)."
       ],
-      "full_lore": "Súng lục bán tự động cỡ .22 LR (băng 10–15 viên, cò Single-Action búa lộ) của FN America ra mắt năm 2021. Nổi danh là khẩu súng lục .22 LR đầu tiên phay sẵn bệ lắp kính Red Dot từ nhà máy, mang trọn phom hầm hố của đàn anh chiến thuật FN 509 Tactical kèm nòng tiện ren gắn giảm thanh sẵn.",
-      "tdoll_note": "Không có chính chủ riêng (chung hãng FN với Five-seveN, FAL, FNC, P90, SCAR).",
+      "full_lore": "Súng lục bán tự động cỡ đạn .22 LR (băng 10–15 viên, cò Single-Action búa lộ) của FN America (ra mắt năm 2021, hợp tác chế tạo cùng Umarex). Nổi danh là khẩu súng lục .22 LR đầu tiên trong ngành được phay sẵn bệ lắp kính ngắm Red Dot (Optics-Ready) ngay từ nhà máy, ngoại hình lấy nguyên phom hầm hố của đàn anh chiến thuật FN 509 Tactical kèm nòng tiện ren gắn giảm thanh sẵn.",
+      "tdoll_note": "Không có chính chủ riêng (chung nhà FN Herstal / FN America với Five-seveN, FAL, FNC, P90, SCAR).",
       "clear_stage": true,
       "bgm_cmd": "switch:refitting"
     },
@@ -2063,10 +2065,22 @@
       "chapter": "w7",
       "speaker": "welrod",
       "expr": "happy",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
-      "action": "nhấc súng lên soi nòng tiện ren, giọng trầm tĩnh thanh lịch",
-      "text": "Cỡ .22 LR, nòng tiện ren sẵn, bệ kính chấm đỏ phay từ nhà máy… Quả thực rất vừa mắt. Nạp đạn cận âm rồi vặn giảm thanh vào thì tiếng nổ êm như hơi thở.",
+      "action": "nhấc súng lên, nghiêng đầu ngắm qua nòng tiện ren, giọng trầm tĩnh thanh lịch",
+      "text": "Cỡ .22 LR, nòng tiện ren sẵn, bệ kính chấm đỏ phay từ nhà máy… Quả thực rất vừa mắt. Nạp đạn cận âm rồi vặn ống giảm thanh vào thì tiếng nổ êm như một hơi thở.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "welrod",
+          "expr": "happy"
+        },
+        {
+          "slot": "right",
+          "speaker": "leva",
+          "expr": "neutral"
+        }
+      ],
       "sfx": "safety_click"
     },
     {
@@ -2076,8 +2090,8 @@
       "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "nhướn mày cười nửa miệng, gõ ngón tay cơ khí lên bàn",
-      "text": "Fufu~ Đúng sở trường trinh sát ám sát lén lút của hai chúng ta luôn — chưa kể đạn .22 LR ngoài này rẻ như cho không, tiết kiệm khối nắp chai cho ông chủ.",
+      "action": "nhướn mày cười nửa miệng, gõ nhẹ ngón tay cơ khí lên bàn",
+      "text": "Fufu~ Quý cô Welrod nói cứ như đang quảng cáo súng của chính mình ấy nhỉ. Nhưng nói công bằng thì khẩu này đúng sở trường của hai chúng ta: trinh sát, ám sát lén lút không tiếng động — chưa kể đạn .22 LR ngoài này rẻ như cho không, tiết kiệm khối nắp chai cho ông chủ.",
       "stage": [
         {
           "slot": "left",
@@ -2099,7 +2113,7 @@
       "slot": "left",
       "motion": "nod",
       "action": "khẽ gật đầu tao nhã",
-      "text": "Hiệu quả và kinh tế song hành. Gắn thêm kính chấm đỏ, tôi và cô phối hợp thì gần như không mục tiêu nào kịp nghe tiếng động trước khi ngã xuống.",
+      "text": "Hiệu quả và kinh tế song hành. Chỉ cần gắn thêm kính chấm đỏ, tôi và cô phối hợp thì gần như không mục tiêu nào kịp nghe tiếng động trước khi ngã xuống.",
       "stage": [
         {
           "slot": "left",
@@ -2118,10 +2132,22 @@
       "chapter": "w7",
       "speaker": "leva",
       "expr": "smug",
-      "slot": "right",
+      "slot": "left",
       "motion": "nod",
       "action": "liếc Chỉ huy, giọng nhẹ như gió",
-      "text": "Đúng rồi. Chỉ cần ông chủ đừng ngủ gật lúc trực sóng liên lạc là bộ đôi hoàn hảo luôn~"
+      "text": "Đúng rồi. Chỉ cần ông chủ đừng ngủ gật lúc trực sóng liên lạc là bộ đôi hoàn hảo luôn~",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "leva",
+          "expr": "smug"
+        },
+        {
+          "slot": "right",
+          "speaker": "welrod",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "weapon_card",
@@ -2131,17 +2157,17 @@
       "weapon_key": "ep39_9mm_daemon_staccato_p_2011",
       "index": 8,
       "name": "9mm Daemon — Staccato-P 2011",
-      "subtitle": "Elmo Armory · Staccato (Mỹ)",
-      "source_mod": "Elmo Armory · Staccato (Mỹ)",
+      "subtitle": "Elmo Armory · Staccato (Texas, Mỹ)",
+      "source_mod": "Elmo Armory · Staccato (Texas, Mỹ)",
       "universe": "Súng lục",
       "image": "custom_images/p2_t39_9mm_daemon.jpg",
       "bullets": [
-        "Nguyên mẫu đời thực là Staccato P, đỉnh cao dòng súng lục 2011 của hãng Staccato (Texas): giữ trọn cảm giác cò kéo thẳng siêu mượt và dáng vẻ kiêu hãnh của Colt M1911, nâng cấp khung 2 mảnh cùng băng hai hàng 17–20 viên 9×19mm được hàng nghìn đơn vị SWAT tin dùng.",
-        "Kiện hàng hỗ trợ cấu hình song súng Akimbo cực cháy.",
-        "Nhân sự gắn liền: Không có chính chủ riêng · Hậu duệ hiện đại hóa của M1911 (GFL1 — chưa có mặt trên Elmo)."
+        "Nguyên mẫu đời thực là Staccato P, đỉnh cao dòng súng lục 2011 của hãng Staccato (Texas, Mỹ): giữ trọn cảm giác cò kéo thẳng siêu mượt và dáng vẻ kiêu hãnh của huyền thoại Colt M1911, nhưng nâng cấp lên khung 2 mảnh hiện đại, băng đạn hai hàng chứa 17–20 viên 9×19mm chịu được tốc độ bóp cò siêu nhanh.",
+        "Được hàng nghìn đơn vị SWAT Mỹ tin dùng; lô này hỗ trợ cấu hình Akimbo (song súng) cực cháy.",
+        "Nhân sự gắn liền: Không có chính chủ riêng · Hậu duệ hiện đại hóa tối tân của tiền bối M1911 (GFL1 — 2★ HG · Chưa có mặt trên tàu Elmo)."
       ],
-      "full_lore": "Nguyên mẫu đời thực là Staccato P, đỉnh cao dòng súng lục 2011 của hãng Staccato (Texas): giữ trọn cảm giác cò kéo thẳng siêu mượt và dáng vẻ kiêu hãnh của Colt M1911, nâng cấp khung 2 mảnh cùng băng hai hàng 17–20 viên 9×19mm được hàng nghìn đơn vị SWAT tin dùng. Kiện hàng hỗ trợ cấu hình song súng Akimbo cực cháy.",
-      "tdoll_note": "Không có chính chủ riêng · Hậu duệ hiện đại hóa của M1911 (GFL1 — chưa có mặt trên Elmo).",
+      "full_lore": "Nguyên mẫu đời thực là Staccato P, đỉnh cao dòng súng lục 2011 của hãng Staccato (Texas, Mỹ): giữ trọn cảm giác cò kéo thẳng siêu mượt và dáng vẻ kiêu hãnh của huyền thoại Colt M1911, nhưng nâng cấp lên khung 2 mảnh hiện đại, băng đạn hai hàng chứa 17–20 viên 9×19mm chịu được tốc độ bóp cò siêu nhanh. Được hàng nghìn đơn vị SWAT Mỹ tin dùng; lô này hỗ trợ cấu hình Akimbo (song súng) cực cháy.",
+      "tdoll_note": "Không có chính chủ riêng · Hậu duệ hiện đại hóa tối tân của tiền bối M1911 (GFL1 — 2★ HG · Chưa có mặt trên tàu Elmo).",
       "clear_stage": true
     },
     {
@@ -2149,9 +2175,9 @@
       "chapter": "w8",
       "speaker": "m1_garand",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "nod",
-      "action": "bóp thử hành trình cò kéo thẳng kêu tách giòn tan, mắt đầy tự hào",
+      "action": "cầm súng lên bóp thử hành trình cò kéo thẳng kêu tách giòn tan, tròn mắt đầy tự hào",
       "text": "Từ bảy viên .45 của cô em M1911 lên hẳn hai mươi viên 9mm mượt như bơ! Lên đời kiểu này thì đến tôi còn muốn đổi vai!",
       "sfx": "safety_click"
     },
@@ -2160,9 +2186,9 @@
       "chapter": "w8",
       "speaker": "soppo",
       "expr": "excited",
-      "slot": "right",
+      "slot": "left",
       "motion": "jump",
-      "action": "vồ lấy cả hai khẩu xoay vung vẩy như diễn viên hành động",
+      "action": "vồ lấy cả hai khẩu trong hộp, xoay vung vẩy trên hai tay như diễn viên phim hành động",
       "text": "Akimbo song súng 40 viên 9mm!! Chị Garand xem em biểu diễn nè! Pằng pằng pằng!",
       "sfx": "gun_rack"
     },
@@ -2171,7 +2197,7 @@
       "chapter": "w8",
       "speaker": "m1_garand",
       "expr": "neutral",
-      "slot": "left",
+      "slot": "right",
       "motion": "recoil",
       "action": "giật mình lùi lại hai bước, xua tay rối rít",
       "text": "Đừng chĩa vào tôi! Tập thì tập, nhưng đừng xoay súng kiểu đó, tôi chưa muốn nghỉ hưu sớm đâu!"
@@ -2181,9 +2207,9 @@
       "chapter": "w8",
       "speaker": "soppo",
       "expr": "happy",
-      "slot": "right",
+      "slot": "left",
       "motion": "bounce",
-      "action": "cười híp mắt hạ súng xuống, đuôi tóc vẫy tinh nghịch",
+      "action": "cười híp mắt hạ súng xuống, đuôi tóc vẫy vẫy tinh nghịch",
       "text": "Hihi, em chỉ xoay cho oai thôi mà~ Chị yên tâm, tay em vững lắm!"
     },
     {
@@ -2199,12 +2225,12 @@
       "universe": "GFL1",
       "image": "custom_images/p2_t39_bp50_f2000.jpg",
       "bullets": [
-        "Súng trường tấn công Bullpup 5.56×45mm (băng STANAG 30 viên) ra mắt năm 2001 của FN Herstal, biệt danh 'Cá ngừ chiến thuật' (Tactical Tuna).",
-        "Kỳ quan cơ khí là ống hất vỏ đạn ra phía trước: vỏ đạn chạy dọc ống kín trên nòng rồi rơi nhẹ ra mũi súng, cho phép bắn thuận cả hai vai 100%; lô này kèm thêm bộ kit đổi cỡ tiểu liên 9mm.",
-        "Nhân sự gắn liền: GFL1: F2000 (2★ AR) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo."
+        "Khẩu súng trường tấn công Bullpup FN F2000 (5.56×45mm NATO, băng STANAG 30 viên), ra mắt năm 2001 của FN Herstal (Bỉ), nổi tiếng với ngoại hình polymer bo tròn như 'Cá ngừ chiến thuật' (Tactical Tuna).",
+        "Kỳ quan cơ khí là cơ chế hất vỏ đạn ra phía trước (Forward Ejection): vỏ đạn chạy dọc qua đường ống kín trên nòng rồi rơi nhẹ ra tận mũi súng, cho phép bắn thuận cả tay trái lẫn tay phải 100%; lô này còn kèm bộ kit chuyển đổi sang tiểu liên 9mm.",
+        "Nhân sự gắn liền: GFL1: F2000 (2★ AR #57; dịu dàng, hay đỏ mặt và thích viết thơ/nhật ký) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên tàu Elmo."
       ],
-      "full_lore": "Súng trường tấn công Bullpup 5.56×45mm (băng STANAG 30 viên) ra mắt năm 2001 của FN Herstal, biệt danh 'Cá ngừ chiến thuật' (Tactical Tuna). Kỳ quan cơ khí là ống hất vỏ đạn ra phía trước: vỏ đạn chạy dọc ống kín trên nòng rồi rơi nhẹ ra mũi súng, cho phép bắn thuận cả hai vai 100%; lô này kèm thêm bộ kit đổi cỡ tiểu liên 9mm.",
-      "tdoll_note": "GFL1: F2000 (2★ AR) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên Elmo.",
+      "full_lore": "Khẩu súng trường tấn công Bullpup FN F2000 (5.56×45mm NATO, băng STANAG 30 viên), ra mắt năm 2001 của FN Herstal (Bỉ), nổi tiếng với ngoại hình polymer bo tròn như 'Cá ngừ chiến thuật' (Tactical Tuna). Kỳ quan cơ khí là cơ chế hất vỏ đạn ra phía trước (Forward Ejection): vỏ đạn chạy dọc qua đường ống kín trên nòng rồi rơi nhẹ ra tận mũi súng, cho phép bắn thuận cả tay trái lẫn tay phải 100%; lô này còn kèm bộ kit chuyển đổi sang tiểu liên 9mm.",
+      "tdoll_note": "GFL1: F2000 (2★ AR #57; dịu dàng, hay đỏ mặt và thích viết thơ/nhật ký) ➔ GFL2: Chưa ra mắt · Chưa có mặt trên tàu Elmo.",
       "clear_stage": true,
       "tdoll_image": "assets/vn_tdolls/gfl1_f2000.webp",
       "tdoll_name": "F2000",
@@ -2215,10 +2241,10 @@
       "chapter": "w9",
       "speaker": "makiatto",
       "expr": "happy",
-      "slot": "left",
+      "slot": "right",
       "motion": "bounce",
-      "action": "xoay khẩu súng, soi kỹ ống dẫn hất vỏ chạy dọc trên nòng",
-      "text": "Hất vỏ đạn ra phía trước, chạy dọc ống kín rồi rơi ngay mũi súng. Lần đầu có một khẩu Bullpup mà người thuận tay trái cũng dùng ngon hệt tay phải!",
+      "action": "xoay khẩu súng trong tay, soi kỹ ống dẫn hất vỏ chạy dọc trên nòng",
+      "text": "Hất vỏ đạn ra phía trước, chạy dọc ống kín trên nòng rồi rơi ngay mũi súng. Lần đầu có một khẩu Bullpup mà người thuận tay trái cũng dùng ngon lành hệt như tay phải!",
       "sfx": "gun_rack"
     },
     {
@@ -2226,10 +2252,10 @@
       "chapter": "w9",
       "speaker": "jiangyu",
       "expr": "eager",
-      "slot": "right",
+      "slot": "left",
       "motion": "bounce",
-      "action": "hào hứng thử đổi vai ngắm hai bên rồi gật gù tít mắt",
-      "text": "Đỉnh thật chị Makiatto ơi!! Súng Bullpup không hất vỏ nóng vào mặt thế này mới gọi là hai tay bình đẳng chứ! Nhắc lại nhớ cô bé F2000 hay đỏ mặt viết thơ hồi ở Griffin ghê~"
+      "action": "nhận lấy súng, hào hứng thử đổi vai ngắm cả hai bên rồi gật gù tít mắt",
+      "text": "Ồ đỉnh thật chị Makiatto ơi!! Súng Bullpup mà không hất vỏ nóng vào mặt khi đổi vai trái thế này mới gọi là hai tay bình đẳng chứ! Mà nhắc lại nhớ cô bé F2000 hay đỏ mặt ngồi viết thơ hồi ở Griffin ghê~"
     },
     {
       "type": "dialogue",
@@ -2260,8 +2286,8 @@
       "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "khoanh tay đáp trả ngay lập tức",
-      "text": "Người ta gọi nó là Tactical Tuna quen mồm rồi. Cồng kềnh thì cồng kềnh, nhưng hất vỏ về trước kèm kit đổi tiểu liên 9mm đâu phải khẩu nào cũng làm được.",
+      "action": "khoanh tay đáp trả ngay",
+      "text": "Người ta gọi nó là Tactical Tuna, quen mồm rồi. Cồng kềnh thì cồng kềnh, nhưng hất vỏ về phía trước cộng thêm bộ kit đổi tiểu liên 9mm là chuyện không phải khẩu nào cũng làm được.",
       "stage": [
         {
           "slot": "left",
@@ -2282,7 +2308,7 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "thở dài buông xuôi",
+      "action": "thở dài, buông xuôi",
       "text": "Thôi được. Cồng kềnh thì cồng kềnh, thực dụng thì tôi công nhận.",
       "stage": [
         {
@@ -2314,8 +2340,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "ôm chặt khẩu Classic Recharger Rifle vào ngực, mắt sáng rỡ",
-      "text": "Chỉ huy ký duyệt cấp phát lô súng tự sạc này cho dân làng Sanctuary Hills đi ạ!! Từ tháng sau tiền đạn phòng thủ về 0 nắp chai, em cuối cùng cũng được ngủ đủ tám tiếng rồi!!",
+      "action": "ôm chặt khẩu Classic Recharger Rifle vào ngực như báu vật quốc gia, mắt sáng rỡ nhìn Chỉ huy",
+      "text": "Chỉ huy ký duyệt nhanh tờ lệnh cấp phát lô súng tự sạc này cho dân làng Sanctuary Hills đi ạ!! Từ tháng sau ngân sách mua đạn phòng thủ giảm xuống còn 0 nắp chai, em cuối cùng cũng được ngủ đủ tám tiếng một ngày rồi!!",
       "bg": "armory_main",
       "sfx": "book_slam",
       "bgm_cmd": "switch:your_story",
@@ -2329,8 +2355,8 @@
       "expr": "excited",
       "slot": "right",
       "motion": "jump",
-      "action": "nhảy lách giữa hai thùng, hai tay xoay song súng còn nách kẹp con F2000",
-      "text": "Khoan ký đã Chỉ huy ơi!! Xem em biểu diễn Akimbo song súng kẹp nách con 'Cá ngừ' xả đạn không văng vỏ vào mặt nè — Pằng! Pằng!"
+      "action": "nhảy lách qua giữa hai thùng gỗ, hai tay xoay cặp song súng 9mm Daemon trong khi nách kẹp luôn con cá ngừ F2000",
+      "text": "Khoan ký đã Chỉ huy ơi!! Xem em biểu diễn tuyệt kỹ Akimbo song súng kết hợp kẹp nách con 'Cá ngừ' xả đạn không văng vỏ vào mặt nè — Pằng! Pằng! Pằng!"
     },
     {
       "type": "dialogue",
@@ -2339,8 +2365,8 @@
       "expr": "angry",
       "slot": "left",
       "motion": "nod",
-      "action": "giữ rịt cổ tay Soppo, tay kia túm cổ áo Cheeta đang lén ôm hộp Hyperbreeder chuồn ra cửa",
-      "text": "Đứng yên cả hai đứa! Một đứa múa song súng, một đứa định tuồn súng tự sạc ra làm nổ cầu dao — muốn tối nay viết bản kiểm điểm chung với Qiongjiu không hả?!",
+      "action": "nhanh như cắt giữ rịt cổ tay Soppo lại, tay kia túm luôn cổ áo Cheeta đang lén ôm hộp MF Hyperbreeder Alpha chuồn ra cửa",
+      "text": "Đứng yên cả hai đứa! Một đứa đòi múa song súng trong phòng kho, một đứa định tuồn súng tự sạc ra bàn thí nghiệm làm nổ cầu dao — hai cô muốn tối nay ngồi viết bản kiểm điểm chung với Qiongjiu không hả?!",
       "sfx": "table_slap",
       "bgm_cmd": "switch:kalina_shop"
     },
@@ -2351,7 +2377,7 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "lao ngược từ ngoài hành lang vào ôm đống vỏ thùng vừa dọn sạch, hai tai vẫy tít",
+      "action": "ngay giữa lúc khoang tàu đang ồn ào liền lao ngược từ ngoài hành lang vào, tay ôm gọn đống vỏ thùng gỗ vừa dọn sạch, hai tai dựng đứng vẫy tít",
       "text": "Chỉ huy ơi! Em khuân hết sạch đống vỏ thùng ra bãi giúp chị Mayling rồi nè! Homete!",
       "bgm_cmd": "switch:your_story"
     },
@@ -2362,8 +2388,8 @@
       "expr": "smug",
       "slot": "left",
       "motion": "shake",
-      "action": "nhét phắt khẩu .32 gỉ sét vào bao hông Chỉ huy, cười ranh mãnh",
-      "text": "Khuân mấy cái vỏ thùng thôi mà đã đòi khen~ Zako~ cứ làm như em vừa cứu cả tàu ấy~ Còn ông chú cầm sẵn khẩu diệt gián kia đi tuần cùng em nhé~"
+      "action": "tiện tay nhét phắt khẩu .32 Caliber Pistol rỉ sét vào bao hông của Chỉ huy, chống cằm nhìn Faelynn cười tủm tỉm ranh mãnh",
+      "text": "Khuân mấy cái vỏ thùng thôi mà đã đòi khen~ Zako~ cứ làm như em vừa cứu cả tàu Elmo ấy~ Còn ông chú thì cầm sẵn khẩu diệt gián kia đi tuần cùng em nhé~"
     },
     {
       "type": "dialogue",
@@ -2372,7 +2398,7 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "không ngẩng đầu, tay vẫn cẩn thận lau bụi trên thân khẩu Pew-Pew",
+      "action": "không ngẩng đầu, tay vẫn cẩn thận lau sạch bụi trên thân khẩu Pew-Pew",
       "text": "Khuân đúng chỗ là được."
     },
     {
@@ -2433,12 +2459,13 @@
     {
       "type": "dialogue",
       "chapter": "outro",
-      "speaker": "mayling",
-      "expr": "happy",
+      "speaker": "colphne",
+      "expr": "sad",
       "slot": "left",
-      "motion": "bounce",
-      "action": "nhìn lịch hàng trên máy tính bảng, reo lên",
-      "text": "À Chỉ huy ơi, lô ngày mai đặc biệt cực kỳ luôn: sáu khẩu cơ khí dị biệt mà cả sáu khẩu đều có chính chủ hẳn hoi đấy ạ!"
+      "motion": "nod",
+      "action": "đưa tay che mặt, rên rỉ bất lực",
+      "text": "Trời ơi~ Cả đội trưởng lạnh lùng nhất tàu cũng bị cún con hạ gục luôn rồi~ Zako đúng là tàu Elmo luôn~",
+      "sfx": "sweat_drop"
     }
   ],
   "summary_table": {
@@ -2454,7 +2481,7 @@
     "rows": [
       {
         "stt": "1",
-        "weapon": "Capital Wasteland 10mm Pistol — N99 Classic",
+        "weapon": "N99 10mm Pistol (Classic)",
         "image": "custom_images/p2_t39_cw_10mm.png",
         "mod": "Thủ đô Hoang tàn / Mojave",
         "feature": "10mm Auto (kèm Autumn's / Weathered)",
@@ -2464,50 +2491,50 @@
       },
       {
         "stt": "2",
-        "weapon": "Capital Wasteland Hunting Rifle & Ol' Painless",
+        "weapon": "Hunting Rifle & Ol' Painless",
         "image": "custom_images/p2_t39_cw_hunting.png",
         "mod": "Thủ đô Hoang tàn",
-        "feature": "Bắn tỉa săn .32 / .308 (khóa nòng tay phải chuẩn)",
+        "feature": ".32 / .308 (Khóa nòng tay phải chuẩn)",
         "personnel": "Springfield, Mosin-Nagant, Asteria, Leva",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 12
       },
       {
         "stt": "3",
-        "weapon": "Capital Wasteland .32 Caliber Pistol",
+        "weapon": ".32 Caliber Pistol",
         "image": "custom_images/p2_t39_cw_32.png",
         "mod": "Thủ đô Hoang tàn",
-        "feature": "Ổ xoay 5 viên .32 tiền chiến",
+        "feature": ".32 (Ổ xoay 5 viên tiền chiến)",
         "personnel": "Nagant, Colphne",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 18
       },
       {
         "stt": "4",
-        "weapon": "F4NV AEP-7 Classic Laser Pistol & Pew-Pew",
+        "weapon": "AEP-7 Laser Pistol & Pew-Pew",
         "image": "custom_images/p2_t39_aep7.png",
         "mod": "Thủ đô Hoang tàn / Mojave",
-        "feature": "Súng lục laser Energy Cell (Pew-Pew đốt 5 pin/phát)",
+        "feature": "Energy Cell (Pew-Pew đốt 5 pin/phát)",
         "personnel": "Cheeta, Vector, Mayling",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 26
       },
       {
         "stt": "5",
-        "weapon": "F4NV Classic Recharger Rifle",
+        "weapon": "Classic Recharger Rifle",
         "image": "custom_images/p2_t39_recharger_rifle.png",
         "mod": "Sa mạc Mojave",
-        "feature": "Súng trường tự hồi điện, 7 phát liên tục",
+        "feature": "Tự hồi điện, 7 phát liên tục",
         "personnel": "Mayling, Balthilde",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 32
       },
       {
         "stt": "6",
-        "weapon": "F4NV Classic Recharger Pistol & MF Hyperbreeder Alpha",
+        "weapon": "Recharger Pistol & MF Hyperbreeder",
         "image": "custom_images/p2_t39_recharger_pistol.png",
         "mod": "Sa mạc Mojave",
-        "feature": "Súng lục tự hồi điện (Hyperbreeder liên thanh)",
+        "feature": "Tự hồi điện (Hyperbreeder liên thanh)",
         "personnel": "Persica, Cheeta, Mechty",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 37
@@ -2517,27 +2544,27 @@
         "weapon": "FN 502 Tactical",
         "image": "custom_images/p2_t39_fn502.png",
         "mod": "Mỹ (FN America)",
-        "feature": "Súng lục .22 LR (10–15v, Optics-Ready, ren nòng)",
-        "personnel": "Welrod, Leva",
+        "feature": ".22 LR (10–15v, Optics-Ready, ren nòng)",
+        "personnel": "Welrod, Leva (hãng FN)",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 46
       },
       {
         "stt": "8",
-        "weapon": "9mm Daemon — Staccato-P 2011",
+        "weapon": "9mm Daemon (Staccato-P 2011)",
         "image": "custom_images/p2_t39_9mm_daemon.jpg",
         "mod": "Mỹ (Staccato)",
-        "feature": "Súng lục 9×19mm (17–20v, khung 2011, Akimbo)",
+        "feature": "9×19mm (17–20v, khung 2011, Akimbo)",
         "personnel": "M1 Garand, Soppo, M1911",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
         "jump_step": 51
       },
       {
         "stt": "9",
-        "weapon": "BP50 — FN F2000",
+        "weapon": "BP50 (FN F2000)",
         "image": "custom_images/p2_t39_bp50_f2000.jpg",
         "mod": "Bỉ (FN Herstal)",
-        "feature": "Bullpup 5.56mm (hất vỏ trước, kit tiểu liên 9mm)",
+        "feature": "5.56×45mm (Hất vỏ trước, kit 9mm)",
         "personnel": "Makiatto, Jiangyu, Klukai, F2000",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
         "jump_step": 56

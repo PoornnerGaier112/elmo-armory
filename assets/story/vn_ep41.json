@@ -1800,7 +1800,7 @@
       "bgm_cmd": "switch:your_story",
       "tag": "ELMO GUN FACT · TẬP 41",
       "title": "Mùa 5 — Tập 41: Hội Ngộ Bên Hầm Đạn — Từ Xạ Thủ Đồi Thông Đến Siêu Hỏa Lực Hiện Đại",
-      "text": "Cửa thủy lực khoang xưởng trượt mở đánh xì nhẹ; Cheyanne rụt rè bước qua ngưỡng cửa, tay ôm chặt bao đàn guitar, chiếc balo sau lưng ló ra đầu chú gấu bông cá mập.",
+      "text": "XÌ—KÉT! Cửa thủy lực khoang xưởng trượt mở.",
       "clear_stage": true,
       "sfx": "door_kick"
     },
@@ -1810,9 +1810,21 @@
       "speaker": "cheyanne",
       "expr": "shy",
       "slot": "left",
-      "motion": "nod",
-      "action": "cúi đầu thật khẽ, má ửng hồng",
-      "text": "Ch-Chào Chỉ huy… chào mọi người ạ. Em đã thu dọn xong lều trại trên đồi thông rồi… Từ hôm nay, em xin phép về lại tàu Elmo ạ."
+      "motion": "recoil",
+      "action": "cửa thủy lực khoang xưởng trượt mở, cô rụt rè bước qua ngưỡng cửa, một tay ôm chặt bao đàn guitar, chiếc balo sau lưng ló ra cái đầu chú gấu bông cá mập",
+      "text": "Ch-Chào Chỉ huy… chào mọi người ạ. Em đã thu dọn xong lều trại trên đồi thông rồi… Từ hôm nay, em xin phép về lại tàu Elmo ạ.",
+      "stage": [
+        {
+          "slot": "left",
+          "speaker": "cheyanne",
+          "expr": "shy"
+        },
+        {
+          "slot": "right",
+          "speaker": "basti",
+          "expr": "neutral"
+        }
+      ]
     },
     {
       "type": "dialogue",
@@ -1843,7 +1855,7 @@
       "expr": "happy",
       "slot": "right",
       "motion": "nod",
-      "action": "mỉm cười dịu dàng, vỗ nhẹ chiếc ghế trống ngay bên cạnh",
+      "action": "mỉm cười dịu dàng, vỗ nhẹ lên chiếc ghế trống ngay bên cạnh",
       "text": "Ara ara~ Vào đi bé con, đừng đứng ngoài cửa mãi thế. Chị Helen giữ sẵn chỗ đẹp cho em từ nãy rồi đấy~"
     },
     {
@@ -1890,12 +1902,13 @@
       "universe": "Súng trường",
       "image": "custom_images/p2_t41_basb_xm7.png",
       "bullets": [
-        "Nguyên mẫu là SIG MCX SPEAR / XM7 trúng thầu chương trình NGSW thay thế M4A1 của Lục quân Mỹ.",
-        "Mở rộng từ kiến trúc pít-tông hành trình ngắn bỏ ống lò xo trong báng của SIG MCX để bắn đạn siêu áp suất 6.8×51mm (.277 Fury) vỏ lai thép–đồng chịu tới ~80.000 psi xuyên giáp tầm xa; khẩu thu hồi giữ gần nguyên bản gốc, chỉ tinh chỉnh nhẹ ốp lót tay và bố cục thanh ray.",
-        "Nhân sự gắn liền: Không có chính chủ riêng · Cùng phả hệ trực tiếp với SIG MCX (GFL1 — chưa có mặt trên Elmo)."
+        "Nguyên mẫu là SIG MCX SPEAR / XM7 (SIG Sauer, Mỹ) — mẫu súng trường trúng thầu chương trình NGSW nhằm thay thế M4A1 trong Lục quân Mỹ.",
+        "Phát triển mở rộng từ kiến trúc pít-tông hành trình ngắn bỏ ống lò xo trong báng của dòng SIG MCX nhưng phóng đại gia cường để bắn cỡ đạn siêu áp suất 6.8×51mm Common Cartridge (.277 Fury), dùng vỏ lai thép–đồng chịu áp suất buồng đạn lên tới khoảng 80.000 psi nhằm xuyên thủng áo giáp thế hệ mới ở tầm xa.",
+        "Khẩu súng thu hồi lần này giữ gần như nguyên vẹn bản gốc SIG XM7, chỉ tinh chỉnh một số đường nét nhỏ trên phần ốp lót tay (handguard) và bố cục hệ thống thanh ray phụ kiện.",
+        "Nhân sự gắn liền: Không có chính chủ riêng · Cùng phả hệ trực tiếp với SIG MCX (thời Griffin — chưa có mặt trên tàu Elmo)."
       ],
-      "full_lore": "Nguyên mẫu là SIG MCX SPEAR / XM7 trúng thầu chương trình NGSW thay thế M4A1 của Lục quân Mỹ. Mở rộng từ kiến trúc pít-tông hành trình ngắn bỏ ống lò xo trong báng của SIG MCX để bắn đạn siêu áp suất 6.8×51mm (.277 Fury) vỏ lai thép–đồng chịu tới ~80.000 psi xuyên giáp tầm xa; khẩu thu hồi giữ gần nguyên bản gốc, chỉ tinh chỉnh nhẹ ốp lót tay và bố cục thanh ray.",
-      "tdoll_note": "Không có chính chủ riêng · Cùng phả hệ trực tiếp với SIG MCX (GFL1 — chưa có mặt trên Elmo).",
+      "full_lore": "Nguyên mẫu là SIG MCX SPEAR / XM7 (SIG Sauer, Mỹ) — mẫu súng trường trúng thầu chương trình NGSW nhằm thay thế M4A1 trong Lục quân Mỹ. Phát triển mở rộng từ kiến trúc pít-tông hành trình ngắn bỏ ống lò xo trong báng của dòng SIG MCX nhưng phóng đại gia cường để bắn cỡ đạn siêu áp suất 6.8×51mm Common Cartridge (.277 Fury), dùng vỏ lai thép–đồng chịu áp suất buồng đạn lên tới khoảng 80.000 psi nhằm xuyên thủng áo giáp thế hệ mới ở tầm xa. Khẩu súng thu hồi lần này giữ gần như nguyên vẹn bản gốc SIG XM7, chỉ tinh chỉnh một số đường nét nhỏ trên phần ốp lót tay (handguard) và bố cục hệ thống thanh ray phụ kiện.",
+      "tdoll_note": "Không có chính chủ riêng · Cùng phả hệ trực tiếp với SIG MCX (thời Griffin — chưa có mặt trên tàu Elmo).",
       "clear_stage": true,
       "bgm_cmd": "switch:refitting"
     },
@@ -1906,7 +1919,7 @@
       "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "miết ngón cái dọc thanh ray rồi soi viên đạn vỏ lai thép–đồng",
+      "action": "cầm kiểm tra phần ốp lót tay, miết ngón cái dọc thanh ray rồi soi viên đạn vỏ lai thép–đồng",
       "text": "Ốp lót tay chỉnh gọn hơn bản gốc, bố cục ray rất hợp lý. Còn cái vỏ đạn lai thép–đồng chịu tám vạn psi này… đúng thứ tôi thích.",
       "sfx": "gun_rack"
     },
@@ -1927,7 +1940,7 @@
       "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "chớp mắt tinh nghịch, tựa sát Chỉ huy khoe nụ cười idol",
+      "action": "chớp mắt tinh nghịch, nghiêng người tựa sát vào Chỉ huy khoe nụ cười idol",
       "text": "Đường nét ốp ray gọn đẹp ghê, giống phong cách đổi cỡ nòng trên khẩu XCR của em lắm đó~ Chỉ huy nhìn xem, khẩu của em với khẩu này ai ăn ảnh hơn nào~?"
     },
     {
@@ -1943,12 +1956,12 @@
       "universe": "Bắn tỉa & Bán tự động",
       "image": "custom_images/p2_t41_katt_amr.jpg",
       "bullets": [
-        "Dựng theo nguyên mẫu Steyr HS .50 M1 của Steyr Arms (Áo) — súng bắn tỉa công phá cỡ .50 BMG (12.7×99mm NATO) chuyên trị thiết giáp nhẹ và công sự tầm xa.",
-        "Điểm cơ khí dị biệt nhất của bản M1 là cơ chế lên đạn tay (bolt-action) kết hợp hộp tiếp đạn rời 5 viên cắm NGANG hẳn sang bên hông trái.",
-        "Nhân sự gắn liền: Không có chính chủ riêng · Chung hãng Steyr nước Áo với AUG (GFL1 — chưa có mặt trên Elmo)."
+        "Dựng theo nguyên mẫu Steyr HS .50 M1 của hãng Steyr Arms (Áo) — khẩu súng bắn tỉa công phá cỡ .50 BMG (12.7×99mm NATO) chuyên trị xe thiết giáp nhẹ và công sự tầm xa.",
+        "Điểm nhận diện cơ khí dị biệt nhất của bản M1 (cải tiến từ bản HS .50 nạp từng viên) là cơ chế lên đạn tay (bolt-action) kết hợp hộp tiếp đạn rời 5 viên cắm NGANG hẳn sang bên hông trái — và khẩu súng trong kiện hàng này giữ trọn vẹn cơ chế nạp đạn ngang đặc trưng đó.",
+        "Nhân sự gắn liền: Không có chính chủ riêng · Chung hãng Steyr nước Áo với AUG (chưa có mặt trên tàu Elmo)."
       ],
-      "full_lore": "Dựng theo nguyên mẫu Steyr HS .50 M1 của Steyr Arms (Áo) — súng bắn tỉa công phá cỡ .50 BMG (12.7×99mm NATO) chuyên trị thiết giáp nhẹ và công sự tầm xa. Điểm cơ khí dị biệt nhất của bản M1 là cơ chế lên đạn tay (bolt-action) kết hợp hộp tiếp đạn rời 5 viên cắm NGANG hẳn sang bên hông trái.",
-      "tdoll_note": "Không có chính chủ riêng · Chung hãng Steyr nước Áo với AUG (GFL1 — chưa có mặt trên Elmo).",
+      "full_lore": "Dựng theo nguyên mẫu Steyr HS .50 M1 của hãng Steyr Arms (Áo) — khẩu súng bắn tỉa công phá cỡ .50 BMG (12.7×99mm NATO) chuyên trị xe thiết giáp nhẹ và công sự tầm xa. Điểm nhận diện cơ khí dị biệt nhất của bản M1 (cải tiến từ bản HS .50 nạp từng viên) là cơ chế lên đạn tay (bolt-action) kết hợp hộp tiếp đạn rời 5 viên cắm NGANG hẳn sang bên hông trái — và khẩu súng trong kiện hàng này giữ trọn vẹn cơ chế nạp đạn ngang đặc trưng đó.",
+      "tdoll_note": "Không có chính chủ riêng · Chung hãng Steyr nước Áo với AUG (chưa có mặt trên tàu Elmo).",
       "clear_stage": true
     },
     {
@@ -1957,9 +1970,9 @@
       "speaker": "cheyanne",
       "expr": "shy",
       "slot": "right",
-      "motion": "nod",
-      "action": "chạm khẽ vào băng 5 viên cắm ngang sườn trái, má ửng đỏ siết dây balo",
-      "text": "Cắm băng ngang hông lạ mà hay thật ạ… Đạn .50 BMG công phá mạnh hơn .408 của em nhiều, nhưng em vẫn quen chắt bóp từng viên giữ đường đạn tầm xa hơn.",
+      "motion": "recoil",
+      "action": "rụt rè bước lên chạm nhẹ đầu ngón tay vào hộp tiếp đạn 5 viên cắm ngang sườn trái, mắt sáng lên nhưng vẫn đỏ mặt siết dây balo gấu cá mập",
+      "text": "Cắm băng ngang hông thế này lạ mà hay thật ạ… Đạn .50 BMG công phá mạnh hơn đạn .408 của em nhiều, nhưng em vẫn quen chắt bóp từng viên một để giữ đường đạn tầm xa hơn một chút ạ.",
       "sfx": "mag_insert"
     },
     {
@@ -1996,11 +2009,11 @@
       "universe": "GFL2",
       "image": "custom_images/p2_t41_pulemyot_pkp.jpg",
       "bullets": [
-        "Dựng từ nguyên mẫu trung liên PKP Pecheneg (7.62×54mmR, nòng bọc ống tản nhiệt Venturi) nhưng mang ba điểm lai tạp đáng soi: lắp báng gỗ PKM đời cũ kèm ray Picatinny trên nắp máy và ống khí; dùng dây đạn mắt xích thép tự rã thay vì dây liền 25 viên chuẩn PKP (bản tự rã ngoài đời cho dòng PK chỉ làm bằng nhựa polymer); cùng vành cò và đầu ruồi cách điệu.",
-        "Nhân sự gắn liền: GFL1: PKP (chưa có mặt) ➔ GFL2: Peritya (sử dụng biến thể nâng cấp PKP-SP · Đã có mặt trên Elmo)."
+        "Dựng từ nguyên mẫu trung liên đa năng PKP Pecheneg (Nga, cỡ đạn 7.62×54mmR, nòng bọc ống tản nhiệt cưỡng bức bằng luồng khí Venturi), mang ba điểm lai tạp đáng soi: (1) Lai tạp ngoại hình — lắp báng gỗ PKM đời cũ thay cho báng polymer chuẩn PKP kèm ray Picatinny trên nắp hộp khóa nòng và ống trích khí; (2) Sai khác cơ chế dây đạn — dùng dây mắt xích thép tự rã văng lách cách thay vì dây liền từng đoạn 25 viên chuẩn PKP (bản tự rã ngoài đời cho dòng PK chỉ làm bằng nhựa polymer); (3) Chi tiết thẩm mỹ hóa ở vành cò, đầu ruồi và nắp che bụi.",
+        "Nhân sự gắn liền: GFL1: PKP (chưa có mặt) ➔ GFL2: Peritya (sử dụng biến thể nâng cấp PKP-SP · Đã có mặt ngay tại kho)."
       ],
-      "full_lore": "Dựng từ nguyên mẫu trung liên PKP Pecheneg (7.62×54mmR, nòng bọc ống tản nhiệt Venturi) nhưng mang ba điểm lai tạp đáng soi: lắp báng gỗ PKM đời cũ kèm ray Picatinny trên nắp máy và ống khí; dùng dây đạn mắt xích thép tự rã thay vì dây liền 25 viên chuẩn PKP (bản tự rã ngoài đời cho dòng PK chỉ làm bằng nhựa polymer); cùng vành cò và đầu ruồi cách điệu.",
-      "tdoll_note": "GFL1: PKP (chưa có mặt) ➔ GFL2: Peritya (sử dụng biến thể nâng cấp PKP-SP · Đã có mặt trên Elmo).",
+      "full_lore": "Dựng từ nguyên mẫu trung liên đa năng PKP Pecheneg (Nga, cỡ đạn 7.62×54mmR, nòng bọc ống tản nhiệt cưỡng bức bằng luồng khí Venturi), mang ba điểm lai tạp đáng soi: (1) Lai tạp ngoại hình — lắp báng gỗ PKM đời cũ thay cho báng polymer chuẩn PKP kèm ray Picatinny trên nắp hộp khóa nòng và ống trích khí; (2) Sai khác cơ chế dây đạn — dùng dây mắt xích thép tự rã văng lách cách thay vì dây liền từng đoạn 25 viên chuẩn PKP (bản tự rã ngoài đời cho dòng PK chỉ làm bằng nhựa polymer); (3) Chi tiết thẩm mỹ hóa ở vành cò, đầu ruồi và nắp che bụi.",
+      "tdoll_note": "GFL1: PKP (chưa có mặt) ➔ GFL2: Peritya (sử dụng biến thể nâng cấp PKP-SP · Đã có mặt ngay tại kho).",
       "clear_stage": true,
       "tdoll_image": "assets/tdolls/doll_peritya_full.webp",
       "tdoll_name": "Peritya",
@@ -2013,8 +2026,8 @@
       "expr": "shock",
       "slot": "left",
       "motion": "nod",
-      "action": "bật dậy khỏi thùng đạn, chớp mắt liên hồi khi thấy báng gỗ lắp trên thân PKP",
-      "text": "Ơ… ai lại lấy báng gỗ của đàn chị PKM lắp sang thân PKP của tôi, rồi thay cả dây đạn liền 25 viên thành mắt xích thép tự bung thế này?! Dân độ súng vùng này nghịch thật đấy…",
+      "action": "đang nằm dài ngáp ngắn ngáp dài trên thùng đạn bỗng bật dậy chớp mắt liên hồi khi thấy báng gỗ gắn trên thân PKP",
+      "text": "Ơ… ai lại lấy báng gỗ của đàn chị PKM lắp sang thân PKP của tôi, rồi thay cả dây đạn liền 25 viên thành mắt xích thép tự bung thế này?! Dân độ súng vùng này nghịch ngợm thật đấy…",
       "sfx": "shell_drop"
     },
     {
@@ -2024,7 +2037,7 @@
       "expr": "scared",
       "slot": "right",
       "motion": "jump",
-      "action": "vừa nghe tới mắt xích tự rã liền giật bắn mình, ôm chặt cây chổi góc tường",
+      "action": "vừa nghe tới cụm 'mắt xích thép tự rã' liền giật bắn mình, vội vồ ngay cây chổi góc tường ôm chặt vào ngực",
       "text": "Á á á!! Lại dây đạn tự bung mắt xích văng rào rào giống con Heo M60 hôm bữa hả trời?! Em quét mắt xích muốn gãy lưng rồi!!",
       "sfx": "record_cut",
       "bgm_cmd": "cut"
@@ -2036,7 +2049,7 @@
       "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "gõ nhẹ đầu ngón tay lên nắp hộp khóa nòng, gật gọn",
+      "action": "gật đầu ngắn gọn, đầu ngón tay gõ nhẹ lên nắp hộp khóa nòng",
       "text": "Lai tạp. Nhưng có sẵn ray trên nắp máy với ống trích khí. Gắn kính ngắm vẫn tiện.",
       "bgm_cmd": "resume"
     },
@@ -2047,8 +2060,8 @@
       "expr": "happy",
       "slot": "right",
       "motion": "bounce",
-      "action": "kéo kiện hàng thứ hai bóng loáng ra giữa bàn, vỗ nhẹ lên nắp",
-      "text": "Xong mấy cây đại bác với trung liên rồi nhé, giờ tới phần tinh tế hơn! Kiện này toàn hàng chế tạo bên Đức với hàng hiệu bên Mỹ — ai thích tinh xảo thì lại gần xem đi ạ!",
+      "action": "kéo kiện hàng thứ hai bóng loáng ra giữa bàn, vỗ vỗ lên nắp",
+      "text": "Xong mấy cây đại bác với trung liên rồi nhé, giờ tới phần tinh tế hơn! Kiện này toàn hàng chế tạo bên Đức với hàng hiệu bên Mỹ — ai thích chơi tinh xảo thì lại gần xem đi ạ!",
       "sfx": "crate_latch_open"
     },
     {
@@ -2074,12 +2087,13 @@
       "universe": "Súng lục",
       "image": "custom_images/p2_t41_walther_q5.jpg",
       "bullets": [
-        "Súng lục thi đấu IPSC của Carl Walther (Đức), cỡ 9×19mm (băng 15–17 viên), nâng cấp từ Walther PPQ vỏ nhựa sang toàn bộ thân dưới khung thép CNC nguyên khối (Steel Frame) nặng ~1,18 kg triệt tiêu hất nòng.",
-        "Khóa trượt phay rãnh thoát nhiệt giảm nặng, phay sẵn bệ kính Red Dot và sở hữu cụm cò Quick Defense Trigger màu xanh lam siêu nhạy.",
-        "Nhân sự gắn liền: Không có chính chủ riêng · Chung hãng Walther với Makiatto (đang trên Elmo) và PPK / P38 (GFL1 — chưa có mặt)."
+        "Tuyệt phẩm súng lục thi đấu thể thao thực dụng (IPSC) của hãng Carl Walther (Đức), cỡ 9×19mm (băng 15–17 viên).",
+        "Nâng cấp táo bạo từ dòng Walther PPQ vỏ nhựa bằng việc chuyển toàn bộ thân dưới sang khung thép nguyên khối gia công CNC (SF = Steel Frame) nặng đầm tay (~1,18 kg), giúp triệt tiêu lực hất nòng gần như tuyệt đối.",
+        "Khóa trượt phay rãnh thoát nhiệt giảm khối lượng, phay sẵn bệ gắn kính chấm đỏ (Optics-Ready) và sở hữu cụm cò Quick Defense Trigger màu xanh lam cực nhạy.",
+        "Nhân sự gắn liền: Không có chính chủ riêng · Cùng đại gia đình Carl Walther với Makiatto (đang trên tàu) và PPK / P38 (chưa có mặt trên tàu Elmo)."
       ],
-      "full_lore": "Súng lục thi đấu IPSC của Carl Walther (Đức), cỡ 9×19mm (băng 15–17 viên), nâng cấp từ Walther PPQ vỏ nhựa sang toàn bộ thân dưới khung thép CNC nguyên khối (Steel Frame) nặng ~1,18 kg triệt tiêu hất nòng. Khóa trượt phay rãnh thoát nhiệt giảm nặng, phay sẵn bệ kính Red Dot và sở hữu cụm cò Quick Defense Trigger màu xanh lam siêu nhạy.",
-      "tdoll_note": "Không có chính chủ riêng · Chung hãng Walther với Makiatto (đang trên Elmo) và PPK / P38 (GFL1 — chưa có mặt).",
+      "full_lore": "Tuyệt phẩm súng lục thi đấu thể thao thực dụng (IPSC) của hãng Carl Walther (Đức), cỡ 9×19mm (băng 15–17 viên). Nâng cấp táo bạo từ dòng Walther PPQ vỏ nhựa bằng việc chuyển toàn bộ thân dưới sang khung thép nguyên khối gia công CNC (SF = Steel Frame) nặng đầm tay (~1,18 kg), giúp triệt tiêu lực hất nòng gần như tuyệt đối. Khóa trượt phay rãnh thoát nhiệt giảm khối lượng, phay sẵn bệ gắn kính chấm đỏ (Optics-Ready) và sở hữu cụm cò Quick Defense Trigger màu xanh lam cực nhạy.",
+      "tdoll_note": "Không có chính chủ riêng · Cùng đại gia đình Carl Walther với Makiatto (đang trên tàu) và PPK / P38 (chưa có mặt trên tàu Elmo).",
       "clear_stage": true,
       "bgm_cmd": "switch:vn_banter"
     },
@@ -2090,7 +2104,7 @@
       "expr": "smug",
       "slot": "left",
       "motion": "nod",
-      "action": "hất mái tóc đen dài, giọng đầy kiêu hãnh khi soi dấu nhà Walther",
+      "action": "hất nhẹ mái tóc, giọng đầy kiêu hãnh khi soi con dấu nhà Walther",
       "text": "Tay nghề phay thép CNC của nhà Walther, đúng đẳng cấp quê hương tôi. Khung thép đầm tay thế này mới xứng gọi là hàng thi đấu."
     },
     {
@@ -2100,7 +2114,7 @@
       "expr": "laugh",
       "slot": "right",
       "motion": "nod",
-      "action": "xoay súng nhẹ trên đầu ngón tay, cười lả lơi liếc Chỉ huy",
+      "action": "nhấc súng lên xoay nhẹ trên đầu ngón tay, cười lả lơi liếc sang Chỉ huy",
       "text": "Chiếc cò xanh lam này nhạy đến mức chỉ cần bóp nhẹ một cái là tim Chỉ huy đập loạn nhịp ngay luôn~ Em có nên giữ làm phụ kiện khám bệnh không nhỉ?",
       "sfx": "safety_click"
     },
@@ -2111,7 +2125,7 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "hớn hở ghé sát ngắm những rãnh khoét bóng bẩy trên khóa trượt",
+      "action": "hớn hở ghé sát ngắm những đường rãnh khoét bóng bẩy trên khóa trượt",
       "text": "Trông bắt sáng đẹp xuất sắc luôn đó chị Florence ơi!! Mang lên sân khấu quay hình với Vepley thì đẹp hết sảy luôn á~"
     },
     {
@@ -2127,11 +2141,12 @@
       "universe": "GFL1",
       "image": "custom_images/p2_t41_bryson800.jpg",
       "bullets": [
-        "Nguyên mẫu Mossberg 590 — phiên bản nâng cấp đạt chuẩn quân sự Mỹ từ dòng M500 với ống đạn tháo vệ sinh dễ dàng, khung hợp kim nhôm bền bỉ, chốt an toàn sống lưng thuận hai tay và ống tiếp đạn truyền thống dưới nòng chứa 6–8 viên 12-Gauge.",
-        "Nhân sự gắn liền: GFL1: M590 ➔ GFL2: Chưa ra mắt · Đã có mặt trên Elmo."
+        "Tái hiện nguyên mẫu huyền thoại Mossberg 590 (O.F.",
+        "Mossberg & Sons, Mỹ) — phiên bản nâng cấp đạt chuẩn quân sự Mỹ từ dòng M500 với ống đạn tháo vệ sinh dễ dàng, khung hợp kim nhôm bền bỉ, chốt an toàn sống lưng thuận hai tay và sử dụng ống tiếp đạn truyền thống dưới nòng (tube-fed) chứa 6–8 viên 12-Gauge.",
+        "Nhân sự gắn liền: GFL1: M590 ➔ GFL2: Chưa ra mắt · Đã có mặt ngay tại kho."
       ],
-      "full_lore": "Nguyên mẫu Mossberg 590 — phiên bản nâng cấp đạt chuẩn quân sự Mỹ từ dòng M500 với ống đạn tháo vệ sinh dễ dàng, khung hợp kim nhôm bền bỉ, chốt an toàn sống lưng thuận hai tay và ống tiếp đạn truyền thống dưới nòng chứa 6–8 viên 12-Gauge.",
-      "tdoll_note": "GFL1: M590 ➔ GFL2: Chưa ra mắt · Đã có mặt trên Elmo.",
+      "full_lore": "Tái hiện nguyên mẫu huyền thoại Mossberg 590 (O.F. Mossberg & Sons, Mỹ) — phiên bản nâng cấp đạt chuẩn quân sự Mỹ từ dòng M500 với ống đạn tháo vệ sinh dễ dàng, khung hợp kim nhôm bền bỉ, chốt an toàn sống lưng thuận hai tay và sử dụng ống tiếp đạn truyền thống dưới nòng (tube-fed) chứa 6–8 viên 12-Gauge.",
+      "tdoll_note": "GFL1: M590 ➔ GFL2: Chưa ra mắt · Đã có mặt ngay tại kho.",
       "clear_stage": true,
       "tdoll_image": "assets/tdolls/gfl1_m590_full.webp",
       "tdoll_name": "M590",
@@ -2144,7 +2159,7 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "đặt bàn tay vững chãi lên thân súng, ánh mắt điềm tĩnh ánh lên niềm vui rõ rệt",
+      "action": "đặt bàn tay vững chãi lên thân súng, ánh mắt vốn luôn điềm tĩnh hiếm hoi ánh lên niềm vui rõ rệt",
       "text": "Hôm trước mới chỉ thấy đàn chị M500 với Maverick 88. Hôm nay bản thể Mossberg 590 ống đạn chuẩn quân sự của tôi cuối cùng cũng về tới kho tàu rồi. Báo cáo Chỉ huy!",
       "sfx": "shotgun_rack"
     },
@@ -2155,7 +2170,7 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "mỉm cười dịu dàng vỗ vai cô em shotgun, rồi nhìn Chỉ huy ngọt lịm",
+      "action": "mỉm cười dịu dàng bước tới vỗ vai cô em shotgun, rồi nhìn sang Chỉ huy ngọt lịm",
       "text": "Ara ara~ Chúc mừng bé M590 đoàn tụ với đúng khẩu súng của mình nhé. Còn chị Helen vẫn đang ngoan ngoãn chờ cục cưng Chỉ huy sớm tìm khẩu DP-12 hai nòng về đây~"
     },
     {
@@ -2171,12 +2186,12 @@
       "universe": "GFL1",
       "image": "custom_images/p2_t41_bryson890.jpg",
       "bullets": [
-        "Dựng từ Mossberg 590M (2018) — biến thể bỏ ống đạn dưới nòng truyền thống chuyển sang hộp tiếp đạn rời 5, 8 hoặc 12 viên 12-Gauge thay đạn chớp nhoáng.",
-        "Khẩu thu hồi lần này có phần ổ tiếp đạn (magwell) và dáng băng hộp tùy biến rất giống dòng shotgun Vepr-12 của Nga.",
-        "Nhân sự gắn liền: GFL1: M590 (biến thể 590M · Đã có mặt trên Elmo; ổ băng gợi Vepley đang trên Elmo)."
+        "Dựng từ nguyên mẫu Mossberg 590M (ra mắt năm 2018) — biến thể cải tiến táo bạo bỏ ống đạn dưới nòng truyền thống để chuyển sang hộp tiếp đạn rời dung lượng lớn (5, 8 hoặc 12 viên 12-Gauge), giúp thay đạn chớp nhoáng.",
+        "Điểm lai tạp thú vị của khẩu súng thu hồi lần này là phần ổ tiếp đạn (magwell) và dáng băng đạn hộp đã được tùy biến trông rất giống dòng shotgun Vepr-12 của Nga.",
+        "Nhân sự gắn liền: GFL1: M590 (biến thể 590M · Đã có mặt; ổ băng gợi Vepley đang có mặt)."
       ],
-      "full_lore": "Dựng từ Mossberg 590M (2018) — biến thể bỏ ống đạn dưới nòng truyền thống chuyển sang hộp tiếp đạn rời 5, 8 hoặc 12 viên 12-Gauge thay đạn chớp nhoáng. Khẩu thu hồi lần này có phần ổ tiếp đạn (magwell) và dáng băng hộp tùy biến rất giống dòng shotgun Vepr-12 của Nga.",
-      "tdoll_note": "GFL1: M590 (biến thể 590M · Đã có mặt trên Elmo; ổ băng gợi Vepley đang trên Elmo).",
+      "full_lore": "Dựng từ nguyên mẫu Mossberg 590M (ra mắt năm 2018) — biến thể cải tiến táo bạo bỏ ống đạn dưới nòng truyền thống để chuyển sang hộp tiếp đạn rời dung lượng lớn (5, 8 hoặc 12 viên 12-Gauge), giúp thay đạn chớp nhoáng. Điểm lai tạp thú vị của khẩu súng thu hồi lần này là phần ổ tiếp đạn (magwell) và dáng băng đạn hộp đã được tùy biến trông rất giống dòng shotgun Vepr-12 của Nga.",
+      "tdoll_note": "GFL1: M590 (biến thể 590M · Đã có mặt; ổ băng gợi Vepley đang có mặt).",
       "clear_stage": true,
       "tdoll_image": "assets/tdolls/gfl1_m590_full.webp",
       "tdoll_name": "M590",
@@ -2189,7 +2204,7 @@
       "expr": "starryeye",
       "slot": "right",
       "motion": "jump",
-      "action": "thấy cái ổ cắm băng hộp đen bóng liền nhảy cẫng lên chỉ thẳng",
+      "action": "vừa ngó thấy cái ổ cắm băng hộp đen bóng liền nhảy cẫng lên giơ tay chỉ thẳng",
       "text": "Khoan đã chị M590 ơi!! Sao khẩu 590M của chị lại gắn cái phễu cắm băng giống hệt khẩu Vepr-12 của Vepley thế này?! Hai chị em mình thành đồ đôi luôn rồi á!!"
     },
     {
@@ -2199,7 +2214,7 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "tháo lắp thử hộp đạn nghe tiếng cạch gọn gàng, gật gù công nhận",
+      "action": "tháo lắp thử hộp đạn nghe tiếng CẠCH gọn gàng, gật gù công nhận",
       "text": "Thay băng hộp thế này tăng tốc độ nạp đạn đáng kể trong tình huống khẩn cấp. Tôi công nhận.",
       "sfx": "mag_insert"
     },
@@ -2210,7 +2225,7 @@
       "expr": "bored",
       "slot": "right",
       "motion": "nod",
-      "action": "đảo que kẹo mút trong miệng, lầm bầm cực ngắn",
+      "action": "đảo que kẹo mút trong miệng, lầm bầm một câu cực ngắn",
       "text": "Bơm tay lắp băng rời… vẫn chậm hơn xả tự động của tôi.",
       "fx": "deadpan"
     },
@@ -2221,7 +2236,7 @@
       "expr": "exhausted",
       "slot": "left",
       "motion": "nod",
-      "action": "thở hắt ra kéo nốt kiện sắt gia cường cuối cùng lên bàn, lau trán",
+      "action": "thở hắt ra khi kéo nốt kiện sắt gia cường cuối cùng lên bàn, lau trán nhắc lớn",
       "text": "Thùng cuối cùng này nặng bằng cả hai thùng kia cộng lại luôn đó!! Ai đang cầm đồ chơi nào thì đặt xuống giùm em, đừng để rớt vào chân em nha!",
       "sfx": "metal_clang_heavy"
     },
@@ -2248,11 +2263,11 @@
       "universe": "Súng máy & Hạng nặng",
       "image": "custom_images/p2_t41_mw_minigun.jpg",
       "bullets": [
-        "Phiên bản hiện đại hóa của M134D Minigun (Dillon Aero): 6 nòng xoay chạy mô-tơ điện 24V, bắn đạn 7.62×51mm NATO vượt xa đạn 5mm yếu xìu của đám Minigun năm 2077 ngoài đất hoang.",
-        "Tốc độ bắn 2.000–4.000+ phát/phút, độ bền nòng hàng trăm nghìn viên và gắn tay cầm khung cưa xích (chainsaw grip) để vác tay càn quét.",
+        "Phiên bản hiện đại hóa chiến thuật của huyền thoại M134D Minigun (Dillon Aero, Mỹ): 6 nòng xoay chạy mô-tơ điện 24V, bắn cỡ đạn 7.62×51mm NATO uy lực vượt xa loại đạn 5mm yếu xìu của đám Minigun tiền chiến năm 2077 ngoài đất hoang.",
+        "Tốc độ bắn từ 2.000 đến 4.000+ phát/phút, độ bền nòng nâng cấp lên hàng trăm nghìn viên và được gắn tay cầm khung cưa xích (chainsaw grip) để vác tay càn quét.",
         "Nhân sự gắn liền: Không có chính chủ · Hợp tay Voymastina, Negev và Balthilde."
       ],
-      "full_lore": "Phiên bản hiện đại hóa của M134D Minigun (Dillon Aero): 6 nòng xoay chạy mô-tơ điện 24V, bắn đạn 7.62×51mm NATO vượt xa đạn 5mm yếu xìu của đám Minigun năm 2077 ngoài đất hoang. Tốc độ bắn 2.000–4.000+ phát/phút, độ bền nòng hàng trăm nghìn viên và gắn tay cầm khung cưa xích (chainsaw grip) để vác tay càn quét.",
+      "full_lore": "Phiên bản hiện đại hóa chiến thuật của huyền thoại M134D Minigun (Dillon Aero, Mỹ): 6 nòng xoay chạy mô-tơ điện 24V, bắn cỡ đạn 7.62×51mm NATO uy lực vượt xa loại đạn 5mm yếu xìu của đám Minigun tiền chiến năm 2077 ngoài đất hoang. Tốc độ bắn từ 2.000 đến 4.000+ phát/phút, độ bền nòng nâng cấp lên hàng trăm nghìn viên và được gắn tay cầm khung cưa xích (chainsaw grip) để vác tay càn quét.",
       "tdoll_note": "Không có chính chủ · Hợp tay Voymastina, Negev và Balthilde.",
       "clear_stage": true,
       "bgm_cmd": "switch:vn_tension"
@@ -2275,7 +2290,7 @@
       "expr": "serious",
       "slot": "left",
       "motion": "nod",
-      "action": "nắm khung tay cầm cưa xích nhấc bổng khẩu đại liên bằng một tay nhẹ tênh",
+      "action": "nắm khung tay cầm cưa xích nhấc bổng khẩu đại liên lên bằng một tay nhẹ tênh",
       "text": "Nhẹ hơn tôi nghĩ.",
       "fx": "deadpan"
     },
@@ -2302,12 +2317,13 @@
       "universe": "Súng máy & Hạng nặng",
       "image": "custom_images/p2_t41_m32_mgl.jpg",
       "bullets": [
-        "Súng phóng lựu bán tự động ổ xoay 6 viên cỡ 40×46mm của Milkor (Nam Phi, biên chế Mỹ mã M32A1).",
-        "Vận hành như ổ xoay khổng lồ lên dây cót tự xoay buồng sau mỗi phát bóp cò, xả sạch 6 quả lựu 40mm trong vòng 3 giây — nhanh và ổn định hơn hẳn M79 phát một lẫn China Lake bơm 4 phát.",
-        "Nhân sự gắn liền: Không có chính chủ · Đồng hương Nam Phi với NTW-20 (đang trên Elmo); hợp gu Soppo và Florence."
+        "Khẩu súng phóng lựu bán tự động ổ xoay 6 viên cỡ 40×46mm danh tiếng do hãng Milkor (Nam Phi) thiết kế (biên chế Thủy quân Lục chiến Mỹ dưới mã M32A1).",
+        "Hoạt động như một khẩu súng lục ổ xoay khổng lồ dùng lò xo dây cót tự xoay buồng đạn sau mỗi phát bóp cò — cho phép xạ thủ xả sạch cả 6 quả lựu 40mm chỉ trong vòng 3 giây, nhanh và ổn định hơn hẳn khẩu bẻ nòng phát một M79 Thumper lẫn khẩu bơm 4 phát China Lake trước đây.",
+        "Tương thích mọi loại đạn nổ mảnh, khói, chiếu sáng và xuyên giáp tầm trung.",
+        "Nhân sự gắn liền: Không có chính chủ · Đồng hương Nam Phi với NTW-20 (đang trên tàu Elmo); hợp gu Soppo và Florence."
       ],
-      "full_lore": "Súng phóng lựu bán tự động ổ xoay 6 viên cỡ 40×46mm của Milkor (Nam Phi, biên chế Mỹ mã M32A1). Vận hành như ổ xoay khổng lồ lên dây cót tự xoay buồng sau mỗi phát bóp cò, xả sạch 6 quả lựu 40mm trong vòng 3 giây — nhanh và ổn định hơn hẳn M79 phát một lẫn China Lake bơm 4 phát.",
-      "tdoll_note": "Không có chính chủ · Đồng hương Nam Phi với NTW-20 (đang trên Elmo); hợp gu Soppo và Florence.",
+      "full_lore": "Khẩu súng phóng lựu bán tự động ổ xoay 6 viên cỡ 40×46mm danh tiếng do hãng Milkor (Nam Phi) thiết kế (biên chế Thủy quân Lục chiến Mỹ dưới mã M32A1). Hoạt động như một khẩu súng lục ổ xoay khổng lồ dùng lò xo dây cót tự xoay buồng đạn sau mỗi phát bóp cò — cho phép xạ thủ xả sạch cả 6 quả lựu 40mm chỉ trong vòng 3 giây, nhanh và ổn định hơn hẳn khẩu bẻ nòng phát một M79 Thumper lẫn khẩu bơm 4 phát China Lake trước đây. Tương thích mọi loại đạn nổ mảnh, khói, chiếu sáng và xuyên giáp tầm trung.",
+      "tdoll_note": "Không có chính chủ · Đồng hương Nam Phi với NTW-20 (đang trên tàu Elmo); hợp gu Soppo và Florence.",
       "clear_stage": true
     },
     {
@@ -2317,7 +2333,7 @@
       "expr": "neutral",
       "slot": "left",
       "motion": "nod",
-      "action": "khẽ mỉm cười hiếm hoi khi nhận ra dấu đồng hương Nam Phi trên thân ổ xoay",
+      "action": "khẽ mỉm cười hiếm hoi khi nhận ra con dấu đồng hương Nam Phi trên thân ổ xoay",
       "text": "Milkor của quê hương tôi. Ổ xoay sáu quả lựu 40mm lên dây cót — hỏa lực yểm trợ tầm trung cực kỳ tin cậy.",
       "sfx": "revolver_spin"
     },
@@ -2328,7 +2344,7 @@
       "expr": "excited",
       "slot": "right",
       "motion": "jump",
-      "action": "mắt sáng như đèn pha, lao tới định ôm khẩu phóng lựu chạy ra cửa boong",
+      "action": "mắt sáng như đèn pha, lập tức lao tới định ôm khẩu phóng lựu chạy ra cửa boong",
       "text": "Bắn nhanh hơn cả cây bơm bốn phát China Lake hôm trước luôn!! Soppo mượn ra bãi đá thử một chút thôi mà!"
     },
     {
@@ -2338,7 +2354,7 @@
       "expr": "laugh",
       "slot": "left",
       "motion": "nod",
-      "action": "che miệng cười khúc khích, nháy mắt xúi bẩy đầy tinh quái",
+      "action": "đứng bên che miệng cười khúc khích, nháy mắt xúi bẩy đầy tinh quái",
       "text": "Nhồi thử lựu đạn khí gây tê đặc chế của chị vào cả sáu buồng ổ xoay đi, Soppo~ Chắc cả hàng địch ngủ ngon lành luôn đó~"
     },
     {
@@ -2348,7 +2364,7 @@
       "expr": "angry",
       "slot": "left",
       "motion": "nod",
-      "action": "nhanh như cắt bước lên chặn ngang trước mặt hai cô nàng, giọng lạnh băng",
+      "action": "nhanh như cắt bước lên chặn ngang trước mặt cả hai cô nàng, giọng lạnh băng",
       "text": "Không được. Cấm tự ý pha chế đạn dược trong khoang.",
       "stage": [
         {
@@ -2383,8 +2399,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "nod",
-      "action": "ôm chú gấu bông cá mập cùng bao đàn guitar vào lòng, má đỏ ửng cúi đầu thật thấp",
-      "text": "Em cảm ơn Chỉ huy và mọi người đã đón em lên tàu ạ. Ở đồi thông yên tĩnh thật, nhưng về lại tàu Elmo nghe mọi người nói cười ấm áp hơn nhiều — em xin dọn phòng ở đây luôn ạ.",
+      "action": "ôm chú gấu bông cá mập cùng bao đàn guitar vào lòng, má đỏ ửng cúi đầu thật thấp đầy ấm áp",
+      "text": "Em… em cảm ơn Chỉ huy và mọi người đã đón em lên tàu ạ. Ở đồi thông yên tĩnh thật, nhưng về lại tàu Elmo nghe mọi người nói cười thế này ấm áp hơn nhiều — từ hôm nay em xin phép dọn phòng ở đây luôn ạ.",
       "bg": "armory_main",
       "sfx": "book_slam",
       "bgm_cmd": "switch:oasis",
@@ -2398,7 +2414,7 @@
       "expr": "neutral",
       "slot": "right",
       "motion": "nod",
-      "action": "nâng khẩu Mossberg 590 mới về gọn gàng trong tay, đứng nghiêm giơ tay chào",
+      "action": "nâng khẩu Mossberg 590 mới về gọn gàng trong tay, đứng nghiêm giơ tay chào tin cậy",
       "text": "Chào mừng gia nhập, Cheyanne. Phòng nghỉ của em đã dọn xong từ sáng, lát nữa tôi phụ em sắp xếp tủ bảo quản đạn .408. Báo cáo hoàn tất!"
     },
     {
@@ -2409,7 +2425,7 @@
       "slot": "left",
       "motion": "nod",
       "action": "lại đổ ụp người nằm dài ra trên thùng đạn, ngáp một cái lười biếng",
-      "text": "Ừm… em cứ yên tâm nghỉ ngơi nhé cô bé bắn tỉa. Khẩu Pulemyot kia lát tôi đổi về dây liền 25 viên cho đỡ phiền — đừng để Mayling ôm dây mắt xích thép lại gần tôi là được…"
+      "text": "Ừm… em cứ yên tâm nghỉ ngơi ở đây nhé cô bé bắn tỉa. Còn khẩu Pulemyot kia lát nữa tôi đổi về dây liền 25 viên cho đỡ phiền — đừng để Mayling ôm dây mắt xích thép lại gần tôi là được…"
     },
     {
       "type": "dialogue",
@@ -2418,8 +2434,8 @@
       "expr": "scared",
       "slot": "right",
       "motion": "nod",
-      "action": "ôm chặt cây chổi quét sàn, nước mắt lưng tròng",
-      "text": "Hu hu… cái mắt xích thép tự rã đó, em nhìn thôi đã thấy ám ảnh rồi!! Chị Peritya nhớ đổi sớm giùm em nha, mai lại còn nguyên đợt hàng Bắc Âu chờ chất kệ nữa đấy ạ!!",
+      "action": "ôm chặt cây chổi quét sàn, nước mắt chảy ròng ròng",
+      "text": "Hu hu… cái mắt xích thép tự rã đó, em nhìn thôi cũng đã thấy ám ảnh rồi!! Cứ tưởng khui hàng xong là đỡ khổ, ai ngờ lại mọc thêm một sợi dây đạn nữa — chị Peritya nhớ đổi sớm giùm em nha!!",
       "sfx": "sweat_drop"
     },
     {
@@ -2429,8 +2445,8 @@
       "expr": "happy",
       "slot": "left",
       "motion": "bounce",
-      "action": "khoác ngay tay Cheyanne, nháy mắt tinh nghịch liếc sang Chỉ huy trong khi Florence che miệng cười",
-      "text": "Thôi bỏ mấy sợi dây đạn đó lại đi~ Cheyanne ơi, tối nay qua quán Café Zucchero mở tiệc chào mừng với tụi chị nha!"
+      "action": "vui vẻ khoác ngay tay Cheyanne, nháy mắt tinh nghịch liếc sang Chỉ huy trong khi Florence đứng sau che miệng cười khúc khích",
+      "text": "Thôi bỏ mấy sợi dây đạn đó lại đi~ Cheyanne ơi, tối nay qua quán Zucchero mở tiệc chào mừng với chị nhé! Chị bao em ăn bánh — à đương nhiên là Chỉ huy thanh toán hóa đơn — ăn xong rồi lấy cây đàn guitar ra đệm cho chị hát luôn~"
     }
   ],
   "summary_table": {
@@ -2448,9 +2464,9 @@
         "stt": "1",
         "weapon": "BAS-B (SIG XM7 Spear)",
         "image": "custom_images/p2_t41_basb_xm7.png",
-        "mod": "Mỹ (SIG Sauer)",
-        "feature": "Súng trường 6.8×51mm (.277 Fury, 80k psi, vỏ lai thép–đồng)",
-        "personnel": "Asteria, Klukai, Sharkry, SIG MCX",
+        "mod": "SIG Sauer (Mỹ)",
+        "feature": "6.8×51mm (.277 Fury, 80k psi; tinh chỉnh ốp tay & ray)",
+        "personnel": "Chưa có (phả hệ SIG MCX)",
         "on_elmo": "Khí tài: Có · Chính chủ: Chưa",
         "jump_step": 7
       },
@@ -2458,9 +2474,9 @@
         "stt": "2",
         "weapon": "KATT-AMR (Steyr HS .50 M1)",
         "image": "custom_images/p2_t41_katt_amr.jpg",
-        "mod": "Áo (Steyr Arms)",
-        "feature": "Bắn tỉa .50 BMG (Bolt-action, băng rời 5v cắm ngang trái)",
-        "personnel": "Cheyanne, NTW-20, Makiatto, AUG",
+        "mod": "Steyr Arms (Áo)",
+        "feature": ".50 BMG (Bolt-action, băng rời 5v cắm ngang trái)",
+        "personnel": "Chưa có (hãng Steyr — AUG)",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 11
       },
@@ -2468,9 +2484,9 @@
         "stt": "3",
         "weapon": "Pulemyot 762 (PKP Pecheneg)",
         "image": "custom_images/p2_t41_pulemyot_pkp.jpg",
-        "mod": "Nga (bản lai tạp)",
-        "feature": "Trung liên 7.62×54mmR (báng gỗ PKM, ray, dây xích tự rã)",
-        "personnel": "Peritya (PKP-SP), Mayling, Voymastina",
+        "mod": "Khí tài Nga (bản lai tạp)",
+        "feature": "7.62×54mmR (Báng gỗ PKM, ray, dây xích thép tự rã)",
+        "personnel": "Peritya (PKP-SP); PKP gốc",
         "on_elmo": "Khí tài: Có · Chính chủ: Có",
         "jump_step": 15
       },
@@ -2478,9 +2494,9 @@
         "stt": "4",
         "weapon": "Walther Q5 Match SF",
         "image": "custom_images/p2_t41_walther_q5.jpg",
-        "mod": "Đức (Carl Walther)",
-        "feature": "Súng lục thi đấu 9×19mm (khung thép CNC, cò xanh QDT)",
-        "personnel": "Makiatto, Florence, Sharkry",
+        "mod": "Carl Walther (Đức)",
+        "feature": "9×19mm (15–17v, khung thép CNC, cò xanh QDT)",
+        "personnel": "Makiatto / PPK / P38 (nhà Walther)",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 21
       },
@@ -2488,9 +2504,9 @@
         "stt": "5",
         "weapon": "Bryson 800 (Mossberg 590)",
         "image": "custom_images/p2_t41_bryson800.jpg",
-        "mod": "Mỹ (Mossberg)",
-        "feature": "Shotgun bơm 12-Gauge (ống đạn dưới nòng 6–8v chuẩn quân sự)",
-        "personnel": "M590, Helen",
+        "mod": "O.F. Mossberg & Sons (Mỹ)",
+        "feature": "12-Gauge (Ống đạn dưới nòng 6–8v chuẩn quân sự)",
+        "personnel": "M590",
         "on_elmo": "Khí tài: Có · Chính chủ: Có",
         "jump_step": 25
       },
@@ -2498,9 +2514,9 @@
         "stt": "6",
         "weapon": "Bryson 890 (Mossberg 590M)",
         "image": "custom_images/p2_t41_bryson890.jpg",
-        "mod": "Mỹ (Mossberg)",
-        "feature": "Shotgun 12-Gauge nạp băng rời 5/8/12v (ổ cắm dáng Vepr-12)",
-        "personnel": "M590, Vepley, Lind",
+        "mod": "O.F. Mossberg & Sons (Mỹ)",
+        "feature": "12-Gauge (Băng rời 5/8/12v, ổ cắm dáng Vepr-12)",
+        "personnel": "M590 (gợi ổ băng Vepley)",
         "on_elmo": "Khí tài: Có · Chính chủ: Có",
         "jump_step": 28
       },
@@ -2508,9 +2524,9 @@
         "stt": "7",
         "weapon": "MW Minigun (M134D)",
         "image": "custom_images/p2_t41_mw_minigun.jpg",
-        "mod": "Mỹ (Dillon Aero)",
-        "feature": "6 nòng xoay điện 24V, 7.62×51mm NATO (2.000–4.000+ RPM)",
-        "personnel": "Negev, Voymastina, Balthilde",
+        "mod": "Dillon Aero (Mỹ)",
+        "feature": "7.62×51mm NATO (6 nòng điện 24V, 2000–4000+ RPM)",
+        "personnel": "Voymastina, Negev, Balthilde",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 34
       },
@@ -2518,9 +2534,9 @@
         "stt": "8",
         "weapon": "M32 MGL (Milkor M32A1)",
         "image": "custom_images/p2_t41_m32_mgl.jpg",
-        "mod": "Nam Phi (Milkor)",
-        "feature": "Phóng lựu ổ xoay dây cót 6 quả 40×46mm (6 phát/3 giây)",
-        "personnel": "NTW-20, Soppo, Florence, Klukai",
+        "mod": "Milkor (Nam Phi)",
+        "feature": "40×46mm (Ổ xoay dây cót 6 quả, xả 6 phát/3 giây)",
+        "personnel": "NTW-20, Soppo, Florence",
         "on_elmo": "Khí tài: Có · Chính chủ: Không có",
         "jump_step": 38
       }
