@@ -1604,6 +1604,8 @@
     function canFire(name, force, isManualUserAction) {
         if (!enabled && !force) return false;
         if (!force && document.body && document.body.classList.contains("reader-calm-mode")) return false;
+        const expOv = document.getElementById("expeditionOverlay");
+        if (!force && expOv && expOv.classList.contains("open")) return false;
         const now = Date.now();
         if (force) return true;
         const cd = isManualUserAction ? 5000 : AUTO_COOLDOWN_MS;
@@ -2527,6 +2529,11 @@
         }, 180000);
     }
 
+    // V4.3: Map clip hoạt ảnh chiêu mộ 3D từng Doll (nướng tĩnh lúc build từ tools/v43_gfl2_cutscenes_manifest.json)
+    const GACHA_3D_CLIPS = /*__V43_GACHA_CLIPS_MAP__*/ {"doll_balthilde":"assets/videos/gacha/doll_balthilde.mp4","doll_colphne":"assets/videos/gacha/doll_colphne.mp4","doll_faelynn":"assets/videos/gacha/doll_faelynn.mp4","doll_faye":"assets/videos/gacha/doll_faye.mp4","doll_florence":"assets/videos/gacha/doll_florence.mp4","doll_helen":"assets/videos/gacha/doll_helen.mp4","doll_krolik":"assets/videos/gacha/doll_krolik.mp4","doll_lainie":"assets/videos/gacha/doll_lainie.mp4","doll_lenna":"assets/videos/gacha/doll_lenna.mp4","doll_peritya":"assets/videos/gacha/doll_peritya.mp4","doll_sharkry":"assets/videos/gacha/doll_sharkry.mp4","doll_soppo":"assets/videos/gacha/doll_soppo.mp4","doll_tololo":"assets/videos/gacha/doll_tololo.mp4","doll_voymastina":"assets/videos/gacha/doll_voymastina.mp4","gfl2_agent":"assets/videos/gacha/gfl2_agent.mp4","gfl2_alva":"assets/videos/gacha/gfl2_alva.mp4","gfl2_andoris":"assets/videos/gacha/gfl2_andoris.mp4","gfl2_asteria":"assets/videos/gacha/gfl2_asteria.mp4","gfl2_basti":"assets/videos/gacha/gfl2_basti.mp4","gfl2_belka":"assets/videos/gacha/gfl2_belka.mp4","gfl2_cecilia":"assets/videos/gacha/gfl2_cecilia.mp4","gfl2_centaureissi":"assets/videos/gacha/gfl2_centaureissi.mp4","gfl2_cheeta":"assets/videos/gacha/gfl2_cheeta.mp4","gfl2_cheyanne":"assets/videos/gacha/gfl2_cheyanne.mp4","gfl2_daiyan":"assets/videos/gacha/gfl2_daiyan.mp4","gfl2_destroyer":"assets/videos/gacha/gfl2_destroyer.mp4","gfl2_dushevnaya":"assets/videos/gacha/gfl2_dushevnaya.mp4","gfl2_eagletta":"assets/videos/gacha/gfl2_eagletta.mp4","gfl2_groza":"assets/videos/gacha/gfl2_groza.mp4","gfl2_harpsy":"assets/videos/gacha/gfl2_harpsy.mp4","gfl2_igla":"assets/videos/gacha/gfl2_igla.mp4","gfl2_jiangyu":"assets/videos/gacha/gfl2_jiangyu.mp4","gfl2_klukai":"assets/videos/gacha/gfl2_klukai.mp4","gfl2_koleda":"assets/videos/gacha/gfl2_koleda.mp4","gfl2_ksenia":"assets/videos/gacha/gfl2_ksenia.mp4","gfl2_kuro":"assets/videos/gacha/gfl2_kuro.mp4","gfl2_leva":"assets/videos/gacha/gfl2_leva.mp4","gfl2_lewis":"assets/videos/gacha/gfl2_lewis.mp4","gfl2_lind":"assets/videos/gacha/gfl2_lind.mp4","gfl2_lisbeth":"assets/videos/gacha/gfl2_lisbeth.mp4","gfl2_littara":"assets/videos/gacha/gfl2_littara.mp4","gfl2_liushih":"assets/videos/gacha/gfl2_liushih.mp4","gfl2_loreley":"assets/videos/gacha/gfl2_loreley.mp4","gfl2_lotta":"assets/videos/gacha/gfl2_lotta.mp4","gfl2_makiatto":"assets/videos/gacha/gfl2_makiatto.mp4","gfl2_mechty":"assets/videos/gacha/gfl2_mechty.mp4","gfl2_mityl":"assets/videos/gacha/gfl2_mityl.mp4","gfl2_mosin_nagant":"assets/videos/gacha/gfl2_mosin_nagant.mp4","gfl2_nagant":"assets/videos/gacha/gfl2_nagant.mp4","gfl2_nemesis":"assets/videos/gacha/gfl2_nemesis.mp4","gfl2_nikketa":"assets/videos/gacha/gfl2_nikketa.mp4","gfl2_ots14s":"assets/videos/gacha/gfl2_ots14s.mp4","gfl2_papasha":"assets/videos/gacha/gfl2_papasha.mp4","gfl2_peri":"assets/videos/gacha/gfl2_peri.mp4","gfl2_phaetusa":"assets/videos/gacha/gfl2_phaetusa.mp4","gfl2_qiongjiu":"assets/videos/gacha/gfl2_qiongjiu.mp4","gfl2_qiuhua":"assets/videos/gacha/gfl2_qiuhua.mp4","gfl2_robella":"assets/videos/gacha/gfl2_robella.mp4","gfl2_sabrina":"assets/videos/gacha/gfl2_sabrina.mp4","gfl2_sakura":"assets/videos/gacha/gfl2_sakura.mp4","gfl2_sextans":"assets/videos/gacha/gfl2_sextans.mp4","gfl2_springfield":"assets/videos/gacha/gfl2_springfield.mp4","gfl2_suomi":"assets/videos/gacha/gfl2_suomi.mp4","gfl2_ullrid":"assets/videos/gacha/gfl2_ullrid.mp4","gfl2_vector":"assets/videos/gacha/gfl2_vector.mp4","gfl2_vepley":"assets/videos/gacha/gfl2_vepley.mp4","gfl2_welrod":"assets/videos/gacha/gfl2_welrod.mp4","gfl2_yoohee":"assets/videos/gacha/gfl2_yoohee.mp4","gfl2_zhaohui":"assets/videos/gacha/gfl2_zhaohui.mp4"} /*__V43_GACHA_CLIPS_MAP_END__*/;
+    window.__ELMO_GACHA_CLIPS = GACHA_3D_CLIPS;
+    window.__ELMO_PULL_VIDEO_URLS = GACHA_3D_CLIPS;
+
     window.__elmoCutscenes = {
         trigger,
         list: () => CUTSCENE_NAMES.slice(),
@@ -2538,6 +2545,9 @@
         setEnabled,
         cooldownMs: AUTO_COOLDOWN_MS,
         spawnCutieMine: () => runBastiCutieMine(true, true),
+        getGachaClip: (dollId) => (dollId && GACHA_3D_CLIPS[dollId]) ? GACHA_3D_CLIPS[dollId] : "",
+        getPullVideoUrl: (dollId) => (dollId && GACHA_3D_CLIPS[dollId]) ? GACHA_3D_CLIPS[dollId] : "",
+        getGachaClipsMap: () => Object.assign({}, GACHA_3D_CLIPS),
     };
 
     function boot() {

@@ -1,5 +1,5 @@
 /* ============================================================================
- * ELMO GUN FACT — HỆ THỐNG 215 THÀNH TỰU ĐA VŨ TRỤ (100 GỐC + 60 EASTER EGG + 15 COMBO + 15 V3.6 + 25 V3.9)
+ * ELMO GUN FACT — HỆ THỐNG 249 THÀNH TỰU ĐA VŨ TRỤ (222 GỐC/V4.1c + 27 VIỄN CHINH & CHALLENGE FNV V5.4b)
  * File mô-đun rời: assets/data/elmo_achievements.js (gộp chung duy nhất 1 Modal Thành Tựu)
  * ============================================================================ */
 (function () {
@@ -36,6 +36,7 @@
         { id: "gacha", label: "Thần Tài Gacha", icon: ACH_UI_ICONS.gacha, accent: "#f59e0b" },
         { id: "story", label: "Mọt Sách Elmo", icon: ACH_UI_ICONS.story, accent: "#c084fc" },
         { id: "squad", label: "Đội Hình Squad", icon: ACH_UI_ICONS.squad, accent: "#10b981" },
+        { id: "expedition", label: "Viễn Chinh · FNV", icon: ACH_UI_ICONS.fnv, accent: "#ff6b2b" },
         { id: "easter_egg", label: "Bí Mật & Easter Egg", icon: ACH_UI_ICONS.secret, accent: "#f59e0b" },
         { id: "weapon_combo", label: "Combo Súng", icon: ACH_UI_ICONS.gfl1, accent: "#fb923c" },
     ];
@@ -201,6 +202,13 @@
             "assets/ach_bg/ach_gfl_breakout.webp",
             "assets/ach_bg/ach_griffin_base.webp",
             "assets/ach_bg/ach_elmo.webp",
+        ],
+        expedition: [
+            "assets/ach_bg/ach_fnv.webp",
+            "assets/ach_bg/ach_fo4_pipboy.webp",
+            "assets/ach_bg/ach_fo4_minutemen.webp",
+            "assets/ach_bg/ach_rust_scrap.webp",
+            "assets/ach_bg/ach_elmo_squad.webp",
         ],
         easter_egg: [
             "assets/ach_bg/ach_elmo_corridor.webp",
@@ -503,6 +511,44 @@
         { num: 220, id: "ach_mayling_v4", group: "gfl", subgroup: "🔧 Mayling · Trạm Elmo", icon: "assets/chibis/speaker_mayling.webp", maylingMilestone: true, title: "Trí Nhớ Neural Cloud (04 Lật Thẻ)", desc: "Hoàn thành 1 bàn cỡ 4×4 trở lên trong chế độ Tự Do ở 04 Lật Thẻ Chibi (+1 Bản sao Mayling).", reward: { mayling: 1 }, check: (t) => (t.maylingMem4x4FreeWin || 0) >= 1, prog: (t) => [Math.min(1, t.maylingMem4x4FreeWin || 0), 1] },
         { num: 221, id: "ach_mayling_v5", group: "gfl", subgroup: "🔧 Mayling · Trạm Elmo", icon: "assets/chibis/speaker_mayling.webp", maylingMilestone: true, title: "Kiện Hàng Hậu Cần (05 Elmo 2048)", desc: "Ghép đạt ô mốc 256 trở lên trong chế độ Tự Do ở 05 Elmo 2048 (+1 Bản sao Mayling).", reward: { mayling: 1 }, check: (t) => (t.mayling2048Free256 || 0) >= 1, prog: (t) => [Math.min(1, t.mayling2048Free256 || 0), 1] },
         { num: 222, id: "ach_mayling_v6", group: "gfl", subgroup: "🔧 Mayling · Trạm Elmo", icon: "assets/chibis/speaker_mayling.webp", maylingMilestone: true, title: "Barista Hoàng Kim (06 Café Zucchero)", desc: "Hoàn thành 1 ca Tự Do có kích hoạt 🔥 FEVER và không để khách bỏ đi ở 06 Café Zucchero Rush (+1 Bản sao Mayling).", reward: { mayling: 1 }, check: (t) => (t.maylingCafeFeverZeroMiss || 0) >= 1, prog: (t) => [Math.min(1, t.maylingCafeFeverZeroMiss || 0), 1] },
+
+        // =====================================================================
+        // --- V5.4b: 27 THÀNH TỰU CHALLENGE FALLOUT: NEW VEGAS & VIỄN CHINH (#223 -> #249) ---
+        // =====================================================================
+        // Nhóm Diệt Chủng Loại (5)
+        { num: 223, id: "fnv_mutant_massacrer", group: "expedition", subgroup: "☠️ FNV Challenge · Chủng Loại", icon: "assets/patrol/perks/mutant_massacrer.webp", title: "Super Mutant Massacre", desc: "Hạ gục 20 Super Mutant / Behemoth trong Viễn Chinh — mở khóa Challenge Perk Mutant Massacrer (+18% DMG lên Super Mutant & Boss sinh học).", reward: { standard: 2, techScrap: 30 }, check: (t, g) => (((g.expStats && g.expStats.killsByType && g.expStats.killsByType.super_mutant) || 0) >= 20), prog: (t, g) => [Math.min(20, (g.expStats && g.expStats.killsByType && g.expStats.killsByType.super_mutant) || 0), 20] },
+        { num: 224, id: "fnv_machine_head", group: "expedition", subgroup: "☠️ FNV Challenge · Chủng Loại", icon: "assets/patrol/perks/machine_head.webp", title: "Demise of the Machines", desc: "Hạ gục 20 Robot / Automatron / Synth trong Viễn Chinh — mở khóa Challenge Perk Machine Head (+18% DMG & xuyên 20% Giáp Robot).", reward: { standard: 2, techScrap: 30 }, check: (t, g) => (((g.expStats && g.expStats.killsByType && g.expStats.killsByType.robot) || 0) >= 20), prog: (t, g) => [Math.min(20, (g.expStats && g.expStats.killsByType && g.expStats.killsByType.robot) || 0), 20] },
+        { num: 225, id: "fnv_bug_stomper", group: "expedition", subgroup: "☠️ FNV Challenge · Chủng Loại", icon: "assets/patrol/perks/bug_stomper.webp", title: "Bug Stomper", desc: "Hạ gục 20 Côn trùng đột biến (Radroach, Bloatfly, Bloodbug, Stingwing, Radscorpion) — mở khóa Challenge Perk Bug Stomper.", reward: { standard: 2, techScrap: 30 }, check: (t, g) => (((g.expStats && g.expStats.killsByType && g.expStats.killsByType.insect) || 0) >= 20), prog: (t, g) => [Math.min(20, (g.expStats && g.expStats.killsByType && g.expStats.killsByType.insect) || 0), 20] },
+        { num: 226, id: "fnv_animal_control", group: "expedition", subgroup: "☠️ FNV Challenge · Chủng Loại", icon: "assets/patrol/perks/animal_control.webp", title: "Animal Control", desc: "Hạ gục 20 Thú đột biến đất hoang trong Viễn Chinh — mở khóa Challenge Perk Animal Control (+20% DMG lên thú & tăng lực thú đồng hành).", reward: { standard: 2, techScrap: 30 }, check: (t, g) => (((g.expStats && g.expStats.killsByType && g.expStats.killsByType.animal) || 0) >= 20), prog: (t, g) => [Math.min(20, (g.expStats && g.expStats.killsByType && g.expStats.killsByType.animal) || 0), 20] },
+        { num: 227, id: "fnv_abominable", group: "expedition", subgroup: "☠️ FNV Challenge · Chủng Loại", icon: "assets/patrol/perks/abominable.webp", title: "Abominable", desc: "Hạ gục 15 Quái dị biến (Deathclaw, Mirelurk, Glowing One) — mở khóa Challenge Perk Abominable (+20% DMG lên quái dị biến & Boss).", reward: { targeted: 2, techScrap: 40 }, check: (t, g) => (((g.expStats && g.expStats.killsByType && g.expStats.killsByType.abomination) || 0) >= 15), prog: (t, g) => [Math.min(15, (g.expStats && g.expStats.killsByType && g.expStats.killsByType.abomination) || 0), 15] },
+
+        // Nhóm Chiến Đấu & Sát Thương (13)
+        { num: 228, id: "fnv_lord_death_1", group: "expedition", subgroup: "⚔️ FNV Challenge · Chiến Đấu", icon: "assets/patrol/perks/lord_death.webp", title: "Lord Death", desc: "Hạ gục tổng cộng 50 kẻ địch trong Viễn Chinh — mở khóa Challenge Perk Lord Death [V1] (+6% toàn bộ DMG, có thể Thức Tỉnh V2!).", reward: { standard: 2, techScrap: 35 }, check: (t, g) => (((g.expStats && g.expStats.totalKills) || 0) >= 50), prog: (t, g) => [Math.min(50, (g.expStats && g.expStats.totalKills) || 0), 50] },
+        { num: 229, id: "fnv_lord_death_2", group: "expedition", subgroup: "⚔️ FNV Challenge · Chiến Đấu", icon: "assets/patrol/perks/lord_death.webp", title: "Lord Death of Murder Mountain", desc: "Hạ gục tổng cộng 150 kẻ địch trong Viễn Chinh Bắc Commonwealth.", reward: { targeted: 2, cores: 15, techScrap: 60 }, check: (t, g) => (((g.expStats && g.expStats.totalKills) || 0) >= 150), prog: (t, g) => [Math.min(150, (g.expStats && g.expStats.totalKills) || 0), 150] },
+        { num: 230, id: "fnv_lord_death_3", group: "expedition", subgroup: "⚔️ FNV Challenge · Chiến Đấu", icon: "assets/patrol/perks/lord_death_alternative.webp", title: "Apocalypse Ain't Got Nothin' On Me", desc: "Hạ gục tổng cộng 300 kẻ địch trong Viễn Chinh — khắc tên bất tử giữa đất hoang!", reward: { targeted: 4, cores: 30, techScrap: 100 }, check: (t, g) => (((g.expStats && g.expStats.totalKills) || 0) >= 300), prog: (t, g) => [Math.min(300, (g.expStats && g.expStats.totalKills) || 0), 300] },
+        { num: 231, id: "fnv_tough_guy", group: "expedition", subgroup: "⚔️ FNV Challenge · Chiến Đấu", icon: "assets/patrol/perks/tough_guy.webp", title: "Tough Guy", desc: "Sống sót qua 5 lần Glitch Reboot hoặc thắng trận khi HP thấp — mở khóa Challenge Perk Tough Guy (-15% DMG nhận & giảm tác hại Glitch).", reward: { standard: 2, techScrap: 35 }, check: (t, g) => (((g.expStats && g.expStats.glitchReboots) || 0) >= 5), prog: (t, g) => [Math.min(5, (g.expStats && g.expStats.glitchReboots) || 0), 5] },
+        { num: 232, id: "fnv_mysterious_ways", group: "expedition", subgroup: "⚔️ FNV Challenge · Chiến Đấu", icon: "assets/patrol/perks/friendly_help.webp", title: "He Moves in Mysterious Ways", desc: "Kích hoạt Mysterious Stranger 5 lần trong chiến đấu — mở khóa Challenge Perk Friendly Help.", reward: { targeted: 2, techScrap: 35 }, check: (t, g) => (((g.expStats && g.expStats.mysteriousStrangerProcs) || 0) >= 5), prog: (t, g) => [Math.min(5, (g.expStats && g.expStats.mysteriousStrangerProcs) || 0), 5] },
+        { num: 233, id: "fnv_miss_fortunate", group: "expedition", subgroup: "⚔️ FNV Challenge · Chiến Đấu", icon: "assets/patrol/perks/friendly_help.webp", title: "Miss Fortunate Son (or Daughter)", desc: "Tích lũy 15 đòn Chí mạng sắc bén trong Viễn Chinh — mở khóa Challenge Perk Friendly Help.", reward: { standard: 3, techScrap: 35 }, check: (t, g) => (((g.expStats && g.expStats.critStreakProcs) || 0) >= 15), prog: (t, g) => [Math.min(15, (g.expStats && g.expStats.critStreakProcs) || 0), 15] },
+        { num: 234, id: "fnv_set_lasers", group: "expedition", subgroup: "⚔️ FNV Challenge · Chiến Đấu", icon: "assets/patrol/perks/set_lasers_for_fun.webp", title: "Set Lasers for Fun", desc: "Gây 60.000 sát thương Năng lượng / Nguyên tố trong Viễn Chinh — mở khóa Challenge Perk Set Lasers for Fun.", reward: { standard: 2, techScrap: 35 }, check: (t, g) => (((g.expStats && g.expStats.energyDmg) || 0) >= 60000), prog: (t, g) => [Math.min(60000, (g.expStats && g.expStats.energyDmg) || 0), 60000] },
+        { num: 235, id: "fnv_beam_me_up", group: "expedition", subgroup: "⚔️ FNV Challenge · Chiến Đấu", icon: "assets/patrol/perks/set_lasers_for_fun.webp", title: "Beam (Weapon) Me Up", desc: "Gây 150.000 sát thương Năng lượng / Nguyên tố trong Viễn Chinh.", reward: { targeted: 3, cores: 20, techScrap: 60 }, check: (t, g) => (((g.expStats && g.expStats.energyDmg) || 0) >= 150000), prog: (t, g) => [Math.min(150000, (g.expStats && g.expStats.energyDmg) || 0), 150000] },
+        { num: 236, id: "fnv_one_handed", group: "expedition", subgroup: "⚔️ FNV Challenge · Chiến Đấu", icon: "assets/patrol/perks/melee_hacker.webp", title: "I Can Do It One Handed", desc: "Gây 50.000 sát thương Tiền tuyến / Cận chiến trong Viễn Chinh — mở khóa Challenge Perk Melee Hacker.", reward: { standard: 2, techScrap: 35 }, check: (t, g) => (((g.expStats && g.expStats.meleeDmg) || 0) >= 50000), prog: (t, g) => [Math.min(50000, (g.expStats && g.expStats.meleeDmg) || 0), 50000] },
+        { num: 237, id: "fnv_two_hands", group: "expedition", subgroup: "⚔️ FNV Challenge · Chiến Đấu", icon: "assets/patrol/perks/melee_hacker.webp", title: "Two Hands are Better than One", desc: "Gây 120.000 sát thương Tiền tuyến / Cận chiến trong Viễn Chinh.", reward: { targeted: 2, cores: 20, techScrap: 55 }, check: (t, g) => (((g.expStats && g.expStats.meleeDmg) || 0) >= 120000), prog: (t, g) => [Math.min(120000, (g.expStats && g.expStats.meleeDmg) || 0), 120000] },
+        { num: 238, id: "fnv_beautiful_beatdown", group: "expedition", subgroup: "⚔️ FNV Challenge · Chiến Đấu", icon: "assets/patrol/perks/beautiful_beatdown.webp", title: "Destroy Something Not So Beautiful", desc: "Hạ gục 25 kẻ địch tầm gần / phá giáp trong Viễn Chinh — mở khóa Beautiful Beatdown [V1] (Thức Tỉnh V2!).", reward: { targeted: 2, techScrap: 40 }, check: (t, g) => (((g.expStats && g.expStats.closeKills) || 0) >= 25), prog: (t, g) => [Math.min(25, (g.expStats && g.expStats.closeKills) || 0), 25] },
+        { num: 239, id: "fnv_power_armor", group: "expedition", subgroup: "⚔️ FNV Challenge · Chiến Đấu", icon: "assets/patrol/perks/power_armor_training.webp", title: "Power Armor Training", desc: "Hạ 10 Raider Power Armor / Sentry Bot hoặc san phẳng 1 Ổ Truy Sát — mở khóa Challenge Perk Power Armor Training.", reward: { targeted: 2, techScrap: 45 }, check: (t, g) => (((g.expStats && g.expStats.powerArmorKills) || 0) >= 10 || ((g.expStats && g.expStats.outpostsCleared) || 0) >= 1), prog: (t, g) => [((g.expStats && g.expStats.outpostsCleared) || 0) >= 1 ? 10 : Math.min(10, (g.expStats && g.expStats.powerArmorKills) || 0), 10] },
+        { num: 240, id: "fnv_meat_champions", group: "expedition", subgroup: "⚔️ FNV Challenge · Chiến Đấu", icon: "assets/patrol/perks/meat_of_champions.webp", title: "Meat of Champions", desc: "Hoàn tất đủ cả 3 Mục Tiêu Chiến Dịch Viễn Chinh — mở khóa Challenge Perk Meat of Champions (+12% HP, ATK & Nộ đầu trận).", reward: { targeted: 5, cores: 30, techScrap: 90 }, check: (t, g) => (((g.expStats && Array.isArray(g.expStats.campaignsCleared)) ? g.expStats.campaignsCleared.length : 0) >= 3), prog: (t, g) => [Math.min(3, (g.expStats && Array.isArray(g.expStats.campaignsCleared)) ? g.expStats.campaignsCleared.length : 0), 3] },
+
+        // Nhóm Sinh Tồn & Thuốc Fallout (5)
+        { num: 241, id: "fnv_free_radical", group: "expedition", subgroup: "☢️ FNV Challenge · Sinh Tồn", icon: "assets/patrol/perks/rad_resistance.webp", title: "Free Radical", desc: "Dùng 5 Thuốc X-111 hoặc quét 5 mốc trong Radstorm — mở khóa Challenge Perk Free Radical (-40% rút máu Radstorm).", reward: { standard: 2, techScrap: 35 }, check: (t, g) => (((g.expStats && g.expStats.x111OrRadClears) || 0) >= 5), prog: (t, g) => [Math.min(5, (g.expStats && g.expStats.x111OrRadClears) || 0), 5] },
+        { num: 242, id: "fnv_fast_times", group: "expedition", subgroup: "☢️ FNV Challenge · Sinh Tồn", icon: "assets/patrol/perks/fast_times.webp", title: "Fast Times", desc: "Dùng tổng cộng 8 ống Jet trong Viễn Chinh — mở khóa Challenge Perk Fast Times (+1 lượt Jet & +10% V.A.T.S.).", reward: { standard: 2, techScrap: 30 }, check: (t, g) => (((g.expStats && g.expStats.jetUsed) || 0) >= 8), prog: (t, g) => [Math.min(8, (g.expStats && g.expStats.jetUsed) || 0), 8] },
+        { num: 243, id: "fnv_day_tripper", group: "expedition", subgroup: "☢️ FNV Challenge · Sinh Tồn", icon: "assets/patrol/perks/day_tripper.webp", title: "Day Tripper", desc: "Dùng tổng cộng 12 ống thuốc Chem (Psycho/Jet/Med-X) — mở khóa Day Tripper [V1] (Thức Tỉnh V2!).", reward: { standard: 3, techScrap: 40 }, check: (t, g) => (((g.expStats && g.expStats.chemsUsed) || 0) >= 12), prog: (t, g) => [Math.min(12, (g.expStats && g.expStats.chemsUsed) || 0), 12] },
+        { num: 244, id: "fnv_dine_and_dash", group: "expedition", subgroup: "☢️ FNV Challenge · Sinh Tồn", icon: "assets/patrol/perks/dine_and_dash.webp", title: "Dine and Dash", desc: "Hạ gục 15 địch khi đang có hiệu ứng hút máu / Hematophage — mở khóa Dine and Dash [V1] (Thức Tỉnh V2!).", reward: { targeted: 2, techScrap: 40 }, check: (t, g) => (((g.expStats && g.expStats.vampireKills) || 0) >= 15), prog: (t, g) => [Math.min(15, (g.expStats && g.expStats.vampireKills) || 0), 15] },
+        { num: 245, id: "fnv_camel_mojave", group: "expedition", subgroup: "☢️ FNV Challenge · Sinh Tồn", icon: "assets/patrol/perks/camel_of_the_mojave.webp", title: "...And Not a Drop to Drink", desc: "Dùng 15 vật phẩm hồi phục (Stimpak / Quantum) trong Viễn Chinh — mở khóa Camel of the Mojave [V1] (Thức Tỉnh V2!).", reward: { standard: 3, techScrap: 35 }, check: (t, g) => (((g.expStats && g.expStats.healItemsUsed) || 0) >= 15), prog: (t, g) => [Math.min(15, (g.expStats && g.expStats.healItemsUsed) || 0), 15] },
+
+        // Nhóm Sưu Tầm & Lore Viễn Chinh (4)
+        { num: 246, id: "exp_outpost_breaker", group: "expedition", subgroup: "🏴 Chiến Thuật Viễn Chinh", icon: "assets/patrol/perks/power_armor_training.webp", title: "Người Phá Vây", desc: "Xóa sổ Ổ Truy Sát Cố Định bằng chiến thuật Bao Vây Cô Lập hoặc phá hủy bằng Perk Chiến Thuật.", reward: { targeted: 2, cores: 15, techScrap: 50 }, check: (t, g) => (((g.expStats && g.expStats.outpostsBrokenTactical) || 0) >= 1), prog: (t, g) => [Math.min(1, (g.expStats && g.expStats.outpostsBrokenTactical) || 0), 1] },
+        { num: 247, id: "exp_soppo_brood", group: "expedition", subgroup: "🏴 Chiến Thuật Viễn Chinh", icon: "assets/cutscenes/dinergate_banana.webp", title: "Đàn Con Của Soppo", desc: "Mở khóa trọn bộ 3 Dinergate Tầng 3 tại Xưởng Hậu Cần: Pháo Tím Jr.!, Trinh Sát Jr.~ & RO635 Banana.", reward: { targeted: 3, cores: 25, techScrap: 80 }, check: (t, g) => { const u = (g.expUnlockedComps || []); return ["dinergate_heavy", "dinergate_scout", "dinergate_banana"].every((id) => u.includes(id)); }, prog: (t, g) => { const u = (g.expUnlockedComps || []); return [["dinergate_heavy", "dinergate_scout", "dinergate_banana"].filter((id) => u.includes(id)).length, 3]; } },
+        { num: 248, id: "exp_codex_30", group: "expedition", subgroup: "📖 Sổ Ký Ức Commonwealth", icon: "assets/patrol/perks/friendly_help.webp", title: "Sổ Ký Ức Commonwealth (30/68)", desc: "Khám phá ít nhất 30/68 sự kiện Viễn Chinh Bắc Commonwealth trong Sổ Ký Ức.", reward: { targeted: 3, cores: 20, techScrap: 60 }, check: (t, g) => (((g.expStats && Array.isArray(g.expStats.seenEncounters)) ? g.expStats.seenEncounters.length : 0) >= 30), prog: (t, g) => [Math.min(30, (g.expStats && Array.isArray(g.expStats.seenEncounters)) ? g.expStats.seenEncounters.length : 0), 30] },
+        { num: 249, id: "exp_codex_68", group: "expedition", subgroup: "📖 Sổ Ký Ức Commonwealth", icon: "assets/patrol/perks/meat_of_champions.webp", title: "Toàn Thư Commonwealth (68/68)", desc: "Khám phá trọn vẹn 68/68 sự kiện Viễn Chinh Bắc Commonwealth trong Sổ Ký Ức!", reward: { targeted: 8, rings: 1, techScrap: 150 }, check: (t, g) => (((g.expStats && Array.isArray(g.expStats.seenEncounters)) ? g.expStats.seenEncounters.length : 0) >= 68), prog: (t, g) => [Math.min(68, (g.expStats && Array.isArray(g.expStats.seenEncounters)) ? g.expStats.seenEncounters.length : 0), 68] },
     ];
     // Phủ nền đồng đều 100% cho toàn bộ 175 thẻ Thành Tựu (ảnh riêng + xoay vòng danh mục chống trùng nền liền kề)
     (function assignAchievementBackgrounds() {
@@ -1326,6 +1372,7 @@
         if (rew.lunchbox) parts.push(`+${rew.lunchbox} Lunchbox`);
         if (rew.cores) parts.push(`+${rew.cores} Mảnh`);
         if (rew.dummyCores) parts.push(`+${rew.dummyCores} Dummy Core`);
+        if (rew.techScrap) parts.push(`+${rew.techScrap} ⚙️ Tech Scrap`);
         if (rew.rings) parts.push(`+${rew.rings} 💍 Nhẫn Thệ Ước`);
         if (rew.doro) parts.push(`+${rew.doro} 🎀 Doro (5★)`);
         if (rew.mayling) parts.push(`+${rew.mayling} 🔧 Mayling Shen (KỸ SƯ ELMO)`);
@@ -1503,7 +1550,7 @@
     function claimAllAchievements() {
         const list = ACH_DEFS.filter((a) => Boolean(achState.unlocked[a.id]) && !achState.claimed[a.id]);
         if (!list.length) return;
-        const agg = { targeted: 0, standard: 0, lunchbox: 0, cores: 0, dummyCores: 0, rings: 0, doro: 0, mayling: 0 };
+        const agg = { targeted: 0, standard: 0, lunchbox: 0, cores: 0, dummyCores: 0, techScrap: 0, rings: 0, doro: 0, mayling: 0 };
         list.forEach((a) => {
             achState.claimed[a.id] = true;
             const r = a.reward || {};
@@ -1512,6 +1559,7 @@
             agg.lunchbox += r.lunchbox || 0;
             agg.cores += r.cores || 0;
             agg.dummyCores += r.dummyCores || 0;
+            agg.techScrap += r.techScrap || 0;
             agg.rings += r.rings || 0;
             agg.doro += r.doro || 0;
             agg.mayling += r.mayling || 0;
@@ -2667,6 +2715,7 @@
             }
         },
         getMaylingProgress,
+        isUnlocked: (id) => Boolean(achState.unlocked[id]),
         playSfx: playAchSfx,
         triggerDorothyFlash,
         isDorothyUnlocked: () => Boolean(achState.unlocked["sec_dorothy_1pct"] || achState.tracker.dorothyMiracle),

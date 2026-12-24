@@ -9,10 +9,11 @@
 <title>ELMO × FALLOUT 4 // Bách Khoa Khí Tài Toàn Tập</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Roboto+Condensed:wght@500;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Oswald:wght@600;700&family=Oxanium:wght@600;700&family=Phudu:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Russo+One&family=VT323&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Oswald:wght@600;700&family=Oxanium:wght@600;700&family=Phudu:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Russo+One&family=VT323&display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/elmo_main.css?v=4.2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Oswald:wght@600;700&family=Roboto+Condensed:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Oxanium:wght@600;700&family=Phudu:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Russo+One&family=VT323&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Oxanium:wght@600;700&family=Phudu:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Russo+One&family=VT323&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/elmo_main.css?v=5.4c">
+<link rel="stylesheet" href="assets/css/elmo_blobber.css?v=5.4c">
 </head>
 <body>
 <div class="wiki-backdrop" aria-hidden="true">
@@ -42,11 +43,12 @@
         </div>
     </header>
 
-    <nav class="main-nav-tabs" role="tablist" aria-label="Chuyển đổi giữa Kho Khí Tài, Túi Mù Gacha, Truyện Elmo và Trạm Elmo">
+    <nav class="main-nav-tabs" role="tablist" aria-label="Chuyển đổi giữa Kho Khí Tài, Túi Mù Gacha, Truyện Elmo, Trạm Elmo và Thệ Ước">
         <button type="button" class="main-tab-btn active" data-tab="armory"><img class="ui-icon-img" src="assets/icons/ui/armory_target.webp" alt="" decoding="async"> Kho Khí Tài <span class="tab-pill">387 khẩu</span></button>
         <button type="button" class="main-tab-btn" data-tab="gacha"><img class="g-ico sm" src="assets/icons/icon_targeted.png" alt="" decoding="async"> Túi Mù Gacha <span class="tab-pill" id="tabGachaPill">CHIÊU MỘ</span></button>
         <button type="button" class="main-tab-btn" data-tab="story"><img class="ui-icon-img" src="assets/icons/ui/book.webp" alt="" decoding="async"> Truyện Elmo <span class="tab-pill" id="tabStoryPill">6 Mùa + Melee · 51 Tập + EX</span></button>
-        <button type="button" class="main-tab-btn" data-tab="hub"><img class="ui-icon-img" src="assets/icons/arcade/tab_command_hub.webp" alt="" decoding="async"> Trạm Elmo <span class="tab-pill" id="tabHubPill">Huấn Luyện · Thệ Ước</span></button>
+        <button type="button" class="main-tab-btn" data-tab="hub"><img class="ui-icon-img" src="assets/icons/arcade/tab_command_hub.webp" alt="" decoding="async"> Trạm Elmo <span class="tab-pill" id="tabHubPill">Viễn Chinh · Huấn Luyện</span></button>
+        <button type="button" class="main-tab-btn" data-tab="oath"><img class="ui-icon-img" src="assets/icons/arcade/tab_oath_hall.webp" alt="" decoding="async"> Thệ Ước <span class="tab-pill" id="tabOathPill">Sảnh Thệ Ước · Thẻ Chỉ Huy <strong id="gOathHallBadge" class="oath-pill-cnt">0</strong></span></button>
     </nav>
 
     <div id="armoryView" class="tab-view">
@@ -125,7 +127,6 @@
                     <button type="button" class="g-subtab-btn" data-gsub="shop">TRADING POST</button>
                     <button type="button" class="g-subtab-btn" data-gsub="prod">XƯỞNG CHẾ TẠO DOLL</button>
                     <button type="button" class="g-subtab-btn" data-gsub="dex">SỔ SƯU TẦM <span class="g-nav-pill" id="gDexBadge">0/576</span></button>
-                    <button type="button" class="g-subtab-btn" data-gsub="squad">ĐỘI HÌNH <span class="g-nav-pill" id="gSquadBadge">0/4</span></button>
                 </div>
 
                 <div class="g-topbar-right">
@@ -168,92 +169,129 @@
                 </div>
             </div>
 
-            <!-- SUB-TAB 1: CHIÊU MỘ (2 CỘT CHUẨN GAME GFL2: SIDEBAR 250px + SÂN KHẤU BANNER) -->
+            <!-- SUB-TAB 1: CHIÊU MỘ (SÂN KHẤU BANNER FULL-BLEED CHUẨN SUNBORN GFL2 1:1 — V4.4) -->
             <div id="gSubSummon" class="g-subview">
                 <div class="g-proc-layout">
-                    <aside class="g-sidebar" aria-label="Danh sách 9 Banner Gacha">
-                        <div class="g-week-strip">
-                            <span class="g-week-text" id="gWeekLabel">MÙA 6 · TẬP 43: CAFÉ ZUCCHERO</span>
-                            <div class="g-week-btns tgm-cheat-only">
-                                <button type="button" class="g-mini-btn" id="gNextWeekBtn" title="Chuyển thử sang tuần xoay tua tiếp theo">+1W</button>
-                                <button type="button" class="g-mini-btn" id="gResetWeekBtn" style="display:none;" title="Quay về Mùa 6 · Tập 43 (Tuần 1) mặc định">↩</button>
-                            </div>
-                        </div>
-                        <div class="g-season-picker-wrap">
-                            <select id="gSeasonJumpSelect" class="g-season-select" aria-label="Chọn Mùa Banner" title="Nhảy thẳng đến Mùa 6 (Tập 42–44), Mùa Loreley (Tập 40) hoặc bất kỳ Mùa 1–5 nào"></select>
-                        </div>
-
-                        <div class="g-side-groups-wrap">
-                            <div class="g-side-group">
-                                <div class="g-side-head">NHÂN VẬT (CHARACTER)</div>
-                                <div id="gSideCharList" class="g-side-list"></div>
-                            </div>
-
-                            <div class="g-side-group">
-                                <div class="g-side-head">VŨ KHÍ &amp; ĐẤT HOANG (WEAPON)</div>
-                                <div id="gSideWeapList" class="g-side-list"></div>
-                            </div>
-                        </div>
-                    </aside>
-
                     <div class="g-stage" id="gStagePanel">
-                        <div class="g-stage-head">
-                            <div>
-                                <div class="g-stage-kicker" id="gBannerKicker">MÙA 6 · TẬP 43 (CAFÉ ZUCCHERO) // RATE-UP DOLL</div>
-                                <h2 class="g-stage-title" id="gBannerTitle">RATE-UP DOLL · THEO TẬP</h2>
+                        <!-- Thanh chọn Mùa / Lịch sử gfl2.help tách gọn trên đỉnh sân khấu (không cắt chữ) -->
+                        <div class="g-stage-topbar">
+                            <div class="g-stage-topbar-left">
+                                <div class="g-season-picker-wrap">
+                                    <select id="gSeasonJumpSelect" class="g-season-select" aria-label="Chọn Mùa Banner" title="Chuyển giữa Lịch sử Banner GFL2 (gfl2.help) và Mùa Truyện Elmo"></select>
+                                </div>
+                                <div class="g-week-strip">
+                                    <span class="g-week-text" id="gWeekLabel">MÙA 6 · TẬP 43</span>
+                                    <div class="g-week-btns tgm-cheat-only">
+                                        <button type="button" class="g-mini-btn" id="gNextWeekBtn" title="Chuyển thử sang đợt tiếp theo">+1W</button>
+                                        <button type="button" class="g-mini-btn" id="gResetWeekBtn" style="display:none;" title="Quay về mặc định">↩</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="g-stage-topbar-right">
+                                <button type="button" class="g-livebg-toggle-btn on" id="gLiveBgToggleBtn" aria-pressed="true" title="Bật/tắt video nền lặp 3D không tiếng ngay sau sân khấu Banner">▶ Nền Động 3D</button>
+                            </div>
+                        </div>
+
+                        <div class="g-gfl2-stage-frame" id="gGfl2StageFrame">
+                            <!-- Nền chiến trường tối mờ + Video 3D nền lặp không tiếng + ánh sáng hổ phách -->
+                            <div class="g-stage-bg-layer" aria-hidden="true">
+                                <img id="gHeroBgImg" class="g-stage-bg-img" src="assets/bg/bg_gfl2.webp" alt="" decoding="async">
+                                <video id="gStageBgVideo" class="g-stage-bg-video" muted loop playsinline preload="none"></video>
+                                <div class="g-stage-amber-glow"></div>
+                                <div class="g-stage-embers"></div>
+                            </div>
+
+                            <!-- Cột thẻ Banner nghệ thuật chữ nhật ngang (~124×48px) xếp dọc chuẩn Sunborn -->
+                            <aside class="g-sidebar" aria-label="Danh sách Banner Gacha">
+                                <div class="g-side-groups-wrap">
+                                    <div class="g-side-group">
+                                        <div class="g-side-head">NHÂN VẬT</div>
+                                        <div id="gSideCharList" class="g-side-list"></div>
+                                    </div>
+                                    <div class="g-side-group">
+                                        <div class="g-side-head">VŨ KHÍ</div>
+                                        <div id="gSideWeapList" class="g-side-list"></div>
+                                    </div>
+                                </div>
+                            </aside>
+
+                            <!-- Bộ chuyển nhanh mục tiêu Rate-Up ở góc trên-phải (khi banner có nhiều mục tiêu) -->
+                            <div class="g-target-switcher" id="gTargetSwitcher" style="display:none;"></div>
+
+                            <!-- Khu vực Nhân vật / Vũ khí chính Full-Bleed giữa-phải -->
+                            <div class="g-hero-stage-canvas" id="gFeaturedShowcase">
+                                <div class="g-hero-label" id="gFeaturedLabel">RATE-UP 5★</div>
+                                <div class="g-hero-center-art" id="gHeroCenterArt"></div>
+                            </div>
+
+                            <!-- V4.5: Thẻ Hồ Sơ Standard Procurement 1:1 chuẩn Sunborn (chỉ hiện khi chọn Banner Thường) -->
+                            <div class="g-std-dossier" id="gStandardDossierCard" aria-label="Truy Cập Tiêu Chuẩn"></div>
+
+                            <!-- Lớp phủ gradient tối điện ảnh cạnh trái & mép dưới -->
+                            <div class="g-stage-scrim" aria-hidden="true"></div>
+
+                            <!-- Cụm thông tin góc dưới-trái — ĐÚNG 4 TẦNG CHUẨN SUNBORN -->
+                            <div class="g-stage-info-dock">
+                                <!-- Tầng 1: 1 dòng text gọn nhẹ không đóng khung hộp -->
+                                <div class="g-info-tags-row" id="gHeroTagsRow"></div>
+                                <!-- Tầng 2: Tên cỡ đại + 1 nút kính lúp nhỏ -->
+                                <div class="g-hero-title-row">
+                                    <h2 class="g-stage-title" id="gBannerTitle">RATE-UP DOLL</h2>
+                                    <button type="button" class="g-hero-inspect-btn" id="gHeroInspectBtn" title="Mở Hồ Sơ chi tiết Nhân Vật / Vũ Khí đang hiển thị" aria-label="Mở Hồ Sơ">🔍</button>
+                                </div>
+                                <!-- Tầng 3: 1 dòng tên đợt Banner + Dải Pity cam-đỏ Sunborn + 1 dòng ghi chú mảnh -->
+                                <div class="g-stage-kicker" id="gBannerKicker">Truy Cập Định Hướng</div>
+                                <div class="g-pity-ribbon">
+                                    <span class="pity-label" id="gPityText">Sau 80 lần chắc chắn nhận 5★ Tinh Anh</span>
+                                    <span id="gRuleBadge" class="g-rule-badge">50/50</span>
+                                    <span id="gGuaranteePill" class="guarantee-pill" style="display:none;">BẢO HIỂM 100%</span>
+                                    <span id="gSoftPityPill" class="soft-pity-pill" style="display:none;">SOFT PITY</span>
+                                    <div class="pity-track"><div class="pity-fill" id="gPityBar"></div></div>
+                                </div>
+                                <div class="g-pity-subnote" id="gPitySubnote">Truy cập x10 chắc chắn nhận phần thưởng 4★ trở lên</div>
+                                <div class="g-banner-extra-strip" id="gBannerExtraStrip" style="display:none;"></div>
                                 <div class="g-rates-row" id="gRatesStrip"></div>
-                            </div>
-                            <div class="g-stage-head-right">
-                                <button type="button" class="g-btn accent tgm-cheat-only" id="gTgmCustomBannerBtn" style="display:none;" title="God Mode: Chọn tự do 1–4 mục tiêu Rate-Up bất kỳ để quay test">🛠️ Tùy chỉnh Banner</button>
-                                <button type="button" class="g-mini-btn tgm-cheat-only" id="gTgmResetCustomBtn" style="display:none; border-color:rgba(244,63,94,0.55); color:#fda4af;" title="Gỡ Custom Banner TGM và quay về lịch xoay tua gốc">↺ Về Xoay Tua Gốc</button>
-                                <div class="g-std-switch" id="gStdModeSwitch" style="display:none;" role="tablist" aria-label="Chuyển chế độ Standard">
-                                    <button type="button" class="g-std-mode-btn active" data-std-mode="doll" id="gStdDollBtn">Nhân Vật (Standard 5★)</button>
-                                    <button type="button" class="g-std-mode-btn" data-std-mode="weapon" id="gStdWeapBtn">Vũ Khí (Standard 5★)</button>
-                                </div>
-                                <div class="g-std-switch" id="gGfl1CurrSwitch" style="display:none;" role="tablist" aria-label="Chọn loại vé quay Griffin Legacy">
-                                    <button type="button" class="g-std-mode-btn active" data-gfl1-curr="targeted"><img class="g-ico sm" src="assets/icons/icon_targeted.png" alt="" decoding="async"> Vé Giới Hạn</button>
-                                    <button type="button" class="g-std-mode-btn" data-gfl1-curr="standard"><img class="g-ico sm" src="assets/icons/icon_standard.png" alt="" decoding="async"> Vé Thường</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="g-std-bar" id="gStdMilestoneBar" style="display:none;"></div>
-
-                        <div>
-                            <div class="g-hero-label" id="gFeaturedLabel">RATE-UP 5★ HIỆN HÀNH</div>
-                            <div id="gFeaturedShowcase"></div>
-                        </div>
-
-                        <div class="g-action-panel">
-                            <div class="g-pity-row">
-                                <span class="pity-label" id="gPityText">PITY 5★: 0 / 80</span>
-                                <div class="pity-track"><div class="pity-fill" id="gPityBar"></div></div>
-                                <span id="gRuleBadge" class="g-rule-badge">50/50</span>
-                                <span id="gGuaranteePill" class="guarantee-pill" style="display:none;">BẢO HIỂM 100% RATE-UP</span>
-                                <span id="gSoftPityPill" class="soft-pity-pill" style="display:none;">SOFT PITY</span>
-                                <button type="button" class="g-mini-btn" id="gHistoryBtn" title="Xem lịch sử quay &amp; Đọ Nhân Phẩm (Game Thật vs. Web)">📜 Lịch sử &amp; Đọ Nhân Phẩm</button>
-                                <button type="button" class="g-mini-btn" id="gPullPlannerBtn" style="border-color:rgba(251,191,36,0.55); color:#fde68a;" title="Máy Tính Kế Hoạch Tích Vé GFL2 — Mô phỏng Monte Carlo 10.000 kịch bản">🧮 Pull Planner</button>
-                            </div>
-
-                            <div class="g-cta-row">
-                                <div class="mode-switch" id="gCutsceneSwitch" style="display:none;" role="tablist" aria-label="Chọn Video Cutscene">
-                                    <button type="button" class="mode-btn active" data-mode="gfl2">GFL2 POD</button>
-                                    <button type="button" class="mode-btn" data-mode="gfl1">GFL1 DROP</button>
-                                </div>
                                 <span id="gActiveTargetChip" class="g-target-chip" style="display:none;"></span>
-                                <div id="gLunchboxModeNote" style="display:none; font-family:var(--font-mono); font-size:11px; color:#fde047; font-weight:700;">
-                                    5 LÁ · LÁ #5 ×2 RATE
+
+                                <!-- Tầng 4: 2 nút chính Chi tiết & Shop + 2 nút phụ gọn Lịch sử & Planner -->
+                                <div class="g-bottom-left-actions">
+                                    <button type="button" class="g-glass-btn" id="gBannerDetailBtn" title="Xem chi tiết tỷ lệ, danh sách 4★ UP &amp; luật Pity Banner">Chi tiết</button>
+                                    <button type="button" class="g-glass-btn" id="gGotoShopBtn" title="Mở Trading Post Shop đổi vé &amp; Mảnh">Shop</button>
+                                    <button type="button" class="g-glass-btn subtle" id="gHistoryBtn" title="Xem lịch sử quay &amp; Đọ Nhân Phẩm (Game Thật vs. Web)">Lịch sử</button>
+                                    <button type="button" class="g-glass-btn subtle" id="gPullPlannerBtn" title="Máy Tính Kế Hoạch Tích Vé GFL2 — Mô phỏng Monte Carlo 10.000 kịch bản">Planner</button>
+                                    <button type="button" class="g-glass-btn tgm tgm-cheat-only" id="gTgmCustomBannerBtn" style="display:none;" title="God Mode: Chọn tự do 1–4 mục tiêu Rate-Up bất kỳ để quay test">🛠️ Tùy chỉnh</button>
+                                    <button type="button" class="g-glass-btn danger tgm-cheat-only" id="gTgmResetCustomBtn" style="display:none;" title="Gỡ Custom Banner TGM và quay về lịch gốc">↺ Gốc</button>
                                 </div>
-                                <div class="pull-buttons" id="gPullButtons"></div>
+                            </div>
+
+                            <!-- Cụm nút quay góc dưới-phải chuẩn GFL2 -->
+                            <div class="g-pull-dock">
+                                <div class="g-pull-dock-controls">
+                                    <div class="g-std-bar" id="gStdMilestoneBar" style="display:none;"></div>
+                                    <div class="g-std-switch" id="gStdModeSwitch" style="display:none;" role="tablist" aria-label="Chuyển chế độ Standard">
+                                        <button type="button" class="g-std-mode-btn active" data-std-mode="doll" id="gStdDollBtn">Nhân Vật (5★)</button>
+                                        <button type="button" class="g-std-mode-btn" data-std-mode="weapon" id="gStdWeapBtn">Vũ Khí (5★)</button>
+                                    </div>
+                                    <div class="g-std-switch" id="gGfl1CurrSwitch" style="display:none;" role="tablist" aria-label="Chọn loại vé quay Griffin Legacy">
+                                        <button type="button" class="g-std-mode-btn active" data-gfl1-curr="targeted"><img class="g-ico sm" src="assets/icons/icon_targeted.png" alt="" decoding="async"> Giới Hạn</button>
+                                        <button type="button" class="g-std-mode-btn" data-gfl1-curr="standard"><img class="g-ico sm" src="assets/icons/icon_standard.png" alt="" decoding="async"> Thường</button>
+                                    </div>
+                                    <div class="mode-switch" id="gCutsceneSwitch" style="display:none;" role="tablist" aria-label="Chọn Video Cutscene">
+                                        <button type="button" class="mode-btn active" data-mode="gfl2">GFL2 POD</button>
+                                        <button type="button" class="mode-btn" data-mode="gfl1">GFL1 DROP</button>
+                                    </div>
+                                    <div id="gLunchboxModeNote" style="display:none; font-family:var(--font-mono); font-size:11px; color:#fde047; font-weight:700; background:rgba(9,14,22,0.75); padding:4px 9px; border-radius:4px; border:1px solid rgba(250,204,21,0.45);">
+                                        5 LÁ · LÁ #5 ×2 RATE
+                                    </div>
+                                </div>
+                                <div class="g-pull-buttons-gfl2" id="gPullButtons"></div>
                             </div>
                         </div>
-
-                        <div class="unbox-arena" id="gUnboxArena"></div>
 
                         <div class="g-stage-footer">
                             <span id="gDailyStatus">Điểm danh: +10/+10/+2 · Tổng quay: 0</span>
                             <div class="g-footer-btns">
-                                <button type="button" class="g-btn accent tgm-cheat-only" id="gMaylingBtn" title="Xin Mayling ứng thêm +10 Vé Giới Hạn & +10 Vé Thường">
+                                <button type="button" class="g-btn accent tgm-cheat-only" id="gMaylingBtn" title="Xin Mayling ứng thêm +10 Vé Giới Hạn &amp; +10 Vé Thường">
                                     <img class="g-ico sm" src="assets/icons/icon_targeted.png" alt="" decoding="async"> Ứng vé (+10/+10)
                                 </button>
                                 <button type="button" class="g-btn" id="gDismantleBtn" title="Rã phế liệu FO4 lấy Mảnh Tái Cấu Trúc (rác 3★ thưởng +1 Dummy Core)">
@@ -395,58 +433,6 @@
 
                     <div class="dex-grid" id="dexGrid"></div>
                     <div id="dexLoadMoreWrap" class="load-more-wrap" style="display:none;"></div>
-                </div>
-            </div>
-
-            <!-- SUB-TAB 5: ĐỘI HÌNH 4 NGƯỜI (ELMO TACTICAL SQUAD — NỀN TẢNG TEXT-BASED RPG) -->
-            <div id="gSubSquad" class="g-subview hidden">
-                <div class="squad-panel">
-                    <div class="squad-head">
-                        <div>
-                            <div style="font-family:var(--font-mono); font-size:10.5px; color:#34d399; font-weight:700; letter-spacing:0.08em;">ELMO TACTICAL SQUAD // 4-UNIT FORMATION</div>
-                            <h3 style="margin:3px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:20px; color:#fff; display:inline-flex; align-items:center; gap:7px;"><img class="ui-icon-img" src="assets/icons/ui/squad_shield.webp" alt="" aria-hidden="true"> ĐỘI HÌNH TÁC CHIẾN 4 NGƯỜI</h3>
-                        </div>
-                        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-                            <div class="squad-preset-tabs" id="squadPresetTabs" role="tablist" aria-label="Chọn 3 đội hình lưu sẵn">
-                                <button type="button" class="squad-preset-btn active" data-squad-idx="0">Đội 1</button>
-                                <button type="button" class="squad-preset-btn" data-squad-idx="1">Đội 2</button>
-                                <button type="button" class="squad-preset-btn" data-squad-idx="2">Đội 3</button>
-                            </div>
-                            <button type="button" class="g-btn accent" id="btnSquadAutoFill" title="Tự động xếp 4 nhân vật &amp; vũ khí mạnh nhất đang sở hữu (ưu tiên khớp Trấn Phái)">★ Tự xếp mạnh nhất</button>
-                            <button type="button" class="g-btn" id="btnSquadClear" title="Gỡ toàn bộ 4 ô của đội hình hiện tại">🧹 Xóa đội</button>
-                        </div>
-                    </div>
-
-                    <div class="squad-summary-bar" id="squadSummaryBar"></div>
-                    <div class="squad-slots-grid" id="squadSlotsGrid"></div>
-
-                    <!-- SÂN KHẤU CHIẾN THUẬT CHIBI 3D 4×4 + BỘ CHỌN BACKGROUND -->
-                    <section class="squad-3d-shell" id="squad3dShell" aria-label="Sân Khấu Chiến Thuật Chibi 3D 4x4">
-                        <div class="squad-3d-head">
-                            <div class="squad-3d-title-grp">
-                                <span class="squad-3d-kicker">GFL2 TACTICAL GRID // 3D CHIBI FORMATION 4×4 (A1–D4)</span>
-                                <h4 class="squad-3d-title">🎮 SÂN KHẤU ĐỘI HÌNH CHIBI 3D 4×4</h4>
-                            </div>
-                            <div class="squad-3d-head-tools">
-                                <button type="button" class="squad-anim-toggle-btn active" id="squadChibiAnimToggleBtn" data-chibi-anim-toggle="1" aria-pressed="true" title="Bật/Tắt hoạt ảnh Chibi Spine WebP toàn trang (an toàn RAM Safari iOS)">✨ Chibi Động: BẬT</button>
-                                <div class="squad-bg-picker" id="squadBgPicker" role="tablist" aria-label="Chọn hình nền chiến trường 4x4"></div>
-                            </div>
-                        </div>
-                        <div class="squad-3d-viewport" id="squad3dViewport">
-                            <img class="squad-3d-bg-img" id="squad3dBgImg" src="assets/bg/bg_gfl2.webp" alt="Hình nền chiến trường Elmo" decoding="async">
-                            <div class="squad-3d-scrim"></div>
-                            <div class="squad-3d-hint-strip" id="squad3dHintStrip">👆 Chạm 1 bé Chibi (hoặc ô vị trí) ➔ chạm ô đích để chuyển vị trí · Ô xanh lá = tối ưu!</div>
-                            <div class="squad-3d-perspective">
-                                <div class="squad-3d-board" id="squad3dBoard"></div>
-                            </div>
-                        </div>
-                        <div class="squad-3d-tactical-legend">
-                            <span class="squad-3d-tactical-pill"><img class="ui-icon-img sm" src="assets/icons/ui/squad_shield.webp" alt="" aria-hidden="true"> HG/SG/SMG: Cột 1–2 (+15% PWR · +20% DEF)</span>
-                            <span class="squad-3d-tactical-pill">⚔️ AR: Cột 2–3 (+15% PWR · +15% ATK)</span>
-                            <span class="squad-3d-tactical-pill">🎯 RF: Cột 3–4 (+20% PWR · +25% ATK)</span>
-                            <span class="squad-3d-tactical-pill">🔥 MG: Cột 1–3 &amp; Độc lập hàng (+25% PWR · +25% ATK)</span>
-                        </div>
-                    </section>
                 </div>
             </div>
         </div>
@@ -620,63 +606,112 @@
         </div>
     </section>
 
-    <section id="hubView" class="tab-view hidden" aria-label="Trạm Elmo — Phòng Huấn Luyện &amp; Sảnh Thệ Ước">
+    <section id="hubView" class="tab-view hidden" aria-label="Trạm Elmo — Viễn Chinh &amp; Phòng Huấn Luyện">
         <div class="hub-shell">
             <div class="hub-topbar">
                 <div class="hub-nav-tabs" role="tablist" aria-label="Chuyển khu vực Trạm Elmo">
-                    <button type="button" class="hub-subtab-btn active" data-hub-sub="arcade">
+                    <button type="button" class="hub-subtab-btn active" data-hub-sub="squad">
+                        <img class="ui-icon-img" src="assets/icons/ui/squad_shield.webp" alt="" decoding="async">
+                        <span>Viễn Chinh</span>
+                        <span class="g-nav-pill" id="gSquadBadge">0/4</span>
+                    </button>
+                    <button type="button" class="hub-subtab-btn" data-hub-sub="arcade">
                         <img class="ui-icon-img" src="assets/icons/arcade/tab_command_hub.webp" alt="" decoding="async">
                         <span>Phòng Huấn Luyện</span>
                         <span class="g-nav-pill">Chiến Dịch · 6 Game</span>
                     </button>
-                    <button type="button" class="hub-subtab-btn" data-hub-sub="oath">
-                        <img class="ui-icon-img" src="assets/icons/arcade/tab_oath_hall.webp" alt="" decoding="async">
-                        <span>Sảnh Thệ Ước &amp; Thẻ Chỉ Huy</span>
-                        <span class="g-nav-pill" id="gOathHallBadge">0</span>
-                    </button>
                 </div>
                 <div class="hub-topbar-meta">
-                    <span class="hub-kicker-pill">MBV ELMO TACTICAL ARCADE // V4.1</span>
+                    <span class="hub-kicker-pill">ELMO HUB // V5.4c</span>
                 </div>
             </div>
 
-            <div id="hubSubArcade" class="hub-subview">
+
+            <div id="gSubSquad" class="hub-subview">
+                <div class="squad-panel ba-squad-panel">
+                    <!-- 1. HEADER SIÊU GỌN 1 HÀNG: CHỈ SỐ TỔNG + OST ĐỘC LẬP + CÔNG CỤ -->
+                    <div class="squad-head">
+                        <div class="squad-head-left">
+                            <h3 class="squad-cockpit-title"><img class="ui-icon-img" src="assets/icons/ui/squad_shield.webp" alt="" aria-hidden="true"> VIỄN CHINH</h3>
+                            <div class="exp-ost-mini" id="expLobbyOstBar" aria-label="Bộ phát OST độc lập khu Viễn Chinh">
+                                <span class="exp-ost-lbl">🎵 OST: <strong data-exp-ost-title="1">GFL2 — Refitting Room</strong></span>
+                                <button type="button" class="exp-ost-mute-btn" data-exp-ost-toggle="1" aria-pressed="true" title="Bật / Tắt nhạc nền OST độc lập của Viễn Chinh">🔊</button>
+                            </div>
+                        </div>
+
+                        <div class="squad-summary-bar" id="squadSummaryBar"></div>
+
+                        <div class="squad-head-tools">
+                            <select class="squad-bg-select" id="squadBgPicker" aria-label="Chọn hình nền chiến trường"></select>
+                            <button type="button" class="squad-anim-toggle-btn active" id="squadChibiAnimToggleBtn" data-chibi-anim-toggle="1" aria-pressed="true" title="Bật/Tắt hoạt ảnh Chibi Spine WebP (an toàn RAM Safari iOS)">✨ Động</button>
+                            <button type="button" class="g-btn accent" id="btnSquadAutoFill" title="Tự động xếp 4 nhân vật &amp; vũ khí mạnh nhất (ưu tiên Trấn Phái)">★ Tự xếp</button>
+                            <button type="button" class="g-btn" id="btnSquadClear" title="Gỡ toàn bộ 4 ô của đội hình hiện tại">🧹 Xóa</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. BỐ CỤC CHUẨN BLUE ARCHIVE 3 VÙNG: CỘT TAB DỌC TRÁI | SÂN KHẤU 4 CHIBI + HÀNG SUPPORT GIỮA | TERMINAL XUẤT KÍCH PHẢI -->
+                    <div class="ba-lobby-grid">
+                        <!-- CỘT DỌC BÊN TRÁI (Unit 1–3) -->
+                        <nav class="ba-unit-rail" id="squadPresetTabs" role="tablist" aria-label="Chọn 3 đội hình lưu sẵn">
+                            <button type="button" class="ba-unit-tab active" data-squad-idx="0"><span>ĐỘI 1</span><small>UNIT 01</small></button>
+                            <button type="button" class="ba-unit-tab" data-squad-idx="1"><span>ĐỘI 2</span><small>UNIT 02</small></button>
+                            <button type="button" class="ba-unit-tab" data-squad-idx="2"><span>ĐỘI 3</span><small>UNIT 03</small></button>
+                        </nav>
+
+                        <!-- SÂN KHẤU TRUNG TÂM: 4 CHIBI HÀNG NGANG + HÀNG SUPPORT (1 ĐỒNG HÀNH + 3 PERK) -->
+                        <section class="ba-stage-col" id="squad3dShell" aria-label="Đội Hình Ra Trận Chuẩn Blue Archive">
+                            <div class="ba-formation-stage" id="squad3dViewport">
+                                <img class="squad-3d-bg-img" id="squad3dBgImg" src="assets/ln/scenes/sanctuary_hills.webp" alt="Hình nền sân khấu đội hình" decoding="async">
+                                <div class="ba-stage-scrim"></div>
+                                <div class="ba-formation-row" id="baFormationRow"></div>
+                            </div>
+                            <div class="ba-support-bar" id="baSupportBar" aria-label="Đồng hành và 3 Perk Chỉ Huy"></div>
+                        </section>
+
+                        <!-- CỘT PHẢI GỌN (3 KHỐI: BẢN ĐỒ 29 MỐC · 7 CỘT S.P.E.C.I.A.L. · CTA MỞ BẢN ĐỒ) -->
+                        <aside class="patrol-shell ba-right-panel" id="patrolShell" aria-label="Phòng Chuẩn Bị Viễn Chinh Commonwealth"></aside>
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="hubSubArcade" class="hub-subview hidden">
                 <div id="arcadeStageHost" class="hub-arcade-host">
                     <div class="hub-loading-box">Đang khởi tạo Phòng Huấn Luyện Chiến Thuật MBV Elmo...</div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div id="hubSubOath" class="hub-subview hidden">
-                <div class="oath-hall-embedded" id="oathHallEmbedded">
-                    <div class="oath-embedded-head">
-                        <div>
-                            <div style="font-family:var(--font-mono); font-size:11px; color:#f9a8d4; font-weight:700;">ELMO COVENANT SANCTUARY // COMMANDER CREDENTIAL V4.1</div>
-                            <h2 style="margin:3px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:20px; color:#fff; display:flex; align-items:center; gap:8px;">
-                                <img class="ui-icon-img" src="assets/icons/arcade/tab_oath_hall.webp" alt="" decoding="async">
-                                <span>SẢNH THỆ ƯỚC &amp; THẺ CĂN CƯỚC CHỈ HUY MBV ELMO</span>
-                            </h2>
-                        </div>
-                        <div class="oath-hall-tabs" id="oathHallTabs" role="tablist">
-                            <button type="button" class="oath-hall-tab-btn active" data-oath-tab="hall"><img class="ui-icon-img sm" src="assets/icons/arcade/tab_oath_hall.webp" alt="" decoding="async"> Phòng Kỷ Niệm Thệ Ước</button>
-                            <button type="button" class="oath-hall-tab-btn" data-oath-tab="card"><img class="ui-icon-img sm" src="assets/icons/arcade/icon_save_chip.webp" alt="" decoding="async"> Thẻ Căn Cước Chỉ Huy (.png)</button>
-                        </div>
-                    </div>
-                    <div class="oath-hall-body" id="oathHallPane"></div>
-                    <div class="oath-hall-body" id="oathCardPane" style="display:none;">
-                        <div class="cmd-card-controls">
-                            <label for="cmdCardNameInput" style="font-family:var(--font-mono); font-size:11px; color:#7dd3fc; font-weight:700;">TÊN CHỈ HUY:</label>
-                            <input type="text" id="cmdCardNameInput" class="cmd-card-input" maxlength="32" placeholder="Chỉ Huy MBV Elmo">
-                            <button type="button" class="g-btn" id="btnRefreshCmdCard"><img class="ui-icon-img sm" src="assets/icons/arcade/hud_retry.webp" alt="" decoding="async"> Vẽ lại</button>
-                            <button type="button" class="g-btn accent" id="btnDownloadCmdCard"><img class="ui-icon-img sm" src="assets/icons/arcade/icon_save_chip.webp" alt="" decoding="async"> Tải Ảnh Thẻ (.png)</button>
-                        </div>
-                        <div class="cmd-card-stage">
-                            <canvas id="cmdCardCanvas" width="1200" height="630"></canvas>
-                            <div id="cmdCardStatus" style="font-family:var(--font-mono); font-size:11px; color:#94a3b8; text-align:center;">1200×630px · 100% Ảnh Cục Bộ Chống Lỗi CORS (PC &amp; Safari iOS)</div>
-                            <div id="cmdCardIosFallback" class="cmd-card-ios-fallback" style="display:none;">
-                                <div class="cmd-card-ios-tip">Nhấn giữ trực tiếp vào ảnh bên dưới ➔ <strong>Lưu vào Ảnh (Save to Photos)</strong></div>
-                                <img id="cmdCardPreviewImg" alt="Thẻ Căn Cước Chỉ Huy MBV Elmo (.png)" decoding="async">
-                            </div>
-                        </div>
+    <section id="oathView" class="tab-view hidden" aria-label="Thệ Ước — Sảnh Thệ Ước &amp; Thẻ Căn Cước Chỉ Huy MBV Elmo">
+        <div class="oath-hall-embedded" id="oathHallEmbedded">
+            <div class="oath-embedded-head">
+                <div>
+                    <div style="font-family:var(--font-mono); font-size:11px; color:#f9a8d4; font-weight:700;">ELMO COVENANT SANCTUARY // COMMANDER CREDENTIAL V5.4c</div>
+                    <h2 style="margin:3px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:20px; color:#fff; display:flex; align-items:center; gap:8px;">
+                        <img class="ui-icon-img" src="assets/icons/arcade/tab_oath_hall.webp" alt="" decoding="async">
+                        <span>SẢNH THỆ ƯỚC &amp; THẺ CĂN CƯỚC CHỈ HUY MBV ELMO</span>
+                    </h2>
+                </div>
+                <div class="oath-hall-tabs" id="oathHallTabs" role="tablist">
+                    <button type="button" class="oath-hall-tab-btn active" data-oath-tab="hall"><img class="ui-icon-img sm" src="assets/icons/arcade/tab_oath_hall.webp" alt="" decoding="async"> Phòng Kỷ Niệm Thệ Ước</button>
+                    <button type="button" class="oath-hall-tab-btn" data-oath-tab="card"><img class="ui-icon-img sm" src="assets/icons/arcade/icon_save_chip.webp" alt="" decoding="async"> Thẻ Căn Cước Chỉ Huy (.png)</button>
+                </div>
+            </div>
+            <div class="oath-hall-body" id="oathHallPane"></div>
+            <div class="oath-hall-body" id="oathCardPane" style="display:none;">
+                <div class="cmd-card-controls">
+                    <label for="cmdCardNameInput" style="font-family:var(--font-mono); font-size:11px; color:#7dd3fc; font-weight:700;">TÊN CHỈ HUY:</label>
+                    <input type="text" id="cmdCardNameInput" class="cmd-card-input" maxlength="32" placeholder="Chỉ Huy MBV Elmo">
+                    <button type="button" class="g-btn" id="btnRefreshCmdCard"><img class="ui-icon-img sm" src="assets/icons/arcade/hud_retry.webp" alt="" decoding="async"> Vẽ lại</button>
+                    <button type="button" class="g-btn accent" id="btnDownloadCmdCard"><img class="ui-icon-img sm" src="assets/icons/arcade/icon_save_chip.webp" alt="" decoding="async"> Tải Ảnh Thẻ (.png)</button>
+                </div>
+                <div class="cmd-card-stage">
+                    <canvas id="cmdCardCanvas" width="1200" height="630"></canvas>
+                    <div id="cmdCardStatus" style="font-family:var(--font-mono); font-size:11px; color:#94a3b8; text-align:center;">1200×630px · 100% Ảnh Cục Bộ Chống Lỗi CORS (PC &amp; Safari iOS)</div>
+                    <div id="cmdCardIosFallback" class="cmd-card-ios-fallback" style="display:none;">
+                        <div class="cmd-card-ios-tip">Nhấn giữ trực tiếp vào ảnh bên dưới ➔ <strong>Lưu vào Ảnh (Save to Photos)</strong></div>
+                        <img id="cmdCardPreviewImg" alt="Thẻ Căn Cước Chỉ Huy MBV Elmo (.png)" decoding="async">
                     </div>
                 </div>
             </div>
@@ -685,20 +720,262 @@
 </div>
 
 
-    <!-- Overlay Video Gacha Full-Screen -->
+    <!-- V5.2a: KHUNG BLOBBER POINT-AND-CLICK FULL-SCREEN (#expeditionOverlay, z-index 245) -->
+    <div id="expeditionOverlay" class="exp-overlay" role="dialog" aria-modal="true" aria-label="Viễn Chinh Bắc Commonwealth — Pip-Boy Blobber">
+        <div class="exp-blobber-frame">
+            <div class="exp-top-bar">
+                <div class="exp-top-left">
+                    <span class="exp-top-kicker">PIP-BOY 3000 // BẮC COMMONWEALTH</span>
+                    <span class="exp-top-loc" id="expTopLoc">#01 Đồi Vault 111</span>
+                    <span class="exp-top-tier" id="expTopTier">CĂN CỨ · ×1.0</span>
+                </div>
+                <div class="exp-top-mid">
+                    <div class="exp-ost-mini in-overlay" id="expOverlayOstBar" aria-label="Bộ phát OST Viễn Chinh 6 trạng thái">
+                        <span class="exp-ost-lbl">🎵 OST: <strong data-exp-ost-title="1">Commonwealth Recon</strong></span>
+                        <button type="button" class="exp-ost-mute-btn" data-exp-ost-toggle="1" aria-pressed="true" title="Bật / Tắt nhạc nền OST độc lập của Viễn Chinh">🔊</button>
+                    </div>
+                    <button type="button" class="exp-cutin-toggle-btn active" id="expCutInToggleBtn" aria-pressed="true" title="Bật / Tắt hoạt ảnh Ultimate Viễn Chinh (độc lập với Gacha)">🎬<span class="exp-btn-txt"> Ulti: BẬT</span></button>
+                    <div class="exp-top-metrics" id="expTopMetrics">
+                        <span class="exp-metric-pill pin" id="expPinPill" title="Năng lượng Fusion Core (về 0% kích hoạt ☢️ RADSTORM ×2 phần thưởng)">⚡ PIN: <strong>100%</strong></span>
+                        <span class="exp-metric-pill caps" id="expCapsPill" title="Run Caps trong chuyến (rút an toàn quy đổi 5 Caps = 1 Tech Scrap)">🟡 CAPS: <strong>50</strong></span>
+                        <span class="exp-metric-pill" id="expClearedPill" title="Số mốc đã quét trong chuyến (tối thiểu 3 mốc để nhận Thưởng Chính Hằng Ngày)">ĐÃ QUÉT: 0</span>
+                        <span class="exp-metric-pill perk-top" id="expPerkTopPill" title="Số khe Perk đang mang trong chuyến">PERK <strong>0/6</strong></span>
+                    </div>
+                    <button type="button" class="exp-extract-top-btn" id="expExtractBtn" title="Rút quân an toàn về tàu MBV Elmo &amp; quy đổi Run Caps ➔ Tech Scrap">🚁<span class="exp-btn-txt"> Rút về Elmo</span></button>
+                    <button type="button" class="exp-close-btn" id="expCloseBtn" title="Đóng về Trạm Elmo (Esc)" aria-label="Đóng">&times;</button>
+                </div>
+            </div>
+
+            <div class="exp-blobber-body">
+                <!-- CỘT TRÁI (64%): VIEWPORT 1 MÀN HÌNH (MAP / EXPLORE / CAMP / EXTRACT) + THANH ĐÁY -->
+                <div class="exp-left-col">
+                    <div class="exp-viewport" id="expViewport"></div>
+
+                    <div class="exp-bottom-bar" id="expBottomBar">
+                        <div class="exp-nav-pad" id="expNavPad" aria-label="Điều hướng góc nhìn thứ nhất">
+                            <button type="button" class="exp-pad-btn" id="expPadLeft" data-exp-dir="left" title="Trinh Sát Cánh Trái (A)">&larr;</button>
+                            <button type="button" class="exp-pad-btn" id="expPadUp" data-exp-dir="center" title="Đột Kích Chính Diện (W)">&uarr;</button>
+                            <button type="button" class="exp-pad-btn" id="expPadRight" data-exp-dir="right" title="Lục Soát Khu Phụ (D)">&rarr;</button>
+                            <button type="button" class="exp-pad-btn" id="expPadBack" data-exp-dir="back" title="Quay lại (S)">&#8617;</button>
+                        </div>
+                        <div class="exp-battle-ctrl" id="expBattleCtrl" style="display:none;"></div>
+                        <div class="exp-log-box" id="expLogBox" aria-live="polite"></div>
+                        <div class="exp-mode-btns">
+                            <button type="button" class="exp-mode-btn" id="expCampBtn" title="Xem 97 Perk Vault Girl, Cộng Hưởng 7 cột &amp; túi đồ dã chiến">⛺ CAMP</button>
+                            <button type="button" class="exp-mode-btn active" id="expMapBtn" title="Mở Bản Đồ 29 Địa Danh Bắc Commonwealth">🗺️ MAP</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CỘT PHẢI (36%): BẢNG ĐỘI HÌNH 2×3 LUÔN HIỂN THỊ (Ô #1-#4 DOLL · #5 ĐỒNG HÀNH · #6 TRIỆU HỒI) -->
+                <aside class="exp-right-col" aria-label="Bảng Đội Hình Tác Chiến 2×3">
+                    <div class="exp-party-head">
+                        <span class="exp-party-title">ĐỘI HÌNH TÁC CHIẾN 2×3</span>
+                        <span class="exp-party-pwr" id="expPartyPwr">⚡ PWR 0</span>
+                    </div>
+                    <div class="exp-party-grid" id="expPartyGrid"></div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- V5.4c: MODAL CHỌN 97 PERK VAULT GIRL (75 CƠ BẢN · 4 ALT · 18 CHALLENGE) (#perkPickerModal, z-index 255) -->
+    <div id="perkPickerModal" class="exp-picker-backdrop" role="dialog" aria-modal="true" aria-labelledby="perkPickerTitle">
+        <div class="exp-picker-dialog">
+            <div class="exp-picker-head">
+                <div>
+                    <span class="exp-picker-kicker">PIP-BOY 3000 // KHO 97 PERK VAULT GIRL (75 CƠ BẢN · 4 ALT · 18 CHALLENGE)</span>
+                    <h3 class="exp-picker-title" id="perkPickerTitle">CHỌN 3 PERK CHỈ HUY</h3>
+                </div>
+                <div class="exp-picker-head-right">
+                    <span class="exp-picker-count" id="perkPickerCount">ĐÃ GẮN: 0/3</span>
+                    <button type="button" class="exp-picker-close" id="perkPickerCloseBtn" aria-label="Đóng">&times;</button>
+                </div>
+            </div>
+            <div class="exp-picker-toolbar">
+                <div class="exp-picker-tabs" id="perkPickerTabs" role="tablist" aria-label="Lọc theo 7 cột S.P.E.C.I.A.L."></div>
+                <input type="search" class="exp-picker-search" id="perkPickerSearch" placeholder="Tìm tên Perk hoặc hiệu ứng..." aria-label="Tìm Perk Vault Girl">
+            </div>
+            <div class="exp-picker-grid" id="perkPickerGrid"></div>
+        </div>
+    </div>
+
+    <!-- V5.2c: MODAL CHỌN ĐỒNG HÀNH Ô #5 (#companionPickerModal, z-index 255) -->
+    <div id="companionPickerModal" class="exp-picker-backdrop" role="dialog" aria-modal="true" aria-labelledby="compPickerTitle">
+        <div class="exp-picker-dialog comp-dialog">
+            <div class="exp-picker-head">
+                <div>
+                    <span class="exp-picker-kicker">SUPPORT BAY #05 // ĐỒNG HÀNH CHI VIỆN</span>
+                    <h3 class="exp-picker-title" id="compPickerTitle">CHỌN ĐỒNG HÀNH RA TRẬN (Ô #5)</h3>
+                </div>
+                <button type="button" class="exp-picker-close" id="compPickerCloseBtn" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="exp-picker-toolbar">
+                <div class="exp-picker-tabs" id="compPickerTabs" role="tablist" aria-label="Lọc phân loại đồng hành"></div>
+            </div>
+            <div class="exp-picker-grid comp-grid" id="compPickerGrid"></div>
+        </div>
+    </div>
+
+    <!-- V5.4a: MODAL XƯỞNG HẬU CẦN ELMO — 4 KỆ TECH SCRAP (#expLogisticsModal, z-index 256) -->
+    <div id="expLogisticsModal" class="exp-logistics-backdrop" role="dialog" aria-modal="true" aria-labelledby="expLogisticsTitle">
+        <div class="exp-logistics-dialog">
+            <div class="exp-log-head">
+                <div class="exp-log-head-left">
+                    <span class="exp-log-kicker">LOGISTICS &amp; ROBOTICS BAY // MBV ELMO V5.4c</span>
+                    <h3 class="exp-log-title" id="expLogisticsTitle">⚙️ XƯỞNG HẬU CẦN ELMO</h3>
+                </div>
+                <div class="exp-log-head-right">
+                    <span class="exp-log-scrap-chip" id="expLogScrapChip" title="Số dư Tech Scrap dùng cho 4 Kệ Xưởng Hậu Cần">⚙️ Tech Scrap: <strong id="expLogScrapVal">0</strong></span>
+                    <button type="button" class="exp-log-tgm-btn tgm-cheat-only" id="btnExpLogTgmCheat" title="God Mode (TGM): +500 Tech Scrap &amp; mở toàn bộ cờ xác/độc bản/Dinergate/Alt/V2 test nhanh">🛠️ +500 Scrap &amp; Mở Cờ Test</button>
+                    <button type="button" class="exp-picker-close" id="expLogisticsCloseBtn" aria-label="Đóng Xưởng Hậu Cần">&times;</button>
+                </div>
+            </div>
+            <div class="exp-log-tabs" id="expLogisticsTabs" role="tablist" aria-label="4 Kệ Xưởng Hậu Cần Elmo">
+                <button type="button" class="exp-log-tab active" data-log-tab="companions" role="tab" aria-selected="true">🤖 ĐỒNG HÀNH <small>4 Tầng · Lv.1–3</small></button>
+                <button type="button" class="exp-log-tab" data-log-tab="supplies" role="tab" aria-selected="false">🎫 TIẾP TẾ <small>Gacha · Xưởng</small></button>
+                <button type="button" class="exp-log-tab" data-log-tab="upgrades" role="tab" aria-selected="false">🛠️ NÂNG CẤP ELMO <small>6 Mô-đun Lv.0–3</small></button>
+                <button type="button" class="exp-log-tab is-special" data-log-tab="special" role="tab" aria-selected="false">⭐ ĐẶC QUYỀN <small>Vé 5★ · Alt · V2</small></button>
+            </div>
+            <div class="exp-log-body" id="expLogisticsBody"></div>
+        </div>
+    </div>
+
+    <!-- V5.4b: MODAL SỔ KÝ ỨC VIỄN CHINH (X/68 ENCOUNTERS + 5 THỨC TỈNH) (#expCodexModal, z-index 256) -->
+    <div id="expCodexModal" class="exp-logistics-backdrop" role="dialog" aria-modal="true" aria-labelledby="expCodexTitle">
+        <div class="exp-logistics-dialog codex-dialog">
+            <div class="exp-log-head">
+                <div class="exp-log-head-left">
+                    <span class="exp-log-kicker">PIP-BOY MEMORY ARCHIVE // COMMONWEALTH CODEX V5.4c</span>
+                    <h3 class="exp-log-title" id="expCodexTitle">📖 SỔ KÝ ỨC VIỄN CHINH</h3>
+                </div>
+                <div class="exp-log-head-right">
+                    <span class="exp-log-scrap-chip is-codex" id="expCodexProgressPill">ĐÃ GẶP: <strong>0/68</strong></span>
+                    <button type="button" class="exp-picker-close" id="expCodexCloseBtn" aria-label="Đóng Sổ Ký Ức">&times;</button>
+                </div>
+            </div>
+            <div class="exp-codex-bar">
+                <div class="exp-codex-prog-track"><div class="exp-codex-prog-fill" id="expCodexProgFill" style="width:0%;"></div></div>
+                <div class="exp-picker-tabs" id="expCodexTabs" role="tablist"></div>
+            </div>
+            <div class="exp-log-body" id="expCodexBody"></div>
+        </div>
+    </div>
+
+    <!-- V5.2c: MÀN ĂN MỪNG THẮNG TRẬN — SPINE VICTORY + RANDOM MVP (#expMvpOverlay, z-index 262) -->
+    <div id="expMvpOverlay" class="exp-mvp-overlay" role="dialog" aria-modal="true" aria-label="Chiến Thắng Giao Tranh">
+        <div class="exp-mvp-stage" id="expMvpStage"></div>
+    </div>
+
+    <!-- V5.2a2/V5.2c: MODAL PHÓNG TO ICON PERK VAULT GIRL (#perkZoomModal, z-index 270 — luôn nổi cao nhất) -->
+    <div id="perkZoomModal" class="perk-zoom-backdrop" role="dialog" aria-modal="true" aria-labelledby="perkZoomTitle">
+        <div class="perk-zoom-dialog" id="perkZoomDialog"></div>
+    </div>
+
+    <!-- V5.0: CUT-IN XÉ KHUNG PERSONA 5 KHI TUNG ULTIMATE THẬT (#expCutInOverlay, z: 260) -->
+    <div id="expCutInOverlay" class="exp-cutin-ov" role="dialog" aria-modal="true" aria-label="Kỹ Năng Tối Thượng T-Doll">
+        <div class="exp-ci-lines" aria-hidden="true"></div>
+        <div class="exp-ci-wedge" aria-hidden="true"></div>
+        <div class="exp-ci-slash" aria-hidden="true"></div>
+        <div class="exp-ci-doll-rig" id="expCiDollRig"></div>
+        <div class="exp-ci-typo" id="expCiTypo"></div>
+        <span class="exp-ci-skip">CHẠM / ESC ĐỂ BỎ QUA »</span>
+    </div>
+
+    <!-- V4.4/V4.5: Màn hình Kết Quả 10 Cột Sáng Dọc Full-Screen chuẩn Sunborn GFL2 -->
+    <div id="gResultOverlay" class="g-result-overlay" role="dialog" aria-modal="true" aria-label="Kết Quả Chiêu Mộ">
+        <div class="g-res-watermark" aria-hidden="true">
+            <div class="g-res-wm-grid"></div>
+            <div class="g-res-wm-ring"></div>
+            <div class="g-res-wm-tri"></div>
+            <div class="g-res-wm-tri-inner"></div>
+            <img class="g-res-wm-logo" src="assets/logo_elmo.png" alt="" decoding="async">
+        </div>
+        <div class="g-res-banner-tag" id="gResBannerTag">NEURAL INTEGRATION // RESULT</div>
+        <button type="button" id="gResultCloseBtn" class="g-res-close-btn" title="Đóng và quay về sân khấu Banner" aria-label="Đóng">&times;</button>
+        <div class="g-res-columns" id="gResColumns"></div>
+        <div class="g-res-bottom-hud">
+            <div class="g-res-bonus-bar" id="gResultBonusBar"></div>
+            <div class="g-res-repeat-bar" id="gResultRepeatBar"></div>
+        </div>
+    </div>
+
+    <!-- V4.5: Full-Screen Overlay Vault-Tec Lunchbox (5 thẻ lật tay + khóa nút × cho tới khi lật đủ 5/5) -->
+    <div id="gLunchboxOverlay" class="g-lunchbox-overlay" role="dialog" aria-modal="true" aria-label="Vault-Tec Lunchbox">
+        <div class="g-res-banner-tag" id="gLbBannerTag">VAULT-TEC LUNCHBOX // 5 LÁ · LÁ #5 &times;2 RATE</div>
+        <button type="button" id="gLbCloseBtn" class="g-lb-close-btn locked" title="Hãy lật hết 5 thẻ trước khi đóng" aria-label="Đóng">&times;</button>
+        <div class="g-lb-stage-wrap" id="gLbStageWrap"></div>
+        <div class="g-lb-hud-bar" id="gLbHudBar" style="display:none;">
+            <div class="g-lb-status-txt" id="gLbStatusTxt">Đã lật: 0 / 5 thẻ</div>
+            <div class="g-lb-actions">
+                <button type="button" class="g-btn accent" id="btnLbFlipAll">Lật tất cả</button>
+                <button type="button" class="pull-cta lunchbox-cta" id="btnLbOpenAgain">Mở tiếp 1 hộp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- V4.5: Modal Chọn Mục Tiêu Tăng Tỷ Lệ 50% Standard Procurement 1:1 -->
+    <div id="stdTargetModal" class="std-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="stdPickTitle">
+        <div class="std-pick-dialog">
+            <div class="std-pick-head">
+                <h3 class="std-pick-title" id="stdPickTitle">Vui lòng chọn đối tượng tăng tỷ lệ</h3>
+                <p class="std-pick-sub">Vui lòng chọn một đối tượng tăng tỷ lệ, có thể thay đổi bất cứ lúc nào</p>
+                <button type="button" class="std-pick-x" id="closeStdTargetBtn" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="std-pick-tabs" role="tablist">
+                <button type="button" class="std-pick-tab active" data-std-pick-tab="doll" id="stdPickTabDoll">Chọn Doll</button>
+                <button type="button" class="std-pick-tab" data-std-pick-tab="weapon" id="stdPickTabWeap">Chọn vũ khí</button>
+            </div>
+            <div class="std-pick-grid" id="stdPickGrid"></div>
+            <div class="std-pick-foot">
+                <button type="button" class="std-dark-btn" id="stdPickCancelBtn"><span class="glyph-x">&times;</span> Hủy</button>
+                <button type="button" class="std-dark-btn" id="stdPickConfirmBtn"><span class="glyph-o"></span> Xác nhận chọn</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- V4.5: Hộp Thoại Xác Nhận Mục Tiêu Standard -->
+    <div id="stdTargetConfirmModal" class="std-modal-backdrop confirm-layer" role="dialog" aria-modal="true" aria-labelledby="stdConfirmTitle">
+        <div class="std-confirm-dialog">
+            <div class="std-pick-head">
+                <h3 class="std-pick-title" id="stdConfirmTitle">Chú ý</h3>
+                <button type="button" class="std-pick-x" id="closeStdConfirmBtn" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="std-confirm-body" id="stdConfirmBody">Xác nhận chọn đối tượng làm mục tiêu tăng tỷ lệ?</div>
+            <div class="std-pick-foot">
+                <button type="button" class="std-dark-btn" id="stdConfirmCancelBtn"><span class="glyph-x">&times;</span> Hủy</button>
+                <button type="button" class="std-dark-btn" id="stdConfirmOkBtn"><span class="glyph-o"></span> Xác nhận</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay Video Gacha Full-Screen (V4.5: CHỈ 1 NÚT SKIP » DUY NHẤT) -->
     <div id="gachaVideoOverlay" class="gacha-video-overlay" role="presentation">
         <video id="gachaVideoEl" class="gacha-video-el" playsinline preload="none"></video>
         <button type="button" id="gachaVideoSkipBtn" class="vid-skip-btn">SKIP &raquo;</button>
         <div id="gachaVideoTag" class="vid-mode-tag">GFL2: EXILIUM // TARGETED PROCUREMENT</div>
     </div>
 
-    <!-- Overlay First-Time Acquisition / 5★ Full-Screen Showcase -->
+    <!-- Màn Quote Nền Đen chuẩn GFL2 (5★ Vàng Cam / 4★ Tím Neon — CHỈ 1 NÚT SKIP ») -->
+    <div id="gachaQuoteOverlay" class="gacha-quote-overlay" role="presentation">
+        <button type="button" id="gachaQuoteSkipAllBtn" class="vid-skip-btn">SKIP &raquo;</button>
+        <div class="gq-beam-wrap">
+            <div class="gq-beam-glow"></div>
+            <div class="gq-beam-lines"></div>
+            <div class="gq-beam-core"></div>
+            <div id="gachaQuoteText" class="gq-text"></div>
+        </div>
+        <div class="gq-hint">Chạm bất kỳ đâu để tiếp tục &bull; Bấm SKIP &raquo; để ra màn kết quả</div>
+    </div>
+
+    <!-- Overlay First-Time Acquisition / 5★ Full-Screen Showcase (CHỈ 1 NÚT SKIP ») -->
     <div id="firstRevealOverlay" class="first-reveal-overlay" role="dialog" aria-modal="true">
         <div class="fr-radar-bg"></div>
+        <div class="fr-spark-burst" id="frSparkBurst"></div>
         <div id="frSlashBeam" class="fr-slash-beam"></div>
-        <button type="button" id="frSkipAllBtn" class="vid-skip-btn">SKIP ALL &raquo;</button>
+        <button type="button" id="frSkipAllBtn" class="vid-skip-btn">SKIP &raquo;</button>
         <div class="fr-stage" id="frStage"></div>
-        <div class="fr-hint" id="frHint">Bấm bất kỳ đâu để tiếp tục &bull; SKIP ALL để ra bảng tổng kết</div>
+        <div class="fr-hint" id="frHint">Bấm bất kỳ đâu để tiếp tục &bull; Bấm SKIP &raquo; để ra màn kết quả</div>
     </div>
 
     <div id="gachaWhiteFlash" class="gacha-white-flash" aria-hidden="true"></div>
@@ -1177,7 +1454,7 @@
 
 <div id="easterToast" class="easter-toast" role="status" aria-live="polite"></div>
 
-<script src="assets/data/elmo_payload.js?v=4.2"></script>
+<script src="assets/data/elmo_payload.js?v=5.4c"></script>
 
 <script>
 (function () {
@@ -1289,7 +1566,11 @@
         document.querySelectorAll("[data-chibi-anim-toggle]").forEach((btn) => {
             btn.classList.toggle("active", chibiAnimPref);
             btn.setAttribute("aria-pressed", chibiAnimPref ? "true" : "false");
-            btn.textContent = chibiAnimPref ? "✨ Chibi Động: BẬT" : "✨ Chibi Động: TẮT";
+            if (btn.id === "squadChibiAnimToggleBtn") {
+                btn.textContent = chibiAnimPref ? "✨ Động" : "✨ Tĩnh";
+            } else {
+                btn.textContent = chibiAnimPref ? "✨ Chibi Động: BẬT" : "✨ Chibi Động: TẮT";
+            }
         });
     }
 
@@ -1424,6 +1705,8 @@
     let currentAudio = null;
     const sharedVoiceAudio = new Audio();
     sharedVoiceAudio.preload = "none";
+    const combatVoiceAudio = new Audio();
+    combatVoiceAudio.preload = "none";
     const SFX_POOL_SIZE = 4;
     const sfxPool = Array.from({ length: SFX_POOL_SIZE }, () => {
         const a = new Audio();
@@ -1434,6 +1717,9 @@
     let voicePlaySeq = 0;
     let voiceAudioUnlocked = false;
     let activeVoiceEndCb = null;
+    let combatVoiceSeq = 0;
+    let combatVoiceEndCb = null;
+    let combatVoiceDucked = false;
     let sfxWebAudioCtx = null;
     const SILENT_WAV_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
     const missingCustomAudio = new Set();
@@ -1517,6 +1803,7 @@
     function unlockVoiceAudio() {
         if (voiceAudioUnlocked) return;
         const seqAtUnlock = voicePlaySeq;
+        const cSeqAtUnlock = combatVoiceSeq;
         try {
             sharedVoiceAudio.muted = true;
             sharedVoiceAudio.src = SILENT_WAV_URI;
@@ -1535,6 +1822,32 @@
                 p.then(finishUnlock).catch(() => { sharedVoiceAudio.muted = !sfxEnabled; });
             } else {
                 finishUnlock();
+            }
+        } catch (_) {}
+        // Mở khóa song song kênh Combat Voice riêng cho Safari iOS (không ảnh hưởng sfxPool)
+        try {
+            combatVoiceAudio.muted = true;
+            combatVoiceAudio.src = SILENT_WAV_URI;
+            const pc = combatVoiceAudio.play();
+            const finishCombatUnlock = () => {
+                if (combatVoiceSeq === cSeqAtUnlock) {
+                    try {
+                        combatVoiceAudio.pause();
+                        combatVoiceAudio.currentTime = 0;
+                    } catch (_) {}
+                }
+                combatVoiceAudio.muted = !sfxEnabled;
+            };
+            if (pc && typeof pc.then === "function") {
+                pc.then(finishCombatUnlock).catch(() => { combatVoiceAudio.muted = !sfxEnabled; });
+            } else {
+                finishCombatUnlock();
+            }
+        } catch (_) {}
+        // Mở khóa song song bộ phát ExpeditionAudio độc lập trên Safari iOS
+        try {
+            if (window.__elmoExpeditionAudio && typeof window.__elmoExpeditionAudio.unlock === "function") {
+                window.__elmoExpeditionAudio.unlock();
             }
         } catch (_) {}
     }
@@ -1614,6 +1927,86 @@
         if (typeof window.__elmoDuckBgm === "function") window.__elmoDuckBgm(false);
     }
 
+    function stopCombatVoice(releaseBuf = false) {
+        combatVoiceSeq += 1;
+        try {
+            combatVoiceAudio.onended = null;
+            combatVoiceAudio.onerror = null;
+            combatVoiceAudio.pause();
+            if (releaseBuf) {
+                combatVoiceAudio.removeAttribute("src");
+                combatVoiceAudio.load();
+            } else {
+                combatVoiceAudio.currentTime = 0;
+            }
+        } catch (_) {}
+        if (combatVoiceDucked) {
+            combatVoiceDucked = false;
+            if (typeof window.__elmoDuckBgm === "function") window.__elmoDuckBgm(false);
+            if (typeof window.__elmoDuckExpeditionBgm === "function") window.__elmoDuckExpeditionBgm(false);
+        }
+        if (typeof combatVoiceEndCb === "function") {
+            const cb = combatVoiceEndCb;
+            combatVoiceEndCb = null;
+            try { cb(); } catch (_) {}
+        }
+    }
+
+    function playCombatVoice(voiceUrl, opts) {
+        const o = (opts && typeof opts === "object") ? opts : {};
+        const onEnd = typeof o.onEnd === "function" ? o.onEnd : null;
+        if (!voiceUrl || /\.ogg(\?|$)/i.test(voiceUrl)) {
+            if (onEnd) onEnd();
+            return;
+        }
+        // TUYỆT ĐỐI KHÔNG gọi stopAllAudio() để không cắt tiếng súng/nổ và không làm BGM giật!
+        stopCombatVoice(false);
+        if (!sfxEnabled || sfxVolume <= 0) {
+            if (onEnd) onEnd();
+            return;
+        }
+        const mySeq = ++combatVoiceSeq;
+        combatVoiceEndCb = onEnd;
+        const shouldDuck = Boolean(o.duckBgm);
+        try {
+            combatVoiceAudio.muted = false;
+            combatVoiceAudio.volume = Math.min(1, sfxVolume * (o.volScale || 1.0));
+            const finish = () => {
+                if (combatVoiceSeq !== mySeq) return;
+                if (combatVoiceDucked) {
+                    combatVoiceDucked = false;
+                    if (typeof window.__elmoDuckBgm === "function") window.__elmoDuckBgm(false);
+                    if (typeof window.__elmoDuckExpeditionBgm === "function") window.__elmoDuckExpeditionBgm(false);
+                }
+                const cb = combatVoiceEndCb;
+                combatVoiceEndCb = null;
+                if (typeof cb === "function") cb();
+            };
+            combatVoiceAudio.onended = finish;
+            combatVoiceAudio.onerror = finish;
+            combatVoiceAudio.src = voiceUrl;
+            combatVoiceAudio.currentTime = 0;
+            if (shouldDuck) {
+                combatVoiceDucked = true;
+                if (typeof window.__elmoDuckBgm === "function") window.__elmoDuckBgm("voice");
+                if (typeof window.__elmoDuckExpeditionBgm === "function") window.__elmoDuckExpeditionBgm("voice");
+            }
+            const p = combatVoiceAudio.play();
+            if (p && typeof p.catch === "function") p.catch(finish);
+        } catch (_) {
+            if (combatVoiceSeq === mySeq) {
+                if (combatVoiceDucked) {
+                    combatVoiceDucked = false;
+                    if (typeof window.__elmoDuckBgm === "function") window.__elmoDuckBgm(false);
+                    if (typeof window.__elmoDuckExpeditionBgm === "function") window.__elmoDuckExpeditionBgm(false);
+                }
+                const cb = combatVoiceEndCb;
+                combatVoiceEndCb = null;
+                if (typeof cb === "function") cb();
+            }
+        }
+    }
+
     function stopAllAudio(releaseBuf = false) {
         if (currentAudio) {
             if (releaseBuf) {
@@ -1630,6 +2023,7 @@
             sfxPool.forEach((a) => releaseAudioBuffer(a));
         }
         stopVoiceAudio(releaseBuf);
+        stopCombatVoice(releaseBuf);
     }
 
     function syncAudioUi() {
@@ -1641,6 +2035,8 @@
         sfxVolPct.textContent = pct + "%";
         sharedVoiceAudio.muted = !sfxEnabled;
         sharedVoiceAudio.volume = sfxVolume;
+        combatVoiceAudio.muted = !sfxEnabled;
+        combatVoiceAudio.volume = sfxVolume;
         const vidEl = document.getElementById("gachaVideoEl");
         if (vidEl) {
             vidEl.muted = !sfxEnabled;
@@ -2921,12 +3317,22 @@
     document.addEventListener("keydown", (e) => {
         // Xử lý Escape hợp nhất theo thứ tự ưu tiên z-index (tránh đóng cùng lúc #compareModal và #detailModal!)
         const HIGHER_THAN_COMPARE = [
+            "perkZoomModal",
+            "expMvpOverlay",
+            "expCutInOverlay",
+            "expCodexModal",
+            "expLogisticsModal",
+            "perkPickerModal", "companionPickerModal",
             "lnWattzLightbox",
+            "gachaQuoteOverlay", "gachaVideoOverlay", "firstRevealOverlay",
+            "expeditionOverlay",
             "arcCutInOverlay", "arcLeaderboardModal", "arcVnModal",
             "pipRadioModal", "lnMapModal", "pullPlannerModal", "historyModal",
             "oathHallModal", "arcadeModal",
             "saveCodeModal", "achievementModal", "dollModal", "npcModal",
-            "lnStatusModal", "tgmCustomBannerModal", "core5Modal", "squadPickerModal", "bannerInfoModal", "roastModal"
+            "lnStatusModal", "tgmCustomBannerModal", "core5Modal", "squadPickerModal",
+            "stdTargetConfirmModal", "stdTargetModal", "bannerInfoModal", "roastModal",
+            "gLunchboxOverlay", "gResultOverlay"
         ];
         if (HIGHER_THAN_COMPARE.some((id) => { const m = document.getElementById(id); return m && m.classList.contains("open"); })) return;
         if (e.key === "Escape" && compareModalEl && compareModalEl.classList.contains("open")) {
@@ -2945,6 +3351,8 @@
     window.__elmoPlayPooledSfx = playStandaloneSfxFile;
     window.__elmoPlayLunchboxSfx = playLunchboxSfx;
     window.__elmoPlayTdollVoice = playTdollVoice;
+    window.__elmoPlayCombatVoice = playCombatVoice;
+    window.__elmoStopCombatVoice = stopCombatVoice;
     window.__elmoUnlockVoiceAudio = unlockVoiceAudio;
     window.__elmoStopAllAudio = stopAllAudio;
     window.__elmoReleaseMediaBuffers = function () {
@@ -2982,11 +3390,13 @@
     applyFilterAndRender();
 })();
 </script>
-<script src="assets/data/elmo_gacha.js?v=4.2"></script>
+<script src="assets/data/elmo_gacha.js?v=5.4c"></script>
+<script src="assets/data/elmo_patrol.js?v=5.4c" defer></script>
 <script>
-/* Lazy-load story_data_fallback.js & elmo_story.js khi mở Tab Truyện hoặc nhảy liên kết chéo Gun Fact */
+/* Lazy-load elmo_expedition_data.js (độc lập elmo_story.js) và story_data_fallback.js / elmo_story.js qua <script> (an toàn file://) */
 (function () {
     let storyLoadPromise = null;
+    let expDataLoadPromise = null;
     function loadScriptSeq(src) {
         return new Promise((resolve, reject) => {
             const s = document.createElement("script");
@@ -2997,15 +3407,27 @@
             document.body.appendChild(s);
         });
     }
+    window.__elmoEnsureExpeditionDataLoaded = function () {
+        if (window.__ELMO_EXPEDITION_DATA) return Promise.resolve(window.__ELMO_EXPEDITION_DATA);
+        if (!expDataLoadPromise) {
+            expDataLoadPromise = loadScriptSeq("assets/data/elmo_expedition_data.js?v=5.4c")
+                .then(() => window.__ELMO_EXPEDITION_DATA || null)
+                .catch((err) => {
+                    expDataLoadPromise = null;
+                    throw err;
+                });
+        }
+        return expDataLoadPromise;
+    };
     window.__elmoEnsureStoryLoaded = function () {
         if (window.__elmoStoryModuleReady) return Promise.resolve();
         if (!storyLoadPromise) {
             const isLocalFile = Boolean(window.location && window.location.protocol === "file:");
             const fallbackStep = isLocalFile
-                ? loadScriptSeq("assets/story/story_data_fallback.js?v=4.2").catch(() => {})
+                ? loadScriptSeq("assets/story/story_data_fallback.js?v=5.4c").catch(() => {})
                 : Promise.resolve();
             storyLoadPromise = fallbackStep
-                .then(() => loadScriptSeq("assets/data/elmo_story.js?v=4.2"))
+                .then(() => loadScriptSeq("assets/data/elmo_story.js?v=5.4c"))
                 .then(() => { window.__elmoStoryModuleReady = true; })
                 .catch((err) => {
                     storyLoadPromise = null;
@@ -3062,8 +3484,8 @@
     window.addEventListener("hashchange", activateStoryTabIfHashed);
 })();
 </script>
-<script src="assets/data/elmo_cutscenes.js?v=4.2" defer></script>
-<script src="assets/data/elmo_achievements.js?v=4.2" defer></script>
+<script src="assets/data/elmo_cutscenes.js?v=5.4c" defer></script>
+<script src="assets/data/elmo_achievements.js?v=5.4c" defer></script>
 <script>
 /* Đăng ký PWA Service Worker (sw.js) — chỉ kích hoạt ngoài file:// */
 if ("serviceWorker" in navigator && location.protocol !== "file:" && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {

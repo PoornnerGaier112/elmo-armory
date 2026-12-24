@@ -1,19 +1,21 @@
 /* ============================================================================
- * ELMO ARMORY V4.2 — LIGHTWEIGHT OFFLINE PWA SERVICE WORKER (sw.js)
+ * ELMO ARMORY V5.4c — LIGHTWEIGHT OFFLINE PWA SERVICE WORKER (sw.js)
  * - Cache-First: CSS, Fonts (.woff/.woff2), lightweight UI icons & lazy-loaded elmo_arcade.js
- *   (TUYỆT ĐỐI KHÔNG precache assets/vn_sprites/, assets/voices/vn/, assets/bgm/vn/,
- *    assets/sfx/vn/, assets/bgm/arcade/, assets/voices/skills/ hay assets/chibi_anim/
- *    để giữ tải trang đầu & RAM Safari iPhone siêu nhẹ — chỉ cache runtime theo yêu cầu)
+ *   (TUYỆT ĐỐI KHÔNG precache assets/videos/gacha/, assets/vn_sprites/, assets/voices/vn/,
+ *    assets/voices/combat/, assets/bgm/vn/, assets/bgm/expedition/, assets/sfx/vn/,
+ *    assets/sfx/combat_voices/, assets/bgm/arcade/, assets/voices/skills/, assets/patrol/
+ *    hay assets/chibi_anim/ để giữ RAM Safari iPhone siêu nhẹ)
  * - Network-First: index.html, vn_player.html, assets/data/*.js|json (trừ elmo_arcade.js),
  *   và Story/LN/VN JSON/JS
  * ============================================================================ */
-const CACHE_VER = "v4.2";
+const CACHE_VER = "v5.4c";
 const CACHE_NAME = `elmo-armory-${CACHE_VER}`;
 
 const PRECACHE_URLS = [
     "./",
     "./manifest.json",
-    "./assets/css/elmo_main.css?v=4.2",
+    "./assets/css/elmo_main.css?v=5.4c",
+    "./assets/css/elmo_blobber.css?v=5.4c",
     "./assets/fonts/Monofonto.woff",
     "./assets/fonts/Overseer.woff",
     "./assets/logo_elmo.png",
@@ -38,12 +40,17 @@ self.addEventListener("activate", (event) => {
 
 function isHeavySkipPath(p) {
     return (
+        p.includes("/assets/videos/gacha/") ||
         p.includes("/assets/bgm/arcade/") ||
+        p.includes("/assets/bgm/expedition/") ||
         p.includes("/assets/bgm/vn/") ||
         p.includes("/assets/voices/skills/") ||
         p.includes("/assets/voices/vn/") ||
+        p.includes("/assets/voices/combat/") ||
         p.includes("/assets/sfx/vn/") ||
-        p.includes("/assets/chibi_anim/")
+        p.includes("/assets/sfx/combat_voices/") ||
+        p.includes("/assets/chibi_anim/") ||
+        p.includes("/assets/patrol/")
     );
 }
 
