@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Oswald:wght@600;700&family=Roboto+Condensed:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Oxanium:wght@600;700&family=Phudu:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Russo+One&family=VT323&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Oxanium:wght@600;700&family=Phudu:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Russo+One&family=VT323&display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/elmo_main.css?v=5.4c">
-<link rel="stylesheet" href="assets/css/elmo_blobber.css?v=5.4c">
+<link rel="stylesheet" href="assets/css/elmo_main.css?v=5.4d">
+<link rel="stylesheet" href="assets/css/elmo_blobber.css?v=5.4d">
 </head>
 <body>
 <div class="wiki-backdrop" aria-hidden="true">
@@ -622,7 +622,7 @@
                     </button>
                 </div>
                 <div class="hub-topbar-meta">
-                    <span class="hub-kicker-pill">ELMO HUB // V5.4c</span>
+                    <span class="hub-kicker-pill">ELMO HUB // V5.4d</span>
                 </div>
             </div>
 
@@ -687,7 +687,7 @@
         <div class="oath-hall-embedded" id="oathHallEmbedded">
             <div class="oath-embedded-head">
                 <div>
-                    <div style="font-family:var(--font-mono); font-size:11px; color:#f9a8d4; font-weight:700;">ELMO COVENANT SANCTUARY // COMMANDER CREDENTIAL V5.4c</div>
+                    <div style="font-family:var(--font-mono); font-size:11px; color:#f9a8d4; font-weight:700;">ELMO COVENANT SANCTUARY // COMMANDER CREDENTIAL V5.4d</div>
                     <h2 style="margin:3px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:20px; color:#fff; display:flex; align-items:center; gap:8px;">
                         <img class="ui-icon-img" src="assets/icons/arcade/tab_oath_hall.webp" alt="" decoding="async">
                         <span>SẢNH THỆ ƯỚC &amp; THẺ CĂN CƯỚC CHỈ HUY MBV ELMO</span>
@@ -779,7 +779,7 @@
         </div>
     </div>
 
-    <!-- V5.4c: MODAL CHỌN 97 PERK VAULT GIRL (75 CƠ BẢN · 4 ALT · 18 CHALLENGE) (#perkPickerModal, z-index 255) -->
+    <!-- V5.4d: MODAL CHỌN 97 PERK VAULT GIRL (75 CƠ BẢN · 4 ALT · 18 CHALLENGE) (#perkPickerModal, z-index 255) -->
     <div id="perkPickerModal" class="exp-picker-backdrop" role="dialog" aria-modal="true" aria-labelledby="perkPickerTitle">
         <div class="exp-picker-dialog">
             <div class="exp-picker-head">
@@ -822,7 +822,7 @@
         <div class="exp-logistics-dialog">
             <div class="exp-log-head">
                 <div class="exp-log-head-left">
-                    <span class="exp-log-kicker">LOGISTICS &amp; ROBOTICS BAY // MBV ELMO V5.4c</span>
+                    <span class="exp-log-kicker">LOGISTICS &amp; ROBOTICS BAY // MBV ELMO V5.4d</span>
                     <h3 class="exp-log-title" id="expLogisticsTitle">⚙️ XƯỞNG HẬU CẦN ELMO</h3>
                 </div>
                 <div class="exp-log-head-right">
@@ -846,7 +846,7 @@
         <div class="exp-logistics-dialog codex-dialog">
             <div class="exp-log-head">
                 <div class="exp-log-head-left">
-                    <span class="exp-log-kicker">PIP-BOY MEMORY ARCHIVE // COMMONWEALTH CODEX V5.4c</span>
+                    <span class="exp-log-kicker">PIP-BOY MEMORY ARCHIVE // COMMONWEALTH CODEX V5.4d</span>
                     <h3 class="exp-log-title" id="expCodexTitle">📖 SỔ KÝ ỨC VIỄN CHINH</h3>
                 </div>
                 <div class="exp-log-head-right">
@@ -1454,7 +1454,7 @@
 
 <div id="easterToast" class="easter-toast" role="status" aria-live="polite"></div>
 
-<script src="assets/data/elmo_payload.js?v=5.4c"></script>
+<script src="assets/data/elmo_payload.js?v=5.4d"></script>
 
 <script>
 (function () {
@@ -1501,7 +1501,7 @@
         return null;
     }
 
-    // === V3.8: BỘ ĐIỀU KHIỂN CHIBI ĐỘNG ANIMATED .WEBP + KHÓA RAM SAFARI IOS ===
+    // === V3.8 / V5.4d: BỘ ĐIỀU KHIỂN CHIBI ĐỘNG ANIMATED .WEBP (IDLE / MOVE / ATTACK / OFFLINE) + KHÓA RAM SAFARI IOS ===
     const CHIBI_ANIM_KEY = "elmo_chibi_anim_v1";
     let chibiAnimPref = true;
     try {
@@ -1512,20 +1512,24 @@
     const _chibiAnimByDollId = Object.create(null);
     const _chibiAnimBySpeaker = Object.create(null);
     ((PAYLOAD.gacha && PAYLOAD.gacha.dollRoster) || []).forEach((d) => {
-        if (d && d.id && (d.chibi_anim_idle || d.chibi_anim_victory)) {
+        if (d && d.id) {
             _chibiAnimByDollId[d.id] = {
                 idle: d.chibi_anim_idle || "",
                 victory: d.chibi_anim_victory || "",
-                staticUrl: d.chibi_url || "",
+                move: d.chibi_anim_move || "",
+                attack: d.chibi_anim_attack || "",
+                staticUrl: d.chibi_gfl1_static || d.chibi_gfl2_static || d.chibi_url || d.portrait_url || "",
             };
         }
     });
     Object.keys(SPEAKERS).forEach((sk) => {
         const sp = SPEAKERS[sk];
-        if (sp && (sp.chibi_anim_idle || sp.chibi_anim_victory)) {
+        if (sp && (sp.chibi_anim_idle || sp.chibi_anim_victory || sp.chibi_anim_move || sp.chibi_anim_attack)) {
             _chibiAnimBySpeaker[sk.toLowerCase()] = {
                 idle: sp.chibi_anim_idle || "",
                 victory: sp.chibi_anim_victory || "",
+                move: sp.chibi_anim_move || "",
+                attack: sp.chibi_anim_attack || "",
                 staticUrl: sp.avatar_url || "",
             };
         }
@@ -1553,10 +1557,84 @@
             if (img.dataset.hadIdle === "1") img.classList.add("idle-anim");
         }
     }
+    function setChibiAnimState(imgEl, state, opts) {
+        if (!imgEl || !imgEl.dataset) return "idle";
+        const o = opts || {};
+        const rawSt = String(state || "idle").toLowerCase();
+        const st = (rawSt === "move" || rawSt === "attack" || rawSt === "offline") ? rawSt : "idle";
+        const dollId = String(o.dollId || imgEl.dataset.dollId || "").trim();
+        const rec = dollId ? _chibiAnimByDollId[dollId] : null;
+        const staticOnly = Boolean(o.staticOnly || imgEl.dataset.chibiStaticOnly === "1");
+
+        const staticSrc = String(o.staticSrc || imgEl.dataset.staticSrc || (rec && rec.staticUrl) || imgEl.getAttribute("src") || "").trim();
+        const idleSrc = staticOnly ? "" : String(o.idleSrc || imgEl.dataset.animIdle || imgEl.dataset.animSrc || (rec && rec.idle) || "").trim();
+        const moveSrc = staticOnly ? "" : String(o.moveSrc || imgEl.dataset.animMove || (rec && rec.move) || "").trim();
+        const attackSrc = staticOnly ? "" : String(o.attackSrc || imgEl.dataset.animAttack || (rec && rec.attack) || "").trim();
+
+        imgEl.dataset.animState = st;
+        imgEl.classList.remove("chibi-fx-move", "chibi-fx-attack", "chibi-state-offline", "is-webp-anim");
+
+        const animOn = isChibiAnimActiveNow();
+        const hiddenNow = Boolean(document.hidden);
+
+        if (st === "offline") {
+            if (staticSrc && imgEl.getAttribute("src") !== staticSrc) imgEl.setAttribute("src", staticSrc);
+            imgEl.classList.add("chibi-state-offline");
+            return st;
+        }
+
+        if (st === "move") {
+            if (animOn && moveSrc) {
+                if (imgEl.getAttribute("src") !== moveSrc) imgEl.setAttribute("src", moveSrc);
+                imgEl.classList.add("is-webp-anim");
+            } else {
+                const fbSrc = (animOn && idleSrc) ? idleSrc : staticSrc;
+                if (fbSrc && imgEl.getAttribute("src") !== fbSrc) imgEl.setAttribute("src", fbSrc);
+                if (animOn && idleSrc) imgEl.classList.add("is-webp-anim");
+                if (!hiddenNow) imgEl.classList.add("chibi-fx-move");
+            }
+            return st;
+        }
+
+        if (st === "attack") {
+            if (animOn && attackSrc) {
+                if (o.forceRestart && imgEl.getAttribute("src") === attackSrc) {
+                    const resetSrc = staticSrc || idleSrc;
+                    if (resetSrc && resetSrc !== attackSrc) {
+                        imgEl.setAttribute("src", resetSrc);
+                        void imgEl.offsetWidth;
+                    }
+                }
+                if (imgEl.getAttribute("src") !== attackSrc) imgEl.setAttribute("src", attackSrc);
+                imgEl.classList.add("is-webp-anim");
+            } else {
+                const fbSrc = (animOn && idleSrc) ? idleSrc : staticSrc;
+                if (fbSrc && imgEl.getAttribute("src") !== fbSrc) imgEl.setAttribute("src", fbSrc);
+                if (animOn && idleSrc) imgEl.classList.add("is-webp-anim");
+                if (!hiddenNow) {
+                    if (o.forceRestart) {
+                        imgEl.classList.remove("chibi-fx-attack");
+                        void imgEl.offsetWidth;
+                    }
+                    imgEl.classList.add("chibi-fx-attack");
+                }
+            }
+            return st;
+        }
+
+        // Mặc định: "idle"
+        const targetIdle = (animOn && idleSrc) ? idleSrc : staticSrc;
+        if (targetIdle && imgEl.getAttribute("src") !== targetIdle) imgEl.setAttribute("src", targetIdle);
+        if (animOn && idleSrc) imgEl.classList.add("is-webp-anim");
+        return st;
+    }
     function syncAllChibiAnims() {
         const active = isChibiAnimActiveNow();
         document.querySelectorAll('img[data-chibi-auto="1"][data-anim-src]').forEach((img) => {
             applyChibiImgState(img, active);
+        });
+        document.querySelectorAll("img[data-anim-state]").forEach((img) => {
+            setChibiAnimState(img, img.dataset.animState || "idle");
         });
         if (!active) {
             document.querySelectorAll('img[data-anim-src]:not([data-chibi-auto="1"])').forEach((img) => {
@@ -1611,8 +1689,12 @@
         },
         toggle: () => window.__elmoChibiAnim.setPref(!chibiAnimPref),
         syncAll: syncAllChibiAnims,
+        setChibiAnimState: setChibiAnimState,
         getIdleByDollId: (dollId) => (_chibiAnimByDollId[dollId] && _chibiAnimByDollId[dollId].idle) || "",
         getVictoryByDollId: (dollId) => (_chibiAnimByDollId[dollId] && _chibiAnimByDollId[dollId].victory) || "",
+        getMoveByDollId: (dollId) => (_chibiAnimByDollId[dollId] && _chibiAnimByDollId[dollId].move) || "",
+        getAttackByDollId: (dollId) => (_chibiAnimByDollId[dollId] && _chibiAnimByDollId[dollId].attack) || "",
+        getStaticByDollId: (dollId) => (_chibiAnimByDollId[dollId] && _chibiAnimByDollId[dollId].staticUrl) || "",
         getIdle: (speakerKey, dollId) => {
             if (dollId && _chibiAnimByDollId[dollId] && _chibiAnimByDollId[dollId].idle) return _chibiAnimByDollId[dollId].idle;
             const sk = String(speakerKey || "").trim().toLowerCase();
@@ -3390,8 +3472,8 @@
     applyFilterAndRender();
 })();
 </script>
-<script src="assets/data/elmo_gacha.js?v=5.4c"></script>
-<script src="assets/data/elmo_patrol.js?v=5.4c" defer></script>
+<script src="assets/data/elmo_gacha.js?v=5.4d"></script>
+<script src="assets/data/elmo_patrol.js?v=5.4d" defer></script>
 <script>
 /* Lazy-load elmo_expedition_data.js (độc lập elmo_story.js) và story_data_fallback.js / elmo_story.js qua <script> (an toàn file://) */
 (function () {
@@ -3410,7 +3492,7 @@
     window.__elmoEnsureExpeditionDataLoaded = function () {
         if (window.__ELMO_EXPEDITION_DATA) return Promise.resolve(window.__ELMO_EXPEDITION_DATA);
         if (!expDataLoadPromise) {
-            expDataLoadPromise = loadScriptSeq("assets/data/elmo_expedition_data.js?v=5.4c")
+            expDataLoadPromise = loadScriptSeq("assets/data/elmo_expedition_data.js?v=5.4d")
                 .then(() => window.__ELMO_EXPEDITION_DATA || null)
                 .catch((err) => {
                     expDataLoadPromise = null;
@@ -3424,10 +3506,10 @@
         if (!storyLoadPromise) {
             const isLocalFile = Boolean(window.location && window.location.protocol === "file:");
             const fallbackStep = isLocalFile
-                ? loadScriptSeq("assets/story/story_data_fallback.js?v=5.4c").catch(() => {})
+                ? loadScriptSeq("assets/story/story_data_fallback.js?v=5.4d").catch(() => {})
                 : Promise.resolve();
             storyLoadPromise = fallbackStep
-                .then(() => loadScriptSeq("assets/data/elmo_story.js?v=5.4c"))
+                .then(() => loadScriptSeq("assets/data/elmo_story.js?v=5.4d"))
                 .then(() => { window.__elmoStoryModuleReady = true; })
                 .catch((err) => {
                     storyLoadPromise = null;
@@ -3484,8 +3566,8 @@
     window.addEventListener("hashchange", activateStoryTabIfHashed);
 })();
 </script>
-<script src="assets/data/elmo_cutscenes.js?v=5.4c" defer></script>
-<script src="assets/data/elmo_achievements.js?v=5.4c" defer></script>
+<script src="assets/data/elmo_cutscenes.js?v=5.4d" defer></script>
+<script src="assets/data/elmo_achievements.js?v=5.4d" defer></script>
 <script>
 /* Đăng ký PWA Service Worker (sw.js) — chỉ kích hoạt ngoài file:// */
 if ("serviceWorker" in navigator && location.protocol !== "file:" && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {

@@ -1,10 +1,9 @@
 /* ============================================================================
- * ELMO ARMORY V5.3c — FULL 4-DOLL BATTLE CARDS · LIVE SUPPORT BAY (1-LINE TAGS) ·
- *                     RANDOM COMBAT OST + FIXED BOSS OST · PURSUER SQUAD (BFS) ·
- *                     5 HOTFIXES FROM V5.3b2 QA
+ * ELMO ARMORY V5.4d — CHIBI ANIMATION STATE MACHINE (IDLE / MOVE / ATTACK / OFFLINE) ·
+ *                     SQUAD-ONLY PRELOAD · HEAVY ARMOR SCALING · MOBILE UX FIXES
  * - Độc lập 100% với elmo_story.js (lazy-load elmo_expedition_data.js qua <script>)
  * - Kỷ luật đơn luồng: toàn bộ Combat tuần tự bằng async/await (0 rAF cho lượt/Nộ),
- *   có cờ khóa isResolvingAction + runToken chống bấm đúp & chống treo Cut-In/MVP.
+ *   có cờ khóa isResolvingAction + runToken + battleAnimTimers chống kẹt & chống tràn RAM Safari iOS.
  * ============================================================================ */
 (function () {
     "use strict";
@@ -44,6 +43,11 @@
     let expDataCache = null;
     let activeRun = null;
     let runToken = 0;
+
+    // === V5.4d: QUẢN LÝ TIMER HOẠT ẢNH CHIBI & SQUAD-ONLY PRELOAD (TỐI ĐA 4 DOLL) ===
+    const battleAnimTimers = new Set();
+    let preloadedSquadImages = [];
+    let marchDelayTimer = null;
 
     // Picker, Logistics & Codex Modal states
     let perkPickerColFilter = "ALL";
@@ -909,6 +913,220 @@
             return (data && data.dorothyAwakened && data.dorothyAwakened.chibi) || "assets/chibis/nikke_dorothy_chibi.webp";
         }
         return unit.chibiUrl || unit.staticSrc || unit.portraitUrl || "";
+    }
+
+    function getUnitAnimAssets(unit) {
+        const staticSrc = getUnitChibiSrc(unit);
+        if (!unit) return { staticSrc: "", idle: "", move: "", attack: "", staticOnly: true };
+        if (unit.isDorothyAwakened) {
+            return { staticSrc, idle: "", move: "", attack: "", staticOnly: true };
+        }
+        const api = window.__elmoChibiAnim;
+        const idle = String(unit.animIdle || (api && typeof api.getIdleByDollId === "function" ? api.getIdleByDollId(unit.dollId) : "") || "").trim();
+        const move = String(unit.animMove || (api && typeof api.getMoveByDollId === "function" ? api.getMoveByDollId(unit.dollId) : "") || "").trim();
+        const attack = String(unit.animAttack || (api && typeof api.getAttackByDollId === "function" ? api.getAttackByDollId(unit.dollId) : "") || "").trim();
+        return { staticSrc, idle, move, attack, staticOnly: false };
+    }
+
+    function releaseSquadPreloadCache() {
+        for (let i = 0; i < preloadedSquadImages.length; i++) {
+            try {
+                preloadedSquadImages[i].onload = null;
+                preloadedSquadImages[i].onerror = null;
+                preloadedSquadImages[i].src = "";
+            } catch (_) {}
+        }
+        preloadedSquadImages = [];
+    }
+
+    function preloadSquadAnimAssets(partyUnits) {
+        releaseSquadPreloadCache();
+        const api = window.__elmoChibiAnim;
+        if (api && typeof api.isPrefOn === "function" && !api.isPrefOn()) return;
+        const urls = new Set();
+        (partyUnits || []).slice(0, 4).forEach((u) => {
+            if (!u || u.isDorothyAwakened) return;
+            const a = getUnitAnimAssets(u);
+            if (a.idle) urls.add(a.idle);
+            if (a.move) urls.add(a.move);
+            if (a.attack) urls.add(a.attack);
+        });
+        urls.forEach((url) => {
+            try {
+                const im = new Image();
+                im.decoding = "async";
+                im.src = url;
+                preloadedSquadImages.push(im);
+            } catch (_) {}
+        });
+    }
+
+    function isMapSelectedReachable() {
+        if (!activeRun || activeRun.screen !== "MAP") return false;
+        if (activeRun.isMarching) return true;
+        const curNode = getNodeByOrder(activeRun.currentOrder);
+        const selOrder = Number(activeRun.selectedOrder || 0);
+        if (!curNode || !selOrder || selOrder === curNode.order) return false;
+        return Array.isArray(curNode.neighbors) && curNode.neighbors.includes(selOrder);
+    }
+
+    function getDesiredPartyAnimState(partyIdx) {
+        if (!activeRun || !Array.isArray(activeRun.party)) return "idle";
+        const u = activeRun.party[partyIdx];
+        if (!u) return "idle";
+        if (u.offline || u.hp <= 0) return "offline";
+        if (activeRun.screen === "BATTLE" && activeRun.battle) {
+            return activeRun.battle.attackingPartyIdx === partyIdx ? "attack" : "idle";
+        }
+        if (activeRun.screen === "MAP") {
+            return isMapSelectedReachable() ? "move" : "idle";
+        }
+        return "idle";
+    }
+
+    function applyChibiStateToImg(imgEl, unit, state, opts = {}) {
+        if (!imgEl || !unit) return "idle";
+        const a = getUnitAnimAssets(unit);
+        imgEl.dataset.dollId = unit.dollId || "";
+        imgEl.dataset.staticSrc = a.staticSrc;
+        imgEl.dataset.animIdle = a.idle;
+        imgEl.dataset.animMove = a.move;
+        imgEl.dataset.animAttack = a.attack;
+        imgEl.dataset.chibiStaticOnly = a.staticOnly ? "1" : "0";
+        const api = window.__elmoChibiAnim;
+        if (api && typeof api.setChibiAnimState === "function") {
+            return api.setChibiAnimState(imgEl, state, {
+                dollId: unit.dollId,
+                staticSrc: a.staticSrc,
+                idleSrc: a.idle,
+                moveSrc: a.move,
+                attackSrc: a.attack,
+                staticOnly: a.staticOnly,
+                forceRestart: Boolean(opts && opts.forceRestart),
+            });
+        }
+        imgEl.dataset.animState = state;
+        if (a.staticSrc && imgEl.getAttribute("src") !== a.staticSrc) imgEl.setAttribute("src", a.staticSrc);
+        return state;
+    }
+
+    function syncPartyChibiAnimStates(opts = {}) {
+        if (!activeRun || !Array.isArray(activeRun.party)) return;
+        const ov = document.getElementById("expeditionOverlay");
+        if (!ov) return;
+        const inBattle = activeRun.screen === "BATTLE" && Boolean(activeRun.battle);
+        const b = activeRun.battle;
+        const mapMoving = activeRun.screen === "MAP" && isMapSelectedReachable() && !opts.forceIdle;
+
+        for (let i = 0; i < 4; i++) {
+            const u = activeRun.party[i];
+            if (!u) continue;
+            const isDown = Boolean(u.offline || u.hp <= 0);
+            const st = isDown ? "offline" : (opts.forceIdle ? "idle" : getDesiredPartyAnimState(i));
+            const forceRestart = opts.forceRestartIdx === i;
+
+            ov.querySelectorAll(`img[data-exp-party-chibi="${i}"]`).forEach((img) => {
+                applyChibiStateToImg(img, u, st, { forceRestart });
+            });
+            ov.querySelectorAll(`.exp-pcard[data-party-idx="${i}"]`).forEach((card) => {
+                card.dataset.animState = st;
+                card.classList.toggle("is-acting", Boolean(inBattle && b && b.actingPartyIdx === i));
+                card.classList.toggle("is-ulti-casting", Boolean(inBattle && b && b.ultiCastingIdx === i));
+                card.classList.toggle("is-moving", st === "move");
+                card.classList.toggle("is-down", isDown);
+            });
+            ov.querySelectorAll(`.exp-map-msquad-chip[data-party-idx="${i}"]`).forEach((chip) => {
+                chip.dataset.animState = st;
+                chip.classList.toggle("is-moving", st === "move");
+                chip.classList.toggle("is-down", isDown);
+            });
+        }
+
+        const mStrip = document.getElementById("expMapMobileSquadStrip");
+        if (mStrip) {
+            mStrip.classList.toggle("is-moving", Boolean(mapMoving));
+            const lbl = document.getElementById("expMapMsquadLbl");
+            if (lbl) {
+                lbl.textContent = activeRun.isMarching
+                    ? "🏃 ĐANG HÀNH QUÂN..."
+                    : (mapMoving ? "🏃 SẴN SÀNG XUẤT KÍCH" : "ĐỘI HÌNH TRỰC CHIẾN");
+            }
+        }
+    }
+
+    function updatePartyCardsInPlace() {
+        if (!activeRun || !Array.isArray(activeRun.party)) return;
+        const grid = document.getElementById("expPartyGrid");
+        if (!grid) return;
+        for (let i = 0; i < activeRun.party.length; i++) {
+            const u = activeRun.party[i];
+            if (!u) continue;
+            const card = grid.querySelector(`.exp-pcard[data-party-idx="${i}"]`);
+            if (!card) continue;
+            const isDown = Boolean(u.offline || u.hp <= 0);
+            const hpPct = Math.max(0, Math.min(100, Math.round((u.hp / Math.max(1, u.maxHp)) * 100)));
+            const shPct = Math.max(0, Math.min(100, Math.round((u.shield / Math.max(1, u.maxHp)) * 100)));
+            const ultCost = getUltCost(u);
+            const curRage = Math.max(0, Math.min(100, Math.round(u.rage || 0)));
+            const rageFillPct = Math.max(0, Math.min(100, Math.round((curRage / ultCost) * 100)));
+
+            const hpFill = card.querySelector("[data-pcard-hp-fill]");
+            if (hpFill) hpFill.style.width = `${hpPct}%`;
+            const shFill = card.querySelector("[data-pcard-sh-fill]");
+            if (shFill) {
+                shFill.style.width = `${Math.min(100, shPct)}%`;
+                shFill.style.display = shPct > 0 ? "" : "none";
+            }
+            const hpVal = card.querySelector("[data-pcard-hp-val]");
+            if (hpVal) hpVal.textContent = isDown ? "OFF" : `${hpPct}%`;
+            const rageFill = card.querySelector("[data-pcard-rage-fill]");
+            if (rageFill) rageFill.style.width = `${rageFillPct}%`;
+            const rageVal = card.querySelector("[data-pcard-rage-val]");
+            if (rageVal) rageVal.textContent = `${curRage}/${ultCost}`;
+            const hpNum = card.querySelector("[data-pcard-hp-num]");
+            if (hpNum) hpNum.textContent = `${u.hp}/${u.maxHp}`;
+            const shNum = card.querySelector("[data-pcard-sh-num]");
+            if (shNum) shNum.textContent = String(u.shield);
+        }
+    }
+
+    function clearBattleAnimTimers(opts = {}) {
+        const entries = Array.from(battleAnimTimers);
+        battleAnimTimers.clear();
+        entries.forEach((ent) => {
+            try { clearTimeout(ent.id); } catch (_) {}
+            if (typeof ent.resolve === "function") {
+                try { ent.resolve(false); } catch (_) {}
+            }
+        });
+        if (marchDelayTimer) {
+            clearTimeout(marchDelayTimer);
+            marchDelayTimer = null;
+        }
+        if (activeRun) {
+            activeRun.isMarching = false;
+            activeRun.marchingTargetOrder = 0;
+            if (activeRun.battle) {
+                activeRun.battle.actingPartyIdx = -1;
+                activeRun.battle.attackingPartyIdx = -1;
+                activeRun.battle.ultiCastingIdx = -1;
+            }
+            if (opts.resetDom !== false) {
+                syncPartyChibiAnimStates({ forceIdle: true });
+            }
+        }
+    }
+
+    function waitAnimTimer(rawMs, tok) {
+        const dur = Math.max(40, Math.round(Number(rawMs) || 40));
+        return new Promise((resolve) => {
+            const entry = { id: null, resolve };
+            entry.id = setTimeout(() => {
+                battleAnimTimers.delete(entry);
+                resolve(Boolean(activeRun && activeRun.token === tok));
+            }, dur);
+            battleAnimTimers.add(entry);
+        });
     }
 
     function getUnitFullSrc(unit) {
@@ -2808,7 +3026,9 @@
             screen: "MAP",
             prevScreen: "MAP",
             currentOrder: startOrder,
-            selectedOrder: 2,
+            selectedOrder: startOrder,
+            isMarching: false,
+            marchingTargetOrder: 0,
             fusionCore: startFusionCore,
             maxFusionCore: startFusionCore,
             radstorm: false,
@@ -2896,6 +3116,7 @@
         }
         document.body.classList.add("exp-overlay-open");
         if (typeof br.setPatrolRunning === "function") br.setPatrolRunning(true);
+        preloadSquadAnimAssets(activeRun.party);
         syncCutInToggleUi();
         setExpeditionBgm("explore");
         playUi("modal_open");
@@ -2926,6 +3147,8 @@
 
     function closeExpeditionOverlay() {
         runToken += 1;
+        clearBattleAnimTimers({ resetDom: false });
+        releaseSquadPreloadCache();
         forceCloseCutIn();
         finishMvpOverlay(false);
         closePerkZoomModal();
@@ -5338,15 +5561,21 @@
             const variant = getVariantForNode(node, i);
             const varHp = variant ? Number(variant.hp_mult || 1) : 1;
             const varAtk = variant ? Number(variant.atk_mult || 1) : 1;
-            // V5.3c Fix #1: Địch Tinh Anh (isElite === true) BẮT BUỘC nhân chỉ số riêng rõ rệt: ×1.35 Max HP · ×1.20 Giáp · ×1.15 ATK so với bản thường cùng trận!
+            // V5.3c Fix #1 + V5.4d Fix #4:
+            // - Địch Tinh Anh (isElite === true): ×1.35 Max HP · ×1.20 Giáp · ×1.15 ATK
+            // - Địch Giáp Nặng (power_armor / raider_pa / sentry / behemoth / assaultron / tankbot): ×1.18 HP · ×1.32 ARM (tách biệt hẳn Raider Giáp Power Armor với Raider Đất Hoang!)
+            const isHeavyArmor = /power_armor|raider_pa|sentry|behemoth|assaultron|tankbot/i.test(String(eid || ""))
+                || /power\s*armor|sentry|behemoth|assaultron/i.test(String((eDef && eDef.label) || ""));
+            const heavyHpMult = isHeavyArmor ? 1.18 : 1.0;
+            const heavyArmMult = isHeavyArmor ? 1.32 : 1.0;
             const eliteHpMult = isElite ? 1.35 : 1.0;
             const eliteArmMult = isElite ? 1.20 : 1.0;
             const eliteAtkMult = isElite ? 1.15 : 1.0;
             const bossHpMult = isNamedBoss ? 1.5 : 1.0;
             const bossAtkMult = isNamedBoss ? 1.28 : 1.0;
             const baseHp = (squadAtk * 1.12 + 600) * baseScale * varHp * bossHpMult / (Math.max(1.5, count) * 0.62);
-            const maxHp = Math.round(baseHp * eliteHpMult);
-            const maxArmor = Math.round(baseHp * (0.26 + node.tier * 0.05) * eliteArmMult);
+            const maxHp = Math.round(baseHp * eliteHpMult * heavyHpMult);
+            const maxArmor = Math.round(baseHp * (0.26 + node.tier * 0.05) * eliteArmMult * heavyArmMult);
             const atk = Math.round((130 + node.tier * 66) * varAtk * bossAtkMult * eliteAtkMult * radAtkMult);
             const prefix = isElite
                 ? "Tinh Anh "
@@ -5359,6 +5588,7 @@
                 cssFilter: variant && variant.css_filter ? variant.css_filter : "",
                 isBoss: isNamedBoss,
                 isElite,
+                isHeavyArmor,
                 hp: maxHp,
                 maxHp,
                 armor: maxArmor,
@@ -5373,6 +5603,7 @@
 
     function startBattleForNode(node, battleOpts = {}) {
         if (!activeRun || !node) return;
+        clearBattleAnimTimers({ resetDom: false });
         const data = getExpData();
         let enemies = spawnEnemiesForNode(node, data, battleOpts);
         if (battleOpts.enemyCountCap && enemies.length > Number(battleOpts.enemyCountCap)) {
@@ -5660,6 +5891,8 @@
             autoMode: false,
             speed: 1,
             actingPartyIdx: -1,
+            attackingPartyIdx: -1,
+            ultiCastingIdx: -1,
             hitPartyIdx: -1,
             actingEnemyIdx: -1,
         };
@@ -5885,6 +6118,7 @@
 
     function openRewardScreen(sourceLabel, forcedMinRank = 1) {
         if (!activeRun) return;
+        clearBattleAnimTimers({ resetDom: false });
         activeRun.battle = null;
         activeRun.encounter = null;
         activeRun.isResolvingAction = false;
@@ -5900,6 +6134,7 @@
 
     function handleBattleVictory() {
         if (!activeRun) return;
+        clearBattleAnimTimers({ resetDom: false });
         const node = getNodeByOrder(activeRun.currentOrder);
         const b = activeRun.battle || {};
         const wasAuto = Boolean(b.autoMode);
@@ -6078,6 +6313,7 @@
 
     function handleBattleDefeat() {
         if (!activeRun) return;
+        clearBattleAnimTimers({ resetDom: false });
         const lostCaps = Number(activeRun.runCaps || 0);
         activeRun.runCaps = 0;
         activeRun.multiWave = null;
@@ -6101,10 +6337,16 @@
         if (!unit || unit.hp <= 0 || (unit.rage || 0) < reqRage) return;
 
         const tok = activeRun.token;
+        const ultiAnimOn = isUltiAnimOn();
         activeRun.isResolvingAction = true;
         b.actingPartyIdx = partyIdx;
+        b.attackingPartyIdx = ultiAnimOn ? -1 : partyIdx;
+        b.ultiCastingIdx = ultiAnimOn ? -1 : partyIdx;
         b.bagOpen = false;
         renderOverlayAll();
+        if (!ultiAnimOn) {
+            syncPartyChibiAnimStates({ forceRestartIdx: partyIdx });
+        }
 
         try {
             const data = getExpData();
@@ -6136,12 +6378,21 @@
             }
             if (!activeRun || activeRun.token !== tok || !activeRun.battle) return;
 
+            // V5.4d: Khi Cut-In đóng (Ulti: BẬT) hoặc đang đánh nhanh (Ulti: TẮT) -> bật trạng thái "attack" + hào quang cam trên thẻ #i
+            b.actingPartyIdx = partyIdx;
+            b.attackingPartyIdx = partyIdx;
+            b.ultiCastingIdx = partyIdx;
+            if (ultiAnimOn) {
+                syncPartyChibiAnimStates({ forceRestartIdx: partyIdx });
+            }
+
             const targetIdx = ensureValidTargetIdx();
             const target = targetIdx >= 0 ? b.enemies[targetIdx] : null;
             const elemMult = hasRunPerk("nuclear_physicist") ? 1.2 : 1.0;
             const demoMult = hasRunPerk("demolition_expert") ? 1.25 : 1.0;
 
             unit.rage = Math.max(0, (unit.rage || 0) - reqRage);
+            updatePartyCardsInPlace();
             shakeBattleScreen();
 
             // === THỨC TỈNH ✨ DOROTHY GIAI ĐOẠN 1 (100% NỘ -> BIẾN HÌNH + GIẢM NỬA NỘ CÒN 50%) ===
@@ -6273,20 +6524,29 @@
                 addRunLog(`⚡ ${unit.name} tung ${unit.ultName}! Gây sát thương xuyên giáp chí mạng!`);
             }
 
-            await sleep(420);
-            if (!activeRun || activeRun.token !== tok || !activeRun.battle) return;
+            const ultHoldMs = (b.speed === 2) ? 320 : 520;
+            const okUltWait = await waitAnimTimer(ultHoldMs, tok);
+            if (!okUltWait || !activeRun || activeRun.token !== tok || !activeRun.battle) return;
+
+            b.actingPartyIdx = -1;
+            b.attackingPartyIdx = -1;
+            b.ultiCastingIdx = -1;
+            syncPartyChibiAnimStates();
 
             if (checkBattleOutcome() === "WIN") {
                 handleBattleVictory();
                 return;
             }
             ensureValidTargetIdx();
-            b.actingPartyIdx = -1;
             b.phase = "PLAYER_TURN";
         } finally {
             if (activeRun && activeRun.token === tok) {
                 activeRun.isResolvingAction = false;
-                if (activeRun.battle) activeRun.battle.actingPartyIdx = -1;
+                if (activeRun.battle) {
+                    activeRun.battle.actingPartyIdx = -1;
+                    activeRun.battle.attackingPartyIdx = -1;
+                    activeRun.battle.ultiCastingIdx = -1;
+                }
                 if (activeRun.screen === "BATTLE") renderOverlayAll();
             }
         }
@@ -6513,7 +6773,7 @@
             let firstAtkVoiceFallback = "";
             let strangerTriggeredThisTurn = false;
 
-            // 1. 4 T-DOLL LẦN LƯỢT BẮN THƯỜNG VÀO MỤC TIÊU V.A.T.S.
+            // 1. 4 T-DOLL LẦN LƯỢT BẮN THƯỜNG VÀO MỤC TIÊU V.A.T.S. (V5.4d: ATTACK STATE MACHINE ĐÚNG NHỊP #1 -> #2 -> #3 -> #4)
             for (let i = 0; i < activeRun.party.length; i++) {
                 if (!activeRun || activeRun.token !== tok || !activeRun.battle) return;
                 const u = activeRun.party[i];
@@ -6522,8 +6782,10 @@
                 if (tIdx < 0) break;
                 const target = b.enemies[tIdx];
 
+                const shotStartMs = Date.now();
                 b.actingPartyIdx = i;
-                renderPartyGrid2x3();
+                b.attackingPartyIdx = i;
+                syncPartyChibiAnimStates({ forceRestartIdx: i });
                 playGunSfx(u.wclass);
                 showTracer(tIdx);
 
@@ -6616,7 +6878,7 @@
                         playCombatVoice(uVoice.atk, { duckBgm: false });
                     }
                     renderViewport();
-                    renderPartyGrid2x3();
+                    updatePartyCardsInPlace();
                     flashEnemyHit(tIdx);
                     addRunLog(`🔫 ${getUnitDisplayName(u)} bắn ${target.name} ${isHead ? "[ĐẦU/LÕI]" : "[THÂN]"}: -${res.dmg} HP${isCrit ? " (CRIT!)" : ""}!`);
 
@@ -6673,17 +6935,29 @@
                     u.hp = Math.min(u.maxHp, u.hp + Math.round(u.maxHp * (bb.regenPct / 100)));
                 }
 
-                renderPartyGrid2x3();
-                await sleep(310);
+                updatePartyCardsInPlace();
+                const targetShotMs = (b.speed === 2) ? 380 : 720;
+                const remShotMs = Math.max(120, targetShotMs - (Date.now() - shotStartMs));
+                const okShotWait = await waitAnimTimer(remShotMs, tok);
+                if (!okShotWait || !activeRun || activeRun.token !== tok || !activeRun.battle) return;
+
+                b.actingPartyIdx = -1;
+                b.attackingPartyIdx = -1;
+                syncPartyChibiAnimStates();
+
                 if (checkBattleOutcome() === "WIN") {
                     handleBattleVictory();
                     return;
                 }
+                const okGapWait = await waitAnimTimer(b.speed === 2 ? 40 : 70, tok);
+                if (!okGapWait || !activeRun || activeRun.token !== tok || !activeRun.battle) return;
             }
             if (!turnAtkVoicePlayed && firstAtkVoiceFallback) {
                 playCombatVoice(firstAtkVoiceFallback, { duckBgm: false });
             }
             b.actingPartyIdx = -1;
+            b.attackingPartyIdx = -1;
+            renderPartyGrid2x3();
 
             // 2. Ô #5 ĐỒNG HÀNH CHI VIỆN RA ĐÒN & KÍCH HOẠT HIỆU ỨNG THEO CẤP LV.1–LV.3 (+25% MỖI CẤP)
             if (activeRun.companion && activeRun.companion.hp > 0) {
@@ -6982,9 +7256,12 @@
                 activeRun.isResolvingAction = false;
                 if (activeRun.battle) {
                     activeRun.battle.actingPartyIdx = -1;
+                    activeRun.battle.attackingPartyIdx = -1;
+                    activeRun.battle.ultiCastingIdx = -1;
                     activeRun.battle.hitPartyIdx = -1;
                 }
                 if (activeRun.screen === "BATTLE") renderOverlayAll();
+                else syncPartyChibiAnimStates({ forceIdle: true });
             }
         }
 
@@ -7160,8 +7437,10 @@
             const rageFillPct = Math.max(0, Math.min(100, Math.round((curRage / ultCost) * 100)));
             const isReady = inBattle && !u.offline && u.hp > 0 && curRage >= ultCost;
             const isActing = inBattle && b.actingPartyIdx === i;
+            const isUltiCasting = inBattle && b.ultiCastingIdx === i;
             const isHit = inBattle && b.hitPartyIdx === i;
             const isDown = Boolean(u.offline || u.hp <= 0);
+            const initAnimState = getDesiredPartyAnimState(i);
             const roleCls = u.isFrontLine ? "front" : "back";
             const gl = getActiveGlitchesForUnit(u);
             const buffMini = [];
@@ -7171,12 +7450,12 @@
                 if (tb.med_x > 0) buffMini.push(`<span class="exp-bmini medx" title="Med-X -30% DMG">🛡️</span>`);
             }
 
-            // V5.3c/V5.4c: Giữ NGUYÊN 4 thẻ T-Doll đầy đủ trên Desktop; trên Mobile BATTLE thu gọn thành 4 cột ngang chạm thẳng vào ô đầy Nộ để tung Ulti!
+            // V5.3c/V5.4c/V5.4d: Giữ NGUYÊN 4 thẻ T-Doll đầy đủ trên Desktop + gắn data-anim-state; trên Mobile BATTLE thu gọn thành 4 cột ngang chạm thẳng vào ô đầy Nộ để tung Ulti!
             cards.push(`
-                <div class="exp-pcard ${u.isFrontLine ? "is-front" : "is-back"} ${u.isDorothyAwakened ? "is-dorothy-awake" : ""} ${isReady ? "ulti-ready" : ""} ${isActing ? "is-acting" : ""} ${isHit ? "is-hit" : ""} ${isDown ? "is-down" : ""}" ${isReady && canCastNow ? `data-mobile-ulti-card="${i}"` : ""}>
+                <div class="exp-pcard ${u.isFrontLine ? "is-front" : "is-back"} ${u.isDorothyAwakened ? "is-dorothy-awake" : ""} ${isReady ? "ulti-ready" : ""} ${isActing ? "is-acting" : ""} ${isUltiCasting ? "is-ulti-casting" : ""} ${initAnimState === "move" ? "is-moving" : ""} ${isHit ? "is-hit" : ""} ${isDown ? "is-down" : ""}" data-party-idx="${i}" data-anim-state="${initAnimState}" ${isReady && canCastNow ? `data-mobile-ulti-card="${i}"` : ""}>
                     <div class="exp-pcard-top">
                         <div class="exp-pcard-ava is-chibi">
-                            <img src="${esc(chibiIcon)}" alt="${esc(dispName)}" decoding="async">
+                            <img src="${esc(chibiIcon)}" alt="${esc(dispName)}" decoding="async" data-exp-party-chibi="${i}" data-doll-id="${esc(u.dollId)}" data-static-src="${esc(chibiIcon)}" data-anim-state="${initAnimState}">
                             <span class="exp-pcard-slotno">#${i + 1}</span>
                             ${isDown ? `<span class="exp-offline-tag">OFFLINE</span>` : (u.isDorothyAwakened ? `<span class="exp-half-rage-tag">½ NỘ</span>` : "")}
                         </div>
@@ -7188,22 +7467,22 @@
                             <div class="exp-bar-row">
                                 <span class="exp-bar-lbl">HP</span>
                                 <div class="exp-bar-track">
-                                    <div class="exp-bar-fill hp" style="width:${hpPct}%;"></div>
-                                    ${shPct > 0 ? `<div class="exp-bar-fill sh" style="width:${Math.min(100, shPct)}%;"></div>` : ""}
+                                    <div class="exp-bar-fill hp" data-pcard-hp-fill="1" style="width:${hpPct}%;"></div>
+                                    <div class="exp-bar-fill sh" data-pcard-sh-fill="1" style="width:${Math.min(100, shPct)}%;${shPct > 0 ? "" : "display:none;"}"></div>
                                 </div>
-                                <span class="exp-bar-val">${isDown ? "OFF" : `${hpPct}%`}</span>
+                                <span class="exp-bar-val" data-pcard-hp-val="1">${isDown ? "OFF" : `${hpPct}%`}</span>
                             </div>
                             <div class="exp-bar-row">
                                 <span class="exp-bar-lbl">NỘ</span>
                                 <div class="exp-bar-track">
-                                    <div class="exp-bar-fill rage ${u.isDorothyAwakened ? "dorothy" : ""}" style="width:${rageFillPct}%;"></div>
+                                    <div class="exp-bar-fill rage ${u.isDorothyAwakened ? "dorothy" : ""}" data-pcard-rage-fill="1" style="width:${rageFillPct}%;"></div>
                                 </div>
-                                <span class="exp-bar-val">${curRage}/${ultCost}</span>
+                                <span class="exp-bar-val" data-pcard-rage-val="1">${curRage}/${ultCost}</span>
                             </div>
                             <div class="exp-pcard-stats-mini">
                                 ${isDown
                                     ? `<span style="color:#fca5a5;font-weight:800;">⚠️ NEURAL OFFLINE</span>`
-                                    : `<span>HP <strong>${u.hp}/${u.maxHp}</strong></span><span>SHD <strong>${u.shield}</strong>${buffMini.length ? `<span class="exp-bmini-inline">${buffMini.join("")}</span>` : ""}</span>`}
+                                    : `<span>HP <strong data-pcard-hp-num="1">${u.hp}/${u.maxHp}</strong></span><span>SHD <strong data-pcard-sh-num="1">${u.shield}</strong>${buffMini.length ? `<span class="exp-bmini-inline">${buffMini.join("")}</span>` : ""}</span>`}
                             </div>
                             ${gl ? `<div class="exp-glitch-mini" title="${esc(gl.desc)}">${esc(gl.name)}</div>` : ""}
                             <button type="button" class="exp-pcard-perk-mini" data-perk-zoom="${esc(u.perkSlug || "gun_nut")}" title="Bấm phóng to Perk Vault Girl: ${esc(u.perkKey || "Gun Nut")}">
@@ -7287,6 +7566,7 @@
             `;
             grid.className = "exp-party-grid in-battle";
             grid.innerHTML = `<div class="exp-battle-dolls-grid">${cards.join("")}</div>${supportBayHtml}`;
+            syncPartyChibiAnimStates();
             return;
         }
 
@@ -7371,6 +7651,7 @@
         }
 
         grid.innerHTML = cards.join("");
+        syncPartyChibiAnimStates();
     }
 
     // --- STATE: MAP ---
@@ -7388,9 +7669,23 @@
             const nv = nodeByOrder[v];
             if (!nu || !nv) return "";
             const key = `${Math.min(u, v)}-${Math.max(u, v)}`;
+            const isMarchEdge = Boolean(
+                activeRun.isMarching && activeRun.marchingTargetOrder > 0 && (
+                    (u === activeRun.currentOrder && v === activeRun.marchingTargetOrder) ||
+                    (v === activeRun.currentOrder && u === activeRun.marchingTargetOrder)
+                )
+            );
+            const isSelectedReachEdge = Boolean(
+                selNode && selNode.order !== activeRun.currentOrder && reachSet.has(selNode.order) && (
+                    (u === activeRun.currentOrder && v === selNode.order) ||
+                    (v === activeRun.currentOrder && u === selNode.order)
+                )
+            );
             const isReachEdge = (u === activeRun.currentOrder && reachSet.has(v)) || (v === activeRun.currentOrder && reachSet.has(u));
             const isVis = Boolean(activeRun.visitedEdges[key]);
-            const cls = isReachEdge ? "exp-edge-reach" : (isVis ? "exp-edge-visited" : "exp-edge-base");
+            const cls = isMarchEdge
+                ? "exp-edge-marching"
+                : (isSelectedReachEdge ? "exp-edge-selected" : (isReachEdge ? "exp-edge-reach" : (isVis ? "exp-edge-visited" : "exp-edge-base")));
             return `<line class="${cls}" x1="${(nu.x * 10).toFixed(1)}" y1="${(nu.y * 8).toFixed(1)}" x2="${(nv.x * 10).toFixed(1)}" y2="${(nv.y * 8).toFixed(1)}" />`;
         }).join("");
 
@@ -7431,9 +7726,10 @@
                     </div>
                 `
                 : "";
+            const isMarchDest = Boolean(activeRun.isMarching && Number(activeRun.marchingTargetOrder) === Number(n.order));
             return `
                 <button type="button"
-                        class="exp-map-pin tier-${n.tier} ${isCur ? "is-current" : ""} ${isReach ? "is-reachable" : ""} ${isClr ? "is-cleared" : ""} ${isSel ? "is-selected" : ""} ${isCampTarget ? "is-campaign-target" : ""} ${hasPursuerHere ? "has-pursuer" : ""} ${hasOutpostHere ? "has-outpost" : ""}"
+                        class="exp-map-pin tier-${n.tier} ${isCur ? "is-current" : ""} ${isReach ? "is-reachable" : ""} ${isClr ? "is-cleared" : ""} ${isSel ? "is-selected" : ""} ${isMarchDest ? "is-march-dest" : ""} ${isCampTarget ? "is-campaign-target" : ""} ${hasPursuerHere ? "has-pursuer" : ""} ${hasOutpostHere ? "has-outpost" : ""}"
                         style="left:${n.x}%;top:${n.y}%;"
                         data-map-order="${n.order}"
                         title="#${n.order} ${esc(n.name)} (${esc(n.tierName)} · ×${Number(n.rewardMult).toFixed(1)})${isCampTarget ? " — 🎯 MỤC TIÊU CHIẾN DỊCH" : ""}${hasOutpostHere ? ` — 🏴 ${esc(outpost.name)} (Bao vây ${outpostProg.cleared}/${outpostProg.total})` : ""}${hasPursuerHere ? ` — ☠️ ${esc(pursuer.name)} (Cách ${pursuerDist} bước)` : ""}${allyHere ? ` — 🛡️ Đồng Minh: ${esc(allyHere.label)}` : ""}">
@@ -7542,6 +7838,27 @@
             btnDisabled = false;
             hintTxt = "Đột kích trực diện, phá bằng Perk, hoặc rút ra bao vây 100% mốc kề";
         }
+        if (activeRun.isMarching) {
+            btnLabel = "🏃 ĐANG HÀNH QUÂN...";
+            btnDisabled = true;
+            btnExtraCls = "is-marching";
+            hintTxt = "Đội hình Elmo đang xuất kích tới địa danh đích!";
+        }
+
+        const isMovePreview = isMapSelectedReachable();
+        const mobileMiniDollsHtml = (activeRun.party || []).slice(0, 4).map((u, idx) => {
+            if (!u) return "";
+            const isDown = Boolean(u.offline || u.hp <= 0);
+            const mState = isDown ? "offline" : (isMovePreview ? "move" : "idle");
+            const chibiStatic = getUnitChibiSrc(u);
+            const dispName = getUnitDisplayName(u);
+            return `
+                <div class="exp-map-msquad-chip ${mState === "move" ? "is-moving" : ""} ${isDown ? "is-down" : ""}" data-party-idx="${idx}" data-anim-state="${mState}">
+                    <img src="${esc(chibiStatic)}" alt="${esc(dispName)}" decoding="async" data-exp-party-chibi="${idx}" data-doll-id="${esc(u.dollId)}" data-static-src="${esc(chibiStatic)}" data-anim-state="${mState}">
+                    <span class="exp-map-msquad-name">${esc(dispName)}</span>
+                </div>
+            `;
+        }).join("");
 
         vp.innerHTML = `
             <div class="exp-map-screen">
@@ -7584,6 +7901,13 @@
                         </div>
                         <div class="exp-insp-desc">${selHasOutpost ? `🏴 ${esc(outpost.name)} đang đóng chốt! Đột kích, phá bằng Perk, hoặc dọn sạch 100% mốc kề (${outpostProg.cleared}/${outpostProg.total}) để xóa sổ vĩnh viễn! ` : ""}${selHasPursuer ? `⚠️ ${esc(pursuer.name)} đang phục kích tại chốt này (cách đội ${pursuerDist} bước BFS)! ` : ""}${esc(selNode.brief)}</div>
                     </div>
+                    <div class="exp-map-mobile-squad-strip ${isMovePreview ? "is-moving" : ""}" id="expMapMobileSquadStrip">
+                        <div class="exp-map-msquad-head">
+                            <span class="exp-map-msquad-lbl" id="expMapMsquadLbl">${activeRun.isMarching ? "🏃 ĐANG HÀNH QUÂN..." : (isMovePreview ? "🏃 SẴN SÀNG XUẤT KÍCH" : "ĐỘI HÌNH TRỰC CHIẾN")}</span>
+                            <span class="exp-map-msquad-hint">${activeRun.isMarching ? "Đang tiến quân" : (isMovePreview ? "Bấm để xuất kích" : "Chạm mốc kề xanh")}</span>
+                        </div>
+                        <div class="exp-map-msquad-row">${mobileMiniDollsHtml}</div>
+                    </div>
                     <div class="exp-insp-actions">
                         <button type="button" class="exp-march-btn ${btnExtraCls}" id="expMarchBtn" data-march-order="${selNode.order}" ${btnDisabled ? "disabled" : ""}>${btnLabel}</button>
                         <span class="exp-insp-hint">${esc(hintTxt)}</span>
@@ -7591,6 +7915,7 @@
                 </div>
             </div>
         `;
+        syncPartyChibiAnimStates();
     }
 
     // --- STATE: EXPLORE (HỆ RÚT 3 THẺ ĐỘNG — 0 CHỮ KỸ THUẬT!) ---
@@ -8591,45 +8916,22 @@
         renderPartyGrid2x3();
         syncBottomControls();
         renderBottomLog();
+        syncPartyChibiAnimStates();
     }
 
     // =========================================================================
     // 8. DI CHUYỂN MỐC (FUSION CORE ➔ RADSTORM ×2) & EXTRACT (5 CAPS = 1 SCRAP)
     // =========================================================================
-    function marchToOrder(targetOrder) {
-        if (!activeRun || activeRun.isResolvingAction) return;
-        const target = getNodeByOrder(targetOrder);
-        const cur = getNodeByOrder(activeRun.currentOrder);
-        if (!target || !cur) return;
-
-        if (target.order === cur.order) {
-            if (activeRun.pursuerOutpost && activeRun.pursuerOutpost.active && !activeRun.pursuerOutpost.destroyed
-                && Number(activeRun.pursuerOutpost.nodeId) === Number(target.order)) {
-                openEncounterById("E_OUTPOST_ASSAULT", "center");
-                return;
-            }
-            if (target.isShop) {
-                openShopScreen(target.order);
-                return;
-            }
-            if (!target.isBase && !activeRun.clearedInRun[target.order]) {
-                activeRun.screen = "EXPLORE";
-                activeRun.cameraPose = "";
-                renderOverlayAll();
-            }
-            return;
-        }
-        if (!Array.isArray(cur.neighbors) || !cur.neighbors.includes(target.order)) {
-            notify("Chỉ có thể hành quân tới các địa danh kề phát sáng xanh lá!");
-            return;
-        }
-
+    function completeMarchToOrder(target, cur) {
+        if (!activeRun || !target || !cur) return;
         const alreadyCleared = Boolean(activeRun.clearedInRun[target.order] || target.isBase);
         const isFreeMove = alreadyCleared || Boolean(target.isShop);
         const edgeKey = `${Math.min(cur.order, target.order)}-${Math.max(cur.order, target.order)}`;
         activeRun.visitedEdges[edgeKey] = true;
         activeRun.currentOrder = target.order;
         activeRun.selectedOrder = target.order;
+        activeRun.isMarching = false;
+        activeRun.marchingTargetOrder = 0;
         activeRun.routeHistory.push(target.order);
         activeRun.stepsTaken = Number(activeRun.stepsTaken || 0) + 1;
         activeRun.cameraPose = "";
@@ -8720,6 +9022,63 @@
             addRunLog(`🧭 Tới #${String(target.order).padStart(2, "0")} ${target.shortName} (×${Number(target.rewardMult).toFixed(1)}). ${msgAction}`);
         }
         renderOverlayAll();
+    }
+
+    function marchToOrder(targetOrder, opts = {}) {
+        if (!activeRun || activeRun.isResolvingAction) return;
+        const target = getNodeByOrder(targetOrder);
+        const cur = getNodeByOrder(activeRun.currentOrder);
+        if (!target || !cur) return;
+
+        if (target.order === cur.order) {
+            if (activeRun.pursuerOutpost && activeRun.pursuerOutpost.active && !activeRun.pursuerOutpost.destroyed
+                && Number(activeRun.pursuerOutpost.nodeId) === Number(target.order)) {
+                openEncounterById("E_OUTPOST_ASSAULT", "center");
+                return;
+            }
+            if (target.isShop) {
+                openShopScreen(target.order);
+                return;
+            }
+            if (!target.isBase && !activeRun.clearedInRun[target.order]) {
+                activeRun.screen = "EXPLORE";
+                activeRun.cameraPose = "";
+                renderOverlayAll();
+            }
+            return;
+        }
+        if (!Array.isArray(cur.neighbors) || !cur.neighbors.includes(target.order)) {
+            notify("Chỉ có thể hành quân tới các địa danh kề phát sáng xanh lá!");
+            return;
+        }
+
+        if (opts && opts.immediate) {
+            completeMarchToOrder(target, cur);
+            return;
+        }
+
+        // V5.4d: Giữ trạng thái Chibi "move" thêm ~480ms kèm tuyến đường sáng nối sang mốc đích rồi mới chuyển EXPLORE và trả cả đội về "idle"!
+        const tok = activeRun.token;
+        activeRun.isResolvingAction = true;
+        activeRun.isMarching = true;
+        activeRun.marchingTargetOrder = target.order;
+        activeRun.selectedOrder = target.order;
+        playUi("grid_place");
+        renderViewport();
+        syncPartyChibiAnimStates();
+
+        if (marchDelayTimer) {
+            clearTimeout(marchDelayTimer);
+            marchDelayTimer = null;
+        }
+        marchDelayTimer = setTimeout(() => {
+            marchDelayTimer = null;
+            if (!activeRun || activeRun.token !== tok) return;
+            activeRun.isResolvingAction = false;
+            activeRun.isMarching = false;
+            activeRun.marchingTargetOrder = 0;
+            completeMarchToOrder(target, cur);
+        }, 480);
     }
 
     function chooseExploreDirection(dir) {
@@ -9257,6 +9616,7 @@
             }
 
             if (e.target.closest("#expRewardSkipBtn") && activeRun.screen === "REWARD") {
+                clearBattleAnimTimers({ resetDom: false });
                 adjustRunCaps(35);
                 activeRun.party.forEach((u) => {
                     if (u && !u.offline && u.hp > 0) u.hp = Math.min(u.maxHp, u.hp + Math.round(u.maxHp * 0.10));
@@ -9264,6 +9624,7 @@
                 playUi("click");
                 addRunLog("💰 Bỏ qua chọn Perk: nhận +35 Run Caps & hồi +10% HP toàn đội!");
                 activeRun.screen = "MAP";
+                activeRun.selectedOrder = activeRun.currentOrder;
                 setExpeditionBgm("explore");
                 renderOverlayAll();
                 return;
@@ -9277,6 +9638,7 @@
                     notify(acq.isFull ? `🔒 Đầy khe Perk (${getPerkSlotUsage().used}/${getPerkSlotUsage().max})! Chọn ▲ Nâng Rank, đổi thẻ hoặc bấm Bỏ qua.` : acq.reason);
                     return;
                 }
+                clearBattleAnimTimers({ resetDom: false });
                 const minR = Number(activeRun.rewardForcedMinRank || 1);
                 const res = grantOrUpgradePerk(slug, minR);
                 const data = getExpData();
@@ -9284,6 +9646,7 @@
                 playUi("grid_optimal");
                 addRunLog(`${res.isUpgrade ? `▲ Nâng bậc Perk` : `★ Nhận Perk`}: ${pk ? pk.name : slug} (Rank ${res.newRank} · Khe ${getPerkSlotUsage().used}/${getPerkSlotUsage().max})!`);
                 activeRun.screen = "MAP";
+                activeRun.selectedOrder = activeRun.currentOrder;
                 setExpeditionBgm("explore");
                 renderOverlayAll();
                 return;
@@ -9325,7 +9688,9 @@
             if (e.target.closest("#expMapBtn") || e.target.closest("[data-exp-go-map]")) {
                 if (activeRun.isResolvingAction || activeRun.screen === "BATTLE" || activeRun.screen === "REWARD") return;
                 if (activeRun.screen === "EXTRACT" && activeRun.extractConfirmed) { closeExpeditionOverlay(); return; }
+                clearBattleAnimTimers({ resetDom: false });
                 activeRun.screen = "MAP";
+                activeRun.selectedOrder = activeRun.currentOrder;
                 activeRun.cameraPose = "";
                 activeRun.encounter = null;
                 setExpeditionBgm("explore");
@@ -9358,9 +9723,25 @@
 
             const pin = e.target.closest("[data-map-order]");
             if (pin) {
+                if (activeRun.isMarching || activeRun.isResolvingAction) return;
                 activeRun.selectedOrder = Number(pin.dataset.mapOrder);
                 playUi("click");
                 renderViewport();
+                syncPartyChibiAnimStates();
+                return;
+            }
+            // V5.4d: Bấm ra vùng trống trên nền Bản Đồ (không trúng mốc/nút) -> bỏ chọn mốc kề & trả cả đội về "idle" ngay lập tức!
+            if (activeRun.screen === "MAP" && !activeRun.isMarching && !activeRun.isResolvingAction
+                && e.target.closest(".exp-map-canvas-wrap")
+                && !e.target.closest("[data-map-order]")
+                && !e.target.closest(".exp-map-legend-wrap")) {
+                if (activeRun.selectedOrder !== activeRun.currentOrder) {
+                    activeRun.selectedOrder = activeRun.currentOrder;
+                    renderViewport();
+                    syncPartyChibiAnimStates();
+                } else {
+                    syncPartyChibiAnimStates();
+                }
                 return;
             }
             const marchBtn = e.target.closest("[data-march-order]");
@@ -9374,7 +9755,9 @@
                 const dir = dirBtn.dataset.expDir;
                 if (dir === "back") {
                     if (activeRun.screen !== "MAP") {
+                        clearBattleAnimTimers({ resetDom: false });
                         activeRun.screen = "MAP";
+                        activeRun.selectedOrder = activeRun.currentOrder;
                         activeRun.cameraPose = "";
                         activeRun.encounter = null;
                         playUi("tab");
@@ -9420,12 +9803,16 @@
                 if (k === "d" || k === "arrowright") { e.preventDefault(); chooseExploreDirection("right"); return; }
             }
             if (k === "s" && activeRun.screen !== "MAP" && activeRun.screen !== "REWARD" && activeRun.screen !== "DEFEAT" && !(activeRun.screen === "EXTRACT" && activeRun.extractConfirmed)) {
+                clearBattleAnimTimers({ resetDom: false });
                 activeRun.screen = "MAP";
+                activeRun.selectedOrder = activeRun.currentOrder;
                 activeRun.cameraPose = "";
                 activeRun.encounter = null;
                 renderOverlayAll();
             } else if (k === "m" && activeRun.screen !== "REWARD" && activeRun.screen !== "DEFEAT" && !(activeRun.screen === "EXTRACT" && activeRun.extractConfirmed)) {
+                clearBattleAnimTimers({ resetDom: false });
                 activeRun.screen = "MAP";
+                activeRun.selectedOrder = activeRun.currentOrder;
                 activeRun.cameraPose = "";
                 activeRun.encounter = null;
                 renderOverlayAll();
@@ -9444,6 +9831,13 @@
         document.addEventListener("elmo:tab-change", () => {
             if (window.__elmoExpeditionAudio) window.__elmoExpeditionAudio.syncVisibility();
         });
+        document.addEventListener("elmo:chibi-anim-change", (ev) => {
+            if (!activeRun) return;
+            const prefOn = Boolean(ev && ev.detail && ev.detail.pref);
+            if (prefOn) preloadSquadAnimAssets(activeRun.party);
+            else releaseSquadPreloadCache();
+            syncPartyChibiAnimStates();
+        });
         document.addEventListener("visibilitychange", () => {
             if (document.hidden) {
                 if (expBgmActive && !expBgmAudio.paused) {
@@ -9452,6 +9846,7 @@
             } else if (expBgmActive && expBgmEnabled && isExpeditionZoneVisible()) {
                 syncExpeditionAudioPlayback(false);
             }
+            if (activeRun) syncPartyChibiAnimStates();
         });
         window.__elmoOpenPerkZoom = openPerkZoomModal;
         window.__elmoClosePerkZoom = closePerkZoomModal;
@@ -9480,6 +9875,8 @@
                 renderPrepShell();
             },
             closeOverlay() { closeExpeditionOverlay(); },
+            clearBattleAnimTimers() { clearBattleAnimTimers(); },
+            getPreloadCount() { return preloadedSquadImages.length; },
             skipCutIn() { forceCloseCutIn(); },
             skipMvp() { finishMvpOverlay(true); },
             closePickers() { return closePickerModals(); },
@@ -9492,6 +9889,8 @@
                     screen: activeRun.screen,
                     prevScreen: activeRun.prevScreen,
                     currentOrder: activeRun.currentOrder,
+                    selectedOrder: activeRun.selectedOrder,
+                    isMarching: Boolean(activeRun.isMarching),
                     fusionCore: activeRun.fusionCore,
                     radstorm: Boolean(activeRun.radstorm),
                     runCaps: activeRun.runCaps,
@@ -9520,29 +9919,38 @@
                     multiWave: activeRun.multiWave ? { encId: activeRun.multiWave.encId, curWaveIdx: activeRun.multiWave.curWaveIdx, waves: activeRun.multiWave.waves, awaitingDecision: activeRun.multiWave.awaitingDecision } : null,
                     battlePhase: activeRun.battle ? activeRun.battle.phase : "",
                     battleTurn: activeRun.battle ? activeRun.battle.turn : 0,
+                    actingPartyIdx: activeRun.battle ? activeRun.battle.actingPartyIdx : -1,
+                    attackingPartyIdx: activeRun.battle ? activeRun.battle.attackingPartyIdx : -1,
                     battleOstTrack: activeRun.battle ? activeRun.battle.ostTrack : null,
                     pursuerTerrain: activeRun.battle ? activeRun.battle.pursuerTerrain : "",
                     pursuerBanner: activeRun.battle ? activeRun.battle.pursuerBanner : null,
                     battleEnemies: activeRun.battle ? activeRun.battle.enemies.map((e) => ({
-                        id: e.id, name: e.name, isBoss: Boolean(e.isBoss), isElite: Boolean(e.isElite),
+                        id: e.id, name: e.name, isBoss: Boolean(e.isBoss), isElite: Boolean(e.isElite), isHeavyArmor: Boolean(e.isHeavyArmor),
                         hp: e.hp, maxHp: e.maxHp, armor: e.armor, maxArmor: e.maxArmor, atk: e.atk,
                     })) : [],
                     activeSummons: activeRun.battle ? activeRun.battle.activeSummons.map((s) => s.unitName) : [],
                     isResolvingAction: Boolean(activeRun.isResolvingAction),
                     mvpOpen: mvpActive,
                     mvpSpeaker: mvpSpeakerInfo,
-                    partyStates: (activeRun.party || []).map((u) => ({
-                        dollId: u.dollId,
-                        name: getUnitDisplayName(u),
-                        hp: u.hp,
-                        maxHp: u.maxHp,
-                        offline: Boolean(u.offline),
-                        glitch: u.glitch ? u.glitch.id : "",
-                        rage: u.rage,
-                        ultCost: getUltCost(u),
-                        isDorothyAwakened: Boolean(u.isDorothyAwakened),
-                        chibiSrc: getUnitChibiSrc(u),
-                    })),
+                    partyStates: (activeRun.party || []).map((u, pIdx) => {
+                        const a = getUnitAnimAssets(u);
+                        return {
+                            dollId: u.dollId,
+                            name: getUnitDisplayName(u),
+                            hp: u.hp,
+                            maxHp: u.maxHp,
+                            offline: Boolean(u.offline),
+                            glitch: u.glitch ? u.glitch.id : "",
+                            rage: u.rage,
+                            ultCost: getUltCost(u),
+                            isDorothyAwakened: Boolean(u.isDorothyAwakened),
+                            chibiSrc: getUnitChibiSrc(u),
+                            animState: getDesiredPartyAnimState(pIdx),
+                            animIdle: a.idle,
+                            animMove: a.move,
+                            animAttack: a.attack,
+                        };
+                    }),
                     logs: activeRun.logs.slice(),
                 } : null;
             },
@@ -9638,9 +10046,9 @@
                 renderOverlayAll();
                 return true;
             },
-            moveToNodeForTest(nodeOrder) {
+            moveToNodeForTest(nodeOrder, opts = {}) {
                 if (!activeRun) return false;
-                marchToOrder(Number(nodeOrder));
+                marchToOrder(Number(nodeOrder), Object.assign({ immediate: true }, opts || {}));
                 return true;
             },
             applyEffectBundleForTest(bundle) {

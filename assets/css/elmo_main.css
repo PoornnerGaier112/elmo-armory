@@ -1222,7 +1222,7 @@ body:not(.elmo-tgm-on) .tgm-cheat-only { display: none !important; }
 .squad-stat-chip.power { border-color: rgba(251, 191, 36, 0.62); background: rgba(46, 26, 8, 0.72); }
 .squad-stat-chip.power strong { color: #fde047; }
 .squad-head-tools { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
-.squad-bg-select { height: 27px; padding: 0 18px 0 7px; border-radius: 2px; background: #0b1322; border: 1px solid rgba(56, 189, 248, 0.48); color: #e2e8f0; font-family: var(--font-ui); font-size: 11px; font-weight: 700; cursor: pointer; outline: none; min-width: 158px; max-width: 185px; }
+.squad-bg-select { height: 27px; padding: 0 24px 0 8px; border-radius: 2px; background: #0b1322; border: 1px solid rgba(56, 189, 248, 0.48); color: #e2e8f0; font-family: var(--font-ui); font-size: 11px; font-weight: 700; cursor: pointer; outline: none; min-width: 176px; max-width: 230px; }
 .squad-bg-select:hover, .squad-bg-select:focus { border-color: #fbbf24; }
 .squad-head-tools .g-btn { padding: 3px 7px; font-size: 11px; border-radius: 2px; white-space: nowrap; }
 .squad-head-tools .squad-anim-toggle-btn { padding: 3px 7px; border-radius: 2px; font-size: 10.5px; }
@@ -2448,7 +2448,7 @@ button.ln-status-fleet-card:hover { border-color: #34d399; background: rgba(10, 
 @media (max-width: 980px) {
     .dex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .squad-head { flex-wrap: wrap; }
-    .squad-bg-select { min-width: 150px; }
+    .squad-bg-select { min-width: 196px; max-width: none; }
     .squad-cockpit-main { grid-template-columns: 1fr; }
     .squad-3d-viewport { height: 340px; min-height: 340px; }
     .squad-3d-board { width: min(320px, 84vw); transform: rotateX(24deg) rotateZ(0deg); }
