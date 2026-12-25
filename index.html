@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Oswald:wght@600;700&family=Roboto+Condensed:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Oxanium:wght@600;700&family=Phudu:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Russo+One&family=VT323&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Oxanium:wght@600;700&family=Phudu:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Russo+One&family=VT323&display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/elmo_main.css?v=5.4d">
-<link rel="stylesheet" href="assets/css/elmo_blobber.css?v=5.4d">
+<link rel="stylesheet" href="assets/css/elmo_main.css?v=5.4e">
+<link rel="stylesheet" href="assets/css/elmo_blobber.css?v=5.4e">
 </head>
 <body>
 <div class="wiki-backdrop" aria-hidden="true">
@@ -622,7 +622,7 @@
                     </button>
                 </div>
                 <div class="hub-topbar-meta">
-                    <span class="hub-kicker-pill">ELMO HUB // V5.4d</span>
+                    <span class="hub-kicker-pill">ELMO HUB // V5.4e</span>
                 </div>
             </div>
 
@@ -687,7 +687,7 @@
         <div class="oath-hall-embedded" id="oathHallEmbedded">
             <div class="oath-embedded-head">
                 <div>
-                    <div style="font-family:var(--font-mono); font-size:11px; color:#f9a8d4; font-weight:700;">ELMO COVENANT SANCTUARY // COMMANDER CREDENTIAL V5.4d</div>
+                    <div style="font-family:var(--font-mono); font-size:11px; color:#f9a8d4; font-weight:700;">ELMO COVENANT SANCTUARY // COMMANDER CREDENTIAL V5.4e</div>
                     <h2 style="margin:3px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:20px; color:#fff; display:flex; align-items:center; gap:8px;">
                         <img class="ui-icon-img" src="assets/icons/arcade/tab_oath_hall.webp" alt="" decoding="async">
                         <span>SẢNH THỆ ƯỚC &amp; THẺ CĂN CƯỚC CHỈ HUY MBV ELMO</span>
@@ -779,7 +779,7 @@
         </div>
     </div>
 
-    <!-- V5.4d: MODAL CHỌN 97 PERK VAULT GIRL (75 CƠ BẢN · 4 ALT · 18 CHALLENGE) (#perkPickerModal, z-index 255) -->
+    <!-- V5.4e: MODAL CHỌN 97 PERK VAULT GIRL (75 CƠ BẢN · 4 ALT · 18 CHALLENGE) (#perkPickerModal, z-index 255) -->
     <div id="perkPickerModal" class="exp-picker-backdrop" role="dialog" aria-modal="true" aria-labelledby="perkPickerTitle">
         <div class="exp-picker-dialog">
             <div class="exp-picker-head">
@@ -822,7 +822,7 @@
         <div class="exp-logistics-dialog">
             <div class="exp-log-head">
                 <div class="exp-log-head-left">
-                    <span class="exp-log-kicker">LOGISTICS &amp; ROBOTICS BAY // MBV ELMO V5.4d</span>
+                    <span class="exp-log-kicker">LOGISTICS &amp; ROBOTICS BAY // MBV ELMO V5.4e</span>
                     <h3 class="exp-log-title" id="expLogisticsTitle">⚙️ XƯỞNG HẬU CẦN ELMO</h3>
                 </div>
                 <div class="exp-log-head-right">
@@ -846,7 +846,7 @@
         <div class="exp-logistics-dialog codex-dialog">
             <div class="exp-log-head">
                 <div class="exp-log-head-left">
-                    <span class="exp-log-kicker">PIP-BOY MEMORY ARCHIVE // COMMONWEALTH CODEX V5.4d</span>
+                    <span class="exp-log-kicker">PIP-BOY MEMORY ARCHIVE // COMMONWEALTH CODEX V5.4e</span>
                     <h3 class="exp-log-title" id="expCodexTitle">📖 SỔ KÝ ỨC VIỄN CHINH</h3>
                 </div>
                 <div class="exp-log-head-right">
@@ -1454,7 +1454,7 @@
 
 <div id="easterToast" class="easter-toast" role="status" aria-live="polite"></div>
 
-<script src="assets/data/elmo_payload.js?v=5.4d"></script>
+<script src="assets/data/elmo_payload.js?v=5.4e"></script>
 
 <script>
 (function () {
@@ -3472,8 +3472,8 @@
     applyFilterAndRender();
 })();
 </script>
-<script src="assets/data/elmo_gacha.js?v=5.4d"></script>
-<script src="assets/data/elmo_patrol.js?v=5.4d" defer></script>
+<script src="assets/data/elmo_gacha.js?v=5.4e"></script>
+<script src="assets/data/elmo_patrol.js?v=5.4e" defer></script>
 <script>
 /* Lazy-load elmo_expedition_data.js (độc lập elmo_story.js) và story_data_fallback.js / elmo_story.js qua <script> (an toàn file://) */
 (function () {
@@ -3492,7 +3492,7 @@
     window.__elmoEnsureExpeditionDataLoaded = function () {
         if (window.__ELMO_EXPEDITION_DATA) return Promise.resolve(window.__ELMO_EXPEDITION_DATA);
         if (!expDataLoadPromise) {
-            expDataLoadPromise = loadScriptSeq("assets/data/elmo_expedition_data.js?v=5.4d")
+            expDataLoadPromise = loadScriptSeq("assets/data/elmo_expedition_data.js?v=5.4e")
                 .then(() => window.__ELMO_EXPEDITION_DATA || null)
                 .catch((err) => {
                     expDataLoadPromise = null;
@@ -3506,10 +3506,10 @@
         if (!storyLoadPromise) {
             const isLocalFile = Boolean(window.location && window.location.protocol === "file:");
             const fallbackStep = isLocalFile
-                ? loadScriptSeq("assets/story/story_data_fallback.js?v=5.4d").catch(() => {})
+                ? loadScriptSeq("assets/story/story_data_fallback.js?v=5.4e").catch(() => {})
                 : Promise.resolve();
             storyLoadPromise = fallbackStep
-                .then(() => loadScriptSeq("assets/data/elmo_story.js?v=5.4d"))
+                .then(() => loadScriptSeq("assets/data/elmo_story.js?v=5.4e"))
                 .then(() => { window.__elmoStoryModuleReady = true; })
                 .catch((err) => {
                     storyLoadPromise = null;
@@ -3566,8 +3566,8 @@
     window.addEventListener("hashchange", activateStoryTabIfHashed);
 })();
 </script>
-<script src="assets/data/elmo_cutscenes.js?v=5.4d" defer></script>
-<script src="assets/data/elmo_achievements.js?v=5.4d" defer></script>
+<script src="assets/data/elmo_cutscenes.js?v=5.4e" defer></script>
+<script src="assets/data/elmo_achievements.js?v=5.4e" defer></script>
 <script>
 /* Đăng ký PWA Service Worker (sw.js) — chỉ kích hoạt ngoài file:// */
 if ("serviceWorker" in navigator && location.protocol !== "file:" && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {

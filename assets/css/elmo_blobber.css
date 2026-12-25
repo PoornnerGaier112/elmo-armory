@@ -5851,6 +5851,7 @@ body:has(#companionPickerModal.open) .ecs-doro-runner {
 }
 .exp-sup-live-grid::-webkit-scrollbar { display: none; }
 .exp-sup-live-card {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 7px;
@@ -5859,10 +5860,59 @@ body:has(#companionPickerModal.open) .ecs-doro-runner {
     border: 1px solid rgba(52, 211, 153, 0.38);
     background: rgba(8, 17, 24, 0.94);
     min-width: 0;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
 }
 .exp-sup-live-card.is-summon { border-color: rgba(192, 132, 252, 0.55); background: rgba(34, 15, 52, 0.42); }
 .exp-sup-live-card.is-guest { border-color: rgba(255, 107, 43, 0.55); background: rgba(58, 22, 12, 0.40); }
+.exp-sup-live-card.is-acting {
+    border-color: #ff6b2b !important;
+    background: linear-gradient(135deg, rgba(154, 52, 18, 0.68), rgba(14, 18, 28, 0.96)) !important;
+    box-shadow: 0 0 0 1.5px rgba(251, 191, 36, 0.92), 0 0 18px rgba(255, 107, 43, 0.72) !important;
+    transform: translateY(-1px);
+    z-index: 4;
+}
 .exp-sup-live-card.is-down { opacity: 0.45; filter: grayscale(0.8); }
+.exp-phase-badge.support {
+    border-color: rgba(251, 191, 36, 0.78);
+    background: rgba(120, 53, 15, 0.65);
+    color: #fef08a;
+}
+@keyframes expFloatPopUp {
+    0% { opacity: 0; transform: translate(-50%, 6px) scale(0.88); }
+    18% { opacity: 1; transform: translate(-50%, -4px) scale(1.04); }
+    78% { opacity: 1; transform: translate(-50%, -14px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -22px) scale(0.95); }
+}
+.exp-sup-float-pop,
+.exp-party-float-pop {
+    position: absolute;
+    left: 50%;
+    top: 4px;
+    z-index: 16;
+    pointer-events: none;
+    white-space: nowrap;
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-family: var(--exp-font-head);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    background: rgba(9, 14, 22, 0.94);
+    border: 1px solid #fbbf24;
+    color: #fef08a;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+    animation: expFloatPopUp 0.78s ease-out forwards;
+}
+.exp-sup-float-pop.is-heal,
+.exp-party-float-pop.is-heal {
+    border-color: #34d399;
+    color: #6ee7b7;
+}
+.exp-sup-float-pop.is-shield,
+.exp-party-float-pop.is-shield {
+    border-color: #38bdf8;
+    color: #bae6fd;
+}
 .exp-sup-live-ava {
     position: relative;
     width: 44px;
@@ -6359,61 +6409,108 @@ body:has(#companionPickerModal.open) .ecs-doro-runner {
  *         + HỆ 4 TẦNG COMPANION & ALT PERK PICKER BADGES
  * ============================================================================ */
 
-/* Thanh Xưởng Hậu Cần & Chip Tech Scrap ngay cột phải Sảnh Viễn Chinh (#patrolShell) */
+/* V5.4e: Thanh Tech Scrap + 2 nút Xưởng Hậu Cần / Sổ Ký Ức cân đối 50/50 trong #patrolShell */
 .exp-logistics-bar {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 6px 8px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 7px 8px;
     border-radius: 2px;
     background: linear-gradient(135deg, rgba(16, 26, 36, 0.96), rgba(8, 13, 20, 0.98));
     border: 1px solid rgba(251, 191, 36, 0.36);
     border-left: 3px solid #ff6b2b;
+    width: 100%;
+    box-sizing: border-box;
+}
+.exp-logistics-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
 }
 .exp-scrap-pill {
     display: inline-flex;
     align-items: center;
     gap: 5px;
     font-family: var(--exp-font-head);
-    font-size: 12.5px;
+    font-size: 11.5px;
     font-weight: 700;
     color: #fde68a;
     letter-spacing: 0.03em;
     white-space: nowrap;
 }
+.exp-scrap-pill .exp-scrap-lbl {
+    color: #cbd5e1;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+}
 .exp-scrap-pill strong {
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 800;
     color: #fbbf24;
 }
-.exp-logistics-open-btn {
+.exp-scrap-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff6b2b;
+    box-shadow: 0 0 8px #ff6b2b;
+    flex-shrink: 0;
+}
+.exp-logistics-hint {
+    font-family: var(--exp-font-vi);
+    font-size: 10.5px;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.exp-lobby-tool-btns {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+    width: 100%;
+}
+.exp-logistics-open-btn,
+.exp-codex-open-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
-    padding: 6px 11px;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 6px 8px;
     border-radius: 2px;
-    border: 1px solid #ff6b2b;
-    background: linear-gradient(90deg, #c2410c, #ff6b2b);
-    color: #fff;
     font-family: var(--exp-font-head);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 800;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
     cursor: pointer;
     white-space: nowrap;
+    box-sizing: border-box;
+    transition: transform 0.12s ease, filter 0.12s ease, border-color 0.12s ease;
+}
+.exp-logistics-open-btn {
+    border: 1px solid #ff6b2b;
+    background: linear-gradient(90deg, #c2410c, #ff6b2b);
+    color: #fff;
     box-shadow: 0 3px 12px rgba(255, 107, 43, 0.28);
-    transition: transform 0.12s ease, filter 0.12s ease;
 }
 .exp-logistics-open-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
-.exp-logistics-open-btn small {
-    padding: 0 5px;
+.exp-logistics-open-btn small,
+.exp-codex-open-btn small {
+    padding: 1px 5px;
     border-radius: 2px;
     background: rgba(8, 12, 18, 0.65);
     color: #fde68a;
-    font-size: 10.5px;
+    font-size: 10px;
+    font-weight: 800;
+    flex-shrink: 0;
 }
 
 /* Badge cấp độ Companion & Alt Perk trên Sảnh và Picker Modals */
@@ -7022,29 +7119,15 @@ body:has(#companionPickerModal.open) .ecs-doro-runner {
     .exp-log-comp-grid { grid-template-columns: 1fr; }
     .exp-log-supply-card { flex-wrap: wrap; }
     .exp-log-supply-card .exp-log-btn { width: 100%; }
-    .exp-logistics-bar { flex-wrap: wrap; }
-    .exp-logistics-open-btn { flex: 1; }
 }
 
 /* ============================================================================
-   V5.4b — SỔ KÝ ỨC X/68 · Ổ TRUY SÁT CỐ ĐỊNH · KỆ SOPPO DINERGATE · CHALLENGE FNV
+   V5.4b / V5.4e — SỔ KÝ ỨC X/68 · Ổ TRUY SÁT CỐ ĐỊNH · KỆ SOPPO DINERGATE · CHALLENGE FNV
    ============================================================================ */
 .exp-codex-open-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 13px;
-    border-radius: 2px;
-    border: 1px solid rgba(56, 189, 248, 0.58);
+    border: 1px solid rgba(56, 189, 248, 0.62);
     background: linear-gradient(90deg, rgba(12, 42, 64, 0.94), rgba(14, 24, 38, 0.96));
     color: #e0f2fe;
-    font-family: var(--exp-font-head);
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: filter 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
 }
 .exp-codex-open-btn:hover {
     filter: brightness(1.15);
@@ -7551,18 +7634,17 @@ body.elmo-tab-hidden .exp-picker-backdrop * {
         padding: 8px;
     }
     #gSubSquad .exp-lobby-tool-btns {
-        display: flex;
-        flex-wrap: nowrap;
-        gap: 6px;
-        flex: 1 1 auto;
-        min-width: 0;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px;
+        width: 100%;
     }
     #gSubSquad .exp-logistics-open-btn,
     #gSubSquad .exp-codex-open-btn {
         min-height: 38px;
-        padding: 6px 8px;
+        padding: 6px 6px;
         font-size: 11.5px;
-        flex: 1 1 0;
+        width: 100%;
         min-width: 0;
         justify-content: center;
     }
