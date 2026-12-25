@@ -21,11 +21,27 @@
     const ULTI_ANIM_STORAGE_KEY = "elmo_exp_ulti_anim_v53b";
     const MAP_LEGEND_STORAGE_KEY = "elmo_exp_map_legend_v53b2";
     const SETTLEMENT_OR_SHOP_NODES = new Set([2, 7, 8, 11, 12, 14, 21, 24, 27]);
+    const TECH_SCAV_NODES = new Set([5, 15, 18, 23]);
+    const MILITARY_SCAV_NODES = new Set([1, 6, 19, 22, 29]);
+    const INDOOR_REST_NODES = new Set([1, 6, 15, 16, 18, 25, 29]);
     const ACTION_ART_DEFAULTS = {
-        scavenge: "assets/patrol/actions/act_scavenge.webp",
-        rest_camp: "assets/patrol/actions/act_rest_camp.webp",
-        rest_safe: "assets/patrol/actions/act_rest_safe.webp",
-        rumor_contract: "assets/patrol/actions/act_rumor_contract.webp",
+        scav_workbench: "assets/patrol/actions/act_scav_workbench.webp",
+        scav_tech: "assets/patrol/actions/act_scav_tech.webp",
+        scav_military: "assets/patrol/actions/act_scav_military.webp",
+        rest_campfire: "assets/patrol/actions/act_rest_campfire.webp",
+        rest_indoor: "assets/patrol/actions/act_rest_indoor.webp",
+        rest_settlement: "assets/patrol/actions/act_rest_settlement.webp",
+        rumor_map: "assets/patrol/actions/act_rumor_map.webp",
+        rumor_board: "assets/patrol/actions/act_rumor_board.webp",
+    };
+    const SPECIAL_ICON_DEFAULTS = {
+        S: "assets/patrol/special/s.webp",
+        P: "assets/patrol/special/p.webp",
+        E: "assets/patrol/special/e.webp",
+        C: "assets/patrol/special/c.webp",
+        I: "assets/patrol/special/i.webp",
+        A: "assets/patrol/special/a.webp",
+        L: "assets/patrol/special/l.webp",
     };
     const DYNAMIC_EVENT2_RATE = 0.45;
     const SPECIAL_COLS = [
@@ -67,6 +83,7 @@
 
     // Picker, Logistics & Codex Modal states
     let perkPickerColFilter = "ALL";
+    let perkPickerBrowseOnly = false;
     let compPickerCatFilter = "ALL";
     let logisticsActiveTab = "companions";
     let codexFilter = "ALL";
@@ -235,10 +252,47 @@
         }
     }
 
-    function getActionArt(key) {
+    function getSpecialIcon(colKey) {
+        const k = String(colKey || "S").toUpperCase();
+        const data = getExpData();
+        const fromData = data && isPlainObject(data.specialIcons) ? data.specialIcons[k] : "";
+        return String(fromData || SPECIAL_ICON_DEFAULTS[k] || SPECIAL_ICON_DEFAULTS.S);
+    }
+
+    function getRawActionArt(key) {
         const data = getExpData();
         const fromData = data && isPlainObject(data.actionArts) ? data.actionArts[key] : "";
-        return String(fromData || ACTION_ART_DEFAULTS[key] || ACTION_ART_DEFAULTS.scavenge);
+        return String(fromData || ACTION_ART_DEFAULTS[key] || ACTION_ART_DEFAULTS.scav_workbench);
+    }
+
+    function pickContextActionArt(kind, nodeId, runSeed) {
+        const ord = isPlainObject(nodeId)
+            ? Number(nodeId.order || 0)
+            : Number(nodeId || (activeRun && activeRun.currentOrder) || 1);
+        const seed = Math.abs(Math.floor(Number(runSeed !== undefined ? runSeed : (activeRun && activeRun.runSeed) || 1))) || 0;
+        const k = String(kind || "scavenge").toLowerCase();
+        if (k === "scavenge" || k === "scav") {
+            if (TECH_SCAV_NODES.has(ord)) return getRawActionArt("scav_tech");
+            if (MILITARY_SCAV_NODES.has(ord)) return getRawActionArt("scav_military");
+            return getRawActionArt("scav_workbench");
+        }
+        if (k === "rest" || k === "rest_camp" || k === "rest_safe") {
+            if (SETTLEMENT_OR_SHOP_NODES.has(ord)) return getRawActionArt("rest_settlement");
+            if (INDOOR_REST_NODES.has(ord)) return getRawActionArt("rest_indoor");
+            return getRawActionArt("rest_campfire");
+        }
+        if (k === "rumor" || k === "rumor_contract") {
+            const pool = ["rumor_map", "rumor_board"];
+            return getRawActionArt(pool[Math.abs(ord + seed) % pool.length]);
+        }
+        return getRawActionArt(k);
+    }
+
+    function getActionArt(key, nodeId, runSeed) {
+        if (key === "scavenge" || key === "rest_camp" || key === "rest_safe" || key === "rumor_contract" || key === "rest" || key === "rumor") {
+            return pickContextActionArt(key, nodeId, runSeed);
+        }
+        return getRawActionArt(key);
     }
 
     function isInhabitedNode(orderOrNode) {
@@ -458,6 +512,45 @@
         }
         if (!Array.isArray(r.logs)) r.logs = [];
         if (!isPlainObject(r.decoyClearedNodes)) r.decoyClearedNodes = {};
+        if (!Number.isFinite(Number(r.runSeed)) || Number(r.runSeed) <= 0) r.runSeed = 1;
+        if (!isPlainObject(r.pendingTravel)) r.pendingTravel = null;
+        else {
+            const pt = r.pendingTravel;
+            const fromId = Number(pt.fromId || pt.fromOrder || r.currentOrder || 1);
+            const toId = Number(pt.toId || pt.toOrder || 0);
+            const targetNodeId = Number(pt.targetNodeId || pt.destOrder || toId || 0);
+            const remPath = Array.isArray(pt.remainingPath)
+                ? pt.remainingPath.map((x) => Number(x || 0)).filter((x) => x > 0)
+                : (toId > 0 ? [fromId, toId] : []);
+            r.pendingTravel = targetNodeId > 0 && remPath.length >= 2
+                ? {
+                    fromId,
+                    toId: toId || remPath[1],
+                    remainingPath: remPath,
+                    targetNodeId,
+                    encounterTitle: String(pt.encounterTitle || "Sự kiện đường đi"),
+                    resolvedRoadSegKey: String(pt.resolvedRoadSegKey || `${Math.min(fromId, toId || remPath[1])}-${Math.max(fromId, toId || remPath[1])}`),
+                }
+                : null;
+        }
+        if (!Array.isArray(r.perkStash)) {
+            r.perkStash = [];
+        } else {
+            const cleanStash = [];
+            const seenSt = new Set();
+            r.perkStash.forEach((entry) => {
+                const sl = typeof entry === "string" ? entry : (entry && entry.slug ? String(entry.slug) : "");
+                const rk = typeof entry === "string" ? 1 : Math.max(1, Math.min(3, Math.floor(Number((entry && entry.rank) || 1)) || 1));
+                if (sl && !seenSt.has(sl)) {
+                    seenSt.add(sl);
+                    cleanStash.push({ slug: sl, rank: rk });
+                }
+            });
+            r.perkStash = cleanStash;
+        }
+        if (r.campTab !== "stash" && r.campTab !== "bag") r.campTab = "stash";
+        if (typeof r.campSelectedPerk !== "string") r.campSelectedPerk = "";
+        if (typeof r.campOpenSynCol !== "string") r.campOpenSynCol = "";
         return r;
     }
 
@@ -1596,13 +1689,28 @@
         return new Promise((resolve) => setTimeout(resolve, dur));
     }
 
+    function getSquadInnatePerkMap() {
+        const map = {};
+        if (!activeRun || !Array.isArray(activeRun.party)) return map;
+        activeRun.party.forEach((u) => {
+            if (!u || !u.perkSlug) return;
+            const sl = String(u.perkSlug);
+            const nm = getUnitDisplayName(u);
+            if (!map[sl]) map[sl] = [];
+            if (!map[sl].includes(nm)) map[sl].push(nm);
+        });
+        return map;
+    }
+
+    function getSquadInnatePerkSlugs() {
+        return Object.keys(getSquadInnatePerkMap());
+    }
+
     function getRunAllPerkSlugs() {
         if (!activeRun) return selectedPerkSlugs.slice();
-        const set = new Set(Object.keys(activeRun.perkRanks || {}));
-        (activeRun.activePerks || []).forEach((s) => set.add(s));
-        (activeRun.equippedPerks || []).forEach((s) => set.add(s));
-        (activeRun.runPerks || []).forEach((s) => set.add(s));
-        (activeRun.party || []).forEach((u) => { if (u && u.perkSlug) set.add(u.perkSlug); });
+        const set = new Set();
+        (activeRun.activePerks || []).forEach((s) => { if (s) set.add(s); });
+        getSquadInnatePerkSlugs().forEach((s) => { if (s) set.add(s); });
         return Array.from(set);
     }
 
@@ -1610,14 +1718,155 @@
         const max = Number((activeRun && activeRun.maxPerkSlots) || 6);
         const list = (activeRun && Array.isArray(activeRun.activePerks)) ? activeRun.activePerks : selectedPerkSlugs.slice(0, 3);
         const used = list.length;
-        return { used, max, free: Math.max(0, max - used), isFull: used >= max };
+        const innateCount = activeRun ? getSquadInnatePerkSlugs().length : 0;
+        return { used, max, free: Math.max(0, max - used), isFull: used >= max, innateCount };
     }
 
     function getPerkRank(slug) {
         if (!activeRun || !slug) return 0;
+        const activeList = activeRun.activePerks || [];
+        const innateSlugs = getSquadInnatePerkSlugs();
+        const isActive = activeList.includes(slug) || innateSlugs.includes(slug);
+        if (!isActive) return 0;
         const r = Number((activeRun.perkRanks && activeRun.perkRanks[slug]) || 0);
-        if (r > 0) return Math.min(3, r);
-        return getRunAllPerkSlugs().includes(slug) ? 1 : 0;
+        return r > 0 ? Math.min(3, r) : 1;
+    }
+
+    function getStashedPerkEntry(slug) {
+        if (!activeRun || !Array.isArray(activeRun.perkStash) || !slug) return null;
+        return activeRun.perkStash.find((it) => it && it.slug === slug) || null;
+    }
+
+    function stashNewPerkInRun(slug, minRank = 1) {
+        if (!activeRun || !slug) return { ok: false, rank: 0, isUpgrade: false };
+        if (!Array.isArray(activeRun.perkStash)) activeRun.perkStash = [];
+        const existing = getStashedPerkEntry(slug);
+        let nextRank = Math.min(3, Math.max(1, Number(minRank) || 1));
+        let isUpgrade = false;
+        if (existing) {
+            if (existing.rank < 3) {
+                existing.rank = Math.min(3, Math.max(existing.rank + 1, nextRank));
+                isUpgrade = true;
+            }
+            nextRank = existing.rank;
+        } else {
+            activeRun.perkStash.push({ slug, rank: nextRank });
+        }
+        if (LOGISTICS_ALT_ID_SET.has(slug)) {
+            if (!Array.isArray(activeRun.seenAltPerksInRun)) activeRun.seenAltPerksInRun = [];
+            if (!activeRun.seenAltPerksInRun.includes(slug)) activeRun.seenAltPerksInRun.push(slug);
+            recordMetaProgress({ seenAltPerks: [slug] });
+        }
+        return { ok: true, rank: nextRank, isUpgrade };
+    }
+
+    function unequipPerkToStash(slug) {
+        if (!activeRun || !slug) return { ok: false, reason: "Không có chuyến đi." };
+        if (activeRun.battle) {
+            notify("Chỉ đổi thẻ Perk ngoài trận!");
+            return { ok: false, reason: "Chỉ đổi ngoài trận" };
+        }
+        if (!Array.isArray(activeRun.activePerks)) activeRun.activePerks = [];
+        const idx = activeRun.activePerks.indexOf(slug);
+        if (idx < 0) return { ok: false, reason: "Thẻ không nằm trong khe Chỉ Huy." };
+        const savedRank = Math.max(1, Math.min(3, Number((activeRun.perkRanks && activeRun.perkRanks[slug]) || 1)));
+        activeRun.activePerks.splice(idx, 1);
+        activeRun.equippedPerks = activeRun.activePerks.slice();
+        const rpIdx = (activeRun.runPerks || []).indexOf(slug);
+        if (rpIdx >= 0) activeRun.runPerks.splice(rpIdx, 1);
+        const innateSlugs = getSquadInnatePerkSlugs();
+        if (!innateSlugs.includes(slug) && activeRun.perkRanks) {
+            delete activeRun.perkRanks[slug];
+        }
+        if (!Array.isArray(activeRun.perkStash)) activeRun.perkStash = [];
+        const exist = getStashedPerkEntry(slug);
+        if (exist) exist.rank = Math.max(exist.rank, savedRank);
+        else activeRun.perkStash.push({ slug, rank: savedRank });
+        if (activeRun.campSelectedPerk === slug) activeRun.campSelectedPerk = "";
+        const data = getExpData();
+        const pk = data && data.perks && data.perks[slug];
+        const pSlot = getPerkSlotUsage();
+        playUi("click");
+        addRunLog(`⬇️ Đã tháo ${pk ? pk.name : slug} (Rank ${savedRank}) xuống Kho Thẻ Dự Bị (Khe ${pSlot.used}/${pSlot.max}).`);
+        renderOverlayAll();
+        return { ok: true, slug, rank: savedRank, slots: pSlot };
+    }
+
+    function equipPerkFromStash(slug) {
+        if (!activeRun || !slug) return { ok: false, reason: "Không có chuyến đi." };
+        if (activeRun.battle) {
+            notify("Chỉ đổi thẻ Perk ngoài trận!");
+            return { ok: false, reason: "Chỉ đổi ngoài trận" };
+        }
+        if (!Array.isArray(activeRun.perkStash)) activeRun.perkStash = [];
+        const stIdx = activeRun.perkStash.findIndex((it) => it && it.slug === slug);
+        if (stIdx < 0) return { ok: false, reason: "Không tìm thấy thẻ trong Kho Dự Bị." };
+        const entry = activeRun.perkStash[stIdx];
+        const alreadyActiveCmd = (activeRun.activePerks || []).includes(slug);
+        const pSlot = getPerkSlotUsage();
+        if (!alreadyActiveCmd && pSlot.isFull) {
+            notify(`Đầy khe (${pSlot.used}/${pSlot.max}) — hãy tháo bớt 1 lá ở trên!`);
+            return { ok: false, reason: "Đầy khe" };
+        }
+        activeRun.perkStash.splice(stIdx, 1);
+        if (!Array.isArray(activeRun.activePerks)) activeRun.activePerks = [];
+        if (!activeRun.perkRanks) activeRun.perkRanks = {};
+        let restoredRank = Math.max(1, Math.min(3, Number(entry.rank || 1)));
+        if (alreadyActiveCmd) {
+            restoredRank = Math.min(3, Math.max(Number(activeRun.perkRanks[slug] || 1) + 1, restoredRank));
+        } else {
+            activeRun.activePerks.push(slug);
+            activeRun.equippedPerks = activeRun.activePerks.slice();
+            if (!activeRun.runPerks.includes(slug)) activeRun.runPerks.push(slug);
+            restoredRank = Math.min(3, Math.max(Number(activeRun.perkRanks[slug] || 0), restoredRank));
+        }
+        activeRun.perkRanks[slug] = restoredRank;
+        const data = getExpData();
+        const pk = data && data.perks && data.perks[slug];
+        const nextSlot = getPerkSlotUsage();
+        playUi("grid_optimal");
+        addRunLog(`⬆️ Đã lắp ${pk ? pk.name : slug} (Rank ${restoredRank}) lên cột [${pk ? pk.special_col : "?"}] (Khe ${nextSlot.used}/${nextSlot.max}).`);
+        renderOverlayAll();
+        return { ok: true, slug, rank: restoredRank, slots: nextSlot };
+    }
+
+    function salvagePerkForCaps(slug, source = "active") {
+        if (!activeRun || !slug) return { ok: false, reason: "Không có chuyến đi." };
+        if (activeRun.battle) {
+            notify("Chỉ đổi/rã thẻ Perk ngoài trận!");
+            return { ok: false, reason: "Chỉ đổi ngoài trận" };
+        }
+        let removed = false;
+        if (source === "stash") {
+            const stIdx = (activeRun.perkStash || []).findIndex((it) => it && it.slug === slug);
+            if (stIdx >= 0) {
+                activeRun.perkStash.splice(stIdx, 1);
+                removed = true;
+            }
+        } else {
+            const idx = (activeRun.activePerks || []).indexOf(slug);
+            if (idx >= 0) {
+                activeRun.activePerks.splice(idx, 1);
+                activeRun.equippedPerks = activeRun.activePerks.slice();
+                const rpIdx = (activeRun.runPerks || []).indexOf(slug);
+                if (rpIdx >= 0) activeRun.runPerks.splice(rpIdx, 1);
+                const innateSlugs = getSquadInnatePerkSlugs();
+                if (!innateSlugs.includes(slug) && activeRun.perkRanks) {
+                    delete activeRun.perkRanks[slug];
+                }
+                if (activeRun.campSelectedPerk === slug) activeRun.campSelectedPerk = "";
+                removed = true;
+            }
+        }
+        if (!removed) return { ok: false, reason: "Không thể rã lá Perk này." };
+        adjustRunCaps(30);
+        const data = getExpData();
+        const pk = data && data.perks && data.perks[slug];
+        playUi("grid_optimal");
+        addRunLog(`💰 Đã rã thẻ ${pk ? pk.name : slug} thu ngay +30 Run Caps (Tổng: ${activeRun.runCaps} Caps)!`);
+        notify(`💰 Đã rã ${pk ? pk.name : slug}: +30 Run Caps!`);
+        renderOverlayAll();
+        return { ok: true, caps: activeRun.runCaps, slots: getPerkSlotUsage() };
     }
 
     function canAcquirePerkInRun(slug) {
@@ -2557,6 +2806,18 @@
 
             <div class="ba-right-cta-wrap">
                 ${(() => {
+                    if (activeRun && !activeRun.extractConfirmed) {
+                        const curRunNode = getNodeByOrder(activeRun.currentOrder);
+                        const curRunLbl = curRunNode ? `#${padOrder2(curRunNode.order)} ${curRunNode.shortName}` : `#${padOrder2(activeRun.currentOrder || 1)}`;
+                        return `
+                            <button type="button" class="exp-launch-btn is-resume-run" id="btnLaunchExpedition">
+                                ▶ TIẾP TỤC CHUYẾN ĐANG ĐI (${esc(curRunLbl)})
+                            </button>
+                            <div class="exp-maint-actions is-paused-note" id="expPausedRunHint">
+                                <span class="exp-maint-tgm-tag">⏸ Đang tạm ẩn · ⚡ ${Math.max(0, Math.round(activeRun.fusionCore || 0))}% Pin · 🟡 ${Math.max(0, Math.round(activeRun.runCaps || 0))} Caps</span>
+                            </div>
+                        `;
+                    }
                     const curSqIdx = (br && typeof br.getActiveSquadIdx === "function") ? br.getActiveSquadIdx() : 0;
                     const tgmOn = Boolean(br && typeof br.isTgmActive === "function" && br.isTgmActive());
                     const cdMap = isPlainObject(meta.squadCooldowns) ? meta.squadCooldowns : {};
@@ -2646,10 +2907,11 @@
     // =========================================================================
     // 1.5. 2 MODAL CHỌN MỚI: #perkPickerModal & #companionPickerModal (z: 255)
     // =========================================================================
-    function openPerkPickerModal() {
+    function openPerkPickerModal(opts = {}) {
         const modal = document.getElementById("perkPickerModal");
         if (!modal) return;
         const openNow = () => {
+            perkPickerBrowseOnly = Boolean(opts && opts.browseOnly);
             perkPickerColFilter = "ALL";
             const srch = document.getElementById("perkPickerSearch");
             if (srch) srch.value = "";
@@ -2667,6 +2929,7 @@
         const tabsEl = document.getElementById("perkPickerTabs");
         const gridEl = document.getElementById("perkPickerGrid");
         const cntEl = document.getElementById("perkPickerCount");
+        const titleEl = document.getElementById("perkPickerTitle");
         const srchEl = document.getElementById("perkPickerSearch");
         if (!data || !tabsEl || !gridEl) return;
 
@@ -2685,19 +2948,24 @@
         if (kickerEl) {
             kickerEl.textContent = `PIP-BOY 3000 // KHO ${allCatalogCount} PERK VAULT GIRL (${baseCatalogCount} CƠ BẢN · ${altCatalogCount} ALT · ${chalCatalogCount} CHALLENGE)`;
         }
-        if (cntEl) cntEl.textContent = `ĐÃ GẮN: ${selectedPerkSlugs.length}/3`;
+        if (titleEl) {
+            titleEl.textContent = perkPickerBrowseOnly ? `📖 TRA CỨU ${allCatalogCount} PERK VAULT GIRL` : "CHỌN 3 PERK CHỈ HUY";
+        }
+        if (cntEl) {
+            cntEl.textContent = perkPickerBrowseOnly ? "CHẾ ĐỘ TRA CỨU · BẤM THẺ XEM HD" : `ĐÃ GẮN: ${selectedPerkSlugs.length}/3`;
+        }
 
         const allPerks = Object.values(data.perks || {}).filter((p) => !p.encounterOnly || p.isAltCrossover || p.isChallengePerk);
         const unlockedCount = allPerks.filter((p) => unlockedSet.has(p.slug)).length;
         const colTabs = [
-            { k: "ALL", lbl: `Tất cả (${allPerks.length})` },
-            { k: "UNLOCKED", lbl: `Đã mở (${unlockedCount})` },
-            { k: "CHALLENGE", lbl: `🏆 Challenge (${chalCatalogCount})` },
-            { k: "ALT", lbl: `✨ ALT (${altCatalogCount})` },
-            ...SPECIAL_COLS.map((c) => ({ k: c.k, lbl: c.k })),
+            { k: "ALL", lbl: `Tất cả (${allPerks.length})`, sp: false },
+            { k: "UNLOCKED", lbl: `Đã mở (${unlockedCount})`, sp: false },
+            { k: "CHALLENGE", lbl: `🏆 Challenge (${chalCatalogCount})`, sp: false },
+            { k: "ALT", lbl: `✨ ALT (${altCatalogCount})`, sp: false },
+            ...SPECIAL_COLS.map((c) => ({ k: c.k, lbl: c.k, sp: true })),
         ];
         tabsEl.innerHTML = colTabs.map((t) => `
-            <button type="button" class="exp-ptab ${perkPickerColFilter === t.k ? "active" : ""}" data-perk-col-filter="${esc(t.k)}">${esc(t.lbl)}</button>
+            <button type="button" class="exp-ptab ${t.sp ? "has-sp-ico" : ""} ${perkPickerColFilter === t.k ? "active" : ""}" data-perk-col-filter="${esc(t.k)}">${t.sp ? `<img class="exp-ptab-sp-ico" src="${esc(getSpecialIcon(t.k))}" alt="" aria-hidden="true" decoding="async">` : ""}<span>${esc(t.lbl)}</span></button>
         `).join("");
 
         let list = allPerks.slice();
@@ -3875,9 +4143,34 @@
         renderBottomLog();
     }
 
+    function resumePausedExpedition() {
+        if (!activeRun || activeRun.extractConfirmed) return false;
+        const ov = document.getElementById("expeditionOverlay");
+        if (ov) {
+            ov.classList.add("open");
+            ov.classList.toggle("is-radstorm", Boolean(activeRun.radstorm));
+        }
+        document.body.classList.add("exp-overlay-open");
+        const br = getBridge();
+        if (br && typeof br.setPatrolRunning === "function") br.setPatrolRunning(true);
+        if (activeRun.screen === "EXTRACT" && !activeRun.extractConfirmed) {
+            activeRun.screen = (activeRun.prevScreen && activeRun.prevScreen !== "EXTRACT") ? activeRun.prevScreen : "MAP";
+        }
+        preloadSquadAnimAssets(activeRun.party);
+        syncCutInToggleUi();
+        setExpeditionBgm(activeRun.screen === "BATTLE" ? "battle" : "explore");
+        playUi("modal_open");
+        renderOverlayAll();
+        return true;
+    }
+
     async function launchExpedition(launchOpts = {}) {
         const br = getBridge();
         if (!br) return;
+        if (activeRun && !activeRun.extractConfirmed && !(launchOpts && launchOpts.forceNew)) {
+            resumePausedExpedition();
+            return;
+        }
         const snap = br.getSquadSnapshot();
         const eligibleUnits = (snap && snap.units ? snap.units : []).filter((u) => !NON_COMBAT_IDS.has(u.dollId));
         if (!eligibleUnits.length) {
@@ -4010,7 +4303,13 @@
                 destOrder: 0,
             },
             roadPopup: null,
+            pendingTravel: null,
             pendingTravelResume: null,
+            runSeed: Math.floor(Math.random() * 9973) + 1,
+            perkStash: [],
+            campTab: "stash",
+            campSelectedPerk: "",
+            campOpenSynCol: "",
             fusionCore: startFusionCore,
             maxFusionCore: startFusionCore,
             radstorm: false,
@@ -4144,6 +4443,61 @@
         const cb = mvpOnFinish;
         mvpOnFinish = null;
         if (triggerCb && typeof cb === "function") cb();
+    }
+
+    function pauseExpeditionToLobby() {
+        if (!activeRun) {
+            closeExpeditionOverlay();
+            return false;
+        }
+        clearTravelTimers({ resetState: false });
+        if (activeRun.travel && activeRun.travel.active) {
+            activeRun.travel.active = false;
+            activeRun.isMarching = false;
+        }
+        if (activeRun.screen === "EXTRACT" && !activeRun.extractConfirmed) {
+            activeRun.screen = (activeRun.prevScreen && activeRun.prevScreen !== "EXTRACT") ? activeRun.prevScreen : "MAP";
+        }
+        forceCloseCutIn();
+        finishMvpOverlay(false);
+        closePerkZoomModal();
+        closePickerModals();
+        stopCombatVoice();
+        const ov = document.getElementById("expeditionOverlay");
+        if (ov) ov.classList.remove("open");
+        document.body.classList.remove("exp-overlay-open");
+        const br = getBridge();
+        if (br && typeof br.setPatrolRunning === "function") br.setPatrolRunning(false);
+        if (isExpeditionZoneVisible()) setExpeditionBgm("lobby");
+        else deactivateExpeditionAudio(true);
+        playUi("modal_close");
+        renderPrepShell();
+        notify("⏸ Đã tạm ẩn về Sảnh Elmo — tiến độ chuyến đi vẫn được giữ nguyên!");
+        return true;
+    }
+
+    function handleEscapeKey() {
+        if (!activeRun) {
+            closeExpeditionOverlay();
+            return;
+        }
+        if (activeRun.screen === "DEFEAT") {
+            closeExpeditionOverlay();
+            return;
+        }
+        if (activeRun.screen === "EXTRACT") {
+            if (activeRun.extractConfirmed) {
+                closeExpeditionOverlay();
+            } else {
+                activeRun.screen = (activeRun.prevScreen && activeRun.prevScreen !== "EXTRACT") ? activeRun.prevScreen : "MAP";
+                setExpeditionBgm(activeRun.screen === "BATTLE" ? "battle" : "explore");
+                playUi("modal_close");
+                renderOverlayAll();
+            }
+            return;
+        }
+        if (activeRun.isResolvingAction) return;
+        openExtractScreen();
     }
 
     function closeExpeditionOverlay() {
@@ -6224,6 +6578,9 @@
             else succeeded = (Math.random() * 100) < chkInfo.rate;
         }
 
+        const wasRoadEncBefore = Boolean(activeRun.encounter && activeRun.encounter.isRoadEncounter);
+        const roadEncTitleBefore = wasRoadEncBefore ? String((enc && enc.title) || "Sự kiện đường đi") : "";
+
         // V6.0c: Nếu có fallback_combat (VD: #04 Concord STR 8/Gun Nut hoặc đánh Raider, #10 PK1 PER 8/Sniper hoặc đánh PA, #18 lầu 2, #26 Wicked)
         if (!succeeded && choice.fallback_combat) {
             const fc = choice.fallback_combat;
@@ -6237,6 +6594,8 @@
                 victoryBundle: fc.victory_bundle || null,
                 locMetaAfterWin: locMeta,
                 label: fc.label || enc.title,
+                isRoadBattle: wasRoadEncBefore,
+                roadEncounterTitle: roadEncTitleBefore,
             });
             return;
         }
@@ -6364,6 +6723,8 @@
                     waveRewards: mw.wave_rewards || [],
                     clearReward: mw.clear_reward || null,
                     awaitingDecision: false,
+                    isRoadBattle: wasRoadEncBefore,
+                    roadEncounterTitle: roadEncTitleBefore,
                 };
                 playUi("grid_place");
                 addRunLog(`🔥 ${choice.result_ok || enc.title}`);
@@ -6372,6 +6733,8 @@
                     tierScale: activeRun.multiWave.tierScale,
                     label: `${activeRun.multiWave.label} · Chặng 1/${activeRun.multiWave.waves}`,
                     isMultiWave: true,
+                    isRoadBattle: wasRoadEncBefore,
+                    roadEncounterTitle: roadEncTitleBefore,
                 });
                 return;
             }
@@ -6434,6 +6797,8 @@
                     locMetaAfterWin: locMeta,
                     label: tc.label || enc.title,
                     bossKind: (enc.group === "story_arc" && enc.arc_step === 3) ? "story_arc" : "",
+                    isRoadBattle: wasRoadEncBefore,
+                    roadEncounterTitle: roadEncTitleBefore || tc.label || enc.title,
                 });
                 return;
             }
@@ -6466,6 +6831,8 @@
                     enemyPool: Array.isArray(pen.ambush_enemies) ? pen.ambush_enemies : undefined,
                     label: `Phục Kích · ${enc.title}`,
                     capsMult: 1.15,
+                    isRoadBattle: wasRoadEncBefore,
+                    roadEncounterTitle: roadEncTitleBefore || enc.title,
                 });
                 return;
             }
@@ -7011,6 +7378,24 @@
             st.dialogue = pickVendorLine(def, "buyLines", `Đã nạp Perk ${pk ? pk.name : slot.slug}!`);
             playUi("grid_optimal");
             addRunLog(`★ Mua Perk ${pk ? pk.name : slot.slug} (${res.isUpgrade ? `▲ Rank ${res.newRank}` : `Rank 1 · Khe ${getPerkSlotUsage().used}/${getPerkSlotUsage().max}`} · -${price} Caps)!`);
+        } else if (action === "buy_perk_stash") {
+            const idx = Number(param);
+            const slot = st && st.perks && st.perks[idx];
+            if (!slot || slot.bought) return;
+            const price = calcShopPrice(slot.basePrice, ord, 0, isRoam);
+            if (activeRun.runCaps < price) {
+                st.dialogue = pickVendorLine(def, "rejectLines", `Cần ${price} Caps!`);
+                notify(`Cần ${price} Caps!`);
+                renderOverlayAll();
+                return;
+            }
+            adjustRunCaps(-price);
+            slot.bought = true;
+            const stRes = stashNewPerkInRun(slot.slug, 1);
+            const pk = data && data.perks && data.perks[slot.slug];
+            st.dialogue = pickVendorLine(def, "buyLines", `Đã gói gọn ${pk ? pk.name : slot.slug} vào Kho Thẻ Dự Bị của Chỉ huy!`);
+            playUi("grid_optimal");
+            addRunLog(`🃏 Mua cất Kho Dự Bị: ${pk ? pk.name : slot.slug} (Rank ${stRes.rank} · -${price} Caps)!`);
         } else if (action === "reroll_perks") {
             const price = calcShopPrice(20, ord, 0, isRoam);
             if (activeRun.runCaps < price) {
@@ -7128,7 +7513,7 @@
                 id: `RUMOR_${padOrder2(node.order)}`,
                 signal: `📋 TIN ĐỒN & HỢP ĐỒNG · #${padOrder2(node.order)} ${node.shortName.toUpperCase()}`,
                 title: `Bảng Tin & Hậu Cần — ${node.shortName}`,
-                artImage: getActionArt("rumor_contract"),
+                artImage: pickContextActionArt("rumor", node.order, activeRun.runSeed),
                 artKind: "scene",
                 artCaption: `Khu định cư ${node.shortName} — Tin trinh sát & hợp đồng địa phương`,
                 desc: `Quanh bảng tin gỗ đóng đầy mẩu giấy viết tay ở ${node.shortName}, vài người gác cổng và lái buôn đang trao đổi tin đường sá bên ly nước lọc ấm. Chọn một đầu việc địa phương hoặc đổi nhanh hàng tiếp tế.`,
@@ -7210,7 +7595,7 @@
                 `Tựa lưng vào bức tường gạch nguội ở ${locName}, ${nameA} tháo băng đạn kiểm tra lò xo rồi nói nhỏ với ${nameB}: "Cảm giác đất hoang ở đây còn khô hơn cả khu vành đai cũ của Elmo. Xong đợt này chắc phải nhắc Mayling pha thêm cà phê đặc." ${nameB} bật cười khẽ, vỗ lên báng súng: "Giữ sức mà về tới tàu đã — chọn nhanh xem đội mình ưu tiên bảo dưỡng súng, hiệu chỉnh cảm biến hay chia khẩu phần trước?"`,
             ];
             def.desc = banterLines[(Number(node ? node.order : 1) + party.length) % banterLines.length];
-            def.artImage = isInhabitedNode(node) ? getActionArt("rest_safe") : getActionArt("rest_camp");
+            def.artImage = pickContextActionArt("rest", node ? node.order : 1, activeRun && activeRun.runSeed);
             def.artCaption = `${nameA} & ${nameB} dừng chân giữa hành trình ${locName}`;
         }
         return def;
@@ -7818,6 +8203,7 @@
             isCampaignBossDuel: Boolean(battleOpts.isCampaignBossDuel),
             isDecoyBossBattle: Boolean(battleOpts.isDecoyBossBattle),
             isRoadBattle: Boolean(battleOpts.isRoadBattle),
+            roadEncounterTitle: String(battleOpts.roadEncounterTitle || battleOpts.label || ""),
             isSettlementDefense: Boolean(!battleOpts.enemyPool && node.isSettlement),
             isPursuerBattle: Boolean(battleOpts.isPursuerBattle),
             pursuerTerrain: battleOpts.pursuerTerrain || "",
@@ -8125,6 +8511,8 @@
                     tierScale: mw.tierScale + mw.curWaveIdx * 0.25,
                     label: `${mw.label} · Đợt ${mw.curWaveIdx + 1}/${mw.waves}`,
                     isMultiWave: true,
+                    isRoadBattle: Boolean(mw.isRoadBattle),
+                    roadEncounterTitle: mw.roadEncounterTitle || mw.label,
                 });
                 return;
             }
@@ -8142,8 +8530,11 @@
             if (mw.encId === "E23") {
                 applyFlagMutation({ set: { arc_auto: 3, arc_automatron_done: 1 } });
             }
+            const mwWasRoad = Boolean(mw.isRoadBattle);
             activeRun.multiWave = null;
-            markCurrentNodeCleared();
+            if (!mwWasRoad) {
+                markCurrentNodeCleared();
+            }
             setExpeditionBgm("victory");
             addRunLog(`🏆 CHINH PHỤC TRỌN VẸN ${mw.label}!`);
             if (res.openRewardRank > 0) {
@@ -8326,7 +8717,10 @@
                 grantBossClue("Chốt nghi binh");
             }
         }
-        markCurrentNodeCleared({ skipClue: wasDecoyBossBattle || Boolean(b.isRoadBattle) });
+        const isRoadOrAmbush = Boolean(b.isRoadBattle || b.isCaravanAmbush);
+        if (!isRoadOrAmbush) {
+            markCurrentNodeCleared({ skipClue: wasDecoyBossBattle });
+        }
         if (hasRunPerk("lifegiver") || getSynergyTier("C") >= 4) {
             const healPct = (hasRunPerk("lifegiver") ? 0.08 * getPerkRankMult("lifegiver") : 0) + (getSynergyTier("C") >= 4 ? 0.08 : 0);
             activeRun.party.forEach((u) => {
@@ -8338,7 +8732,12 @@
         activeRun.summonBayPreview = [];
         activeRun.isResolvingAction = false;
         setExpeditionBgm("victory");
-        addRunLog(`🏆 Thắng #${String(node.order).padStart(2, "0")} ${node.shortName}: +${capsGain} Run Caps${activeRun.radstorm ? " (☢️ ×2 Radstorm)" : ""}!`);
+        if (b.isRoadBattle) {
+            const roadWinTitle = b.roadEncounterTitle || b.label || (activeRun.pendingTravel && activeRun.pendingTravel.encounterTitle) || "Sự kiện đường đi";
+            addRunLog(`🏆 ${roadWinTitle}: +${capsGain} Run Caps${activeRun.radstorm ? " (☢️ ×2 Radstorm)" : ""}!`);
+        } else {
+            addRunLog(`🏆 Thắng #${String(node.order).padStart(2, "0")} ${node.shortName}: +${capsGain} Run Caps${activeRun.radstorm ? " (☢️ ×2 Radstorm)" : ""}!`);
+        }
 
         // Nếu vừa hạ gục Boss Mục Tiêu Chiến Dịch -> Victory/MVP xong CHỐT THẲNG MÀN TỔNG KẾT THẮNG LỢI CHIẾN DỊCH!
         if (wasBossCampaignDuel && activeRun.campaign && activeRun.campaign.completed) {
@@ -8594,6 +8993,122 @@
                 if (activeRun.screen === "BATTLE") renderOverlayAll();
             }
         }
+    }
+
+    // --- DÙNG ĐỒ HỒI PHỤC TRỰC TIẾP TRONG CAMP (NGOÀI TRẬN) ---
+    function useFieldItemInCamp(itemId, allyIdx = -1) {
+        if (!activeRun || activeRun.battle || activeRun.isResolvingAction) {
+            notify("Chỉ dùng đồ trực tiếp trong CAMP khi đang ngoài trận!");
+            return false;
+        }
+        if (!(activeRun.bag && activeRun.bag[itemId] > 0)) {
+            notify("Vật phẩm này đã hết trong túi!");
+            return false;
+        }
+        const party = activeRun.party || [];
+        const camelMult = hasRunPerk("camel_of_the_mojave")
+            ? (isChallengeV2Active("camel_of_the_mojave") ? 1.50 : 1.25)
+            : 1.0;
+
+        if (itemId === "stimpak") {
+            let target = (allyIdx >= 0 && party[allyIdx]) ? party[allyIdx] : null;
+            if (!target) {
+                target = party
+                    .filter((u) => u && !u.offline && u.hp > 0 && u.hp < u.maxHp)
+                    .sort((a, b) => (a.hp / Math.max(1, a.maxHp)) - (b.hp / Math.max(1, b.maxHp)))[0] || null;
+            }
+            if (!target) {
+                notify("Toàn bộ T-Doll còn hoạt động đều đang đầy 100% HP!");
+                return false;
+            }
+            if (target.offline || target.hp <= 0) {
+                notify("Stimpak không thể hồi sinh Doll đang Offline — hãy dùng Bộ Kích Lõi (Defib)!");
+                return false;
+            }
+            if (target.hp >= target.maxHp) {
+                notify(`${getUnitDisplayName(target)} đang đầy 100% HP!`);
+                return false;
+            }
+            const medMult = (hasRunPerk("medic") ? (1 + 0.25 * getPerkRankMult("medic")) : 1.0) * camelMult;
+            const heal = Math.round(target.maxHp * 0.45 * medMult);
+            const beforeHp = target.hp;
+            target.hp = Math.min(target.maxHp, target.hp + heal);
+            const actualGain = target.hp - beforeHp;
+            activeRun.bag.stimpak -= 1;
+            recordExpStats({ healItemsUsed: 1 });
+            playUi("grid_optimal");
+            addRunLog(`💉 [CAMP] Dùng Stimpak cho ${getUnitDisplayName(target)}: hồi +${actualGain} HP (${target.hp}/${target.maxHp})!`);
+            renderOverlayAll();
+            return true;
+        }
+
+        if (itemId === "quantum") {
+            let target = (allyIdx >= 0 && party[allyIdx]) ? party[allyIdx] : null;
+            if (!target) {
+                target = party
+                    .filter((u) => u && !u.offline && u.hp > 0 && (u.hp < u.maxHp || (u.rage || 0) < 100))
+                    .sort((a, b) => ((a.hp / Math.max(1, a.maxHp)) + (a.rage || 0) / 100) - ((b.hp / Math.max(1, b.maxHp)) + (b.rage || 0) / 100))[0] || null;
+            }
+            if (!target) {
+                notify("Toàn đội đều đã đầy HP và 100% Nộ!");
+                return false;
+            }
+            if (target.offline || target.hp <= 0) {
+                notify("Không thể dùng Nuka-Cola Quantum cho Doll đang Offline!");
+                return false;
+            }
+            const heal = Math.round(target.maxHp * 0.30 * camelMult);
+            target.hp = Math.min(target.maxHp, target.hp + heal);
+            target.rage = 100;
+            activeRun.bag.quantum -= 1;
+            recordExpStats({ healItemsUsed: 1 });
+            playUi("grid_optimal");
+            addRunLog(`⚡ [CAMP] Dùng Nuka-Cola Quantum cho ${getUnitDisplayName(target)}: hồi +${heal} HP & nạp đầy 100% Nộ!`);
+            renderOverlayAll();
+            return true;
+        }
+
+        if (itemId === "x111_chem") {
+            const needsHealOrGlitch = party.some((u) => u && !u.offline && u.hp > 0 && (u.hp < u.maxHp || u.glitch));
+            if (!needsHealOrGlitch) {
+                notify("Toàn đội đang đầy HP và không có Glitch nào!");
+                return false;
+            }
+            activeRun.bag.x111_chem -= 1;
+            party.forEach((u) => {
+                if (u && !u.offline && u.hp > 0) {
+                    u.hp = Math.min(u.maxHp, u.hp + Math.round(u.maxHp * 0.50 * camelMult));
+                }
+            });
+            const clearedG = clearGlitchesFromSquad(99);
+            recordExpStats({ x111OrRadClears: 1, healItemsUsed: 1 });
+            playUi("grid_optimal");
+            addRunLog(`🧬 [CAMP] Dùng Thuốc X-111: Hồi +50% HP toàn đội${clearedG > 0 ? ` & giải sạch ${clearedG} Glitch` : ""}!`);
+            renderOverlayAll();
+            return true;
+        }
+
+        if (itemId === "neural_defib") {
+            let target = (allyIdx >= 0 && party[allyIdx]) ? party[allyIdx] : null;
+            if (!target) {
+                target = party.find((u) => u && (u.offline || u.hp <= 0)) || null;
+            }
+            if (!target || (!target.offline && target.hp > 0)) {
+                notify("Không có T-Doll nào đang NEURAL OFFLINE cần hồi sinh!");
+                return false;
+            }
+            target.offline = false;
+            target.hp = Math.round(target.maxHp * 0.35);
+            target.rage = Math.min(100, Math.max(50, (target.rage || 0) + 50));
+            activeRun.bag.neural_defib -= 1;
+            playUi("grid_optimal");
+            addRunLog(`🔋 [CAMP] Dùng Bộ Kích Lõi (Defib) hồi sinh ${getUnitDisplayName(target)} (35% HP + 50% Nộ)!`);
+            renderOverlayAll();
+            return true;
+        }
+
+        notify("Vật phẩm chiến đấu này chỉ dùng trong trận giao tranh!");
+        return false;
     }
 
     // --- DÙNG ĐỒ DÃ CHIẾN (10 MÓN · TỐI ĐA 1 MÓN/LƯỢT, KHÔNG MẤT LƯỢT BẮN!) ---
@@ -10210,6 +10725,15 @@
                 ? "🎯"
                 : (isSuspect ? "?" : (questMark ? "!" : (hasOutpostHere ? "🏴" : (n.isShop ? "🛒" : ""))));
             const labelInside = (isCur && !isTraveling) ? "★" : (isClr && !n.isBase ? "✓" : String(n.order));
+            // Chống đè chữ nhãn Desktop (cụm #04/#08/#09, #13/#24/#25, #01/#02)
+            const curSelClose = Boolean(selNode && selNode.order !== curNode.order && Math.abs(selNode.x - curNode.x) < 13 && Math.abs(selNode.y - curNode.y) < 11);
+            const flipLblTop = Boolean(isCur && curSelClose);
+            const questTooClose = Boolean(
+                questMark && !isCur && !isSel && (
+                    (Math.abs(n.x - curNode.x) < 13 && Math.abs(n.y - curNode.y) < 10)
+                    || (selNode && Math.abs(n.x - selNode.x) < 13 && Math.abs(n.y - selNode.y) < 10)
+                )
+            );
             const outpostMarkerHtml = hasOutpostHere
                 ? `<div class="exp-outpost-marker" id="expOutpostMapMarker" data-outpost-node="${n.order}"><span class="exp-outpost-tag">🏴 Ổ TRUY SÁT</span></div>`
                 : "";
@@ -10218,7 +10742,7 @@
                 : "";
             return `
                 <button type="button"
-                        class="exp-map-pin tier-${n.tier} ${isCur ? "is-current" : ""} ${isReach ? "is-reachable" : ""} ${isClr ? "is-cleared" : ""} ${isSel ? "is-selected" : ""} ${isOnPreview ? "is-on-preview" : ""} ${isMarchDest ? "is-march-dest" : ""} ${isConfirmedBoss ? "is-campaign-target" : ""} ${isSuspect ? "is-suspect" : ""} ${questMark ? "is-quest-mark" : ""} ${hasPursuerHere ? "has-pursuer" : ""} ${hasOutpostHere ? "has-outpost" : ""}"
+                        class="exp-map-pin tier-${n.tier} ${isCur ? "is-current" : ""} ${isReach ? "is-reachable" : ""} ${isClr ? "is-cleared" : ""} ${isSel ? "is-selected" : ""} ${isOnPreview ? "is-on-preview" : ""} ${isMarchDest ? "is-march-dest" : ""} ${isConfirmedBoss ? "is-campaign-target" : ""} ${isSuspect ? "is-suspect" : ""} ${questMark ? "is-quest-mark" : ""} ${questTooClose ? "is-quest-lbl-suppressed" : ""} ${flipLblTop ? "is-lbl-flip-top" : ""} ${hasPursuerHere ? "has-pursuer" : ""} ${hasOutpostHere ? "has-outpost" : ""}"
                         style="left:${n.x}%;top:${n.y}%;"
                         data-map-order="${n.order}"
                         title="#${n.order} ${esc(n.name)} (${esc(n.tierName)} · ×${Number(n.rewardMult).toFixed(1)})${isConfirmedBoss ? " — 🎯 Ổ BOSS THẬT" : (isSuspect ? " — ? NGHI VẤN TRÙM" : "")}">
@@ -10424,11 +10948,32 @@
             ? ((getLocationDef(selNode.order) && getLocationDef(selNode.order).subtitle) ? `${getLocationDef(selNode.order).subtitle} — ${selNode.brief}` : selNode.brief)
             : "Tín hiệu radar xuyên Sương Mù — có thể bấm Hành Quân chạy thẳng tới đây, đội sẽ tự quét sáng các mốc đi ngang qua.";
 
+        const pt = (!isTraveling && !rp && activeRun.pendingTravel && Number(activeRun.pendingTravel.targetNodeId || 0) > 0 && Number(activeRun.pendingTravel.targetNodeId) !== Number(activeRun.currentOrder))
+            ? activeRun.pendingTravel
+            : null;
+        const ptTargetNode = pt ? getNodeByOrder(pt.targetNodeId) : null;
+        const ptFromNode = pt ? getNodeByOrder(pt.fromId || activeRun.currentOrder) : null;
+        const pendingTravelBarHtml = (pt && ptTargetNode)
+            ? `
+                <div class="exp-pending-travel-bar" id="expPendingTravelBar" role="region" aria-label="Tiếp tục lộ trình hành quân">
+                    <div class="exp-pt-info">
+                        <span class="exp-pt-kicker">⚡ XONG SỰ KIỆN ĐƯỜNG ĐI · ${esc(pt.encounterTitle || "LỘ TRÌNH ĐANG DỞ")}</span>
+                        <span class="exp-pt-route">Tuyến <strong>#${padOrder2(pt.fromId)} ➔ #${padOrder2(pt.toId)}</strong> · Đích <strong>#${padOrder2(ptTargetNode.order)} ${esc(ptTargetNode.shortName)}</strong></span>
+                    </div>
+                    <div class="exp-pt-btns">
+                        <button type="button" class="exp-march-btn is-pip exp-pt-resume-btn" id="expResumePendingTravelBtn" data-resume-road-travel="${ptTargetNode.order}">▶ Tiếp tục hành quân tới #${padOrder2(ptTargetNode.order)} ${esc(ptTargetNode.shortName)}</button>
+                        <button type="button" class="exp-mode-btn exp-pt-stop-btn" id="expCancelPendingTravelBtn" data-cancel-pending-travel="1">⏹ Dừng lại tại #${padOrder2(ptFromNode ? ptFromNode.order : activeRun.currentOrder)}</button>
+                    </div>
+                </div>
+            `
+            : "";
+
         vp.innerHTML = `
             <div class="exp-map-screen">
                 ${campBannerHtml}
                 ${outpostBarHtml}
                 ${pursuerBarHtml}
+                ${pendingTravelBarHtml}
                 <div class="exp-map-canvas-wrap">
                     <div class="exp-map-legend-wrap">
                         <button type="button" class="exp-legend-toggle-btn ${expMapLegendVisible ? "active" : ""}" id="expMapLegendToggleBtn" data-toggle-map-legend="1" aria-pressed="${expMapLegendVisible ? "true" : "false"}" title="Ẩn / Hiện dải chú thích ký hiệu Bản Đồ">👁️ Chú thích</button>
@@ -10663,8 +11208,8 @@
         } else if (isThicket2) {
             // #20 THICKET EXCAVATIONS BIẾN HÌNH GIAI ĐOẠN 2 (loc_20b_thicket_drained.webp)
             const st2 = locDef && locDef.stage2;
-            const scavengeArt = getActionArt("scavenge");
-            const restCampArt = getActionArt("rest_camp");
+            const scavengeArt = pickContextActionArt("scavenge", node.order, activeRun.runSeed);
+            const restCampArt = pickContextActionArt("rest", node.order, activeRun.runSeed);
             statusPillTxt = "☢️ BIẾN HÌNH GĐ2 · HỐ CẠN";
             statusPillCls = "boss";
             stageContent = `
@@ -10731,8 +11276,8 @@
             const shopClosed = (node.order === 11 && Boolean(fl.covenant_shop_closed || fl.covenant_hostile));
             const deezerReady = node.order === 11 && Boolean(fl.covenant_safe_passed) && !fl.covenant_hostile && !fl.deezer_lemonade_used;
             const orderUpPending = node.order === 8 && !fl.drumlin_order_up;
-            const rumorArt = getActionArt("rumor_contract");
-            const restSafeArt = getActionArt("rest_safe");
+            const rumorArt = pickContextActionArt("rumor", node.order, activeRun.runSeed);
+            const restSafeArt = pickContextActionArt("rest", node.order, activeRun.runSeed);
             const dyn2 = getOrRollDynamicEvent2(node);
             const dyn2Def = (dyn2 && dyn2.eventId) ? getDynamicEvent2Def(dyn2.eventId, node) : null;
 
@@ -10883,9 +11428,9 @@
             // 23 ĐỊA DANH THƯỜNG CHƯA DỌN: 3 THẺ ĐỀU CÓ ẢNH .WEBP ĐỒNG ĐỀU + 9 KHU DÂN CƯ DÙNG TIN ĐỒN + 45% ĐỘT BIẾN 2 SỰ KIỆN
             const isInhabited = isInhabitedNode(node);
             const isSafeZoneRest = Boolean(node.isBase || isInhabited || Number(node.tier || 1) <= 2);
-            const scavengeArt = getActionArt("scavenge");
-            const rumorArt = getActionArt("rumor_contract");
-            const restArt = isInhabited || node.isBase ? getActionArt("rest_safe") : getActionArt("rest_camp");
+            const scavengeArt = pickContextActionArt("scavenge", node.order, activeRun.runSeed);
+            const rumorArt = pickContextActionArt("rumor", node.order, activeRun.runSeed);
+            const restArt = pickContextActionArt("rest", node.order, activeRun.runSeed);
             const dyn2 = getOrRollDynamicEvent2(node);
             const dyn2Def = (dyn2 && dyn2.eventId) ? getDynamicEvent2Def(dyn2.eventId, node) : null;
 
@@ -11048,8 +11593,9 @@
                 </div>
             `;
         } else if (encState.resolved) {
-            const pend = encState.isRoadEncounter ? activeRun.pendingTravelResume : null;
-            const pendDestNode = pend ? getNodeByOrder(pend.destOrder) : null;
+            const pend = encState.isRoadEncounter ? (activeRun.pendingTravel || activeRun.pendingTravelResume) : null;
+            const pendTargetOrd = pend ? Number(pend.targetNodeId || pend.destOrder || 0) : 0;
+            const pendDestNode = pendTargetOrd > 0 ? getNodeByOrder(pendTargetOrd) : null;
             const lm = encState.locMeta;
             const hubRem = (lm && lm.isMajorDistrict) ? getRemainingHubDistricts(lm.order) : [];
             bodyHtml = `
@@ -11061,8 +11607,8 @@
                         ? `<button type="button" class="exp-march-btn" data-hub-continue-scan="${lm.order}">⚡ Quét tiếp phân khu khác (-8% Pin · còn ${hubRem.length})</button>`
                         : ""}
                     ${pend && pendDestNode
-                        ? `<button type="button" class="exp-march-btn is-pip" data-resume-road-travel="${pendDestNode.order}">▶ TIẾP TỤC HÀNH QUÂN TỚI #${padOrder2(pendDestNode.order)} ${esc(pendDestNode.shortName)}</button>
-                           <button type="button" class="exp-mode-btn" data-exp-go-map="1">🗺️ Dừng ở mốc gần nhất</button>`
+                        ? `<button type="button" class="exp-march-btn is-pip" data-resume-road-travel="${pendDestNode.order}">▶ Tiếp tục hành quân tới #${padOrder2(pendDestNode.order)} ${esc(pendDestNode.shortName)}</button>
+                           <button type="button" class="exp-mode-btn" data-cancel-pending-travel="1">⏹ Dừng lại tại #${padOrder2(activeRun.currentOrder)}</button>`
                         : `<button type="button" class="exp-march-btn is-pip" data-exp-go-map="1">🗺️ QUAY VỀ BẢN ĐỒ (⚡ ${activeRun.fusionCore}% PIN · 🟡 ${activeRun.runCaps} CAPS)</button>`}
                 </div>
             `;
@@ -11439,22 +11985,24 @@
                                 const acq = canAcquirePerkInRun(pk.slug);
                                 const price = calcShopPrice(ps.basePrice, ord, 0, isRoam);
                                 const blockedFull = !ps.bought && acq.isFull;
-                                const btnDisabled = ps.bought || !acq.ok || activeRun.runCaps < price;
+                                const canBuyStash = blockedFull && activeRun.runCaps >= price;
+                                const btnAction = blockedFull ? "buy_perk_stash" : "buy_perk";
+                                const btnDisabled = ps.bought || (!blockedFull && !acq.ok) || activeRun.runCaps < price;
                                 const btnTxt = ps.bought
                                     ? "✓ ĐÃ MUA"
-                                    : (blockedFull ? `🔒 ĐẦY KHE (${pSlot.used}/${pSlot.max})` : `${curR > 0 ? "▲ Nâng Rank" : "Mua"} · 🟡 ${price}`);
+                                    : (blockedFull ? `🃏 Mua cất Kho · 🟡 ${price}` : `${curR > 0 ? "▲ Nâng Rank" : "Mua"} · 🟡 ${price}`);
                                 return `
-                                    <div class="exp-shop-perk-card ${ps.bought ? "is-sold" : ""} ${curR > 0 ? "is-rank-up" : ""} ${blockedFull ? "is-cap-locked" : ""}">
+                                    <div class="exp-shop-perk-card ${ps.bought ? "is-sold" : ""} ${curR > 0 ? "is-rank-up" : ""} ${blockedFull ? "is-stash-offer" : ""}">
                                         <button type="button" class="exp-perk-zoom-dot" data-perk-zoom="${esc(pk.slug)}" title="Phóng to ${esc(pk.name)}">i</button>
                                         <div class="exp-shop-pk-top">
                                             <img class="vg-perk-ico" src="${esc(pk.icon)}" alt="${esc(pk.name)}" decoding="async">
                                             <div>
                                                 <div class="exp-shop-pk-name">${esc(pk.name)}</div>
-                                                <div class="exp-shop-pk-meta">[${esc(pk.special_col)}] ${curR > 0 ? `<strong style="color:#fbbf24;">▲ R${curR}➔R${Math.min(3, curR + 1)}</strong>` : "Rank 1 ★"}</div>
+                                                <div class="exp-shop-pk-meta">[${esc(pk.special_col)}] ${curR > 0 ? `<strong style="color:#fbbf24;">▲ R${curR}➔R${Math.min(3, curR + 1)}</strong>` : (blockedFull ? `<strong style="color:#38bdf8;">🃏 Vào Kho Dự Bị</strong>` : "Rank 1 ★")}</div>
                                             </div>
                                         </div>
                                         <div class="exp-shop-pk-desc">${esc(pk.combat_desc)}</div>
-                                        <button type="button" class="exp-shop-mini-btn buy full ${blockedFull ? "cap-locked" : ""}" data-shop-action="buy_perk" data-shop-param="${pIdx}" ${btnDisabled ? "disabled" : ""}>
+                                        <button type="button" class="exp-shop-mini-btn buy full ${blockedFull ? (canBuyStash ? "is-stash" : "cap-locked") : ""}" data-shop-action="${btnAction}" data-shop-param="${pIdx}" ${btnDisabled ? "disabled" : ""}>
                                             ${btnTxt}
                                         </button>
                                     </div>
@@ -11475,7 +12023,7 @@
         const sp = computeSquadSpecialMax(activeRun.party || []);
         const lck = (sp.L && sp.L.val) || 6;
         const winRate = Math.min(82, 46 + lck * 4 + (hasRunPerk("scrounger") ? 15 : 0));
-        const scavengeArt = getActionArt("scavenge");
+        const scavengeArt = pickContextActionArt("scavenge", node.order, activeRun.runSeed);
 
         vp.innerHTML = `
             <div class="exp-explore-screen">
@@ -11511,7 +12059,7 @@
         if (!node || !rc) return;
         const hasOffline = (activeRun.party || []).some((u) => u && (u.offline || u.hp <= 0));
         const safeNow = Boolean(rc.isSafeRest || rc.securedByPin);
-        const restArt = (isInhabitedNode(node) || node.isBase) ? getActionArt("rest_safe") : getActionArt("rest_camp");
+        const restArt = pickContextActionArt("rest", node.order, activeRun.runSeed);
 
         vp.innerHTML = `
             <div class="exp-explore-screen">
@@ -11866,7 +12414,7 @@
                         <span class="exp-perk-cap-pill ${pSlot.isFull ? "is-full" : ""}" id="expRewardSlotPill">PERK: ${pSlot.used} / ${pSlot.max}</span>
                     </div>
                     <h3 class="exp-reward-title">CHỌN 1 TRONG 3 PERK VAULT GIRL CỘNG DỒN</h3>
-                    ${pSlot.isFull ? `<div class="exp-reward-cap-note">🔒 Đã đầy ${pSlot.used}/${pSlot.max} khe Perk — Chỉ nhận được thẻ <strong>▲ NÂNG RANK</strong> (hoặc bấm ⛺ CAMP soi đội / tìm Lab Tiến sĩ Persica mở thêm khe!).</div>` : ""}
+                    ${pSlot.isFull ? `<div class="exp-reward-cap-note">🔒 Đã đầy ${pSlot.used}/${pSlot.max} khe Chỉ Huy — Có thể <strong>▲ NÂNG RANK</strong>, bấm <strong>🃏 Cất vào Kho Dự Bị</strong> để đổi sau trong ⛺ CAMP, hoặc tìm Lab Persica mở thêm khe!</div>` : ""}
                 </div>
                 <div class="exp-reward-grid">
                     ${choices.map((pk) => {
@@ -11878,12 +12426,15 @@
                         const starsNext = "★".repeat(nextR);
                         const multTxt = nextR === 3 ? "×2.1 MAX" : (nextR === 2 ? "×1.5" : "×1.0");
                         const btnLbl = blockedFull
-                            ? `🔒 ĐẦY KHE (${pSlot.used}/${pSlot.max})`
+                            ? `🃏 CẤT VÀO KHO DỰ BỊ (${starsNext})`
                             : (isUp ? `▲ NÂNG LÊN RANK ${nextR} ${starsNext}` : `★ NHẬN PERK (${starsNext})`);
+                        const btnDataAttr = blockedFull
+                            ? `data-stash-reward-perk="${esc(pk.slug)}"`
+                            : `data-pick-reward-perk="${esc(pk.slug)}"`;
                         return `
-                            <div class="exp-reward-card ${isUp ? "is-rank-up" : ""} ${blockedFull ? "is-cap-locked" : ""}">
+                            <div class="exp-reward-card ${isUp ? "is-rank-up" : ""} ${blockedFull ? "is-stash-offer" : ""}">
                                 <button type="button" class="exp-perk-zoom-dot" style="top:8px;right:8px;width:22px;height:22px;font-size:12px;" data-perk-zoom="${esc(pk.slug)}" title="Phóng to ${esc(pk.name)}">i</button>
-                                ${isUp ? `<span class="exp-rankup-badge">▲ NÂNG RANK R${curR} ➔ R${nextR} (${multTxt})</span>` : `<span class="exp-ranknew-badge">RANK ${nextR} ${starsNext}</span>`}
+                                ${isUp ? `<span class="exp-rankup-badge">▲ NÂNG RANK R${curR} ➔ R${nextR} (${multTxt})</span>` : (blockedFull ? `<span class="exp-ranknew-badge is-stash">🃏 CẤT KHO · R${nextR}</span>` : `<span class="exp-ranknew-badge">RANK ${nextR} ${starsNext}</span>`)}
                                 <div class="exp-reward-icon-box">
                                     <img class="vg-perk-ico" src="${esc(pk.icon)}" alt="${esc(pk.name)}" decoding="async">
                                 </div>
@@ -11893,7 +12444,7 @@
                                     <span class="perk-zoom-tag enc">[${esc(pk.encounter_tag)}]</span>
                                 </div>
                                 <div class="exp-reward-desc">${esc(pk.combat_desc)}</div>
-                                <button type="button" class="exp-reward-pick-btn ${isUp ? "is-rank-up" : ""} ${blockedFull ? "is-cap-locked" : ""}" data-pick-reward-perk="${esc(pk.slug)}" ${acq.ok ? "" : "disabled"}>
+                                <button type="button" class="exp-reward-pick-btn ${isUp ? "is-rank-up" : ""} ${blockedFull ? "is-stash" : ""}" ${btnDataAttr} ${(!blockedFull && !acq.ok) ? "disabled" : ""}>
                                     ${btnLbl}
                                 </button>
                             </div>
@@ -11930,68 +12481,269 @@
         `;
     }
 
-    // --- STATE: CAMP (CỘNG HƯỞNG 7 CỘT S.P.E.C.I.A.L. · TÚI 10 MÓN · KHO 97 PERK & RANK) ---
+    // --- STATE: CAMP (V6.1b: BẢNG PERK 7 CỘT KIỂU FALLOUT 76 · 7 ẢNH VAULT GIRL S.P.E.C.I.A.L. · KHO THẺ DỰ BỊ · DÙNG TÚI ĐỒ TRỰC TIẾP) ---
     function renderViewportCamp(vp) {
         const data = getExpData();
-        const unlockedSet = getUnlockedPerkSlugSet(activeRun.party || []);
-        const activeSlugs = new Set(getRunAllPerkSlugs());
+        const perksMap = (data && data.perks) || {};
+        const totalCatalogPerks = Object.keys(perksMap).length || 97;
         const synCounts = computeSynergyCounts();
         const synDefs = (data && data.synergies) || {};
-        const allPerks = Object.values((data && data.perks) || {});
-        const sortedPerks = allPerks.sort((a, b) => {
-            const ae = activeSlugs.has(a.slug) ? 2 : (unlockedSet.has(a.slug) ? 1 : 0);
-            const be = activeSlugs.has(b.slug) ? 2 : (unlockedSet.has(b.slug) ? 1 : 0);
-            return be - ae || a.name.localeCompare(b.name);
-        });
+        const spStats = computeSquadSpecialMax(activeRun.party || []);
         const pSlot = getPerkSlotUsage();
-        const bagChipsHtml = Object.values((data && data.fieldItems) || [])
-            .filter((it) => (activeRun.bag[it.id] || 0) > 0)
-            .map((it) => `<span class="exp-camp-bag-chip" title="${esc(it.desc)}">${renderItemIconHtml(it, "is-mini")} ${esc(it.name)} <strong>×${activeRun.bag[it.id]}</strong></span>`)
-            .join("") || `<span style="color:#64748b;">Túi trống</span>`;
+        const innateMap = getSquadInnatePerkMap();
+        const innateSlugs = Object.keys(innateMap);
+        const cmdSlugs = (activeRun.activePerks || []).filter((sl) => Boolean(perksMap[sl]));
+        const stash = Array.isArray(activeRun.perkStash) ? activeRun.perkStash.filter((it) => it && perksMap[it.slug]) : [];
+        const inBattle = Boolean(activeRun.battle);
+        const activeTab = activeRun.campTab === "bag" ? "bag" : "stash";
+        const selSlug = String(activeRun.campSelectedPerk || "");
+        const openSynCol = String(activeRun.campOpenSynCol || "");
+        const totalBagItems = getTotalBagCount();
 
-        vp.innerHTML = `
-            <div class="exp-camp-screen">
-                <div class="exp-camp-head">
-                    <div>
-                        <h4 class="exp-camp-title">⛺ TRẠM DÃ CHIẾN · CỘNG HƯỞNG 7 CỘT &amp; KHO ${sortedPerks.length} PERK <span class="exp-perk-cap-pill ${pSlot.isFull ? "is-full" : ""}" style="margin-left:6px;">PERK: ${pSlot.used}/${pSlot.max}</span></h4>
-                        <div style="font-size:11.5px;color:#94a3b8;margin-top:3px;">
-                            🟡 <strong>${activeRun.runCaps} Caps</strong> · ⚙️ +${activeRun.runTechScrap || 0} Tech Scrap
-                        </div>
-                        <div class="exp-camp-bag-row">${bagChipsHtml}</div>
-                    </div>
-                    <button type="button" class="exp-mode-btn" data-exp-camp-back="1">↩ Quay lại${activeRun.prevScreen === "REWARD" ? " chọn Perk" : ""}</button>
-                </div>
-                ${renderSpecialBarHtml(activeRun.party || [])}
-                <div class="exp-syn-bar" aria-label="Bảng Cộng Hưởng 7 cột S.P.E.C.I.A.L.">
-                    ${SPECIAL_COLS.map(({ k }) => {
-                        const cnt = synCounts[k] || 0;
-                        const sDef = synDefs[k] || { name: k, t2: "", t4: "" };
-                        const tierCls = cnt >= 4 ? "tier4" : (cnt >= 2 ? "tier2" : "");
-                        const activeDesc = cnt >= 4 ? sDef.t4 : (cnt >= 2 ? sDef.t2 : `Cần 2 Perk [${k}]: ${sDef.t2}`);
+        // Nhóm các lá Perk đang kích hoạt theo đúng 7 cột S.P.E.C.I.A.L.
+        const colEntries = { S: [], P: [], E: [], C: [], I: [], A: [], L: [] };
+        innateSlugs.forEach((sl) => {
+            const pk = perksMap[sl];
+            if (!pk) return;
+            const col = String(pk.special_col || "S").toUpperCase();
+            if (!colEntries[col]) return;
+            colEntries[col].push({
+                kind: "innate",
+                slug: sl,
+                pk,
+                rank: getPerkRank(sl),
+                owners: innateMap[sl] || [],
+            });
+        });
+        cmdSlugs.forEach((sl) => {
+            const pk = perksMap[sl];
+            if (!pk) return;
+            const col = String(pk.special_col || "S").toUpperCase();
+            if (!colEntries[col]) return;
+            colEntries[col].push({
+                kind: "cmd",
+                slug: sl,
+                pk,
+                rank: getPerkRank(sl),
+                owners: [],
+            });
+        });
+
+        const columnsHtml = SPECIAL_COLS.map(({ k, full }) => {
+            const cnt = synCounts[k] || 0;
+            const sDef = synDefs[k] || { name: full, t2: "", t4: "" };
+            const spVal = (spStats[k] && spStats[k].val) || 0;
+            const tierCls = cnt >= 4 ? "is-syn4" : (cnt >= 2 ? "is-syn2" : "");
+            const synBadgeTxt = cnt >= 4 ? `${cnt}/4 ★★` : (cnt >= 2 ? `${cnt}/4 ★` : `${cnt}/4`);
+            const spImg = getSpecialIcon(k);
+            const cards = colEntries[k] || [];
+            const isSynOpen = openSynCol === k;
+
+            const cardsHtml = cards.length
+                ? cards.map((entry) => {
+                    const pk = entry.pk;
+                    const vis = getPerkVisualMeta(pk);
+                    const stars = "★".repeat(Math.max(1, Math.min(3, entry.rank || 1)));
+                    if (entry.kind === "innate") {
+                        const ownerTxt = entry.owners.length ? entry.owners.join(", ") : "Đội hình";
                         return `
-                            <div class="exp-syn-pill ${tierCls}" title="${esc(sDef.name)} — [2]: ${esc(sDef.t2)} | [4]: ${esc(sDef.t4)}">
-                                <div class="exp-syn-top"><strong>${k}</strong><span>${cnt}/4${cnt >= 4 ? " ★MAX" : (cnt >= 2 ? " ★" : "")}</span></div>
-                                <div class="exp-syn-desc">${esc(activeDesc)}</div>
+                            <div class="exp-f76-card is-innate" data-perk-zoom="${esc(pk.slug)}" role="button" tabindex="0" title="Nội tại T-Doll (${esc(ownerTxt)}) — Không tốn Khe Chỉ Huy · Bấm xem HD (i)">
+                                <div class="exp-f76-card-top">
+                                    <span class="exp-f76-badge-innate">🔒 ĐỘI</span>
+                                    <span class="exp-f76-stars">${stars}</span>
+                                </div>
+                                <div class="exp-f76-card-body">
+                                    <img class="vg-perk-ico exp-f76-perk-ico" src="${esc(vis.icon)}" alt="${esc(vis.name)}" decoding="async">
+                                    <div class="exp-f76-card-name">${esc(vis.name)}</div>
+                                </div>
+                                <div class="exp-f76-card-sub">${esc(ownerTxt)}</div>
                             </div>
                         `;
-                    }).join("")}
+                    }
+                    const isExp = selSlug === pk.slug;
+                    return `
+                        <div class="exp-f76-card is-cmd ${isExp ? "is-expanded" : ""} ${pk.isAltCrossover ? "is-alt" : ""} ${vis.isV2 ? "is-v2" : ""}" data-camp-select-perk="${esc(pk.slug)}">
+                            <button type="button" class="exp-f76-zoom-btn" data-perk-zoom="${esc(pk.slug)}" title="🔍 Chi tiết HD (${esc(vis.name)})" aria-label="Xem HD ${esc(vis.name)}">i</button>
+                            <div class="exp-f76-card-top">
+                                <span class="exp-f76-badge-cmd">★ CHỈ HUY</span>
+                                <span class="exp-f76-stars">${stars}</span>
+                            </div>
+                            <div class="exp-f76-card-body">
+                                <img class="vg-perk-ico exp-f76-perk-ico" src="${esc(vis.icon)}" alt="${esc(vis.name)}" decoding="async">
+                                <div class="exp-f76-card-name">${esc(vis.name)}</div>
+                            </div>
+                            <div class="exp-f76-card-actions">
+                                ${isExp ? `<button type="button" class="exp-f76-act-btn is-info" data-perk-zoom="${esc(pk.slug)}">🔍 Chi tiết (i)</button>` : ""}
+                                <button type="button" class="exp-f76-act-btn is-unequip" data-camp-unequip="${esc(pk.slug)}" ${inBattle ? "disabled" : ""} title="${inBattle ? "Chỉ đổi ngoài trận" : "Tháo xuống Kho Dự Bị (giữ nguyên Rank)"}">⬇️ ${isExp ? "Tháo xuống Kho" : "Tháo"}</button>
+                                <button type="button" class="exp-f76-act-btn is-salvage" data-camp-salvage="${esc(pk.slug)}" data-salvage-src="active" ${inBattle ? "disabled" : ""} title="${inBattle ? "Chỉ đổi ngoài trận" : "Rã lấy +30 Run Caps"}">💰 ${isExp ? "Rã (+30 Caps)" : "+30"}</button>
+                                ${inBattle && isExp ? `<span class="exp-f76-battle-lock">Chỉ đổi ngoài trận</span>` : ""}
+                            </div>
+                        </div>
+                    `;
+                }).join("")
+                : `<div class="exp-f76-empty">Trống</div>`;
+
+            return `
+                <div class="exp-f76-col ${tierCls}" data-f76-col="${k}">
+                    <button type="button" class="exp-f76-col-head ${isSynOpen ? "is-tip-open" : ""}" data-camp-syn-col="${k}" title="${esc(sDef.name)} — [2]: ${esc(sDef.t2)} | [4]: ${esc(sDef.t4)}">
+                        <div class="exp-f76-art-wrap">
+                            <img class="exp-f76-sp-img" src="${esc(spImg)}" alt="${esc(full)}" decoding="async">
+                        </div>
+                        <div class="exp-f76-col-meta">
+                            <span class="exp-f76-letter">${k} <strong>${spVal}</strong></span>
+                            <span class="exp-f76-syn-pill ${tierCls}">${synBadgeTxt}</span>
+                        </div>
+                        <div class="exp-f76-syn-popover" role="tooltip">
+                            <div class="exp-f76-pop-title">${esc(sDef.name || full)} (${cnt}/4)</div>
+                            <div class="exp-f76-pop-row ${cnt >= 2 ? "is-on" : ""}"><strong>[2]</strong> ${esc(sDef.t2)}</div>
+                            <div class="exp-f76-pop-row ${cnt >= 4 ? "is-on" : ""}"><strong>[4]</strong> ${esc(sDef.t4)}</div>
+                        </div>
+                    </button>
+                    <div class="exp-f76-col-cards">${cardsHtml}</div>
                 </div>
-                <div class="exp-camp-perk-grid">
-                    ${sortedPerks.map((pk) => {
-                        const r = getPerkRank(pk.slug);
-                        const isEq = r > 0;
-                        const isUnl = unlockedSet.has(pk.slug) || isEq;
-                        const vis = getPerkVisualMeta(pk);
-                        return `
-                            <button type="button" class="exp-camp-perk-card ${isEq ? "equipped" : (isUnl ? "" : "locked")} ${pk.isAltCrossover ? "is-alt" : ""} ${vis.isV2 ? "is-v2" : ""}" data-perk-zoom="${esc(pk.slug)}" title="Bấm phóng to ${esc(vis.name)} [${esc(pk.encounter_tag)}]">
-                                <img class="vg-perk-ico ${isUnl ? "" : "is-locked"}" src="${esc(vis.icon)}" alt="${esc(vis.name)}" decoding="async">
-                                <div class="exp-camp-perk-info">
-                                    <div class="exp-camp-perk-name">${isEq ? `${"★".repeat(r)} ` : ""}${esc(vis.name)} <span style="color:#6ee7b7;font-size:9.5px;">[${esc(pk.special_col)}]</span></div>
-                                    <div class="exp-camp-perk-desc">${esc(vis.desc)}</div>
+            `;
+        }).join("");
+
+        // Nửa dưới — Tab 1: Kho Thẻ Dự Bị (perkStash) | Tab 2: Túi Đồ Dã Chiến (dùng trực tiếp ngoài trận)
+        let bottomPanelHtml = "";
+        if (activeTab === "stash") {
+            if (!stash.length) {
+                bottomPanelHtml = `
+                    <div class="exp-f76-stash-empty" id="expCampStashEmpty">
+                        <span>🃏 Kho Thẻ Dự Bị hiện đang trống — bấm <strong>⬇️ Tháo</strong> trên thẻ Chỉ Huy ở bảng 7 cột phía trên (giữ nguyên Rank ★), hoặc chọn <strong>🃏 Cất vào Kho Dự Bị</strong> khi nhặt Perk lúc đã đầy khe!</span>
+                    </div>
+                `;
+            } else {
+                bottomPanelHtml = `
+                    <div class="exp-f76-stash-grid" id="expCampStashGrid">
+                        ${stash.map((stEntry) => {
+                            const pk = perksMap[stEntry.slug];
+                            if (!pk) return "";
+                            const vis = getPerkVisualMeta(pk);
+                            const stars = "★".repeat(Math.max(1, Math.min(3, stEntry.rank || 1)));
+                            const equipBlocked = inBattle || pSlot.isFull;
+                            const equipTitle = inBattle
+                                ? "Chỉ đổi ngoài trận"
+                                : (pSlot.isFull ? "Đầy khe — hãy tháo bớt 1 lá ở trên" : `Lắp lên cột [${pk.special_col}] (giữ Rank ${stEntry.rank})`);
+                            return `
+                                <div class="exp-f76-stash-card" data-stash-slug="${esc(pk.slug)}">
+                                    <button type="button" class="exp-f76-zoom-btn" data-perk-zoom="${esc(pk.slug)}" title="Xem HD ${esc(vis.name)}">i</button>
+                                    <div class="exp-f76-stash-top">
+                                        <img class="vg-perk-ico" src="${esc(vis.icon)}" alt="${esc(vis.name)}" decoding="async">
+                                        <div class="exp-f76-stash-info">
+                                            <div class="exp-f76-stash-name">${esc(vis.name)} <span class="exp-f76-stash-col">[${esc(pk.special_col)}]</span> <span class="exp-f76-stars">${stars}</span></div>
+                                            <div class="exp-f76-stash-desc">${esc(vis.desc)}</div>
+                                        </div>
+                                    </div>
+                                    <div class="exp-f76-stash-btns">
+                                        <button type="button" class="exp-f76-act-btn is-equip" data-camp-equip-stash="${esc(pk.slug)}" ${equipBlocked ? "disabled" : ""} title="${esc(equipTitle)}">
+                                            ${pSlot.isFull ? "🔒 Đầy khe (tháo bớt 1 lá)" : `⬆️ Lắp lên cột [${esc(pk.special_col)}]`}
+                                        </button>
+                                        <button type="button" class="exp-f76-act-btn is-salvage" data-camp-salvage="${esc(pk.slug)}" data-salvage-src="stash" ${inBattle ? "disabled" : ""}>💰 Rã (+30 Caps)</button>
+                                    </div>
                                 </div>
-                            </button>
-                        `;
-                    }).join("")}
+                            `;
+                        }).join("")}
+                    </div>
+                `;
+            }
+        } else {
+            const RECOVERY_IDS = new Set(["stimpak", "quantum", "x111_chem", "neural_defib"]);
+            const allItems = Object.values((data && data.fieldItems) || {});
+            const ownedItems = allItems
+                .filter((it) => (activeRun.bag[it.id] || 0) > 0)
+                .sort((a, b) => (RECOVERY_IDS.has(b.id) ? 1 : 0) - (RECOVERY_IDS.has(a.id) ? 1 : 0));
+            const allies = activeRun.party || [];
+
+            if (!ownedItems.length) {
+                bottomPanelHtml = `<div class="exp-f76-stash-empty">🎒 Túi Đồ Dã Chiến hiện không còn vật phẩm nào — ghé Trạm Shop hoặc Lục Phế Liệu để bổ sung.</div>`;
+            } else {
+                bottomPanelHtml = `
+                    <div class="exp-f76-bag-grid" id="expCampBagGrid">
+                        ${ownedItems.map((it) => {
+                            const qty = Number(activeRun.bag[it.id] || 0);
+                            const isRec = RECOVERY_IDS.has(it.id);
+                            let actionRowHtml = "";
+                            if (!isRec) {
+                                actionRowHtml = `<span class="exp-f76-combat-only-tag">⚔️ Dùng trong trận</span>`;
+                            } else if (inBattle) {
+                                actionRowHtml = `<span class="exp-f76-combat-only-tag">Đang trong trận — dùng từ nút 🎒 Túi</span>`;
+                            } else if (it.id === "x111_chem") {
+                                const canUse = allies.some((u) => u && !u.offline && u.hp > 0 && (u.hp < u.maxHp || u.glitch));
+                                actionRowHtml = `<button type="button" class="exp-f76-bag-use-btn is-primary" data-camp-use-item="x111_chem" data-camp-ally="-1" ${canUse ? "" : "disabled"}>🧬 Dùng cho cả đội (+50% HP · Xóa Glitch)</button>`;
+                            } else if (it.id === "neural_defib") {
+                                const offList = allies.map((u, idx) => ({ u, idx })).filter(({ u }) => u && (u.offline || u.hp <= 0));
+                                actionRowHtml = offList.length
+                                    ? offList.map(({ u, idx }) => `<button type="button" class="exp-f76-bag-use-btn is-primary" data-camp-use-item="neural_defib" data-camp-ally="${idx}">🔋 Hồi sinh ${esc(getUnitDisplayName(u))}</button>`).join("")
+                                    : `<span class="exp-f76-combat-only-tag">✓ Không có Doll Offline</span>`;
+                            } else if (it.id === "stimpak") {
+                                const hasInjured = allies.some((u) => u && !u.offline && u.hp > 0 && u.hp < u.maxHp);
+                                actionRowHtml = `
+                                    <button type="button" class="exp-f76-bag-use-btn is-primary" data-camp-use-item="stimpak" data-camp-ally="-1" ${hasInjured ? "" : "disabled"}>💉 Hồi Doll yếu nhất</button>
+                                    ${allies.map((u, idx) => {
+                                        if (!u) return "";
+                                        const pct = Math.round((Math.max(0, u.hp) / Math.max(1, u.maxHp)) * 100);
+                                        const dis = u.offline || u.hp <= 0 || u.hp >= u.maxHp;
+                                        return `<button type="button" class="exp-f76-bag-use-btn" data-camp-use-item="stimpak" data-camp-ally="${idx}" ${dis ? "disabled" : ""}>${esc(getUnitDisplayName(u))} (${u.offline ? "OFF" : `${pct}%`})</button>`;
+                                    }).join("")}
+                                `;
+                            } else if (it.id === "quantum") {
+                                const hasNeed = allies.some((u) => u && !u.offline && u.hp > 0 && (u.hp < u.maxHp || (u.rage || 0) < 100));
+                                actionRowHtml = `
+                                    <button type="button" class="exp-f76-bag-use-btn is-primary" data-camp-use-item="quantum" data-camp-ally="-1" ${hasNeed ? "" : "disabled"}>⚡ Dùng nhanh (+HP &amp; 100% Nộ)</button>
+                                    ${allies.map((u, idx) => {
+                                        if (!u) return "";
+                                        const dis = u.offline || u.hp <= 0 || (u.hp >= u.maxHp && (u.rage || 0) >= 100);
+                                        return `<button type="button" class="exp-f76-bag-use-btn" data-camp-use-item="quantum" data-camp-ally="${idx}" ${dis ? "disabled" : ""}>${esc(getUnitDisplayName(u))} (${Math.round(u.rage || 0)}%⚡)</button>`;
+                                    }).join("")}
+                                `;
+                            }
+                            return `
+                                <div class="exp-f76-bag-card ${isRec ? "is-recovery" : "is-combat"}">
+                                    <div class="exp-f76-bag-top">
+                                        <span class="exp-f76-bag-name">${renderItemIconHtml(it, "is-bag")} <strong>${esc(it.name)}</strong></span>
+                                        <span class="exp-f76-bag-qty">×${qty}</span>
+                                    </div>
+                                    <div class="exp-f76-bag-desc">${esc(it.desc)}</div>
+                                    <div class="exp-f76-bag-acts">${actionRowHtml}</div>
+                                </div>
+                            `;
+                        }).join("")}
+                    </div>
+                `;
+            }
+        }
+
+        vp.innerHTML = `
+            <div class="exp-camp-screen is-f76" id="expCampF76Screen">
+                <div class="exp-camp76-head">
+                    <div class="exp-camp76-title-group">
+                        <h4 class="exp-camp76-title">⛺ TRẠM DÃ CHIẾN · BẢNG PERK 7 CỘT</h4>
+                        <div class="exp-camp76-chips">
+                            <span class="exp-perk-cap-pill ${pSlot.isFull ? "is-full" : ""}" id="expCampCmdSlotChip">Khe Chỉ Huy: <strong>${pSlot.used}/${pSlot.max}</strong></span>
+                            <span class="exp-camp76-chip is-innate" id="expCampInnateChip">+${pSlot.innateCount} Nội Tại Đội</span>
+                            <span class="exp-camp76-chip is-caps" id="expCampCapsChip">🟡 ${activeRun.runCaps} Caps</span>
+                            <span class="exp-camp76-chip is-scrap">⚙️ +${activeRun.runTechScrap || 0} Scrap</span>
+                        </div>
+                    </div>
+                    <div class="exp-camp76-head-btns">
+                        <button type="button" class="exp-mode-btn exp-camp76-catalog-btn" id="expCampBrowse97Btn" data-open-camp-catalog="1" title="Tra cứu toàn bộ ${totalCatalogPerks} Perk Vault Girl">📖 Tra cứu ${totalCatalogPerks} Perk</button>
+                        <button type="button" class="exp-mode-btn" data-exp-camp-back="1">↩ Quay lại${activeRun.prevScreen === "REWARD" ? " chọn Perk" : ""}</button>
+                    </div>
+                </div>
+
+                <div class="exp-f76-board" id="expF76Board" aria-label="Bảng Perk 7 cột S.P.E.C.I.A.L. kiểu Fallout 76">
+                    ${columnsHtml}
+                </div>
+
+                <div class="exp-camp76-bottom" id="expCamp76Bottom">
+                    <div class="exp-camp76-tabs" role="tablist">
+                        <button type="button" class="exp-camp76-tab ${activeTab === "stash" ? "active" : ""}" id="expCampTabStash" data-camp-tab="stash" role="tab" aria-selected="${activeTab === "stash" ? "true" : "false"}">🃏 Kho Thẻ Dự Bị (${stash.length})</button>
+                        <button type="button" class="exp-camp76-tab ${activeTab === "bag" ? "active" : ""}" id="expCampTabBag" data-camp-tab="bag" role="tab" aria-selected="${activeTab === "bag" ? "true" : "false"}">🎒 Túi Đồ Dã Chiến (${totalBagItems})</button>
+                    </div>
+                    <div class="exp-camp76-panel">
+                        ${bottomPanelHtml}
+                    </div>
                 </div>
             </div>
         `;
@@ -12029,9 +12781,10 @@
                         ${aliveHackFlags.length ? `<div class="exp-ext-warn" style="border-color:#38bdf8;background:rgba(56,189,248,0.12);color:#e0f2fe;">🤖 Robot Hack Nóng sống sót về tàu ➔ tự động mở khóa cờ phục chế: <strong>${esc(aliveHackFlags.map((fk) => LOGISTICS_FLAG_LABELS[fk] || fk).join(" · "))}</strong>!</div>` : ""}
                         ${needMore ? `<div class="exp-ext-warn">⚠️ Đội hình mới quét <strong>${clearedCnt} / 3 mốc</strong> — chưa đủ tối thiểu 3 mốc để nhận <strong>Thưởng Chính Hằng Ngày</strong>. Bạn vẫn rút an toàn và giữ 100% Tech Scrap quy đổi!</div>` : `<div class="exp-ext-warn" style="border-color:#34d399;background:rgba(16,185,129,0.14);color:#d1fae5;">✓ Đủ điều kiện nhận Thưởng Chính Viễn Chinh theo hệ số Vành Đai <strong>×${Number(activeRun.maxMult).toFixed(1)}</strong>!</div>`}
                         <div class="exp-ext-route"><strong>Lộ trình hành quân:</strong> ${esc(routeNames)}</div>
-                        <div class="exp-action-btns" style="justify-content:flex-end;">
-                            <button type="button" class="exp-mode-btn" data-exp-go-map="1">↩ Tiếp tục hành quân</button>
-                            <button type="button" class="exp-march-btn" data-exp-confirm-extract="1">🚁 XÁC NHẬN RÚT VỀ ELMO</button>
+                        <div class="exp-action-btns exp-extract-3btns" style="justify-content:flex-end;">
+                            <button type="button" class="exp-mode-btn" id="expExtractResumeBtn" data-exp-resume-from-extract="1">↩ Tiếp tục hành quân</button>
+                            <button type="button" class="exp-mode-btn is-pause-lobby" id="expPauseToLobbyBtn" data-exp-pause-lobby="1">⏸ Tạm ẩn về Sảnh (Giữ chuyến)</button>
+                            <button type="button" class="exp-march-btn" id="expConfirmExtractBtn" data-exp-confirm-extract="1">🚁 Chốt chuyến &amp; Rút về Elmo</button>
                         </div>
                     </div>
                 </div>
@@ -12166,6 +12919,7 @@
         const wasRunning = Boolean((activeRun.travel && activeRun.travel.active) || activeRun.isMarching);
         clearTravelTimers({ resetState: true });
         activeRun.roadPopup = null;
+        activeRun.pendingTravel = null;
         activeRun.pendingTravelResume = null;
         activeRun.selectedOrder = activeRun.currentOrder;
         if (wasRunning) {
@@ -12237,12 +12991,30 @@
             addRunLog(`⚠️ Lách qua thất bại (${rp.dodgeRate}%) — buộc tiếp cận hiện trường!`);
         }
 
-        // Nhánh Tiếp cận (hoặc Lách thất bại) -> lưu lộ trình dự kiến & mở thẳng màn Encounter!
+        // Nhánh Tiếp cận (hoặc Lách thất bại) -> lưu đầy đủ lộ trình đang dở (pendingTravel) & mở thẳng màn Encounter!
+        const trPath = Array.isArray(tr.path) ? tr.path.map((x) => Number(x)) : [];
+        const trSeg = Math.max(0, Number(tr.segIdx || 0));
+        const remPath = (trPath.length >= 2 && trSeg < trPath.length - 1)
+            ? trPath.slice(trSeg)
+            : [Number(rp.fromOrder), Number(rp.toOrder)];
+        const finalTargetId = Number(remPath[remPath.length - 1] || remainDest || rp.toOrder || 0);
+        const segKeyResolved = `${Math.min(Number(rp.fromOrder), Number(rp.toOrder))}-${Math.max(Number(rp.fromOrder), Number(rp.toOrder))}`;
         clearTravelTimers({ resetState: true });
         activeRun.roadPopup = null;
-        activeRun.pendingTravelResume = remainDest > 0 && remainDest !== Number(activeRun.currentOrder)
-            ? { destOrder: remainDest, fromOrder: rp.fromOrder, toOrder: rp.toOrder }
-            : null;
+        if (finalTargetId > 0 && finalTargetId !== Number(activeRun.currentOrder)) {
+            activeRun.pendingTravel = {
+                fromId: Number(rp.fromOrder),
+                toId: Number(rp.toOrder),
+                remainingPath: remPath,
+                targetNodeId: finalTargetId,
+                encounterTitle: String((enc && enc.title) || "Tín hiệu lạ trên đường"),
+                resolvedRoadSegKey: segKeyResolved,
+            };
+            activeRun.pendingTravelResume = { destOrder: finalTargetId, fromOrder: Number(rp.fromOrder), toOrder: Number(rp.toOrder) };
+        } else {
+            activeRun.pendingTravel = null;
+            activeRun.pendingTravelResume = null;
+        }
         if (enc && enc.id) {
             openEncounterById(enc.id, "center", { isRoadEncounter: true });
         } else {
@@ -12354,6 +13126,7 @@
 
         // ĐÃ TỚI MỐC ĐÍCH CUỐI
         clearTravelTimers({ resetState: true });
+        activeRun.pendingTravel = null;
         activeRun.pendingTravelResume = null;
         rollCaravanPresenceForNode(target.order);
 
@@ -12433,11 +13206,13 @@
                 pawn.style.left = `${pt.x.toFixed(2)}%`;
                 pawn.style.top = `${pt.y.toFixed(2)}%`;
             }
-            // Kiểm tra nổ Pop-up Random Encounter ở giữa chặng (Safe Route = 0%!)
+            // Kiểm tra nổ Pop-up Random Encounter ở giữa chặng (Safe Route = 0%! Cấm nổ lần 2 trên chặng vừa đánh xong!)
             const midDot = Math.max(1, Math.ceil(dots.length / 2));
+            const curSegKey = `${Math.min(uOrder, vOrder)}-${Math.max(uOrder, vOrder)}`;
             if (tr.dotIdx === midDot && !tr.encCheckedInSeg) {
                 tr.encCheckedInSeg = true;
-                if (!tr.isSafeSeg) {
+                const isJustResolvedSeg = Boolean(tr.skipRoadEncSegKey && tr.skipRoadEncSegKey === curSegKey);
+                if (!tr.isSafeSeg && !isJustResolvedSeg) {
                     const tierMax = Math.max(Number(nu.tier || 1), Number(nv.tier || 1));
                     const chance = tierMax >= 3 ? 0.42 : 0.32;
                     if (forceRoadEncounterNext || Math.random() < chance) {
@@ -12483,6 +13258,106 @@
         arriveAtSegmentNode(cur.order, target.order, true);
     }
 
+    function marchAlongPath(path, opts = {}) {
+        if (!activeRun || !Array.isArray(path) || path.length < 2) return false;
+        const cur = getNodeByOrder(path[0]);
+        const target = getNodeByOrder(path[path.length - 1]);
+        const firstNext = getNodeByOrder(path[1]);
+        if (!cur || !target || !firstNext) return false;
+
+        if (opts && opts.immediate) {
+            activeRun.pendingTravel = null;
+            activeRun.pendingTravelResume = null;
+            for (let i = 0; i < path.length - 1; i++) {
+                const isLast = i === path.length - 2;
+                const r = arriveAtSegmentNode(path[i], path[i + 1], isLast);
+                if (r.stopped) break;
+            }
+            return true;
+        }
+
+        clearTravelTimers({ resetState: true });
+        const tok = activeRun.token;
+        const firstDots = computeSegDots(cur, firstNext);
+        const firstSafe = isSafeRouteEdge(cur.order, firstNext.order);
+        const firstSegKey = `${Math.min(cur.order, firstNext.order)}-${Math.max(cur.order, firstNext.order)}`;
+        const skipSegKey = String((opts && opts.skipRoadEncSegKey) || "");
+        const resumeMid = Boolean(opts && opts.resumeFromMidpoint && skipSegKey && skipSegKey === firstSegKey);
+        const startDotIdx = resumeMid ? Math.min(firstDots.length, Math.max(1, Math.ceil(firstDots.length / 2))) : 0;
+        const initPt = (resumeMid && startDotIdx > 0 && firstDots[startDotIdx - 1]) ? firstDots[startDotIdx - 1] : { x: cur.x, y: cur.y };
+
+        activeRun.isMarching = true;
+        activeRun.marchingTargetOrder = target.order;
+        activeRun.selectedOrder = target.order;
+        activeRun.roadPopup = null;
+        activeRun.pendingTravel = null;
+        activeRun.pendingTravelResume = null;
+        activeRun.travel = {
+            active: true,
+            pausedForPopup: false,
+            path: path.slice(),
+            segIdx: 0,
+            dotIdx: startDotIdx,
+            dotsPerSeg: firstDots.length,
+            dotX: initPt.x,
+            dotY: initPt.y,
+            isSafeSeg: firstSafe,
+            encCheckedInSeg: Boolean(skipSegKey && skipSegKey === firstSegKey),
+            skipRoadEncSegKey: skipSegKey,
+            destOrder: target.order,
+        };
+        playUi("grid_place");
+        renderViewport();
+        syncPartyChibiAnimStates();
+
+        const initDelay = firstSafe ? 70 : 210;
+        travelStepTimer = setTimeout(() => stepTravelTick(tok), initDelay);
+        return true;
+    }
+
+    function resumePendingTravel() {
+        if (!activeRun || !activeRun.pendingTravel) return false;
+        const pt = activeRun.pendingTravel;
+        const curOrd = Number(activeRun.currentOrder || 1);
+        let path = Array.isArray(pt.remainingPath) && pt.remainingPath.length >= 2
+            ? pt.remainingPath.map((x) => Number(x))
+            : findPathBfs(curOrd, Number(pt.targetNodeId || pt.toId || curOrd));
+        if (!path.length || path[0] !== curOrd) {
+            path = findPathBfs(curOrd, Number(pt.targetNodeId || pt.toId || curOrd));
+        }
+        const skipSegKey = pt.resolvedRoadSegKey || `${Math.min(pt.fromId, pt.toId)}-${Math.max(pt.fromId, pt.toId)}`;
+        activeRun.encounter = null;
+        activeRun.roadPopup = null;
+        activeRun.screen = "MAP";
+        if (path.length < 2) {
+            activeRun.pendingTravel = null;
+            activeRun.pendingTravelResume = null;
+            setExpeditionBgm("explore");
+            renderOverlayAll();
+            return false;
+        }
+        const destNode = getNodeByOrder(path[path.length - 1]);
+        setExpeditionBgm("explore");
+        addRunLog(`▶ Tiếp tục hành quân theo lộ trình tới #${padOrder2(path[path.length - 1])}${destNode ? ` ${destNode.shortName}` : ""}...`);
+        return marchAlongPath(path, { skipRoadEncSegKey: skipSegKey, resumeFromMidpoint: true });
+    }
+
+    function cancelPendingTravel() {
+        if (!activeRun) return false;
+        const curN = getNodeByOrder(activeRun.currentOrder);
+        activeRun.pendingTravel = null;
+        activeRun.pendingTravelResume = null;
+        activeRun.encounter = null;
+        activeRun.roadPopup = null;
+        activeRun.screen = "MAP";
+        activeRun.selectedOrder = activeRun.currentOrder;
+        setExpeditionBgm("explore");
+        playUi("click");
+        addRunLog(`⏹ Dừng lại tại #${padOrder2(activeRun.currentOrder)}${curN ? ` ${curN.shortName}` : ""}.`);
+        renderOverlayAll();
+        return true;
+    }
+
     function marchToOrder(targetOrder, opts = {}) {
         if (!activeRun || activeRun.roadPopup) return;
         if (activeRun.travel && activeRun.travel.active) return;
@@ -12514,45 +13389,7 @@
             return;
         }
 
-        if (opts && opts.immediate) {
-            for (let i = 0; i < path.length - 1; i++) {
-                const isLast = i === path.length - 2;
-                const r = arriveAtSegmentNode(path[i], path[i + 1], isLast);
-                if (r.stopped) break;
-            }
-            return;
-        }
-
-        // Bắt đầu chạy thời gian thực từng chấm đen dọc theo lộ trình Multi-Hop BFS!
-        clearTravelTimers({ resetState: true });
-        const tok = activeRun.token;
-        const firstNext = getNodeByOrder(path[1]);
-        const firstDots = computeSegDots(cur, firstNext);
-        const firstSafe = isSafeRouteEdge(cur.order, firstNext.order);
-        activeRun.isMarching = true;
-        activeRun.marchingTargetOrder = target.order;
-        activeRun.selectedOrder = target.order;
-        activeRun.roadPopup = null;
-        activeRun.pendingTravelResume = null;
-        activeRun.travel = {
-            active: true,
-            pausedForPopup: false,
-            path,
-            segIdx: 0,
-            dotIdx: 0,
-            dotsPerSeg: firstDots.length,
-            dotX: cur.x,
-            dotY: cur.y,
-            isSafeSeg: firstSafe,
-            encCheckedInSeg: false,
-            destOrder: target.order,
-        };
-        playUi("grid_place");
-        renderViewport();
-        syncPartyChibiAnimStates();
-
-        const initDelay = firstSafe ? 70 : 210;
-        travelStepTimer = setTimeout(() => stepTravelTick(tok), initDelay);
+        marchAlongPath(path, opts);
     }
 
     function chooseExploreDirection(dir) {
@@ -12904,6 +13741,7 @@
             if (ppModal && ppModal.classList.contains("open")) {
                 if (e.target === ppModal || e.target.closest("#perkPickerCloseBtn")) {
                     ppModal.classList.remove("open");
+                    perkPickerBrowseOnly = false;
                     playUi("modal_close");
                     return;
                 }
@@ -12916,12 +13754,16 @@
                 }
                 const pickCard = e.target.closest("[data-pick-perk-slug]");
                 if (pickCard) {
+                    const slug = pickCard.dataset.pickPerkSlug;
+                    if (perkPickerBrowseOnly) {
+                        openPerkZoomModal(slug);
+                        return;
+                    }
                     if (pickCard.dataset.pickPerkUnlocked !== "1") {
                         const hint = pickCard.dataset.unlockHint || "Hãy chiêu mộ T-Doll sở hữu Perk này trong Gacha để mở khóa!";
                         notify(`🔒 ${hint}`);
                         return;
                     }
-                    const slug = pickCard.dataset.pickPerkSlug;
                     const idx = selectedPerkSlugs.indexOf(slug);
                     if (idx >= 0) selectedPerkSlugs.splice(idx, 1);
                     else if (selectedPerkSlugs.length < 3) selectedPerkSlugs.push(slug);
@@ -13022,8 +13864,19 @@
             const ov = document.getElementById("expeditionOverlay");
             if (!ov || !ov.classList.contains("open") || !activeRun) return;
 
-            if (e.target.closest("#expCloseBtn") || e.target.closest("[data-exp-close-done]")) {
+            if (e.target.closest("[data-exp-close-done]")) {
                 closeExpeditionOverlay();
+                return;
+            }
+            if (e.target.closest("[data-exp-pause-lobby]")) {
+                pauseExpeditionToLobby();
+                return;
+            }
+            if (e.target.closest("[data-exp-resume-from-extract]")) {
+                activeRun.screen = (activeRun.prevScreen && activeRun.prevScreen !== "EXTRACT") ? activeRun.prevScreen : "MAP";
+                setExpeditionBgm(activeRun.screen === "BATTLE" ? "battle" : "explore");
+                playUi("tab");
+                renderOverlayAll();
                 return;
             }
 
@@ -13169,6 +14022,23 @@
                 });
                 playUi("click");
                 addRunLog("💰 Bỏ qua chọn Perk: nhận +35 Run Caps & hồi +10% HP toàn đội!");
+                activeRun.screen = "MAP";
+                activeRun.selectedOrder = activeRun.currentOrder;
+                setExpeditionBgm("explore");
+                renderOverlayAll();
+                return;
+            }
+
+            const rwStashPick = e.target.closest("[data-stash-reward-perk]");
+            if (rwStashPick && activeRun.screen === "REWARD") {
+                const slug = rwStashPick.dataset.stashRewardPerk;
+                clearBattleAnimTimers({ resetDom: false });
+                const minR = Number(activeRun.rewardForcedMinRank || 1);
+                const stRes = stashNewPerkInRun(slug, minR);
+                const data = getExpData();
+                const pk = data && data.perks && data.perks[slug];
+                playUi("grid_optimal");
+                addRunLog(`🃏 Đã cất ${pk ? pk.name : slug} (Rank ${stRes.rank}) vào Kho Thẻ Dự Bị trong ⛺ CAMP!`);
                 activeRun.screen = "MAP";
                 activeRun.selectedOrder = activeRun.currentOrder;
                 setExpeditionBgm("explore");
@@ -13359,15 +14229,76 @@
 
             const resumeRoadBtn = e.target.closest("[data-resume-road-travel]");
             if (resumeRoadBtn) {
-                const destOrd = Number(resumeRoadBtn.dataset.resumeRoadTravel || 0);
-                activeRun.encounter = null;
-                activeRun.pendingTravelResume = null;
-                activeRun.screen = "MAP";
-                setExpeditionBgm("explore");
-                renderOverlayAll();
-                if (destOrd > 0 && destOrd !== Number(activeRun.currentOrder)) {
-                    marchToOrder(destOrd);
+                if (activeRun.pendingTravel) {
+                    resumePendingTravel();
+                } else {
+                    const destOrd = Number(resumeRoadBtn.dataset.resumeRoadTravel || 0);
+                    activeRun.encounter = null;
+                    activeRun.pendingTravelResume = null;
+                    activeRun.screen = "MAP";
+                    setExpeditionBgm("explore");
+                    renderOverlayAll();
+                    if (destOrd > 0 && destOrd !== Number(activeRun.currentOrder)) {
+                        marchToOrder(destOrd);
+                    }
                 }
+                return;
+            }
+
+            if (e.target.closest("[data-cancel-pending-travel]")) {
+                cancelPendingTravel();
+                return;
+            }
+
+            // V6.1b: Thao tác CAMP 7 cột kiểu Fallout 76 (Kho Thẻ Dự Bị · Tháo/Lắp/Rã · Tra cứu 97 Perk · Dùng Túi Đồ trực tiếp)
+            if (e.target.closest("[data-open-camp-catalog]")) {
+                openPerkPickerModal({ browseOnly: true });
+                return;
+            }
+            const campTabBtn = e.target.closest("[data-camp-tab]");
+            if (campTabBtn) {
+                activeRun.campTab = campTabBtn.dataset.campTab === "bag" ? "bag" : "stash";
+                playUi("tab");
+                renderViewport();
+                return;
+            }
+            const campSynColBtn = e.target.closest("[data-camp-syn-col]");
+            if (campSynColBtn) {
+                const col = String(campSynColBtn.dataset.campSynCol || "").toUpperCase();
+                activeRun.campOpenSynCol = activeRun.campOpenSynCol === col ? "" : col;
+                playUi("click");
+                renderViewport();
+                return;
+            }
+            const campUnequipBtn = e.target.closest("[data-camp-unequip]");
+            if (campUnequipBtn && !campUnequipBtn.disabled) {
+                e.stopPropagation();
+                unequipPerkToStash(campUnequipBtn.dataset.campUnequip);
+                return;
+            }
+            const campEquipStashBtn = e.target.closest("[data-camp-equip-stash]");
+            if (campEquipStashBtn && !campEquipStashBtn.disabled) {
+                e.stopPropagation();
+                equipPerkFromStash(campEquipStashBtn.dataset.campEquipStash);
+                return;
+            }
+            const campSalvageBtn = e.target.closest("[data-camp-salvage]");
+            if (campSalvageBtn && !campSalvageBtn.disabled) {
+                e.stopPropagation();
+                salvagePerkForCaps(campSalvageBtn.dataset.campSalvage, campSalvageBtn.dataset.salvageSrc || "active");
+                return;
+            }
+            const campUseItemBtn = e.target.closest("[data-camp-use-item]");
+            if (campUseItemBtn && !campUseItemBtn.disabled) {
+                useFieldItemInCamp(campUseItemBtn.dataset.campUseItem, Number(campUseItemBtn.dataset.campAlly ?? -1));
+                return;
+            }
+            const campSelectPerkCard = e.target.closest("[data-camp-select-perk]");
+            if (campSelectPerkCard && !e.target.closest("[data-perk-zoom]")) {
+                const slug = String(campSelectPerkCard.dataset.campSelectPerk || "");
+                activeRun.campSelectedPerk = activeRun.campSelectedPerk === slug ? "" : slug;
+                playUi("click");
+                renderViewport();
                 return;
             }
 
@@ -13395,7 +14326,6 @@
                 if (activeRun.screen === "EXTRACT" && activeRun.extractConfirmed) { closeExpeditionOverlay(); return; }
                 clearBattleAnimTimers({ resetDom: false });
                 activeRun.roadPopup = null;
-                activeRun.pendingTravelResume = null;
                 activeRun.screen = "MAP";
                 activeRun.selectedOrder = activeRun.currentOrder;
                 activeRun.cameraPose = "";
@@ -13591,6 +14521,17 @@
                 renderPrepShell();
             },
             closeOverlay() { closeExpeditionOverlay(); },
+            handleEscapeKey() { handleEscapeKey(); },
+            openExtractScreen() { openExtractScreen(); },
+            pauseToLobby() { return pauseExpeditionToLobby(); },
+            resumePausedRun() { return resumePausedExpedition(); },
+            resumePendingTravel() { return resumePendingTravel(); },
+            cancelPendingTravel() { return cancelPendingTravel(); },
+            unequipPerkToStash(slug) { return unequipPerkToStash(slug); },
+            equipPerkFromStash(slug) { return equipPerkFromStash(slug); },
+            salvagePerkForCaps(slug, src) { return salvagePerkForCaps(slug, src); },
+            useFieldItemInCamp(itemId, allyIdx) { return useFieldItemInCamp(itemId, allyIdx); },
+            pickContextActionArt(kind, nodeId, seed) { return pickContextActionArt(kind, nodeId, seed); },
             clearBattleAnimTimers() { clearBattleAnimTimers(); },
             getPreloadCount() { return preloadedSquadImages.length; },
             skipCutIn() { forceCloseCutIn(); },
@@ -13631,6 +14572,10 @@
                     campaign: activeRun.campaign ? Object.assign({}, activeRun.campaign) : null,
                     perkSlots: getPerkSlotUsage(),
                     activePerks: (activeRun.activePerks || []).slice(),
+                    perkStash: (activeRun.perkStash || []).map((x) => Object.assign({}, x)),
+                    pendingTravel: activeRun.pendingTravel ? Object.assign({}, activeRun.pendingTravel, { remainingPath: (activeRun.pendingTravel.remainingPath || []).slice() }) : null,
+                    runSeed: Number(activeRun.runSeed || 1),
+                    campTab: activeRun.campTab || "stash",
                     persicaExpansions: Number(activeRun.persicaExpansions || 0),
                     ultiAnimOn: isUltiAnimOn(),
                     clearedCount: activeRun.clearedNonBaseOrderList.length,

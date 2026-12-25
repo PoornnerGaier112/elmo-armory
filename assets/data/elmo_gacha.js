@@ -11210,7 +11210,11 @@
         }
         const expOvEl = document.getElementById("expeditionOverlay");
         if (expOvEl && expOvEl.classList.contains("open")) {
-            if (window.__elmoPatrol && typeof window.__elmoPatrol.closeOverlay === "function") {
+            if (window.__elmoPatrol && typeof window.__elmoPatrol.handleEscapeKey === "function") {
+                window.__elmoPatrol.handleEscapeKey();
+            } else if (window.__elmoPatrol && typeof window.__elmoPatrol.openExtractScreen === "function") {
+                window.__elmoPatrol.openExtractScreen();
+            } else if (window.__elmoPatrol && typeof window.__elmoPatrol.closeOverlay === "function") {
                 window.__elmoPatrol.closeOverlay();
             } else {
                 expOvEl.classList.remove("open");
