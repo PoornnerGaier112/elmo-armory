@@ -44,6 +44,36 @@
         L: "assets/patrol/special/l.webp",
     };
     const DYNAMIC_EVENT2_RATE = 0.45;
+    const SHOP_FIXED_ORDERS = new Set([8, 11, 12, 14]);
+    const BOUNTY_TEMPLATES = [
+        {
+            id: "bounty_assaultron",
+            name: "Assaultron Đỏ",
+            enemyId: "fo4_assaultron_dominator",
+            waveEnemyIds: ["fo4_assaultron_dominator", "fo4_scrapbot"],
+            sprite: "assets/patrol/sprites/fo4_assaultron_dominator.webp",
+        },
+        {
+            id: "bounty_gunner",
+            name: "Gunner Tinh Anh",
+            enemyId: "fo4_gunner",
+            waveEnemyIds: ["fo4_gunner", "fo4_turretbot"],
+            sprite: "assets/patrol/sprites/fo4_gunner.webp",
+        },
+        {
+            id: "bounty_deathclaw",
+            name: "Deathclaw Bạch Tạng",
+            enemyId: "fo4_deathclaw",
+            waveEnemyIds: ["fo4_deathclaw"],
+            sprite: "assets/patrol/sprites/fo4_deathclaw.webp",
+        },
+    ];
+    const FUNCTION_MODULE_POOL = [
+        { id: "fc_crit", name: "Mô-đun Chí Mạng", label: "+10% Crit", critAdd: 0.10 },
+        { id: "fc_lifesteal", name: "Mô-đun Hút Máu", label: "+12% Hút máu", lifestealPct: 0.12 },
+        { id: "fc_splash", name: "Mô-đun Nổ Lan", label: "Nổ lan 20% DMG", splashPct: 0.20 },
+        { id: "fc_atk", name: "Mô-đun Công Kích", label: "+12% ATK", atkPct: 0.12 },
+    ];
     const SPECIAL_COLS = [
         { k: "S", full: "Strength (Sức Mạnh)" },
         { k: "P", full: "Perception (Nhận Thức)" },
@@ -69,6 +99,8 @@
     let expDataCache = null;
     let activeRun = null;
     let runToken = 0;
+    let pendingOfferedDirectiveIds = [];
+    let pendingOfferedStartRelicIds = [];
 
     // === V5.4d / V6.0b: QUẢN LÝ TIMER HOẠT ẢNH CHIBI, TRAVEL CHẤM ĐEN & SQUAD-ONLY PRELOAD ===
     const battleAnimTimers = new Set();
@@ -424,6 +456,12 @@
             lastRunDate: typeof src.lastRunDate === "string" ? src.lastRunDate : "",
             weekKey: typeof src.weekKey === "string" ? src.weekKey : "",
             monthKey: typeof src.monthKey === "string" ? src.monthKey : "",
+            hardcoreLunchboxDate: typeof src.hardcoreLunchboxDate === "string" ? src.hardcoreLunchboxDate : "",
+            overstayLunchboxDate: typeof src.overstayLunchboxDate === "string" ? src.overstayLunchboxDate : "",
+            seenRelicIds: Array.isArray(src.seenRelicIds)
+                ? Array.from(new Set(src.seenRelicIds.map((x) => String(x || "").trim()).filter(Boolean)))
+                : [],
+            quirkTriggerCount: Math.max(0, Math.floor(Number(src.quirkTriggerCount || 0)) || 0),
         };
     }
 
@@ -548,9 +586,68 @@
             });
             r.perkStash = cleanStash;
         }
-        if (r.campTab !== "stash" && r.campTab !== "bag") r.campTab = "stash";
+        if (r.campTab !== "stash" && r.campTab !== "bag" && r.campTab !== "relics") r.campTab = "stash";
         if (typeof r.campSelectedPerk !== "string") r.campSelectedPerk = "";
         if (typeof r.campOpenSynCol !== "string") r.campOpenSynCol = "";
+        // V6.2a: Schema Chỉ Thị Tác Chiến đầu chuyến — tương thích 100% save cũ
+        r.directiveId = (typeof r.directiveId === "string" && r.directiveId.trim()) ? r.directiveId.trim() : null;
+        r.directivePicked = Boolean(r.directivePicked);
+        r.offeredDirectiveIds = Array.isArray(r.offeredDirectiveIds)
+            ? Array.from(new Set(r.offeredDirectiveIds.map((x) => String(x || "").trim()).filter(Boolean)))
+            : [];
+        r.bountyNodeId = (r.bountyNodeId !== null && r.bountyNodeId !== undefined && Number(r.bountyNodeId) > 0)
+            ? Number(r.bountyNodeId)
+            : null;
+        r.bountyDefeated = Boolean(r.bountyDefeated);
+        r.bountyMeta = isPlainObject(r.bountyMeta) ? Object.assign({}, r.bountyMeta) : null;
+        r.movesLeft = (r.movesLeft !== null && r.movesLeft !== undefined && Number.isFinite(Number(r.movesLeft)))
+            ? Math.max(0, Math.floor(Number(r.movesLeft)))
+            : null;
+        r.functionCards = Array.isArray(r.functionCards)
+            ? r.functionCards.filter((x) => isPlainObject(x) && x.id).map((x) => Object.assign({}, x))
+            : [];
+        r.anyDollDowned = Boolean(r.anyDollDowned);
+        r.sierraGoldAwarded = Boolean(r.sierraGoldAwarded);
+        r.directiveTipOpen = Boolean(r.directiveTipOpen);
+        // V6.2b: Schema 16 Cổ Vật Đột Phá — tương thích 100% save cũ V6.1b / V6.2a
+        r.relics = Array.isArray(r.relics)
+            ? Array.from(new Set(r.relics.map((x) => String(x || "").trim()).filter(Boolean)))
+            : [];
+        r.maxRelicSlots = Math.max(2, Math.min(3, Math.floor(Number(r.maxRelicSlots || 2)) || 2));
+        r.relicPickedStart = Boolean(r.relicPickedStart);
+        r.offeredStartRelicIds = Array.isArray(r.offeredStartRelicIds)
+            ? Array.from(new Set(r.offeredStartRelicIds.map((x) => String(x || "").trim()).filter(Boolean)))
+            : [];
+        const rawRcd = isPlainObject(r.relicCooldowns) ? r.relicCooldowns : {};
+        r.relicCooldowns = {
+            archimedesSteps: Math.max(0, Math.floor(Number(rawRcd.archimedesSteps || 0)) || 0),
+            lorenzoTurns: Math.max(0, Math.floor(Number(rawRcd.lorenzoTurns || 0)) || 0),
+        };
+        r.relicCounters = isPlainObject(r.relicCounters) ? Object.assign({}, r.relicCounters) : {};
+        r.tololoCarrySlot = Math.max(0, Math.min(3, Math.floor(Number(r.tololoCarrySlot ?? 0)) || 0));
+        r.kremvhArmed = Boolean(r.kremvhArmed);
+        r.relicOffer = isPlainObject(r.relicOffer) ? Object.assign({}, r.relicOffer) : null;
+        r.pendingMidRelicOffer = isPlainObject(r.pendingMidRelicOffer) ? Object.assign({}, r.pendingMidRelicOffer) : null;
+        r.relicDropFlags = isPlainObject(r.relicDropFlags) ? Object.assign({}, r.relicDropFlags) : {};
+        r.archimedesMapMode = Boolean(r.archimedesMapMode);
+        r.relicHudTipId = typeof r.relicHudTipId === "string" ? r.relicHudTipId : "";
+        // V6.2c: Schema Tiến Sâu Vượt Ngưỡng 2 Tầng — tương thích 100% save cũ V6.1b / V6.2a / V6.2b
+        r.overstayTier = Math.max(0, Math.min(2, Math.floor(Number(r.overstayTier || 0)) || 0));
+        r.defeatedBossIds = Array.isArray(r.defeatedBossIds)
+            ? Array.from(new Set(r.defeatedBossIds.map((x) => String(x || "").trim()).filter(Boolean)))
+            : [];
+        r.lastSafeExtractScrap = Math.max(0, Math.floor(Number(r.lastSafeExtractScrap || 0)) || 0);
+        r.chokeNodeId = (r.chokeNodeId !== null && r.chokeNodeId !== undefined && Number(r.chokeNodeId) > 0)
+            ? Number(r.chokeNodeId)
+            : null;
+        r.overstayBossFlatBonus = Math.max(0, Math.floor(Number(r.overstayBossFlatBonus || 0)) || 0);
+        r.overstayTier0FlatAwarded = Boolean(r.overstayTier0FlatAwarded);
+        r.overstayBossMeta = isPlainObject(r.overstayBossMeta) ? Object.assign({}, r.overstayBossMeta) : null;
+        r.overstayTipOpen = Boolean(r.overstayTipOpen);
+        r.overstayDefeatScrap = Math.max(0, Math.floor(Number(r.overstayDefeatScrap || 0)) || 0);
+        r.overstayDefeatSettled = Boolean(r.overstayDefeatSettled);
+        if (r.overstayTier >= 1 && r.maxRelicSlots < 3) r.maxRelicSlots = 3;
+        r.nextBattleQuirkMods = isPlainObject(r.nextBattleQuirkMods) ? Object.assign({}, r.nextBattleQuirkMods) : null;
         return r;
     }
 
@@ -1325,6 +1422,65 @@
         return { staticSrc, idle, move, attack, staticOnly: false };
     }
 
+    function resolveGuestDollInfo(guestLike) {
+        const g = guestLike || {};
+        const allyId = String(g.ally_id || g.allyId || "").trim();
+        const isNonDoll = Boolean(allyId && /^(dinergate_|temp_|comp_|auto_)/i.test(allyId));
+        const candId = String(g.doll_id || g.dollId || g.ownerDollId || "").trim();
+        const rawName = String(g.name || g.label || g.unitName || "").trim();
+        const cleanName = cleanGuestDisplayName(rawName);
+        const stripParen = (s) => String(s || "").replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
+        const targetLow = stripParen(cleanName || rawName);
+        const rosterList = (window.__ELMO_PAYLOAD && window.__ELMO_PAYLOAD.gacha && window.__ELMO_PAYLOAD.gacha.dollRoster) || [];
+
+        let gDoll = null;
+        if (!isNonDoll) {
+            if (candId) {
+                gDoll = rosterList.find((d) => d && d.id === candId) || null;
+            }
+            if (!gDoll && targetLow) {
+                gDoll = rosterList.find((d) => {
+                    if (!d) return false;
+                    const dn = stripParen(d.name);
+                    const g1 = stripParen(d.gfl1_name);
+                    return dn === targetLow || (g1 && g1 === targetLow);
+                }) || null;
+            }
+            if (!gDoll && targetLow) {
+                const firstTok = targetLow.split(" ")[0];
+                if (firstTok && firstTok.length >= 3) {
+                    gDoll = rosterList.find((d) => d && (stripParen(d.name) === firstTok || stripParen(d.gfl1_name) === firstTok)) || null;
+                }
+            }
+        }
+
+        const isGuestTdoll = Boolean(!isNonDoll && gDoll && gDoll.id);
+        const dollId = isGuestTdoll ? String(gDoll.id) : candId;
+        const api = window.__elmoChibiAnim;
+        const staticSrc = isGuestTdoll
+            ? String(
+                gDoll.chibi_gfl1_static
+                || gDoll.chibi_gfl2_static
+                || gDoll.chibi_url
+                || gDoll.portrait_url
+                || (api && typeof api.getStaticByDollId === "function" ? api.getStaticByDollId(dollId) : "")
+                || g.staticSprite
+                || g.sprite
+                || ""
+            ).trim()
+            : String(g.staticSprite || g.sprite || "").trim();
+        const animIdle = isGuestTdoll
+            ? String(gDoll.chibi_anim_idle || g.animIdle || (api && typeof api.getIdleByDollId === "function" ? api.getIdleByDollId(dollId) : "") || "").trim()
+            : "";
+        const animMove = isGuestTdoll
+            ? String(gDoll.chibi_anim_move || g.animMove || (api && typeof api.getMoveByDollId === "function" ? api.getMoveByDollId(dollId) : "") || "").trim()
+            : "";
+        const animAttack = isGuestTdoll
+            ? String(gDoll.chibi_anim_attack || g.animAttack || (api && typeof api.getAttackByDollId === "function" ? api.getAttackByDollId(dollId) : "") || "").trim()
+            : "";
+        return { isGuestTdoll, doll: gDoll, dollId, staticSrc, animIdle, animMove, animAttack };
+    }
+
     function releaseSquadPreloadCache() {
         for (let i = 0; i < preloadedSquadImages.length; i++) {
             try {
@@ -1347,6 +1503,14 @@
             if (a.idle) urls.add(a.idle);
             if (a.move) urls.add(a.move);
             if (a.attack) urls.add(a.attack);
+        });
+        ((activeRun && activeRun.guestAssists) || []).forEach((ga) => {
+            if (!ga || ga.mode !== "temp_slot6" || Number(ga.remainingBattles || 0) <= 0) return;
+            const gi = resolveGuestDollInfo(ga);
+            if (!gi.isGuestTdoll) return;
+            if (gi.animIdle) urls.add(gi.animIdle);
+            if (gi.animMove) urls.add(gi.animMove);
+            if (gi.animAttack) urls.add(gi.animAttack);
         });
         urls.forEach((url) => {
             try {
@@ -1417,13 +1581,18 @@
         if (!ov) return;
         const inBattle = activeRun.screen === "BATTLE" && Boolean(activeRun.battle);
         const b = activeRun.battle;
-        const mapMoving = activeRun.screen === "MAP" && isMapSelectedReachable() && !opts.forceIdle;
+        const forcedState = opts.forceState ? String(opts.forceState).toLowerCase() : "";
+        const mapMoving = forcedState === "move"
+            ? true
+            : (forcedState === "idle" ? false : (activeRun.screen === "MAP" && isMapSelectedReachable() && !opts.forceIdle));
 
         for (let i = 0; i < 4; i++) {
             const u = activeRun.party[i];
             if (!u) continue;
             const isDown = Boolean(u.offline || u.hp <= 0);
-            const st = isDown ? "offline" : (opts.forceIdle ? "idle" : getDesiredPartyAnimState(i));
+            const st = isDown
+                ? "offline"
+                : (forcedState || (opts.forceIdle ? "idle" : getDesiredPartyAnimState(i)));
             const forceRestart = opts.forceRestartIdx === i;
 
             ov.querySelectorAll(`img[data-exp-party-chibi="${i}"]`).forEach((img) => {
@@ -1443,6 +1612,34 @@
             });
         }
 
+        // V6.2d Fix #1: Đồng bộ hoạt ảnh hành quân (move <-> idle) cho T-Doll Chi Viện / Khách Mời tại Ô #6
+        const slot6State = forcedState === "move" || forcedState === "attack" || forcedState === "idle"
+            ? forcedState
+            : ((opts.forceIdle || inBattle) ? "idle" : (mapMoving ? "move" : "idle"));
+        const apiChibi = window.__elmoChibiAnim;
+        ov.querySelectorAll('img[data-exp-slot6-chibi="1"]').forEach((img6) => {
+            const isGuestTdoll = img6.dataset.guestTdoll === "1";
+            if (!isGuestTdoll) return;
+            const dollId6 = String(img6.dataset.dollId || "").trim();
+            if (apiChibi && typeof apiChibi.setChibiAnimState === "function") {
+                apiChibi.setChibiAnimState(img6, slot6State, {
+                    dollId: dollId6,
+                    staticSrc: img6.dataset.staticSrc || "",
+                    idleSrc: img6.dataset.animIdle || "",
+                    moveSrc: img6.dataset.animMove || "",
+                    attackSrc: img6.dataset.animAttack || "",
+                    forceRestart: Boolean(opts.forceRestartSlot6),
+                });
+            } else {
+                img6.dataset.animState = slot6State;
+            }
+            const card6 = img6.closest("#expSlot6GuestCard");
+            if (card6) {
+                card6.dataset.animState = slot6State;
+                card6.classList.toggle("is-moving", slot6State === "move");
+            }
+        });
+
         const mStrip = document.getElementById("expMapMobileSquadStrip");
         if (mStrip) {
             mStrip.classList.toggle("is-moving", Boolean(mapMoving));
@@ -1453,6 +1650,14 @@
                     : (mapMoving ? "🏃 SẴN SÀNG XUẤT KÍCH" : "ĐỘI HÌNH TRỰC CHIẾN");
             }
         }
+    }
+
+    function setPartyAnimState(state, opts = {}) {
+        const st = String(state || "idle").toLowerCase();
+        return syncPartyChibiAnimStates(Object.assign({}, opts, {
+            forceIdle: st === "idle",
+            forceState: (st === "move" || st === "idle" || st === "attack") ? st : "idle",
+        }));
     }
 
     function updatePartyCardsInPlace() {
@@ -1545,7 +1750,13 @@
             if (!img) return;
             img.classList.remove("chibi-fx-attack");
             if (img.dataset.guestTdoll === "1" && api && typeof api.setChibiAnimState === "function") {
-                api.setChibiAnimState(img, "idle", { dollId: img.dataset.dollId || "" });
+                api.setChibiAnimState(img, "idle", {
+                    dollId: img.dataset.dollId || "",
+                    staticSrc: img.dataset.staticSrc || "",
+                    idleSrc: img.dataset.animIdle || "",
+                    moveSrc: img.dataset.animMove || "",
+                    attackSrc: img.dataset.animAttack || "",
+                });
             } else {
                 img.dataset.animState = "idle";
             }
@@ -1567,6 +1778,13 @@
             if (!img) return;
             const isGuestTdoll = Boolean(img.dataset.guestTdoll === "1" || (match && opts.isGuestTdoll));
             const dollId = String((match && opts.dollId) || img.dataset.dollId || "").trim();
+            const animOpts = {
+                dollId,
+                staticSrc: img.dataset.staticSrc || "",
+                idleSrc: img.dataset.animIdle || "",
+                moveSrc: img.dataset.animMove || "",
+                attackSrc: img.dataset.animAttack || "",
+            };
             if (match) {
                 try {
                     if (window.matchMedia && window.matchMedia("(max-width: 768px)").matches) {
@@ -1574,7 +1792,7 @@
                     }
                 } catch (_) {}
                 if (isGuestTdoll && api && typeof api.setChibiAnimState === "function") {
-                    api.setChibiAnimState(img, "attack", { dollId, forceRestart: true });
+                    api.setChibiAnimState(img, "attack", Object.assign({}, animOpts, { forceRestart: true }));
                 } else {
                     img.dataset.animState = "attack";
                     img.classList.remove("chibi-fx-attack");
@@ -1584,7 +1802,7 @@
             } else if (key === supKey || !isActing) {
                 img.classList.remove("chibi-fx-attack");
                 if (isGuestTdoll && api && typeof api.setChibiAnimState === "function") {
-                    api.setChibiAnimState(img, "idle", { dollId });
+                    api.setChibiAnimState(img, "idle", animOpts);
                 } else {
                     img.dataset.animState = "idle";
                 }
@@ -1722,14 +1940,23 @@
         return { used, max, free: Math.max(0, max - used), isFull: used >= max, innateCount };
     }
 
+    function isPerkStackedWithInnate(slug) {
+        if (!activeRun || !slug) return false;
+        return (activeRun.activePerks || []).includes(slug) && getSquadInnatePerkSlugs().includes(slug);
+    }
+
     function getPerkRank(slug) {
         if (!activeRun || !slug) return 0;
         const activeList = activeRun.activePerks || [];
         const innateSlugs = getSquadInnatePerkSlugs();
-        const isActive = activeList.includes(slug) || innateSlugs.includes(slug);
-        if (!isActive) return 0;
-        const r = Number((activeRun.perkRanks && activeRun.perkRanks[slug]) || 0);
-        return r > 0 ? Math.min(3, r) : 1;
+        const inCmd = activeList.includes(slug);
+        const inInnate = innateSlugs.includes(slug);
+        if (!inCmd && !inInnate) return 0;
+        const stored = Math.max(1, Math.min(3, Number((activeRun.perkRanks && activeRun.perkRanks[slug]) || 1)));
+        if (inCmd && inInnate) {
+            return Math.min(3, stored + 1);
+        }
+        return stored;
     }
 
     function getStashedPerkEntry(slug) {
@@ -1775,8 +2002,9 @@
         const rpIdx = (activeRun.runPerks || []).indexOf(slug);
         if (rpIdx >= 0) activeRun.runPerks.splice(rpIdx, 1);
         const innateSlugs = getSquadInnatePerkSlugs();
-        if (!innateSlugs.includes(slug) && activeRun.perkRanks) {
-            delete activeRun.perkRanks[slug];
+        if (activeRun.perkRanks) {
+            if (innateSlugs.includes(slug)) activeRun.perkRanks[slug] = 1;
+            else delete activeRun.perkRanks[slug];
         }
         if (!Array.isArray(activeRun.perkStash)) activeRun.perkStash = [];
         const exist = getStashedPerkEntry(slug);
@@ -1818,16 +2046,17 @@
             activeRun.activePerks.push(slug);
             activeRun.equippedPerks = activeRun.activePerks.slice();
             if (!activeRun.runPerks.includes(slug)) activeRun.runPerks.push(slug);
-            restoredRank = Math.min(3, Math.max(Number(activeRun.perkRanks[slug] || 0), restoredRank));
+            restoredRank = Math.min(3, Math.max(1, restoredRank));
         }
         activeRun.perkRanks[slug] = restoredRank;
+        const effRank = getPerkRank(slug);
         const data = getExpData();
         const pk = data && data.perks && data.perks[slug];
         const nextSlot = getPerkSlotUsage();
         playUi("grid_optimal");
-        addRunLog(`⬆️ Đã lắp ${pk ? pk.name : slug} (Rank ${restoredRank}) lên cột [${pk ? pk.special_col : "?"}] (Khe ${nextSlot.used}/${nextSlot.max}).`);
+        addRunLog(`⬆️ Đã lắp ${pk ? pk.name : slug} (Rank ${effRank}${isPerkStackedWithInnate(slug) ? " · ★ Cộng dồn" : ""}) lên cột [${pk ? pk.special_col : "?"}] (Khe ${nextSlot.used}/${nextSlot.max}).`);
         renderOverlayAll();
-        return { ok: true, slug, rank: restoredRank, slots: nextSlot };
+        return { ok: true, slug, rank: effRank, slots: nextSlot };
     }
 
     function salvagePerkForCaps(slug, source = "active") {
@@ -1851,8 +2080,9 @@
                 const rpIdx = (activeRun.runPerks || []).indexOf(slug);
                 if (rpIdx >= 0) activeRun.runPerks.splice(rpIdx, 1);
                 const innateSlugs = getSquadInnatePerkSlugs();
-                if (!innateSlugs.includes(slug) && activeRun.perkRanks) {
-                    delete activeRun.perkRanks[slug];
+                if (activeRun.perkRanks) {
+                    if (innateSlugs.includes(slug)) activeRun.perkRanks[slug] = 1;
+                    else delete activeRun.perkRanks[slug];
                 }
                 if (activeRun.campSelectedPerk === slug) activeRun.campSelectedPerk = "";
                 removed = true;
@@ -1897,6 +2127,8 @@
         if (!activeRun || !slug) return { ok: false, prevRank: 0, newRank: 0, isUpgrade: false, blockedByCap: false };
         if (!activeRun.perkRanks) activeRun.perkRanks = {};
         if (!Array.isArray(activeRun.activePerks)) activeRun.activePerks = [];
+        const inCmd = activeRun.activePerks.includes(slug);
+        const inInnate = getSquadInnatePerkSlugs().includes(slug);
         const prev = getPerkRank(slug);
         let next = prev;
         if (prev === 0) {
@@ -1906,31 +2138,57 @@
             }
             next = Math.min(3, Math.max(1, Number(minRank) || 1));
             if (!activeRun.activePerks.includes(slug)) activeRun.activePerks.push(slug);
+            activeRun.equippedPerks = activeRun.activePerks.slice();
             if (!activeRun.runPerks.includes(slug)) activeRun.runPerks.push(slug);
+            activeRun.perkRanks[slug] = next;
         } else if (prev < 3) {
             next = Math.min(3, Math.max(prev + 1, Number(minRank) || (prev + 1)));
+            if (inCmd && inInnate) {
+                activeRun.perkRanks[slug] = Math.max(1, Math.min(3, next - 1));
+            } else {
+                activeRun.perkRanks[slug] = next;
+            }
         }
-        activeRun.perkRanks[slug] = next;
+        const effNext = getPerkRank(slug);
         if (LOGISTICS_ALT_ID_SET.has(slug)) {
             if (!Array.isArray(activeRun.seenAltPerksInRun)) activeRun.seenAltPerksInRun = [];
             if (!activeRun.seenAltPerksInRun.includes(slug)) activeRun.seenAltPerksInRun.push(slug);
             recordMetaProgress({ seenAltPerks: [slug] });
         }
-        return { ok: true, prevRank: prev, newRank: next, isUpgrade: prev > 0 && next > prev, blockedByCap: false };
+        checkMaxSynergyAchievement();
+        return { ok: true, prevRank: prev, newRank: effNext, isUpgrade: prev > 0 && effNext > prev, blockedByCap: false };
+    }
+
+    function checkMaxSynergyAchievement() {
+        if (!activeRun) return false;
+        const counts = computeSynergyCounts();
+        const hit4 = Object.values(counts).some((c) => Number(c || 0) >= 4);
+        if (hit4 && window.__elmoAch && typeof window.__elmoAch.record === "function") {
+            window.__elmoAch.record("exp_v62_synergy4", 1);
+        }
+        return hit4;
     }
 
     function computeSynergyCounts() {
         const counts = { S: 0, P: 0, E: 0, C: 0, I: 0, A: 0, L: 0 };
         const data = getExpData();
         if (!data || !data.perks) return counts;
-        const slugs = getRunAllPerkSlugs();
-        slugs.forEach((sl) => {
-            const pk = data.perks[sl];
-            const col = pk && String(pk.special_col || "").toUpperCase();
-            if (col && Object.prototype.hasOwnProperty.call(counts, col)) {
-                counts[col] += 1;
-            }
-        });
+        const addList = (list) => {
+            (list || []).forEach((sl) => {
+                const pk = data.perks[sl];
+                const col = pk && String(pk.special_col || "").toUpperCase();
+                if (col && Object.prototype.hasOwnProperty.call(counts, col)) {
+                    counts[col] += 1;
+                }
+            });
+        };
+        if (!activeRun) {
+            addList(selectedPerkSlugs);
+            return counts;
+        }
+        // V6.2a: Tính đủ điểm Cộng Hưởng 7 cột cho cả 2 nguồn (Nội Tại Đội 🔒 ĐỘI + Perk Chỉ Huy ★ CHỈ HUY)
+        addList(getSquadInnatePerkSlugs());
+        addList((activeRun.activePerks || []).filter(Boolean));
         return counts;
     }
 
@@ -1975,18 +2233,1738 @@
         return cleared;
     }
 
+    // =========================================================================
+    // 1.9. TRỤ CỘT 1 — HỆ THỐNG CHỈ THỊ TÁC CHIẾN ĐẦU CHUYẾN (RUN DIRECTIVES)
+    // =========================================================================
+    function getDirectiveList() {
+        const data = getExpData();
+        return (data && Array.isArray(data.directives)) ? data.directives : [];
+    }
+
+    function getDirectiveDef(id) {
+        if (!id) return null;
+        const target = String(id).trim();
+        return getDirectiveList().find((d) => d && d.id === target) || null;
+    }
+
+    function getRunDirectiveMod(run) {
+        const r = run || activeRun;
+        const id = (r && typeof r.directiveId === "string" && r.directiveId.trim()) ? r.directiveId.trim() : "";
+        const def = id ? getDirectiveDef(id) : null;
+        const mod = {
+            id,
+            def,
+            active: Boolean(def),
+            pinMult: 1.0,
+            radstormThreshold: 0,
+            ring34EnemyShieldPct: 0,
+            scrapMult: 1.0,
+            x111DropBoost: false,
+            robotWeightBoost: false,
+            robotArmorMult: 1.0,
+            robotScrapMult: 1.0,
+            robotSalvageMult: 1.0,
+            hackerRoboticsDmgMult: 1.0,
+            hasBounty: false,
+            hideInitialSuspects: false,
+            roadDodgePenalty: 0,
+            clueCapsBonus: 0,
+            extractCapsMult: 1.0,
+            dmgDealMult: 1.0,
+            dmgTakeMult: 1.0,
+            killRageBonus: 0,
+            eliteBossExtraPerkCard: false,
+            roadSignalChanceAdd: 0,
+            caravanSpawnRate: 0.40,
+            shopDiscountAdd: 0,
+            caravanEscortMult: 1.0,
+            maxMovesLimit: 0,
+            startClueBonus: 0,
+            nodeClearCapsMult: 1.0,
+            stepHpDrainPct: 0,
+            wildHealCapPct: 100,
+            doubleDynamicEvent2: false,
+            sierraNoLossBonus: false,
+            pursuerOutpostInterval: 3,
+            rageGainMult: 1.0,
+            critAdd: 0,
+            outpostDestroyScrapBonus: 0,
+            healMult: 1.0,
+            hardcoreOffline: false,
+            campaignWinDailyLunchbox: false,
+            nightFogRange: 0,
+            nightAccPenalty: 0,
+            turn1FirstShotPenMult: 1.0,
+            rareRobotSalvageBoost: false,
+            glitchRateMult: 1.0,
+            enemyHpMult: 1.0,
+            glitchInvertAtkPerDoll: 0,
+            glitchInvertRagePerDoll: 0,
+            shopLocked: false,
+            grantFunctionCardOnWin: false,
+            doroAnomaly: false,
+        };
+        if (!id || !def) return mod;
+
+        switch (id) {
+            case "DIR_RADSTORM":
+                mod.pinMult = 1.15;
+                mod.radstormThreshold = 20;
+                mod.ring34EnemyShieldPct = 0.15;
+                mod.scrapMult = 1.6;
+                mod.x111DropBoost = true;
+                break;
+            case "DIR_MECHANIST":
+                mod.robotWeightBoost = true;
+                mod.robotArmorMult = 1.15;
+                mod.robotScrapMult = 1.4;
+                mod.robotSalvageMult = 2.0;
+                mod.hackerRoboticsDmgMult = 1.15;
+                break;
+            case "DIR_BOUNTY":
+                mod.hasBounty = true;
+                break;
+            case "DIR_BLACKOUT":
+                mod.hideInitialSuspects = true;
+                mod.roadDodgePenalty = 15;
+                mod.clueCapsBonus = 60;
+                mod.extractCapsMult = 1.5;
+                break;
+            case "DIR_GLASS_CANNON":
+                mod.dmgDealMult = 1.45;
+                mod.dmgTakeMult = 1.45;
+                mod.killRageBonus = 15;
+                mod.scrapMult = 1.35;
+                mod.eliteBossExtraPerkCard = true;
+                break;
+            case "DIR_BLOOD_TRADE":
+                mod.roadSignalChanceAdd = 0.20;
+                mod.caravanSpawnRate = 0.80;
+                mod.shopDiscountAdd = 0.20;
+                mod.caravanEscortMult = 1.5;
+                break;
+            case "DIR_FO1_WATERCHIP":
+                mod.maxMovesLimit = 10;
+                mod.pinMult = 0;
+                mod.startClueBonus = 1;
+                mod.nodeClearCapsMult = 1.8;
+                break;
+            case "DIR_FNV_SIERRA":
+                mod.stepHpDrainPct = 5;
+                mod.wildHealCapPct = 85;
+                mod.doubleDynamicEvent2 = true;
+                mod.sierraNoLossBonus = true;
+                break;
+            case "DIR_FO3_GNR":
+                mod.pursuerOutpostInterval = 2;
+                mod.rageGainMult = 1.20;
+                mod.critAdd = 0.12;
+                mod.outpostDestroyScrapBonus = 60;
+                break;
+            case "DIR_FNV_HARDCORE":
+                mod.healMult = 0.60;
+                mod.hardcoreOffline = true;
+                mod.scrapMult = 2.0;
+                mod.campaignWinDailyLunchbox = true;
+                break;
+            case "DIR_GFL1_NIGHT":
+                mod.nightFogRange = 2;
+                mod.nightAccPenalty = 15;
+                mod.turn1FirstShotPenMult = 1.35;
+                mod.rareRobotSalvageBoost = true;
+                break;
+            case "DIR_GFL_COLLAPSE":
+                mod.glitchRateMult = 2.0;
+                mod.enemyHpMult = 1.20;
+                mod.glitchInvertAtkPerDoll = 0.25;
+                mod.glitchInvertRagePerDoll = 0.20;
+                mod.scrapMult = 1.5;
+                break;
+            case "DIR_PNC_MAGRASEA":
+                mod.shopLocked = true;
+                mod.grantFunctionCardOnWin = true;
+                break;
+            case "DIR_DORO_PROTOCOL":
+                mod.doroAnomaly = true;
+                mod.roadSignalChanceAdd = 0.12;
+                break;
+            default:
+                break;
+        }
+        return mod;
+    }
+
+    function isDoroDirectiveEligible(run) {
+        const r = run || activeRun;
+        if (!r) return false;
+        const hasDoroParty = (r.party || []).some((u) => u && (u.dollId === "doll_doro" || /\bdoro\b/i.test(String(u.name || ""))));
+        if (hasDoroParty) return true;
+        if (r.companion && r.companion.id === "comp_doro") return true;
+        if ((r.activePerks || []).includes("wild_wasteland")) return true;
+        if ((r.party || []).some((u) => u && u.perkSlug === "wild_wasteland")) return true;
+        return false;
+    }
+
+    function rollOfferedDirectives(run, opts = {}) {
+        const all = getDirectiveList();
+        if (!all.length) return [];
+        const visible = all.filter((d) => d && !d.hidden);
+        const specialVisible = visible.filter((d) => Boolean(d.specialPool));
+        const standardVisible = visible.filter((d) => !d.specialPool);
+        const picked = [];
+        const used = new Set();
+
+        const pickOne = (arr) => {
+            const avail = arr.filter((d) => d && !used.has(d.id));
+            if (!avail.length) return null;
+            const chosen = avail[Math.floor(Math.random() * avail.length)];
+            used.add(chosen.id);
+            picked.push(chosen.id);
+            return chosen;
+        };
+
+        // Thẻ ẩn Doro: mở vào rổ bốc (20%) khi đội có Doro (4 ô chính / Ô #5) hoặc Perk Wild Wasteland
+        const doroDef = getDirectiveDef("DIR_DORO_PROTOCOL");
+        if (doroDef && (opts.forceDoro || (isDoroDirectiveEligible(run) && Math.random() < 0.20))) {
+            used.add(doroDef.id);
+            picked.push(doroDef.id);
+        }
+
+        // Bảo đảm luôn có ít nhất 1 thẻ thuộc specialPool: true
+        if (!picked.some((id) => { const d = getDirectiveDef(id); return Boolean(d && d.specialPool); })) {
+            pickOne(specialVisible);
+        }
+        // Bảo đảm có ít nhất 1 thẻ tuyến thường để cân bằng lựa chọn
+        if (picked.length < 3 && standardVisible.length) {
+            pickOne(standardVisible);
+        }
+        // Rút nốt cho đủ 3 lá từ tập hiển thị còn lại
+        while (picked.length < 3 && used.size < visible.length) {
+            pickOne(visible);
+        }
+        // Xáo trộn vị trí 3 thẻ
+        for (let i = picked.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = picked[i];
+            picked[i] = picked[j];
+            picked[j] = tmp;
+        }
+        return picked.slice(0, 3);
+    }
+
+    function isSuspectRadarVisible(run) {
+        const r = run || activeRun;
+        if (!r) return true;
+        const dMod = getRunDirectiveMod(r);
+        if (!dMod.hideInitialSuspects) return true;
+        if (r.bossConfirmed) return true;
+        if (Number(r.bossClues || 0) > 0) return true;
+        if (r.flags && r.flags.bunker_tower_scanned) return true;
+        return false;
+    }
+
+    function isNightAccuracyExempt(run) {
+        const r = run || activeRun;
+        if (!r) return true;
+        if (hasRunPerk("night_person") || hasRunPerk("awareness")) return true;
+        return (r.party || []).some((u) => {
+            if (!u || u.offline || u.hp <= 0) return false;
+            const wc = String(u.wclass || "").toUpperCase();
+            return wc === "HG" || wc === "SMG";
+        });
+    }
+
+    function getFunctionCardTotals(run) {
+        const r = run || activeRun;
+        const res = { count: 0, critAdd: 0, lifestealPct: 0, splashPct: 0, atkPct: 0 };
+        if (!r || !Array.isArray(r.functionCards) || !r.functionCards.length) return res;
+        res.count = r.functionCards.length;
+        r.functionCards.forEach((fc) => {
+            if (!fc) return;
+            res.critAdd += Number(fc.critAdd || 0);
+            res.lifestealPct += Number(fc.lifestealPct || 0);
+            res.splashPct += Number(fc.splashPct || 0);
+            res.atkPct += Number(fc.atkPct || 0);
+        });
+        return res;
+    }
+
+    function getEffectiveHealCeilingHp(unit, run) {
+        if (!unit) return 0;
+        const r = run || activeRun;
+        const dMod = getRunDirectiveMod(r);
+        if (!r || dMod.wildHealCapPct >= 100) return unit.maxHp;
+        const curNode = getNodeByOrder(r.currentOrder);
+        if (curNode && (curNode.isBase || isInhabitedNode(curNode))) return unit.maxHp;
+        const capHp = Math.max(1, Math.round(unit.maxHp * (dMod.wildHealCapPct / 100)));
+        return Math.max(unit.hp, capHp);
+    }
+
+    function healUnitWithDirective(unit, rawHealAmt, opts = {}) {
+        if (!unit || unit.offline || unit.hp <= 0 || rawHealAmt <= 0) return 0;
+        const dMod = getRunDirectiveMod(activeRun);
+        const mult = opts.ignoreHardcoreMult ? 1.0 : dMod.healMult;
+        const scaled = Math.max(1, Math.round(rawHealAmt * mult));
+        const ceilHp = opts.ignoreWildCap ? unit.maxHp : getEffectiveHealCeilingHp(unit, activeRun);
+        const before = unit.hp;
+        unit.hp = Math.min(ceilHp, unit.hp + scaled);
+        return Math.max(0, unit.hp - before);
+    }
+
+    function checkSierraNoLossSecretBonus(isBossWin = false) {
+        if (!activeRun) return false;
+        const dMod = getRunDirectiveMod(activeRun);
+        if (!dMod.sierraNoLossBonus || activeRun.anyDollDowned || activeRun.sierraGoldAwarded) return false;
+        const clearedCnt = (activeRun.clearedNonBaseOrderList || []).length;
+        if (!isBossWin && clearedCnt < 5) return false;
+        activeRun.sierraGoldAwarded = true;
+        adjustRunCaps(180);
+        addRunLog("🪙 Phát hiện 3 Thỏi Vàng nguyên khối trong kho niêm phong: +180 Run Caps!");
+        notify("🪙 Kho niêm phong bật mở: +180 Run Caps!");
+        return true;
+    }
+
+    function pickBountySpawnNode(startOrder) {
+        const data = getExpData();
+        const nodes = (data && Array.isArray(data.nodes)) ? data.nodes : [];
+        const stOrd = Number(startOrder || (activeRun && activeRun.startOrder) || 1);
+        const bossOrd = Number((activeRun && activeRun.bossNodeId) || 0);
+        const cands = nodes.filter((n) => {
+            if (!n || n.isBase || Number(n.order) === stOrd || Number(n.order) === bossOrd) return false;
+            const d = getBfsDistance(stOrd, n.order);
+            return d >= 2 && d <= 4;
+        });
+        const pool = cands.length
+            ? cands
+            : nodes.filter((n) => n && !n.isBase && Number(n.order) !== stOrd && Number(n.order) !== bossOrd);
+        if (!pool.length) return 4;
+        return Number(pool[Math.floor(Math.random() * pool.length)].order);
+    }
+
+    function initBountyTargetForRun() {
+        if (!activeRun) return null;
+        const tpl = BOUNTY_TEMPLATES[Math.floor(Math.random() * BOUNTY_TEMPLATES.length)] || BOUNTY_TEMPLATES[0];
+        const spawnOrd = pickBountySpawnNode(activeRun.currentOrder || activeRun.startOrder || 1);
+        activeRun.bountyNodeId = spawnOrd;
+        activeRun.bountyDefeated = false;
+        activeRun.bountyMeta = Object.assign({}, tpl, { patrolAnchor: 0 });
+        return activeRun.bountyNodeId;
+    }
+
+    function moveBountyTargetOneStep(playerOrd) {
+        if (!activeRun || !activeRun.bountyNodeId || activeRun.bountyDefeated) return null;
+        const curB = Number(activeRun.bountyNodeId);
+        const bNode = getNodeByOrder(curB);
+        if (!bNode || !Array.isArray(bNode.neighbors) || !bNode.neighbors.length) return curB;
+        const meta = activeRun.bountyMeta || (activeRun.bountyMeta = Object.assign({}, BOUNTY_TEMPLATES[0], { patrolAnchor: 0 }));
+        const data = getExpData();
+        const nodes = (data && Array.isArray(data.nodes)) ? data.nodes : [];
+        // Chọn tọa độ tuần tra mới khi chạm anchor cũ, di chuyển bằng thuật toán BFS sẵn có
+        if (!meta.patrolAnchor || Number(meta.patrolAnchor) === curB) {
+            const validAnchors = nodes.filter((n) => n && !n.isBase && Number(n.order) !== curB && Number(n.order) !== Number(activeRun.bossNodeId || 0));
+            if (validAnchors.length) {
+                meta.patrolAnchor = Number(validAnchors[Math.floor(Math.random() * validAnchors.length)].order);
+            }
+        }
+        const step = meta.patrolAnchor ? getNextBfsStep(curB, meta.patrolAnchor) : null;
+        let nextOrd = (step && step.nextNode && step.nextNode !== 1) ? Number(step.nextNode) : 0;
+        if (!nextOrd || nextOrd === curB) {
+            const nbrs = bNode.neighbors.map((x) => Number(x)).filter((x) => x > 1);
+            nextOrd = nbrs.length ? nbrs[Math.floor(Math.random() * nbrs.length)] : curB;
+        }
+        activeRun.bountyNodeId = nextOrd;
+        if (nextOrd !== Number(playerOrd)) {
+            const nNode = getNodeByOrder(nextOrd);
+            addRunLog(`🎯 Tín hiệu Mục Tiêu Truy Nã di chuyển sang #${padOrder2(nextOrd)}${nNode ? ` ${nNode.shortName}` : ""}.`);
+        }
+        return nextOrd;
+    }
+
+    function triggerBountyIntercept(node) {
+        if (!activeRun || !node || activeRun.bountyDefeated) return false;
+        const meta = activeRun.bountyMeta || BOUNTY_TEMPLATES[0];
+        clearTravelTimers({ resetState: true });
+        activeRun.pendingTravel = null;
+        activeRun.pendingTravelResume = null;
+        addRunLog(`🎯 Truy chặn thành công Mục Tiêu Truy Nã tại #${padOrder2(node.order)}: ${meta.name}!`);
+        startBattleForNode(node, {
+            enemyPool: Array.isArray(meta.waveEnemyIds) && meta.waveEnemyIds.length ? meta.waveEnemyIds.slice() : [meta.enemyId],
+            elite: true,
+            capsMult: 1.5,
+            isBountyBattle: true,
+            bountyName: meta.name,
+            label: `Mục Tiêu Truy Nã · ${meta.name}`,
+        });
+        return true;
+    }
+
+    function applyChosenDirective(directiveId, opts = {}) {
+        if (!activeRun) return false;
+        const cleanId = (typeof directiveId === "string" && directiveId.trim()) ? directiveId.trim() : null;
+        const def = cleanId ? getDirectiveDef(cleanId) : null;
+        pendingOfferedDirectiveIds = [];
+        activeRun.directiveId = def ? def.id : null;
+        activeRun.directivePicked = true;
+        activeRun.directiveTipOpen = false;
+        activeRun.bountyNodeId = null;
+        activeRun.bountyDefeated = false;
+        activeRun.bountyMeta = null;
+        activeRun.movesLeft = null;
+        activeRun.functionCards = [];
+        activeRun.selectedOrder = activeRun.currentOrder;
+
+        const dMod = getRunDirectiveMod(activeRun);
+        if (def) {
+            if (dMod.maxMovesLimit > 0) {
+                activeRun.movesLeft = dMod.maxMovesLimit;
+            }
+            if (dMod.startClueBonus > 0) {
+                for (let k = 0; k < dMod.startClueBonus; k++) {
+                    grantBossClue("Dữ liệu khởi hành");
+                }
+            }
+            if (dMod.hasBounty) {
+                const bOrd = initBountyTargetForRun();
+                addRunLog(`🎯 Radar phát hiện 1 mục tiêu tinh anh di động đang tuần tra tại #${padOrder2(bOrd)}!`);
+            }
+            if (dMod.hideInitialSuspects) {
+                addRunLog("📡 Nhiễu Sóng Toàn Diện: Radar mất dấu các tọa độ nghi vấn ban đầu — cần dò Manh Mối hoặc leo tháp #12!");
+            }
+            if (dMod.caravanSpawnRate >= 0.80) {
+                activeRun.flags.carla_unlocked = true;
+                addRunLog("🚚 Tuyến Đường Đỏ Lửa: Các đoàn Caravan tăng tần suất & giảm 20% giá tại Trạm Giao Dịch!");
+            }
+            if (dMod.shopLocked) {
+                addRunLog("🧠 Lỗi Đồng Bộ Mạng Lưới: Toàn bộ 4 Trạm Giao Dịch ngừng hoạt động — sau mỗi trận thắng tự nạp 1 Mô-đun Hàm Số!");
+            }
+            if (dMod.radstormThreshold > 0) {
+                adjustFusionCore(0);
+            }
+            addRunLog(`📡 Tiếp nhận Chỉ Thị: ${def.name}`);
+            playUi("grid_optimal");
+        } else {
+            addRunLog("▶ Hành quân tiêu chuẩn (×1.0) — sẵn sàng bốc Cổ Vật khởi điểm.");
+            playUi("click");
+        }
+
+        // V6.2b: Phút 0 — ngay sau chốt Chỉ Thị chuyển thẳng sang bước 2 gọn nhẹ: Bốc 3 chọn 1 Cổ Vật khởi điểm!
+        const hasCatalog = getRelicList().length > 0;
+        if (opts && Object.prototype.hasOwnProperty.call(opts, "autoRelicId")) {
+            activeRun.relicPickedStart = true;
+            pendingOfferedStartRelicIds = [];
+            if (opts.autoRelicId) equipRelicToRun(opts.autoRelicId, -1, { silentReturn: true });
+            activeRun.screen = "MAP";
+        } else if (!activeRun.relicPickedStart && hasCatalog && !(opts && opts.skipStartRelicPicker)) {
+            if (!Array.isArray(activeRun.offeredStartRelicIds) || activeRun.offeredStartRelicIds.length < 3) {
+                activeRun.offeredStartRelicIds = (Array.isArray(pendingOfferedStartRelicIds) && pendingOfferedStartRelicIds.length === 3)
+                    ? pendingOfferedStartRelicIds.slice()
+                    : rollRelicChoices(3, []);
+            }
+            openRelicPickerScreen({
+                isStart: true,
+                sourceLabel: "KHO VẬT THỂ THU HỒI",
+                choiceIds: activeRun.offeredStartRelicIds.slice(),
+                returnScreen: "MAP",
+            });
+            return true;
+        } else {
+            activeRun.relicPickedStart = true;
+            activeRun.screen = "MAP";
+        }
+
+        setExpeditionBgm("explore");
+        renderOverlayAll();
+        return true;
+    }
+
+    function returnToLobbyFromDirectivePicker() {
+        if (activeRun && Array.isArray(activeRun.offeredDirectiveIds) && activeRun.offeredDirectiveIds.length) {
+            pendingOfferedDirectiveIds = activeRun.offeredDirectiveIds.slice();
+        }
+        closeExpeditionOverlay();
+        notify("↩ Đã quay về Sảnh đổi Đội / Perk — 3 Chỉ Thị vừa bốc vẫn được giữ nguyên!");
+        return true;
+    }
+
+    function getDirectiveHudChipInfo(run) {
+        const r = run || activeRun;
+        const dMod = getRunDirectiveMod(r);
+        if (!r || !dMod.active || !dMod.def) return null;
+        const def = dMod.def;
+        let chipText = def.shortChip || def.name;
+        if (dMod.maxMovesLimit > 0 && r.movesLeft !== null) {
+            chipText = `${def.shortChip} · ${r.movesLeft}/${dMod.maxMovesLimit}`;
+        } else if (dMod.hasBounty) {
+            chipText = r.bountyDefeated ? `${def.shortChip} · Đã hạ` : `${def.shortChip} · #${padOrder2(r.bountyNodeId || 0)}`;
+        } else if (dMod.grantFunctionCardOnWin) {
+            chipText = `${def.shortChip} · ${(r.functionCards || []).length} mô-đun`;
+        }
+        return {
+            chipText,
+            title: def.name,
+            condition: def.condition,
+            reward: def.reward,
+        };
+    }
+
+    function getDirectiveExtractSummary(run, baseCapsConverted, baseScrapGain) {
+        const r = run || activeRun;
+        const dMod = getRunDirectiveMod(r);
+        const capBonus = dMod.extractCapsMult > 1 ? Math.round(baseCapsConverted * (dMod.extractCapsMult - 1)) : 0;
+        const effectiveCaps = baseCapsConverted + capBonus;
+        const scrapBonus = dMod.scrapMult > 1 ? Math.round(baseScrapGain * (dMod.scrapMult - 1)) : 0;
+        const parts = [];
+        if (capBonus > 0) parts.push(`+${capBonus} Run Caps (×${dMod.extractCapsMult.toFixed(1)})`);
+        if (scrapBonus > 0) parts.push(`+${scrapBonus} Tech Scrap (×${dMod.scrapMult.toFixed(2).replace(/\.00$/, ".0")})`);
+        if (dMod.nodeClearCapsMult > 1) parts.push(`×${dMod.nodeClearCapsMult.toFixed(1)} Caps dọn chốt kịp hạn`);
+        if (r && r.bountyDefeated) parts.push("Đã hạ Mục Tiêu Truy Nã (+150 Caps)");
+        if (r && r.sierraGoldAwarded) parts.push("Thưởng ẩn kho niêm phong (+180 Caps)");
+        if (r && Array.isArray(r.functionCards) && r.functionCards.length > 0) parts.push(`${r.functionCards.length} Mô-đun Hàm Số`);
+        return {
+            active: dMod.active,
+            name: dMod.def ? dMod.def.name : "",
+            capBonus,
+            effectiveCaps,
+            scrapBonus,
+            parts,
+        };
+    }
+
+    // =========================================================================
+    // 1.10. TRỤ CỘT 2 — HỆ THỐNG 16 CỔ VẬT ĐỘT PHÁ (4×4 · PHÚT 0 · 5 MÓC CHIẾN ĐẤU)
+    // =========================================================================
+    const RELIC_SALVAGE_CAPS = 60;
+    const RELIC_SALVAGE_SCRAP = 15;
+    const RELIC_SHOP_PRICE = 95;
+
+    function getRelicList() {
+        const data = getExpData();
+        return (data && Array.isArray(data.relics)) ? data.relics : [];
+    }
+
+    function getRelicDef(id) {
+        if (!id) return null;
+        const target = String(id).trim();
+        return getRelicList().find((x) => x && x.id === target) || null;
+    }
+
+    function hasRelic(id, run) {
+        const r = run || activeRun;
+        if (!r || !Array.isArray(r.relics) || !id) return false;
+        return r.relics.includes(String(id).trim());
+    }
+
+    function addRelicLog(msg) {
+        const clean = String(msg || "").trim();
+        if (!clean) return;
+        addRunLog(clean.startsWith("🔮") ? clean : `🔮 ${clean}`);
+    }
+
+    function isNeuralOverclockActiveForUnit(u, run) {
+        const r = run || activeRun;
+        if (!r || !hasRelic("REL_NEURAL_OVERCLOCK", r)) return false;
+        return Boolean(r.radstorm || (u && u.glitch));
+    }
+
+    function rollRelicChoices(count = 3, extraExcludeIds = []) {
+        const all = getRelicList();
+        if (!all.length) return [];
+        const owned = new Set((activeRun && Array.isArray(activeRun.relics)) ? activeRun.relics : []);
+        (extraExcludeIds || []).forEach((id) => { if (id) owned.add(String(id)); });
+        const avail = all.filter((x) => x && !owned.has(x.id));
+        if (!avail.length) return [];
+
+        const targetN = Math.min(Math.max(1, Number(count || 1)), avail.length);
+        const byGroup = {};
+        avail.forEach((x) => {
+            const g = String(x.group || "other");
+            if (!byGroup[g]) byGroup[g] = [];
+            byGroup[g].push(x);
+        });
+        const groups = Object.keys(byGroup);
+        for (let i = groups.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = groups[i];
+            groups[i] = groups[j];
+            groups[j] = tmp;
+        }
+
+        const picked = [];
+        const used = new Set();
+        for (let gi = 0; gi < groups.length && picked.length < targetN; gi++) {
+            const arr = byGroup[groups[gi]];
+            if (!arr || !arr.length) continue;
+            const chosen = arr[Math.floor(Math.random() * arr.length)];
+            if (chosen && !used.has(chosen.id)) {
+                used.add(chosen.id);
+                picked.push(chosen.id);
+            }
+        }
+        const rem = avail.filter((x) => !used.has(x.id));
+        while (picked.length < targetN && rem.length) {
+            const idx = Math.floor(Math.random() * rem.length);
+            picked.push(rem[idx].id);
+            rem.splice(idx, 1);
+        }
+        return picked;
+    }
+
+    function openRelicPickerScreen(opts = {}) {
+        if (!activeRun) return false;
+        const isStart = Boolean(opts.isStart);
+        const rawIds = Array.isArray(opts.choiceIds) && opts.choiceIds.length
+            ? opts.choiceIds.filter((id) => Boolean(getRelicDef(id)))
+            : rollRelicChoices(isStart ? 3 : 2, []);
+        if (!rawIds.length) {
+            if (isStart) activeRun.relicPickedStart = true;
+            activeRun.screen = opts.returnScreen || "MAP";
+            renderOverlayAll();
+            return false;
+        }
+        activeRun.relicOffer = {
+            isStart,
+            sourceLabel: String(opts.sourceLabel || (isStart ? "KHO VẬT THỂ THU HỒI" : "PHÁT HIỆN CỔ VẬT HIẾM")),
+            choiceIds: rawIds.slice(),
+            returnScreen: String(opts.returnScreen || "MAP"),
+            pendingPickId: String(opts.pendingPickId || ""),
+            fromShop: Boolean(opts.fromShop),
+        };
+        activeRun.screen = "RELIC_PICK";
+        setExpeditionBgm("explore");
+        playUi("grid_optimal");
+        renderOverlayAll();
+        return true;
+    }
+
+    function queueOrOpenMidRelicOffer(sourceLabel, count = 2, opts = {}) {
+        if (!activeRun) return false;
+        const ids = rollRelicChoices(count, []);
+        if (!ids.length) return false;
+        const offerPayload = {
+            isStart: false,
+            sourceLabel: String(sourceLabel || "PHÁT HIỆN CỔ VẬT HIẾM"),
+            choiceIds: ids,
+            returnScreen: String(opts.returnScreen || "MAP"),
+        };
+        if (opts.immediate && activeRun.screen !== "BATTLE" && activeRun.screen !== "REWARD" && activeRun.screen !== "MULTI_WAVE_DECIDE") {
+            return openRelicPickerScreen(offerPayload);
+        }
+        activeRun.pendingMidRelicOffer = offerPayload;
+        return true;
+    }
+
+    function tryFlushPendingMidRelicOffer(fallbackScreen = "MAP") {
+        if (!activeRun) return false;
+        if (activeRun.pendingMidRelicOffer && Array.isArray(activeRun.pendingMidRelicOffer.choiceIds) && activeRun.pendingMidRelicOffer.choiceIds.length) {
+            const offer = activeRun.pendingMidRelicOffer;
+            activeRun.pendingMidRelicOffer = null;
+            const freshIds = offer.choiceIds.filter((id) => !hasRelic(id));
+            const finalIds = freshIds.length ? freshIds : rollRelicChoices(2, []);
+            if (finalIds.length) {
+                openRelicPickerScreen(Object.assign({}, offer, { choiceIds: finalIds, returnScreen: fallbackScreen }));
+                return true;
+            }
+        }
+        activeRun.screen = fallbackScreen;
+        activeRun.selectedOrder = activeRun.currentOrder;
+        setExpeditionBgm("explore");
+        renderOverlayAll();
+        return false;
+    }
+
+    function getSafeTololoCarryIdx() {
+        if (!activeRun || !Array.isArray(activeRun.party)) return 0;
+        const pref = Math.max(0, Math.min(3, Number(activeRun.tololoCarrySlot ?? 0) || 0));
+        const uPref = activeRun.party[pref];
+        if (uPref && !uPref.offline && uPref.hp > 0) return pref;
+        const aliveIdx = activeRun.party.findIndex((u) => u && !u.offline && u.hp > 0);
+        return aliveIdx >= 0 ? aliveIdx : 0;
+    }
+
+    function setTololoCarrySlot(slotIdx) {
+        if (!activeRun || !Array.isArray(activeRun.party)) return false;
+        const idx = Math.max(0, Math.min(3, Math.floor(Number(slotIdx || 0))));
+        if (!activeRun.party[idx]) return false;
+        activeRun.tololoCarrySlot = idx;
+        playUi("click");
+        addRelicLog(`♾️ Mạch Vòng Lặp Tololo: Chuyển T-Doll chủ lực sang #${idx + 1} ${getUnitDisplayName(activeRun.party[idx])}.`);
+        renderOverlayAll();
+        return true;
+    }
+
+    function equipRelicToRun(relicId, replaceSlotIdx = -1, opts = {}) {
+        if (!activeRun) return { ok: false, needReplace: false };
+        const def = getRelicDef(relicId);
+        if (!def) return { ok: false, needReplace: false };
+        if (!Array.isArray(activeRun.relics)) activeRun.relics = [];
+        const maxSlots = Math.max(2, Math.min(3, Number(activeRun.maxRelicSlots || 2)));
+        if (activeRun.relics.includes(def.id)) {
+            return { ok: false, needReplace: false, reason: "Đã sở hữu Cổ Vật này" };
+        }
+        const offer = activeRun.relicOffer;
+        if (activeRun.relics.length >= maxSlots) {
+            if (replaceSlotIdx < 0 || replaceSlotIdx >= activeRun.relics.length) {
+                if (offer) {
+                    offer.pendingPickId = def.id;
+                    playUi("click");
+                    renderViewport();
+                } else {
+                    openRelicPickerScreen({
+                        isStart: false,
+                        sourceLabel: "ĐẦY KHE CỔ VẬT — CHỌN KHE THAY THẾ",
+                        choiceIds: [def.id],
+                        pendingPickId: def.id,
+                        returnScreen: opts.returnScreen || activeRun.screen || "MAP",
+                        fromShop: Boolean(opts.fromShop),
+                    });
+                }
+                return { ok: false, needReplace: true };
+            }
+            const oldDef = getRelicDef(activeRun.relics[replaceSlotIdx]);
+            activeRun.relics[replaceSlotIdx] = def.id;
+            addRelicLog(`🔄 Thay khe #${replaceSlotIdx + 1}: gỡ ${oldDef ? oldDef.name : "Cổ Vật cũ"} ➔ trang bị ${def.name}!`);
+        } else {
+            activeRun.relics.push(def.id);
+            addRelicLog(`✨ Trang bị Cổ Vật: ${def.name} (${activeRun.relics.length}/${maxSlots})!`);
+        }
+
+        if (def.id === "REL_ARCHIMEDES_II") {
+            if (!activeRun.relicCooldowns) activeRun.relicCooldowns = { archimedesSteps: 0, lorenzoTurns: 0 };
+            activeRun.relicCooldowns.archimedesSteps = 0;
+        }
+        if (def.id === "REL_TOLOLO_LOOP") {
+            activeRun.tololoCarrySlot = getSafeTololoCarryIdx();
+        }
+        // Thành Tựu #259 Nhà Sưu Tầm Cổ Vật (cộng dồn qua các chuyến, lưu bền vào expMeta / ELMO1:...)
+        const brRel = getBridge();
+        if (brRel && typeof brRel.recordExpV62Meta === "function") {
+            brRel.recordExpV62Meta({ seenRelicId: def.id });
+        }
+        if (window.__elmoAch && typeof window.__elmoAch.record === "function") {
+            window.__elmoAch.record("exp_v62_relic_seen", def.id);
+        }
+        if (offer && offer.isStart) {
+            activeRun.relicPickedStart = true;
+            pendingOfferedStartRelicIds = [];
+        }
+        const retScreen = (offer && offer.returnScreen) || opts.returnScreen || "MAP";
+        activeRun.relicOffer = null;
+        if (!opts.silentReturn) {
+            activeRun.screen = retScreen;
+            activeRun.selectedOrder = activeRun.currentOrder;
+            setExpeditionBgm("explore");
+            playUi("grid_optimal");
+            renderOverlayAll();
+        }
+        return { ok: true, needReplace: false };
+    }
+
+    function salvageOfferedRelic() {
+        if (!activeRun) return false;
+        const offer = activeRun.relicOffer;
+        const isStart = Boolean(offer && offer.isStart);
+        const retScreen = (offer && offer.returnScreen) || "MAP";
+        adjustRunCaps(RELIC_SALVAGE_CAPS);
+        activeRun.runTechScrap = (activeRun.runTechScrap || 0) + RELIC_SALVAGE_SCRAP;
+        if (isStart) {
+            activeRun.relicPickedStart = true;
+            pendingOfferedStartRelicIds = [];
+        }
+        activeRun.relicOffer = null;
+        activeRun.screen = retScreen;
+        activeRun.selectedOrder = activeRun.currentOrder;
+        playUi("grid_optimal");
+        addRelicLog(`⚙️ Rã Cổ Vật thu hồi: +${RELIC_SALVAGE_CAPS} Run Caps & +${RELIC_SALVAGE_SCRAP} Tech Scrap!`);
+        setExpeditionBgm("explore");
+        renderOverlayAll();
+        return true;
+    }
+
+    function skipStartRelicOffer() {
+        if (!activeRun) return false;
+        const offer = activeRun.relicOffer;
+        const retScreen = (offer && offer.returnScreen) || "MAP";
+        if (offer && offer.isStart) {
+            activeRun.relicPickedStart = true;
+            pendingOfferedStartRelicIds = [];
+        }
+        activeRun.relicOffer = null;
+        activeRun.screen = retScreen;
+        activeRun.selectedOrder = activeRun.currentOrder;
+        playUi("click");
+        addRunLog("▶ Bỏ qua chọn Cổ Vật — tiến thẳng vào bản đồ Bắc Commonwealth.");
+        setExpeditionBgm("explore");
+        renderOverlayAll();
+        return true;
+    }
+
+    function salvageEquippedRelic(relicId) {
+        if (!activeRun || activeRun.battle) {
+            notify("Chỉ có thể rã Cổ Vật khi đang ngoài trận!");
+            return false;
+        }
+        const idx = (activeRun.relics || []).indexOf(String(relicId || ""));
+        if (idx < 0) return false;
+        const def = getRelicDef(relicId);
+        activeRun.relics.splice(idx, 1);
+        if (relicId === "REL_ARCHIMEDES_II") activeRun.archimedesMapMode = false;
+        if (relicId === "REL_KREMVH_TOOTH") activeRun.kremvhArmed = false;
+        adjustRunCaps(RELIC_SALVAGE_CAPS);
+        activeRun.runTechScrap = (activeRun.runTechScrap || 0) + RELIC_SALVAGE_SCRAP;
+        playUi("grid_optimal");
+        addRelicLog(`⚙️ Rã ${def ? def.name : "Cổ Vật"}: thu +${RELIC_SALVAGE_CAPS} Run Caps & +${RELIC_SALVAGE_SCRAP} Tech Scrap!`);
+        notify(`⚙️ Đã rã lấy +${RELIC_SALVAGE_CAPS} Run Caps & +${RELIC_SALVAGE_SCRAP} Tech Scrap!`);
+        renderOverlayAll();
+        return true;
+    }
+
+    function isValidArchimedesMapNode(order) {
+        if (!activeRun) return false;
+        const ord = Number(order || 0);
+        const node = getNodeByOrder(ord);
+        if (!node) return false;
+        if (node.isBase || isSafeStartOrder(ord) || isInhabitedNode(ord)) return false;
+        if (isActiveOverstayBossNode(ord, activeRun)) return false;
+        if (activeRun.chokeNodeId && Number(activeRun.chokeNodeId) === ord) return false;
+        const bossOrd = Number(activeRun.bossNodeId || (activeRun.campaign && activeRun.campaign.targetOrder) || 0);
+        if (bossOrd > 0 && ord === bossOrd) return false;
+        const hasOutpostHere = Boolean(
+            activeRun.pursuerOutpost && activeRun.pursuerOutpost.active && !activeRun.pursuerOutpost.destroyed
+            && Number(activeRun.pursuerOutpost.nodeId) === ord
+        );
+        if (hasOutpostHere) return true;
+        return !activeRun.clearedInRun[ord];
+    }
+
+    function fireArchimedesOnMap(targetOrder) {
+        if (!activeRun || !hasRelic("REL_ARCHIMEDES_II")) return false;
+        const cd = Number((activeRun.relicCooldowns && activeRun.relicCooldowns.archimedesSteps) || 0);
+        if (cd > 0) {
+            notify(`📡 C-Finder Archimedes II đang nạp lại (còn ${cd} chặng)!`);
+            return false;
+        }
+        const ord = Number(targetOrder || activeRun.selectedOrder || 0);
+        if (!isValidArchimedesMapNode(ord)) {
+            activeRun.archimedesMapMode = true;
+            playUi("filter");
+            notify("📡 Chọn 1 chốt địch chưa dọn hoặc Ổ Truy Sát trên Bản Đồ để gọi tia laser vệ tinh (trừ Boss Cuối & 9 khu dân cư)!");
+            renderViewport();
+            return false;
+        }
+        const node = getNodeByOrder(ord);
+        if (!node) return false;
+        const hasOutpostHere = Boolean(
+            activeRun.pursuerOutpost && activeRun.pursuerOutpost.active && !activeRun.pursuerOutpost.destroyed
+            && Number(activeRun.pursuerOutpost.nodeId) === ord
+        );
+        const wasBountyHere = Boolean(activeRun.bountyNodeId && !activeRun.bountyDefeated && Number(activeRun.bountyNodeId) === ord);
+        const wasDecoyHere = isBossDecoyNode(node);
+
+        activeRun.archimedesMapMode = false;
+        if (!activeRun.relicCooldowns) activeRun.relicCooldowns = { archimedesSteps: 0, lorenzoTurns: 0 };
+        const archCdSet = getArchimedesCooldownSteps(activeRun);
+        activeRun.relicCooldowns.archimedesSteps = archCdSet;
+
+        const capsGain = Math.round((65 + (node.tier || 1) * 20) * Number(node.rewardMult || 1.0));
+        const scrapGain = Math.round(12 + (node.tier || 1) * 6);
+        adjustRunCaps(capsGain);
+        activeRun.runTechScrap = (activeRun.runTechScrap || 0) + scrapGain;
+        discoverNodeAndNeighbors(ord, { silent: true });
+
+        if (!activeRun.clearedInRun[ord]) {
+            activeRun.clearedInRun[ord] = true;
+            if (!activeRun.clearedNonBaseOrderList.includes(ord)) activeRun.clearedNonBaseOrderList.push(ord);
+        }
+        activeRun.locEventDone[ord] = true;
+
+        if (wasDecoyHere) {
+            if (!activeRun.decoyClearedNodes) activeRun.decoyClearedNodes = {};
+            activeRun.decoyClearedNodes[ord] = true;
+            activeRun.bossSuspects = (activeRun.bossSuspects || []).filter((x) => Number(x) !== ord);
+            if ((activeRun.bossSuspects || []).length <= 1 && Number(activeRun.bossNodeId || 0) > 0) {
+                activeRun.bossSuspects = [Number(activeRun.bossNodeId)];
+                activeRun.bossConfirmed = true;
+            }
+        }
+        if (wasBountyHere) {
+            activeRun.bountyDefeated = true;
+            activeRun.bountyNodeId = null;
+            adjustRunCaps(150);
+            if (window.__elmoAch && typeof window.__elmoAch.record === "function") {
+                window.__elmoAch.record("exp_v62_bounty_hunt", 1);
+            }
+        }
+        if (window.__elmoAch && typeof window.__elmoAch.record === "function") {
+            window.__elmoAch.record("exp_v62_archimedes", 1);
+        }
+        if (hasOutpostHere) {
+            destroyPursuerOutpost("tactical");
+        } else {
+            grantBossClue("Laser vệ tinh Archimedes II");
+        }
+        checkCampaignCompletion();
+        playGunSfx("BOOM");
+        addRelicLog(`📡 Archimedes II: Tia laser vệ tinh xóa sổ #${padOrder2(ord)} ${node.shortName} (+${capsGain} Caps · +${scrapGain} Scrap · Hồi ${archCdSet} chặng)!`);
+        notify(`📡 Archimedes II đã san phẳng #${padOrder2(ord)} ${node.shortName}!`);
+        if (activeRun.pendingMidRelicOffer) {
+            tryFlushPendingMidRelicOffer("MAP");
+        } else {
+            renderOverlayAll();
+        }
+        return true;
+    }
+
+    function fireArchimedesInBattle() {
+        if (!activeRun || !activeRun.battle || activeRun.screen !== "BATTLE" || activeRun.isResolvingAction) return false;
+        const b = activeRun.battle;
+        if (b.phase !== "PLAYER_TURN" || !hasRelic("REL_ARCHIMEDES_II")) return false;
+        const cd = Number((activeRun.relicCooldowns && activeRun.relicCooldowns.archimedesSteps) || 0);
+        if (cd > 0) {
+            notify(`📡 C-Finder Archimedes II đang hồi (còn ${cd} chặng)!`);
+            return false;
+        }
+        const aliveList = b.enemies.map((e, idx) => ({ e, idx })).filter((x) => x.e && x.e.hp > 0);
+        if (!aliveList.length) return false;
+        const bossOrElite = aliveList.find((x) => x.e.isBoss) || aliveList.find((x) => x.e.isElite) || aliveList[0];
+        const tIdx = bossOrElite ? bossOrElite.idx : ensureValidTargetIdx();
+        const target = b.enemies[tIdx];
+        if (!target || target.hp <= 0) return false;
+
+        if (!activeRun.relicCooldowns) activeRun.relicCooldowns = { archimedesSteps: 0, lorenzoTurns: 0 };
+        const archCdSet = getArchimedesCooldownSteps(activeRun);
+        activeRun.relicCooldowns.archimedesSteps = archCdSet;
+        const trueDmg = Math.max(250, Math.round(target.maxHp * 0.35));
+        target.hp = Math.max(0, target.hp - trueDmg);
+        target.armor = 0;
+        target.statuses.shred = Math.max(target.statuses.shred || 0, 2);
+
+        playGunSfx("BOOM");
+        shakeBattleScreen();
+        showTracer(tIdx);
+        renderViewport();
+        flashEnemyHit(tIdx);
+        showDmgPop(tIdx, `-${trueDmg}`, "is-crit", "📡 ARCHIMEDES -35%!");
+        addRelicLog(`📡 Archimedes II: Dội tia laser vệ tinh bào thẳng -${trueDmg} sát thương chuẩn (35% Max HP) lên ${target.name} (Hồi ${archCdSet} chặng)!`);
+        if ((target.isBoss || b.isCampaignBossDuel || b.isOverstayBossDuel) && window.__elmoAch && typeof window.__elmoAch.record === "function") {
+            window.__elmoAch.record("exp_v62_archimedes", 1);
+        }
+
+        triggerRelics("after_action", { battle: b, actionType: "relic_active", isSkillOrUlti: true, killed: target.hp <= 0 });
+        if (checkBattleOutcome() === "WIN") {
+            handleBattleVictory();
+            return true;
+        }
+        ensureValidTargetIdx();
+        renderOverlayAll();
+        return true;
+    }
+
+    function castLorenzoCrownInBattle() {
+        if (!activeRun || !activeRun.battle || activeRun.screen !== "BATTLE" || activeRun.isResolvingAction) return false;
+        const b = activeRun.battle;
+        if (b.phase !== "PLAYER_TURN" || !hasRelic("REL_LORENZO_CROWN")) return false;
+        const cd = Number((activeRun.relicCooldowns && activeRun.relicCooldowns.lorenzoTurns) || 0);
+        if (cd > 0) {
+            notify(`👑 Vương Miện Lorenzo đang hồi (còn ${cd} lượt)!`);
+            return false;
+        }
+        const alive = b.enemies.map((e, idx) => ({ e, idx })).filter((x) => x.e && x.e.hp > 0);
+        if (!alive.length) return false;
+        alive.sort((a, z) => {
+            const rankA = a.e.isBoss ? 3 : (a.e.isElite ? 2 : 1);
+            const rankZ = z.e.isBoss ? 3 : (z.e.isElite ? 2 : 1);
+            if (rankZ !== rankA) return rankZ - rankA;
+            return (z.e.atk || 0) - (a.e.atk || 0);
+        });
+        const picked = alive[0];
+        const target = picked.e;
+        const wasCharging = Boolean(target.charging);
+        target.charging = false;
+        target.statuses.stun = Math.max(target.statuses.stun || 0, 1);
+        target.statuses.psychicLocked = 1;
+        if (!activeRun.relicCooldowns) activeRun.relicCooldowns = { archimedesSteps: 0, lorenzoTurns: 0 };
+        const lorCdSet = getLorenzoCooldownTurns(activeRun);
+        activeRun.relicCooldowns.lorenzoTurns = lorCdSet;
+
+        playUi("grid_optimal");
+        shakeBattleScreen();
+        renderViewport();
+        flashEnemyHit(picked.idx);
+        showDmgPop(picked.idx, "TƯỚC LƯỢT!", "is-corr", wasCharging ? "👑 HỦY TỤ LỰC!" : "👑 SÓNG TÂM LINH!");
+        addRelicLog(`👑 Vương Miện Lorenzo: ${wasCharging ? "Hủy tụ lực & " : ""}tước lượt kế tiếp của ${target.name} (Hồi ${lorCdSet} lượt)!`);
+
+        triggerRelics("after_action", { battle: b, actionType: "relic_active", isSkillOrUlti: true, killed: false });
+        if (checkBattleOutcome() === "WIN") {
+            handleBattleVictory();
+            return true;
+        }
+        renderOverlayAll();
+        return true;
+    }
+
+    function toggleKremvhToothInBattle() {
+        if (!activeRun || !activeRun.battle || activeRun.screen !== "BATTLE" || activeRun.isResolvingAction) return false;
+        const b = activeRun.battle;
+        if (b.phase !== "PLAYER_TURN" || !hasRelic("REL_KREMVH_TOOTH")) return false;
+        if (activeRun.kremvhArmed) {
+            notify("🗿 Dao Hiến Tế Răng Kremvh đã bật sẵn cho toàn lượt này (1 lần/lượt)!");
+            return false;
+        }
+        activeRun.kremvhArmed = true;
+        (activeRun.party || []).forEach((u, pIdx) => {
+            if (!u || u.offline || u.hp <= 0) return;
+            const cut = Math.floor(u.hp * 0.10);
+            if (cut > 0) u.hp = Math.max(1, u.hp - cut);
+            showPartyPop(pIdx, "🗿 +6% TRUE DMG", "is-buff");
+        });
+        playUi("alert");
+        addRelicLog("🗿 Răng Kremvh: Cắt 10% HP đội — đòn lượt này +6% Max HP mục tiêu sát thương chuẩn!");
+        renderOverlayAll();
+        return true;
+    }
+
+    function performRelicBonusShot(unit, tagLabel, opts = {}) {
+        if (!activeRun || !activeRun.battle || !unit || unit.offline || unit.hp <= 0) return null;
+        const b = activeRun.battle;
+        const tIdx = ensureValidTargetIdx();
+        if (tIdx < 0) return null;
+        const target = b.enemies[tIdx];
+        const baseRaw = (unit.atk * 0.72 + 125) * (unit.isDorothyAwakened ? 1.65 : 1.0);
+        const relDmg = triggerRelics("calc_damage", {
+            battle: b,
+            unit,
+            enemy: target,
+            baseDmg: baseRaw,
+            actionType: "basic_attack",
+            isUlti: false,
+            ignoreArmor: false,
+        });
+        playGunSfx(unit.wclass);
+        showTracer(tIdx);
+        if (relDmg.forceMiss) {
+            showDmgPop(tIdx, "MISS", "is-miss", "🎲 XUI!");
+            return { dmg: 0, killed: false, targetName: target.name, missed: true };
+        }
+        const res = applyDamageToEnemy(target, baseRaw * relDmg.dmgMult, {
+            element: unit.element,
+            isFrontLine: Boolean(unit.isFrontLine),
+            ignoreArmor: Boolean(relDmg.ignoreArmor),
+            armorShredPct: 0.10,
+        });
+        let totalDmg = res.dmg;
+        if (relDmg.trueBonusDmg > 0 && target.hp > 0) {
+            const tb = Math.min(target.hp, Math.round(relDmg.trueBonusDmg));
+            target.hp = Math.max(0, target.hp - tb);
+            totalDmg += tb;
+        }
+        if (opts.rageGain) {
+            unit.rage = Math.min(100, (unit.rage || 0) + Number(opts.rageGain));
+        }
+        renderViewport();
+        flashEnemyHit(tIdx);
+        showDmgPop(tIdx, `-${totalDmg}`, "is-crit", tagLabel || "CỔ VẬT!");
+        updatePartyCardsInPlace();
+        return { dmg: totalDmg, killed: target.hp <= 0, targetName: target.name, missed: false };
+    }
+
+    // 1 HÀM ĐIỀU PHỐI DUY NHẤT CHO 5 MÓC CHIẾN ĐẤU: battle_start | turn_start | calc_damage | after_action | on_hit_taken
+    function triggerRelics(phase, ctx = {}) {
+        const result = {
+            dmgMult: 1.0,
+            trueBonusDmg: 0,
+            ignoreArmor: Boolean(ctx.ignoreArmor),
+            forceMiss: false,
+            tags: [],
+            instantWin: false,
+            preventedDeath: false,
+        };
+        if (!activeRun || !Array.isArray(activeRun.relics) || !activeRun.relics.length) {
+            if (phase === "turn_start" && activeRun && activeRun.relicCooldowns && activeRun.relicCooldowns.lorenzoTurns > 0) {
+                activeRun.relicCooldowns.lorenzoTurns = Math.max(0, activeRun.relicCooldowns.lorenzoTurns - 1);
+            }
+            return result;
+        }
+        const b = ctx.battle || activeRun.battle;
+        if (!activeRun.relicCounters) activeRun.relicCounters = {};
+        if (!activeRun.relicCooldowns) activeRun.relicCooldowns = { archimedesSteps: 0, lorenzoTurns: 0 };
+
+        if (phase === "battle_start" && b) {
+            activeRun.relicCooldowns.lorenzoTurns = 0;
+            activeRun.kremvhArmed = false;
+            activeRun.relicCounters.c4Stacks = 0;
+            activeRun.relicCounters.tololoActs = 0;
+            b.psychoJetProcsThisTurn = 0;
+            b.deathcardUsedBySlot = {};
+
+            if (hasRelic("REL_INSTITUTE_CORE")) {
+                (activeRun.party || []).forEach((u) => {
+                    if (u && !u.offline && u.hp > 0) u.rage = 100;
+                });
+                addRelicLog("⚡ Lõi Quá Tải Institute: Nạp đầy 100% Nộ đầu trận cho toàn bộ 4 T-Doll!");
+            }
+
+            if (hasRelic("REL_ASHEN_CRYO")) {
+                (activeRun.party || []).forEach((u) => {
+                    if (u && !u.offline && u.hp > 0) {
+                        const addSh = Math.round(u.maxHp * 0.35);
+                        u.shield = Math.min(Math.max(u.maxShield * 2, u.maxHp), (u.shield || 0) + addSh);
+                    }
+                });
+                addRelicLog("❄️ Mảnh Băng Kỷ Tro Tàn: Dựng Khiên băng bằng 35% Max HP toàn đội!");
+            }
+
+            if (hasRelic("REL_V6_OVERDRIVE")) {
+                addRelicLog("⚡ Chip Đột Phá Cực Hạn: Toàn đội vào trạng thái MAX OVERDRIVE suốt giao tranh!");
+            }
+
+            if (hasRelic("REL_NEURAL_OVERCLOCK")) {
+                let buffedCnt = 0;
+                (activeRun.party || []).forEach((u) => {
+                    if (u && !u.offline && u.hp > 0 && isNeuralOverclockActiveForUnit(u)) {
+                        const addSh = Math.round(u.maxHp * 0.25);
+                        u.shield = Math.min(Math.max(u.maxShield * 2, u.maxHp), (u.shield || 0) + addSh);
+                        buffedCnt += 1;
+                    }
+                });
+                if (buffedCnt > 0) {
+                    addRelicLog("☢️ Mô-đun Ép Xung Neural: Đảo ngược nhiễu loạn — bơm +25% Khiên & +35% ATK!");
+                }
+            }
+
+            if (hasRelic("REL_STABILITY_99")) {
+                const enemies = b.enemies || [];
+                enemies.forEach((e) => {
+                    if (!e || e.hp <= 0) return;
+                    e.armor = 0;
+                    e.statuses.shred = Math.max(e.statuses.shred || 0, 2);
+                });
+                const normals = enemies
+                    .filter((e) => e && e.hp > 0 && !e.isBoss && !e.isElite)
+                    .sort((a, z) => a.hp - z.hp);
+                const execCount = Math.min(2, normals.length);
+                const killedNames = [];
+                for (let k = 0; k < execCount; k++) {
+                    normals[k].hp = 0;
+                    killedNames.push(normals[k].name);
+                }
+                const eliteOrBoss = enemies.filter((e) => e && e.hp > 0 && (e.isBoss || e.isElite));
+                eliteOrBoss.forEach((eb) => {
+                    const cut = Math.round(eb.maxHp * 0.20);
+                    eb.hp = Math.max(1, eb.hp - cut);
+                    eb.armor = 0;
+                });
+                if (execCount > 0 && eliteOrBoss.length > 0) {
+                    addRelicLog(`💥 Lõi 9/9: Phá giáp tức thì — loại bỏ ${execCount} địch thường & bào sẵn 20% HP Tinh Anh/Trùm!`);
+                } else if (execCount > 0) {
+                    addRelicLog(`💥 Lõi 9/9: Phá giáp tức thì — loại bỏ ${execCount} ${killedNames[0] || "địch thường"} trước khi vào lượt!`);
+                } else if (eliteOrBoss.length > 0) {
+                    addRelicLog(`💥 Lõi 9/9: Phá giáp tức thì & bào sẵn 20% HP lên ${eliteOrBoss[0].name}!`);
+                }
+                if (execCount > 0 && window.__elmoAch && typeof window.__elmoAch.record === "function") {
+                    window.__elmoAch.record("exp_v62_death_defy", 1);
+                }
+                if (enemies.length > 0 && enemies.every((e) => !e || e.hp <= 0)) {
+                    result.instantWin = true;
+                }
+            }
+            return result;
+        }
+
+        if (phase === "turn_start" && b) {
+            activeRun.kremvhArmed = false;
+            b.psychoJetProcsThisTurn = 0;
+            if (activeRun.relicCooldowns.lorenzoTurns > 0) {
+                activeRun.relicCooldowns.lorenzoTurns = Math.max(0, activeRun.relicCooldowns.lorenzoTurns - 1);
+            }
+            if (hasRelic("REL_NEURAL_OVERCLOCK")) {
+                let buffedCnt = 0;
+                (activeRun.party || []).forEach((u, pIdx) => {
+                    if (u && !u.offline && u.hp > 0 && isNeuralOverclockActiveForUnit(u)) {
+                        const addSh = Math.round(u.maxHp * 0.25);
+                        u.shield = Math.min(Math.max(u.maxShield * 2, u.maxHp), (u.shield || 0) + addSh);
+                        showPartyPop(pIdx, "☢️ +25% SHD", "is-shield");
+                        buffedCnt += 1;
+                    }
+                });
+                if (buffedCnt > 0) {
+                    addRelicLog("☢️ Mô-đun Ép Xung Neural: Bơm +25% Khiên & giữ +35% ATK cho đội trong nhiễu loạn!");
+                }
+            }
+            return result;
+        }
+
+        if (phase === "calc_damage") {
+            const unit = ctx.unit || null;
+            const enemy = ctx.enemy || null;
+            const baseDmg = Number(ctx.baseDmg || 0);
+
+            if (hasRelic("REL_V6_OVERDRIVE")) {
+                result.dmgMult *= (ctx.isUlti ? 1.40 : 1.15);
+            }
+            if (hasRelic("REL_ASHEN_CRYO") && unit && Number(unit.shield || 0) > 0) {
+                result.ignoreArmor = true;
+                result.trueBonusDmg += Math.round(Number(unit.shield) * 0.25);
+                result.tags.push("❄️ XUYÊN GIÁP");
+            }
+            if (hasRelic("REL_PLATINUM_CHIP")) {
+                const capPct = Math.min(0.40, Math.floor(Number(activeRun.runCaps || 0) / 100) * 0.04);
+                if (capPct > 0) {
+                    result.trueBonusDmg += Math.round(baseDmg * capPct);
+                }
+            }
+            if (hasRelic("REL_KREMVH_TOOTH") && activeRun.kremvhArmed && enemy) {
+                result.trueBonusDmg += Math.round(Number(enemy.maxHp || 0) * 0.06);
+                result.tags.push("🗿 +6% MAX HP");
+            }
+            if (hasRelic("REL_NEURAL_OVERCLOCK") && isNeuralOverclockActiveForUnit(unit)) {
+                result.dmgMult *= 1.35;
+            }
+            if (hasRelic("REL_VEGAS_DICE") && ctx.actionType === "basic_attack") {
+                const roll = (typeof ctx.forcedDiceRoll === "number") ? ctx.forcedDiceRoll : Math.random();
+                if (roll < 0.15) {
+                    result.forceMiss = true;
+                    addRelicLog(`🎲 Xúc Xắc Bạc Strip: ${unit ? getUnitDisplayName(unit) : "Đội"} tung trúng mặt xui — bắn trượt!`);
+                } else if (roll < 0.40) {
+                    result.dmgMult *= 3.0;
+                    result.tags.push("🎲 ×300%!");
+                    addRelicLog(`🎲 Xúc Xắc Bạc Strip: ${unit ? getUnitDisplayName(unit) : "Đội"} nổ ×300% sát thương!`);
+                }
+            }
+            return result;
+        }
+
+        if (phase === "after_action" && b) {
+            if (hasRelic("REL_DORO_INVERTER") && ctx.actionType === "support_hit") {
+                if (ctx.enemy && ctx.enemy.hp > 0) {
+                    ctx.enemy.armor = Math.max(0, ctx.enemy.armor - Math.round(ctx.enemy.maxArmor * 0.15));
+                    ctx.enemy.statuses.shred = Math.max(ctx.enemy.statuses.shred || 0, 1);
+                }
+                (activeRun.party || []).forEach((u) => {
+                    if (u && !u.offline && u.hp > 0) u.rage = Math.min(100, (u.rage || 0) + 12);
+                });
+                updatePartyCardsInPlace();
+                addRelicLog("🍊 Mạch Đảo Chiều Doro: Chi viện phá 15% Giáp & nạp +12 Nộ cho cả 4 T-Doll!");
+            }
+
+            if (hasRelic("REL_PSYCHO_JET") && !ctx.isBonusShot
+                && (ctx.actionType === "basic_attack" || ctx.actionType === "ulti")
+                && ctx.killed && ctx.unit && !ctx.unit.offline && ctx.unit.hp > 0
+                && Number(b.psychoJetProcsThisTurn || 0) < 2
+                && b.enemies.some((e) => e && e.hp > 0)) {
+                b.psychoJetProcsThisTurn = Number(b.psychoJetProcsThisTurn || 0) + 1;
+                const bonusRes = performRelicBonusShot(ctx.unit, "💉 PSYCHO-JET!", { isBonusShot: true });
+                if (bonusRes && !bonusRes.missed) {
+                    addRelicLog(`💉 Ống Psycho-Jet: ${getUnitDisplayName(ctx.unit)} bắn bồi miễn phí vào ${bonusRes.targetName} (-${bonusRes.dmg} HP · ${b.psychoJetProcsThisTurn}/2)!`);
+                }
+            }
+
+            if (hasRelic("REL_C4_404") && ctx.isSkillOrUlti) {
+                activeRun.relicCounters.c4Stacks = Number(activeRun.relicCounters.c4Stacks || 0) + 1;
+                if (activeRun.relicCounters.c4Stacks >= 3 && b.enemies.some((e) => e && e.hp > 0)) {
+                    activeRun.relicCounters.c4Stacks = 0;
+                    const totalSquadAtk = (activeRun.party || [])
+                        .filter((u) => u && !u.offline && u.hp > 0)
+                        .reduce((s, u) => s + Number(u.atk || 250), 0);
+                    const c4Dmg = Math.max(120, Math.round(totalSquadAtk * 0.22));
+                    b.enemies.forEach((e, eIdx) => {
+                        if (!e || e.hp <= 0) return;
+                        e.hp = Math.max(0, e.hp - c4Dmg);
+                        e.armor = Math.max(0, e.armor - Math.round(e.maxArmor * 0.15));
+                        e.statuses.shred = Math.max(e.statuses.shred || 0, 1);
+                        showDmgPop(eIdx, `-${c4Dmg}`, "is-crit", "💣 C4 404!");
+                        flashEnemyHit(eIdx);
+                    });
+                    playGunSfx("BOOM");
+                    shakeBattleScreen();
+                    renderViewport();
+                    addRelicLog(`💣 Kíp Nổ C4 H.I.D.E. 404: Kích nổ toàn sân gây ${c4Dmg} sát thương chuẩn & phá 15% Giáp!`);
+                }
+            }
+
+            if (hasRelic("REL_TOLOLO_LOOP") && !ctx.isExtraAction
+                && (ctx.actionType === "basic_attack" || ctx.actionType === "ulti" || ctx.actionType === "heal")) {
+                activeRun.relicCounters.tololoActs = Number(activeRun.relicCounters.tololoActs || 0) + 1;
+                if (activeRun.relicCounters.tololoActs >= 3 && b.enemies.some((e) => e && e.hp > 0)) {
+                    activeRun.relicCounters.tololoActs = 0;
+                    const cIdx = getSafeTololoCarryIdx();
+                    const carry = activeRun.party[cIdx];
+                    if (carry && !carry.offline && carry.hp > 0) {
+                        const extraRes = performRelicBonusShot(carry, "♾️ TOLOLO LOOP!", { isExtraAction: true, rageGain: 24 });
+                        if (extraRes && !extraRes.missed) {
+                            addRelicLog(`♾️ Mạch Vòng Lặp Tololo: ${getUnitDisplayName(carry)} đoạt thêm 1 lượt đánh trọn vẹn vào ${extraRes.targetName} (-${extraRes.dmg} HP)!`);
+                        }
+                    }
+                }
+            }
+            return result;
+        }
+
+        if (phase === "on_hit_taken" && b && ctx.unit) {
+            const u = ctx.unit;
+            const pIdx = Number(ctx.partyIdx ?? -1);
+            if (hasRelic("REL_MOJAVE_DEATHCARD") && u.hp <= 0 && pIdx >= 0 && !(b.deathcardUsedBySlot && b.deathcardUsedBySlot[pIdx])) {
+                if (!b.deathcardUsedBySlot) b.deathcardUsedBySlot = {};
+                b.deathcardUsedBySlot[pIdx] = true;
+                u.hp = 1;
+                u.offline = false;
+                const shAdd = Math.round(u.maxHp * 0.50);
+                u.shield = Math.min(Math.max(u.maxShield * 2, u.maxHp), (u.shield || 0) + shAdd);
+                u.rage = 100;
+                result.preventedDeath = true;
+                showPartyPop(pIdx, "🃏 1 HP · +50% SHD · 100% NỘ", "is-buff");
+                addRelicLog(`🃏 Lá Bài Tử Thần Mojave: ${getUnitDisplayName(u)} chặn đòn chí tử — giữ 1 HP, dựng Khiên 50% Max HP & nạp đầy 100% Nộ!`);
+                if (window.__elmoAch && typeof window.__elmoAch.record === "function") {
+                    window.__elmoAch.record("exp_v62_death_defy", 1);
+                }
+            }
+
+            if (hasRelic("REL_ELID_SERUM") && u.isFrontLine && !u.offline && u.hp > 0 && ctx.attacker && ctx.attacker.hp > 0) {
+                const ctrRaw = Math.max(80, Math.round(Number(u.atk || 250) * 0.80));
+                const ctr = applyDamageToEnemy(ctx.attacker, ctrRaw, { isFrontLine: true, element: u.element });
+                const lifestealAmt = Math.max(1, Math.round(ctr.dmg * 0.15));
+                const healed = healUnitWithDirective(u, lifestealAmt);
+                if (typeof ctx.enemyIdx === "number" && ctx.enemyIdx >= 0) {
+                    flashEnemyHit(ctx.enemyIdx);
+                    showDmgPop(ctx.enemyIdx, `-${ctr.dmg}`, "is-burn", "🩸 PHẢN KÍCH!");
+                }
+                if (pIdx >= 0 && healed > 0) showPartyPop(pIdx, `🩸 +${healed} HP`, "is-heal");
+                addRelicLog(`🩸 Huyết Thanh ELID: ${getUnitDisplayName(u)} phản kích ${ctx.attacker.name} (-${ctr.dmg} HP) & hồi +${healed} HP!`);
+            }
+            return result;
+        }
+
+        return result;
+    }
+
+    // =========================================================================
+    // 1.11. TRỤ CỘT 3 — TIẾN SÂU VƯỢT NGƯỠNG 2 TẦNG (×1.7 / ×2.4 · KHÓA CƯỢC 65% · QUÁ TẢI LÒ PHẢN ỨNG)
+    // =========================================================================
+    const OVERSTAY_TIER_MULTS = [1.0, 1.7, 2.4];
+    const OVERSTAY_BOSS_FLAT_BONUS = [80, 100, 150];
+    const OVERSTAY_TIER2_BOSSES = [
+        {
+            id: "tier2_mythic_deathclaw",
+            name: "☠️ Mythic Deathclaw",
+            spriteKey: "fo4_deathclaw",
+            enemyPool: ["fo4_radscorpion", "fo4_deathclaw", "fo4_glowing_one"],
+            variant: "quantum",
+            desc: "Quái thú đầu đàn đột biến phóng xạ cực hạn rít vang trong cơn bão xanh lục. Móng vuốt rực sáng năng lượng có thể xé toạc cả giáp nặng chỉ trong một cú vồ.",
+        },
+        {
+            id: "tier2_siege_sentry_mkx",
+            name: "☠️ Siege Sentry MK-X",
+            spriteKey: "fo4_sentry_siege",
+            enemyPool: ["fo4_assaultron_dominator", "fo4_sentry_siege", "fo4_tankbot"],
+            variant: "cybermech",
+            desc: "Cỗ chiến xa Sentry tự hành hạng nặng với hai nòng pháo xung lực quá tải. Khung giáp hợp kim đen tỏa hơi nóng trắng xóa giữa màn mưa phóng xạ.",
+        },
+        {
+            id: "tier2_enclave_elite",
+            name: "☠️ Toán Tinh Nhuệ Enclave",
+            spriteKey: "fo4_raider_pa",
+            enemyPool: ["fo4_gunner", "fo4_raider_pa", "fo4_mister_gutsy"],
+            variant: "devil",
+            desc: "Biệt đội giáp năng lượng đen kịt phong tỏa toàn bộ khu vực theo lệnh thanh trừng tuyệt mật. Tia laser cắt ngang cơn bão xạ nhắm thẳng vào đội hình Elmo.",
+        },
+    ];
+
+    function getTodayKeyStr() {
+        const nowD = new Date();
+        return `${nowD.getFullYear()}-${String(nowD.getMonth() + 1).padStart(2, "0")}-${String(nowD.getDate()).padStart(2, "0")}`;
+    }
+
+    function getArchimedesCooldownSteps(run) {
+        const r = run || activeRun;
+        return (r && Number(r.overstayTier || 0) >= 2) ? 2 : 3;
+    }
+
+    function getLorenzoCooldownTurns(run) {
+        const r = run || activeRun;
+        return (r && Number(r.overstayTier || 0) >= 2) ? 1 : 2;
+    }
+
+    function getOverstayTierMult(tier) {
+        const t = Math.max(0, Math.min(2, Math.floor(Number(tier || 0)) || 0));
+        return OVERSTAY_TIER_MULTS[t] || 1.0;
+    }
+
+    function getBaseNodeScrap(run) {
+        const r = run || activeRun;
+        if (!r) return 0;
+        const clearedCnt = Array.isArray(r.clearedNonBaseOrderList) ? r.clearedNonBaseOrderList.length : 0;
+        const mult = Math.max(1.0, Number(r.maxMult || 1.0));
+        const scrapYieldMult = [1.0, 1.15, 1.30, 1.50][getElmoUpgradeLv("scrap_yield")];
+        const nodeClearScrap = Math.round(clearedCnt * 12 * mult);
+        const scavScrap = Math.max(0, Math.floor(Number(r.runTechScrap || 0)));
+        return Math.round((nodeClearScrap + scavScrap) * scrapYieldMult);
+    }
+
+    // Hàm tính thưởng Tech Scrap duy nhất (0 đếm trùng Caps · 0 lỗ hổng tiêu tiền né phạt · 0 nhân kép)
+    function computeExtractScrap(run, tierOverride) {
+        const r = run || activeRun;
+        if (!r) return 0;
+        const curTier = Math.max(0, Math.min(2, Math.floor(Number(r.overstayTier || 0)) || 0));
+        if (tierOverride === "DEFEAT") {
+            if (curTier >= 1) {
+                return Math.round(Math.max(0, Number(r.lastSafeExtractScrap || 0)) * 0.65);
+            }
+            return 0;
+        }
+        const effTier = (tierOverride !== undefined && tierOverride !== null && Number.isFinite(Number(tierOverride)))
+            ? Math.max(0, Math.min(2, Math.floor(Number(tierOverride))))
+            : curTier;
+        const tierMult = getOverstayTierMult(effTier);
+        const dMod = getRunDirectiveMod(r);
+        const directiveScrapMult = Math.max(1.0, Number(dMod.scrapMult || 1.0));
+        const baseNodeScrap = getBaseNodeScrap(r);
+        const rawCaps = Math.max(0, Math.round(Number(r.runCaps || 0)));
+        const directiveCapBonus = dMod.extractCapsMult > 1 ? Math.round(rawCaps * (dMod.extractCapsMult - 1)) : 0;
+        const effectiveCaps = rawCaps + directiveCapBonus;
+        const flatBonus = Math.max(0, Math.floor(Number(r.overstayBossFlatBonus || 0)));
+        return Math.round((baseNodeScrap + Math.floor(effectiveCaps / 5)) * tierMult * directiveScrapMult) + flatBonus;
+    }
+
+    function getBossIdForNode(node) {
+        if (!node) return "";
+        const sp = String(node.bossSprite || "").trim();
+        if (sp) return `${sp}_n${Number(node.order || 0)}`;
+        return `boss_node_${Number(node.order || 0)}`;
+    }
+
+    function recordDefeatedBossId(bossId) {
+        if (!activeRun || !bossId) return;
+        const idStr = String(bossId).trim();
+        if (!idStr) return;
+        if (!Array.isArray(activeRun.defeatedBossIds)) activeRun.defeatedBossIds = [];
+        if (!activeRun.defeatedBossIds.includes(idStr)) {
+            activeRun.defeatedBossIds.push(idStr);
+        }
+    }
+
+    function isActiveOverstayBossNode(orderOrNode, run) {
+        const r = run || activeRun;
+        if (!r || Number(r.overstayTier || 0) < 1) return false;
+        const bm = r.overstayBossMeta;
+        if (!bm || bm.defeated) return false;
+        const ord = (orderOrNode && typeof orderOrNode === "object")
+            ? Number(orderOrNode.order || 0)
+            : Number(orderOrNode || 0);
+        return ord > 0 && ord === Number(bm.nodeOrder || 0);
+    }
+
+    function findShortestGraphPath(fromOrder, toOrder) {
+        const start = Number(fromOrder || 0);
+        const goal = Number(toOrder || 0);
+        if (!start || !goal || start === goal) return [];
+        const data = getExpData();
+        if (!data || !Array.isArray(data.nodes)) return [];
+        const byOrd = {};
+        data.nodes.forEach((n) => { byOrd[Number(n.order)] = n; });
+        if (!byOrd[start] || !byOrd[goal]) return [];
+        const q = [start];
+        const prev = { [start]: 0 };
+        while (q.length) {
+            const cur = q.shift();
+            if (cur === goal) {
+                const path = [];
+                let p = goal;
+                while (p) {
+                    path.push(p);
+                    p = prev[p] || 0;
+                }
+                return path.reverse();
+            }
+            const nbrs = (byOrd[cur] && byOrd[cur].neighbors) || [];
+            for (let i = 0; i < nbrs.length; i++) {
+                const nb = Number(nbrs[i]);
+                if (prev[nb] !== undefined) continue;
+                prev[nb] = cur;
+                q.push(nb);
+            }
+        }
+        return [];
+    }
+
+    function pickAndPlaceOverstayChokeNode(fromOrder, bossOrder) {
+        if (!activeRun) return null;
+        const startOrd = Number(fromOrder || activeRun.currentOrder || 0);
+        const targetOrd = Number(bossOrder || 0);
+        const path = findShortestGraphPath(startOrd, targetOrd);
+        if (!Array.isArray(path) || path.length < 3) {
+            activeRun.chokeNodeId = null;
+            return null;
+        }
+        const intermediates = path.slice(1, -1);
+        const valid = intermediates.filter((ord) => {
+            const o = Number(ord || 0);
+            if (!o || o === startOrd || o === targetOrd) return false;
+            if (SETTLEMENT_OR_SHOP_NODES.has(o)) return false;
+            const nObj = getNodeByOrder(o);
+            if (!nObj || nObj.isBase || isSafeStartOrder(o)) return false;
+            if (getPendingCrossQuestForNode(o)) return false;
+            if (activeRun.questMarkedNodes && activeRun.questMarkedNodes[o]) return false;
+            return true;
+        });
+        if (!valid.length) {
+            activeRun.chokeNodeId = null;
+            return null;
+        }
+        const pickedId = Number(valid[Math.floor(valid.length / 2)]);
+        activeRun.chokeNodeId = pickedId;
+        const pickedNode = getNodeByOrder(pickedId);
+        addRunLog(`⚔️ Tuyến tiến công phát hiện Chốt Chặn tạm thời tại #${padOrder2(pickedId)} ${pickedNode ? pickedNode.shortName : ""} (thắng thưởng +25% Pin & +80 Caps)!`);
+        return pickedId;
+    }
+
+    function pickNextTier1BossNode() {
+        const data = getExpData();
+        const nodes = (data && Array.isArray(data.nodes)) ? data.nodes : [];
+        const defeated = new Set(Array.isArray(activeRun && activeRun.defeatedBossIds) ? activeRun.defeatedBossIds : []);
+        const curOrd = Number((activeRun && activeRun.currentOrder) || 0);
+        const candidates = nodes.filter((n) => {
+            if (!n || !n.hasBoss) return false;
+            if (SETTLEMENT_OR_SHOP_NODES.has(Number(n.order))) return false;
+            if (Number(n.order) === curOrd) return false;
+            const bId = getBossIdForNode(n);
+            if (defeated.has(bId) || defeated.has(String(n.bossSprite || ""))) return false;
+            return true;
+        });
+        const fallbackPool = candidates.length
+            ? candidates
+            : nodes.filter((n) => n && n.hasBoss && !SETTLEMENT_OR_SHOP_NODES.has(Number(n.order)) && Number(n.order) !== curOrd);
+        if (!fallbackPool.length) return getNodeByOrder(18) || getNodeByOrder(16) || null;
+        const farOnes = fallbackPool.filter((n) => getBfsDistance(curOrd, n.order) >= 2);
+        const pool = farOnes.length ? farOnes : fallbackPool;
+        return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function pickTier2FinalBossAndNode() {
+        const data = getExpData();
+        const nodes = (data && Array.isArray(data.nodes)) ? data.nodes : [];
+        const defeated = new Set(Array.isArray(activeRun && activeRun.defeatedBossIds) ? activeRun.defeatedBossIds : []);
+        const curOrd = Number((activeRun && activeRun.currentOrder) || 0);
+        const prevBossOrd = Number((activeRun && activeRun.overstayBossMeta && activeRun.overstayBossMeta.nodeOrder) || 0);
+        const redZoneNodes = nodes.filter((n) => n && !SETTLEMENT_OR_SHOP_NODES.has(Number(n.order)) && Number(n.order) !== curOrd && (n.hasBoss || Number(n.tier || 0) >= 4));
+        const unusedRedNodes = redZoneNodes.filter((n) => {
+            const bId = getBossIdForNode(n);
+            return Number(n.order) !== prevBossOrd && !defeated.has(bId);
+        });
+        const nodePool = unusedRedNodes.length ? unusedRedNodes : (redZoneNodes.length ? redZoneNodes : nodes.filter((n) => n && Number(n.order) !== curOrd && !SETTLEMENT_OR_SHOP_NODES.has(Number(n.order)) && !n.isBase));
+        const farNodes = nodePool.filter((n) => getBfsDistance(curOrd, n.order) >= 2);
+        const finalPool = farNodes.length ? farNodes : nodePool;
+        const chosenNode = finalPool.length ? finalPool[Math.floor(Math.random() * finalPool.length)] : (getNodeByOrder(25) || getNodeByOrder(18));
+        const availBosses = OVERSTAY_TIER2_BOSSES.filter((b) => !defeated.has(b.id));
+        const bossList = availBosses.length ? availBosses : OVERSTAY_TIER2_BOSSES;
+        const chosenBoss = bossList[Math.floor(Math.random() * bossList.length)];
+        return { node: chosenNode, bossSpec: chosenBoss };
+    }
+
+    function openOverstayDecisionScreen() {
+        if (!activeRun) return false;
+        activeRun.battle = null;
+        activeRun.encounter = null;
+        activeRun.isResolvingAction = false;
+        activeRun.screen = "OVERSTAY_DECIDE";
+        setExpeditionBgm("victory");
+        playUi("grid_optimal");
+        renderOverlayAll();
+        return true;
+    }
+
+    function advanceToOverstayTier1() {
+        if (!activeRun || Number(activeRun.overstayTier || 0) !== 0) return false;
+        // Đảm bảo đã cộng đúng 1 lần thưởng cứng Trùm Tầng 0 (+80) trước khi chụp mốc rút an toàn
+        if (!activeRun.overstayTier0FlatAwarded) {
+            const flat0 = (activeRun.campaign && Number(activeRun.campaign.rewardScrap)) || OVERSTAY_BOSS_FLAT_BONUS[0];
+            activeRun.overstayBossFlatBonus = Number(activeRun.overstayBossFlatBonus || 0) + flat0;
+            activeRun.overstayTier0FlatAwarded = true;
+            if (activeRun.campaign) activeRun.campaign.claimedBonus = true;
+        }
+        const safeSnap = computeExtractScrap(activeRun, 0);
+        activeRun.lastSafeExtractScrap = safeSnap;
+        activeRun.overstayTier = 1;
+        activeRun.maxRelicSlots = 3;
+        activeRun.overstayDefeatSettled = false;
+
+        // Drone tiếp tế: +35% Pin Fusion Core & hồi +25% HP cho các Doll còn sống
+        adjustFusionCore(35);
+        (activeRun.party || []).forEach((u) => {
+            if (u && !u.offline && u.hp > 0) {
+                u.hp = Math.min(u.maxHp, u.hp + Math.round(u.maxHp * 0.25));
+            }
+        });
+
+        // Radar khóa thẳng Hồng Tâm Đỏ lên Trùm Vùng Đỏ #2 chưa hạ
+        const boss2Node = pickNextTier1BossNode();
+        if (boss2Node) {
+            const data = getExpData();
+            const bSpriteDef = (data && data.enemies && boss2Node.bossSprite && data.enemies[boss2Node.bossSprite]) || null;
+            activeRun.bossNodeId = boss2Node.order;
+            activeRun.bossSuspects = [boss2Node.order];
+            activeRun.bossConfirmed = true;
+            activeRun.overstayBossMeta = {
+                tier: 1,
+                bossId: getBossIdForNode(boss2Node),
+                nodeOrder: boss2Node.order,
+                name: boss2Node.bossName || `Trùm ${boss2Node.shortName}`,
+                spriteKey: boss2Node.bossSprite || "fo4_ahab",
+                sprite: (bSpriteDef && bSpriteDef.sprite) || "assets/patrol/sprites/fo4_ahab.webp",
+                enemyPool: null,
+                variant: boss2Node.bossVariant || "",
+                desc: "",
+                defeated: false,
+            };
+            pickAndPlaceOverstayChokeNode(activeRun.currentOrder, boss2Node.order);
+        } else {
+            activeRun.chokeNodeId = null;
+        }
+
+        // Thả 1 Tốp Truy Sát Tinh Anh mới
+        spawnPursuerSquad({
+            forceReplace: true,
+            reason: "overstay_t1",
+            name: "Tốp Truy Sát Tinh Anh Vùng Đỏ",
+        });
+
+        const boss2Label = activeRun.overstayBossMeta
+            ? `#${padOrder2(activeRun.overstayBossMeta.nodeOrder)} ${activeRun.overstayBossMeta.name}`
+            : "Vùng Đỏ";
+        addRunLog(`🔥 TIẾN SÂU VƯỢT NGƯỠNG (×1.7)! Mở khóa khe Cổ Vật #3 · Drone tiếp tế +35% Pin & +25% HP · Khóa thẳng Hồng Tâm Đỏ: ${boss2Label}!`);
+        notify(`🔥 Tiến Sâu Vượt Ngưỡng (×1.7)! Mở khe Cổ Vật #3 & tiếp tế +35% Pin!`);
+
+        const relicChoices = rollRelicChoices(3, []);
+        if (relicChoices.length) {
+            openRelicPickerScreen({
+                isStart: false,
+                sourceLabel: "TIẾP TẾ VƯỢT NGƯỠNG — MỞ KHE CỔ VẬT #3",
+                choiceIds: relicChoices,
+                returnScreen: "MAP",
+            });
+        } else {
+            activeRun.screen = "MAP";
+            activeRun.selectedOrder = activeRun.currentOrder;
+            setExpeditionBgm("explore");
+            renderOverlayAll();
+        }
+        return true;
+    }
+
+    function advanceToOverstayTier2() {
+        if (!activeRun || Number(activeRun.overstayTier || 0) !== 1) return false;
+        const safeSnap = computeExtractScrap(activeRun, 1);
+        activeRun.lastSafeExtractScrap = safeSnap;
+        activeRun.overstayTier = 2;
+        activeRun.maxRelicSlots = 3;
+        activeRun.overstayDefeatSettled = false;
+
+        // Tiếp tế +25% Pin & kích hoạt Bão Xạ Cực Hạn toàn vùng
+        adjustFusionCore(25);
+        activeRun.radstorm = true;
+
+        // Quá Tải Lò Phản Ứng: nếu Archimedes đang hồi thì giảm ngay 1 chặng
+        if (activeRun.relicCooldowns && Number(activeRun.relicCooldowns.archimedesSteps || 0) > 0) {
+            activeRun.relicCooldowns.archimedesSteps = Math.max(0, Math.min(2, Number(activeRun.relicCooldowns.archimedesSteps) - 1));
+        }
+
+        // Triệu hồi Trùm Cuối Cực Hạn ngẫu nhiên tại cứ điểm Vùng Đỏ khác + Chốt Chặn
+        const picked = pickTier2FinalBossAndNode();
+        if (picked && picked.node && picked.bossSpec) {
+            const data = getExpData();
+            const bNode = picked.node;
+            const spec = picked.bossSpec;
+            const spDef = (data && data.enemies && data.enemies[spec.spriteKey]) || null;
+            activeRun.bossNodeId = bNode.order;
+            activeRun.bossSuspects = [bNode.order];
+            activeRun.bossConfirmed = true;
+            activeRun.overstayBossMeta = {
+                tier: 2,
+                bossId: spec.id,
+                nodeOrder: bNode.order,
+                name: spec.name,
+                spriteKey: spec.spriteKey,
+                sprite: (spDef && spDef.sprite) || "assets/patrol/sprites/fo4_sentry_siege.webp",
+                enemyPool: spec.enemyPool.slice(),
+                variant: spec.variant || "",
+                desc: spec.desc,
+                defeated: false,
+            };
+            pickAndPlaceOverstayChokeNode(activeRun.currentOrder, bNode.order);
+        } else {
+            activeRun.chokeNodeId = null;
+        }
+
+        if (!(activeRun.pursuer && activeRun.pursuer.active)) {
+            spawnPursuerSquad({
+                forceReplace: true,
+                reason: "overstay_t2",
+                name: "Biệt Đội Truy Sát Cực Hạn",
+            });
+        }
+
+        addRunLog("☢️ Quá Tải Lò Phản Ứng: +30% Sát thương · Khởi đầu trận đầy 100% Nộ · Giảm 1 lượt/chặng hồi Cổ Vật chủ động!");
+        if (activeRun.overstayBossMeta) {
+            addRunLog(`☢️ ĐỘT KÍCH CỰC HẠN (×2.4): Bão Xạ Cực Hạn bao trùm toàn vùng — Hồng Tâm Đỏ khóa ${activeRun.overstayBossMeta.name} tại #${padOrder2(activeRun.overstayBossMeta.nodeOrder)}!`);
+        }
+        notify("☢️ Quá Tải Lò Phản Ứng đã kích hoạt! +30% Sát thương · 100% Nộ đầu trận!");
+
+        activeRun.screen = "MAP";
+        activeRun.selectedOrder = activeRun.currentOrder;
+        setExpeditionBgm("explore");
+        playUi("grid_optimal");
+        renderOverlayAll();
+        return true;
+    }
+
+    function getOverstayHudChipInfo(run) {
+        const r = run || activeRun;
+        if (!r) return null;
+        const tier = Math.max(0, Math.min(2, Number(r.overstayTier || 0)));
+        if (tier === 1) {
+            const insure = computeExtractScrap(r, "DEFEAT");
+            return {
+                tier: 1,
+                cls: "is-tier1",
+                chipText: "🔥 VƯỢT NGƯỠNG · ×1.7",
+                tooltip: `Địch +35% HP / +25% ATK · Bảo hiểm nếu gục: ${insure} ⚙️ Tech Scrap`,
+            };
+        }
+        if (tier === 2) {
+            return {
+                tier: 2,
+                cls: "is-tier2",
+                chipText: "☢️ CỰC HẠN · ×2.4",
+                tooltip: "Địch +75% HP / +45% ATK · Bão Xạ Cực Hạn · Quá Tải Lò Phản Ứng",
+            };
+        }
+        return null;
+    }
+
     function adjustFusionCore(delta) {
         if (!activeRun) return;
+        const dMod = getRunDirectiveMod(activeRun);
+        const radThr = Number(dMod.radstormThreshold || 0);
+        const forceRadTier2 = Number(activeRun.overstayTier || 0) >= 2;
         const prev = Number(activeRun.fusionCore || 0);
         const capMax = Math.max(100, Number(activeRun.maxFusionCore || 100));
-        const next = Math.max(0, Math.min(capMax, Math.round(prev + Number(delta || 0))));
+        let next = Math.max(0, Math.min(capMax, Math.round(prev + Number(delta || 0))));
+        // V6.2b: Chip Bạch Kim Mr. House — cạn Pin tự đốt 15 Run Caps di chuyển tiếp không nổ Radstorm!
+        if (!forceRadTier2 && Number(delta || 0) < 0 && next <= radThr && hasRelic("REL_PLATINUM_CHIP") && Number(activeRun.runCaps || 0) >= 15) {
+            adjustRunCaps(-15);
+            next = Math.max(radThr + 1, 10);
+            activeRun.fusionCore = next;
+            activeRun.radstorm = false;
+            addRelicLog(`🪙 Chip Bạch Kim Mr. House: Tự đốt 15 Run Caps duy trì Pin ${next}% — chặn đứng Radstorm!`);
+            return;
+        }
         activeRun.fusionCore = next;
         const wasRad = Boolean(activeRun.radstorm);
-        activeRun.radstorm = next <= 0;
+        activeRun.radstorm = forceRadTier2 || (next <= radThr);
         if (!wasRad && activeRun.radstorm) {
             const radDrain = [8, 6, 4, 2][getElmoUpgradeLv("rad_armor")];
-            addRunLog(`☢️ FUSION CORE CẠN 0%! Kích hoạt BÃO PHÓNG XẠ RADSTORM ×2 (Địch +25% ATK · Đi bước rút ${radDrain}% HP · Nhân đôi ×2.0 Caps & Tech Scrap!)`);
-            notify("☢️ RADSTORM ×2 ĐÃ KÍCH HOẠT! Phần thưởng nhân đôi!");
+            addRunLog(forceRadTier2
+                ? "☢️ BÃO XẠ CỰC HẠN toàn vùng đang hoạt động!"
+                : `☢️ FUSION CORE CHẠM ${radThr > 0 ? `≤ ${radThr}%` : "0%"}! Kích hoạt BÃO PHÓNG XẠ RADSTORM ×2 (Địch +25% ATK · Đi bước rút ${radDrain}% HP · Nhân đôi ×2.0 Caps & Tech Scrap!)`);
+            if (!forceRadTier2) notify("☢️ RADSTORM ×2 ĐÃ KÍCH HOẠT! Phần thưởng nhân đôi!");
         } else if (wasRad && !activeRun.radstorm) {
             addRunLog(`⚡ Đã sạc lại Fusion Core lên ${next}% — thoát khỏi vùng Bão Phóng Xạ Radstorm!`);
         }
@@ -2001,7 +3979,9 @@
 
     function getShopDiscountRate(nodeOrder, isRoaming = false) {
         if (!activeRun) return 0;
+        const dMod = getRunDirectiveMod(activeRun);
         let disc = [0, 0.05, 0.10, 0.15][getElmoUpgradeLv("shop_disc")];
+        if (dMod.shopDiscountAdd > 0) disc += dMod.shopDiscountAdd;
         const sp = computeSquadSpecialMax(activeRun.party || []);
         if ((sp.C && sp.C.val) >= 8) disc += 0.10;
         if (hasRunPerk("local_leader")) disc += 0.15;
@@ -2035,17 +4015,29 @@
 
     function isNodeDiscovered(order) {
         if (!activeRun || !activeRun.discoveredNodes) return true;
-        return Boolean(activeRun.discoveredNodes[Number(order)]);
+        const ord = Number(order || 0);
+        if (!activeRun.discoveredNodes[ord]) return false;
+        const dMod = getRunDirectiveMod(activeRun);
+        if (dMod.nightFogRange > 0) {
+            if (ord === 1 || isSafeStartOrder(ord) || ord === Number(activeRun.currentOrder)) return true;
+            if (activeRun.clearedInRun && activeRun.clearedInRun[ord]) return true;
+            const dist = getBfsDistance(activeRun.currentOrder, ord);
+            if (dist > dMod.nightFogRange) return false;
+        }
+        return true;
     }
 
     function isNodeRadarTarget(order) {
         if (!activeRun) return false;
         const ord = Number(order || 0);
+        if (isActiveOverstayBossNode(ord, activeRun)) return true;
+        if (activeRun.chokeNodeId && Number(activeRun.chokeNodeId) === ord) return true;
         const c = activeRun.campaign;
         if (c && !c.completed) {
             if (activeRun.bossConfirmed && Number(activeRun.bossNodeId || 0) === ord) return true;
-            if (Array.isArray(activeRun.bossSuspects) && activeRun.bossSuspects.includes(ord)) return true;
+            if (isSuspectRadarVisible(activeRun) && Array.isArray(activeRun.bossSuspects) && activeRun.bossSuspects.includes(ord)) return true;
         }
+        if (activeRun.bountyNodeId && !activeRun.bountyDefeated && Number(activeRun.bountyNodeId) === ord) return true;
         if (activeRun.questMarkedNodes && activeRun.questMarkedNodes[ord]) return true;
         if (activeRun.pursuerOutpost && activeRun.pursuerOutpost.active && !activeRun.pursuerOutpost.destroyed
             && Number(activeRun.pursuerOutpost.nodeId) === ord) return true;
@@ -2121,6 +4113,8 @@
 
     function rollCaravanPresenceForNode(order, forceCarrier = "") {
         if (!activeRun) return null;
+        const dMod = getRunDirectiveMod(activeRun);
+        const spawnRate = Number(dMod.caravanSpawnRate || 0.40);
         const ord = Number(order || 0);
         if (!activeRun.caravanPresence) activeRun.caravanPresence = {};
         if (forceCarrier) {
@@ -2132,13 +4126,13 @@
                 activeRun.caravanPresence[ord] = "";
                 return "";
             }
-            const hit = Math.random() < 0.40 ? "lucas" : "";
+            const hit = Math.random() < spawnRate ? "lucas" : "";
             activeRun.caravanPresence[ord] = hit;
             return hit;
         }
         if (ord === 2 || ord === 8) {
             const carlaReady = Boolean(activeRun.flags && activeRun.flags.carla_unlocked && !activeRun.flags.carla_robbed);
-            const hit = (carlaReady && Math.random() < 0.40) ? "carla" : "";
+            const hit = (carlaReady && Math.random() < spawnRate) ? "carla" : "";
             activeRun.caravanPresence[ord] = hit;
             return hit;
         }
@@ -2194,6 +4188,9 @@
                 newly.push(n.order);
             }
         });
+        if (opts && opts.fromBunkerTower && activeRun.flags) {
+            activeRun.flags.bunker_tower_scanned = true;
+        }
         if (newly.length) {
             addRunLog(`📡 Quét Radar diện rộng: lộ sáng ${newly.length} tọa độ mới!`);
         }
@@ -2217,10 +4214,12 @@
     }
 
     function calcSegmentPinCost(uOrder, vOrder) {
+        const dMod = getRunDirectiveMod(activeRun);
+        if (dMod.pinMult === 0) return 0;
         const vNode = getNodeByOrder(vOrder);
         if (!vNode) return 0;
         const rawBase = vNode.tier >= 3 ? 15 : 12;
-        let mult = getSynergyTier("I") >= 4 ? 0.75 : 1.0;
+        let mult = (getSynergyTier("I") >= 4 ? 0.75 : 1.0) * Number(dMod.pinMult || 1.0);
         const fl = (activeRun && activeRun.flags) || {};
         if (fl.repair_bobblehead) mult *= 0.80;
         const southNodes = new Set([14, 15, 16, 24, 25]);
@@ -2364,6 +4363,12 @@
 
         const nextClues = Math.min(3, curClues + 1);
         activeRun.bossClues = nextClues;
+        const dMod = getRunDirectiveMod(activeRun);
+        let clueBonusTxt = "";
+        if (dMod.clueCapsBonus > 0) {
+            adjustRunCaps(dMod.clueCapsBonus);
+            clueBonusTxt = ` · +${dMod.clueCapsBonus} Run Caps`;
+        }
         let removedOrder = 0;
         if (decoys.length > 0) {
             removedOrder = decoys[Math.floor(Math.random() * decoys.length)];
@@ -2376,11 +4381,11 @@
             activeRun.bossConfirmed = true;
             lockedNow = true;
             const bNode = getNodeByOrder(bossOrd);
-            addRunLog(`🎯 RADAR KHÓA HỒNG TÂM: Ổ Boss thật tại #${padOrder2(bossOrd)} ${bNode ? bNode.shortName : ""} (Khắc chế -${shredPct}% Giáp Boss)!`);
+            addRunLog(`🎯 RADAR KHÓA HỒNG TÂM: Ổ Boss thật tại #${padOrder2(bossOrd)} ${bNode ? bNode.shortName : ""} (Khắc chế -${shredPct}% Giáp Boss${clueBonusTxt})!`);
             notify(`🎯 Đã khóa Hồng Tâm Đỏ: #${padOrder2(bossOrd)} ${bNode ? bNode.shortName : ""}!`);
         } else {
             const rmNode = removedOrder ? getNodeByOrder(removedOrder) : null;
-            addRunLog(`🔍 Manh mối (${sourceLabel || "Trinh sát"}): Loại trừ #${padOrder2(removedOrder)}${rmNode ? ` ${rmNode.shortName}` : ""} · Khắc chế -${shredPct}% Giáp Boss.`);
+            addRunLog(`🔍 Manh mối (${sourceLabel || "Trinh sát"}): Loại trừ #${padOrder2(removedOrder)}${rmNode ? ` ${rmNode.shortName}` : ""} · Khắc chế -${shredPct}% Giáp Boss${clueBonusTxt}.`);
         }
         return { granted: true, bossClues: nextClues, removedOrder, lockedNow, shredPct };
     }
@@ -2487,10 +4492,13 @@
             c.completed = true;
             if (!c.claimedBonus) {
                 c.claimedBonus = true;
-                activeRun.runTechScrap = (activeRun.runTechScrap || 0) + c.rewardScrap;
+                if (!activeRun.overstayTier0FlatAwarded) {
+                    activeRun.overstayBossFlatBonus = Number(activeRun.overstayBossFlatBonus || 0) + Number(c.rewardScrap || 80);
+                    activeRun.overstayTier0FlatAwarded = true;
+                }
             }
             recordExpStats({ campaignsCleared: [c.id] });
-            addRunLog(`🎯 HOÀN THÀNH MỤC TIÊU CHIẾN DỊCH [${c.name}]! Thưởng nóng +${c.rewardScrap} Tech Scrap — có thể Rút về Elmo chốt thưởng ngay!`);
+            addRunLog(`🎯 HOÀN THÀNH MỤC TIÊU CHIẾN DỊCH [${c.name}]! Thưởng nóng +${c.rewardScrap} Tech Scrap — có thể Rút về Elmo hoặc Tiến Sâu Vượt Ngưỡng!`);
             notify(`🎯 HOÀN THÀNH CHIẾN DỊCH: ${c.name} (+${c.rewardScrap} Tech Scrap)!`);
             return true;
         }
@@ -3929,7 +5937,17 @@
         } else {
             addRunLog(`🏴 ĐÃ XÓA SỔ VĨNH VIỄN ${op.name} (${method === "tactical" ? "Phá Chiến Thuật" : "Đột Kích Trực Diện"}) — Chặn đứng Tốp Truy Sát tới hết chuyến!`);
         }
+        const dMod = getRunDirectiveMod(activeRun);
+        if (dMod.outpostDestroyScrapBonus > 0) {
+            activeRun.runTechScrap = (activeRun.runTechScrap || 0) + dMod.outpostDestroyScrapBonus;
+            addRunLog(`📻 Đãi ngộ Tần Số Phát Thanh Đêm: thưởng thêm +${dMod.outpostDestroyScrapBonus} Tech Scrap khi phá Ổ Truy Sát!`);
+        }
         grantBossClue("Ổ Truy Sát");
+        if (!activeRun.relicDropFlags) activeRun.relicDropFlags = {};
+        if (!activeRun.relicDropFlags.outpostRelic) {
+            activeRun.relicDropFlags.outpostRelic = true;
+            queueOrOpenMidRelicOffer("CHIẾN LỢI PHẨM PHÁ Ổ TRUY SÁT", 2, { immediate: false, returnScreen: "MAP" });
+        }
         return true;
     }
 
@@ -4310,6 +6328,40 @@
             campTab: "stash",
             campSelectedPerk: "",
             campOpenSynCol: "",
+            directiveId: null,
+            directivePicked: false,
+            offeredDirectiveIds: [],
+            bountyNodeId: null,
+            bountyDefeated: false,
+            bountyMeta: null,
+            movesLeft: null,
+            functionCards: [],
+            anyDollDowned: false,
+            sierraGoldAwarded: false,
+            directiveTipOpen: false,
+            relics: [],
+            maxRelicSlots: 2,
+            relicPickedStart: false,
+            offeredStartRelicIds: [],
+            relicCooldowns: { archimedesSteps: 0, lorenzoTurns: 0 },
+            relicCounters: {},
+            tololoCarrySlot: 0,
+            kremvhArmed: false,
+            relicOffer: null,
+            pendingMidRelicOffer: null,
+            relicDropFlags: {},
+            archimedesMapMode: false,
+            relicHudTipId: "",
+            overstayTier: 0,
+            defeatedBossIds: [],
+            lastSafeExtractScrap: 0,
+            chokeNodeId: null,
+            overstayBossFlatBonus: 0,
+            overstayTier0FlatAwarded: false,
+            overstayBossMeta: null,
+            overstayTipOpen: false,
+            overstayDefeatScrap: 0,
+            overstayDefeatSettled: false,
             fusionCore: startFusionCore,
             maxFusionCore: startFusionCore,
             radstorm: false,
@@ -4329,6 +6381,7 @@
             specialBonus: { S: 0, P: 0, E: 0, C: 0, I: 0, A: 0, L: 0 },
             xcellStepsLeft: 0,
             nextBattleShieldPct: 0,
+            nextBattleQuirkMods: null,
             thicketDrainedAtStep: -1,
             caravanPresence: {},
             caravanArrived: null,
@@ -4394,6 +6447,27 @@
         sanitizeRunState(activeRun);
         initRunDiscoveryAndSuspects();
 
+        // V6.2a: Bốc 3 Chỉ Thị đầu chuyến (giữ nguyên 3 lá cũ nếu vừa bấm '← Quay về đổi Đội / Perk')
+        if (!launchOpts.resetOffered && Array.isArray(pendingOfferedDirectiveIds) && pendingOfferedDirectiveIds.length === 3) {
+            activeRun.offeredDirectiveIds = pendingOfferedDirectiveIds.slice();
+        } else {
+            activeRun.offeredDirectiveIds = rollOfferedDirectives(activeRun, launchOpts);
+        }
+        if (launchOpts && Object.prototype.hasOwnProperty.call(launchOpts, "autoDirectiveId")) {
+            // Chế độ kiểm định chọn thẳng 1 Chỉ Thị cụ thể
+            activeRun.screen = "DIRECTIVE";
+        } else if (launchOpts && launchOpts.skipDirectivePicker) {
+            pendingOfferedDirectiveIds = [];
+            activeRun.directiveId = null;
+            activeRun.directivePicked = true;
+            activeRun.screen = "MAP";
+        } else if (activeRun.offeredDirectiveIds.length > 0) {
+            activeRun.screen = "DIRECTIVE";
+        } else {
+            activeRun.directivePicked = true;
+            activeRun.screen = "MAP";
+        }
+
         // Áp dụng thưởng Max HP nếu khởi đầu đã đủ Cộng Hưởng E [2]/[4]
         const eSyn = getSynergyTier("E");
         if (eSyn >= 2) {
@@ -4408,6 +6482,7 @@
         if (aSyn >= 4) {
             activeRun.party.forEach((u) => { u.rage = Math.min(100, (u.rage || 0) + 25); });
         }
+        checkMaxSynergyAchievement();
 
         const ov = document.getElementById("expeditionOverlay");
         if (ov) {
@@ -4420,7 +6495,14 @@
         syncCutInToggleUi();
         setExpeditionBgm("explore");
         playUi("modal_open");
-        renderOverlayAll();
+        if (launchOpts && Object.prototype.hasOwnProperty.call(launchOpts, "autoDirectiveId")) {
+            applyChosenDirective(launchOpts.autoDirectiveId, {
+                skipStartRelicPicker: Boolean(launchOpts.skipStartRelicPicker !== false && !Object.prototype.hasOwnProperty.call(launchOpts, "autoRelicId")),
+                autoRelicId: Object.prototype.hasOwnProperty.call(launchOpts, "autoRelicId") ? launchOpts.autoRelicId : undefined,
+            });
+        } else {
+            renderOverlayAll();
+        }
     }
 
     function forceCloseCutIn() {
@@ -4479,6 +6561,22 @@
     function handleEscapeKey() {
         if (!activeRun) {
             closeExpeditionOverlay();
+            return;
+        }
+        if (activeRun.screen === "DIRECTIVE") {
+            returnToLobbyFromDirectivePicker();
+            return;
+        }
+        if (activeRun.screen === "RELIC_PICK") {
+            if (activeRun.relicOffer && activeRun.relicOffer.isStart) {
+                skipStartRelicOffer();
+            } else {
+                salvageOfferedRelic();
+            }
+            return;
+        }
+        if (activeRun.screen === "OVERSTAY_DECIDE") {
+            notify("⚔️ Hãy chọn Rút Về Elmo Ngay hoặc Tiến Sâu trên bảng Quyết Định!");
             return;
         }
         if (activeRun.screen === "DEFEAT") {
@@ -4596,7 +6694,7 @@
     // =========================================================================
     // 4.5. MÀN ĂN MỪNG THẮNG TRẬN — SPINE VICTORY + RANDOM ROLL MVP (#expMvpOverlay)
     // =========================================================================
-    function showVictoryMvpAndThenReward(node, wasAuto, forcedMinRank = 1, customOnDone = null) {
+    function showVictoryMvpAndThenReward(node, wasAuto, forcedMinRank = 1, customOnDone = null, rewardChoiceCount = 3) {
         const finalizeToReward = () => {
             if (!activeRun) return;
             // Trả Doro về trạng thái thường khi rời màn Victory sang REWARD / EXTRACT / MAP!
@@ -4605,7 +6703,7 @@
                 customOnDone();
                 return;
             }
-            openRewardScreen("BATTLE", forcedMinRank);
+            openRewardScreen("BATTLE", forcedMinRank, rewardChoiceCount);
         };
 
         if (!activeRun) return;
@@ -5014,6 +7112,7 @@
 
     function isCampaignBossTargetNode(node) {
         if (!activeRun || !node) return false;
+        if (isActiveOverstayBossNode(node, activeRun)) return true;
         const c = activeRun.campaign;
         if (!c || c.completed) return false;
         const bossOrd = Number(activeRun.bossNodeId || c.targetOrder || 0);
@@ -5156,8 +7255,9 @@
         const arcNext = pool.find((e) => e.group === "story_arc" && e.arc_step >= 2);
         if (arcNext && Math.random() < 0.65) return arcNext;
 
-        // Trong Radstorm ×2: nhân đôi cơ hội bốc Sự Kiện Dị Thường (E15-E20)
-        if (preferAnomaly || (activeRun && activeRun.radstorm && Math.random() < 0.52)) {
+        // Trong Radstorm ×2 hoặc Tín Hiệu Dị Thường: tăng cơ hội bốc Sự Kiện Dị Thường (E15-E20)
+        const dModEnc = getRunDirectiveMod(activeRun);
+        if (preferAnomaly || (activeRun && activeRun.radstorm && Math.random() < 0.52) || (dModEnc.doroAnomaly && Math.random() < 0.45)) {
             const anomalies = pool.filter((e) => e.group === "crossover_alt");
             if (anomalies.length) return anomalies[Math.floor(Math.random() * anomalies.length)];
         }
@@ -5587,7 +7687,8 @@
             activeRun.party.forEach((u) => {
                 if (!u || u.offline || u.hp <= 0) return;
                 const d = Math.round(u.maxHp * (bundle.hp_pct / 100));
-                u.hp = Math.max(1, Math.min(u.maxHp, u.hp + d));
+                if (d > 0) healUnitWithDirective(u, d);
+                else u.hp = Math.max(1, u.hp + d);
             });
         }
         if (bundle.max_hp_pct) {
@@ -5632,9 +7733,13 @@
             clearGlitchesFromSquad(Number(bundle.clear_glitch) || 1);
         }
         if (bundle.glitch) {
+            const dModGl = getRunDirectiveMod(activeRun);
+            const gCount = dModGl.glitchRateMult >= 2 ? 2 : 1;
             const alive = (activeRun.party || []).filter((u) => u && !u.offline && u.hp > 0);
-            if (alive.length) {
-                const pick = alive[Math.floor(Math.random() * alive.length)];
+            const poolGl = alive.slice();
+            for (let gi = 0; gi < gCount && poolGl.length; gi++) {
+                const idxG = Math.floor(Math.random() * poolGl.length);
+                const pick = poolGl.splice(idxG, 1)[0];
                 const gl = assignRandomGlitch(pick);
                 if (gl) addRunLog(`⚠️ ${getUnitDisplayName(pick)} dính Glitch: ${gl.name}!`);
             }
@@ -5852,6 +7957,7 @@
             grantBossClue(`Quét #${padOrder2(node.order)} ${node.shortName}`);
         }
         checkOutpostEncirclement();
+        checkSierraNoLossSecretBonus(false);
         checkCampaignCompletion();
     }
 
@@ -5868,9 +7974,14 @@
                 applyEffectBundle({ caps: 110, items: ["stimpak", "stimpak"] });
                 registerNodeAlly(7, { type: "settlement", label: "Dân Quân Trang Trại Abernathy" });
                 if (window.__elmoAch && typeof window.__elmoAch.record === "function") window.__elmoAch.record("exp_v60_cross_quest", 1);
+                if (!activeRun.relicDropFlags) activeRun.relicDropFlags = {};
+                if (!activeRun.relicDropFlags.quest_abernathy) {
+                    activeRun.relicDropFlags.quest_abernathy = true;
+                    queueOrOpenMidRelicOffer("QUÀ TRI ÂN TRANG TRẠI ABERNATHY", 2, { immediate: false, returnScreen: "MAP" });
+                }
                 const msg = "Blake nhận lại 🏅 Dây Chuyền Của Mary với đôi tay run run, mở kho gửi tặng +110 Caps, 2× Stimpak & bật Đồng Minh Sân Nhà #07!";
                 addRunLog(`🏅 ${msg}`);
-                return { ok: true, msg };
+                return { ok: true, msg, openRelicAfter: true };
             }
             applyFlagMutation({ set: { quest_abernathy_active: 1 } });
             activeRun.questMarkedNodes[6] = { label: "🏅 Tìm Dây Chuyền Mary (#07)" };
@@ -5886,9 +7997,14 @@
                 const st14 = getOrBuildShopStock(14);
                 if (st14) st14.freeRobotRepair = true;
                 if (window.__elmoAch && typeof window.__elmoAch.record === "function") window.__elmoAch.record("exp_v60_cross_quest", 1);
+                if (!activeRun.relicDropFlags) activeRun.relicDropFlags = {};
+                if (!activeRun.relicDropFlags.quest_graygarden) {
+                    activeRun.relicDropFlags.quest_graygarden = true;
+                    queueOrOpenMidRelicOffer("KHO NIÊM PHONG GRAYGARDEN", 2, { immediate: false, returnScreen: "MAP" });
+                }
                 const msg = "Supervisor White mừng rỡ đón dòng nước sạch từ Weston! Thưởng +150 Caps, giảm giá -20% Shop Graygarden & tặng sửa Robot Ô #5 miễn phí!";
                 addRunLog(`💧 ${msg}`);
-                return { ok: true, msg };
+                return { ok: true, msg, openRelicAfter: true };
             }
             applyFlagMutation({ set: { quest_weston_active: 1, weston_turret_code: 1 } });
             activeRun.questMarkedNodes[16] = { label: "💧 Sửa Bơm Mark-VI (#14)" };
@@ -5907,9 +8023,14 @@
                 applyEffectBundle({ caps: 95 });
                 registerNodeAlly(21, { type: "settlement", label: "Dân Đồi Tenpines Bluff" });
                 if (window.__elmoAch && typeof window.__elmoAch.record === "function") window.__elmoAch.record("exp_v60_cross_quest", 1);
+                if (!activeRun.relicDropFlags) activeRun.relicDropFlags = {};
+                if (!activeRun.relicDropFlags.quest_tenpines) {
+                    activeRun.relicDropFlags.quest_tenpines = true;
+                    queueOrOpenMidRelicOffer("HÒM CHIẾN LỢI PHẨM TENPINES", 2, { immediate: false, returnScreen: "MAP" });
+                }
                 const msg = "Dân đồi Tenpines Bluff thở phào nhẹ nhõm khi nghe tin trùm Jared đã bị dọn sạch — gửi +95 Caps & bật Đồng Minh Sân Nhà #21!";
                 addRunLog(`🛡️ ${msg}`);
-                return { ok: true, msg };
+                return { ok: true, msg, openRelicAfter: true };
             }
             applyFlagMutation({ set: { quest_tenpines_active: 1 } });
             activeRun.questMarkedNodes[10] = { label: "🎯 Hạ Trùm Jared Corvega (#21)" };
@@ -5922,9 +8043,14 @@
                 applyFlagMutation({ set: { arcjet_quest_done: 1 } });
                 applyEffectBundle({ caps: 130, run_buff: "righteous_authority" });
                 if (window.__elmoAch && typeof window.__elmoAch.record === "function") window.__elmoAch.record("exp_v60_cross_quest", 1);
+                if (!activeRun.relicDropFlags) activeRun.relicDropFlags = {};
+                if (!activeRun.relicDropFlags.quest_arcjet) {
+                    activeRun.relicDropFlags.quest_arcjet = true;
+                    queueOrOpenMidRelicOffer("VẬT THỂ NIÊM PHONG ARCJET", 2, { immediate: false, returnScreen: "MAP" });
+                }
                 const msg = "Paladin Danse kiểm tra 📡 Bộ Phát Tầm Xa rồi trao tận tay khẩu Righteous Authority (+130 Caps · +25% nạp Nộ & Crit cả chuyến)!";
                 addRunLog(`📡 ${msg}`);
-                return { ok: true, msg };
+                return { ok: true, msg, openRelicAfter: true };
             }
             return { ok: false, msg: "Cần 📡 Bộ Phát Tầm Xa từ #15 ArcJet Systems." };
         }
@@ -5932,9 +8058,14 @@
             if (fl.wicked_key && !fl.wicked_drumlin_opened) {
                 applyFlagMutation({ set: { wicked_drumlin_opened: 1 } });
                 applyEffectBundle({ caps: 75, item: "plasma_grenade", scrap: 20 });
+                if (!activeRun.relicDropFlags) activeRun.relicDropFlags = {};
+                if (!activeRun.relicDropFlags.quest_wicked) {
+                    activeRun.relicDropFlags.quest_wicked = true;
+                    queueOrOpenMidRelicOffer("CONTAINER NIÊM PHONG WICKED", 2, { immediate: false, returnScreen: "MAP" });
+                }
                 const msg = "Dùng 🔑 Chìa Khóa Xe Tải Wicked mở miễn phí container bỏ lại sau quán Drumlin: +75 Caps · 1× Plasma Grenade · +20 Tech Scrap!";
                 addRunLog(`🔑 ${msg}`);
-                return { ok: true, msg };
+                return { ok: true, msg, openRelicAfter: true };
             }
             return { ok: false, msg: "Container Wicked tại #08 đã mở." };
         }
@@ -6108,7 +8239,9 @@
         if (!destNode) return;
         const isLucas = carrier === "lucas";
         const carrierName = isLucas ? "Đoàn Giáp Lucas Miller" : "Đoàn Brahmin Trashcan Carla";
-        const rewardCaps = isReturnTrip ? 60 : (85 + Math.floor(Math.random() * 36));
+        const dModCar = getRunDirectiveMod(activeRun);
+        const rawRewardCaps = isReturnTrip ? 60 : (85 + Math.floor(Math.random() * 36));
+        const rewardCaps = Math.round(rawRewardCaps * Number(dModCar.caravanEscortMult || 1.0));
         const ambushPool = isLucas
             ? ["fo4_raider_pa", "fo4_gunner"]
             : ["fo4_raider", "fo4_raider_pa"];
@@ -6171,10 +8304,51 @@
     function resolveEncounterChoice(choiceId) {
         if (!activeRun || !activeRun.encounter || activeRun.encounter.resolved) return;
         const enc = activeRun.encounter.def;
-        const choice = (enc.choices || []).find((c) => c.id === choiceId);
-        if (!choice) return;
         const node = getNodeByOrder(activeRun.currentOrder);
         const locMeta = activeRun.encounter.isLocationEvent ? activeRun.encounter.locMeta : null;
+
+        // V6.2d: Trụ Cột 4 — Nhánh hành động đặc quyền T-Doll ([★ TÊN DOLL]) trong Encounter / Rumor / EVT2 / 8 Địa Danh
+        if (choiceId === "QUIRK_CHOICE") {
+            const qCtx = getEncounterQuirkContextKey(activeRun.encounter);
+            const qChoice = qCtx ? resolveSquadQuirkChoice(qCtx) : null;
+            if (!qChoice) return;
+            const payQ = canPayChoiceCost(qChoice.cost);
+            if (!payQ.ok) {
+                notify(`Không đủ điều kiện: ${payQ.reason}!`);
+                return;
+            }
+            if (qChoice.cost) payChoiceCost(qChoice.cost);
+            const qResText = applySquadQuirkEffects(qChoice, { mode: "encounter", node, locMeta });
+            if (activeRun.encounter.isRumorContract && node && activeRun.nodeRumorDone) {
+                activeRun.nodeRumorDone[node.order] = true;
+            } else if (locMeta && locMeta.isDynamicEvent2 && activeRun.nodeDynamicEvent2 && activeRun.nodeDynamicEvent2[locMeta.order]) {
+                activeRun.nodeDynamicEvent2[locMeta.order].done = true;
+                markCurrentNodeCleared();
+            } else if (locMeta && locMeta.isMajorDistrict) {
+                const hm = getHubDistrictsClearedMap(locMeta.order);
+                hm[locMeta.subKey] = true;
+                if (getRemainingHubDistricts(locMeta.order).length === 0 && window.__elmoAch && typeof window.__elmoAch.record === "function") {
+                    window.__elmoAch.record("exp_v60_major_hub", 1);
+                }
+                markCurrentNodeCleared();
+            } else if (locMeta && locMeta.order) {
+                activeRun.locEventDone[locMeta.order] = true;
+                if (locMeta.order === 20 && locMeta.isStage2) {
+                    applyFlagMutation({ set: { thicket_stage2_done: 1 } });
+                }
+                markCurrentNodeCleared();
+            } else {
+                markCurrentNodeCleared();
+            }
+            activeRun.encounter.resultText = qResText;
+            activeRun.encounter.resolved = true;
+            playUi("grid_optimal");
+            renderOverlayAll();
+            return;
+        }
+
+        const choice = (enc.choices || []).find((c) => c.id === choiceId);
+        if (!choice) return;
 
         // V6.0c: Nhánh đặc thù cuốn You're S.P.E.C.I.A.L.! (#02 Sanctuary) -> hiện 7 nút chọn S/P/E/C/I/A/L
         if (choice.special_book_pick) {
@@ -6228,6 +8402,29 @@
             playUi("grid_optimal");
             addRunLog(`📋 Tin Đồn & Hợp Đồng (${node ? node.shortName : ""}): ${activeRun.encounter.resultText}`);
             renderOverlayAll();
+            return;
+        }
+
+        // V6.2b: Nhánh mua Cổ Vật trực tiếp tại Chợ Đen (EVT2_BLACK_MARKET · 95 Run Caps)
+        if (choice.black_market_relic) {
+            const payR = canPayChoiceCost(choice.cost);
+            if (!payR.ok) {
+                notify(`Không đủ điều kiện: ${payR.reason}!`);
+                return;
+            }
+            if (choice.cost) payChoiceCost(choice.cost);
+            if (locMeta && locMeta.isDynamicEvent2 && activeRun.nodeDynamicEvent2 && activeRun.nodeDynamicEvent2[locMeta.order]) {
+                activeRun.nodeDynamicEvent2[locMeta.order].done = true;
+            }
+            markCurrentNodeCleared();
+            activeRun.encounter = null;
+            addRelicLog("🔮 Chợ Đen (-95 Run Caps): Mở hộp niêm phong chọn 1 trong 2 Cổ Vật hiếm!");
+            openRelicPickerScreen({
+                isStart: false,
+                sourceLabel: "HỘP NIÊM PHONG CHỢ ĐEN",
+                choiceIds: rollRelicChoices(2, []),
+                returnScreen: "MAP",
+            });
             return;
         }
 
@@ -6985,6 +9182,18 @@
                     };
                 }
             }
+            // V6.2b: 4 Trạm Giao Dịch cố định bán tối đa 1 Cổ Vật giá 95 Run Caps
+            let relicOffer = null;
+            if (isFixed) {
+                const pickedR = rollRelicChoices(1, []);
+                if (pickedR.length) {
+                    relicOffer = {
+                        relicId: pickedR[0],
+                        price: RELIC_SHOP_PRICE,
+                        bought: false,
+                    };
+                }
+            }
             activeRun.shopStockByOrder[key] = {
                 key,
                 nodeOrder,
@@ -6993,6 +9202,7 @@
                 items: itemsList,
                 wolfgangChems,
                 soppoBpOffer,
+                relicOffer,
                 perks: perksList.map((pk) => ({
                     slug: pk.slug,
                     basePrice: getPerkRank(pk.slug) > 0 ? 85 : 70,
@@ -7041,6 +9251,14 @@
         if (!activeRun) return;
         const ord = nodeOrder || activeRun.currentOrder;
         const node = getNodeByOrder(ord);
+        const dModShop = getRunDirectiveMod(activeRun);
+        if (dModShop.shopLocked && SHOP_FIXED_ORDERS.has(Number(ord))) {
+            playUi("modal_close");
+            const msg = `🧠 Trạm Giao Dịch #${padOrder2(ord)} ngừng hoạt động do lỗi đồng bộ mạng lưới suốt chuyến!`;
+            notify(msg);
+            addRunLog(msg);
+            return;
+        }
         // V5.3b2: Quest Order Up bắt buộc hoàn tất lần đầu vào #08 Drumlin Diner (y hệt SAFE Test của Covenant!)
         if (ord === 8 && node && node.isShop && !(activeRun.flags && activeRun.flags.drumlin_order_up)) {
             activeRun.currentOrder = 8;
@@ -7086,6 +9304,18 @@
         const isRoam = Boolean(st.isRoaming);
 
         // --- TƯƠNG TÁC LORE ĐẶC THÙ TỪNG TRẠM ---
+        if (action === "safe_quirk") {
+            const qSafe = resolveSquadQuirkChoice("loc_11");
+            if (!qSafe) return;
+            const resMsg = applySquadQuirkEffects(qSafe, { mode: "covenant_shop", node, shopState: st });
+            st.safeTestStep = -1;
+            st.safeTestFailed = false;
+            st.dialogue = resMsg;
+            playUi("grid_optimal");
+            notify(`★ ${qSafe.dollName}: Đã qua cổng Covenant (+${(qSafe.effects && qSafe.effects.caps) || 45} Caps)!`);
+            renderOverlayAll();
+            return;
+        }
         if (action === "safe_answer") {
             const qList = Array.isArray(def.safeTest) ? def.safeTest : [];
             const curQ = qList[st.safeTestStep];
@@ -7257,11 +9487,11 @@
             if (activeRun.runCaps < price) { st.dialogue = pickVendorLine(def, "rejectLines", `Cần ${price} Caps!`); notify(`Cần ${price} Caps!`); renderOverlayAll(); return; }
             adjustRunCaps(-price);
             activeRun.party.forEach((u) => {
-                if (u && !u.offline && u.hp > 0) u.hp = Math.min(u.maxHp, u.hp + Math.round(u.maxHp * 0.5));
+                if (u && !u.offline && u.hp > 0) healUnitWithDirective(u, Math.round(u.maxHp * 0.5), { ignoreWildCap: true });
             });
             st.dialogue = pickVendorLine(def, "buyLines", "Đội hình đã được băng bó gọn gàng!");
             playUi("grid_optimal");
-            addRunLog(`💉 Trạm y tế hồi +50% HP toàn đội (-${price} Caps).`);
+            addRunLog(`💉 Trạm y tế hồi HP toàn đội (-${price} Caps).`);
         } else if (action === "revive_clean") {
             const offU = (activeRun.party || []).find((u) => u && (u.offline || u.hp <= 0));
             if (!offU) { notify("Không có T-Doll nào đang NEURAL OFFLINE!"); return; }
@@ -7415,6 +9645,24 @@
             st.dialogue = "Vừa bày lô thẻ Perk Vault Girl mới toanh lên kệ! (Tồn kho vật phẩm vẫn giữ nguyên nhé)";
             playUi("filter");
             addRunLog(`🎲 Đổi Kệ Perk Vault Girl mới (-${price} Caps).`);
+        } else if (action === "buy_relic") {
+            const ro = st && st.relicOffer;
+            if (!ro || ro.bought || !ro.relicId) return;
+            const rDef = getRelicDef(ro.relicId);
+            if (!rDef) return;
+            const price = Number(ro.price || RELIC_SHOP_PRICE);
+            if (activeRun.runCaps < price) {
+                st.dialogue = pickVendorLine(def, "rejectLines", `Cần ${price} Run Caps để mua ${rDef.name}!`);
+                notify(`Cần ${price} Run Caps để mua ${rDef.name}!`);
+                renderOverlayAll();
+                return;
+            }
+            adjustRunCaps(-price);
+            ro.bought = true;
+            st.dialogue = pickVendorLine(def, "buyLines", `Hàng hiếm đấy! Giữ kỹ ${rDef.name} trong chuyến đi nhé!`);
+            const eqRes = equipRelicToRun(ro.relicId, -1, { returnScreen: "SHOP", fromShop: true });
+            if (eqRes.needReplace) return;
+            return;
         } else if (action === "redeem_chahge") {
             if (!activeRun.flags.has_chahge_cahd || st.chahgeRedeemed) return;
             st.chahgeRedeemed = true;
@@ -7564,12 +9812,19 @@
             const cached = activeRun.nodeDynamicEvent2[ord];
             return cached.eventId ? cached : null;
         }
+        const dModEv2 = getRunDirectiveMod(activeRun);
+        const ev2Rate = dModEv2.doubleDynamicEvent2 ? Math.min(0.90, DYNAMIC_EVENT2_RATE * 2) : DYNAMIC_EVENT2_RATE;
         const pool = getDynamicEvent2Pool().filter((e) => e && !activeRun.usedDynamicEvent2Ids.includes(e.id));
-        if (!pool.length || Math.random() >= DYNAMIC_EVENT2_RATE) {
+        if (!pool.length || Math.random() >= ev2Rate) {
             activeRun.nodeDynamicEvent2[ord] = { rolled: true, eventId: "", replacedSlot: "", done: false };
             return null;
         }
-        const picked = pool[Math.floor(Math.random() * pool.length)];
+        const weightedPool = [];
+        pool.forEach((e) => {
+            weightedPool.push(e);
+            if (dModEv2.doubleDynamicEvent2 && e.id === "EVT2_BLACK_MARKET") weightedPool.push(e);
+        });
+        const picked = weightedPool[Math.floor(Math.random() * weightedPool.length)];
         const replacedSlot = Math.random() < 0.5 ? "center" : "right";
         activeRun.usedDynamicEvent2Ids.push(picked.id);
         const rec = { rolled: true, eventId: picked.id, replacedSlot, done: false };
@@ -7671,8 +9926,11 @@
             const winRate = Math.min(82, 46 + lck * 4 + (hasRunPerk("scrounger") ? 15 : 0));
             if (Math.random() * 100 < winRate) {
                 const radMult = activeRun.radstorm ? 2.0 : 1.0;
+                const dModSv = getRunDirectiveMod(activeRun);
                 const bonusCaps = Math.round((45 + node.tier * 20) * radMult);
-                const itemsPool = ["psycho", "jet", "med_x", "quantum", "plasma_grenade", "neural_defib"];
+                const itemsPool = dModSv.x111DropBoost
+                    ? ["x111_chem", "x111_chem", "stimpak", "psycho", "jet", "med_x", "quantum", "plasma_grenade"]
+                    : ["psycho", "jet", "med_x", "quantum", "plasma_grenade", "neural_defib"];
                 const pickedIt = itemsPool[Math.floor(Math.random() * itemsPool.length)];
                 const data = getExpData();
                 const itDef = data && data.fieldItems && data.fieldItems[pickedIt];
@@ -7690,6 +9948,270 @@
                 startBattleForNode(node, { label: `Phục Kích Kho Phế Liệu ${node.shortName}`, capsMult: 1.35 });
             }
         }
+    }
+
+    // =========================================================================
+    // 5.9. TRỤ CỘT 4 — NHÁNH CHỌN & ĐỐI THOẠI ĐỘC QUYỀN 165 T-DOLL (2 TẦNG)
+    // =========================================================================
+    function getEncounterQuirkContextKey(encState) {
+        if (!encState || !encState.def) return "";
+        if (encState.isRumorContract) return "ctx_rumor";
+        if (encState.isDynamicEvent2) return String(encState.def.id || "");
+        if (encState.isLocationEvent && encState.locMeta) {
+            const ord = Number(encState.locMeta.order || 0);
+            if (ord === 5) return "loc_05";
+            if (ord === 10) return "loc_10";
+            if (ord === 11) return "loc_11";
+            if (ord === 15) return "loc_15";
+            if (ord === 18) return "loc_18";
+            if (ord === 20 && encState.locMeta.isStage2) return "loc_20_p2";
+            if (ord === 25) return "loc_25";
+            if (ord === 29) return "loc_29";
+        }
+        return "";
+    }
+
+    function getUnitQuirkAvatarSrc(unit) {
+        if (!unit) return "assets/chibis/doll_doro.webp";
+        const rosterList = (window.__ELMO_PAYLOAD && window.__ELMO_PAYLOAD.gacha && window.__ELMO_PAYLOAD.gacha.dollRoster) || [];
+        const dRow = unit.dollId ? rosterList.find((d) => d && d.id === unit.dollId) : null;
+        if (dRow) {
+            const rSrc = String(dRow.portrait_url || dRow.chibi_url || dRow.chibi_gfl2_static || dRow.chibi_gfl1_static || "").trim();
+            if (rSrc && !/^https?:\/\//i.test(rSrc)) return rSrc;
+        }
+        const candList = [unit.portraitUrl, unit.chibiUrl, getUnitChibiSrc(unit)];
+        for (let i = 0; i < candList.length; i++) {
+            const s = String(candList[i] || "").trim();
+            if (s && !/^https?:\/\//i.test(s)) return s;
+        }
+        return "assets/chibis/doll_doro.webp";
+    }
+
+    function formatQuirkTemplate(str, dollName) {
+        return String(str || "").replace(/\{name\}/g, String(dollName || "T-Doll"));
+    }
+
+    function resolveSquadQuirkChoice(contextKey) {
+        if (!activeRun || !Array.isArray(activeRun.party)) return null;
+        const ctx = String(contextKey || "").trim();
+        if (!ctx) return null;
+        const data = getExpData();
+        const dq = data && data.dollQuirks;
+        if (!dq) return null;
+
+        // Quét đúng 4 ô Doll trong đội hình — BỎ QUA NGAY Doll đang Offline (hp <= 0)
+        const aliveSlots = [];
+        for (let idx = 0; idx < Math.min(4, activeRun.party.length); idx++) {
+            const u = activeRun.party[idx];
+            if (!u || u.offline || Number(u.hp || 0) <= 0) continue;
+            aliveSlots.push({ idx, u, dollId: String(u.dollId || "").trim() });
+        }
+        if (!aliveSlots.length) return null;
+
+        // Ưu tiên nhóm gương mặt trụ cột trước (duyệt rule khớp bối cảnh, tìm ô #1 -> #4 còn sống)
+        const sigRules = Array.isArray(dq.signatureRules) ? dq.signatureRules : [];
+        for (let rIdx = 0; rIdx < sigRules.length; rIdx++) {
+            const rule = sigRules[rIdx];
+            if (!rule || !Array.isArray(rule.contexts) || !rule.contexts.includes(ctx)) continue;
+            const targetIds = Array.isArray(rule.dollIds) ? rule.dollIds : [];
+            const hit = aliveSlots.find((s) => targetIds.includes(s.dollId));
+            if (hit) {
+                const dollName = getUnitDisplayName(hit.u);
+                return {
+                    id: "QUIRK_CHOICE",
+                    contextKey: ctx,
+                    tier: 1,
+                    ruleId: rule.id,
+                    dollId: hit.dollId,
+                    partyIdx: hit.idx,
+                    dollName,
+                    avatarSrc: getUnitQuirkAvatarSrc(hit.u),
+                    badgeText: `★ ${dollName.toUpperCase()}`,
+                    title: formatQuirkTemplate(rule.title, dollName),
+                    quote: formatQuirkTemplate(rule.quote, dollName),
+                    outcomeChip: formatQuirkTemplate(rule.outcomeChip, dollName),
+                    cost: rule.cost ? Object.assign({}, rule.cost) : null,
+                    effects: Object.assign({}, rule.effects || {}),
+                    resultText: formatQuirkTemplate(rule.resultText, dollName),
+                    logText: formatQuirkTemplate(rule.logText, dollName),
+                };
+            }
+        }
+
+        // Không có gương mặt trụ cột khớp -> quét theo thứ tự ô #1 -> #4 đối chiếu nghề nghiệp phủ kín 165 T-Doll
+        const fbByCtx = dq.tagFallbackRules && dq.tagFallbackRules[ctx];
+        if (fbByCtx && typeof fbByCtx === "object") {
+            const dollTags = dq.dollTags || {};
+            for (let k = 0; k < aliveSlots.length; k++) {
+                const s = aliveSlots[k];
+                const tag = String(dollTags[s.dollId] || "").trim();
+                const rule = tag ? fbByCtx[tag] : null;
+                if (!rule) continue;
+                const dollName = getUnitDisplayName(s.u);
+                return {
+                    id: "QUIRK_CHOICE",
+                    contextKey: ctx,
+                    tier: 2,
+                    ruleId: rule.id,
+                    dollId: s.dollId,
+                    partyIdx: s.idx,
+                    dollName,
+                    avatarSrc: getUnitQuirkAvatarSrc(s.u),
+                    badgeText: `★ ${dollName.toUpperCase()}`,
+                    title: formatQuirkTemplate(rule.title, dollName),
+                    quote: formatQuirkTemplate(rule.quote, dollName),
+                    outcomeChip: formatQuirkTemplate(rule.outcomeChip, dollName),
+                    cost: rule.cost ? Object.assign({}, rule.cost) : null,
+                    effects: Object.assign({}, rule.effects || {}),
+                    resultText: formatQuirkTemplate(rule.resultText, dollName),
+                    logText: formatQuirkTemplate(rule.logText, dollName),
+                };
+            }
+        }
+        return null;
+    }
+
+    function renderSquadQuirkBtnHtml(qChoice, btnAttrHtml) {
+        if (!qChoice) return "";
+        const payChk = canPayChoiceCost(qChoice.cost);
+        const tierCls = qChoice.tier === 1 ? "is-sig" : "is-role";
+        const costTag = (qChoice.cost && qChoice.cost.caps) ? ` <span class="exp-enc-cost">[-${qChoice.cost.caps} Caps]</span>` : "";
+        return `
+            <button type="button" class="exp-enc-btn exp-quirk-choice-btn ${tierCls}" ${btnAttrHtml} data-quirk-doll-id="${esc(qChoice.dollId)}" data-quirk-rule-id="${esc(qChoice.ruleId)}" ${payChk.ok ? "" : "disabled"}>
+                <div class="exp-quirk-left">
+                    <img class="exp-quirk-ava" src="${esc(qChoice.avatarSrc)}" alt="${esc(qChoice.dollName)}" width="28" height="28" decoding="async">
+                    <div class="exp-quirk-body">
+                        <div class="exp-quirk-head-row">
+                            <span class="exp-quirk-doll-badge">${esc(qChoice.badgeText)}</span>
+                            <span class="exp-quirk-title">${esc(qChoice.title)}${costTag}</span>
+                        </div>
+                        <div class="exp-quirk-quote">${esc(qChoice.quote)}${!payChk.ok ? ` — <strong style="color:#fca5a5;">${esc(payChk.reason)}</strong>` : ""}</div>
+                        <div class="exp-quirk-outcome-chip">${esc(qChoice.outcomeChip)}</div>
+                    </div>
+                </div>
+                <span class="exp-quirk-right-pill">★ ĐẶC QUYỀN</span>
+            </button>
+        `;
+    }
+
+    function applySquadQuirkEffects(qChoice, opts = {}) {
+        if (!activeRun || !qChoice) return "";
+        const eff = qChoice.effects || {};
+        const node = opts.node || getNodeByOrder(activeRun.currentOrder);
+        const dModQ = getRunDirectiveMod(activeRun);
+        let resultMsg = qChoice.resultText || `${qChoice.dollName} đã hoàn tất hành động đặc quyền!`;
+
+        if (eff.restBaseHealPct) {
+            const medMult = hasRunPerk("medic") ? 1.25 : 1.0;
+            const rawPct = Number(eff.restBaseHealPct) / 100;
+            (activeRun.party || []).forEach((u) => {
+                if (u && !u.offline && u.hp > 0) {
+                    healUnitWithDirective(u, Math.round(u.maxHp * rawPct * medMult));
+                }
+            });
+        }
+        if (eff.clearAllGlitch) {
+            (activeRun.party || []).forEach((u) => {
+                if (u && u.glitch) u.glitch = null;
+            });
+        }
+        if (eff.partyRage) {
+            const rAdd = Number(eff.partyRage) || 0;
+            (activeRun.party || []).forEach((u) => {
+                if (u && !u.offline && u.hp > 0) u.rage = Math.min(100, Number(u.rage || 0) + rAdd);
+            });
+        }
+        if (eff.caps) adjustRunCaps(Number(eff.caps));
+        if (eff.scrap) activeRun.runTechScrap = Number(activeRun.runTechScrap || 0) + Number(eff.scrap);
+        if (eff.pin) adjustFusionCore(Number(eff.pin));
+        if (eff.repairCompanionFull && activeRun.companion) {
+            activeRun.companion.hp = activeRun.companion.maxHp;
+            activeRun.companion.shield = activeRun.companion.maxShield;
+        } else if (eff.repairCompanionPct && activeRun.companion) {
+            const hC = Math.round(activeRun.companion.maxHp * (Number(eff.repairCompanionPct) / 100));
+            activeRun.companion.hp = Math.min(activeRun.companion.maxHp, activeRun.companion.hp + hC);
+            activeRun.companion.shield = activeRun.companion.maxShield;
+        }
+        if (Array.isArray(eff.items)) {
+            eff.items.forEach((itId) => {
+                if (!itId) return;
+                activeRun.bag[itId] = Number(activeRun.bag[itId] || 0) + 1;
+            });
+        }
+        if (eff.bossClue) {
+            grantBossClue(`Đặc quyền ${qChoice.dollName}`);
+        }
+        if (eff.rumorIntelFree) {
+            if (!activeRun.bossConfirmed) {
+                const clueRes = grantBossClue(`Đầu mối của ${qChoice.dollName}`);
+                const rmNode = clueRes && clueRes.removedOrder ? getNodeByOrder(clueRes.removedOrder) : null;
+                resultMsg = `${qChoice.dollName} khai thác đầu mối ngầm miễn phí (0 Caps): `
+                    + (clueRes && clueRes.lockedNow
+                        ? "Radar đã khóa thẳng Hồng Tâm Trùm!"
+                        : `nhận +1 Manh Mối Trùm${rmNode ? ` (loại trừ #${padOrder2(rmNode.order)} ${rmNode.shortName})` : ""}!`);
+            } else {
+                const revealed = revealNearestFogNodes(node ? node.order : activeRun.currentOrder, 2);
+                const names = revealed.map((o) => {
+                    const nn = getNodeByOrder(o);
+                    return `#${padOrder2(o)}${nn ? ` ${nn.shortName}` : ""}`;
+                }).join(", ");
+                if (revealed.length) {
+                    resultMsg = `${qChoice.dollName} khai thác tuyến đường ngầm miễn phí (0 Caps): mở Sương Mù Radar cho ${revealed.length} mốc gần nhất (${names})!`;
+                } else {
+                    adjustRunCaps(30);
+                    resultMsg = `${qChoice.dollName} thu thập xong tin địa phương (toàn bộ vùng đã sáng) — nhận thêm +30 Run Caps!`;
+                }
+            }
+        }
+        if (eff.rumorAlvaSupply) {
+            const needPin = Number(activeRun.fusionCore || 0) <= 60;
+            activeRun.bag.stimpak = Number(activeRun.bag.stimpak || 0) + 2;
+            if (needPin) {
+                adjustFusionCore(15);
+                resultMsg = `${qChoice.dollName} chốt gói tiếp tế nhanh ưu đãi -15% (-25 Caps): nhận 2× Stimpak (gồm +1 tặng thêm) & nạp +15% Pin Fusion Core (➔ ${activeRun.fusionCore}%)!`;
+            } else {
+                activeRun.bag.x111_chem = Number(activeRun.bag.x111_chem || 0) + 1;
+                resultMsg = `${qChoice.dollName} chốt gói tiếp tế nhanh ưu đãi -15% (-25 Caps): nhận 2× Stimpak (gồm +1 tặng thêm) & 1× Thuốc X-111!`;
+            }
+        }
+        if (eff.covenantPass) {
+            activeRun.flags.covenant_safe_passed = true;
+            activeRun.flags.covenant_hostile = false;
+            registerNodeAlly(11, { type: "shop", label: "Lính Gác & Turret Covenant" });
+        }
+
+        // Hiệu ứng chuẩn bị cho trận kế tiếp (không tạo thanh buff thừa trên giao diện)
+        const needNextMod = Boolean(
+            eff.nextBattleBonusRage || eff.nextBattleDefPct || eff.nextBattleCritPct
+            || eff.nextBattleShieldPct || eff.nextBattleEnemyHpCutPct || eff.nextBattleArmorShred
+        );
+        if (needNextMod) {
+            const prevMod = isPlainObject(activeRun.nextBattleQuirkMods) ? Object.assign({}, activeRun.nextBattleQuirkMods) : {};
+            if (eff.nextBattleBonusRage) prevMod.bonusRage = Math.max(Number(prevMod.bonusRage || 0), Number(eff.nextBattleBonusRage));
+            if (eff.nextBattleDefPct) prevMod.defPct = Math.max(Number(prevMod.defPct || 0), Number(eff.nextBattleDefPct));
+            if (eff.nextBattleCritPct) prevMod.critPct = Math.max(Number(prevMod.critPct || 0), Number(eff.nextBattleCritPct));
+            if (eff.nextBattleShieldPct) prevMod.shieldPct = Math.max(Number(prevMod.shieldPct || 0), Number(eff.nextBattleShieldPct));
+            if (eff.nextBattleEnemyHpCutPct) prevMod.enemyHpCutPct = Math.max(Number(prevMod.enemyHpCutPct || 0), Number(eff.nextBattleEnemyHpCutPct));
+            if (eff.nextBattleArmorShred) prevMod.armorShred = true;
+            prevMod.sourceName = qChoice.dollName;
+            activeRun.nextBattleQuirkMods = prevMod;
+        }
+
+        if (dModQ.wildHealCapPct < 100 && eff.restBaseHealPct && !(node && (node.isBase || isInhabitedNode(node)))) {
+            resultMsg += ` (Trần hồi hoang dã ${dModQ.wildHealCapPct}%)`;
+        }
+
+        addRunLog(qChoice.logText || `★ ${qChoice.dollName}: ${qChoice.title}`);
+
+        // Ghi nhận tiến độ cộng dồn cho Thành Tựu #265 Đúng Người Đúng Việc (lưu vào expMeta / ELMO1:...)
+        const br = getBridge();
+        if (br && typeof br.recordExpV62Meta === "function") {
+            br.recordExpV62Meta({ incQuirkTrigger: 1 });
+        }
+        if (window.__elmoAch && typeof window.__elmoAch.record === "function") {
+            window.__elmoAch.record("exp_v62_quirk", 1);
+        }
+        return resultMsg;
     }
 
     // --- ⛺ TRẠI NGHỈ DÃ CHIẾN (REST: AN TOÀN 100% TẠI SETTLEMENT & SHOP; VÀNH ĐAI 3-4: -6% PIN AN TOÀN HOẶC MIỄN PHÍ 25% PHỤC KÍCH ĐÊM) ---
@@ -7723,6 +10245,24 @@
             renderOverlayAll();
             return;
         }
+        if (kind === "squad_quirk") {
+            const qRest = resolveSquadQuirkChoice("ctx_rest");
+            if (!qRest) return;
+            const isSafeQuirk = Boolean(activeRun.restCampState.securedByPin || (qRest.effects && qRest.effects.safeNight));
+            if (!isSafeQuirk && Math.random() < 0.25) {
+                activeRun.restCampState = null;
+                playUi("modal_close");
+                addRunLog(`⚠️ Đánh úp đêm tại ${node ? node.shortName : "Vành Đai cao"} — đội hình lập tức vào vị trí chiến đấu!`);
+                startBattleForNode(node, { label: `Đánh Úp Đêm · ${node ? node.shortName : ""}`, capsMult: 1.25 });
+                return;
+            }
+            activeRun.restCampState.resultText = applySquadQuirkEffects(qRest, { mode: "rest", node });
+            activeRun.restCampState.resolved = true;
+            markCurrentNodeCleared();
+            playUi("grid_optimal");
+            renderOverlayAll();
+            return;
+        }
         if (!activeRun.restCampState.securedByPin && Math.random() < 0.25) {
             activeRun.restCampState = null;
             playUi("modal_close");
@@ -7730,16 +10270,21 @@
             startBattleForNode(node, { label: `Đánh Úp Đêm · ${node ? node.shortName : ""}`, capsMult: 1.25 });
             return;
         }
+        const dModRest = getRunDirectiveMod(activeRun);
         if (kind === "heal") {
             const medMult = hasRunPerk("medic") ? 1.25 : 1.0;
-            const pct = Math.round(35 * medMult);
+            const pct = Math.round(35 * medMult * dModRest.healMult);
             activeRun.party.forEach((u) => {
-                if (u && !u.offline && u.hp > 0) u.hp = Math.min(u.maxHp, u.hp + Math.round(u.maxHp * (pct / 100)));
+                if (u && !u.offline && u.hp > 0) healUnitWithDirective(u, Math.round(u.maxHp * (0.35 * medMult)));
             });
-            activeRun.restCampState.resultText = `Toàn đội nghỉ ngơi hồi +${pct}% HP và nạp nhẹ +15% Nộ!`;
+            activeRun.restCampState.resultText = `Toàn đội nghỉ ngơi hồi +${pct}% HP${dModRest.wildHealCapPct < 100 && !(node && (node.isBase || isInhabitedNode(node))) ? ` (trần ${dModRest.wildHealCapPct}% ngoài hoang dã)` : ""} và nạp nhẹ +15% Nộ!`;
             activeRun.party.forEach((u) => { if (u && !u.offline && u.hp > 0) u.rage = Math.min(100, (u.rage || 0) + 15); });
             playUi("grid_optimal");
         } else if (kind === "glitch_reboot") {
+            if (dModRest.hardcoreOffline) {
+                notify("💀 Hành Quân Khắc Nghiệt: Không thể Glitch Reboot ngoài hoang dã — cần về Trạm hoặc dùng Defib!");
+                return;
+            }
             const offU = (activeRun.party || []).find((u) => u && (u.offline || u.hp <= 0));
             if (!offU) { notify("Hiện không có T-Doll nào bị NEURAL OFFLINE!"); return; }
             offU.offline = false;
@@ -7782,17 +10327,35 @@
         const radAtkMult = activeRun.radstorm ? 1.25 : 1.0;
         const waveScale = Number(battleOpts.tierScale || 1.0);
         const baseScale = (1 + (node.tier || 1) * 0.42 + clearedCnt * 0.06) * waveScale;
+        const dModSp = getRunDirectiveMod(activeRun);
+        const robotPoolByTier = (Number(node.tier || 1) >= 3)
+            ? ["fo4_rust_devil", "fo4_assaultron_dominator", "fo4_tankbot", "fo4_mister_gutsy", "fo4_sentry_siege"]
+            : ["fo4_rust_devil", "fo4_scrapbot", "fo4_junkbot", "fo4_swarmbot", "fo4_turretbot"];
         const squadAtk = Math.max(450, activeRun.party.reduce((s, u) => s + (u.atk || 200), 0));
         const weaknesses = ["Burn", "Corrosion", "Freeze", "Physical"];
         const list = [];
 
+        const ovTierSp = Math.max(0, Math.min(2, Number(activeRun.overstayTier || 0)));
+        const ovHpMult = ovTierSp === 2 ? 1.75 : (ovTierSp === 1 ? 1.35 : 1.0);
+        const ovAtkMult = ovTierSp === 2 ? 1.45 : (ovTierSp === 1 ? 1.25 : 1.0);
+        const ovT2BossMeta = (battleOpts.isOverstayTier2Boss && battleOpts.overstayBossMeta) ? battleOpts.overstayBossMeta : null;
+        const dVariants = (data && data.enemyCssVariants) || {};
+
         for (let i = 0; i < count; i++) {
-            const isBossSlot = Boolean(!battleOpts.enemyPool && node.hasBoss && i === 1 && node.bossSprite);
-            const eid = isBossSlot ? node.bossSprite : pool[i % pool.length];
+            const isT2BossSlot = Boolean(ovT2BossMeta && i === 1);
+            const isBossSlot = isT2BossSlot || Boolean(!battleOpts.enemyPool && node.hasBoss && i === 1 && node.bossSprite);
+            let eid = isT2BossSlot
+                ? (ovT2BossMeta.spriteKey || "fo4_sentry_siege")
+                : (isBossSlot ? node.bossSprite : pool[i % pool.length]);
+            if (!isBossSlot && !battleOpts.isBountyBattle && !battleOpts.isCampaignBossDuel && !battleOpts.isChokePointBattle && dModSp.robotWeightBoost && Math.random() < 0.60) {
+                eid = robotPoolByTier[Math.floor(Math.random() * robotPoolByTier.length)];
+            }
             const eDef = (data.enemies && data.enemies[eid]) || { id: eid, label: "Địch Commonwealth", sprite: "assets/patrol/sprites/fo4_raider.webp" };
             const isNamedBoss = isBossSlot || /ahab|mirelurk_queen|behemoth|sentry_siege/i.test(eid);
             const isElite = Boolean(!isNamedBoss && battleOpts.elite && i === 0);
-            const variant = getVariantForNode(node, i);
+            const variant = (isT2BossSlot && ovT2BossMeta.variant && dVariants[ovT2BossMeta.variant])
+                ? dVariants[ovT2BossMeta.variant]
+                : getVariantForNode(node, i);
             const varHp = variant ? Number(variant.hp_mult || 1) : 1;
             const varAtk = variant ? Number(variant.atk_mult || 1) : 1;
             // V5.3c Fix #1 + V5.4d Fix #4:
@@ -7807,17 +10370,24 @@
             const eliteAtkMult = isElite ? 1.15 : 1.0;
             const bossHpMult = isNamedBoss ? 1.5 : 1.0;
             const bossAtkMult = isNamedBoss ? 1.28 : 1.0;
+            const dirRobotArmMult = (classifyEnemyType(eid) === "robot") ? Number(dModSp.robotArmorMult || 1.0) : 1.0;
             const baseHp = (squadAtk * 1.12 + 600) * baseScale * varHp * bossHpMult / (Math.max(1.5, count) * 0.62);
-            const maxHp = Math.round(baseHp * eliteHpMult * heavyHpMult);
-            const maxArmor = Math.round(baseHp * (0.26 + node.tier * 0.05) * eliteArmMult * heavyArmMult);
-            const atk = Math.round((130 + node.tier * 66) * varAtk * bossAtkMult * eliteAtkMult * radAtkMult);
+            const maxHp = Math.round(baseHp * eliteHpMult * heavyHpMult * Number(dModSp.enemyHpMult || 1.0) * ovHpMult);
+            const maxArmor = Math.round(baseHp * (0.26 + node.tier * 0.05) * eliteArmMult * heavyArmMult * dirRobotArmMult);
+            const maxShield = (dModSp.ring34EnemyShieldPct > 0 && Number(node.tier || 1) >= 3)
+                ? Math.round(maxHp * dModSp.ring34EnemyShieldPct)
+                : 0;
+            const atk = Math.round((130 + node.tier * 66) * varAtk * bossAtkMult * eliteAtkMult * radAtkMult * ovAtkMult);
             const prefix = isElite
                 ? "Tinh Anh "
                 : ((variant && !isNamedBoss) ? `${variant.label.split(" ")[0]} ` : "");
+            const finalEnemyName = isT2BossSlot
+                ? (ovT2BossMeta.name || eDef.label)
+                : (isBossSlot ? (node.bossName || eDef.label) : `${prefix}${eDef.label}`);
             list.push({
                 uid: `e_${i}_${Date.now()}`,
                 id: eid,
-                name: isBossSlot ? (node.bossName || eDef.label) : `${prefix}${eDef.label}`,
+                name: finalEnemyName,
                 sprite: eDef.sprite,
                 cssFilter: variant && variant.css_filter ? variant.css_filter : "",
                 isBoss: isNamedBoss,
@@ -7827,6 +10397,8 @@
                 maxHp,
                 armor: maxArmor,
                 maxArmor,
+                shield: maxShield,
+                maxShield,
                 atk,
                 weakness: weaknesses[(node.order + i) % weaknesses.length],
                 statuses: { burn: 0, toxic: 0, stun: 0, shred: 0, confused: 0, bleed: 0, vuln: 0 },
@@ -7957,21 +10529,21 @@
                     if (strongest) {
                         strongest.hp = Math.max(1, Math.round(strongest.hp * 0.75));
                     }
-                    const rosterList = (window.__ELMO_PAYLOAD && window.__ELMO_PAYLOAD.gacha && window.__ELMO_PAYLOAD.gacha.dollRoster) || [];
-                    const gDoll = rosterList.find((d) => d.id === ally.dollId || d.name === ally.label);
-                    const gStatic = (gDoll && (gDoll.chibi_gfl1_static || gDoll.chibi_gfl2_static || gDoll.chibi_url || gDoll.portrait_url)) || "assets/chibis/doll_doro.webp";
-                    const gSprite = (gDoll && (gDoll.chibi_anim_idle || gStatic)) || gStatic;
-                    const gSkill = (gDoll && data && data.skillsByDollId && data.skillsByDollId[gDoll.id]) || null;
-                    const cleanLabel = cleanGuestDisplayName(ally.label || "T-Doll");
-                    const isGuestTdoll = Boolean(gDoll && gDoll.id);
+                    const gInfo = resolveGuestDollInfo(ally);
+                    const gDoll = gInfo.doll;
+                    const gStatic = gInfo.staticSrc || "assets/chibis/doll_doro.webp";
+                    const gSprite = gInfo.animIdle || gStatic;
+                    const gSkill = (gInfo.isGuestTdoll && data && data.skillsByDollId && data.skillsByDollId[gInfo.dollId]) || null;
+                    const cleanLabel = cleanGuestDisplayName(ally.label || (gDoll && gDoll.name) || "T-Doll");
+                    const isGuestTdoll = gInfo.isGuestTdoll;
                     if (isGuestTdoll && window.__elmoChibiAnim && typeof window.__elmoChibiAnim.isPrefOn === "function" && window.__elmoChibiAnim.isPrefOn()) {
-                        [gDoll.chibi_anim_idle, gDoll.chibi_anim_attack].filter(Boolean).forEach((uUrl) => {
+                        [gInfo.animIdle, gInfo.animMove, gInfo.animAttack].filter(Boolean).forEach((uUrl) => {
                             try { const im = new Image(); im.decoding = "async"; im.src = uUrl; preloadedSquadImages.push(im); } catch (_) {}
                         });
                     }
                     activeSummons.push({
                         ownerName: cleanLabel,
-                        ownerDollId: (gDoll && gDoll.id) || ally.dollId || "guest_ally",
+                        ownerDollId: gInfo.dollId || "guest_ally",
                         isGuestTdoll,
                         element: String((gSkill && gSkill.element) || (gDoll && gDoll.element) || "Physical"),
                         wclass: String((gDoll && gDoll.wclass) || "AR").toUpperCase(),
@@ -7986,6 +10558,9 @@
                         roleDesc: "T-Doll sân nhà chạy tới chi viện trọn trận",
                         sprite: gSprite,
                         staticSprite: gStatic,
+                        animIdle: gInfo.animIdle,
+                        animMove: gInfo.animMove,
+                        animAttack: gInfo.animAttack,
                         hp: 2400,
                         maxHp: 2400,
                         atk: Math.round(Math.max(380, (activeRun.totalPower || 3000) * 0.12) * 1.25),
@@ -8065,6 +10640,48 @@
             });
             preLogs.push(`🛡️ Lớp giáp gia cố đầu trận: +${shP}% Khiên cho toàn đội!`);
         }
+        if (isPlainObject(activeRun.nextBattleQuirkMods)) {
+            const qm = activeRun.nextBattleQuirkMods;
+            activeRun.nextBattleQuirkMods = null;
+            const srcNm = qm.sourceName || "Đội hình Elmo";
+            if (Number(qm.bonusRage || 0) > 0) {
+                const addR = Number(qm.bonusRage);
+                activeRun.party.forEach((u) => {
+                    if (u && !u.offline && u.hp > 0) u.rage = Math.min(100, Number(u.rage || 0) + addR);
+                });
+                preLogs.push(`⚡ Chuẩn bị của ${srcNm}: toàn đội nạp sẵn +${addR}% Nộ đầu trận!`);
+            }
+            if (Number(qm.defPct || 0) > 0) {
+                battleBuffs.dmgReducePct = (battleBuffs.dmgReducePct || 0) + Number(qm.defPct);
+                preLogs.push(`🛡️ Gác đêm của ${srcNm}: đội nhận +${qm.defPct}% DEF trận này!`);
+            }
+            if (Number(qm.critPct || 0) > 0) {
+                battleBuffs.critPct = (battleBuffs.critPct || 0) + Number(qm.critPct);
+                preLogs.push(`🎯 Hiệu chỉnh của ${srcNm}: toàn đội tăng +${qm.critPct}% Chí mạng!`);
+            }
+            if (Number(qm.shieldPct || 0) > 0) {
+                const shQ = Number(qm.shieldPct);
+                activeRun.party.forEach((u) => {
+                    if (u && !u.offline && u.hp > 0) u.shield = Math.min(Math.max(u.maxShield * 2, u.maxHp), u.shield + Math.round(u.maxHp * (shQ / 100)));
+                });
+                preLogs.push(`🛡️ Che chắn của ${srcNm}: toàn đội nhận +${shQ}% Khiên đầu trận!`);
+            }
+            if (Number(qm.enemyHpCutPct || 0) > 0) {
+                const cutP = Number(qm.enemyHpCutPct);
+                enemies.forEach((e) => {
+                    if (e && e.hp > 0) e.hp = Math.max(1, Math.round(e.hp * (1 - cutP / 100)));
+                });
+                preLogs.push(`💥 Phủ đầu của ${srcNm}: lực lượng địch mất sẵn -${cutP}% HP!`);
+            }
+            if (qm.armorShred) {
+                enemies.forEach((e) => {
+                    if (!e || e.hp <= 0) return;
+                    e.armor = Math.max(0, Math.round(e.armor * 0.5));
+                    e.statuses.shred = Math.max(e.statuses.shred || 0, 2);
+                });
+                preLogs.push(`💥 Phá giáp của ${srcNm}: toàn bộ địch bị bào giáp ngay đầu trận!`);
+            }
+        }
         if (rb.total_hack_robots) {
             const roboEnemy = enemies.find((e) => classifyEnemyType(e.id) === "robot");
             if (roboEnemy) {
@@ -8108,26 +10725,25 @@
                 }
                 preLogs.push(`🎯 Chi viện ${ga.name}: ${ga.desc}!`);
             } else if (ga.mode === "temp_slot6") {
-                const rosterList = (window.__ELMO_PAYLOAD && window.__ELMO_PAYLOAD.gacha && window.__ELMO_PAYLOAD.gacha.dollRoster) || [];
                 const cleanGaName = cleanGuestDisplayName(ga.name || "Chi Viện");
-                const gDoll = rosterList.find((d) => (ga.doll_id && d.id === ga.doll_id) || d.name === cleanGaName);
+                const gInfo = resolveGuestDollInfo(ga);
+                const gDoll = gInfo.doll;
                 const compLookup = (ga.ally_id && data && data.companions && data.companions[ga.ally_id]) || null;
-                const isNonDollGuest = Boolean(ga.ally_id && /^(dinergate_|temp_|comp_|auto_)/i.test(String(ga.ally_id)));
-                const isGuestTdoll = Boolean(!isNonDollGuest && gDoll && gDoll.id);
-                const gStatic = ga.sprite
+                const isGuestTdoll = gInfo.isGuestTdoll;
+                const gStatic = (isGuestTdoll && gInfo.staticSrc)
+                    || ga.sprite
                     || (compLookup && compLookup.sprite)
-                    || (gDoll && (gDoll.chibi_gfl1_static || gDoll.chibi_gfl2_static || gDoll.chibi_url || gDoll.portrait_url))
                     || "assets/patrol/sprites/auto_mr_handy.webp";
-                const gSprite = (isGuestTdoll && gDoll && gDoll.chibi_anim_idle) ? gDoll.chibi_anim_idle : gStatic;
-                const gSkill = (isGuestTdoll && gDoll && data && data.skillsByDollId && data.skillsByDollId[gDoll.id]) || null;
+                const gSprite = (isGuestTdoll && gInfo.animIdle) ? gInfo.animIdle : gStatic;
+                const gSkill = (isGuestTdoll && data && data.skillsByDollId && data.skillsByDollId[gInfo.dollId]) || null;
                 if (isGuestTdoll && window.__elmoChibiAnim && typeof window.__elmoChibiAnim.isPrefOn === "function" && window.__elmoChibiAnim.isPrefOn()) {
-                    [gDoll.chibi_anim_idle, gDoll.chibi_anim_attack].filter(Boolean).forEach((uUrl) => {
+                    [gInfo.animIdle, gInfo.animMove, gInfo.animAttack].filter(Boolean).forEach((uUrl) => {
                         try { const im = new Image(); im.decoding = "async"; im.src = uUrl; preloadedSquadImages.push(im); } catch (_) {}
                     });
                 }
                 activeSummons.push({
                     ownerName: cleanGaName,
-                    ownerDollId: (isGuestTdoll && gDoll.id) || ga.doll_id || "guest",
+                    ownerDollId: gInfo.dollId || ga.doll_id || "guest",
                     isGuestTdoll,
                     allyId: ga.ally_id || "",
                     salvageFlag: ga.salvageFlag || "",
@@ -8144,6 +10760,9 @@
                     roleDesc: ga.desc || "T-Doll khách mời hỗ trợ hỏa lực",
                     sprite: gSprite,
                     staticSprite: gStatic,
+                    animIdle: gInfo.animIdle,
+                    animMove: gInfo.animMove,
+                    animAttack: gInfo.animAttack,
                     hp: 2200,
                     maxHp: 2200,
                     atk: Math.round(Math.max(360, (activeRun.totalPower || 3000) * 0.11) * (ga.atk_mult || 1.25)),
@@ -8194,6 +10813,27 @@
             ? setExpeditionBgm("boss", { bossKind: ostBossKind })
             : setExpeditionBgm("battle", { rollNew: true });
 
+        // V6.2a: Thẻ ẩn Tín Hiệu Dị Thường — 35% đầu mỗi trận làm Choáng & phá 25% Giáp toàn bộ địch
+        const dModStart = getRunDirectiveMod(activeRun);
+        if (dModStart.doroAnomaly && (battleOpts.forceDoroSurprise || Math.random() < 0.35)) {
+            enemies.forEach((e) => {
+                e.statuses.stun = Math.max(e.statuses.stun || 0, 1);
+                e.armor = Math.max(0, Math.round(e.armor * 0.75));
+            });
+            preLogs.push("🍊 Một quả cầu màu cam bỗng lăn vèo qua đội hình địch — toàn bộ địch Choáng 1 lượt & vỡ 25% Giáp!");
+        }
+
+        // V6.2a: Khóa cứng đồng bộ pendingTravel.encounterTitle ngay khi nổ trận đường đi
+        const resolvedRoadTitle = String(
+            battleOpts.roadEncounterTitle
+            || battleOpts.label
+            || (activeRun.pendingTravel && activeRun.pendingTravel.encounterTitle)
+            || "Sự kiện đường đi"
+        );
+        if (battleOpts.isRoadBattle && activeRun.pendingTravel) {
+            activeRun.pendingTravel.encounterTitle = resolvedRoadTitle;
+        }
+
         activeRun.battle = {
             uid: `bt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
             nodeOrder: node.order,
@@ -8201,9 +10841,16 @@
             isElite: Boolean(battleOpts.elite),
             isMultiWave: Boolean(battleOpts.isMultiWave),
             isCampaignBossDuel: Boolean(battleOpts.isCampaignBossDuel),
+            isOverstayBossDuel: Boolean(battleOpts.isOverstayBossDuel),
+            isOverstayTier2Boss: Boolean(battleOpts.isOverstayTier2Boss),
+            overstayBossId: String((battleOpts.overstayBossMeta && battleOpts.overstayBossMeta.bossId) || ""),
+            isChokePointBattle: Boolean(battleOpts.isChokePointBattle),
             isDecoyBossBattle: Boolean(battleOpts.isDecoyBossBattle),
             isRoadBattle: Boolean(battleOpts.isRoadBattle),
-            roadEncounterTitle: String(battleOpts.roadEncounterTitle || battleOpts.label || ""),
+            isBountyBattle: Boolean(battleOpts.isBountyBattle),
+            bountyName: String(battleOpts.bountyName || ""),
+            firstShotTurn1Used: false,
+            roadEncounterTitle: resolvedRoadTitle,
             isSettlementDefense: Boolean(!battleOpts.enemyPool && node.isSettlement),
             isPursuerBattle: Boolean(battleOpts.isPursuerBattle),
             pursuerTerrain: battleOpts.pursuerTerrain || "",
@@ -8246,7 +10893,24 @@
         playUi("grid_place");
         addRunLog(`⚔️ ${activeRun.battle.isPursuerBattle ? activeRun.battle.label : `Vào trận: ${activeRun.battle.label}`} [${enemies.length} địch]${activeRun.radstorm ? " [☢️×2]" : ""}!`);
         preLogs.forEach((l) => addRunLog(l));
+        const relStart = triggerRelics("battle_start", { battle: activeRun.battle, node });
+        // V6.2c: Quá Tải Lò Phản Ứng (Tầng +2) — khởi đầu mọi trận đầy 100% Nộ cho cả 4 Doll
+        if (Number(activeRun.overstayTier || 0) >= 2) {
+            (activeRun.party || []).forEach((u) => {
+                if (u && !u.offline && u.hp > 0) u.rage = 100;
+            });
+            addRunLog("☢️ Quá Tải Lò Phản Ứng: +30% Sát thương · Khởi đầu trận đầy 100% Nộ · Giảm 1 lượt/chặng hồi Cổ Vật chủ động!");
+        }
+        ensureValidTargetIdx();
         renderOverlayAll();
+        if (relStart && relStart.instantWin) {
+            const curBatUid = activeRun.battle.uid;
+            setTimeout(() => {
+                if (activeRun && activeRun.battle && activeRun.battle.uid === curBatUid && checkBattleOutcome() === "WIN") {
+                    handleBattleVictory();
+                }
+            }, 180);
+        }
     }
 
     function getHeadHitChance(unitOpt) {
@@ -8264,10 +10928,14 @@
         if (activeRun.battle && activeRun.battle.battleBuffs && activeRun.battle.battleBuffs.vatsHeadBonus) {
             bonus += activeRun.battle.battleBuffs.vatsHeadBonus;
         }
-        if (unitOpt && unitOpt.glitch && unitOpt.glitch.headPenalty) {
+        if (unitOpt && unitOpt.glitch && unitOpt.glitch.headPenalty && !hasRelic("REL_NEURAL_OVERCLOCK")) {
             bonus -= unitOpt.glitch.headPenalty;
         }
-        return Math.min(95, Math.max(50, 56 + per * 3 + bonus));
+        const dModAcc = getRunDirectiveMod(activeRun);
+        if (dModAcc.nightAccPenalty > 0 && !isNightAccuracyExempt(activeRun)) {
+            bonus -= dModAcc.nightAccPenalty;
+        }
+        return Math.min(95, Math.max(35, 56 + per * 3 + bonus));
     }
 
     function ensureValidTargetIdx() {
@@ -8356,6 +11024,16 @@
             }
         }
 
+        const dModDmg = getRunDirectiveMod(activeRun);
+        if (dModDmg.dmgDealMult !== 1.0) {
+            mult *= dModDmg.dmgDealMult;
+        }
+        if (activeRun && Number(activeRun.overstayTier || 0) >= 2) {
+            mult *= 1.30;
+        }
+        if (eType === "robot" && dModDmg.hackerRoboticsDmgMult > 1.0 && (hasRunPerk("hacker") || hasRunPerk("robotics_expert"))) {
+            mult *= dModDmg.hackerRoboticsDmgMult;
+        }
         if (enemy.statuses && enemy.statuses.vuln > 0) {
             mult *= 1.15;
         }
@@ -8368,7 +11046,15 @@
         if (opts.armorShredPct && enemy.armor > 0) {
             enemy.armor = Math.max(0, enemy.armor - Math.round(enemy.maxArmor * opts.armorShredPct));
         }
-        enemy.hp = Math.max(0, enemy.hp - finalDmg);
+        let hpRemDmg = finalDmg;
+        if (enemy.shield > 0) {
+            const absSh = Math.min(enemy.shield, hpRemDmg);
+            enemy.shield -= absSh;
+            hpRemDmg -= absSh;
+        }
+        if (hpRemDmg > 0) {
+            enemy.hp = Math.max(0, enemy.hp - hpRemDmg);
+        }
         // Lord Death [V2]: tất sát địch thường/tinh anh khi HP < 12%
         if (enemy.hp > 0 && !enemy.isBoss && hasRunPerk("lord_death") && isChallengeV2Active("lord_death")) {
             if (enemy.hp < enemy.maxHp * 0.12) {
@@ -8406,7 +11092,8 @@
         return "NONE";
     }
 
-    function drawThreeRewardPerks(forcedMinRank = 1) {
+    function drawThreeRewardPerks(forcedMinRank = 1, count = 3) {
+        const targetCount = Math.max(3, Math.min(4, Number(count || 3)));
         const data = getExpData();
         const all = Object.values((data && data.perks) || {}).filter((p) => !p.encounterOnly && !p.isChallengePerk && getPerkRank(p.slug) < 3);
         const partyClasses = new Set((activeRun.party || []).map((u) => u && u.wclass).filter(Boolean));
@@ -8443,7 +11130,7 @@
             }
         }
         const pool = weighted.filter((x) => !usedSlugs.has(x.p.slug));
-        while (picked.length < 3 && pool.length) {
+        while (picked.length < targetCount && pool.length) {
             const tot = pool.reduce((s, x) => s + x.w, 0);
             let roll = Math.random() * tot;
             let idx = 0;
@@ -8464,7 +11151,7 @@
         return 70;
     }
 
-    function openRewardScreen(sourceLabel, forcedMinRank = 1) {
+    function openRewardScreen(sourceLabel, forcedMinRank = 1, choiceCount = 3) {
         if (!activeRun) return;
         clearBattleAnimTimers({ resetDom: false });
         activeRun.battle = null;
@@ -8472,7 +11159,8 @@
         activeRun.isResolvingAction = false;
         activeRun.rewardRerollCount = 0;
         activeRun.rewardForcedMinRank = Number(forcedMinRank || 1);
-        activeRun.rewardChoices = drawThreeRewardPerks(activeRun.rewardForcedMinRank);
+        activeRun.rewardChoiceCount = Math.max(3, Math.min(4, Number(choiceCount || 3)));
+        activeRun.rewardChoices = drawThreeRewardPerks(activeRun.rewardForcedMinRank, activeRun.rewardChoiceCount);
         activeRun.rewardSource = sourceLabel || "BATTLE";
         activeRun.screen = "REWARD";
         setExpeditionBgm("victory");
@@ -8531,9 +11219,20 @@
                 applyFlagMutation({ set: { arc_auto: 3, arc_automatron_done: 1 } });
             }
             const mwWasRoad = Boolean(mw.isRoadBattle);
+            if (mwWasRoad && activeRun.pendingTravel) {
+                activeRun.pendingTravel.encounterTitle = String(mw.roadEncounterTitle || mw.label || activeRun.pendingTravel.encounterTitle);
+            }
             activeRun.multiWave = null;
             if (!mwWasRoad) {
                 markCurrentNodeCleared();
+            }
+            const dModMw = getRunDirectiveMod(activeRun);
+            if (dModMw.grantFunctionCardOnWin) {
+                const fc = FUNCTION_MODULE_POOL[Math.floor(Math.random() * FUNCTION_MODULE_POOL.length)];
+                if (fc) {
+                    activeRun.functionCards.push(Object.assign({}, fc));
+                    addRunLog(`🧠 Nạp thành công ${fc.name} (${fc.label}) · Tổng ${activeRun.functionCards.length} mô-đun!`);
+                }
             }
             setExpeditionBgm("victory");
             addRunLog(`🏆 CHINH PHỤC TRỌN VẸN ${mw.label}!`);
@@ -8545,7 +11244,8 @@
             return;
         }
 
-        // Tính thưởng Run Caps thắng trận (40–130 × hệ số Vành Đai × Tinh Anh 1.8 × Radstorm 2.0 + Perk/Synergy + Radar Truy Sát)
+        // Tính thưởng Run Caps thắng trận (40–130 × hệ số Vành Đai × Tinh Anh 1.8 × Radstorm 2.0 + Perk/Synergy + Radar Truy Sát + Chỉ Thị)
+        const dModWin = getRunDirectiveMod(activeRun);
         const baseCaps = 40 + Math.floor(Math.random() * 45) + (node.tier || 1) * 16;
         const tierMult = Number(node.rewardMult || 1.0);
         const extraMult = Number(b.capsMult || 1.0);
@@ -8554,8 +11254,61 @@
         const perkCapsMult = (hasRunPerk("cap_collector") ? (1 + 0.20 * getPerkRankMult("cap_collector")) : 1.0)
             * (getSynergyTier("C") >= 4 ? 1.30 : 1.0)
             * (getSynergyTier("L") >= 2 ? 1.15 : 1.0);
-        const capsGain = Math.round(baseCaps * tierMult * extraMult * radMult * pursuerRadarMult * perkCapsMult);
+        const dirCapsMult = (dModWin.nodeClearCapsMult > 1 && (activeRun.movesLeft === null || activeRun.movesLeft >= 0))
+            ? dModWin.nodeClearCapsMult
+            : 1.0;
+        const capsGain = Math.round(baseCaps * tierMult * extraMult * radMult * pursuerRadarMult * perkCapsMult * dirCapsMult);
         adjustRunCaps(capsGain);
+
+        // V6.2a: Đãi ngộ Chỉ Thị sau trận thắng (Làn Sóng Cơ Giới · Bão Xạ · Tác Chiến Đêm · Mục Tiêu Truy Nã · Mạng Lưới)
+        const defeatedRobots = (b.enemies || []).filter((e) => e && classifyEnemyType(e.id) === "robot");
+        if (defeatedRobots.length > 0 && dModWin.robotScrapMult > 1.0) {
+            const roboScrap = Math.max(6, Math.round(defeatedRobots.length * 6 * dModWin.robotScrapMult));
+            activeRun.runTechScrap = (activeRun.runTechScrap || 0) + roboScrap;
+            addRunLog(`⚙️ Thu gom xác máy (${defeatedRobots.length} đơn vị): +${roboScrap} Tech Scrap!`);
+        }
+        if (defeatedRobots.length > 0 && (dModWin.robotSalvageMult > 1.0 || dModWin.rareRobotSalvageBoost)) {
+            const metaNow = getSafeExpMeta();
+            const ownedFlags = Object.assign({}, metaNow.salvagedFlags || {});
+            (activeRun.earnedSalvageFlags || []).forEach((f) => { ownedFlags[f] = true; });
+            const salvChance = dModWin.robotSalvageMult > 1.0 ? 0.44 : 0.34;
+            if (Math.random() < salvChance) {
+                const candidateFlags = dModWin.rareRobotSalvageBoost
+                    ? ["salvage_heavy_bot", "salvage_tactical_bot", "salvage_civilian_bot"]
+                    : (Number(node.tier || 1) >= 3
+                        ? ["salvage_heavy_bot", "salvage_tactical_bot", "salvage_civilian_bot"]
+                        : ["salvage_tactical_bot", "salvage_civilian_bot", "salvage_heavy_bot"]);
+                const newFlag = candidateFlags.find((fk) => !ownedFlags[fk]);
+                if (newFlag) {
+                    if (!Array.isArray(activeRun.earnedSalvageFlags)) activeRun.earnedSalvageFlags = [];
+                    activeRun.earnedSalvageFlags.push(newFlag);
+                    recordMetaProgress({ salvagedFlags: [newFlag] });
+                    addRunLog(`🤖 Thu hồi xác Robot nguyên vẹn — mở khóa mẫu phục chế: ${LOGISTICS_FLAG_LABELS[newFlag] || newFlag}!`);
+                }
+            }
+        }
+        if (dModWin.x111DropBoost && Math.random() < 0.32) {
+            const dropId = Math.random() < 0.65 ? "x111_chem" : "stimpak";
+            activeRun.bag[dropId] = (activeRun.bag[dropId] || 0) + 1;
+            addRunLog(`☢️ Nhặt được đồ tiếp tế trong Bão Xạ: +1× ${dropId === "x111_chem" ? "Thuốc X-111" : "Stimpak"}!`);
+        }
+        if (b.isBountyBattle && !activeRun.bountyDefeated) {
+            activeRun.bountyDefeated = true;
+            activeRun.bountyNodeId = null;
+            adjustRunCaps(150);
+            grantBossClue("Mục Tiêu Truy Nã");
+            if (window.__elmoAch && typeof window.__elmoAch.record === "function") {
+                window.__elmoAch.record("exp_v62_bounty_hunt", 1);
+            }
+            addRunLog(`🎯 Tiêu diệt Mục Tiêu Truy Nã ${b.bountyName || ""}: +150 Run Caps · +1 Manh Mối · 1 Perk hiếm!`);
+        }
+        if (dModWin.grantFunctionCardOnWin) {
+            const fc = FUNCTION_MODULE_POOL[Math.floor(Math.random() * FUNCTION_MODULE_POOL.length)];
+            if (fc) {
+                activeRun.functionCards.push(Object.assign({}, fc));
+                addRunLog(`🧠 Nạp thành công ${fc.name} (${fc.label}) · Tổng ${activeRun.functionCards.length} mô-đun!`);
+            }
+        }
 
         if (b.rankUpOnWin) {
             const up = upgradeRandomOwnedPerk();
@@ -8594,6 +11347,11 @@
             }
             if ((lm.isStage2 && lm.order === 20) || (b.victoryBundle && b.victoryBundle.set_flag && b.victoryBundle.set_flag.thicket_stage2_done)) {
                 if (window.__elmoAch && typeof window.__elmoAch.record === "function") window.__elmoAch.record("exp_v60_cross_quest", 1);
+                if (!activeRun.relicDropFlags) activeRun.relicDropFlags = {};
+                if (!activeRun.relicDropFlags.quest_thicket2) {
+                    activeRun.relicDropFlags.quest_thicket2 = true;
+                    queueOrOpenMidRelicOffer("KHO THỦY LỰC THICKET", 2, { immediate: false, returnScreen: "MAP" });
+                }
             }
         }
         // V6.0c: Thắng Boss #16 Nhà Máy Nước Weston tự bật cờ nước sạch
@@ -8687,7 +11445,20 @@
             if (sb.log) addRunLog(sb.log);
         }
 
+        const wasChokePointBattle = Boolean(b.isChokePointBattle);
+        if (wasChokePointBattle) {
+            adjustFusionCore(25);
+            adjustRunCaps(80);
+            activeRun.chokeNodeId = null;
+            if (window.__elmoAch && typeof window.__elmoAch.record === "function") {
+                window.__elmoAch.record("exp_v62_chokepoint", 1);
+            }
+            addRunLog(`⚔️ Phá vỡ Chốt Chặn tại #${padOrder2(node.order)} ${node.shortName}: thưởng nóng +25% Pin Fusion Core & +80 Run Caps!`);
+            notify("⚔️ Phá vỡ Chốt Chặn! +25% Pin & +80 Run Caps!");
+        }
+
         const wasBossCampaignDuel = Boolean(b.isCampaignBossDuel || isCampaignBossTargetNode(node));
+        const wasOverstayBossDuel = Boolean(b.isOverstayBossDuel || (Number(activeRun.overstayTier || 0) >= 1 && isActiveOverstayBossNode(node, activeRun)));
         const wasDecoyBossBattle = Boolean(b.isDecoyBossBattle);
         // V6.0d: Thành Tựu #252 Độc Thủ Thẳng Mặt Trùm (Thắng Boss Cuối hoặc Chốt Nghi Binh khi chưa thu đủ 3 Manh Mối)
         if ((wasBossCampaignDuel || wasDecoyBossBattle) && Number(activeRun.bossClues || 0) < 3) {
@@ -8717,15 +11488,18 @@
                 grantBossClue("Chốt nghi binh");
             }
         }
-        const isRoadOrAmbush = Boolean(b.isRoadBattle || b.isCaravanAmbush);
+        const isRoadOrAmbush = Boolean(b.isRoadBattle || b.isCaravanAmbush || wasChokePointBattle);
         if (!isRoadOrAmbush) {
             markCurrentNodeCleared({ skipClue: wasDecoyBossBattle });
         }
         if (hasRunPerk("lifegiver") || getSynergyTier("C") >= 4) {
             const healPct = (hasRunPerk("lifegiver") ? 0.08 * getPerkRankMult("lifegiver") : 0) + (getSynergyTier("C") >= 4 ? 0.08 : 0);
             activeRun.party.forEach((u) => {
-                if (u && !u.offline && u.hp > 0) u.hp = Math.min(u.maxHp, u.hp + Math.round(u.maxHp * healPct));
+                if (u && !u.offline && u.hp > 0) healUnitWithDirective(u, Math.round(u.maxHp * healPct));
             });
+        }
+        if (wasBossCampaignDuel) {
+            checkSierraNoLossSecretBonus(true);
         }
         // V5.3b2: Tự động dọn sạch Triệu Hồi Ultimate khỏi Ô #6 sau trận!
         activeRun.battle = null;
@@ -8734,30 +11508,106 @@
         setExpeditionBgm("victory");
         if (b.isRoadBattle) {
             const roadWinTitle = b.roadEncounterTitle || b.label || (activeRun.pendingTravel && activeRun.pendingTravel.encounterTitle) || "Sự kiện đường đi";
+            if (activeRun.pendingTravel) {
+                activeRun.pendingTravel.encounterTitle = roadWinTitle;
+            }
             addRunLog(`🏆 ${roadWinTitle}: +${capsGain} Run Caps${activeRun.radstorm ? " (☢️ ×2 Radstorm)" : ""}!`);
-        } else {
+        } else if (!wasChokePointBattle) {
             addRunLog(`🏆 Thắng #${String(node.order).padStart(2, "0")} ${node.shortName}: +${capsGain} Run Caps${activeRun.radstorm ? " (☢️ ×2 Radstorm)" : ""}!`);
         }
 
-        // Nếu vừa hạ gục Boss Mục Tiêu Chiến Dịch -> Victory/MVP xong CHỐT THẲNG MÀN TỔNG KẾT THẮNG LỢI CHIẾN DỊCH!
-        if (wasBossCampaignDuel && activeRun.campaign && activeRun.campaign.completed) {
+        // V6.2b: Nguồn rơi Cổ Vật #2 giữa chuyến — thắng Chốt Nghi Binh Tinh Anh hoặc Mục Tiêu Truy Nã đầu tiên
+        if ((wasDecoyBossBattle || b.isBountyBattle) && !(activeRun.relicDropFlags && activeRun.relicDropFlags.firstEliteBounty)) {
+            if (!activeRun.relicDropFlags) activeRun.relicDropFlags = {};
+            activeRun.relicDropFlags.firstEliteBounty = true;
+            queueOrOpenMidRelicOffer(
+                b.isBountyBattle ? "CHIẾN LỢI PHẨM MỤC TIÊU TRUY NÃ" : "KHO VẬT THỂ CHỐT NGHI BINH",
+                2,
+                { immediate: false, returnScreen: "MAP" }
+            );
+        }
+
+        const isEliteOrBossWin = Boolean(b.isElite || b.isBountyBattle || wasBossCampaignDuel || (b.enemies || []).some((e) => e && (e.isBoss || e.isElite)));
+        const rewardChoiceCnt = (dModWin.eliteBossExtraPerkCard && isEliteOrBossWin) ? 4 : 3;
+        const rewardMinRank = (b.isElite || b.isBountyBattle) ? 2 : 1;
+
+        // V6.2c: Luồng Quyết Định Sau Trùm (Tầng 0 -> Quyết Định | Tầng +1 -> Quyết Định | Tầng +2 -> Tự động rút quân vinh quang!)
+        const curOvTier = Math.max(0, Math.min(2, Number(activeRun.overstayTier || 0)));
+        if (wasOverstayBossDuel && curOvTier === 2) {
+            const bId2 = b.overstayBossId || (activeRun.overstayBossMeta && activeRun.overstayBossMeta.bossId) || getBossIdForNode(node);
+            recordDefeatedBossId(bId2);
+            activeRun.overstayBossFlatBonus = Number(activeRun.overstayBossFlatBonus || 0) + OVERSTAY_BOSS_FLAT_BONUS[2];
+            if (activeRun.overstayBossMeta) activeRun.overstayBossMeta.defeated = true;
+            activeRun.chokeNodeId = null;
+            if (window.__elmoAch && typeof window.__elmoAch.record === "function") {
+                window.__elmoAch.record("exp_v62_overstay_t2", 1);
+            }
+            addRunLog(`🏆 HẠ GỤC TRÙM CUỐI CỰC HẠN! Thưởng cứng +${OVERSTAY_BOSS_FLAT_BONUS[2]} Tech Scrap — tàu Elmo tự động thu quân vinh quang!`);
             showVictoryMvpAndThenReward(node, wasAuto, 1, () => {
-                activeRun.screen = "EXTRACT";
-                confirmExtractRun({ campaignVictory: true });
-            });
+                confirmExtractRun({ campaignVictory: true, overstayFinalVictory: true });
+            }, rewardChoiceCnt);
+            return;
+        }
+        if (wasOverstayBossDuel && curOvTier === 1) {
+            const bId1 = b.overstayBossId || (activeRun.overstayBossMeta && activeRun.overstayBossMeta.bossId) || getBossIdForNode(node);
+            recordDefeatedBossId(bId1);
+            activeRun.overstayBossFlatBonus = Number(activeRun.overstayBossFlatBonus || 0) + OVERSTAY_BOSS_FLAT_BONUS[1];
+            if (activeRun.overstayBossMeta) activeRun.overstayBossMeta.defeated = true;
+            activeRun.chokeNodeId = null;
+            if (window.__elmoAch && typeof window.__elmoAch.record === "function") {
+                window.__elmoAch.record("exp_v62_overstay_t1", 1);
+            }
+            addRunLog(`🔥 ĐÃ HẠ TRÙM VƯỢT NGƯỠNG (+${OVERSTAY_BOSS_FLAT_BONUS[1]} Tech Scrap)! Chờ quyết định của Chỉ Huy.`);
+            showVictoryMvpAndThenReward(node, wasAuto, 1, () => {
+                openOverstayDecisionScreen();
+            }, rewardChoiceCnt);
+            return;
+        }
+        if (wasBossCampaignDuel && curOvTier === 0 && activeRun.campaign && activeRun.campaign.completed) {
+            recordDefeatedBossId(getBossIdForNode(node));
+            if (!activeRun.overstayTier0FlatAwarded) {
+                activeRun.overstayBossFlatBonus = Number(activeRun.overstayBossFlatBonus || 0) + Number((activeRun.campaign && activeRun.campaign.rewardScrap) || OVERSTAY_BOSS_FLAT_BONUS[0]);
+                activeRun.overstayTier0FlatAwarded = true;
+                activeRun.campaign.claimedBonus = true;
+            }
+            showVictoryMvpAndThenReward(node, wasAuto, 1, () => {
+                openOverstayDecisionScreen();
+            }, rewardChoiceCnt);
             return;
         }
         if (openShopAfterWin > 0) {
-            showVictoryMvpAndThenReward(node, wasAuto, 1, () => openShopScreen(openShopAfterWin));
+            showVictoryMvpAndThenReward(node, wasAuto, 1, () => openShopScreen(openShopAfterWin), rewardChoiceCnt);
             return;
         }
-        showVictoryMvpAndThenReward(node, wasAuto, b.isElite ? 2 : 1);
+        showVictoryMvpAndThenReward(node, wasAuto, rewardMinRank, null, rewardChoiceCnt);
     }
 
     function handleBattleDefeat() {
         if (!activeRun) return;
         clearBattleAnimTimers({ resetDom: false });
         const lostCaps = Number(activeRun.runCaps || 0);
+        const curOvTier = Math.max(0, Math.min(2, Number(activeRun.overstayTier || 0)));
+        const defeatSalvageScrap = curOvTier >= 1 ? computeExtractScrap(activeRun, "DEFEAT") : 0;
+        activeRun.overstayDefeatScrap = defeatSalvageScrap;
+        if (curOvTier >= 1 && !activeRun.overstayDefeatSettled) {
+            activeRun.overstayDefeatSettled = true;
+            const br = getBridge();
+            const aliveHackFlags = Object.entries(activeRun.hackedSalvageState || {}).filter(([, st]) => st === "alive").map(([fk]) => fk);
+            const finalSalvageFlags = Array.from(new Set([...(activeRun.earnedSalvageFlags || []), ...aliveHackFlags]));
+            const finalSeenAlts = Array.from(new Set(activeRun.seenAltPerksInRun || []));
+            if (br && typeof br.recordExpeditionExtract === "function") {
+                br.recordExpeditionExtract({
+                    clearedOrders: activeRun.clearedNonBaseOrderList.slice(),
+                    deepestTier: activeRun.deepestTier,
+                    rewardMult: Math.max(1.0, Number(activeRun.maxMult || 1.0)),
+                    techScrapGain: defeatSalvageScrap,
+                    salvagedFlags: finalSalvageFlags,
+                    seenAltPerks: finalSeenAlts,
+                    consumeDaily: false,
+                    rewards: {},
+                });
+            }
+        }
         activeRun.runCaps = 0;
         activeRun.multiWave = null;
         (activeRun.party || []).forEach((u) => { if (u) u.isDorothyAwakened = false; });
@@ -8766,7 +11616,9 @@
         activeRun.screen = "DEFEAT";
         setExpeditionBgm("defeat");
         playUi("modal_close");
-        addRunLog(`💀 Toàn đội gục ngã! Mất ${lostCaps} Run Caps chưa chốt — MBV Elmo kéo rút khẩn cấp...`);
+        addRunLog(curOvTier >= 1
+            ? `💀 Toàn đội gục ngã! Bảo hiểm rút khẩn cấp (65%) thu hồi +${defeatSalvageScrap} ⚙️ Tech Scrap về kho MBV Elmo!`
+            : `💀 Toàn đội gục ngã! Mất ${lostCaps} Run Caps chưa chốt — MBV Elmo kéo rút khẩn cấp...`);
         renderOverlayAll();
     }
 
@@ -8831,8 +11683,35 @@
 
             const targetIdx = ensureValidTargetIdx();
             const target = targetIdx >= 0 ? b.enemies[targetIdx] : null;
-            const elemMult = hasRunPerk("nuclear_physicist") ? 1.2 : 1.0;
+            const dModUlt = getRunDirectiveMod(activeRun);
+            const fcUlt = getFunctionCardTotals(activeRun);
+            const glitchCntUlt = (activeRun.party || []).filter((u) => u && !u.offline && u.hp > 0 && Boolean(u.glitch)).length;
+            const dirUltAtkMult = (1 + glitchCntUlt * Number(dModUlt.glitchInvertAtkPerDoll || 0)) * (1 + Number(fcUlt.atkPct || 0));
+            const elemMult = (hasRunPerk("nuclear_physicist") ? 1.2 : 1.0) * dirUltAtkMult;
             const demoMult = hasRunPerk("demolition_expert") ? 1.25 : 1.0;
+            const aliveBeforeUlt = b.enemies.filter((e) => e && e.hp > 0).length;
+            const applyUltHitWithRelics = (eObj, rawBase, hitOpts = {}) => {
+                if (!eObj || eObj.hp <= 0) return { dmg: 0, killed: false };
+                const rCalc = triggerRelics("calc_damage", {
+                    battle: b,
+                    unit,
+                    enemy: eObj,
+                    baseDmg: rawBase,
+                    actionType: "ulti",
+                    isUlti: true,
+                    ignoreArmor: Boolean(hitOpts.ignoreArmor),
+                });
+                const rHit = applyDamageToEnemy(eObj, rawBase * rCalc.dmgMult, Object.assign({}, hitOpts, {
+                    ignoreArmor: Boolean(hitOpts.ignoreArmor || rCalc.ignoreArmor),
+                }));
+                let tot = rHit.dmg;
+                if (rCalc.trueBonusDmg > 0 && eObj.hp > 0) {
+                    const tb = Math.min(eObj.hp, Math.round(rCalc.trueBonusDmg));
+                    eObj.hp = Math.max(0, eObj.hp - tb);
+                    tot += tb;
+                }
+                return { dmg: tot, killed: eObj.hp <= 0 };
+            };
 
             unit.rage = Math.max(0, (unit.rage || 0) - reqRage);
             updatePartyCardsInPlace();
@@ -8844,7 +11723,7 @@
                 playGunSfx("RF");
                 if (target) {
                     const raw = (unit.atk * 2.15 + 310) * 1.65 * elemMult;
-                    const res = applyDamageToEnemy(target, raw, { ignoreArmor: true, armorShredPct: 0.35 });
+                    const res = applyUltHitWithRelics(target, raw, { ignoreArmor: true, armorShredPct: 0.35 });
                     renderViewport();
                     renderPartyGrid2x3();
                     flashEnemyHit(targetIdx);
@@ -8857,7 +11736,7 @@
                 playGunSfx("RF");
                 if (target) {
                     const raw = (unit.atk * 2.35 + 340) * 1.65 * elemMult * (hasRunPerk("better_criticals") ? 1.25 : 1);
-                    const res = applyDamageToEnemy(target, raw, { ignoreArmor: true, armorShredPct: 0.40 });
+                    const res = applyUltHitWithRelics(target, raw, { ignoreArmor: true, armorShredPct: 0.40 });
                     renderViewport();
                     renderPartyGrid2x3();
                     flashEnemyHit(targetIdx);
@@ -8876,13 +11755,12 @@
                 b.enemies.forEach((e, eIdx) => {
                     if (e.hp <= 0) return;
                     const raw = (unit.atk * 1.55 + 220) * elemMult * demoMult;
-                    const res = applyDamageToEnemy(e, raw, { element: "Corrosion", armorShredPct: 0.25 });
+                    const res = applyUltHitWithRelics(e, raw, { element: "Corrosion", armorShredPct: 0.25 });
                     e.statuses.stun = Math.max(e.statuses.stun, 1);
                     e.statuses.toxic = Math.max(e.statuses.toxic, 2);
                     showDmgPop(eIdx, `-${res.dmg}`, "is-corr", "CHOÁNG!");
                 });
-                const healAmt = Math.round(unit.maxHp * 0.22);
-                unit.hp = Math.min(unit.maxHp, unit.hp + healAmt);
+                const healAmt = healUnitWithDirective(unit, Math.round(unit.maxHp * 0.22));
                 renderViewport();
                 renderPartyGrid2x3();
                 b.enemies.forEach((e, eIdx) => { flashEnemyHit(eIdx); });
@@ -8894,7 +11772,7 @@
                 playGunSfx("MG");
                 if (target) {
                     const raw = (unit.atk * 1.95 + 260) * elemMult * (hasRunPerk("pyromaniac") ? 1.25 : 1);
-                    const res = applyDamageToEnemy(target, raw, { element: "Burn", armorShredPct: 0.2 });
+                    const res = applyUltHitWithRelics(target, raw, { element: "Burn", armorShredPct: 0.2 });
                     target.statuses.burn = Math.max(target.statuses.burn, 2);
                     renderViewport();
                     flashEnemyHit(targetIdx);
@@ -8914,13 +11792,13 @@
                 activeRun.selectedSummonIdx = b.activeSummons.findIndex((s) => s.ownerDollId === unit.dollId);
                 if (target) {
                     const raw = (unit.atk * 1.45 + 180) * elemMult;
-                    const res = applyDamageToEnemy(target, raw, { element: unit.element, armorShredPct: 0.2 });
+                    const res = applyUltHitWithRelics(target, raw, { element: unit.element, armorShredPct: 0.2 });
                     renderViewport();
                     flashEnemyHit(targetIdx);
                     showDmgPop(targetIdx, `-${res.dmg}`, "is-crit", "SUMMON!");
                 }
                 if (unit.dollId === "doll_florence") {
-                    activeRun.party.forEach((u) => { if (u.hp > 0) u.hp = Math.min(u.maxHp, u.hp + Math.round(u.maxHp * 0.18)); });
+                    activeRun.party.forEach((u) => { if (u.hp > 0) healUnitWithDirective(u, Math.round(u.maxHp * 0.18)); });
                     addRunLog(`🛡️ Florence triệu hồi Arios [TAUNT + PHẢN KÍCH] lên Ô #6 & hồi 18% HP toàn đội!`);
                 } else if (unit.dollId === "doll_lainie") {
                     addRunLog(`💠 Lainie triển khai Mirage Clone (Hologram UMP40) lên Ô #6 thu hút hỏa lực & bắn phụ!`);
@@ -8933,7 +11811,7 @@
                 const medMult = hasRunPerk("medic") ? 1.3 : 1.0;
                 activeRun.party.forEach((u) => {
                     if (u.hp <= 0) return;
-                    u.hp = Math.min(u.maxHp, u.hp + Math.round(u.maxHp * 0.28 * medMult));
+                    healUnitWithDirective(u, Math.round(u.maxHp * 0.28 * medMult));
                     u.shield = Math.min(u.maxShield, u.shield + Math.round(u.maxShield * 0.65));
                 });
                 playUi("grid_optimal");
@@ -8945,7 +11823,7 @@
                 b.enemies.forEach((e, eIdx) => {
                     if (e.hp <= 0) return;
                     const raw = (unit.atk * 1.52 + 210) * elemMult * demoMult;
-                    const res = applyDamageToEnemy(e, raw, { element: unit.element, armorShredPct: 0.25 });
+                    const res = applyUltHitWithRelics(e, raw, { element: unit.element, armorShredPct: 0.25 });
                     e.statuses.shred = Math.max(e.statuses.shred, 2);
                     showDmgPop(eIdx, `-${res.dmg}`, "is-crit", "AoE!");
                 });
@@ -8958,7 +11836,7 @@
                 playGunSfx(unit.wclass);
                 if (target) {
                     const raw = (unit.atk * 2.25 + 280) * elemMult * (hasRunPerk("better_criticals") ? 1.25 : 1);
-                    const res = applyDamageToEnemy(target, raw, { element: unit.element, ignoreArmor: true, armorShredPct: 0.35 });
+                    const res = applyUltHitWithRelics(target, raw, { element: unit.element, ignoreArmor: true, armorShredPct: 0.35 });
                     renderViewport();
                     flashEnemyHit(targetIdx);
                     showDmgPop(targetIdx, `-${res.dmg}`, "is-crit", "ULTI!");
@@ -8966,6 +11844,20 @@
                 if (unit.archetype === "extra_turn") unit.rage = 45;
                 addRunLog(`⚡ ${unit.name} tung ${unit.ultName}! Gây sát thương xuyên giáp chí mạng!`);
             }
+
+            const aliveAfterUlt = b.enemies.filter((e) => e && e.hp > 0).length;
+            const killedByUlt = Math.max(0, aliveBeforeUlt - aliveAfterUlt);
+            if (killedByUlt > 0 && dModUlt.killRageBonus > 0) {
+                unit.rage = Math.min(100, (unit.rage || 0) + killedByUlt * dModUlt.killRageBonus);
+                updatePartyCardsInPlace();
+            }
+            triggerRelics("after_action", {
+                battle: b,
+                unit,
+                actionType: (unit.archetype === "shield_heal" || unit.archetype === "buff") ? "heal" : "ulti",
+                isSkillOrUlti: true,
+                killed: killedByUlt > 0,
+            });
 
             const ultHoldMs = (b.speed === 2) ? 320 : 520;
             const okUltWait = await waitAnimTimer(ultHoldMs, tok);
@@ -9031,9 +11923,7 @@
             }
             const medMult = (hasRunPerk("medic") ? (1 + 0.25 * getPerkRankMult("medic")) : 1.0) * camelMult;
             const heal = Math.round(target.maxHp * 0.45 * medMult);
-            const beforeHp = target.hp;
-            target.hp = Math.min(target.maxHp, target.hp + heal);
-            const actualGain = target.hp - beforeHp;
+            const actualGain = healUnitWithDirective(target, heal);
             activeRun.bag.stimpak -= 1;
             recordExpStats({ healItemsUsed: 1 });
             playUi("grid_optimal");
@@ -9058,12 +11948,12 @@
                 return false;
             }
             const heal = Math.round(target.maxHp * 0.30 * camelMult);
-            target.hp = Math.min(target.maxHp, target.hp + heal);
+            const actualGain = healUnitWithDirective(target, heal);
             target.rage = 100;
             activeRun.bag.quantum -= 1;
             recordExpStats({ healItemsUsed: 1 });
             playUi("grid_optimal");
-            addRunLog(`⚡ [CAMP] Dùng Nuka-Cola Quantum cho ${getUnitDisplayName(target)}: hồi +${heal} HP & nạp đầy 100% Nộ!`);
+            addRunLog(`⚡ [CAMP] Dùng Nuka-Cola Quantum cho ${getUnitDisplayName(target)}: hồi +${actualGain} HP & nạp đầy 100% Nộ!`);
             renderOverlayAll();
             return true;
         }
@@ -9077,7 +11967,7 @@
             activeRun.bag.x111_chem -= 1;
             party.forEach((u) => {
                 if (u && !u.offline && u.hp > 0) {
-                    u.hp = Math.min(u.maxHp, u.hp + Math.round(u.maxHp * 0.50 * camelMult));
+                    healUnitWithDirective(u, Math.round(u.maxHp * 0.50 * camelMult));
                 }
             });
             const clearedG = clearGlitchesFromSquad(99);
@@ -9135,13 +12025,13 @@
             }
             const medMult = (hasRunPerk("medic") ? (1 + 0.25 * getPerkRankMult("medic")) : 1.0) * camelMult;
             const heal = Math.round(u.maxHp * 0.45 * medMult);
-            u.hp = Math.min(u.maxHp, u.hp + heal);
+            const actualGain = healUnitWithDirective(u, heal);
             activeRun.bag.stimpak -= 1;
             b.usedItemThisTurn = true;
             b.bagOpen = false;
             recordExpStats({ healItemsUsed: 1 });
             playUi("grid_optimal");
-            addRunLog(`💉 Dùng Stimpak cho ${getUnitDisplayName(u)}: hồi +${heal} HP (vẫn giữ nguyên lượt bắn!).`);
+            addRunLog(`💉 Dùng Stimpak cho ${getUnitDisplayName(u)}: hồi +${actualGain} HP (vẫn giữ nguyên lượt bắn!).`);
         } else if (itemId === "neural_defib") {
             const u = activeRun.party[allyIdx];
             if (!u || (!u.offline && u.hp > 0)) return;
@@ -9199,7 +12089,7 @@
         } else if (itemId === "x111_chem") {
             activeRun.bag.x111_chem -= 1;
             activeRun.party.forEach((u) => {
-                if (u && !u.offline && u.hp > 0) u.hp = Math.min(u.maxHp, u.hp + Math.round(u.maxHp * 0.5 * camelMult));
+                if (u && !u.offline && u.hp > 0) healUnitWithDirective(u, Math.round(u.maxHp * 0.5 * camelMult));
             });
             clearGlitchesFromSquad(99);
             b.usedItemThisTurn = true;
@@ -9300,6 +12190,14 @@
             if (checkBattleOutcome() === "WIN") { handleBattleVictory(); return; }
             ensureValidTargetIdx();
         }
+        const isHealItem = itemId === "stimpak" || itemId === "neural_defib" || itemId === "quantum" || itemId === "x111_chem";
+        triggerRelics("after_action", {
+            battle: b,
+            actionType: isHealItem ? "heal" : "item",
+            isSkillOrUlti: !isHealItem,
+            killed: false,
+        });
+        if (checkBattleOutcome() === "WIN") { handleBattleVictory(); return; }
         renderOverlayAll();
     }
 
@@ -9329,17 +12227,29 @@
             const bb = b.battleBuffs || {};
             const tb = activeRun.teamBuffs || {};
 
+            const dModTurn = getRunDirectiveMod(activeRun);
+            const fcTotals = getFunctionCardTotals(activeRun);
+            const glitchedAlliesCount = (activeRun.party || []).filter((u) => u && !u.offline && u.hp > 0 && Boolean(u.glitch)).length;
+            const collapseAtkMult = 1 + (glitchedAlliesCount * Number(dModTurn.glitchInvertAtkPerDoll || 0));
+            const collapseRageMult = 1 + (glitchedAlliesCount * Number(dModTurn.glitchInvertRagePerDoll || 0));
+            const fcAtkMult = 1 + Number(fcTotals.atkPct || 0);
+            const bodyHitRateBase = (dModTurn.nightAccPenalty > 0 && !isNightAccuracyExempt(activeRun))
+                ? Math.max(50, 95 - dModTurn.nightAccPenalty)
+                : 95;
+
             const critPerkMult = 1 + (hasRunPerk("better_criticals") ? 0.25 * getPerkRankMult("better_criticals") : 0) + (lSyn >= 4 ? 0.35 : 0);
             const bloodyMult = hasRunPerk("bloody_mess") ? (1 + 0.12 * getPerkRankMult("bloody_mess")) : 1.0;
             const dtV2 = hasRunPerk("day_tripper") && isChallengeV2Active("day_tripper");
-            const psychoAtkMult = (tb.psycho > 0 ? (dtV2 ? 1.42 : 1.35) : 1.0) * (1 + (bb.atkPct || 0) / 100);
+            const psychoAtkMult = (tb.psycho > 0 ? (dtV2 ? 1.42 : 1.35) : 1.0) * (1 + (bb.atkPct || 0) / 100) * collapseAtkMult * fcAtkMult;
             const elemTotalMult = 1 + (iSyn >= 4 ? 0.32 : (iSyn >= 2 ? 0.15 : 0)) + ((activeRun.permElemBonusPct || 0) / 100);
             const runBuffsNow = activeRun.runBuffs || {};
             const baseRageGainMult = (hasRunPerk("action_girl") ? (1 + 0.18 * getPerkRankMult("action_girl")) : 1.0)
                 * (aSyn >= 4 ? 1.30 : (aSyn >= 2 ? 1.15 : 1.0))
                 * (tb.jet > 0 ? (dtV2 ? 1.30 : 1.25) : 1.0)
                 * (runBuffsNow.righteous_authority ? 1.25 : 1.0)
-                * (1 + (bb.rageGainPct || 0) / 100);
+                * (1 + (bb.rageGainPct || 0) / 100)
+                * Number(dModTurn.rageGainMult || 1.0)
+                * collapseRageMult;
 
             const hasStranger = hasRunPerk("mysterious_stranger") || hasRunPerk("friendly_help");
             const hasMavis = hasRunPerk("hematophage_mavis");
@@ -9375,7 +12285,7 @@
                 const rageGainMult = baseRageGainMult * (gl && gl.rageBonusPct ? (1 + gl.rageBonusPct / 100) : 1.0) * (u.isFrontLine && hasRunPerk("melee_hacker") ? 1.25 : 1.0);
                 const headChance = getHeadHitChance(u);
                 const isHead = b.vatsPart === "head";
-                const hitRate = isHead ? headChance : 95;
+                const hitRate = isHead ? headChance : bodyHitRateBase;
                 const hit = (Math.random() * 100) <= hitRate;
 
                 if (!hit) {
@@ -9393,6 +12303,8 @@
                         + (isElemUnit && hasRunPerk("set_lasers_for_fun") ? 0.14 : 0)
                         + (runBuffsNow.righteous_authority ? 0.15 : 0)
                         + ((bb.critPct || 0) / 100)
+                        + Number(dModTurn.critAdd || 0)
+                        + Number(fcTotals.critAdd || 0)
                         + doroCritAdd;
                     const isCrit = Boolean(bb.guaranteedCrit) || isHead || (Math.random() < critBase);
                     if (isCrit) recordExpStats({ critStreakProcs: 1 });
@@ -9405,13 +12317,62 @@
                         ? (1 + 0.15 * getPerkRankMult("commando")) : 1.0;
                     const cryoMult = runBuffsNow.cryo_rounds ? 1.15 : 1.0;
                     const dorothyMult = u.isDorothyAwakened ? 1.65 : 1.0;
-                    const raw = (u.atk * 0.72 + 125) * partMult * classMult * bloodyMult * dorothyMult * psychoAtkMult * synSAtk * glAtkBonus * cryoMult * (isElemUnit ? elemTotalMult : 1.0);
-                    const res = applyDamageToEnemy(target, raw, {
+                    const isNightOpening = Boolean(dModTurn.turn1FirstShotPenMult > 1.0 && b.turn === 1 && !b.firstShotTurn1Used);
+                    if (isNightOpening) b.firstShotTurn1Used = true;
+                    const nightMult = isNightOpening ? dModTurn.turn1FirstShotPenMult : 1.0;
+                    const raw = (u.atk * 0.72 + 125) * partMult * classMult * bloodyMult * dorothyMult * psychoAtkMult * synSAtk * glAtkBonus * cryoMult * nightMult * (isElemUnit ? elemTotalMult : 1.0);
+                    const baseIgnoreArmor = Boolean(isNightOpening || (isHead && pSyn >= 4) || (bb.armorPenPct && Math.random() < (bb.armorPenPct / 100)));
+                    const relCalc = triggerRelics("calc_damage", {
+                        battle: b,
+                        unit: u,
+                        enemy: target,
+                        baseDmg: raw,
+                        actionType: "basic_attack",
+                        isUlti: false,
+                        ignoreArmor: baseIgnoreArmor,
+                    });
+                    if (relCalc.forceMiss) {
+                        showDmgPop(tIdx, "MISS", "is-miss", "🎲 XUI!");
+                        u.rage = Math.min(100, (u.rage || 0) + Math.round(14 * rageGainMult));
+                        triggerRelics("after_action", { battle: b, unit: u, enemy: target, actionType: "basic_attack", isSkillOrUlti: false, killed: false });
+                        updatePartyCardsInPlace();
+                        const targetShotMsM = (b.speed === 2) ? 380 : 720;
+                        const remShotMsM = Math.max(120, targetShotMsM - (Date.now() - shotStartMs));
+                        const okShotWaitM = await waitAnimTimer(remShotMsM, tok);
+                        if (!okShotWaitM || !activeRun || activeRun.token !== tok || !activeRun.battle) return;
+                        b.actingPartyIdx = -1;
+                        b.attackingPartyIdx = -1;
+                        syncPartyChibiAnimStates();
+                        continue;
+                    }
+                    const res = applyDamageToEnemy(target, raw * relCalc.dmgMult, {
                         element: runBuffsNow.cryo_rounds ? "Freeze" : u.element,
                         isFrontLine: Boolean(u.isFrontLine),
-                        ignoreArmor: Boolean((isHead && pSyn >= 4) || (bb.armorPenPct && Math.random() < (bb.armorPenPct / 100))),
+                        ignoreArmor: Boolean(baseIgnoreArmor || relCalc.ignoreArmor),
                         armorShredPct: (isHead ? 0.30 : 0.05) + (sSyn >= 2 ? 0.10 : 0) + ((bb.armorPenPct || 0) / 200),
                     });
+                    if (relCalc.trueBonusDmg > 0 && target.hp > 0) {
+                        const tbDmg = Math.min(target.hp, Math.round(relCalc.trueBonusDmg));
+                        target.hp = Math.max(0, target.hp - tbDmg);
+                        res.dmg += tbDmg;
+                        if (target.hp <= 0) res.killed = true;
+                    }
+                    if (isNightOpening) {
+                        addRunLog(`🌃 Tập kích đêm mở màn (${getUnitDisplayName(u)}): +35% sát thương Xuyên Giáp!`);
+                    }
+                    // Mô-đun Hàm Số cộng dồn (Hút máu & Nổ lan)
+                    if (fcTotals.lifestealPct > 0 && res.dmg > 0) {
+                        healUnitWithDirective(u, Math.round(res.dmg * fcTotals.lifestealPct));
+                    }
+                    if (fcTotals.splashPct > 0 && res.dmg > 0) {
+                        const spRaw = Math.max(40, Math.round(res.dmg * fcTotals.splashPct));
+                        b.enemies.forEach((oe, oIdx) => {
+                            if (oIdx !== tIdx && oe && oe.hp > 0) {
+                                const sr = applyDamageToEnemy(oe, spRaw, { ignoreArmor: true });
+                                showDmgPop(oIdx, `-${sr.dmg}`, "is-corr", "🧠 LAN");
+                            }
+                        });
+                    }
                     if (runBuffsNow.cryo_rounds && target.hp > 0 && Math.random() < 0.25) {
                         target.statuses.vuln = Math.max(target.statuses.vuln || 0, 2);
                     }
@@ -9437,7 +12398,8 @@
                     }
 
                     if (isHead) shakeBattleScreen();
-                    showDmgPop(tIdx, `-${res.dmg}`, isCrit ? "is-crit" : "", isCrit ? "CRIT!" : "");
+                    const popRelTag = (relCalc && relCalc.tags && relCalc.tags.length) ? relCalc.tags[0] : (isCrit ? "CRIT!" : "");
+                    showDmgPop(tIdx, `-${res.dmg}`, (isCrit || (relCalc && relCalc.dmgMult >= 2.5)) ? "is-crit" : "", popRelTag);
                     u.rage = Math.min(100, (u.rage || 0) + Math.round((isCrit ? 32 : 25) * rageGainMult));
 
                     // Hematophage — Seras (Kết liễu bằng súng lớn nổ lan 35% + hồi 20% HP & +35 Nộ)
@@ -9462,6 +12424,9 @@
                     if (res.killed && hasRunPerk("grim_reapers_sprint")) {
                         u.rage = Math.min(100, u.rage + 40);
                     }
+                    if (res.killed && dModTurn.killRageBonus > 0) {
+                        u.rage = Math.min(100, (u.rage || 0) + dModTurn.killRageBonus);
+                    }
                     if (!turnAtkVoicePlayed && (isCrit || res.killed) && uVoice && uVoice.atk) {
                         turnAtkVoicePlayed = true;
                         playCombatVoice(uVoice.atk, { duckBgm: false });
@@ -9470,6 +12435,20 @@
                     updatePartyCardsInPlace();
                     flashEnemyHit(tIdx);
                     addRunLog(`🔫 ${getUnitDisplayName(u)} bắn ${target.name} ${isHead ? "[ĐẦU/LÕI]" : "[THÂN]"}: -${res.dmg} HP${isCrit ? " (CRIT!)" : ""}!`);
+
+                    // V6.2b: Móc after_action cho Psycho-Jet, Tololo Loop...
+                    triggerRelics("after_action", {
+                        battle: b,
+                        unit: u,
+                        enemy: target,
+                        actionType: "basic_attack",
+                        isSkillOrUlti: false,
+                        killed: Boolean(res.killed),
+                    });
+                    if (checkBattleOutcome() === "WIN") {
+                        handleBattleVictory();
+                        return;
+                    }
 
                     // === HIỆU ỨNG MYSTERIOUS STRANGER (TẤT SÁT 9999 QUÁI / 35% MAX HP BOSS) ===
                     if (hasStranger && !strangerTriggeredThisTurn && target.hp > 0) {
@@ -9516,8 +12495,8 @@
                     }
                 }
 
-                // Glitch ⚡ Quá Tải Lõi tự rút 6% HP mỗi lượt bắn
-                if (gl && gl.selfDotPct && u.hp > 0) {
+                // Glitch ⚡ Quá Tải Lõi tự rút 6% HP mỗi lượt bắn (miễn trừ khi có Mô-đun Ép Xung Neural)
+                if (gl && gl.selfDotPct && u.hp > 0 && !hasRelic("REL_NEURAL_OVERCLOCK")) {
                     u.hp = Math.max(1, u.hp - Math.round(u.maxHp * (gl.selfDotPct / 100)));
                 }
                 if (bb.regenPct && u.hp > 0) {
@@ -9568,7 +12547,10 @@
             }
 
             // 2. Ô #5 ĐỒNG HÀNH CHỦ ĐỘNG HÀNH ĐỘNG (DORO · DINERGATE · MECH PUPPET · DOGMEAT · ROBOT · THÚ)
+            const doroInvertPasses = (b.turn === 1 && hasRelic("REL_DORO_INVERTER")) ? 2 : 1;
             if (activeRun.companion && activeRun.companion.hp > 0) {
+                for (let cPass = 0; cPass < doroInvertPasses; cPass++) {
+                if (!activeRun || activeRun.token !== tok || !activeRun.battle || !activeRun.companion || activeRun.companion.hp <= 0) break;
                 const tIdx = ensureValidTargetIdx();
                 if (tIdx >= 0) {
                     const target = b.enemies[tIdx];
@@ -9760,19 +12742,22 @@
                     const okCompWait = await waitAnimTimer(supStepMs, tok);
                     if (!okCompWait || !activeRun || activeRun.token !== tok || !activeRun.battle) return;
                     setSupportActingVisual("comp", false, { isGuestTdoll: false });
+                    triggerRelics("after_action", { battle: b, enemy: target, actionType: "support_hit", killed: target.hp <= 0 });
 
                     if (checkBattleOutcome() === "WIN") {
                         handleBattleVictory();
                         return;
                     }
                 }
+                }
             }
 
             // 3. Ô #6 TOÀN BỘ KHÁCH MỜI (GUEST T-DOLL / DINERGATE / THÚ) & TRIỆU HỒI ULTI (ARIOS / MIRAGE / CONSTRUCT) CHỦ ĐỘNG HÀNH ĐỘNG
             for (let sIdx = 0; sIdx < (b.activeSummons || []).length; sIdx++) {
+                for (let sPass = 0; sPass < doroInvertPasses; sPass++) {
                 if (!activeRun || activeRun.token !== tok || !activeRun.battle) return;
                 const sm = b.activeSummons[sIdx];
-                if (!sm || sm.hp <= 0) continue;
+                if (!sm || sm.hp <= 0) break;
                 const tIdx = ensureValidTargetIdx();
                 if (tIdx < 0) break;
 
@@ -9952,13 +12937,16 @@
                     addRunLog(`✦ ${cleanSmName} tấn công ${target.name}: -${res.dmg} HP!`);
                 }
 
-                const okSumWait = await waitAnimTimer(supStepMs, tok);
+                const sumHoldMs = isGuestTdoll ? (b.speed === 2 ? 420 : 750) : supStepMs;
+                const okSumWait = await waitAnimTimer(sumHoldMs, tok);
                 if (!okSumWait || !activeRun || activeRun.token !== tok || !activeRun.battle) return;
                 setSupportActingVisual(supKey, false, { isGuestTdoll, dollId: sm.ownerDollId });
+                triggerRelics("after_action", { battle: b, enemy: b.enemies[tIdx], actionType: "support_hit", killed: Boolean(b.enemies[tIdx] && b.enemies[tIdx].hp <= 0) });
 
                 if (checkBattleOutcome() === "WIN") {
                     handleBattleVictory();
                     return;
+                }
                 }
             }
 
@@ -10023,7 +13011,12 @@
                     const cardEl = document.querySelector(`.exp-enemy-card[data-enemy-idx="${eIdx}"]`);
                     if (cardEl) { cardEl.classList.add("is-lunge"); setTimeout(() => cardEl.classList.remove("is-lunge"), 320); }
 
-                    const rawEnemyDmg = Math.max(45, Math.round(e.atk * (0.88 + Math.random() * 0.24) * teamDmgReduce));
+                    const chargeMult = e.charging ? 1.35 : 1.0;
+                    if (e.charging) {
+                        e.charging = false;
+                        addRunLog(`🔥 ${e.name} phóng đòn tụ lực cường hóa (+35% sát thương)!`);
+                    }
+                    const rawEnemyDmg = Math.max(45, Math.round(e.atk * chargeMult * (0.88 + Math.random() * 0.24) * teamDmgReduce * Number(dModTurn.dmgTakeMult || 1.0)));
 
                     if (tauntSummon) {
                         const tSumIdx = (b.activeSummons || []).indexOf(tauntSummon);
@@ -10044,7 +13037,7 @@
                             if (!okCtr || !activeRun || activeRun.token !== tok || !activeRun.battle) return;
                             setSupportActingVisual(aKey, false, { isGuestTdoll: false });
                         }
-                    } else if (otherSummon && Math.random() < 0.55) {
+                    } else if (otherSummon && !(hasRelic("REL_ELID_SERUM") && frontAllies.length > 0) && Math.random() < 0.55) {
                         otherSummon.hp = Math.max(0, otherSummon.hp - rawEnemyDmg);
                         updateSupportCardsInPlace();
                         addRunLog(`💠 ${e.name} bắn trúng ${otherSummon.unitName} (Hologram): -${rawEnemyDmg} HP!`);
@@ -10061,7 +13054,7 @@
                         }
 
                         const gl = getActiveGlitchesForUnit(u);
-                        const glDefPen = (gl && gl.defPenaltyPct) ? (1 - gl.defPenaltyPct / 100) : 1.0;
+                        const glDefPen = (gl && gl.defPenaltyPct && !hasRelic("REL_NEURAL_OVERCLOCK")) ? (1 - gl.defPenaltyPct / 100) : 1.0;
                         const defCut = Math.min(0.42, ((u.def || 180) * glDefPen) / 1400);
                         let rem = Math.max(35, Math.round(rawEnemyDmg * (1 - defCut)));
                         const hpBefore = u.hp;
@@ -10071,13 +13064,28 @@
                             rem -= absorb;
                         }
                         if (rem > 0) u.hp = Math.max(0, u.hp - rem);
-                        if (u.hp <= 0) {
+                        // V6.2b: Móc on_hit_taken TRƯỚC khi đánh dấu Offline (Lá Bài Tử Thần Mojave chặn chí tử · Huyết Thanh ELID phản kích!)
+                        const relHit = triggerRelics("on_hit_taken", {
+                            battle: b,
+                            unit: u,
+                            partyIdx: chosen.idx,
+                            attacker: e,
+                            enemyIdx: eIdx,
+                            rawDmg: rawEnemyDmg,
+                        });
+                        if (u.hp <= 0 && !(relHit && relHit.preventedDeath)) {
                             u.hp = 0;
                             u.offline = true;
+                            activeRun.anyDollDowned = true;
                             addRunLog(`⚠️ ${getUnitDisplayName(u)} rơi vào trạng thái NEURAL OFFLINE! (Cần Bộ Kích Lõi / Shop / Glitch Reboot)`);
-                        } else {
+                        } else if (!(relHit && relHit.preventedDeath)) {
                             const piezoAdd = (activeRun.runBuffs && activeRun.runBuffs.piezonucleic_armor) ? 15 : 0;
                             u.rage = Math.min(100, (u.rage || 0) + 14 + piezoAdd);
+                            // Bão Collapse Vùng Đỏ: tốc độ tích Glitch gấp đôi khi trúng đòn
+                            if (dModTurn.glitchRateMult >= 2.0 && !u.glitch && (hpBefore - u.hp) >= u.maxHp * 0.10 && Math.random() < 0.42) {
+                                const glNew = assignRandomGlitch(u);
+                                if (glNew) addRunLog(`☣️ Sóng Collapse kích hoạt Glitch trên ${getUnitDisplayName(u)} (${glNew.name}) — đảo sóng tăng ATK & nạp Nộ đội!`);
+                            }
                         }
                         b.hitPartyIdx = chosen.idx;
 
@@ -10167,6 +13175,11 @@
             b.lewisVolleyUsedThisTurn = 0;
             b.usedItemThisTurn = false;
             b.turn += 1;
+            if (b.turn % 2 === 0) {
+                const strongCharger = (b.enemies || []).find((e) => e && e.hp > 0 && (e.isBoss || e.isElite) && !(e.statuses && e.statuses.stun > 0));
+                if (strongCharger) strongCharger.charging = true;
+            }
+            triggerRelics("turn_start", { battle: b });
             b.phase = "PLAYER_TURN";
             ensureValidTargetIdx();
         } finally {
@@ -10245,9 +13258,97 @@
             perkTopEl.classList.toggle("is-full", Boolean(pSlotTop.isFull));
             perkTopEl.innerHTML = `PERK <strong>${pSlotTop.used}/${pSlotTop.max}</strong>`;
         }
+        // V6.2c: Đồng bộ 3 ô icon Cổ Vật 24×24px trên Mobile Top Bar (cạnh PERK X/6) để luôn hiển thị mượt ở cả MAP lẫn BATTLE (overflowX = 0px)
+        const topMetrics = document.getElementById("expTopMetrics");
+        if (topMetrics) {
+            let mobRelRow = document.getElementById("expTopRelicRow");
+            if (!mobRelRow) {
+                mobRelRow = document.createElement("div");
+                mobRelRow.id = "expTopRelicRow";
+                mobRelRow.className = "exp-top-relic-row";
+                topMetrics.appendChild(mobRelRow);
+            }
+            const maxRelSlots = Math.max(2, Math.min(3, Number(activeRun.maxRelicSlots || 2)));
+            const relList = Array.isArray(activeRun.relics) ? activeRun.relics : [];
+            const openTipId = String(activeRun.relicHudTipId || "");
+            const mobSlotsHtml = Array.from({ length: maxRelSlots }, (_, sIdx) => {
+                const rid = relList[sIdx] || "";
+                const rDef = rid ? getRelicDef(rid) : null;
+                if (!rDef) {
+                    return `<span class="exp-relic-hud-slot" title="Khe Cổ Vật #${sIdx + 1} trống">◇</span>`;
+                }
+                const isOpen = openTipId === rDef.id;
+                return `
+                    <span class="exp-relic-hud-wrap ${isOpen ? "is-open" : ""}">
+                        <button type="button" class="exp-relic-hud-slot has-relic" data-relic-hud-tip="${esc(rDef.id)}" aria-label="${esc(rDef.name)}" title="${esc(rDef.name)}">
+                            <img src="${esc(rDef.icon)}" alt="${esc(rDef.name)}" decoding="async">
+                        </button>
+                        <div class="exp-relic-hud-popover" role="tooltip">
+                            <div class="exp-relic-pop-grp">${esc(rDef.groupLabel || "Cổ Vật")}</div>
+                            <div class="exp-relic-pop-name">${esc(rDef.name)}</div>
+                            <div class="exp-relic-pop-desc">${esc(rDef.desc)}</div>
+                        </div>
+                    </span>
+                `;
+            }).join("");
+            const ovChipTop = getOverstayHudChipInfo(activeRun);
+            mobRelRow.innerHTML = `
+                <span class="exp-top-relic-lbl">🔮 CỔ VẬT ${relList.length}/${maxRelSlots}</span>
+                <span class="exp-relic-hud-slots" id="expTopRelicHudSlots" aria-label="Cổ Vật đang mang">${mobSlotsHtml}</span>
+                ${ovChipTop ? `<span class="exp-overstay-mini-chip ${ovChipTop.cls}" title="${esc(ovChipTop.tooltip)}">${esc(ovChipTop.chipText)}</span>` : ""}
+            `;
+        }
         if (extBtn) {
-            const hideExt = activeRun.screen === "EXTRACT" || activeRun.screen === "BATTLE" || activeRun.screen === "REWARD" || activeRun.screen === "DEFEAT" || activeRun.screen === "MULTI_WAVE_DECIDE";
+            const hideExt = activeRun.screen === "DIRECTIVE" || activeRun.screen === "RELIC_PICK" || activeRun.screen === "OVERSTAY_DECIDE" || activeRun.screen === "EXTRACT" || activeRun.screen === "BATTLE" || activeRun.screen === "REWARD" || activeRun.screen === "DEFEAT" || activeRun.screen === "MULTI_WAVE_DECIDE";
             extBtn.style.display = hideExt ? "none" : "inline-flex";
+        }
+    }
+
+    function renderBattleRelicDockHtml() {
+        if (!activeRun || activeRun.screen !== "BATTLE" || !activeRun.battle) return "";
+        const b = activeRun.battle;
+        const locked = Boolean(activeRun.isResolvingAction || b.phase !== "PLAYER_TURN");
+        const archMaxCd = getArchimedesCooldownSteps(activeRun);
+        const lorMaxCd = getLorenzoCooldownTurns(activeRun);
+        const btns = [];
+        if (hasRelic("REL_ARCHIMEDES_II")) {
+            const archCd = Number((activeRun.relicCooldowns && activeRun.relicCooldowns.archimedesSteps) || 0);
+            const onCd = archCd > 0;
+            btns.push(`<button type="button" class="exp-relic-dock-btn ${onCd ? "is-cooldown" : ""}" id="expRelicArchimedesBtn" data-relic-battle-act="archimedes" ${(locked || onCd) ? "disabled" : ""} title="C-Finder Archimedes II: Dội tia laser vệ tinh 35% Max HP mục tiêu chính (Hồi ${archMaxCd} chặng)">${onCd ? `📡 Hồi ${archCd}` : "📡 Archimedes II"}</button>`);
+        }
+        if (hasRelic("REL_LORENZO_CROWN")) {
+            const lorCd = Number((activeRun.relicCooldowns && activeRun.relicCooldowns.lorenzoTurns) || 0);
+            const onCd = lorCd > 0;
+            btns.push(`<button type="button" class="exp-relic-dock-btn ${onCd ? "is-cooldown" : ""}" id="expRelicLorenzoBtn" data-relic-battle-act="lorenzo" ${(locked || onCd) ? "disabled" : ""} title="Vương Miện Lorenzo Cabot: Phát Sóng Tâm Linh hủy chiêu tụ lực & tước lượt kế tiếp của địch mạnh nhất (Hồi ${lorMaxCd} lượt)">${onCd ? `👑 Hồi ${lorCd}` : "👑 Sóng Tâm Linh"}</button>`);
+        }
+        if (hasRelic("REL_KREMVH_TOOTH")) {
+            const armed = Boolean(activeRun.kremvhArmed);
+            btns.push(`<button type="button" class="exp-relic-dock-btn ${armed ? "is-kremvh-armed" : ""}" id="expRelicKremvhBtn" data-relic-battle-act="kremvh" ${(locked || armed) ? "disabled" : ""} title="Dao Hiến Tế Răng Kremvh: Cắt 10% HP đội để mọi đòn lượt này +6% Max HP mục tiêu sát thương chuẩn (1 lần/lượt)">${armed ? "🗿 Kremvh: BẬT" : "🗿 Răng Kremvh"}</button>`);
+        }
+        if (!btns.length) return "";
+        return `
+            <div class="exp-battle-relic-dock" id="expBattleRelicDock" aria-label="Cổ Vật kích hoạt trong trận">
+                <span class="exp-battle-relic-dock-lbl">🔮 CỔ VẬT</span>
+                <div class="exp-battle-relic-dock-btns">${btns.join("")}</div>
+            </div>
+        `;
+    }
+
+    function syncBattleRelicDockInPlace() {
+        const sc = document.querySelector("#expViewport .exp-battle-screen");
+        if (!sc) return;
+        const oldDock = sc.querySelector("#expBattleRelicDock");
+        const nextHtml = renderBattleRelicDockHtml();
+        if (!nextHtml) {
+            if (oldDock) oldDock.remove();
+            return;
+        }
+        if (oldDock) {
+            oldDock.outerHTML = nextHtml;
+        } else {
+            const stageEl = sc.querySelector(".exp-battle-stage");
+            if (stageEl) stageEl.insertAdjacentHTML("afterend", nextHtml);
+            else sc.insertAdjacentHTML("beforeend", nextHtml);
         }
     }
 
@@ -10255,9 +13356,10 @@
         const box = document.getElementById("expLogBox");
         if (!box || !activeRun) return;
         const tail = activeRun.logs.slice(-2);
-        box.innerHTML = tail.map((line, idx) => (
-            `<div class="exp-log-line ${idx === tail.length - 1 ? "latest" : ""}" title="${esc(line)}">${esc(line)}</div>`
-        )).join("");
+        box.innerHTML = tail.map((line, idx) => {
+            const isRel = String(line || "").startsWith("🔮");
+            return `<div class="exp-log-line ${isRel ? "is-relic" : ""} ${idx === tail.length - 1 ? "latest" : ""}" title="${esc(line)}">${esc(line)}</div>`;
+        }).join("");
         box.scrollTop = box.scrollHeight;
     }
 
@@ -10290,34 +13392,35 @@
                     <button type="button" class="exp-bctrl-btn ${ultiOn ? "active" : "is-off"}" id="expUltiAnimBtn" aria-pressed="${ultiOn ? "true" : "false"}" title="Bật/Tắt hoạt ảnh Ultimate (độc lập với Gacha — khi TẮT vẫn phát giọng MP3 &amp; dải chớp tên gọn ~0.45s)">${ultiOn ? "🎬 Ulti: BẬT" : "🎬 Ulti: TẮT"}</button>
                     <button type="button" class="exp-bctrl-btn ${b.bagOpen ? "active" : ""}" id="expBagToggleBtn" ${locked ? "disabled" : ""} title="Túi đồ dã chiến (${totalItems} món)">🎒 ${totalItems}</button>
                 `;
+                syncBattleRelicDockInPlace();
             }
         }
 
         if (!inBattle) {
+            const isPrepPicker = activeRun.screen === "DIRECTIVE" || activeRun.screen === "RELIC_PICK" || activeRun.screen === "OVERSTAY_DECIDE";
             const curNode = getNodeByOrder(activeRun.currentOrder);
             const canExploreDirs = activeRun.screen === "EXPLORE" && curNode && !curNode.isBase && !activeRun.clearedInRun[curNode.order];
             const padLeft = document.getElementById("expPadLeft");
             const padUp = document.getElementById("expPadUp");
             const padRight = document.getElementById("expPadRight");
             const padBack = document.getElementById("expPadBack");
-            if (padLeft) padLeft.disabled = !canExploreDirs;
-            if (padUp) padUp.disabled = !canExploreDirs;
-            if (padRight) padRight.disabled = !canExploreDirs;
-            if (padBack) padBack.disabled = activeRun.screen === "MAP" || activeRun.screen === "REWARD" || activeRun.screen === "DEFEAT" || (activeRun.screen === "EXTRACT" && activeRun.extractConfirmed);
+            if (padLeft) padLeft.disabled = isPrepPicker || !canExploreDirs;
+            if (padUp) padUp.disabled = isPrepPicker || !canExploreDirs;
+            if (padRight) padRight.disabled = isPrepPicker || !canExploreDirs;
+            if (padBack) padBack.disabled = isPrepPicker || activeRun.screen === "MAP" || activeRun.screen === "REWARD" || activeRun.screen === "DEFEAT" || (activeRun.screen === "EXTRACT" && activeRun.extractConfirmed);
         }
 
         if (campBtn) {
             const dataNow = getExpData();
             const perkTotal = dataNow && dataNow.perks ? Object.keys(dataNow.perks).length : 97;
             campBtn.classList.toggle("active", activeRun.screen === "CAMP" || Boolean(inBattle && activeRun.battle.bagOpen));
-            // V5.3b: Mở khóa nút CAMP khi đang ở màn chọn 3 Perk (REWARD) để soi Cộng Hưởng & quay lại đúng 3 lá cũ!
-            campBtn.disabled = activeRun.screen === "DEFEAT" || activeRun.isResolvingAction;
-            campBtn.title = `Xem ${perkTotal} Perk Vault Girl, Cộng Hưởng 7 cột & túi đồ dã chiến`;
+            campBtn.disabled = activeRun.screen === "DIRECTIVE" || activeRun.screen === "RELIC_PICK" || activeRun.screen === "OVERSTAY_DECIDE" || activeRun.screen === "DEFEAT" || activeRun.isResolvingAction;
+            campBtn.title = `Xem ${perkTotal} Perk Vault Girl, Cổ Vật, Cộng Hưởng 7 cột & túi đồ dã chiến`;
         }
         if (mapBtn) {
             mapBtn.classList.toggle("active", activeRun.screen === "MAP");
             mapBtn.classList.toggle("is-battle-locked", inBattle);
-            mapBtn.disabled = inBattle || activeRun.screen === "REWARD" || activeRun.screen === "DEFEAT" || activeRun.isResolvingAction;
+            mapBtn.disabled = activeRun.screen === "DIRECTIVE" || activeRun.screen === "RELIC_PICK" || activeRun.screen === "OVERSTAY_DECIDE" || inBattle || activeRun.screen === "REWARD" || activeRun.screen === "DEFEAT" || activeRun.isResolvingAction;
             mapBtn.title = inBattle
                 ? "Hoàn tất giao tranh để mở Bản Đồ"
                 : "Mở Bản Đồ 29 Địa Danh Bắc Commonwealth";
@@ -10332,7 +13435,30 @@
 
         const pSlot = getPerkSlotUsage();
         if (pwrEl) {
-            pwrEl.innerHTML = `⚡ PWR ${Number(activeRun.totalPower || 0).toLocaleString("vi-VN")} · <span class="exp-perk-cap-pill ${pSlot.isFull ? "is-full" : ""}">PERK ${pSlot.used}/${pSlot.max}</span>`;
+            const maxRelSlots = Math.max(2, Math.min(3, Number(activeRun.maxRelicSlots || 2)));
+            const relList = Array.isArray(activeRun.relics) ? activeRun.relics : [];
+            const openTipId = String(activeRun.relicHudTipId || "");
+            const hudSlotsHtml = Array.from({ length: maxRelSlots }, (_, sIdx) => {
+                const rid = relList[sIdx] || "";
+                const rDef = rid ? getRelicDef(rid) : null;
+                if (!rDef) {
+                    return `<span class="exp-relic-hud-slot" title="Khe Cổ Vật #${sIdx + 1} trống">◇</span>`;
+                }
+                const isOpen = openTipId === rDef.id;
+                return `
+                    <span class="exp-relic-hud-wrap ${isOpen ? "is-open" : ""}">
+                        <button type="button" class="exp-relic-hud-slot has-relic" data-relic-hud-tip="${esc(rDef.id)}" aria-label="${esc(rDef.name)}" title="${esc(rDef.name)}">
+                            <img src="${esc(rDef.icon)}" alt="${esc(rDef.name)}" decoding="async">
+                        </button>
+                        <div class="exp-relic-hud-popover" role="tooltip">
+                            <div class="exp-relic-pop-grp">${esc(rDef.groupLabel || "Cổ Vật")}</div>
+                            <div class="exp-relic-pop-name">${esc(rDef.name)}</div>
+                            <div class="exp-relic-pop-desc">${esc(rDef.desc)}</div>
+                        </div>
+                    </span>
+                `;
+            }).join("");
+            pwrEl.innerHTML = `⚡ PWR ${Number(activeRun.totalPower || 0).toLocaleString("vi-VN")} · <span class="exp-perk-cap-pill ${pSlot.isFull ? "is-full" : ""}">PERK ${pSlot.used}/${pSlot.max}</span><span class="exp-relic-hud-slots" id="expRelicHudSlots" aria-label="Cổ Vật đang mang">${hudSlotsHtml}</span>`;
         }
 
         const inBattle = activeRun.screen === "BATTLE" && Boolean(activeRun.battle);
@@ -10381,7 +13507,7 @@
                         </div>
                         <div class="exp-pcard-meta">
                             <div class="exp-pcard-namerow">
-                                <span class="exp-pcard-name" title="${esc(dispName)}">${esc(dispName)}</span>
+                                <span class="exp-pcard-name" title="${esc(dispName)}">${esc(dispName)}${hasRelic("REL_V6_OVERDRIVE") ? `<span class="exp-overdrive-tag">MAX OVERDRIVE</span>` : ""}</span>
                                 <span class="exp-pcard-role ${roleCls}">${esc(u.lineRole)} · ${esc(u.coord)}</span>
                             </div>
                             <div class="exp-bar-row">
@@ -10462,10 +13588,15 @@
                     ? "GUEST"
                     : (sm.taunt ? "SUM · TAUNT" : (sm.isHolo ? "SUM · HOLO" : "SUM"));
                 const staticSp = sm.staticSprite || sm.sprite || "";
+                const gInfoSm = isGuestTdoll ? resolveGuestDollInfo(sm) : null;
+                const smDollId = (gInfoSm && gInfoSm.dollId) || sm.ownerDollId || "";
+                const smIdle = sm.animIdle || (gInfoSm && gInfoSm.animIdle) || "";
+                const smMove = sm.animMove || (gInfoSm && gInfoSm.animMove) || "";
+                const smAtk = sm.animAttack || (gInfoSm && gInfoSm.animAttack) || "";
                 supportItems.push(`
                     <div class="exp-sup-live-card ${isGuest ? "is-guest" : "is-summon"} ${sm.hp <= 0 ? "is-down" : ""} ${smActing ? "is-acting" : ""}" data-live-summon="${sIdx}" data-support-key="${supKey}">
                         <div class="exp-sup-live-ava ${sm.isHolo ? "exp-holo-wrap" : ""}">
-                            ${sm.sprite ? `<img class="${sm.isHolo ? "exp-holo-clone" : ""}" src="${esc(staticSp)}" alt="${esc(cleanSmName)}" decoding="async" data-sup-sprite="${supKey}" data-guest-tdoll="${isGuestTdoll ? "1" : "0"}" data-doll-id="${esc(sm.ownerDollId || "")}" data-static-src="${esc(staticSp)}" data-anim-state="${smActing ? "attack" : "idle"}">` : `<span style="font-size:18px;color:#c084fc;">✦</span>`}
+                            ${sm.sprite ? `<img class="${sm.isHolo ? "exp-holo-clone" : ""}" src="${esc(staticSp)}" alt="${esc(cleanSmName)}" decoding="async" data-sup-sprite="${supKey}" data-guest-tdoll="${isGuestTdoll ? "1" : "0"}" data-doll-id="${esc(smDollId)}" data-static-src="${esc(staticSp)}" data-anim-idle="${esc(smIdle)}" data-anim-move="${esc(smMove)}" data-anim-attack="${esc(smAtk)}" data-anim-state="${smActing ? "attack" : "idle"}">` : `<span style="font-size:18px;color:#c084fc;">✦</span>`}
                         </div>
                         <div class="exp-sup-live-info">
                             <div class="exp-sup-live-top">
@@ -10497,7 +13628,13 @@
             const apiChibi = window.__elmoChibiAnim;
             if (apiChibi && typeof apiChibi.setChibiAnimState === "function") {
                 grid.querySelectorAll('#expBattleSupportBay img[data-guest-tdoll="1"]').forEach((imgEl) => {
-                    apiChibi.setChibiAnimState(imgEl, imgEl.dataset.animState || "idle", { dollId: imgEl.dataset.dollId || "" });
+                    apiChibi.setChibiAnimState(imgEl, imgEl.dataset.animState || "idle", {
+                        dollId: imgEl.dataset.dollId || "",
+                        staticSrc: imgEl.dataset.staticSrc || "",
+                        idleSrc: imgEl.dataset.animIdle || "",
+                        moveSrc: imgEl.dataset.animMove || "",
+                        attackSrc: imgEl.dataset.animAttack || "",
+                    });
                 });
             }
             return;
@@ -10538,26 +13675,26 @@
             cards.push(`<div class="exp-pcard is-empty"><div class="exp-pcard-empty-txt">Ô #05 · ĐỒNG HÀNH TRỐNG<br>Chọn Đồng Hành tại Sảnh</div></div>`);
         }
 
-        // NGOÀI TRẬN: Ô #6 CHỈ hiển thị Đồng Hành Tạm / T-Doll Khách Mời còn số trận chi viện (V5.4b: tra đúng sprite riêng từ g0.sprite / COMPANIONS, CẤM fallback sang Doro!)
+        // NGOÀI TRẬN: Ô #6 CHỈ hiển thị Đồng Hành Tạm / T-Doll Khách Mời còn số trận chi viện (V6.2d: tra đủ DOLL_ROSTER + gắn đầy đủ data-anim-* giống 4 ô chính!)
         const activeGuests = (activeRun.guestAssists || []).filter((ga) => ga.mode === "temp_slot6" && (ga.remainingBattles || 0) > 0);
         if (activeGuests.length > 0) {
             const g0 = activeGuests[0];
             const dataNow = getExpData();
             const compLookup = (g0.ally_id && dataNow && dataNow.companions && dataNow.companions[g0.ally_id]) || null;
-            const rosterList = (window.__ELMO_PAYLOAD && window.__ELMO_PAYLOAD.gacha && window.__ELMO_PAYLOAD.gacha.dollRoster) || [];
-            const gDoll = rosterList.find((d) => (g0.doll_id && d.id === g0.doll_id) || d.name === g0.name);
-            const gSprite = g0.sprite
+            const gInfo0 = resolveGuestDollInfo(g0);
+            const gStatic0 = (gInfo0.isGuestTdoll && gInfo0.staticSrc)
+                || g0.sprite
                 || (compLookup && compLookup.sprite)
-                || (gDoll && (gDoll.chibi_anim_idle || gDoll.chibi_url || gDoll.portrait_url))
                 || "assets/patrol/sprites/auto_mr_handy.webp";
+            const gSprite = (gInfo0.isGuestTdoll && gInfo0.animIdle) ? gInfo0.animIdle : gStatic0;
             const durText = Number(g0.remainingBattles || 0) >= 50
                 ? `<strong style="color:#6ee7b7;">Theo hết chuyến</strong>`
                 : `Còn <strong>${g0.remainingBattles}</strong> trận chi viện`;
             cards.push(`
-                <div class="exp-pcard is-summon" id="expSlot6GuestCard">
+                <div class="exp-pcard is-summon" id="expSlot6GuestCard" data-anim-state="idle">
                     <div class="exp-pcard-top">
                         <div class="exp-pcard-ava is-chibi">
-                            <img src="${esc(gSprite)}" alt="${esc(g0.name)}" decoding="async">
+                            <img src="${esc(gSprite)}" alt="${esc(g0.name)}" decoding="async" data-exp-slot6-chibi="1" data-guest-tdoll="${gInfo0.isGuestTdoll ? "1" : "0"}" data-doll-id="${esc(gInfo0.dollId || "")}" data-anim-state="idle" data-static-src="${esc(gStatic0)}" data-anim-idle="${esc(gInfo0.animIdle || "")}" data-anim-move="${esc(gInfo0.animMove || "")}" data-anim-attack="${esc(gInfo0.animAttack || "")}">
                             <span class="exp-pcard-slotno">#6</span>
                         </div>
                         <div class="exp-pcard-meta">
@@ -10659,9 +13796,16 @@
         }).join("");
 
         const camp = activeRun.campaign;
-        const bossOrd = Number(activeRun.bossNodeId || (camp && camp.targetOrder) || 0);
-        const bossConfirmed = Boolean(activeRun.bossConfirmed);
-        const suspectSet = new Set((activeRun.bossSuspects || []).map((x) => Number(x)));
+        const ovTierMap = Math.max(0, Math.min(2, Number(activeRun.overstayTier || 0)));
+        const ovBossActive = Boolean(ovTierMap >= 1 && activeRun.overstayBossMeta && !activeRun.overstayBossMeta.defeated);
+        const bossOrd = ovBossActive
+            ? Number(activeRun.overstayBossMeta.nodeOrder || 0)
+            : Number(activeRun.bossNodeId || (camp && camp.targetOrder) || 0);
+        const bossConfirmed = ovBossActive || Boolean(activeRun.bossConfirmed);
+        const chokeOrd = activeRun.chokeNodeId ? Number(activeRun.chokeNodeId) : 0;
+        const showSuspectsNow = !ovBossActive && isSuspectRadarVisible(activeRun);
+        const suspectSet = showSuspectsNow ? new Set((activeRun.bossSuspects || []).map((x) => Number(x))) : new Set();
+        const bountyOrd = (activeRun.bountyNodeId && !activeRun.bountyDefeated) ? Number(activeRun.bountyNodeId) : 0;
         const questMarks = activeRun.questMarkedNodes || {};
         const pursuer = activeRun.pursuer && activeRun.pursuer.active ? activeRun.pursuer : null;
         const pursuerDist = pursuer ? getBfsDistance(activeRun.currentOrder, pursuer.nodeId) : -1;
@@ -10679,8 +13823,10 @@
             const isReach = isDisc && reachSet.has(n.order);
             const isClr = Boolean(activeRun.clearedInRun[n.order]);
             const isSel = selNode && n.order === selNode.order;
-            const isConfirmedBoss = Boolean(camp && !camp.completed && bossConfirmed && bossOrd > 0 && n.order === bossOrd);
-            const isSuspect = Boolean(camp && !camp.completed && !bossConfirmed && suspectSet.has(n.order));
+            const isConfirmedBoss = Boolean((ovBossActive && bossOrd > 0 && n.order === bossOrd) || (camp && !camp.completed && bossConfirmed && bossOrd > 0 && n.order === bossOrd));
+            const isSuspect = Boolean(!ovBossActive && camp && !camp.completed && !bossConfirmed && suspectSet.has(n.order));
+            const hasChokeHere = Boolean(chokeOrd > 0 && Number(n.order) === chokeOrd);
+            const hasBountyHere = Boolean(bountyOrd > 0 && Number(n.order) === bountyOrd);
             const questMark = questMarks[n.order] || null;
             const hasPursuerHere = Boolean(pursuer && Number(pursuer.nodeId) === Number(n.order));
             const hasOutpostHere = Boolean(outpost && Number(outpost.nodeId) === Number(n.order));
@@ -10689,7 +13835,7 @@
             const isOnPreview = previewPath.includes(n.order) && !isCur;
 
             // V6.0c Fix #2: Ẩn toàn bộ 4 Trạm Shop (#08, #11, #12, #14) & các mốc chưa tới dưới Sương Mù Radar
-            if (!isDisc && !isConfirmedBoss && !isSuspect && !questMark && !hasOutpostHere) {
+            if (!isDisc && !isConfirmedBoss && !isSuspect && !questMark && !hasOutpostHere && !hasBountyHere && !hasChokeHere) {
                 return `
                     <button type="button"
                             class="exp-map-pin is-fogged ${isOnPreview ? "is-on-preview" : ""}"
@@ -10701,29 +13847,53 @@
                 `;
             }
 
-            // Tọa độ ? NGHI VẤN TRÙM hoặc Đánh Dấu Quest khi CHƯA quét Radar: cho bấm Speedrun chạy xuyên sương mù, KHÔNG lộ icon Shop!
+            // Tọa độ ? NGHI VẤN TRÙM, Mục Tiêu Truy Nã, Chốt Chặn hoặc Đánh Dấu Quest khi CHƯA quét Radar: cho bấm chạy xuyên sương mù, KHÔNG lộ icon Shop!
             if (!isDisc) {
-                const blindTag = isConfirmedBoss ? "🎯" : (isSuspect ? "?" : (questMark ? "!" : "🏴"));
+                const blindTag = isConfirmedBoss ? "🎯" : (hasChokeHere ? "⚔️" : (hasBountyHere ? "🎯" : (isSuspect ? "?" : (questMark ? "!" : "🏴"))));
                 const blindTitle = isConfirmedBoss
                     ? "🎯 Tín hiệu Hồng Tâm Boss Vùng Đỏ (Bấm để chạy xuyên sương mù)"
-                    : (isSuspect
-                        ? "? NGHI VẤN TRÙM — Tín hiệu radar đỏ Vùng Đỏ (Bấm để chạy thẳng xuyên sương mù)"
-                        : (questMark ? `📜 ${questMark.label} (Bấm để chạy xuyên sương mù)` : "🏴 Tín hiệu Ổ Truy Sát"));
+                    : (hasChokeHere
+                        ? "⚔️ Chốt Chặn tạm thời trên tuyến tiến công (Thắng +25% Pin · +80 Run Caps)"
+                        : (hasBountyHere
+                            ? "🎯 Tín hiệu Mục Tiêu Truy Nã di động (Bấm để truy chặn)"
+                            : (isSuspect
+                                ? "? NGHI VẤN TRÙM — Tín hiệu radar đỏ Vùng Đỏ (Bấm để chạy thẳng xuyên sương mù)"
+                                : (questMark ? `📜 ${questMark.label} (Bấm để chạy xuyên sương mù)` : "🏴 Tín hiệu Ổ Truy Sát"))));
+                const bountyCloseCur = Boolean(
+                    hasBountyHere && (
+                        (curNode && curNode.order !== n.order && Math.abs(curNode.x - n.x) < 13 && Math.abs(curNode.y - n.y) < 12)
+                        || (selNode && selNode.order !== n.order && Math.abs(selNode.x - n.x) < 13 && Math.abs(selNode.y - n.y) < 12)
+                    )
+                );
+                const bountyRefNode = (curNode && curNode.order !== n.order && Math.abs(curNode.x - n.x) < 13 && Math.abs(curNode.y - n.y) < 12)
+                    ? curNode
+                    : ((selNode && selNode.order !== n.order && Math.abs(selNode.x - n.x) < 13 && Math.abs(selNode.y - n.y) < 12) ? selNode : null);
+                const bountyShiftCls = bountyCloseCur && bountyRefNode
+                    ? (bountyRefNode.y < n.y ? "is-flip-bottom" : (bountyRefNode.x >= n.x ? "is-shift-left" : "is-shift-right"))
+                    : "";
+                const bountyMarkBlind = hasBountyHere
+                    ? `<div class="exp-bounty-marker ${bountyShiftCls}" id="expBountyMapMarker" data-bounty-node="${n.order}"><span class="exp-bounty-tag">🎯 TRUY NÃ</span></div>`
+                    : "";
+                const chokeMarkBlind = hasChokeHere
+                    ? `<div class="exp-choke-marker" id="expChokeMapMarker" data-choke-node="${n.order}"><span class="exp-choke-tag">⚔️ Chốt Chặn</span></div>`
+                    : "";
                 return `
                     <button type="button"
-                            class="exp-map-pin is-radar-blind ${isSel ? "is-selected" : ""} ${isOnPreview ? "is-on-preview" : ""} ${isMarchDest ? "is-march-dest" : ""} ${isConfirmedBoss ? "is-campaign-target" : ""} ${isSuspect ? "is-suspect" : ""} ${questMark ? "is-quest-mark" : ""} ${hasOutpostHere ? "has-outpost" : ""}"
+                            class="exp-map-pin is-radar-blind ${isSel ? "is-selected" : ""} ${isOnPreview ? "is-on-preview" : ""} ${isMarchDest ? "is-march-dest" : ""} ${isConfirmedBoss ? "is-campaign-target" : ""} ${isSuspect ? "is-suspect" : ""} ${hasBountyHere ? "is-bounty-node" : ""} ${hasChokeHere ? "is-choke-node" : ""} ${questMark ? "is-quest-mark" : ""} ${hasOutpostHere ? "has-outpost" : ""}"
                             style="left:${n.x}%;top:${n.y}%;"
                             data-map-order="${n.order}"
                             title="${esc(blindTitle)}">
-                        <span class="exp-pin-tag ${isConfirmedBoss ? "is-target" : (isSuspect ? "is-suspect-tag" : "is-quest-tag")}">${blindTag}</span>
-                        <span>${isConfirmedBoss ? "🎯" : (questMark && !isSuspect ? "!" : "?")}</span>
+                        ${chokeMarkBlind}
+                        ${bountyMarkBlind}
+                        <span class="exp-pin-tag ${isConfirmedBoss ? "is-target" : (hasChokeHere ? "is-choke-pin-tag" : (hasBountyHere ? "is-quest-tag" : (isSuspect ? "is-suspect-tag" : "is-quest-tag")))}">${blindTag}</span>
+                        <span>${isConfirmedBoss || hasBountyHere ? "🎯" : (hasChokeHere ? "⚔️" : (questMark && !isSuspect ? "!" : "?"))}</span>
                     </button>
                 `;
             }
 
             const tag = isConfirmedBoss
                 ? "🎯"
-                : (isSuspect ? "?" : (questMark ? "!" : (hasOutpostHere ? "🏴" : (n.isShop ? "🛒" : ""))));
+                : (hasChokeHere ? "⚔️" : (hasBountyHere ? "🎯" : (isSuspect ? "?" : (questMark ? "!" : (hasOutpostHere ? "🏴" : (n.isShop ? "🛒" : ""))))));
             const labelInside = (isCur && !isTraveling) ? "★" : (isClr && !n.isBase ? "✓" : String(n.order));
             // Chống đè chữ nhãn Desktop (cụm #04/#08/#09, #13/#24/#25, #01/#02)
             const curSelClose = Boolean(selNode && selNode.order !== curNode.order && Math.abs(selNode.x - curNode.x) < 13 && Math.abs(selNode.y - curNode.y) < 11);
@@ -10737,18 +13907,33 @@
             const outpostMarkerHtml = hasOutpostHere
                 ? `<div class="exp-outpost-marker" id="expOutpostMapMarker" data-outpost-node="${n.order}"><span class="exp-outpost-tag">🏴 Ổ TRUY SÁT</span></div>`
                 : "";
+            const chokeMarkerHtml = hasChokeHere
+                ? `<div class="exp-choke-marker" id="expChokeMapMarker" data-choke-node="${n.order}"><span class="exp-choke-tag">⚔️ Chốt Chặn</span></div>`
+                : "";
+            const bountyCloseNode = (hasBountyHere && curNode && curNode.order !== n.order && Math.abs(curNode.x - n.x) < 13 && Math.abs(curNode.y - n.y) < 12)
+                ? curNode
+                : ((hasBountyHere && selNode && selNode.order !== n.order && Math.abs(selNode.x - n.x) < 13 && Math.abs(selNode.y - n.y) < 12) ? selNode : null);
+            const bountyDiscShiftCls = bountyCloseNode
+                ? (bountyCloseNode.y < n.y ? "is-flip-bottom" : (bountyCloseNode.x >= n.x ? "is-shift-left" : "is-shift-right"))
+                : "";
+            const bountyMarkerHtml = hasBountyHere
+                ? `<div class="exp-bounty-marker ${bountyDiscShiftCls}" id="expBountyMapMarker" data-bounty-node="${n.order}"><span class="exp-bounty-tag">🎯 TRUY NÃ</span></div>`
+                : "";
             const pursuerMarkerHtml = hasPursuerHere
                 ? `<div class="exp-pursuer-marker" id="expPursuerMapMarker" data-pursuer-node="${n.order}"><div class="exp-pursuer-ava-ring"><img src="${esc(pursuer.avatar)}" alt="${esc(pursuer.name)}" decoding="async"></div><span class="exp-pursuer-tag">☠️ TRUY SÁT</span></div>`
                 : "";
+            const archTargetCls = (activeRun.archimedesMapMode && isValidArchimedesMapNode(n.order)) ? "is-archimedes-target" : "";
             return `
                 <button type="button"
-                        class="exp-map-pin tier-${n.tier} ${isCur ? "is-current" : ""} ${isReach ? "is-reachable" : ""} ${isClr ? "is-cleared" : ""} ${isSel ? "is-selected" : ""} ${isOnPreview ? "is-on-preview" : ""} ${isMarchDest ? "is-march-dest" : ""} ${isConfirmedBoss ? "is-campaign-target" : ""} ${isSuspect ? "is-suspect" : ""} ${questMark ? "is-quest-mark" : ""} ${questTooClose ? "is-quest-lbl-suppressed" : ""} ${flipLblTop ? "is-lbl-flip-top" : ""} ${hasPursuerHere ? "has-pursuer" : ""} ${hasOutpostHere ? "has-outpost" : ""}"
+                        class="exp-map-pin tier-${n.tier} ${isCur ? "is-current" : ""} ${isReach ? "is-reachable" : ""} ${isClr ? "is-cleared" : ""} ${isSel ? "is-selected" : ""} ${isOnPreview ? "is-on-preview" : ""} ${isMarchDest ? "is-march-dest" : ""} ${isConfirmedBoss ? "is-campaign-target" : ""} ${isSuspect ? "is-suspect" : ""} ${hasBountyHere ? "is-bounty-node" : ""} ${hasChokeHere ? "is-choke-node" : ""} ${questMark ? "is-quest-mark" : ""} ${questTooClose ? "is-quest-lbl-suppressed" : ""} ${flipLblTop ? "is-lbl-flip-top" : ""} ${hasPursuerHere ? "has-pursuer" : ""} ${hasOutpostHere ? "has-outpost" : ""} ${archTargetCls}"
                         style="left:${n.x}%;top:${n.y}%;"
                         data-map-order="${n.order}"
-                        title="#${n.order} ${esc(n.name)} (${esc(n.tierName)} · ×${Number(n.rewardMult).toFixed(1)})${isConfirmedBoss ? " — 🎯 Ổ BOSS THẬT" : (isSuspect ? " — ? NGHI VẤN TRÙM" : "")}">
+                        title="#${n.order} ${esc(n.name)} (${esc(n.tierName)} · ×${Number(n.rewardMult).toFixed(1)})${isConfirmedBoss ? " — 🎯 MỤC TIÊU TRÙM" : (hasChokeHere ? " — ⚔️ Chốt Chặn" : (hasBountyHere ? " — 🎯 MỤC TIÊU TRUY NÃ" : (isSuspect ? " — ? NGHI VẤN TRÙM" : "")))}">
                     ${outpostMarkerHtml}
+                    ${chokeMarkerHtml}
+                    ${bountyMarkerHtml}
                     ${pursuerMarkerHtml}
-                    ${tag ? `<span class="exp-pin-tag ${isConfirmedBoss ? "is-target" : (isSuspect ? "is-suspect-tag" : (questMark ? "is-quest-tag" : ""))}">${tag}</span>` : ""}
+                    ${tag ? `<span class="exp-pin-tag ${isConfirmedBoss ? "is-target" : (hasChokeHere ? "is-choke-pin-tag" : (hasBountyHere ? "is-quest-tag" : (isSuspect ? "is-suspect-tag" : (questMark ? "is-quest-tag" : ""))))}">${tag}</span>` : ""}
                     ${allyHere ? `<span class="exp-pin-ally-dot" title="Chi Viện Sân Nhà: ${esc(allyHere.label)}">🛡️</span>` : ""}
                     <span>${labelInside}</span>
                     <span class="exp-pin-name exp-node-lbl">${esc(n.shortName)}</span>
@@ -10800,8 +13985,9 @@
         const selIsCur = selNode.order === activeRun.currentOrder;
         const selIsCleared = Boolean(activeRun.clearedInRun[selNode.order]);
         const selIsStart = isSafeStartOrder(selNode.order) || Boolean(selNode.isBase);
-        const selIsSuspect = Boolean(camp && !camp.completed && !bossConfirmed && suspectSet.has(selNode.order));
-        const selIsConfirmedBoss = Boolean(camp && !camp.completed && bossConfirmed && bossOrd > 0 && selNode.order === bossOrd);
+        const selIsSuspect = Boolean(!ovBossActive && camp && !camp.completed && !bossConfirmed && suspectSet.has(selNode.order));
+        const selIsConfirmedBoss = Boolean((ovBossActive && bossOrd > 0 && selNode.order === bossOrd) || (camp && !camp.completed && bossConfirmed && bossOrd > 0 && selNode.order === bossOrd));
+        const selHasChoke = Boolean(chokeOrd > 0 && Number(selNode.order) === chokeOrd);
         const selQuestMark = questMarks[selNode.order] || null;
         const selHasPursuer = Boolean(pursuer && Number(pursuer.nodeId) === Number(selNode.order));
         const selHasOutpost = Boolean(outpost && Number(outpost.nodeId) === Number(selNode.order));
@@ -10885,22 +14071,48 @@
             }
         }
 
-        const canSwitchCamp = activeRun.clearedNonBaseOrderList.length === 0 && camp && !camp.completed && !isTraveling;
+        const canSwitchCamp = ovTierMap === 0 && activeRun.clearedNonBaseOrderList.length === 0 && camp && !camp.completed && !isTraveling;
         const campList = Array.isArray(data.campaigns) ? data.campaigns : [];
+        const dirChipInfo = getDirectiveHudChipInfo(activeRun);
+        const dirChipHtml = dirChipInfo ? `
+            <div class="exp-dir-hud-wrap ${activeRun.directiveTipOpen ? "is-open" : ""}" id="expDirectiveHudWrap">
+                <button type="button" class="exp-dir-hud-chip" id="expDirectiveHudChip" data-toggle-dir-tip="1" aria-expanded="${activeRun.directiveTipOpen ? "true" : "false"}">${esc(dirChipInfo.chipText)}</button>
+                <div class="exp-dir-hud-tooltip" id="expDirectiveHudTooltip" role="tooltip">
+                    <div class="exp-dir-tip-title">${esc(dirChipInfo.title)}</div>
+                    <div class="exp-dir-tip-line is-cond">⚠️ ${esc(dirChipInfo.condition)}</div>
+                    <div class="exp-dir-tip-line is-rew">★ ${esc(dirChipInfo.reward)}</div>
+                </div>
+            </div>
+        ` : "";
+        const ovChipInfo = getOverstayHudChipInfo(activeRun);
+        const ovChipHtml = ovChipInfo ? `
+            <div class="exp-ov-hud-wrap ${activeRun.overstayTipOpen ? "is-open" : ""}" id="expOverstayHudWrap">
+                <button type="button" class="exp-ov-hud-chip ${ovChipInfo.cls}" id="expOverstayHudChip" data-toggle-overstay-tip="1" aria-expanded="${activeRun.overstayTipOpen ? "true" : "false"}" title="${esc(ovChipInfo.tooltip)}">${esc(ovChipInfo.chipText)}</button>
+                <div class="exp-ov-hud-tooltip ${ovChipInfo.cls}" id="expOverstayHudTooltip" role="tooltip">
+                    <div class="exp-ov-tip-title">${esc(ovChipInfo.chipText)}</div>
+                    <div class="exp-ov-tip-line">${esc(ovChipInfo.tooltip)}</div>
+                </div>
+            </div>
+        ` : "";
+        const ovBossNodeObj = ovBossActive ? getNodeByOrder(bossOrd) : null;
         const campBannerHtml = camp ? `
-            <div class="exp-campaign-banner ${camp.completed ? "is-done" : ""}" id="expCampaignBanner">
+            <div class="exp-campaign-banner ${(camp.completed && !ovBossActive) ? "is-done" : ""} ${ovTierMap === 1 ? "is-ov-tier1" : (ovTierMap === 2 ? "is-ov-tier2" : "")}" id="expCampaignBanner">
                 <div class="exp-camp-obj-main">
-                    <span class="exp-camp-obj-badge">${camp.completed ? "🏆 HOÀN TẤT CHIẾN DỊCH" : `🎯 ${esc(camp.badge)}`}</span>
-                    <strong class="exp-camp-obj-name">${esc(camp.name)}</strong>
-                    <span class="exp-camp-obj-desc">${esc(camp.desc)}</span>
+                    <span class="exp-camp-obj-badge">${ovTierMap === 2 ? "☢️ TRUY DIỆT TRÙM CUỐI" : (ovTierMap === 1 ? "🔥 TRUY DIỆT MỤC TIÊU KẾ TIẾP" : (camp.completed ? "🏆 HOÀN TẤT CHIẾN DỊCH" : `🎯 ${esc(camp.badge)}`))}</span>
+                    <strong class="exp-camp-obj-name">${ovBossActive && activeRun.overstayBossMeta ? esc(activeRun.overstayBossMeta.name) : esc(camp.name)}</strong>
+                    ${ovChipHtml}
+                    ${dirChipHtml}
+                    <span class="exp-camp-obj-desc">${ovTierMap === 2 ? "☢️ Quá Tải Lò Phản Ứng: +30% Sát thương · 100% Nộ đầu trận · Giảm 1 lượt/chặng hồi Cổ Vật chủ động!" : (ovBossActive && ovBossNodeObj ? `Radar đã khóa thẳng Hồng Tâm Đỏ tại #${padOrder2(ovBossNodeObj.order)} ${ovBossNodeObj.name}.` : esc(camp.desc))}</span>
                 </div>
                 <div class="exp-camp-obj-right">
-                    <span class="exp-camp-obj-prog" id="expCampaignProgTxt">${esc(getCampaignProgressText())}</span>
-                    ${camp.completed
-                        ? `<button type="button" class="exp-camp-extract-cta" data-exp-go-extract="1">🚁 Rút về Elmo (+${camp.rewardScrap} Scrap)</button>`
-                        : (canSwitchCamp && campList.length > 1
-                            ? `<div class="exp-camp-switcher">${campList.map((cItem, ci) => `<button type="button" class="exp-camp-sw-btn ${cItem.id === camp.id ? "active" : ""}" data-switch-campaign="${esc(cItem.id)}" title="${esc(cItem.name)}">CD ${ci + 1}</button>`).join("")}</div>`
-                            : `<span class="exp-camp-reward-pill">⚙️ +${camp.rewardScrap} Scrap</span>`)}
+                    <span class="exp-camp-obj-prog" id="expCampaignProgTxt">${ovBossActive && ovBossNodeObj ? `🎯 Đã khóa: #${padOrder2(ovBossNodeObj.order)} ${esc(ovBossNodeObj.shortName)}` : esc(getCampaignProgressText())}</span>
+                    ${(camp.completed && !ovBossActive)
+                        ? `<button type="button" class="exp-camp-extract-cta" data-exp-go-extract="1">🚁 Rút về Elmo (+${computeExtractScrap(activeRun)} ⚙️)</button>`
+                        : (ovBossActive
+                            ? `<span class="exp-camp-reward-pill ${ovTierMap === 2 ? "is-ov-t2" : "is-ov-t1"}">⚙️ +${ovTierMap === 2 ? 150 : 100} Thưởng Trùm</span>`
+                            : (canSwitchCamp && campList.length > 1
+                                ? `<div class="exp-camp-switcher">${campList.map((cItem, ci) => `<button type="button" class="exp-camp-sw-btn ${cItem.id === camp.id ? "active" : ""}" data-switch-campaign="${esc(cItem.id)}" title="${esc(cItem.name)}">CD ${ci + 1}</button>`).join("")}</div>`
+                                : `<span class="exp-camp-reward-pill">⚙️ +${camp.rewardScrap} Scrap</span>`))}
                 </div>
             </div>
         ` : "";
@@ -10941,12 +14153,15 @@
         }).join("");
 
         const inspThumbSrc = selIsDisc ? getLocationActiveArt(selNode.order) : mapImg;
+        const selHasBounty = Boolean(bountyOrd > 0 && Number(selNode.order) === bountyOrd);
         const inspTitleTxt = selIsDisc
             ? selNode.name
-            : (selIsConfirmedBoss ? "Tọa Độ Hồng Tâm Đỏ Vùng Đỏ" : (selQuestMark ? `Mục Tiêu Ủy Thác (${selQuestMark.label})` : "Tín Hiệu Nghi Vấn Vùng Đỏ"));
+            : (selIsConfirmedBoss ? "Tọa Độ Hồng Tâm Đỏ Vùng Đỏ" : (selHasBounty ? "Tín Hiệu Mục Tiêu Truy Nã" : (selQuestMark ? `Mục Tiêu Ủy Thác (${selQuestMark.label})` : "Tín Hiệu Nghi Vấn Vùng Đỏ")));
         const inspDescTxt = selIsDisc
             ? ((getLocationDef(selNode.order) && getLocationDef(selNode.order).subtitle) ? `${getLocationDef(selNode.order).subtitle} — ${selNode.brief}` : selNode.brief)
-            : "Tín hiệu radar xuyên Sương Mù — có thể bấm Hành Quân chạy thẳng tới đây, đội sẽ tự quét sáng các mốc đi ngang qua.";
+            : (selHasBounty
+                ? "Tín hiệu mục tiêu tinh anh di động đang tuần tra tại đây — bấm Hành Quân để truy chặn!"
+                : "Tín hiệu radar xuyên Sương Mù — có thể bấm Hành Quân chạy thẳng tới đây, đội sẽ tự quét sáng các mốc đi ngang qua.");
 
         const pt = (!isTraveling && !rp && activeRun.pendingTravel && Number(activeRun.pendingTravel.targetNodeId || 0) > 0 && Number(activeRun.pendingTravel.targetNodeId) !== Number(activeRun.currentOrder))
             ? activeRun.pendingTravel
@@ -11004,7 +14219,8 @@
                             <span class="exp-insp-name">${esc(inspTitleTxt)}</span>
                             ${selIsDisc ? `<span class="exp-insp-badge tier">${esc(selNode.tierName)} · ×${Number(selNode.rewardMult).toFixed(1)}</span>` : ""}
                             ${selIsDisc && selNode.isShop ? `<span class="exp-insp-badge shop">🛒 ${selNode.shopKind === "major" ? "SHOP LỚN" : "THƯƠNG NHÂN"}</span>` : ""}
-                            ${selIsConfirmedBoss ? `<span class="exp-insp-badge boss">🎯 Ổ BOSS THẬT</span>` : (selIsSuspect ? `<span class="exp-insp-badge suspect">? NGHI VẤN TRÙM</span>` : "")}
+                            ${selIsConfirmedBoss ? `<span class="exp-insp-badge boss">🎯 MỤC TIÊU TRÙM</span>` : (selIsSuspect ? `<span class="exp-insp-badge suspect">? NGHI VẤN TRÙM</span>` : "")}
+                            ${selHasChoke ? `<span class="exp-insp-badge choke">⚔️ Chốt Chặn</span>` : ""}
                             ${selQuestMark ? `<span class="exp-insp-badge shop">! QUEST</span>` : ""}
                             ${selIsDisc && selIsCleared && !selNode.isBase ? `<span class="exp-insp-badge done">✓ ĐÃ DỌN</span>` : ""}
                             ${selIsDisc && selAlly ? `<span class="exp-insp-badge ally">🛡️ ${esc(selAlly.label)}</span>` : ""}
@@ -11022,6 +14238,18 @@
                     </div>
                     <div class="exp-insp-actions">
                         <button type="button" class="exp-march-btn ${btnExtraCls}" id="expMarchBtn" ${btnAttr} ${btnDisabled ? "disabled" : ""}>${btnLabel}</button>
+                        ${(() => {
+                            if (!hasRelic("REL_ARCHIMEDES_II")) return "";
+                            const archCd = Number((activeRun.relicCooldowns && activeRun.relicCooldowns.archimedesSteps) || 0);
+                            const selValidArch = isValidArchimedesMapNode(selNode.order);
+                            const archDis = Boolean(isTraveling || rp || archCd > 0);
+                            const archLbl = archCd > 0
+                                ? `📡 Archimedes II (Hồi ${archCd} chặng)`
+                                : (selValidArch
+                                    ? `📡 Xóa sổ #${padOrder2(selNode.order)} · Archimedes II`
+                                    : (activeRun.archimedesMapMode ? "📡 Chọn chốt địch để phóng tia..." : "📡 Archimedes II (Sẵn sàng)"));
+                            return `<button type="button" class="exp-map-relic-btn ${activeRun.archimedesMapMode ? "is-armed" : ""}" id="expArchimedesMapBtn" data-archimedes-map-fire="${selValidArch ? selNode.order : 0}" ${archDis ? "disabled" : ""}>${archLbl}</button>`;
+                        })()}
                         <span class="exp-insp-hint">${esc(hintTxt)}</span>
                     </div>
                 </div>
@@ -11083,31 +14311,40 @@
         let statusPillTxt = isCleared ? "✓ ĐÃ DỌN" : "CHỌN HƯỚNG HÀNH ĐỘNG";
         let statusPillCls = isCleared ? "cleared" : "";
 
-        if (!isCleared && isCampaignBossTargetNode(node)) {
-            // PHẦN I: KỊCH BẢN MỞ MÀN 4 BOSS VÙNG ĐỎ CHUẨN 1:1 TỪ tools/elmo_v60_locations_script.md
-            const bossDef = (data && data.enemies && node.bossSprite && data.enemies[node.bossSprite]) || null;
-            const bossSprite = (bossDef && bossDef.sprite) || "assets/patrol/sprites/fo4_ahab.webp";
-            const bossIntro = (data && data.bossIntros && data.bossIntros[String(node.order)]) || null;
-            const bossTitle = (bossIntro && bossIntro.title) || node.bossName || `Trùm ${node.name}`;
-            const bossNarrative = (bossIntro && bossIntro.desc)
+        const isOvBossHere = isActiveOverstayBossNode(node, activeRun);
+        if (isOvBossHere || (!isCleared && isCampaignBossTargetNode(node))) {
+            const ovTierEx = Math.max(0, Math.min(2, Number(activeRun.overstayTier || 0)));
+            const ovMetaEx = isOvBossHere ? activeRun.overstayBossMeta : null;
+            const bossDef = (data && data.enemies && ((ovMetaEx && ovMetaEx.spriteKey && data.enemies[ovMetaEx.spriteKey]) || (node.bossSprite && data.enemies[node.bossSprite]))) || null;
+            const bossSprite = (ovMetaEx && ovMetaEx.sprite) || (bossDef && bossDef.sprite) || "assets/patrol/sprites/fo4_ahab.webp";
+            const bossIntro = (!ovMetaEx || ovTierEx <= 1) ? ((data && data.bossIntros && data.bossIntros[String(node.order)]) || null) : null;
+            const bossTitle = (ovMetaEx && ovMetaEx.name) || (bossIntro && bossIntro.title) || node.bossName || `Trùm ${node.name}`;
+            const bossNarrative = (ovMetaEx && ovMetaEx.desc)
+                || (bossIntro && bossIntro.desc)
                 || "Cả ngã tư quảng trường chìm trong tiếng gầm trầm đục. Giữa đống xác xe cháy rụi, kẻ cầm đầu đám quái dị đứng chắn ngang lối vào, bước chân nặng trịch làm rung chuyển cả mặt đường nhựa nứt toác.";
-            const primaryBtnTxt = (bossIntro && bossIntro.primaryBtn) || "Khai hỏa áp chế";
-            const scrapReward = activeRun.campaign ? activeRun.campaign.rewardScrap : 80;
-            const primaryTagTxt = (bossIntro && bossIntro.primaryTag) || `☠️ Trùm Vùng Đỏ · +${scrapReward} Tech Scrap`;
-            const prepOpt = bossIntro && bossIntro.prepOption ? bossIntro.prepOption : null;
+            const primaryBtnTxt = ovTierEx === 2
+                ? "ĐỘT KÍCH TRÙM CUỐI CỰC HẠN"
+                : ((bossIntro && bossIntro.primaryBtn) || "Khai hỏa áp chế");
+            const scrapReward = ovTierEx === 2 ? 150 : (ovTierEx === 1 ? 100 : (activeRun.campaign ? activeRun.campaign.rewardScrap : 80));
+            const primaryTagTxt = ovTierEx === 2
+                ? `☢️ Trùm Cuối Cực Hạn · +${scrapReward} Tech Scrap · ×2.4`
+                : (ovTierEx === 1
+                    ? `🔥 Trùm Vượt Ngưỡng · +${scrapReward} Tech Scrap · ×1.7`
+                    : ((bossIntro && bossIntro.primaryTag) || `☠️ Trùm Vùng Đỏ · +${scrapReward} Tech Scrap`));
+            const prepOpt = (ovTierEx === 0 && bossIntro && bossIntro.prepOption) ? bossIntro.prepOption : null;
             const canBossPrep = Boolean(prepOpt && Array.isArray(prepOpt.reqPerks) && prepOpt.reqPerks.some((sl) => hasRunPerk(sl)) && !activeRun.bossPrepApplied);
             const shredPct = getBossArmorShredPct();
-            statusPillTxt = "💀 TRÙM VÙNG ĐỎ";
+            statusPillTxt = ovTierEx === 2 ? "☢️ TRÙM CUỐI CỰC HẠN" : (ovTierEx === 1 ? "🔥 TRÙM VƯỢT NGƯỠNG" : "💀 TRÙM VÙNG ĐỎ");
             statusPillCls = "boss";
             stageContent = `
-                <div class="exp-boss-lock-card" id="expBossLockCard">
+                <div class="exp-boss-lock-card ${ovTierEx === 2 ? "is-ov-tier2" : (ovTierEx === 1 ? "is-ov-tier1" : "")}" id="expBossLockCard">
                     <div class="exp-boss-lock-art">
                         <img src="${esc(bossSprite)}" alt="${esc(bossTitle)}" decoding="async">
                     </div>
                     <div class="exp-boss-lock-info">
-                        <span class="exp-action-kicker" style="color:#f87171;">💀 TRÙM VÙNG ĐỎ</span>
+                        <span class="exp-action-kicker" style="color:${ovTierEx === 2 ? "#d8b4fe" : "#f87171"};">${ovTierEx === 2 ? "☢️ MỤC TIÊU CỰC HẠN · ×2.4" : (ovTierEx === 1 ? "🔥 MỤC TIÊU VƯỢT NGƯỠNG · ×1.7" : "💀 TRÙM VÙNG ĐỎ")}</span>
                         <h4 class="exp-action-title" style="text-align:left;color:#fecaca;">${esc(bossTitle)}</h4>
-                        <div class="exp-enc-story" style="border-left-color:#ef4444;background:rgba(127,29,29,0.28);color:#fee2e2;">
+                        <div class="exp-enc-story" style="border-left-color:${ovTierEx === 2 ? "#c084fc" : "#ef4444"};background:${ovTierEx === 2 ? "rgba(88,28,135,0.28)" : "rgba(127,29,29,0.28)"};color:#fee2e2;">
                             ${esc(bossNarrative)}
                         </div>
                         ${canBossPrep ? `
@@ -11272,10 +14509,12 @@
             `;
         } else if (node.isShop && locDef) {
             // 4 TRẠM SHOP (#08 Drumlin, #11 Covenant, #12 Bunker Hill, #14 Graygarden) — CẤM LỤC PHẾ LIỆU, ĐỦ ẢNH .WEBP 100%
+            const dModExpShop = getRunDirectiveMod(activeRun);
             const secDone = Boolean(fl[`sec_done_${node.order}`]);
-            const shopClosed = (node.order === 11 && Boolean(fl.covenant_shop_closed || fl.covenant_hostile));
-            const deezerReady = node.order === 11 && Boolean(fl.covenant_safe_passed) && !fl.covenant_hostile && !fl.deezer_lemonade_used;
-            const orderUpPending = node.order === 8 && !fl.drumlin_order_up;
+            const shopSyncLocked = Boolean(dModExpShop.shopLocked && SHOP_FIXED_ORDERS.has(Number(node.order)));
+            const shopClosed = shopSyncLocked || (node.order === 11 && Boolean(fl.covenant_shop_closed || fl.covenant_hostile));
+            const deezerReady = !shopSyncLocked && node.order === 11 && Boolean(fl.covenant_safe_passed) && !fl.covenant_hostile && !fl.deezer_lemonade_used;
+            const orderUpPending = !shopSyncLocked && node.order === 8 && !fl.drumlin_order_up;
             const rumorArt = pickContextActionArt("rumor", node.order, activeRun.runSeed);
             const restSafeArt = pickContextActionArt("rest", node.order, activeRun.runSeed);
             const dyn2 = getOrRollDynamicEvent2(node);
@@ -11325,7 +14564,11 @@
             let card1Badge = "🛒 TRẠM GIAO DỊCH";
             let card1Title = node.shopLabel || locDef.name;
             let card1Sub = "Mở 3 kệ: Dịch vụ · Kho đồ CAMP · Perk Vault Girl (0% Pin).";
-            if (orderUpPending) {
+            if (shopSyncLocked) {
+                card1Badge = "🧠 MẤT KẾT NỐI ĐỒNG BỘ";
+                card1Title = `${node.shopLabel || locDef.name} (Ngừng Hoạt Động)`;
+                card1Sub = "Trạm Giao Dịch mất kết nối đồng bộ mạng lưới suốt chuyến đi.";
+            } else if (orderUpPending) {
                 card1Badge = "⭐ SỰ KIỆN MỞ MÀN · ORDER UP";
                 card1Title = "Quán Ăn Drumlin Diner — Order Up";
                 card1Sub = locDef.desc;
@@ -11694,7 +14937,13 @@
                 `;
             }).join("");
 
-            bodyHtml = `<div class="exp-enc-choices">${choicesHtml}</div>`;
+            const quirkCtxKey = getEncounterQuirkContextKey(encState);
+            const quirkChoice = quirkCtxKey ? resolveSquadQuirkChoice(quirkCtxKey) : null;
+            const quirkChoiceHtml = quirkChoice
+                ? renderSquadQuirkBtnHtml(quirkChoice, 'data-enc-choice="QUIRK_CHOICE"')
+                : "";
+
+            bodyHtml = `<div class="exp-enc-choices">${quirkChoiceHtml}${choicesHtml}</div>`;
         }
 
         const pSlot = getPerkSlotUsage();
@@ -11808,11 +15057,16 @@
                     </div>
                 `;
             } else if (curQ) {
+                const safeQuirk = resolveSquadQuirkChoice("loc_11");
+                const safeQuirkHtml = safeQuirk
+                    ? renderSquadQuirkBtnHtml(safeQuirk, 'data-shop-action="safe_quirk"')
+                    : "";
                 safeBody = `
                     <div class="exp-shop-gate-card">
                         <span class="exp-action-kicker" style="color:#34d399;">📋 BÀI KIỂM TRA S.A.F.E. TEST — CỔNG COVENANT (${st.safeTestStep + 1}/${qList.length})</span>
                         <h4>${esc(curQ.q)}</h4>
                         <div class="exp-enc-choices">
+                            ${safeQuirkHtml}
                             ${curQ.options.map((opt, oi) => `
                                 <button type="button" class="exp-enc-btn" data-shop-action="safe_answer" data-shop-param="${oi}">
                                     <div class="exp-enc-left"><div class="exp-enc-title">${String.fromCharCode(65 + oi)}) ${esc(opt.label)}</div></div>
@@ -11972,6 +15226,31 @@
                     </section>
 
                     <!-- KỆ 3: PERK VAULT GIRL (KHÓA LÁ MỚI KHI ĐẦY KHE 6/6, MỞ LÁ ▲ NÂNG RANK) -->
+                    ${(() => {
+                        const ro = st.relicOffer;
+                        const rDef = ro && ro.relicId ? getRelicDef(ro.relicId) : null;
+                        if (!ro || !rDef) return "";
+                        const rPrice = Number(ro.price || RELIC_SHOP_PRICE);
+                        const rDis = Boolean(ro.bought || activeRun.runCaps < rPrice || hasRelic(rDef.id));
+                        return `
+                            <section class="exp-shop-shelf">
+                                <div class="exp-shelf-title">🔮 KỆ CỔ VẬT ĐẶC BIỆT (TỐI ĐA 1 MÓN/TRẠM)</div>
+                                <div class="exp-shop-relic-shelf" id="expShopRelicShelf">
+                                    <div class="exp-shop-relic-left">
+                                        <div class="exp-f76-relic-ico"><img src="${esc(rDef.icon)}" alt="${esc(rDef.name)}" decoding="async"></div>
+                                        <div class="exp-shop-relic-info">
+                                            <span class="exp-shop-relic-kicker">${esc(rDef.groupLabel || "Cổ Vật")}</span>
+                                            <div class="exp-shop-relic-name">${esc(rDef.name)}</div>
+                                            <div class="exp-shop-relic-desc">${esc(rDef.desc)}</div>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="exp-shop-relic-buy-btn" id="expShopBuyRelicBtn" data-shop-action="buy_relic" ${rDis ? "disabled" : ""}>
+                                        ${ro.bought ? "✓ ĐÃ MUA" : (hasRelic(rDef.id) ? "✓ ĐANG MANG" : `🔮 Mua 🟡 ${rPrice} Caps`)}
+                                    </button>
+                                </div>
+                            </section>
+                        `;
+                    })()}
                     <section class="exp-shop-shelf">
                         <div class="exp-shelf-head-row">
                             <span class="exp-shelf-title">3. KỆ PERK VAULT GIRL (${st.perks.length} LÁ · KHE ${pSlot.used}/${pSlot.max})</span>
@@ -12058,8 +15337,14 @@
         const rc = activeRun.restCampState;
         if (!node || !rc) return;
         const hasOffline = (activeRun.party || []).some((u) => u && (u.offline || u.hp <= 0));
+        const dModRestUi = getRunDirectiveMod(activeRun);
+        const hardcoreNoWildRevive = Boolean(dModRestUi.hardcoreOffline);
         const safeNow = Boolean(rc.isSafeRest || rc.securedByPin);
         const restArt = pickContextActionArt("rest", node.order, activeRun.runSeed);
+        const restQuirk = !rc.resolved ? resolveSquadQuirkChoice("ctx_rest") : null;
+        const restQuirkHtml = restQuirk
+            ? renderSquadQuirkBtnHtml(restQuirk, 'data-rest-act="squad_quirk"')
+            : "";
 
         vp.innerHTML = `
             <div class="exp-explore-screen">
@@ -12086,13 +15371,14 @@
                                 ? `<div class="exp-enc-story" style="border-left-color:#34d399;color:#ecfdf5;">${esc(rc.resultText)}</div>
                                    <div class="exp-action-btns" style="justify-content:flex-end;"><button type="button" class="exp-march-btn is-pip" data-exp-go-map="1">🗺️ QUAY VỀ BẢN ĐỒ</button></div>`
                                 : `<div class="exp-enc-choices">
+                                    ${restQuirkHtml}
                                     <button type="button" class="exp-enc-btn" data-rest-act="heal">
                                         <div class="exp-enc-left"><div><div class="exp-enc-title">🔥 Nghỉ Ngơi Hồi Phục</div><div class="exp-enc-sub">Hồi +35% HP &amp; +15% Nộ cho toàn bộ T-Doll còn hoạt động.</div></div></div>
                                         <span class="exp-enc-badge ${safeNow ? "pass" : "gamble"}">${safeNow ? "AN TOÀN" : "75% ÊM"}</span>
                                     </button>
-                                    <button type="button" class="exp-enc-btn" data-rest-act="glitch_reboot" ${hasOffline ? "" : "disabled"}>
-                                        <div class="exp-enc-left"><div><div class="exp-enc-title">⚡ Ép Khởi Động Chắp Vá (Glitch Reboot)</div><div class="exp-enc-sub">Hồi sinh miễn phí 1 Doll đang NEURAL OFFLINE với 50% HP + gắn 1 Glitch vừa hại vừa lợi.</div></div></div>
-                                        <span class="exp-enc-badge ${hasOffline ? "gold" : "safe"}">${hasOffline ? "0 CAPS" : "KHÔNG CÓ DOLL OFFLINE"}</span>
+                                    <button type="button" class="exp-enc-btn" data-rest-act="glitch_reboot" ${(hasOffline && !hardcoreNoWildRevive) ? "" : "disabled"}>
+                                        <div class="exp-enc-left"><div><div class="exp-enc-title">⚡ Ép Khởi Động Chắp Vá (Glitch Reboot)</div><div class="exp-enc-sub">${hardcoreNoWildRevive ? "Khóa do Hành Quân Khắc Nghiệt — Doll gục giữ Offline tới khi về Trạm hoặc dùng Defib." : "Hồi sinh miễn phí 1 Doll đang NEURAL OFFLINE với 50% HP + gắn 1 Glitch vừa hại vừa lợi."}</div></div></div>
+                                        <span class="exp-enc-badge ${(hasOffline && !hardcoreNoWildRevive) ? "gold" : "safe"}">${hardcoreNoWildRevive ? "KHÓA NGOÀI TRẠM" : (hasOffline ? "0 CAPS" : "KHÔNG CÓ DOLL OFFLINE")}</span>
                                     </button>
                                     <button type="button" class="exp-enc-btn" data-rest-act="maintain">
                                         <div class="exp-enc-left"><div><div class="exp-enc-title">🔧 Bảo Trì Kỹ Thuật &amp; Nạp Lõi</div><div class="exp-enc-sub">Sửa +50% HP &amp; đầy Khiên cho Robot Ô #5, đồng thời nạp thêm +15% Pin Fusion Core!</div></div></div>
@@ -12256,7 +15542,12 @@
 
         const spMax = computeSquadSpecialMax(activeRun.party);
         const showWeakness = hasRunPerk("living_anatomy") || ((spMax.P && spMax.P.val) || 0) >= 9;
+        const dModBatUi = getRunDirectiveMod(activeRun);
+        const bodyRate = (dModBatUi.nightAccPenalty > 0 && !isNightAccuracyExempt(activeRun))
+            ? Math.max(50, 95 - dModBatUi.nightAccPenalty)
+            : 95;
         const headRate = getHeadHitChance();
+        const fcCountUi = Array.isArray(activeRun.functionCards) ? activeRun.functionCards.length : 0;
         const phaseTxt = b.phase === "PLAYER_TURN"
             ? "LƯỢT CHỈ HUY"
             : (b.phase === "SUPPORT_TURN" ? "PHA CHI VIỆN" : (b.phase === "ENEMY_TURN" ? "LƯỢT PHE ĐỊCH" : "ĐANG KHAI HỎA..."));
@@ -12269,6 +15560,7 @@
             const isTarget = !isDead && idx === b.targetIdx;
             const hpPct = Math.max(0, Math.min(100, Math.round((e.hp / Math.max(1, e.maxHp)) * 100)));
             const armPct = Math.max(0, Math.min(100, Math.round((e.armor / Math.max(1, e.maxArmor)) * 100)));
+            const shdPct = e.maxShield > 0 ? Math.max(0, Math.min(100, Math.round((e.shield / Math.max(1, e.maxShield)) * 100))) : 0;
             const stChips = [];
             if (e.statuses.burn > 0) stChips.push(`<span class="exp-st-chip burn">🔥 CHÁY (${e.statuses.burn})</span>`);
             if (e.statuses.bleed > 0) stChips.push(`<span class="exp-st-chip burn">🩸 CHẢY MÁU (${e.statuses.bleed})</span>`);
@@ -12277,19 +15569,21 @@
             if (e.statuses.confused > 0) stChips.push(`<span class="exp-st-chip stun">🌀 HỖN LOẠN (${e.statuses.confused})</span>`);
             if (e.statuses.shred > 0) stChips.push(`<span class="exp-st-chip shred">🛡️ PHÁ GIÁP</span>`);
             if (e.statuses.vuln > 0) stChips.push(`<span class="exp-st-chip shred">🎯 +15% DMG (${e.statuses.vuln})</span>`);
+            if (e.charging) stChips.push(`<span class="exp-st-chip charge">🔥 TỤ LỰC</span>`);
             if (showWeakness) stChips.push(`<span class="exp-st-chip weak">YẾU: ${esc(e.weakness.toUpperCase())}</span>`);
 
             return `
                 <div class="exp-enemy-card ${e.isElite ? "is-elite" : ""} ${isTarget ? "is-target" : ""} ${isDead ? "is-dead" : ""}" data-enemy-idx="${idx}">
                     <div class="exp-enemy-head">
-                        <div class="exp-enemy-name">${e.isBoss ? "💀 " : (e.isElite ? "⭐ " : "")}${esc(e.name)}</div>
+                        <div class="exp-enemy-name">${(e.isBoss && !String(e.name || "").startsWith("☠")) ? "💀 " : (!e.isBoss && e.isElite ? "⭐ " : "")}${esc(e.name)}</div>
                         <div class="exp-enemy-bars">
                             <div class="exp-enemy-hp-track"><div class="exp-enemy-hp-fill" style="width:${hpPct}%;"></div></div>
                             <div class="exp-enemy-armor-track"><div class="exp-enemy-armor-fill" style="width:${armPct}%;"></div></div>
+                            ${e.maxShield > 0 ? `<div class="exp-enemy-shd-track"><div class="exp-enemy-shd-fill" style="width:${shdPct}%;"></div></div>` : ""}
                         </div>
                         <div class="exp-enemy-hp-num">
                             <span>HP ${e.hp}/${e.maxHp}</span>
-                            <span style="color:#7dd3fc;">ARM ${e.armor}</span>
+                            <span style="color:#7dd3fc;">ARM ${e.armor}${e.maxShield > 0 ? ` · <strong style="color:#6ee7b7;">SHD ${e.shield}</strong>` : ""}</span>
                         </div>
                         <div class="exp-enemy-statuses">${stChips.join("")}</div>
                     </div>
@@ -12300,7 +15594,7 @@
                     <div class="exp-vats-foot">
                         ${isTarget ? `
                             <div class="exp-vats-btns">
-                                <button type="button" class="exp-vats-btn ${b.vatsPart === "body" ? "active" : ""}" data-vats-part="body">THÂN 95%</button>
+                                <button type="button" class="exp-vats-btn ${b.vatsPart === "body" ? "active" : ""}" data-vats-part="body">THÂN ${bodyRate}%</button>
                                 <button type="button" class="exp-vats-btn head ${b.vatsPart === "head" ? "active" : ""}" data-vats-part="head">ĐẦU/LÕI ${headRate}%</button>
                             </div>
                         ` : ""}
@@ -12310,6 +15604,11 @@
         }).join("");
 
         const bagDrawerHtml = b.bagOpen ? renderBagDrawerHtml() : "";
+        const relicDockHtml = renderBattleRelicDockHtml();
+        const ovChipBat = getOverstayHudChipInfo(activeRun);
+        const ovBatBadgesHtml = ovChipBat
+            ? `<span class="exp-battle-ov-pill ${ovChipBat.cls}" id="expBattleOverstayPill" title="${esc(ovChipBat.tooltip)}">${esc(ovChipBat.chipText)}</span>${ovChipBat.tier === 2 ? `<span class="exp-battle-reactor-pill" id="expBattleReactorPill" title="☢️ Quá Tải Lò Phản Ứng: +30% Sát thương · Khởi đầu trận đầy 100% Nộ · Giảm 1 lượt/chặng hồi Cổ Vật chủ động!">☢️ Quá Tải Lò Phản Ứng</span>` : ""}`
+            : "";
         const stageCls = b.enemies.length >= 4 ? "exp-battle-stage has-4" : "exp-battle-stage";
         const pursuerBannerHtml = b.pursuerBanner ? `
             <div class="exp-pursuer-battle-banner ${esc(b.pursuerBanner.cls || "is-clear")}" id="expPursuerBattleBanner">
@@ -12332,6 +15631,7 @@
                 stageEl.className = stageCls;
                 stageEl.innerHTML = enemiesHtml;
             }
+            syncBattleRelicDockInPlace();
             if (oldBag) oldBag.remove();
             if (bagDrawerHtml) existingScreen.insertAdjacentHTML("beforeend", bagDrawerHtml);
             return;
@@ -12345,11 +15645,14 @@
                     <div class="exp-battle-loc">
                         <strong>#${String(node.order).padStart(2, "0")} ${esc(node.name)}</strong>
                         <span class="exp-battle-turn">LƯỢT #${b.turn}</span>
+                        ${ovBatBadgesHtml}
+                        ${fcCountUi > 0 ? `<span class="exp-battle-fmod-pill">🧠 ${fcCountUi} Mô-đun</span>` : ""}
                     </div>
                     <span class="exp-phase-badge ${phaseCls}">${phaseTxt}</span>
                 </div>
                 ${pursuerBannerHtml}
                 <div class="${stageCls}">${enemiesHtml}</div>
+                ${relicDockHtml}
                 <div class="exp-fx-layer" id="expBattleFxLayer" aria-hidden="true"></div>
                 ${bagDrawerHtml}
             </div>
@@ -12413,10 +15716,10 @@
                         <span class="exp-action-kicker" style="color:#6ee7b7;">${activeRun.rewardSource === "ENCOUNTER" ? "SỰ KIỆN ĐẤT HOANG // THƯỞNG PERK" : "CHIẾN THẮNG GIAO TRANH // BẢO LƯU HP & NỘ"}</span>
                         <span class="exp-perk-cap-pill ${pSlot.isFull ? "is-full" : ""}" id="expRewardSlotPill">PERK: ${pSlot.used} / ${pSlot.max}</span>
                     </div>
-                    <h3 class="exp-reward-title">CHỌN 1 TRONG 3 PERK VAULT GIRL CỘNG DỒN</h3>
+                    <h3 class="exp-reward-title">CHỌN 1 TRONG ${choices.length} PERK VAULT GIRL CỘNG DỒN</h3>
                     ${pSlot.isFull ? `<div class="exp-reward-cap-note">🔒 Đã đầy ${pSlot.used}/${pSlot.max} khe Chỉ Huy — Có thể <strong>▲ NÂNG RANK</strong>, bấm <strong>🃏 Cất vào Kho Dự Bị</strong> để đổi sau trong ⛺ CAMP, hoặc tìm Lab Persica mở thêm khe!</div>` : ""}
                 </div>
-                <div class="exp-reward-grid">
+                <div class="exp-reward-grid ${choices.length >= 4 ? "has-4" : ""}">
                     ${choices.map((pk) => {
                         const curR = getPerkRank(pk.slug);
                         const acq = canAcquirePerkInRun(pk.slug);
@@ -12465,16 +15768,100 @@
 
     // --- STATE: DEFEAT ---
     function renderViewportDefeat(vp) {
+        const curOvTier = Math.max(0, Math.min(2, Number(activeRun.overstayTier || 0)));
+        const salvageScrap = curOvTier >= 1
+            ? Math.max(0, Number(activeRun.overstayDefeatScrap || computeExtractScrap(activeRun, "DEFEAT")))
+            : 0;
         vp.innerHTML = `
             <div class="exp-extract-screen">
                 <div class="exp-extract-card" style="border-color:#f87171;">
-                    <span class="exp-action-kicker" style="color:#fca5a5;">SQUAD DOWN // RÚT KHẨN CẤP</span>
+                    <span class="exp-action-kicker" style="color:#fca5a5;">RÚT QUÂN KHẨN CẤP // MBV ELMO</span>
                     <h3 class="exp-action-title" style="text-align:left;">💀 Đội Hình Viễn Chinh Đã Gục Ngã</h3>
-                    <div class="exp-ext-warn" style="border-color:#f87171;background:rgba(127,29,29,0.28);color:#fee2e2;">
-                        Toàn bộ Run Caps chưa chốt trong chuyến đã bị mất. Chiến xa MBV Elmo đã kéo đội về boong sửa chữa an toàn (không tiêu hao lượt thưởng ngày).
-                    </div>
+                    ${curOvTier >= 1 ? `
+                        <div class="exp-ext-warn" id="expDefeatSalvageBanner" style="border-color:#fbbf24;background:rgba(180,83,9,0.28);color:#fef3c7;">
+                            🛡️ <strong>Bảo hiểm rút khẩn cấp (65%):</strong> Tàu MBV Elmo đã thu hồi chắc <strong>+${salvageScrap} ⚙️ Tech Scrap</strong> lưu thẳng vào kho (không tiêu hao lượt thưởng ngày).
+                        </div>
+                    ` : `
+                        <div class="exp-ext-warn" style="border-color:#f87171;background:rgba(127,29,29,0.28);color:#fee2e2;">
+                            Toàn bộ Run Caps chưa chốt trong chuyến đã bị mất. Chiến xa MBV Elmo đã kéo đội về boong sửa chữa an toàn (không tiêu hao lượt thưởng ngày).
+                        </div>
+                    `}
                     <div class="exp-action-btns" style="justify-content:flex-end;">
                         <button type="button" class="exp-march-btn" data-exp-close-done="1">↩ QUAY VỀ SẢNH TRẠM ELMO</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // --- STATE: OVERSTAY_DECIDE (BẢNG QUYẾT ĐỊNH SAU TRÙM TẦNG 0 & TẦNG +1 · 0 CHỮ META/SPOILER) ---
+    function renderViewportOverstayDecide(vp) {
+        const curTier = Math.max(0, Math.min(1, Number(activeRun.overstayTier || 0)));
+        const isToTier2 = curTier === 1;
+        const safeNow = computeExtractScrap(activeRun, curTier);
+        const nextTier = isToTier2 ? 2 : 1;
+        const nextBossFlat = isToTier2 ? OVERSTAY_BOSS_FLAT_BONUS[2] : OVERSTAY_BOSS_FLAT_BONUS[1];
+        const estNextWin = computeExtractScrap(activeRun, nextTier) + nextBossFlat;
+        const defeatInsure = Math.round(safeNow * 0.65);
+
+        const br = getBridge();
+        const meta = br && typeof br.getExpMeta === "function" ? br.getExpMeta() : { overstayLunchboxDate: "" };
+        const todayKey = getTodayKeyStr();
+        const showLunchboxChip = isToTier2 && String(meta.overstayLunchboxDate || "") !== todayKey;
+
+        const pushBtnLabel = isToTier2
+            ? "☢️ Đột Kích Cực Hạn (×2.4)"
+            : "🔥 Tiến Sâu Vượt Ngưỡng (×1.7)";
+        const pushPerksHtml = isToTier2
+            ? `<span class="exp-ov-perk-chip is-t2">☢️ Bật Quá Tải Lò Phản Ứng</span><span class="exp-ov-perk-chip">+25% Pin</span>${showLunchboxChip ? `<span class="exp-ov-perk-chip is-lb" id="expOverstayLunchboxChip">🎁 +1 Lunchbox</span>` : ""}`
+            : `<span class="exp-ov-perk-chip is-t1">🔮 Mở khe Cổ Vật #3</span><span class="exp-ov-perk-chip">🚁 Tiếp tế Drone (+35% Pin · +25% HP)</span>`;
+        const pushWinLbl = isToTier2 ? "Thắng Trùm cuối" : "Thắng Trùm kế";
+        const pushRiskNote = isToTier2
+            ? "Bão Xạ Cực Hạn toàn vùng · Địch +75% HP / +45% ATK · Khởi đầu trận đầy 100% Nộ & +30% Sát thương · Hạ Trùm Cuối tự động rút quân vinh quang."
+            : "Địch +35% HP / +25% ATK · Khóa thẳng Hồng Tâm Đỏ Trùm kế tiếp · Bung chọn 1 trong 3 Cổ Vật mới ngay khi xuất kích.";
+
+        vp.innerHTML = `
+            <div class="exp-ov-decide-screen" id="expOverstayDecideScreen">
+                <div class="exp-ov-decide-card">
+                    <div class="exp-ov-decide-head">
+                        <span class="exp-ov-kicker">MBV ELMO // LỆNH CHỈ HUY THỰC ĐỊA</span>
+                        <h3 class="exp-ov-title">⚔️ ĐÃ HẠ MỤC TIÊU CHÍNH — QUYẾT ĐỊNH CỦA CHỈ HUY</h3>
+                        <p class="exp-ov-sub">Tàu Elmo sẵn sàng thu quân an toàn, hoặc giữ nguyên toàn bộ Perk &amp; Cổ Vật để tiến sâu truy diệt mục tiêu kế tiếp.</p>
+                    </div>
+
+                    <div class="exp-ov-choices">
+                        <div class="exp-ov-box is-safe">
+                            <div class="exp-ov-box-top">
+                                <span class="exp-ov-box-tag is-safe">AN TOÀN · 100% BẢO TOÀN</span>
+                                <h4 class="exp-ov-box-title">🚁 Rút Về Elmo Ngay</h4>
+                            </div>
+                            <div class="exp-ov-sure-box" id="expOverstaySafeValBox">
+                                <span class="exp-ov-sure-lbl">Nhận chắc:</span>
+                                <strong class="exp-ov-sure-val">${safeNow} ⚙️ Tech Scrap</strong>
+                            </div>
+                            <p class="exp-ov-box-note">Chốt toàn bộ chiến lợi phẩm hiện có, bảo toàn thưởng chiến dịch và đưa đội hình trở về tàu MBV Elmo ngay lập tức.</p>
+                            <button type="button" class="exp-march-btn is-pip exp-ov-cta-btn" id="expOverstayExtractBtn" data-overstay-extract="1">🚁 Rút Về Elmo Ngay</button>
+                        </div>
+
+                        <div class="exp-ov-box ${isToTier2 ? "is-push-t2" : "is-push-t1"}">
+                            <div class="exp-ov-box-top">
+                                <span class="exp-ov-box-tag ${isToTier2 ? "is-t2" : "is-t1"}">${isToTier2 ? "TẦNG CUỐI · CỰC HẠN ×2.4" : "VƯỢT NGƯỠNG · HỆ SỐ ×1.7"}</span>
+                                <h4 class="exp-ov-box-title">${pushBtnLabel}</h4>
+                            </div>
+                            <div class="exp-ov-perk-row">${pushPerksHtml}</div>
+                            <div class="exp-ov-nums-row" id="expOverstayRiskNums">
+                                <div class="exp-ov-num-pill is-win">
+                                    <span>${pushWinLbl}:</span>
+                                    <strong>~${estNextWin} ⚙️+</strong>
+                                </div>
+                                <div class="exp-ov-num-pill is-insure">
+                                    <span>Thua giữa đường:</span>
+                                    <strong>${defeatInsure} ⚙️ (65%)</strong>
+                                </div>
+                            </div>
+                            <p class="exp-ov-box-note">${esc(pushRiskNote)}</p>
+                            <button type="button" class="exp-march-btn ${isToTier2 ? "is-ov-t2-cta" : "is-ov-t1-cta"} exp-ov-cta-btn" id="expOverstayPushBtn" data-overstay-push="1">${pushBtnLabel}</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -12495,12 +15882,16 @@
         const cmdSlugs = (activeRun.activePerks || []).filter((sl) => Boolean(perksMap[sl]));
         const stash = Array.isArray(activeRun.perkStash) ? activeRun.perkStash.filter((it) => it && perksMap[it.slug]) : [];
         const inBattle = Boolean(activeRun.battle);
-        const activeTab = activeRun.campTab === "bag" ? "bag" : "stash";
+        const activeTab = activeRun.campTab === "bag" ? "bag" : (activeRun.campTab === "relics" ? "relics" : "stash");
         const selSlug = String(activeRun.campSelectedPerk || "");
         const openSynCol = String(activeRun.campOpenSynCol || "");
         const totalBagItems = getTotalBagCount();
+        const equippedRelics = (Array.isArray(activeRun.relics) ? activeRun.relics : []).map((id) => getRelicDef(id)).filter(Boolean);
+        const maxRelicSlots = Math.max(2, Math.min(3, Number(activeRun.maxRelicSlots || 2)));
 
         // Nhóm các lá Perk đang kích hoạt theo đúng 7 cột S.P.E.C.I.A.L.
+        // V6.2b Fix #2: Thẻ nội tại 🔒 ĐỘI luôn giữ đúng bậc gốc ★ (rank: 1), chỉ thẻ ★ CHỈ HUY trùng tên (★ CỘNG DỒN) mới hiện tổng sao ★★ / ★★★
+        const innateSet = new Set(innateSlugs);
         const colEntries = { S: [], P: [], E: [], C: [], I: [], A: [], L: [] };
         innateSlugs.forEach((sl) => {
             const pk = perksMap[sl];
@@ -12511,7 +15902,8 @@
                 kind: "innate",
                 slug: sl,
                 pk,
-                rank: getPerkRank(sl),
+                rank: 1,
+                stacked: false,
                 owners: innateMap[sl] || [],
             });
         });
@@ -12525,7 +15917,8 @@
                 slug: sl,
                 pk,
                 rank: getPerkRank(sl),
-                owners: [],
+                stacked: innateSet.has(sl),
+                owners: innateMap[sl] || [],
             });
         });
 
@@ -12561,13 +15954,15 @@
                         `;
                     }
                     const isExp = selSlug === pk.slug;
+                    const isStacked = Boolean(entry.stacked);
                     return `
-                        <div class="exp-f76-card is-cmd ${isExp ? "is-expanded" : ""} ${pk.isAltCrossover ? "is-alt" : ""} ${vis.isV2 ? "is-v2" : ""}" data-camp-select-perk="${esc(pk.slug)}">
+                        <div class="exp-f76-card is-cmd ${isExp ? "is-expanded" : ""} ${isStacked ? "is-stacked" : ""} ${pk.isAltCrossover ? "is-alt" : ""} ${vis.isV2 ? "is-v2" : ""}" data-camp-select-perk="${esc(pk.slug)}" ${isStacked ? `data-perk-stacked="1"` : ""}>
                             <button type="button" class="exp-f76-zoom-btn" data-perk-zoom="${esc(pk.slug)}" title="🔍 Chi tiết HD (${esc(vis.name)})" aria-label="Xem HD ${esc(vis.name)}">i</button>
                             <div class="exp-f76-card-top">
                                 <span class="exp-f76-badge-cmd">★ CHỈ HUY</span>
                                 <span class="exp-f76-stars">${stars}</span>
                             </div>
+                            ${isStacked ? `<span class="exp-f76-badge-stack" title="Trùng nội tại đội (${esc((entry.owners || []).join(", "))}): tự động +1 Rank hiệu lực (tối đa Rank 3)">★ CỘNG DỒN</span>` : ""}
                             <div class="exp-f76-card-body">
                                 <img class="vg-perk-ico exp-f76-perk-ico" src="${esc(vis.icon)}" alt="${esc(vis.name)}" decoding="async">
                                 <div class="exp-f76-card-name">${esc(vis.name)}</div>
@@ -12584,7 +15979,7 @@
                 : `<div class="exp-f76-empty">Trống</div>`;
 
             return `
-                <div class="exp-f76-col ${tierCls}" data-f76-col="${k}">
+                <div class="exp-f76-col exp-camp-col ${tierCls}" data-f76-col="${k}">
                     <button type="button" class="exp-f76-col-head ${isSynOpen ? "is-tip-open" : ""}" data-camp-syn-col="${k}" title="${esc(sDef.name)} — [2]: ${esc(sDef.t2)} | [4]: ${esc(sDef.t4)}">
                         <div class="exp-f76-art-wrap">
                             <img class="exp-f76-sp-img" src="${esc(spImg)}" alt="${esc(full)}" decoding="async">
@@ -12604,9 +15999,68 @@
             `;
         }).join("");
 
-        // Nửa dưới — Tab 1: Kho Thẻ Dự Bị (perkStash) | Tab 2: Túi Đồ Dã Chiến (dùng trực tiếp ngoài trận)
+        // Nửa dưới — Tab 1: Kho Thẻ Dự Bị | Tab 2: Túi Đồ Dã Chiến | Tab 3: Cổ Vật (X/2)
         let bottomPanelHtml = "";
-        if (activeTab === "stash") {
+        if (activeTab === "relics") {
+            const relicCards = [];
+            for (let rIdx = 0; rIdx < maxRelicSlots; rIdx++) {
+                const rDef = equippedRelics[rIdx] || null;
+                if (!rDef) {
+                    relicCards.push(`
+                        <div class="exp-f76-relic-card is-empty">
+                            <span>◇ Khe Cổ Vật #${rIdx + 1} đang trống</span>
+                            <span style="font-size:10.5px;color:#64748b;">Thu thập từ Chốt Nghi Binh, Mục Tiêu Truy Nã, Ổ Truy Sát, Quest hoặc Trạm Giao Dịch</span>
+                        </div>
+                    `);
+                    continue;
+                }
+                let cdTxt = "";
+                if (rDef.id === "REL_ARCHIMEDES_II") {
+                    const cd = Number((activeRun.relicCooldowns && activeRun.relicCooldowns.archimedesSteps) || 0);
+                    cdTxt = cd > 0 ? `⏳ Hồi sau ${cd} chặng` : "✓ Sẵn sàng phóng tia";
+                } else if (rDef.id === "REL_LORENZO_CROWN") {
+                    const cd = Number((activeRun.relicCooldowns && activeRun.relicCooldowns.lorenzoTurns) || 0);
+                    cdTxt = cd > 0 ? `⏳ Hồi sau ${cd} lượt` : "✓ Sẵn sàng trong trận";
+                } else if (rDef.id === "REL_KREMVH_TOOTH") {
+                    cdTxt = activeRun.kremvhArmed ? "🔥 Đang bật lượt này" : "✓ Bật/tắt 1 lần/lượt";
+                }
+                const tololoRowHtml = rDef.id === "REL_TOLOLO_LOOP" ? `
+                    <div class="exp-relic-carry-row" id="expTololoCarryRow">
+                        <span class="exp-relic-carry-lbl">Chủ lực:</span>
+                        ${(activeRun.party || []).slice(0, 4).map((u, uIdx) => {
+                            if (!u) return "";
+                            const isCurCarry = getSafeTololoCarryIdx() === uIdx;
+                            return `<button type="button" class="exp-relic-carry-btn ${isCurCarry ? "active" : ""}" data-tololo-carry-slot="${uIdx}">#${uIdx + 1} ${esc(getUnitDisplayName(u))}</button>`;
+                        }).join("")}
+                    </div>
+                ` : "";
+                relicCards.push(`
+                    <div class="exp-f76-relic-card" data-camp-relic-id="${esc(rDef.id)}">
+                        <div class="exp-f76-relic-top">
+                            <div class="exp-f76-relic-ico"><img src="${esc(rDef.icon)}" alt="${esc(rDef.name)}" decoding="async"></div>
+                            <div class="exp-f76-relic-title-wrap">
+                                <div class="exp-f76-relic-slot-lbl">KHE #${rIdx + 1} · ${esc(rDef.groupLabel || "Cổ Vật")}</div>
+                                <div class="exp-f76-relic-name">${esc(rDef.name)}</div>
+                            </div>
+                        </div>
+                        <div class="exp-f76-relic-desc">${esc(rDef.desc)}</div>
+                        ${tololoRowHtml}
+                        <div class="exp-f76-relic-foot">
+                            <span class="exp-f76-relic-cd">${esc(cdTxt)}</span>
+                            <button type="button" class="exp-f76-act-btn is-salvage" data-camp-salvage-relic="${esc(rDef.id)}" ${inBattle ? "disabled" : ""} title="${inBattle ? "Chỉ rã ngoài trận" : "Rã lấy +60 Run Caps & +15 Tech Scrap"}">⚙️ Rã (+60 Caps)</button>
+                        </div>
+                    </div>
+                `);
+            }
+            if (maxRelicSlots < 3) {
+                relicCards.push(`
+                    <div class="exp-f76-relic-card is-locked" id="expCampRelicSlot3Locked">
+                        <span>🔒 Khe Cổ Vật #3 · Mở khóa khi tiến sâu vượt ngưỡng chiến dịch</span>
+                    </div>
+                `);
+            }
+            bottomPanelHtml = `<div class="exp-f76-relic-grid" id="expCampRelicsGrid">${relicCards.join("")}</div>`;
+        } else if (activeTab === "stash") {
             if (!stash.length) {
                 bottomPanelHtml = `
                     <div class="exp-f76-stash-empty" id="expCampStashEmpty">
@@ -12740,6 +16194,7 @@
                     <div class="exp-camp76-tabs" role="tablist">
                         <button type="button" class="exp-camp76-tab ${activeTab === "stash" ? "active" : ""}" id="expCampTabStash" data-camp-tab="stash" role="tab" aria-selected="${activeTab === "stash" ? "true" : "false"}">🃏 Kho Thẻ Dự Bị (${stash.length})</button>
                         <button type="button" class="exp-camp76-tab ${activeTab === "bag" ? "active" : ""}" id="expCampTabBag" data-camp-tab="bag" role="tab" aria-selected="${activeTab === "bag" ? "true" : "false"}">🎒 Túi Đồ Dã Chiến (${totalBagItems})</button>
+                        <button type="button" class="exp-camp76-tab ${activeTab === "relics" ? "active" : ""}" id="expCampTabRelics" data-camp-tab="relics" role="tab" aria-selected="${activeTab === "relics" ? "true" : "false"}">🔮 Cổ Vật (${equippedRelics.length}/${maxRelicSlots})</button>
                     </div>
                     <div class="exp-camp76-panel">
                         ${bottomPanelHtml}
@@ -12749,14 +16204,141 @@
         `;
     }
 
-    // --- STATE: EXTRACT (QUY ĐỔI 5 RUN CAPS = 1 TECH SCRAP × LÒ LỌC PHẾ LIỆU VÀO SAVE CODE ELMO1:...) ---
+    // --- STATE: DIRECTIVE (V6.2a: MÀN CHỌN CHỈ THỊ TÁC CHIẾN ĐẦU CHUYẾN) ---
+    function renderViewportDirectivePicker(vp) {
+        const ids = Array.isArray(activeRun.offeredDirectiveIds) ? activeRun.offeredDirectiveIds : [];
+        const cards = ids.map((id) => getDirectiveDef(id)).filter(Boolean);
+        const curNode = getNodeByOrder(activeRun.currentOrder || activeRun.startOrder || 1);
+        const startTxt = curNode ? `#${padOrder2(curNode.order)} ${curNode.name}` : "#01 Đồi Vault 111";
+
+        vp.innerHTML = `
+            <div class="exp-directive-screen" id="expDirectiveScreen">
+                <div class="exp-directive-head">
+                    <span class="exp-directive-kicker">PIP-BOY FIELD BRIEFING // ĐỔ BỘ ${esc(startTxt.toUpperCase())}</span>
+                    <h3 class="exp-directive-title">📡 BÁO CÁO TÌNH HÌNH COMMONWEALTH</h3>
+                    <div class="exp-directive-sub">Chọn 1 Chỉ Thị Tác Chiến để tăng đãi ngộ chuyến đi, hoặc xuất kích tiêu chuẩn.</div>
+                </div>
+
+                <div class="exp-directive-grid" id="expDirectiveGrid">
+                    ${cards.map((d) => `
+                        <button type="button" class="exp-directive-card ${d.hidden ? "is-hidden-sig" : ""}" data-pick-directive="${esc(d.id)}">
+                            <div class="exp-directive-card-top">
+                                <div class="exp-directive-ico-box">
+                                    <img src="${esc(d.icon)}" alt="${esc(d.name)}" decoding="async">
+                                </div>
+                                <div class="exp-directive-name">${esc(d.name)}</div>
+                            </div>
+                            <div class="exp-directive-rows">
+                                <div class="exp-directive-row is-cond">
+                                    <span class="exp-directive-row-lbl">⚠️ Điều kiện</span>
+                                    <span>${esc(d.condition)}</span>
+                                </div>
+                                <div class="exp-directive-row is-rew">
+                                    <span class="exp-directive-row-lbl">★ Đãi ngộ</span>
+                                    <span>${esc(d.reward)}</span>
+                                </div>
+                            </div>
+                            <div class="exp-directive-card-cta">▶ TIẾP NHẬN CHỈ THỊ</div>
+                        </button>
+                    `).join("")}
+                </div>
+
+                <div class="exp-directive-footer">
+                    <button type="button" class="exp-march-btn is-pip exp-directive-std-btn" id="expDirectiveStandardBtn" data-directive-standard="1">▶ Hành quân tiêu chuẩn (×1.0)</button>
+                    <button type="button" class="exp-mode-btn exp-directive-back-btn" id="expDirectiveBackLobbyBtn" data-directive-back-lobby="1">← Quay về đổi Đội / Perk</button>
+                </div>
+            </div>
+        `;
+    }
+
+    // --- STATE: RELIC_PICK (V6.2b: BỐC CỔ VẬT PHÚT 0 & GIỮA CHUYẾN · HỖ TRỢ THAY KHE / RÃ +60 CAPS +15 SCRAP) ---
+    function renderViewportRelicPicker(vp) {
+        const offer = activeRun.relicOffer || { isStart: true, sourceLabel: "KHO VẬT THỂ THU HỒI", choiceIds: [], returnScreen: "MAP", pendingPickId: "" };
+        const cards = (offer.choiceIds || []).map((id) => getRelicDef(id)).filter(Boolean);
+        const equipped = (activeRun.relics || []).map((id) => getRelicDef(id)).filter(Boolean);
+        const maxSlots = Math.max(2, Math.min(3, Number(activeRun.maxRelicSlots || 2)));
+        const isFull = equipped.length >= maxSlots;
+        const pendingDef = offer.pendingPickId ? getRelicDef(offer.pendingPickId) : null;
+        const titleTxt = offer.isStart
+            ? "📦 KHO VẬT THỂ THU HỒI — CHỌN 1 CỔ VẬT KHỞI ĐIỂM"
+            : `🔮 ${offer.sourceLabel || "PHÁT HIỆN CỔ VẬT HIẾM"} — CHỌN 1 TRONG ${cards.length} CỔ VẬT`;
+        const subTxt = isFull
+            ? `Đã đầy ${equipped.length}/${maxSlots} khe Cổ Vật — chọn 1 món để thay đè khe cũ hoặc rã lấy +${RELIC_SALVAGE_CAPS} Run Caps & +${RELIC_SALVAGE_SCRAP} Tech Scrap.`
+            : (offer.isStart
+                ? "Bốc ngay 1 Cổ Vật mang theo vào chuyến đi — các hiệu ứng tách biệt hoàn toàn với 97 Perk Vault Girl."
+                : "Chọn 1 Cổ Vật hiếm trang bị vào khe trống, hoặc rã thu hồi tài nguyên.");
+
+        const replacePanelHtml = (isFull && pendingDef) ? `
+            <div class="exp-relic-replace-panel" id="expRelicReplacePanel">
+                <div class="exp-relic-replace-title">🔄 Chọn khe cũ muốn thay bằng ${esc(pendingDef.name)}:</div>
+                <div class="exp-relic-replace-btns">
+                    ${equipped.map((oldDef, idx) => `
+                        <button type="button" class="exp-relic-replace-btn" data-relic-replace-slot="${idx}" data-relic-new-id="${esc(pendingDef.id)}">
+                            <img src="${esc(oldDef.icon)}" alt="${esc(oldDef.name)}" decoding="async">
+                            <span>Thay Khe #${idx + 1}: <strong>${esc(oldDef.name)}</strong></span>
+                        </button>
+                    `).join("")}
+                </div>
+            </div>
+        ` : "";
+
+        vp.innerHTML = `
+            <div class="exp-relic-picker-screen" id="expRelicPickerScreen">
+                <div class="exp-relic-head">
+                    <div class="exp-relic-kicker-row">
+                        <span class="exp-relic-kicker">${offer.isStart ? "BƯỚC 2 // TRANG BỊ KHỞI HÀNH" : "CHIẾN LỢI PHẨM ĐẤT HOANG // CỔ VẬT HIẾM"}</span>
+                        <span class="exp-relic-slot-pill ${isFull ? "is-full" : ""}" id="expRelicSlotPill">CỔ VẬT: ${equipped.length}/${maxSlots}</span>
+                    </div>
+                    <h3 class="exp-relic-title">${esc(titleTxt)}</h3>
+                    <div class="exp-relic-sub">${esc(subTxt)}</div>
+                </div>
+
+                ${replacePanelHtml}
+
+                <div class="exp-relic-grid ${cards.length <= 2 ? "cols-2" : ""}" id="expRelicGrid">
+                    ${cards.map((r) => {
+                        const isSel = Boolean(pendingDef && pendingDef.id === r.id);
+                        return `
+                            <button type="button" class="exp-relic-card ${isSel ? "is-selected" : ""}" data-pick-relic="${esc(r.id)}">
+                                <div class="exp-relic-card-top">
+                                    <div class="exp-relic-ico-frame">
+                                        <img src="${esc(r.icon)}" alt="${esc(r.name)}" decoding="async">
+                                    </div>
+                                    <div class="exp-relic-meta">
+                                        <span class="exp-relic-grp-tag">${esc(r.groupLabel || "Cổ Vật")}</span>
+                                        <div class="exp-relic-name">${esc(r.name)}</div>
+                                    </div>
+                                </div>
+                                <div class="exp-relic-desc">${esc(r.desc)}</div>
+                                <div class="exp-relic-card-cta">${isFull ? (isSel ? "✓ ĐÃ CHỌN — BẤM KHE CŨ Ở TRÊN" : "🔄 CHỌN ĐỂ THAY KHE CŨ") : "▶ TRANG BỊ CỔ VẬT"}</div>
+                            </button>
+                        `;
+                    }).join("")}
+                </div>
+
+                <div class="exp-relic-footer">
+                    ${offer.isStart
+                        ? `<button type="button" class="exp-mode-btn exp-relic-skip-btn" id="expRelicSkipBtn" data-relic-skip-start="1">▶ Bỏ qua (Vào thẳng Bản Đồ)</button>`
+                        : `<button type="button" class="exp-mode-btn exp-relic-salvage-btn" id="expRelicSalvageOfferBtn" data-relic-salvage-offer="1">⚙️ Rã lấy +${RELIC_SALVAGE_CAPS} Run Caps &amp; +${RELIC_SALVAGE_SCRAP} Tech Scrap</button>`}
+                </div>
+            </div>
+        `;
+    }
+
+    // --- STATE: EXTRACT (CÔNG THỨC SCRAP KHÓA CỨNG computeExtractScrap + ĐÃI NGỘ CHỈ THỊ & VƯỢT NGƯỠNG VÀO ELMO1:...) ---
     function renderViewportExtract(vp) {
         const clearedCnt = activeRun.clearedNonBaseOrderList.length;
-        const scrapYieldLv = getElmoUpgradeLv("scrap_yield");
-        const yieldMult = [1.0, 1.15, 1.30, 1.50][scrapYieldLv];
-        const capsToScrap = Math.floor(((activeRun.runCaps || 0) / 5) * yieldMult);
-        const estScrap = Math.round(clearedCnt * 12 * Math.max(1, activeRun.maxMult || 1)) + (activeRun.runTechScrap || 0) + capsToScrap;
-        const yieldNote = scrapYieldLv > 0 ? ` × ${yieldMult.toFixed(2)} Lò Lọc Lv.${scrapYieldLv}` : "";
+        const curOvTier = Math.max(0, Math.min(2, Number(activeRun.overstayTier || 0)));
+        const ovTierMult = getOverstayTierMult(curOvTier);
+        const rawCaps = Math.max(0, Math.round(activeRun.runCaps || 0));
+        const dModExt = getRunDirectiveMod(activeRun);
+        const capBonusPre = dModExt.extractCapsMult > 1 ? Math.round(rawCaps * (dModExt.extractCapsMult - 1)) : 0;
+        const effectiveCapsPre = rawCaps + capBonusPre;
+        const capsToScrap = Math.floor(effectiveCapsPre / 5);
+        const baseNodeScrap = getBaseNodeScrap(activeRun);
+        const flatBossBonus = Math.max(0, Math.floor(Number(activeRun.overstayBossFlatBonus || 0)));
+        const estScrap = computeExtractScrap(activeRun, curOvTier);
+        const dirExtPre = getDirectiveExtractSummary(activeRun, rawCaps, baseNodeScrap + capsToScrap);
         const aliveHackFlags = Object.entries(activeRun.hackedSalvageState || {}).filter(([, st]) => st === "alive").map(([fk]) => fk);
         const routeNames = activeRun.routeHistory.map((ord) => {
             const n = getNodeByOrder(ord);
@@ -12765,6 +16347,13 @@
 
         if (!activeRun.extractConfirmed) {
             const needMore = clearedCnt < 3;
+            const dirRowPreHtml = dirExtPre.active
+                ? `<div class="exp-ext-directive-row" id="expExtractDirectiveRow"><strong>+Đãi ngộ Chỉ Thị (${esc(dirExtPre.name)}):</strong> ${esc(dirExtPre.parts.length ? dirExtPre.parts.join(" · ") : "Đang áp dụng hiệu ứng Chỉ Thị thực địa.")}</div>`
+                : "";
+            const tierNotePre = curOvTier >= 1
+                ? ` · Hệ số ${curOvTier === 2 ? "☢️ Cực Hạn ×2.4" : "🔥 Vượt Ngưỡng ×1.7"}`
+                : "";
+            const flatNotePre = flatBossBonus > 0 ? ` + ${flatBossBonus} thưởng Trùm` : "";
             vp.innerHTML = `
                 <div class="exp-extract-screen">
                     <div class="exp-extract-card">
@@ -12772,17 +16361,20 @@
                         <h3 class="exp-action-title" style="text-align:left;">🚁 Xác Nhận Rút Quân Về Tàu MBV Elmo</h3>
                         <div class="exp-extract-stats">
                             <div class="exp-ext-stat"><div class="exp-ext-stat-lbl">Mốc đã quét</div><div class="exp-ext-stat-val">${clearedCnt}</div></div>
-                            <div class="exp-ext-stat"><div class="exp-ext-stat-lbl">Run Caps dư</div><div class="exp-ext-stat-val">🟡 ${activeRun.runCaps}</div></div>
+                            <div class="exp-ext-stat"><div class="exp-ext-stat-lbl">Run Caps dư</div><div class="exp-ext-stat-val">🟡 ${effectiveCapsPre}</div></div>
                             <div class="exp-ext-stat"><div class="exp-ext-stat-lbl">Quy đổi Tech Scrap</div><div class="exp-ext-stat-val">⚙️ +${estScrap}</div></div>
                         </div>
                         <div class="exp-ext-warn" style="border-color:#fbbf24;background:rgba(251,191,36,0.10);color:#fef3c7;">
-                            💰 Quy đổi tự động: <strong>${activeRun.runCaps} Run Caps ÷ 5${yieldNote} = +${capsToScrap} Tech Scrap</strong> (cộng thêm ${activeRun.runTechScrap || 0} phế liệu thu gom + thưởng quét mốc = <strong>+${estScrap} Tech Scrap</strong> lưu thẳng vào Save Code <code>ELMO1:...</code>).
+                            💰 Quy đổi tự động: <strong>(${baseNodeScrap} phế liệu mốc + ${effectiveCapsPre} Run Caps ÷ 5)${tierNotePre}${dModExt.scrapMult > 1 ? ` × ${dModExt.scrapMult} Chỉ Thị` : ""}${flatNotePre} = +${estScrap} ⚙️ Tech Scrap</strong> lưu thẳng vào Save Code <code>ELMO1:...</code>.
                         </div>
+                        ${dirRowPreHtml}
                         ${aliveHackFlags.length ? `<div class="exp-ext-warn" style="border-color:#38bdf8;background:rgba(56,189,248,0.12);color:#e0f2fe;">🤖 Robot Hack Nóng sống sót về tàu ➔ tự động mở khóa cờ phục chế: <strong>${esc(aliveHackFlags.map((fk) => LOGISTICS_FLAG_LABELS[fk] || fk).join(" · "))}</strong>!</div>` : ""}
-                        ${needMore ? `<div class="exp-ext-warn">⚠️ Đội hình mới quét <strong>${clearedCnt} / 3 mốc</strong> — chưa đủ tối thiểu 3 mốc để nhận <strong>Thưởng Chính Hằng Ngày</strong>. Bạn vẫn rút an toàn và giữ 100% Tech Scrap quy đổi!</div>` : `<div class="exp-ext-warn" style="border-color:#34d399;background:rgba(16,185,129,0.14);color:#d1fae5;">✓ Đủ điều kiện nhận Thưởng Chính Viễn Chinh theo hệ số Vành Đai <strong>×${Number(activeRun.maxMult).toFixed(1)}</strong>!</div>`}
+                        ${needMore ? `<div class="exp-ext-warn">⚠️ Đội hình mới quét <strong>${clearedCnt} / 3 mốc</strong> — chưa đủ tối thiểu 3 mốc để nhận <strong>Thưởng Chính Hằng Ngày</strong>. Bạn vẫn rút an toàn và giữ 100% Tech Scrap quy đổi!</div>` : `<div class="exp-ext-warn" style="border-color:#34d399;background:rgba(16,185,129,0.14);color:#d1fae5;">✓ Đủ điều kiện nhận Thưởng Chính Viễn Chinh theo hệ số Vành Đai <strong>×${Number(activeRun.maxMult).toFixed(1)}</strong>${curOvTier >= 1 ? ` · Hệ số Tầng <strong>×${ovTierMult.toFixed(1)}</strong>` : ""}!</div>`}
                         <div class="exp-ext-route"><strong>Lộ trình hành quân:</strong> ${esc(routeNames)}</div>
                         <div class="exp-action-btns exp-extract-3btns" style="justify-content:flex-end;">
-                            <button type="button" class="exp-mode-btn" id="expExtractResumeBtn" data-exp-resume-from-extract="1">↩ Tiếp tục hành quân</button>
+                            ${(dModExt.maxMovesLimit > 0 && activeRun.movesLeft !== null && activeRun.movesLeft <= 0)
+                                ? ""
+                                : `<button type="button" class="exp-mode-btn" id="expExtractResumeBtn" data-exp-resume-from-extract="1">↩ Tiếp tục hành quân</button>`}
                             <button type="button" class="exp-mode-btn is-pause-lobby" id="expPauseToLobbyBtn" data-exp-pause-lobby="1">⏸ Tạm ẩn về Sảnh (Giữ chuyến)</button>
                             <button type="button" class="exp-march-btn" id="expConfirmExtractBtn" data-exp-confirm-extract="1">🚁 Chốt chuyến &amp; Rút về Elmo</button>
                         </div>
@@ -12793,23 +16385,41 @@
         }
 
         const res = activeRun.extractResult || {};
+        const lbBonusTxt = res.rewards && res.rewards.lunchboxes ? ` · +${res.rewards.lunchboxes} Vault-Tec Lunchbox` : "";
         const rwText = res.claimedDaily
-            ? `+${res.rewards.pieces} Mảnh Tái Cấu Trúc · +${res.rewards.dummyCores} Dummy Core · +${res.rewards.prodRes} Tài nguyên Xưởng · +${res.techScrapGain} Tech Scrap${res.rewards.standardTickets ? ` · +${res.rewards.standardTickets} Vé Thường` : ""}`
+            ? `+${res.rewards.pieces} Mảnh Tái Cấu Trúc · +${res.rewards.dummyCores} Dummy Core · +${res.rewards.prodRes} Tài nguyên Xưởng · +${res.techScrapGain} Tech Scrap${res.rewards.standardTickets ? ` · +${res.rewards.standardTickets} Vé Thường` : ""}${lbBonusTxt}`
             : (clearedCnt >= 3
-                ? `Hết 3/3 lượt thưởng ngày hôm nay — Đã lưu tiến độ chinh phục bản đồ & quy đổi +${res.techScrapGain || 0} Tech Scrap.`
-                : `Rút quân an toàn (< 3 mốc) — Không tiêu hao lượt thưởng ngày, đã quy đổi +${res.techScrapGain || 0} Tech Scrap vào Save Code ELMO1:.`);
+                ? `Hết 3/3 lượt thưởng ngày hôm nay — Đã lưu tiến độ chinh phục bản đồ & quy đổi +${res.techScrapGain || 0} Tech Scrap${lbBonusTxt}.`
+                : `Rút quân an toàn (< 3 mốc) — Không tiêu hao lượt thưởng ngày, đã quy đổi +${res.techScrapGain || 0} Tech Scrap${lbBonusTxt} vào Save Code ELMO1:.`);
+
+        const dirDoneParts = [];
+        if (res.directiveCapBonus > 0) dirDoneParts.push(`+${res.directiveCapBonus} Run Caps`);
+        if (res.directiveScrapBonus > 0) dirDoneParts.push(`+${res.directiveScrapBonus} Tech Scrap`);
+        if (res.directiveLunchboxBonus > 0) dirDoneParts.push(`+${res.directiveLunchboxBonus} Vault-Tec Lunchbox (1 lần/ngày)`);
+        if (activeRun.bountyDefeated) dirDoneParts.push("Đã hạ Mục Tiêu Truy Nã");
+        if (activeRun.sierraGoldAwarded) dirDoneParts.push("Thưởng ẩn kho niêm phong (+180 Caps)");
+        const dirRowDoneHtml = res.directiveName
+            ? `<div class="exp-ext-directive-row" id="expExtractDirectiveRow"><strong>+Đãi ngộ Chỉ Thị (${esc(res.directiveName)}):</strong> ${esc(dirDoneParts.length ? dirDoneParts.join(" · ") : "Hoàn tất dưới Chỉ Thị thực địa.")}</div>`
+            : "";
+        const ovTierDone = Math.max(0, Math.min(2, Number(res.overstayTier || curOvTier || 0)));
+        const ovRowDoneHtml = ovTierDone >= 1
+            ? `<div class="exp-ext-directive-row ${ovTierDone === 2 ? "is-ov-t2" : "is-ov-t1"}" id="expExtractOverstayRow"><strong>${ovTierDone === 2 ? "☢️ Đột Kích Cực Hạn (×2.4):" : "🔥 Vượt Ngưỡng (×1.7):"}</strong> Tổng thu <strong>+${res.techScrapGain || 0} ⚙️ Tech Scrap</strong>${res.overstayBossFlatBonus > 0 ? ` (gồm +${res.overstayBossFlatBonus} thưởng Trùm)` : ""}${res.overstayLunchboxBonus > 0 ? " · 🎁 +1 Vault-Tec Lunchbox (1 lần/ngày)" : ""}</div>`
+            : "";
 
         const isCampWin = Boolean(res.campaignVictory);
+        const isFinalOvWin = Boolean(res.overstayFinalVictory);
         vp.innerHTML = `
             <div class="exp-extract-screen">
                 <div class="exp-extract-card ${isCampWin ? "is-campaign-victory" : ""}">
-                    <span class="exp-action-kicker" style="color:${isCampWin ? "#fbbf24" : "#6ee7b7"};">${isCampWin ? "🏆 CAMPAIGN VICTORY // HOÀN THÀNH CHIẾN DỊCH" : "EXTRACTION COMPLETE // ĐÃ VỀ TÀU MBV ELMO"}</span>
-                    <h3 class="exp-action-title" style="text-align:left;">${isCampWin ? `🏆 Thắng Lợi Chiến Dịch: ${esc((activeRun.campaign && activeRun.campaign.name) || "Bắc Commonwealth")}` : "🏁 Tổng Kết Chuyến Viễn Chinh Bắc Commonwealth"}</h3>
+                    <span class="exp-action-kicker" style="color:${isFinalOvWin ? "#d8b4fe" : (isCampWin ? "#fbbf24" : "#6ee7b7")};">${isFinalOvWin ? "☢️ VINH QUANG CỰC HẠN // HOÀN TẤT ĐỘT KÍCH ×2.4" : (isCampWin ? "🏆 HOÀN THÀNH CHIẾN DỊCH // MBV ELMO" : "RÚT QUÂN THÀNH CÔNG // ĐÃ VỀ TÀU MBV ELMO")}</span>
+                    <h3 class="exp-action-title" style="text-align:left;">${isFinalOvWin ? "🏆 Rút Quân Vinh Quang — Chinh Phục Cực Hạn Bắc Commonwealth" : (isCampWin ? `🏆 Thắng Lợi Chiến Dịch: ${esc((activeRun.campaign && activeRun.campaign.name) || "Bắc Commonwealth")}` : "🏁 Tổng Kết Chuyến Viễn Chinh Bắc Commonwealth")}</h3>
                     <div class="exp-extract-stats">
                         <div class="exp-ext-stat"><div class="exp-ext-stat-lbl">Mốc đã quét</div><div class="exp-ext-stat-val">${clearedCnt}</div></div>
                         <div class="exp-ext-stat"><div class="exp-ext-stat-lbl">Run Caps quy đổi</div><div class="exp-ext-stat-val">🟡 ${res.capsConverted || 0}</div></div>
                         <div class="exp-ext-stat"><div class="exp-ext-stat-lbl">Tổng Tech Scrap</div><div class="exp-ext-stat-val">⚙️ +${res.techScrapGain || 0}</div></div>
                     </div>
+                    ${ovRowDoneHtml}
+                    ${dirRowDoneHtml}
                     <div class="exp-ext-warn" style="border-color:#34d399;background:rgba(16,185,129,0.14);color:#ecfdf5;"><strong>Kết quả thu hồi:</strong> ${esc(rwText)}</div>
                     <div class="exp-ext-route"><strong>Lộ trình:</strong> ${esc(routeNames)}</div>
                     <div class="exp-action-btns" style="justify-content:flex-end;">
@@ -12823,7 +16433,10 @@
     function renderViewport() {
         const vp = document.getElementById("expViewport");
         if (!vp || !activeRun) return;
-        if (activeRun.screen === "MAP") renderViewportMap(vp);
+        if (activeRun.screen === "DIRECTIVE") renderViewportDirectivePicker(vp);
+        else if (activeRun.screen === "RELIC_PICK") renderViewportRelicPicker(vp);
+        else if (activeRun.screen === "OVERSTAY_DECIDE") renderViewportOverstayDecide(vp);
+        else if (activeRun.screen === "MAP") renderViewportMap(vp);
         else if (activeRun.screen === "EXPLORE") renderViewportExplore(vp);
         else if (activeRun.screen === "ENCOUNTER") renderViewportEncounter(vp);
         else if (activeRun.screen === "SHOP") renderViewportShop(vp);
@@ -12854,6 +16467,7 @@
     // =========================================================================
     function calcRoadDodgeMeta() {
         if (!activeRun) return { rate: 55, bonusPerkLabel: "" };
+        const dModDodge = getRunDirectiveMod(activeRun);
         const sp = computeSquadSpecialMax(activeRun.party || []);
         const per = Number((sp.P && sp.P.val) || 6);
         const agi = Number((sp.A && sp.A.val) || 6);
@@ -12864,8 +16478,11 @@
         else if (hasRunPerk("ninja")) { rate += 16; bonusPerkLabel = "Ninja"; }
         else if (hasRunPerk("mister_sandman")) { rate += 14; bonusPerkLabel = "Mister Sandman"; }
         else if (hasRunPerk("night_person")) { rate += 12; bonusPerkLabel = "Night Person"; }
+        if (dModDodge.roadDodgePenalty > 0) {
+            rate -= dModDodge.roadDodgePenalty;
+        }
         return {
-            rate: Math.max(30, Math.min(95, Math.round(rate))),
+            rate: Math.max(15, Math.min(95, Math.round(rate))),
             bonusPerkLabel,
         };
     }
@@ -13036,13 +16653,20 @@
         if (isFinalHop) activeRun.selectedOrder = target.order;
         activeRun.routeHistory.push(target.order);
         activeRun.stepsTaken = Number(activeRun.stepsTaken || 0) + 1;
+        if (activeRun.relicCooldowns && Number(activeRun.relicCooldowns.archimedesSteps || 0) > 0) {
+            activeRun.relicCooldowns.archimedesSteps = Math.max(0, Number(activeRun.relicCooldowns.archimedesSteps) - 1);
+            if (activeRun.relicCooldowns.archimedesSteps === 0 && hasRelic("REL_ARCHIMEDES_II")) {
+                addRelicLog("📡 C-Finder Archimedes II đã nạp đầy năng lượng — sẵn sàng phóng tia vệ tinh!");
+            }
+        }
         if (Number(activeRun.xcellStepsLeft || 0) > 0) {
             activeRun.xcellStepsLeft = Math.max(0, Number(activeRun.xcellStepsLeft) - 1);
         }
         activeRun.cameraPose = "";
         activeRun.encounter = null;
 
-        // Trừ Pin theo đúng luật Safe Route (-50% Pin, tối thiểu 4%) / chặng thường / Radstorm
+        // Trừ Pin theo đúng luật Safe Route (-50% Pin, tối thiểu 4%) / chặng thường / Radstorm / Chỉ Thị
+        const dModArr = getRunDirectiveMod(activeRun);
         const segPin = calcSegmentPinCost(uOrder, vOrder);
         if (activeRun.radstorm) {
             if (!isSafe && !target.isShop) {
@@ -13062,8 +16686,58 @@
             adjustFusionCore(-segPin);
         }
 
+        // V6.2a: Màn Sương Đỏ — độc khí bào -5% HP đội mỗi chặng di chuyển
+        if (dModArr.stepHpDrainPct > 0) {
+            activeRun.party.forEach((u) => {
+                if (u && !u.offline && u.hp > 0) {
+                    u.hp = Math.max(1, u.hp - Math.round(u.maxHp * (dModArr.stepHpDrainPct / 100)));
+                }
+            });
+            addRunLog(`☣️ Độc khí Màn Sương Đỏ bào -${dModArr.stepHpDrainPct}% HP toàn đội.`);
+        }
+
+        // V6.2a: Hạn Định Water Chip — đếm lùi tối đa 10 chặng di chuyển
+        let waterChipExpired = false;
+        if (dModArr.maxMovesLimit > 0 && activeRun.movesLeft !== null) {
+            activeRun.movesLeft = Math.max(0, Number(activeRun.movesLeft) - 1);
+            if (activeRun.movesLeft <= 0) {
+                waterChipExpired = true;
+            } else if (activeRun.movesLeft <= 3) {
+                addRunLog(`⏳ Hạn Định Water Chip: còn ${activeRun.movesLeft}/${dModArr.maxMovesLimit} chặng trước khi tàu Elmo buộc thu quân!`);
+            }
+        }
+
         // Tự động mở Sương Mù Radar cho mốc vừa tới & toàn bộ mốc kề
         discoverNodeAndNeighbors(target.order, { silent: false });
+
+        if (waterChipExpired) {
+            clearTravelTimers({ resetState: true });
+            activeRun.pendingTravel = null;
+            activeRun.pendingTravelResume = null;
+            activeRun.prevScreen = "MAP";
+            activeRun.screen = "EXTRACT";
+            setExpeditionBgm("victory");
+            playUi("alert");
+            addRunLog("⏳ Đã chạm hạn 10/10 chặng — tàu MBV Elmo kích hoạt lệnh thu quân an toàn!");
+            notify("⏳ Hết 10 chặng — Mở lệnh thu quân an toàn về tàu MBV Elmo!");
+            renderOverlayAll();
+            return { stopped: true };
+        }
+
+        // V6.2a: Mục Tiêu Truy Nã di động — truy chặn ngay khi chạm tọa độ hoặc di chuyển 1 bước BFS mỗi chặng
+        if (dModArr.hasBounty && activeRun.bountyNodeId && !activeRun.bountyDefeated) {
+            if (Number(activeRun.bountyNodeId) === Number(target.order)) {
+                triggerBountyIntercept(target);
+                return { stopped: true };
+            }
+            if (!target.isBase) {
+                const nextBountyOrd = moveBountyTargetOneStep(target.order);
+                if (Number(nextBountyOrd) === Number(target.order)) {
+                    triggerBountyIntercept(target);
+                    return { stopped: true };
+                }
+            }
+        }
 
         // Concord mở khóa Trashcan Carla
         if ((target.isConcord || /concord/i.test(target.name || "")) && !(activeRun.flags && activeRun.flags.carla_unlocked)) {
@@ -13077,6 +16751,21 @@
             clearTravelTimers({ resetState: true });
             activeRun.pendingTravelResume = null;
             openEncounterById("E_OUTPOST_ASSAULT", "center");
+            return { stopped: true };
+        }
+
+        // V6.2c: Bước vào mốc Chốt Chặn tạm thời -> dừng hành quân đánh 1 trận Tiền Đồn ngắn (thắng +25% Pin & +80 Caps, trả nguyên trạng mốc cũ!)
+        if (activeRun.chokeNodeId && Number(activeRun.chokeNodeId) === Number(target.order)) {
+            clearTravelTimers({ resetState: true });
+            activeRun.pendingTravel = null;
+            activeRun.pendingTravelResume = null;
+            addRunLog(`⚔️ Chạm Chốt Chặn tạm thời tại #${padOrder2(target.order)} ${target.shortName} — chuẩn bị đột phá!`);
+            startBattleForNode(target, {
+                isChokePointBattle: true,
+                enemyCountCap: 2,
+                capsMult: 1.3,
+                label: `⚔️ Chốt Chặn · ${target.shortName}`,
+            });
             return { stopped: true };
         }
 
@@ -13104,12 +16793,14 @@
                 addRunLog(`⚠️ ${curPursuer.name} áp sát tới #${padOrder2(curPursuer.nodeId)} — cách ${remainSteps} bước.`);
             }
         } else if (!target.isBase) {
-            if (!activeRun.pursuerOutpost && ((activeRun.stepsTaken || 0) >= 4 || activeRun.clearedNonBaseOrderList.length >= 4)) {
+            const dispatchInterval = Math.max(1, Number(dModArr.pursuerOutpostInterval || 3));
+            const spawnThreshold = dispatchInterval <= 2 ? 3 : 4;
+            if (!activeRun.pursuerOutpost && ((activeRun.stepsTaken || 0) >= spawnThreshold || activeRun.clearedNonBaseOrderList.length >= spawnThreshold)) {
                 spawnPursuerOutpost({ reason: "patrol_depth" });
             }
             if (activeRun.pursuerOutpost && activeRun.pursuerOutpost.active && !activeRun.pursuerOutpost.destroyed) {
                 activeRun.outpostStepsSinceSpawn = Number(activeRun.outpostStepsSinceSpawn || 0) + 1;
-                if (activeRun.outpostStepsSinceSpawn >= 3 && !(activeRun.pursuer && activeRun.pursuer.active)) {
+                if (activeRun.outpostStepsSinceSpawn >= dispatchInterval && !(activeRun.pursuer && activeRun.pursuer.active)) {
                     activeRun.outpostStepsSinceSpawn = 0;
                     spawnPursuerSquad({
                         reason: "outpost_dispatch",
@@ -13130,8 +16821,8 @@
         activeRun.pendingTravelResume = null;
         rollCaravanPresenceForNode(target.order);
 
-        // Đường Liều / Speedrun: chạm thẳng Boss thật -> bật Hồng Tâm Đỏ ngay lập tức!
-        if (Number(target.order) === Number(activeRun.bossNodeId || 0) && activeRun.campaign && !activeRun.campaign.completed) {
+        // Đường Liều / Speedrun & Mục tiêu Vượt Ngưỡng: chạm thẳng Boss thật -> bật Hồng Tâm Đỏ ngay lập tức!
+        if (isActiveOverstayBossNode(target, activeRun) || (Number(target.order) === Number(activeRun.bossNodeId || 0) && activeRun.campaign && !activeRun.campaign.completed)) {
             if (!activeRun.bossConfirmed) {
                 activeRun.bossConfirmed = true;
                 activeRun.bossSuspects = [Number(target.order)];
@@ -13213,8 +16904,9 @@
                 tr.encCheckedInSeg = true;
                 const isJustResolvedSeg = Boolean(tr.skipRoadEncSegKey && tr.skipRoadEncSegKey === curSegKey);
                 if (!tr.isSafeSeg && !isJustResolvedSeg) {
+                    const dModTick = getRunDirectiveMod(activeRun);
                     const tierMax = Math.max(Number(nu.tier || 1), Number(nv.tier || 1));
-                    const chance = tierMax >= 3 ? 0.42 : 0.32;
+                    const chance = Math.min(0.85, (tierMax >= 3 ? 0.42 : 0.32) + Number(dModTick.roadSignalChanceAdd || 0));
                     if (forceRoadEncounterNext || Math.random() < chance) {
                         forceRoadEncounterNext = false;
                         if (triggerRoadSignalPopup(uOrder, vOrder, pt.x, pt.y)) {
@@ -13365,7 +17057,17 @@
         const cur = getNodeByOrder(activeRun.currentOrder);
         if (!target || !cur) return;
 
+        const dModMarch = getRunDirectiveMod(activeRun);
+        if (target.order !== cur.order && dModMarch.maxMovesLimit > 0 && activeRun.movesLeft !== null && activeRun.movesLeft <= 0) {
+            openExtractScreen();
+            return;
+        }
+
         if (target.order === cur.order) {
+            if (dModMarch.hasBounty && activeRun.bountyNodeId && !activeRun.bountyDefeated && Number(activeRun.bountyNodeId) === Number(target.order)) {
+                triggerBountyIntercept(target);
+                return;
+            }
             if (activeRun.pursuerOutpost && activeRun.pursuerOutpost.active && !activeRun.pursuerOutpost.destroyed
                 && Number(activeRun.pursuerOutpost.nodeId) === Number(target.order)) {
                 openEncounterById("E_OUTPOST_ASSAULT", "center");
@@ -13392,6 +17094,27 @@
         marchAlongPath(path, opts);
     }
 
+    function launchBossBattleAtNode(node) {
+        if (!activeRun || !node) return false;
+        const isOv = isActiveOverstayBossNode(node, activeRun);
+        const ovTier = Math.max(0, Math.min(2, Number(activeRun.overstayTier || 0)));
+        const ovMeta = isOv ? activeRun.overstayBossMeta : null;
+        const usePrep = Boolean(!isOv && activeRun.bossPrepApplied && Number(node.order) === 18);
+        activeRun.bossPrepApplied = false;
+        startBattleForNode(node, {
+            isCampaignBossDuel: true,
+            isOverstayBossDuel: isOv,
+            isOverstayTier2Boss: Boolean(isOv && ovTier === 2),
+            overstayBossMeta: ovMeta,
+            enemyPool: (ovMeta && Array.isArray(ovMeta.enemyPool) && ovMeta.enemyPool.length) ? ovMeta.enemyPool.slice() : undefined,
+            enemyHpMult: usePrep ? 0.80 : undefined,
+            enemyArmorMult: usePrep ? 0.0 : undefined,
+            capsMult: (isOv && ovTier === 2) ? 2.4 : 2.0,
+            label: (ovMeta && ovMeta.name) || node.bossName || `Quyết Đấu Trùm ${node.shortName}`,
+        });
+        return true;
+    }
+
     function chooseExploreDirection(dir) {
         if (!activeRun || activeRun.screen !== "EXPLORE" || activeRun.isResolvingAction) return;
         const node = getNodeByOrder(activeRun.currentOrder);
@@ -13412,14 +17135,8 @@
             openRestCampScreen();
             return;
         }
-        if (!activeRun.clearedInRun[node.order] && isCampaignBossTargetNode(node)) {
-            startBattleForNode(node, {
-                isCampaignBossDuel: true,
-                enemyHpMult: activeRun.bossPrepApplied ? 0.80 : undefined,
-                enemyArmorMult: activeRun.bossPrepApplied ? 0.0 : undefined,
-                capsMult: 2.0,
-                label: node.bossName || `Quyết Đấu Trùm ${node.shortName}`,
-            });
+        if (isActiveOverstayBossNode(node, activeRun) || (!activeRun.clearedInRun[node.order] && isCampaignBossTargetNode(node))) {
+            launchBossBattleAtNode(node);
             return;
         }
         const locDef = getLocationDef(node.order);
@@ -13493,13 +17210,21 @@
         const br = getBridge();
         const clearedCnt = activeRun.clearedNonBaseOrderList.length;
         const mult = Math.max(1.0, Number(activeRun.maxMult || 1.0));
-        const meta = br && typeof br.getExpMeta === "function" ? br.getExpMeta() : { dailyRunsUsed: 0, dailyMax: 3 };
+        const meta = br && typeof br.getExpMeta === "function"
+            ? br.getExpMeta()
+            : { dailyRunsUsed: 0, dailyMax: 3, hardcoreLunchboxDate: "", overstayLunchboxDate: "" };
         const isCampWin = Boolean(opts && opts.campaignVictory);
+        const isOverstayFinalWin = Boolean(opts && opts.overstayFinalVictory);
+        const curOvTier = Math.max(0, Math.min(2, Number(activeRun.overstayTier || 0)));
+        const dModExt = getRunDirectiveMod(activeRun);
         const canClaimDaily = (clearedCnt >= 3 || isCampWin) && meta.dailyRunsUsed < meta.dailyMax;
-        const capsConverted = Math.max(0, Math.round(activeRun.runCaps || 0));
-        const scrapYieldMult = [1.0, 1.15, 1.30, 1.50][getElmoUpgradeLv("scrap_yield")];
-        const scrapFromCaps = Math.floor((capsConverted / 5) * scrapYieldMult);
-        const techScrapGain = Math.round(clearedCnt * 12 * mult) + (activeRun.runTechScrap || 0) + scrapFromCaps;
+        const rawCapsConverted = Math.max(0, Math.round(activeRun.runCaps || 0));
+        const directiveCapBonus = dModExt.extractCapsMult > 1 ? Math.round(rawCapsConverted * (dModExt.extractCapsMult - 1)) : 0;
+        const capsConverted = rawCapsConverted + directiveCapBonus;
+        const baseWithoutDirective = Math.round((getBaseNodeScrap(activeRun) + Math.floor(capsConverted / 5)) * getOverstayTierMult(curOvTier));
+        const techScrapGain = computeExtractScrap(activeRun, curOvTier);
+        const flatBossBonus = Math.max(0, Math.floor(Number(activeRun.overstayBossFlatBonus || 0)));
+        const directiveScrapBonus = Math.max(0, (techScrapGain - flatBossBonus) - baseWithoutDirective);
         const aliveHackFlags = Object.entries(activeRun.hackedSalvageState || {}).filter(([, st]) => st === "alive").map(([fk]) => fk);
         const finalSalvageFlags = Array.from(new Set([...(activeRun.earnedSalvageFlags || []), ...aliveHackFlags]));
         const finalSeenAlts = Array.from(new Set(activeRun.seenAltPerksInRun || []));
@@ -13512,6 +17237,27 @@
             }
             : {};
 
+        const todayKey = getTodayKeyStr();
+        // V6.2a: Hành Quân Khắc Nghiệt — +1 Lunchbox khi hoàn tất chiến dịch (1 lần/ngày, lưu vào expMeta / ELMO1:...)
+        let directiveLunchboxBonus = 0;
+        let hardcoreLunchboxClaimed = false;
+        if (isCampWin && dModExt.campaignWinDailyLunchbox) {
+            if (String(meta.hardcoreLunchboxDate || "") !== todayKey) {
+                directiveLunchboxBonus = 1;
+                hardcoreLunchboxClaimed = true;
+                rewards.lunchboxes = Number(rewards.lunchboxes || 0) + 1;
+            }
+        }
+
+        // V6.2c: Đột Kích Cực Hạn Tầng +2 — +1 Vault-Tec Lunchbox khi hạ Trùm Cuối (giới hạn 1 lần/ngày trong expMeta / ELMO1:...)
+        let overstayLunchboxBonus = 0;
+        let overstayLunchboxClaimed = false;
+        if ((isOverstayFinalWin || (isCampWin && curOvTier === 2)) && String(meta.overstayLunchboxDate || "") !== todayKey) {
+            overstayLunchboxBonus = 1;
+            overstayLunchboxClaimed = true;
+            rewards.lunchboxes = Number(rewards.lunchboxes || 0) + 1;
+        }
+
         if (br && typeof br.recordExpeditionExtract === "function") {
             br.recordExpeditionExtract({
                 clearedOrders: activeRun.clearedNonBaseOrderList.slice(),
@@ -13521,8 +17267,27 @@
                 salvagedFlags: finalSalvageFlags,
                 seenAltPerks: finalSeenAlts,
                 consumeDaily: canClaimDaily,
+                hardcoreLunchboxClaimed,
+                overstayLunchboxClaimed,
                 rewards,
             });
+        }
+        // Ghi nhận Thành Tựu hoàn tất chuyến (#256, #258, #263, #267)
+        if (window.__elmoAch && typeof window.__elmoAch.record === "function") {
+            const hasDir = Boolean(activeRun.directiveId);
+            const runFinishedOk = Boolean(isCampWin || isOverstayFinalWin || clearedCnt >= 3);
+            if (hasDir && runFinishedOk) {
+                window.__elmoAch.record("exp_v62_directive_clear", 1);
+            }
+            if ((isCampWin || isOverstayFinalWin) && (activeRun.directiveId === "DIR_FO1_WATERCHIP" || activeRun.directiveId === "DIR_FNV_HARDCORE")) {
+                window.__elmoAch.record("exp_v62_race_time", 1);
+            }
+            if (isOverstayFinalWin) {
+                window.__elmoAch.record("exp_v62_overstay_t2", 1);
+            }
+            if ((isCampWin || isOverstayFinalWin) && hasDir && Array.isArray(activeRun.relics) && activeRun.relics.length >= 3 && curOvTier >= 1) {
+                window.__elmoAch.record("exp_v62_legend", 1);
+            }
         }
         // V6.0b: Khóa Bảo Trì 2h đội vừa xuất kích (nếu thắng Chiến Dịch hoặc rút quân >= 3 mốc) & tự động mở khóa ngay mọi đội hình khác!
         if ((isCampWin || clearedCnt >= 3) && br && typeof br.setSquadMaintenanceAfterRun === "function") {
@@ -13542,13 +17307,29 @@
         }
         activeRun.runCaps = 0;
         activeRun.extractConfirmed = true;
-        activeRun.extractResult = { claimedDaily: canClaimDaily, rewards, techScrapGain, capsConverted, campaignVictory: isCampWin };
+        activeRun.extractResult = {
+            claimedDaily: canClaimDaily,
+            rewards,
+            techScrapGain,
+            capsConverted,
+            campaignVictory: isCampWin,
+            overstayFinalVictory: isOverstayFinalWin,
+            overstayTier: curOvTier,
+            overstayBossFlatBonus: flatBossBonus,
+            overstayLunchboxBonus,
+            directiveName: dModExt.def ? dModExt.def.name : "",
+            directiveCapBonus,
+            directiveScrapBonus,
+            directiveLunchboxBonus,
+        };
         activeRun.screen = "EXTRACT";
         setExpeditionBgm("victory");
         playUi("grid_optimal");
-        addRunLog(isCampWin
-            ? `🏆 CHIẾN THẮNG CHIẾN DỊCH! Quy đổi ${capsConverted} Run Caps ➔ Tổng +${techScrapGain} Tech Scrap lưu vào Save Code!`
-            : `🚁 Rút quân an toàn về MBV Elmo! Quy đổi ${capsConverted} Run Caps ➔ +${techScrapGain} Tech Scrap lưu vào Save Code!`);
+        addRunLog(isOverstayFinalWin
+            ? `🏆 VINH QUANG CỰC HẠN (×2.4)! Quy đổi ${capsConverted} Run Caps ➔ Tổng +${techScrapGain} Tech Scrap${overstayLunchboxBonus ? " & +1 Vault-Tec Lunchbox" : ""} lưu vào Save Code!`
+            : (isCampWin
+                ? `🏆 CHIẾN THẮNG CHIẾN DỊCH! Quy đổi ${capsConverted} Run Caps ➔ Tổng +${techScrapGain} Tech Scrap lưu vào Save Code!`
+                : `🚁 Rút quân an toàn về MBV Elmo! Quy đổi ${capsConverted} Run Caps ➔ +${techScrapGain} Tech Scrap lưu vào Save Code!`));
         renderOverlayAll();
     }
 
@@ -13903,6 +17684,14 @@
                 executeCombatTurn();
                 return;
             }
+            const relicBatBtn = e.target.closest("[data-relic-battle-act]");
+            if (relicBatBtn && !relicBatBtn.disabled && activeRun.screen === "BATTLE") {
+                const act = relicBatBtn.dataset.relicBattleAct;
+                if (act === "archimedes") fireArchimedesInBattle();
+                else if (act === "lorenzo") castLorenzoCrownInBattle();
+                else if (act === "kremvh") toggleKremvhToothInBattle();
+                return;
+            }
             if (e.target.closest("#expAutoBtn") && activeRun.battle) {
                 activeRun.battle.autoMode = !activeRun.battle.autoMode;
                 playUi("click");
@@ -14004,12 +17793,13 @@
 
             if (e.target.closest("#expRewardRerollBtn") && activeRun.screen === "REWARD") {
                 const cost = getRewardRerollCost();
-                if ((activeRun.runCaps || 0) < cost) { notify(`Cần ${cost} Run Caps để đổi 3 Perk!`); return; }
+                const cntChoice = Number(activeRun.rewardChoiceCount || 3);
+                if ((activeRun.runCaps || 0) < cost) { notify(`Cần ${cost} Run Caps để đổi ${cntChoice} Perk!`); return; }
                 adjustRunCaps(-cost);
                 activeRun.rewardRerollCount = (activeRun.rewardRerollCount || 0) + 1;
-                activeRun.rewardChoices = drawThreeRewardPerks(activeRun.rewardForcedMinRank || 1);
+                activeRun.rewardChoices = drawThreeRewardPerks(activeRun.rewardForcedMinRank || 1, cntChoice);
                 playUi("filter");
-                addRunLog(`🎲 Đổi 3 lá Perk Vault Girl mới (-${cost} Caps).`);
+                addRunLog(`🎲 Đổi ${cntChoice} lá Perk Vault Girl mới (-${cost} Caps).`);
                 renderOverlayAll();
                 return;
             }
@@ -14018,14 +17808,11 @@
                 clearBattleAnimTimers({ resetDom: false });
                 adjustRunCaps(35);
                 activeRun.party.forEach((u) => {
-                    if (u && !u.offline && u.hp > 0) u.hp = Math.min(u.maxHp, u.hp + Math.round(u.maxHp * 0.10));
+                    if (u && !u.offline && u.hp > 0) healUnitWithDirective(u, Math.round(u.maxHp * 0.10));
                 });
                 playUi("click");
-                addRunLog("💰 Bỏ qua chọn Perk: nhận +35 Run Caps & hồi +10% HP toàn đội!");
-                activeRun.screen = "MAP";
-                activeRun.selectedOrder = activeRun.currentOrder;
-                setExpeditionBgm("explore");
-                renderOverlayAll();
+                addRunLog("💰 Bỏ qua chọn Perk: nhận +35 Run Caps & hồi HP toàn đội!");
+                tryFlushPendingMidRelicOffer("MAP");
                 return;
             }
 
@@ -14039,10 +17826,7 @@
                 const pk = data && data.perks && data.perks[slug];
                 playUi("grid_optimal");
                 addRunLog(`🃏 Đã cất ${pk ? pk.name : slug} (Rank ${stRes.rank}) vào Kho Thẻ Dự Bị trong ⛺ CAMP!`);
-                activeRun.screen = "MAP";
-                activeRun.selectedOrder = activeRun.currentOrder;
-                setExpeditionBgm("explore");
-                renderOverlayAll();
+                tryFlushPendingMidRelicOffer("MAP");
                 return;
             }
 
@@ -14061,10 +17845,99 @@
                 const pk = data && data.perks && data.perks[slug];
                 playUi("grid_optimal");
                 addRunLog(`${res.isUpgrade ? `▲ Nâng bậc Perk` : `★ Nhận Perk`}: ${pk ? pk.name : slug} (Rank ${res.newRank} · Khe ${getPerkSlotUsage().used}/${getPerkSlotUsage().max})!`);
-                activeRun.screen = "MAP";
-                activeRun.selectedOrder = activeRun.currentOrder;
-                setExpeditionBgm("explore");
-                renderOverlayAll();
+                tryFlushPendingMidRelicOffer("MAP");
+                return;
+            }
+
+            // V6.2b: Màn chọn Cổ Vật, thay thế khe đầy, rã & HUD icon popover
+            const pickRelBtn = e.target.closest("[data-pick-relic]");
+            if (pickRelBtn && activeRun.screen === "RELIC_PICK") {
+                equipRelicToRun(pickRelBtn.dataset.pickRelic, -1);
+                return;
+            }
+            const repRelBtn = e.target.closest("[data-relic-replace-slot]");
+            if (repRelBtn && activeRun.screen === "RELIC_PICK") {
+                equipRelicToRun(repRelBtn.dataset.relicNewId, Number(repRelBtn.dataset.relicReplaceSlot));
+                return;
+            }
+            if (e.target.closest("[data-relic-skip-start]") && activeRun.screen === "RELIC_PICK") {
+                skipStartRelicOffer();
+                return;
+            }
+            if (e.target.closest("[data-relic-salvage-offer]") && activeRun.screen === "RELIC_PICK") {
+                salvageOfferedRelic();
+                return;
+            }
+            const hudRelTipBtn = e.target.closest("[data-relic-hud-tip]");
+            if (hudRelTipBtn) {
+                const rid = String(hudRelTipBtn.dataset.relicHudTip || "");
+                activeRun.relicHudTipId = activeRun.relicHudTipId === rid ? "" : rid;
+                playUi("click");
+                renderTopBar();
+                renderPartyGrid2x3();
+                return;
+            }
+            const archMapBtn = e.target.closest("[data-archimedes-map-fire]");
+            if (archMapBtn && !archMapBtn.disabled && activeRun.screen === "MAP") {
+                const targetOrd = Number(archMapBtn.dataset.archimedesMapFire || 0);
+                if (targetOrd > 0 && isValidArchimedesMapNode(targetOrd)) {
+                    fireArchimedesOnMap(targetOrd);
+                } else {
+                    activeRun.archimedesMapMode = !activeRun.archimedesMapMode;
+                    playUi("filter");
+                    if (activeRun.archimedesMapMode) {
+                        notify("📡 Đã bật khóa vệ tinh — bấm vào 1 chốt địch sáng tím hoặc Ổ Truy Sát trên Bản Đồ để xóa sổ!");
+                    }
+                    renderViewport();
+                }
+                return;
+            }
+            const tololoCarryBtn = e.target.closest("[data-tololo-carry-slot]");
+            if (tololoCarryBtn) {
+                setTololoCarrySlot(Number(tololoCarryBtn.dataset.tololoCarrySlot || 0));
+                return;
+            }
+            const campSalvRelBtn = e.target.closest("[data-camp-salvage-relic]");
+            if (campSalvRelBtn && !campSalvRelBtn.disabled) {
+                salvageEquippedRelic(campSalvRelBtn.dataset.campSalvageRelic);
+                return;
+            }
+
+            // V6.2a: Màn chọn Chỉ Thị Tác Chiến đầu chuyến & HUD chip tooltip
+            const pickDirBtn = e.target.closest("[data-pick-directive]");
+            if (pickDirBtn && activeRun.screen === "DIRECTIVE") {
+                applyChosenDirective(pickDirBtn.dataset.pickDirective);
+                return;
+            }
+            if (e.target.closest("[data-directive-standard]") && activeRun.screen === "DIRECTIVE") {
+                applyChosenDirective(null);
+                return;
+            }
+            if (e.target.closest("[data-directive-back-lobby]") && activeRun.screen === "DIRECTIVE") {
+                returnToLobbyFromDirectivePicker();
+                return;
+            }
+            if (e.target.closest("[data-toggle-dir-tip]")) {
+                activeRun.directiveTipOpen = !activeRun.directiveTipOpen;
+                playUi("click");
+                renderViewport();
+                return;
+            }
+
+            // V6.2c: Bảng Quyết Định sau Trùm & tooltip chip Tầng +1 / +2
+            if (e.target.closest("[data-toggle-overstay-tip]")) {
+                activeRun.overstayTipOpen = !activeRun.overstayTipOpen;
+                playUi("click");
+                renderViewport();
+                return;
+            }
+            if (e.target.closest("[data-overstay-extract]") && activeRun.screen === "OVERSTAY_DECIDE") {
+                confirmExtractRun({ campaignVictory: true });
+                return;
+            }
+            if (e.target.closest("[data-overstay-push]") && activeRun.screen === "OVERSTAY_DECIDE") {
+                if (Number(activeRun.overstayTier || 0) === 0) advanceToOverstayTier1();
+                else if (Number(activeRun.overstayTier || 0) === 1) advanceToOverstayTier2();
                 return;
             }
 
@@ -14087,17 +17960,7 @@
 
             if (e.target.closest("[data-start-campaign-boss]")) {
                 const node = getNodeByOrder(activeRun.currentOrder);
-                if (node) {
-                    const usePrep = Boolean(activeRun.bossPrepApplied && Number(node.order) === 18);
-                    activeRun.bossPrepApplied = false;
-                    startBattleForNode(node, {
-                        isCampaignBossDuel: true,
-                        enemyHpMult: usePrep ? 0.80 : undefined,
-                        enemyArmorMult: usePrep ? 0.0 : undefined,
-                        capsMult: 2.0,
-                        label: node.bossName || `Quyết Đấu Trùm ${node.shortName}`,
-                    });
-                }
+                if (node) launchBossBattleAtNode(node);
                 return;
             }
 
@@ -14151,7 +18014,11 @@
                 if (res && res.ok) {
                     playUi("grid_optimal");
                     notify(res.msg);
-                    renderOverlayAll();
+                    if (res.openRelicAfter && activeRun.pendingMidRelicOffer) {
+                        tryFlushPendingMidRelicOffer("EXPLORE");
+                    } else {
+                        renderOverlayAll();
+                    }
                 }
                 return;
             }
@@ -14257,7 +18124,8 @@
             }
             const campTabBtn = e.target.closest("[data-camp-tab]");
             if (campTabBtn) {
-                activeRun.campTab = campTabBtn.dataset.campTab === "bag" ? "bag" : "stash";
+                const tb = campTabBtn.dataset.campTab;
+                activeRun.campTab = tb === "bag" ? "bag" : (tb === "relics" ? "relics" : "stash");
                 playUi("tab");
                 renderViewport();
                 return;
@@ -14368,7 +18236,12 @@
             const pin = e.target.closest("[data-map-order]");
             if (pin) {
                 if (activeRun.isMarching || (activeRun.travel && activeRun.travel.active) || activeRun.roadPopup || activeRun.isResolvingAction) return;
-                activeRun.selectedOrder = Number(pin.dataset.mapOrder);
+                const ordPicked = Number(pin.dataset.mapOrder);
+                if (activeRun.archimedesMapMode && hasRelic("REL_ARCHIMEDES_II") && isValidArchimedesMapNode(ordPicked)) {
+                    fireArchimedesOnMap(ordPicked);
+                    return;
+                }
+                activeRun.selectedOrder = ordPicked;
                 playUi("click");
                 renderViewport();
                 syncPartyChibiAnimStates();
@@ -14448,21 +18321,21 @@
                 if (k === "w" || k === "arrowup") { e.preventDefault(); chooseExploreDirection("center"); return; }
                 if (k === "d" || k === "arrowright") { e.preventDefault(); chooseExploreDirection("right"); return; }
             }
-            if (k === "s" && activeRun.screen !== "MAP" && activeRun.screen !== "REWARD" && activeRun.screen !== "DEFEAT" && !(activeRun.screen === "EXTRACT" && activeRun.extractConfirmed)) {
+            if (k === "s" && activeRun.screen !== "DIRECTIVE" && activeRun.screen !== "RELIC_PICK" && activeRun.screen !== "OVERSTAY_DECIDE" && activeRun.screen !== "MAP" && activeRun.screen !== "REWARD" && activeRun.screen !== "DEFEAT" && !(activeRun.screen === "EXTRACT" && activeRun.extractConfirmed)) {
                 clearBattleAnimTimers({ resetDom: false });
                 activeRun.screen = "MAP";
                 activeRun.selectedOrder = activeRun.currentOrder;
                 activeRun.cameraPose = "";
                 activeRun.encounter = null;
                 renderOverlayAll();
-            } else if (k === "m" && activeRun.screen !== "REWARD" && activeRun.screen !== "DEFEAT" && !(activeRun.screen === "EXTRACT" && activeRun.extractConfirmed)) {
+            } else if (k === "m" && activeRun.screen !== "DIRECTIVE" && activeRun.screen !== "RELIC_PICK" && activeRun.screen !== "OVERSTAY_DECIDE" && activeRun.screen !== "REWARD" && activeRun.screen !== "DEFEAT" && !(activeRun.screen === "EXTRACT" && activeRun.extractConfirmed)) {
                 clearBattleAnimTimers({ resetDom: false });
                 activeRun.screen = "MAP";
                 activeRun.selectedOrder = activeRun.currentOrder;
                 activeRun.cameraPose = "";
                 activeRun.encounter = null;
                 renderOverlayAll();
-            } else if (k === "c" && activeRun.screen !== "DEFEAT" && !(activeRun.screen === "EXTRACT" && activeRun.extractConfirmed)) {
+            } else if (k === "c" && activeRun.screen !== "DIRECTIVE" && activeRun.screen !== "RELIC_PICK" && activeRun.screen !== "OVERSTAY_DECIDE" && activeRun.screen !== "DEFEAT" && !(activeRun.screen === "EXTRACT" && activeRun.extractConfirmed)) {
                 activeRun.prevScreen = activeRun.screen === "CAMP" ? activeRun.prevScreen : activeRun.screen;
                 activeRun.screen = activeRun.screen === "CAMP" ? (activeRun.prevScreen || "MAP") : "CAMP";
                 renderOverlayAll();
@@ -14576,6 +18449,34 @@
                     pendingTravel: activeRun.pendingTravel ? Object.assign({}, activeRun.pendingTravel, { remainingPath: (activeRun.pendingTravel.remainingPath || []).slice() }) : null,
                     runSeed: Number(activeRun.runSeed || 1),
                     campTab: activeRun.campTab || "stash",
+                    directiveId: activeRun.directiveId || null,
+                    directivePicked: Boolean(activeRun.directivePicked),
+                    offeredDirectiveIds: (activeRun.offeredDirectiveIds || []).slice(),
+                    bountyNodeId: activeRun.bountyNodeId ? Number(activeRun.bountyNodeId) : null,
+                    bountyDefeated: Boolean(activeRun.bountyDefeated),
+                    movesLeft: activeRun.movesLeft !== null && activeRun.movesLeft !== undefined ? Number(activeRun.movesLeft) : null,
+                    functionCards: (activeRun.functionCards || []).map((x) => Object.assign({}, x)),
+                    anyDollDowned: Boolean(activeRun.anyDollDowned),
+                    sierraGoldAwarded: Boolean(activeRun.sierraGoldAwarded),
+                    suspectsVisible: isSuspectRadarVisible(activeRun),
+                    relics: (activeRun.relics || []).slice(),
+                    maxRelicSlots: Number(activeRun.maxRelicSlots || 2),
+                    relicPickedStart: Boolean(activeRun.relicPickedStart),
+                    offeredStartRelicIds: (activeRun.offeredStartRelicIds || []).slice(),
+                    relicCooldowns: Object.assign({ archimedesSteps: 0, lorenzoTurns: 0 }, activeRun.relicCooldowns || {}),
+                    relicCounters: Object.assign({}, activeRun.relicCounters || {}),
+                    tololoCarrySlot: Number(activeRun.tololoCarrySlot ?? 0),
+                    kremvhArmed: Boolean(activeRun.kremvhArmed),
+                    relicOffer: activeRun.relicOffer ? Object.assign({}, activeRun.relicOffer, { choiceIds: (activeRun.relicOffer.choiceIds || []).slice() }) : null,
+                    overstayTier: Number(activeRun.overstayTier || 0),
+                    defeatedBossIds: (activeRun.defeatedBossIds || []).slice(),
+                    lastSafeExtractScrap: Number(activeRun.lastSafeExtractScrap || 0),
+                    chokeNodeId: activeRun.chokeNodeId !== null && activeRun.chokeNodeId !== undefined ? Number(activeRun.chokeNodeId) : null,
+                    overstayBossFlatBonus: Number(activeRun.overstayBossFlatBonus || 0),
+                    overstayBossMeta: activeRun.overstayBossMeta ? Object.assign({}, activeRun.overstayBossMeta) : null,
+                    overstayDefeatScrap: Number(activeRun.overstayDefeatScrap || 0),
+                    extractConfirmed: Boolean(activeRun.extractConfirmed),
+                    extractResult: activeRun.extractResult ? Object.assign({}, activeRun.extractResult) : null,
                     persicaExpansions: Number(activeRun.persicaExpansions || 0),
                     ultiAnimOn: isUltiAnimOn(),
                     clearedCount: activeRun.clearedNonBaseOrderList.length,
@@ -14617,6 +18518,7 @@
                     battleEnemies: activeRun.battle ? activeRun.battle.enemies.map((e) => ({
                         id: e.id, name: e.name, isBoss: Boolean(e.isBoss), isElite: Boolean(e.isElite), isHeavyArmor: Boolean(e.isHeavyArmor),
                         hp: e.hp, maxHp: e.maxHp, armor: e.armor, maxArmor: e.maxArmor, atk: e.atk,
+                        charging: Boolean(e.charging), stunned: Boolean(e.statuses && e.statuses.stun > 0),
                     })) : [],
                     activeSummons: activeRun.battle ? activeRun.battle.activeSummons.map((s) => s.unitName) : [],
                     isResolvingAction: Boolean(activeRun.isResolvingAction),
@@ -14629,6 +18531,8 @@
                             name: getUnitDisplayName(u),
                             hp: u.hp,
                             maxHp: u.maxHp,
+                            shield: u.shield,
+                            maxShield: u.maxShield,
                             offline: Boolean(u.offline),
                             glitch: u.glitch ? u.glitch.id : "",
                             rage: u.rage,
@@ -14833,8 +18737,19 @@
             },
             injectPartyDollForTest(slotIdx, dollId, name) {
                 if (!activeRun || !activeRun.party[slotIdx]) return false;
-                activeRun.party[slotIdx].dollId = String(dollId);
+                const did = String(dollId);
+                activeRun.party[slotIdx].dollId = did;
+                const rosterList = (window.__ELMO_PAYLOAD && window.__ELMO_PAYLOAD.gacha && window.__ELMO_PAYLOAD.gacha.dollRoster) || [];
+                const dRow = rosterList.find((d) => d && d.id === did);
                 if (name) activeRun.party[slotIdx].name = String(name);
+                else if (dRow && dRow.name) activeRun.party[slotIdx].name = String(dRow.name);
+                if (dRow) {
+                    activeRun.party[slotIdx].portraitUrl = dRow.portrait_url || dRow.chibi_url || "";
+                    activeRun.party[slotIdx].chibiUrl = dRow.chibi_gfl1_static || dRow.chibi_gfl2_static || dRow.chibi_url || dRow.portrait_url || "";
+                    activeRun.party[slotIdx].animIdle = dRow.chibi_anim_idle || "";
+                    activeRun.party[slotIdx].animMove = dRow.chibi_anim_move || "";
+                    activeRun.party[slotIdx].animAttack = dRow.chibi_anim_attack || "";
+                }
                 renderOverlayAll();
                 return true;
             },
@@ -14968,6 +18883,203 @@
             getNodeDynamicEvent2ForTest(order) {
                 if (!activeRun || !activeRun.nodeDynamicEvent2) return null;
                 return activeRun.nodeDynamicEvent2[Number(order || activeRun.currentOrder)] || null;
+            },
+            getRunDirectiveMod(runOpt) {
+                return getRunDirectiveMod(runOpt || activeRun);
+            },
+            getPerkRank(slug) {
+                return getPerkRank(slug);
+            },
+            isPerkStackedWithInnate(slug) {
+                return isPerkStackedWithInnate(slug);
+            },
+            pickDirectiveForTest(directiveId) {
+                return applyChosenDirective(directiveId);
+            },
+            returnToLobbyFromDirectivePicker() {
+                return returnToLobbyFromDirectivePicker();
+            },
+            getPendingOfferedDirectiveIdsForTest() {
+                return pendingOfferedDirectiveIds.slice();
+            },
+            rollOfferedDirectivesForTest(opts = {}) {
+                return rollOfferedDirectives(activeRun, opts || {});
+            },
+            triggerBountyInterceptForTest() {
+                if (!activeRun || !activeRun.bountyNodeId || activeRun.bountyDefeated) return false;
+                const bNode = getNodeByOrder(activeRun.bountyNodeId);
+                if (!bNode) return false;
+                activeRun.currentOrder = bNode.order;
+                activeRun.selectedOrder = bNode.order;
+                return triggerBountyIntercept(bNode);
+            },
+            setOverlapPerkForTest(slug) {
+                if (!activeRun || !slug) return null;
+                if (!Array.isArray(activeRun.activePerks)) activeRun.activePerks = [];
+                if (!activeRun.activePerks.includes(slug)) activeRun.activePerks.push(slug);
+                activeRun.equippedPerks = activeRun.activePerks.slice();
+                if (!activeRun.perkRanks) activeRun.perkRanks = {};
+                activeRun.perkRanks[slug] = 1;
+                checkMaxSynergyAchievement();
+                renderOverlayAll();
+                return {
+                    slug,
+                    rank: getPerkRank(slug),
+                    stacked: isPerkStackedWithInnate(slug),
+                    synergies: computeSynergyCounts(),
+                };
+            },
+            setRelicsForTest(relicIds) {
+                if (!activeRun) return [];
+                activeRun.relics = Array.isArray(relicIds) ? relicIds.filter((id) => Boolean(getRelicDef(id))).slice(0, activeRun.maxRelicSlots || 2) : [];
+                activeRun.relicPickedStart = true;
+                activeRun.relicCooldowns = { archimedesSteps: 0, lorenzoTurns: 0 };
+                activeRun.kremvhArmed = false;
+                if (activeRun.relics.length) {
+                    const brTestRel = getBridge();
+                    if (brTestRel && typeof brTestRel.recordExpV62Meta === "function") {
+                        brTestRel.recordExpV62Meta({ seenRelicIds: activeRun.relics.slice() });
+                    }
+                    if (window.__elmoAch && typeof window.__elmoAch.record === "function") {
+                        window.__elmoAch.record("exp_v62_relic_seen", activeRun.relics.slice());
+                    }
+                }
+                renderOverlayAll();
+                return activeRun.relics.slice();
+            },
+            openRelicPickerForTest(opts = {}) {
+                return openRelicPickerScreen(opts || {});
+            },
+            fireArchimedesMapForTest(order) {
+                return fireArchimedesOnMap(Number(order || 0));
+            },
+            fireArchimedesBattleForTest() {
+                return fireArchimedesInBattle();
+            },
+            castLorenzoCrownForTest() {
+                return castLorenzoCrownInBattle();
+            },
+            toggleKremvhForTest() {
+                return toggleKremvhToothInBattle();
+            },
+            salvageRelicForTest(relicId) {
+                return salvageEquippedRelic(relicId);
+            },
+            setTololoCarrySlotForTest(slotIdx) {
+                return setTololoCarrySlot(slotIdx);
+            },
+            triggerRelicsForTest(phase, ctx = {}) {
+                return triggerRelics(phase, ctx || {});
+            },
+            simulateFatalHitOnPartyForTest(partyIdx = 0) {
+                if (!activeRun || !activeRun.battle || !activeRun.party[partyIdx]) return null;
+                const u = activeRun.party[partyIdx];
+                const b = activeRun.battle;
+                const attacker = (b.enemies || []).find((e) => e && e.hp > 0) || (b.enemies && b.enemies[0]) || null;
+                u.shield = 0;
+                u.hp = 0;
+                const relHit = triggerRelics("on_hit_taken", {
+                    battle: b,
+                    unit: u,
+                    partyIdx,
+                    attacker,
+                    enemyIdx: attacker ? b.enemies.indexOf(attacker) : 0,
+                    rawDmg: u.maxHp * 2,
+                });
+                if (u.hp <= 0 && !(relHit && relHit.preventedDeath)) {
+                    u.hp = 0;
+                    u.offline = true;
+                }
+                renderOverlayAll();
+                return { hp: u.hp, shield: u.shield, rage: u.rage, offline: u.offline, preventedDeath: Boolean(relHit && relHit.preventedDeath) };
+            },
+            setEnemyChargingForTest(enemyIdx = 0, flag = true) {
+                if (!activeRun || !activeRun.battle || !activeRun.battle.enemies[enemyIdx]) return false;
+                activeRun.battle.enemies[enemyIdx].charging = Boolean(flag);
+                renderViewport();
+                return true;
+            },
+            computeExtractScrapForTest(tierOverride) {
+                return computeExtractScrap(activeRun, tierOverride);
+            },
+            setRunCapsForTest(val) {
+                if (!activeRun) return 0;
+                activeRun.runCaps = Math.max(0, Math.floor(Number(val || 0)));
+                renderTopBar();
+                return activeRun.runCaps;
+            },
+            openOverstayDecisionForTest() {
+                return openOverstayDecisionScreen();
+            },
+            advanceOverstayForTest() {
+                if (!activeRun) return false;
+                if (Number(activeRun.overstayTier || 0) === 0) return advanceToOverstayTier1();
+                if (Number(activeRun.overstayTier || 0) === 1) return advanceToOverstayTier2();
+                return false;
+            },
+            pickChokeNodeForTest(fromOrder, bossOrder) {
+                return pickAndPlaceOverstayChokeNode(Number(fromOrder || 0), Number(bossOrder || 0));
+            },
+            triggerDefeatForTest() {
+                if (!activeRun) return false;
+                handleBattleDefeat();
+                return true;
+            },
+            resolveSquadQuirkChoice(contextKey) {
+                return resolveSquadQuirkChoice(contextKey);
+            },
+            openRestCampForTest() {
+                if (!activeRun) return false;
+                openRestCampScreen();
+                return true;
+            },
+            setPartyOfflineForTest(slotIdx, offline = true) {
+                if (!activeRun || !activeRun.party[slotIdx]) return false;
+                activeRun.party[slotIdx].offline = Boolean(offline);
+                activeRun.party[slotIdx].hp = offline ? 0 : Math.max(1, Math.round(activeRun.party[slotIdx].maxHp * 0.8));
+                renderOverlayAll();
+                return true;
+            },
+            setPartyAnimStateForTest(state) {
+                return setPartyAnimState(state || "idle");
+            },
+            placeBountyAndCurForTest(curOrd, bountyOrd) {
+                if (!activeRun) return false;
+                activeRun.currentOrder = Number(curOrd || 4);
+                activeRun.selectedOrder = Number(curOrd || 4);
+                activeRun.bountyNodeId = Number(bountyOrd || 3);
+                activeRun.bountyDefeated = false;
+                activeRun.screen = "MAP";
+                discoverNodeAndNeighbors(activeRun.currentOrder, { silent: true });
+                discoverNodeAndNeighbors(activeRun.bountyNodeId, { silent: true });
+                renderOverlayAll();
+                return true;
+            },
+            triggerSlot6AttackForTest(supIdx = 0) {
+                if (!activeRun || !activeRun.battle) return false;
+                const sm = (activeRun.battle.activeSummons || [])[supIdx];
+                if (!sm) return false;
+                const key = `sum_${supIdx}`;
+                setSupportActingVisual(key, true, { isGuestTdoll: Boolean(sm.isGuestTdoll), dollId: sm.ownerDollId || "" });
+                setTimeout(() => {
+                    if (activeRun && activeRun.battle) {
+                        setSupportActingVisual(key, false, { isGuestTdoll: Boolean(sm.isGuestTdoll), dollId: sm.ownerDollId || "" });
+                    }
+                }, 750);
+                return true;
+            },
+            startOverstayBossBattleForTest() {
+                if (!activeRun) return false;
+                const ord = (activeRun.overstayBossMeta && activeRun.overstayBossMeta.nodeOrder)
+                    || activeRun.bossNodeId
+                    || (activeRun.campaign && activeRun.campaign.targetOrder)
+                    || 18;
+                const node = getNodeByOrder(ord);
+                if (!node) return false;
+                activeRun.currentOrder = node.order;
+                activeRun.selectedOrder = node.order;
+                discoverNodeAndNeighbors(node.order, { silent: true });
+                return launchBossBattleAtNode(node);
             },
         };
         if (isExpeditionZoneVisible()) {

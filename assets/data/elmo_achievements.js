@@ -1,5 +1,5 @@
 /* ============================================================================
- * ELMO GUN FACT — HỆ THỐNG 255 THÀNH TỰU ĐA VŨ TRỤ (222 GỐC/V4.1c + 27 FNV V5.4b + 6 VIỄN CHINH V6.0d)
+ * ELMO GUN FACT — HỆ THỐNG 267 THÀNH TỰU ĐA VŨ TRỤ (222 GỐC/V4.1c + 27 FNV V5.4b + 6 VIỄN CHINH V6.0d + 12 THỰC ĐỊA V6.2)
  * File mô-đun rời: assets/data/elmo_achievements.js (gộp chung duy nhất 1 Modal Thành Tựu)
  * ============================================================================ */
 (function () {
@@ -559,6 +559,22 @@
         { num: 253, id: "exp_v60_cross_quest", group: "expedition", subgroup: "🔗 Viễn Chinh V6.0 · Móc Chéo", icon: "assets/patrol/perks/locksmith.webp", title: "Kẻ Giải Mã Dây Chuyền", desc: "Hoàn tất bất kỳ 1 nhánh nhiệm vụ móc chéo đặc biệt nào trên Bắc Commonwealth (#06➔#07, #14⟷#16, #15➔#13, #25➔#29, #28➔#29, hoặc #20 Thicket GĐ2).", reward: { targeted: 2, cores: 15, techScrap: 50 }, check: (t) => (t.v60CrossQuestsDone || 0) >= 1, prog: (t) => [Math.min(1, t.v60CrossQuestsDone || 0), 1] },
         { num: 254, id: "exp_v60_major_hub", group: "expedition", subgroup: "🏙️ Viễn Chinh V6.0 · Đô Thị Lớn", icon: "assets/patrol/perks/commando.webp", title: "Chủ Nhân Đô Thị Lớn", desc: "Quét sạch đủ 3/3 Phân Khu Unique trong 1 chuyến tại #10 Lexington & Corvega hoặc #13 Cambridge & College Square.", reward: { standard: 2, lunchbox: 1, techScrap: 45 }, check: (t) => (t.v60MajorHubFullClears || 0) >= 1, prog: (t) => [Math.min(1, t.v60MajorHubFullClears || 0), 1] },
         { num: 255, id: "exp_v60_squad_rotation", group: "expedition", subgroup: "🔄 Viễn Chinh V6.0 · Xoay Vòng", icon: "assets/patrol/perks/action_girl.webp", title: "Nhịp Xoay Vòng Tàu Elmo", desc: "Hoàn tất chuyến Viễn Chinh bằng một Đội Hình khác trong lúc có Đội Hình đang bảo trì để kích hoạt mở khóa xoay vòng.", reward: { targeted: 3, techScrap: 50 }, check: (t) => (t.v60SquadRotations || 0) >= 1, prog: (t) => [Math.min(1, t.v60SquadRotations || 0), 1] },
+
+        // =====================================================================
+        // --- 12 THÀNH TỰU THỰC ĐỊA BẮC COMMONWEALTH (#256 -> #267) ---
+        // =====================================================================
+        { num: 256, id: "exp_v62_directive_clear", group: "expedition", subgroup: "🧭 Viễn Chinh · Thực Địa Bắc Commonwealth", icon: "assets/patrol/perks/grunt.webp", title: "Kẻ Nhận Kèo Khó", desc: "Hoàn tất 1 chuyến Viễn Chinh dưới bất kỳ Chỉ Thị Tác Chiến nào.", reward: { standard: 2, techScrap: 30 }, check: (t) => (t.v62DirectiveClears || 0) >= 1, prog: (t) => [Math.min(1, t.v62DirectiveClears || 0), 1] },
+        { num: 257, id: "exp_v62_bounty_hunt", group: "expedition", subgroup: "🧭 Viễn Chinh · Thực Địa Bắc Commonwealth", icon: "assets/patrol/perks/mysterious_stranger.webp", title: "Thợ Săn Tiền Thưởng", desc: "Truy chặn và tiêu diệt Mục Tiêu Truy Nã di động trên bản đồ Bắc Commonwealth.", reward: { targeted: 2, techScrap: 40 }, check: (t) => (t.v62BountyHunts || 0) >= 1, prog: (t) => [Math.min(1, t.v62BountyHunts || 0), 1] },
+        { num: 258, id: "exp_v62_race_time", group: "expedition", subgroup: "🧭 Viễn Chinh · Thực Địa Bắc Commonwealth", icon: "assets/patrol/perks/fast_times.webp", title: "Chạy Đua Cùng Thời Gian", desc: "Hoàn tất Chiến Dịch dưới Chỉ Thị Hạn Định Water Chip hoặc Hành Quân Khắc Nghiệt.", reward: { targeted: 2, lunchbox: 1 }, check: (t) => (t.v62RaceTimeClears || 0) >= 1, prog: (t) => [Math.min(1, t.v62RaceTimeClears || 0), 1] },
+        { num: 259, id: "exp_v62_relic_collector", group: "expedition", subgroup: "🧭 Viễn Chinh · Thực Địa Bắc Commonwealth", icon: "assets/patrol/perks/fortune_finder.webp", title: "Nhà Sưu Tầm Cổ Vật", desc: "Trang bị tối thiểu 5 loại Cổ Vật khác nhau (cộng dồn qua các chuyến Viễn Chinh).", reward: { standard: 2, techScrap: 40 }, check: (t, g) => { const s = new Set([...(Array.isArray(t.v62SeenRelicIds) ? t.v62SeenRelicIds : []), ...(Array.isArray(g && g.expSeenRelicIds) ? g.expSeenRelicIds : [])]); return s.size >= 5; }, prog: (t, g) => { const s = new Set([...(Array.isArray(t.v62SeenRelicIds) ? t.v62SeenRelicIds : []), ...(Array.isArray(g && g.expSeenRelicIds) ? g.expSeenRelicIds : [])]); return [Math.min(5, s.size), 5]; } },
+        { num: 260, id: "exp_v62_orbital_fire", group: "expedition", subgroup: "🧭 Viễn Chinh · Thực Địa Bắc Commonwealth", icon: "assets/patrol/perks/set_lasers_for_fun.webp", title: "Hỏa Lực Từ Quỹ Đạo", desc: "Kích hoạt C-Finder Archimedes II xóa chốt trên bản đồ hoặc giáng đòn quỹ đạo lên Trùm.", reward: { targeted: 2, techScrap: 45 }, check: (t) => (t.v62ArchimedesUses || 0) >= 1, prog: (t) => [Math.min(1, t.v62ArchimedesUses || 0), 1] },
+        { num: 261, id: "exp_v62_back_from_dead", group: "expedition", subgroup: "🧭 Viễn Chinh · Thực Địa Bắc Commonwealth", icon: "assets/patrol/perks/grim_reapers_sprint.webp", title: "Từ Cõi Chết Trở Về", desc: "Kích hoạt Lá Bài Tử Thần Mojave chặn đòn chí tử, hoặc dọn địch mở màn bằng Lõi Phá Ổn Định 9/9.", reward: { targeted: 2, techScrap: 40 }, check: (t) => (t.v62DeathDefies || 0) >= 1, prog: (t) => [Math.min(1, t.v62DeathDefies || 0), 1] },
+        { num: 262, id: "exp_v62_no_stopping", group: "expedition", subgroup: "🧭 Viễn Chinh · Thực Địa Bắc Commonwealth", icon: "assets/patrol/perks/pain_train.webp", title: "Kẻ Không Biết Điểm Dừng", desc: "Chọn Tiến Sâu Vượt Ngưỡng (Tầng +1) và đánh bại Trùm kế tiếp.", reward: { targeted: 3, techScrap: 50 }, check: (t) => (t.v62OverstayT1Wins || 0) >= 1, prog: (t) => [Math.min(1, t.v62OverstayT1Wins || 0), 1] },
+        { num: 263, id: "exp_v62_apex_limit", group: "expedition", subgroup: "🧭 Viễn Chinh · Thực Địa Bắc Commonwealth", icon: "assets/patrol/perks/nuclear_physicist.webp", title: "Đỉnh Cao Cực Hạn", desc: "Chinh phục Đột Kích Cực Hạn (Tầng +2) và hạ gục Trùm Cuối Cực Hạn.", reward: { targeted: 3, lunchbox: 1, techScrap: 60 }, check: (t) => (t.v62OverstayT2Wins || 0) >= 1, prog: (t) => [Math.min(1, t.v62OverstayT2Wins || 0), 1] },
+        { num: 264, id: "exp_v62_iron_resolve", group: "expedition", subgroup: "🧭 Viễn Chinh · Thực Địa Bắc Commonwealth", icon: "assets/patrol/perks/adamantium_skeleton.webp", title: "Bản Lĩnh Thép", desc: "Phá tan 1 Chốt Chặn Vùng Đỏ giữa tuyến tiến sâu.", reward: { standard: 2, techScrap: 35 }, check: (t) => (t.v62ChokepointClears || 0) >= 1, prog: (t) => [Math.min(1, t.v62ChokepointClears || 0), 1] },
+        { num: 265, id: "exp_v62_right_doll", group: "expedition", subgroup: "🧭 Viễn Chinh · Thực Địa Bắc Commonwealth", icon: "assets/patrol/perks/inspirational.webp", title: "Đúng Người Đúng Việc", desc: "Kích hoạt thành công 3 lần nhánh hành động đặc quyền T-Doll trong các sự kiện thực địa.", reward: { targeted: 2, techScrap: 40 }, check: (t, g) => Math.max(t.v62QuirkTriggers || 0, (g && g.expQuirkTriggerCount) || 0) >= 3, prog: (t, g) => [Math.min(3, Math.max(t.v62QuirkTriggers || 0, (g && g.expQuirkTriggerCount) || 0)), 3] },
+        { num: 266, id: "exp_v62_card_mastery", group: "expedition", subgroup: "🧭 Viễn Chinh · Thực Địa Bắc Commonwealth", icon: "assets/patrol/perks/concentrated_fire.webp", title: "Nghệ Thuật Phối Thẻ", desc: "Đạt Cộng Hưởng tối đa 4/4 ★★ cho bất kỳ cột S.P.E.C.I.A.L. nào trong bảng Perk 7 cột.", reward: { standard: 2, techScrap: 45 }, check: (t) => (t.v62Synergy4Hits || 0) >= 1, prog: (t) => [Math.min(1, t.v62Synergy4Hits || 0), 1] },
+        { num: 267, id: "exp_v62_elmo_legend", group: "expedition", subgroup: "🧭 Viễn Chinh · Thực Địa Bắc Commonwealth", icon: "assets/patrol/perks/local_leader.webp", title: "Huyền Thoại Tàu Elmo", desc: "Hoàn tất 1 chuyến đi có đồng thời Chỉ Thị Tác Chiến, mang đủ 3/3 Cổ Vật và vượt qua từ Tầng +1 trở lên.", reward: { targeted: 4, cores: 15, techScrap: 60 }, check: (t) => (t.v62LegendClears || 0) >= 1, prog: (t) => [Math.min(1, t.v62LegendClears || 0), 1] },
     ];
     // Phủ nền đồng đều 100% cho toàn bộ 175 thẻ Thành Tựu (ảnh riêng + xoay vòng danh mục chống trùng nền liền kề)
     (function assignAchievementBackgrounds() {
@@ -764,6 +780,19 @@
             v60CrossQuestsDone: 0,
             v60MajorHubFullClears: 0,
             v60SquadRotations: 0,
+            // 12 Thành Tựu Thực Địa Bắc Commonwealth (#256 -> #267)
+            v62DirectiveClears: 0,
+            v62BountyHunts: 0,
+            v62RaceTimeClears: 0,
+            v62SeenRelicIds: [],
+            v62ArchimedesUses: 0,
+            v62DeathDefies: 0,
+            v62OverstayT1Wins: 0,
+            v62OverstayT2Wins: 0,
+            v62ChokepointClears: 0,
+            v62QuirkTriggers: 0,
+            v62Synergy4Hits: 0,
+            v62LegendClears: 0,
         };
     }
 
@@ -786,6 +815,7 @@
                 "mapModes", "secretKeywords", "viewedMeleeIds", "viewedEnergyIds",
                 "squadBgs", "radioChannels", "cutscenesSeen",
                 "readLnEps", "viewedMapNodes", "statusTabsViewed", "officialDescDolls",
+                "v62SeenRelicIds",
             ].forEach((k) => {
                 tr[k] = Array.isArray(tr[k]) ? Array.from(new Set(tr[k])) : [];
             });
@@ -2181,6 +2211,60 @@
             }
             case "exp_v60_squad_rotation": {
                 tr.v60SquadRotations = (tr.v60SquadRotations || 0) + (Number(data || 1) || 1);
+                break;
+            }
+            // === 12 THÀNH TỰU THỰC ĐỊA (#256-#267) ===
+            case "exp_v62_directive_clear": {
+                tr.v62DirectiveClears = (tr.v62DirectiveClears || 0) + (Number(data || 1) || 1);
+                break;
+            }
+            case "exp_v62_bounty_hunt": {
+                tr.v62BountyHunts = (tr.v62BountyHunts || 0) + (Number(data || 1) || 1);
+                break;
+            }
+            case "exp_v62_race_time": {
+                tr.v62RaceTimeClears = (tr.v62RaceTimeClears || 0) + (Number(data || 1) || 1);
+                break;
+            }
+            case "exp_v62_relic_seen": {
+                if (!Array.isArray(tr.v62SeenRelicIds)) tr.v62SeenRelicIds = [];
+                if (Array.isArray(data)) {
+                    data.forEach((rid) => { if (rid) pushUnique(tr.v62SeenRelicIds, String(rid)); });
+                } else if (data) {
+                    pushUnique(tr.v62SeenRelicIds, String(data));
+                }
+                break;
+            }
+            case "exp_v62_archimedes": {
+                tr.v62ArchimedesUses = (tr.v62ArchimedesUses || 0) + (Number(data || 1) || 1);
+                break;
+            }
+            case "exp_v62_death_defy": {
+                tr.v62DeathDefies = (tr.v62DeathDefies || 0) + (Number(data || 1) || 1);
+                break;
+            }
+            case "exp_v62_overstay_t1": {
+                tr.v62OverstayT1Wins = (tr.v62OverstayT1Wins || 0) + (Number(data || 1) || 1);
+                break;
+            }
+            case "exp_v62_overstay_t2": {
+                tr.v62OverstayT2Wins = (tr.v62OverstayT2Wins || 0) + (Number(data || 1) || 1);
+                break;
+            }
+            case "exp_v62_chokepoint": {
+                tr.v62ChokepointClears = (tr.v62ChokepointClears || 0) + (Number(data || 1) || 1);
+                break;
+            }
+            case "exp_v62_quirk": {
+                tr.v62QuirkTriggers = (tr.v62QuirkTriggers || 0) + (Number(data || 1) || 1);
+                break;
+            }
+            case "exp_v62_synergy4": {
+                tr.v62Synergy4Hits = (tr.v62Synergy4Hits || 0) + (Number(data || 1) || 1);
+                break;
+            }
+            case "exp_v62_legend": {
+                tr.v62LegendClears = (tr.v62LegendClears || 0) + (Number(data || 1) || 1);
                 break;
             }
             case "mayling_sil_free_win": {

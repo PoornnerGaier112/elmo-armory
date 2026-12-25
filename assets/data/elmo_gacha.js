@@ -328,6 +328,10 @@
             squadCooldowns: {},
             dailyRunsUsed: 0,
             lastRunDate: "",
+            hardcoreLunchboxDate: "",
+            overstayLunchboxDate: "",
+            seenRelicIds: [],
+            quirkTriggerCount: 0,
         },
         weekOffset: 0,
         gfl2Region: "global",
@@ -655,6 +659,12 @@
             squadCooldowns: cleanSquadCooldowns,
             dailyRunsUsed: expRunsUsed,
             lastRunDate: expLastDate,
+            hardcoreLunchboxDate: typeof rawExp.hardcoreLunchboxDate === "string" ? rawExp.hardcoreLunchboxDate : "",
+            overstayLunchboxDate: typeof rawExp.overstayLunchboxDate === "string" ? rawExp.overstayLunchboxDate : "",
+            seenRelicIds: Array.isArray(rawExp.seenRelicIds)
+                ? Array.from(new Set(rawExp.seenRelicIds.map((x) => String(x || "").trim()).filter(Boolean)))
+                : [],
+            quirkTriggerCount: Math.max(0, Math.floor(Number(rawExp.quirkTriggerCount || 0)) || 0),
         };
         s.oaths = (s.oaths && typeof s.oaths === "object" && !Array.isArray(s.oaths)) ? Object.assign({}, s.oaths) : {};
         s.claimedAchievements = (s.claimedAchievements && typeof s.claimedAchievements === "object" && !Array.isArray(s.claimedAchievements))
@@ -11324,6 +11334,8 @@
             fullSquadPresets,
             expStats: (state.expMeta && state.expMeta.stats) ? JSON.parse(JSON.stringify(state.expMeta.stats)) : {},
             expUnlockedComps: (state.expMeta && Array.isArray(state.expMeta.unlockedCompanions)) ? state.expMeta.unlockedCompanions.slice() : [],
+            expSeenRelicIds: (state.expMeta && Array.isArray(state.expMeta.seenRelicIds)) ? state.expMeta.seenRelicIds.slice() : [],
+            expQuirkTriggerCount: Math.max(0, Math.floor(Number((state.expMeta && state.expMeta.quirkTriggerCount) || 0)) || 0),
         };
     };
     // V4.1c: Cơ chế trao thưởng nhân vật Thành Tựu an toàn (chống cộng trùng, mở First Reveal nhãn KỸ SƯ ELMO, tự quy đổi +30 Mảnh khi vượt V6 MAX!)
@@ -11688,8 +11700,14 @@
                     squadCooldowns: {},
                     dailyRunsUsed: 0,
                     lastRunDate: today,
+                    hardcoreLunchboxDate: "",
+                    overstayLunchboxDate: "",
+                    seenRelicIds: [],
+                    quirkTriggerCount: 0,
                 };
             }
+            if (!Array.isArray(state.expMeta.seenRelicIds)) state.expMeta.seenRelicIds = [];
+            state.expMeta.quirkTriggerCount = Math.max(0, Math.floor(Number(state.expMeta.quirkTriggerCount || 0)) || 0);
             if (!Array.isArray(state.expMeta.unlockedCompanions) || !state.expMeta.unlockedCompanions.length) {
                 state.expMeta.unlockedCompanions = ["auto_mr_handy"];
             }
@@ -11781,10 +11799,36 @@
                 dailyRunsUsed: Math.max(0, Math.min(3, Number(state.expMeta.dailyRunsUsed || 0))),
                 dailyMax: 3,
                 lastRunDate: state.expMeta.lastRunDate,
+                hardcoreLunchboxDate: typeof state.expMeta.hardcoreLunchboxDate === "string" ? state.expMeta.hardcoreLunchboxDate : "",
+                overstayLunchboxDate: typeof state.expMeta.overstayLunchboxDate === "string" ? state.expMeta.overstayLunchboxDate : "",
+                seenRelicIds: Array.isArray(state.expMeta.seenRelicIds) ? state.expMeta.seenRelicIds.slice() : [],
+                quirkTriggerCount: Math.max(0, Math.floor(Number(state.expMeta.quirkTriggerCount || 0)) || 0),
                 today,
                 weekKey: curWeekK,
                 monthKey: curMonthK,
             };
+        },
+        recordExpV62Meta(patch) {
+            const p = patch || {};
+            this.getExpMeta();
+            let changed = false;
+            if (!Array.isArray(state.expMeta.seenRelicIds)) state.expMeta.seenRelicIds = [];
+            const addRelic = (rid) => {
+                const s = String(rid || "").trim();
+                if (s && !state.expMeta.seenRelicIds.includes(s)) {
+                    state.expMeta.seenRelicIds.push(s);
+                    changed = true;
+                }
+            };
+            if (p.seenRelicId) addRelic(p.seenRelicId);
+            if (Array.isArray(p.seenRelicIds)) p.seenRelicIds.forEach(addRelic);
+            const incQ = Math.max(0, Math.floor(Number(p.incQuirkTrigger || 0)) || 0);
+            if (incQ > 0) {
+                state.expMeta.quirkTriggerCount = Math.max(0, Math.floor(Number(state.expMeta.quirkTriggerCount || 0)) || 0) + incQ;
+                changed = true;
+            }
+            if (changed) saveState();
+            return this.getExpMeta();
         },
         recordExpStats(patch) {
             const p = patch || {};
@@ -12140,6 +12184,12 @@
                 state.expMeta.lastRunDate = today;
                 state.patrolDailyDate = today;
                 state.patrolDailyUsed = state.expMeta.dailyRunsUsed;
+            }
+            if (o.hardcoreLunchboxClaimed) {
+                state.expMeta.hardcoreLunchboxDate = today;
+            }
+            if (o.overstayLunchboxClaimed) {
+                state.expMeta.overstayLunchboxDate = today;
             }
             const rw = o.rewards || {};
             if (rw.targetedTickets) state.targetedTickets += Math.max(0, Math.floor(Number(rw.targetedTickets)));

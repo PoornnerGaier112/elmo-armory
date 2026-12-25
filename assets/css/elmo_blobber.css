@@ -1657,13 +1657,13 @@
     opacity: 1;
 }
 .exp-map-pin:hover {
-    z-index: 26 !important;
+    z-index: 28 !important;
 }
 .exp-map-pin.is-selected {
-    z-index: 20 !important;
+    z-index: 22 !important;
 }
 .exp-map-pin.is-current {
-    z-index: 16;
+    z-index: 24 !important;
 }
 .exp-map-pin.is-lbl-flip-top .exp-pin-name {
     top: auto !important;
@@ -2272,8 +2272,8 @@
 
 .exp-log-box {
     min-width: 0;
-    height: 62px;
-    padding: 4px 10px;
+    height: 64px;
+    padding: 6px 10px;
     border-radius: 2px;
     background: rgba(4, 9, 11, 0.96);
     border: 1px solid rgba(52, 211, 153, 0.24);
@@ -2283,16 +2283,17 @@
     flex-direction: column;
     justify-content: flex-start;
     gap: 3px;
+    box-sizing: border-box;
 }
 .exp-log-box::-webkit-scrollbar { display: none; }
 .exp-log-line:first-child {
-    margin-top: auto;
+    margin-top: 0;
 }
 .exp-log-line {
     flex-shrink: 0;
     font-family: var(--exp-font-vi);
     font-size: 10.5px;
-    line-height: 1.26;
+    line-height: 1.36;
     color: #cbd5e1;
     white-space: normal;
     word-break: break-word;
@@ -2976,17 +2977,18 @@
 }
 
 /* ============================================================================
- * 6. BẢO VỆ MOBILE: ĐƯA #easterToast LÊN GÓC TRÊN GIỮA KHÔNG ĐÈ #expBottomBar & TÁCH NHÃN #01/#02
+ * 6. BẢO VỆ OVERLAY: ĐƯA #easterToast GÓC DƯỚI-TRÁI DESKTOP KHÔNG ĐÈ BRIEFING & TÁCH NHÃN #01/#02
  * ============================================================================ */
 body.exp-overlay-open #easterToast {
-    top: 52px !important;
-    bottom: auto !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
+    top: auto !important;
+    bottom: 62px !important;
+    left: 16px !important;
+    right: auto !important;
+    transform: none !important;
     z-index: 255 !important;
     font-size: 12px !important;
     padding: 6px 12px !important;
-    max-width: min(560px, calc(100vw - 24px)) !important;
+    max-width: 440px !important;
     pointer-events: none;
 }
 
@@ -3045,6 +3047,10 @@ body.exp-overlay-open #easterToast {
     body.exp-overlay-open #easterToast {
         top: 64px !important;
         bottom: auto !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        max-width: calc(100vw - 24px) !important;
         font-size: 11px !important;
         padding: 5px 10px !important;
     }
@@ -4976,8 +4982,16 @@ body.elmo-tab-hidden img.chibi-fx-attack {
  * V5.2d — BỘ PHÁT ExpeditionAudio MINI BAR · NÚT Cut-In · ẨN NÚT NỔI · KHÓA MAP
  * ============================================================================ */
 body.exp-overlay-open #elmoCutsceneToggleBtn,
-body.hub-expedition-active #elmoCutsceneToggleBtn {
+body.hub-expedition-active #elmoCutsceneToggleBtn,
+body.exp-overlay-open #backToTopBtn,
+body.exp-overlay-open .back-to-top,
+body.exp-overlay-open #compareTray,
+body.exp-overlay-open .cmp-tray,
+body.exp-overlay-open .story-ammo-fab,
+body.exp-overlay-open .ecs-toggle-btn {
     display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
 }
 
 #gSubSquad .squad-head-left {
@@ -8176,6 +8190,14 @@ body.elmo-tab-hidden .exp-picker-backdrop * {
     .exp-bag-drawer,
     .exp-shop-head,
     .exp-campaign-banner,
+    .exp-directive-screen,
+    .exp-directive-card,
+    .exp-dir-hud-tooltip,
+    .exp-bounty-marker,
+    .exp-choke-marker,
+    .exp-ov-hud-tooltip,
+    .exp-ov-decide-card,
+    .exp-battle-relic-dock,
     .exp-outpost-alert-bar,
     .exp-pursuer-alert-bar,
     .exp-road-popup {
@@ -8298,6 +8320,10 @@ body.elmo-tab-hidden .exp-picker-backdrop * {
     body.exp-overlay-open #easterToast {
         top: 64px !important;
         bottom: auto !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        max-width: calc(100vw - 24px) !important;
         font-size: 11px !important;
         padding: 5px 10px !important;
     }
@@ -8414,10 +8440,20 @@ body.elmo-tab-hidden .exp-picker-backdrop * {
         min-height: 44px;
     }
 
-    /* Khóa khung #expeditionOverlay đúng 100dvh + safe-area */
+    /* Khóa khung #expeditionOverlay đúng 100dvh + safe-area & chặn lòi nền góc dưới-phải (V6.2d Fix #4) */
+    body.exp-overlay-open {
+        overflow: hidden !important;
+    }
+    body.exp-overlay-open > .shell {
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
     #expeditionOverlay.exp-overlay {
         padding: 0 !important;
         overflow: hidden;
+        background: #060a10 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
     }
     #expeditionOverlay .exp-blobber-frame {
         width: 100vw;
@@ -8992,10 +9028,14 @@ body.elmo-tab-hidden .exp-picker-backdrop * {
         order: 2;
         flex: 1 1 0;
         min-width: 0;
-        height: 38px;
-        padding: 3px 6px;
-        font-size: 10px;
+        min-height: 44px;
+        height: 44px;
+        padding: 5px 8px;
+        font-size: 10.5px;
+        line-height: 1.36;
         justify-content: flex-start;
+        overflow-y: auto;
+        box-sizing: border-box;
     }
     #expeditionOverlay[data-screen="battle"] .exp-log-line:first-child {
         margin-top: 0;
@@ -9761,6 +9801,24 @@ body.elmo-tab-hidden .exp-picker-backdrop * {
     border-color: #fbbf24;
     box-shadow: 0 0 10px rgba(251, 191, 36, 0.22);
 }
+.exp-f76-card.is-cmd.is-stacked {
+    border-color: rgba(251, 191, 36, 0.85);
+    box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.28);
+}
+.exp-f76-badge-stack {
+    display: inline-block;
+    align-self: flex-start;
+    font-family: var(--exp-font-head);
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    padding: 1px 5px;
+    border-radius: 2px;
+    border: 1px solid rgba(251, 191, 36, 0.65);
+    background: rgba(180, 83, 9, 0.42);
+    color: #fef08a;
+    white-space: nowrap;
+}
 .exp-f76-zoom-btn {
     position: absolute;
     top: 3px;
@@ -10132,7 +10190,7 @@ body.elmo-tab-hidden .exp-picker-backdrop * {
         width: 100%;
         justify-content: flex-end;
     }
-    /* Mobile: vuốt ngang mượt bên trong khung 7 cột, 0px tràn ngang trang! */
+    /* Mobile: vuốt ngang mượt bên trong khung 7 cột, hé nhẹ cột thứ 4 (C), 0px tràn ngang trang! */
     .exp-f76-board {
         display: flex !important;
         flex-wrap: nowrap !important;
@@ -10144,9 +10202,30 @@ body.elmo-tab-hidden .exp-picker-backdrop * {
         max-width: 100%;
         min-width: 0;
     }
-    .exp-f76-col {
-        flex: 0 0 132px;
+    .exp-f76-col,
+    .exp-camp-col {
+        flex: 0 0 104px;
         scroll-snap-align: start;
+    }
+    .exp-f76-art-wrap {
+        height: 46px;
+    }
+    .exp-f76-sp-img {
+        max-height: 44px;
+    }
+    .exp-f76-card {
+        padding: 4px 4px;
+    }
+    .exp-f76-card-body {
+        gap: 3px;
+    }
+    .exp-f76-perk-ico {
+        width: 18px !important;
+        height: 18px !important;
+    }
+    .exp-f76-card-name {
+        font-size: 9px;
+        overflow-wrap: break-word;
     }
     .exp-f76-stash-grid,
     .exp-f76-bag-grid {
@@ -10161,5 +10240,2012 @@ body.elmo-tab-hidden .exp-picker-backdrop * {
         white-space: nowrap;
         font-size: 11.5px;
         padding: 6px 8px;
+    }
+}
+
+/* ============================================================================
+ * V6.2a: TRỤ CỘT 1 — CHỈ THỊ TÁC CHIẾN ĐẦU CHUYẾN (RUN DIRECTIVES)
+ * ============================================================================ */
+.exp-directive-screen {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px 14px;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 107, 43, 0.14), transparent 58%),
+        linear-gradient(180deg, #090e16 0%, #070b12 100%);
+}
+.exp-directive-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 107, 43, 0.35);
+    flex-shrink: 0;
+}
+.exp-directive-kicker {
+    font-family: var(--exp-font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #34d399;
+    text-transform: uppercase;
+}
+.exp-directive-title {
+    margin: 0;
+    font-family: var(--exp-font-head);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #f8fafc;
+}
+.exp-directive-sub {
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.35;
+}
+.exp-directive-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    flex: 0 0 auto;
+    margin: auto 0;
+    align-items: stretch;
+}
+.exp-directive-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 278px;
+    padding: 13px 13px 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(148, 163, 184, 0.34);
+    background: linear-gradient(180deg, rgba(17, 25, 40, 0.96), rgba(9, 14, 22, 0.98));
+    color: #f8fafc;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.14s ease, box-shadow 0.15s ease;
+}
+.exp-directive-card:hover {
+    border-color: #ff6b2b;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(255, 107, 43, 0.22);
+}
+.exp-directive-card.is-hidden-sig {
+    border-color: rgba(251, 191, 36, 0.72);
+    background: linear-gradient(180deg, rgba(120, 53, 15, 0.26), rgba(9, 14, 22, 0.98));
+}
+.exp-directive-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+.exp-directive-ico-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 3px;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    background: rgba(15, 23, 42, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 4px;
+}
+.exp-directive-ico-box img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    display: block;
+}
+.exp-directive-name {
+    font-family: var(--exp-font-head);
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #f8fafc;
+    line-height: 1.25;
+}
+.exp-directive-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+.exp-directive-row {
+    padding: 7px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+.exp-directive-row.is-cond {
+    border-left: 3px solid #f87171;
+    background: rgba(127, 29, 29, 0.20);
+    color: #fecaca;
+}
+.exp-directive-row.is-rew {
+    border-left: 3px solid #34d399;
+    background: rgba(6, 78, 59, 0.24);
+    color: #d1fae5;
+}
+.exp-directive-row-lbl {
+    display: block;
+    font-family: var(--exp-font-head);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+}
+.exp-directive-row.is-cond .exp-directive-row-lbl {
+    color: #fca5a5;
+}
+.exp-directive-row.is-rew .exp-directive-row-lbl {
+    color: #6ee7b7;
+}
+.exp-directive-card-cta {
+    margin-top: auto;
+    padding: 7px 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 107, 43, 0.65);
+    background: rgba(255, 107, 43, 0.16);
+    color: #ffedd5;
+    font-family: var(--exp-font-head);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+.exp-directive-card:hover .exp-directive-card-cta {
+    background: #ff6b2b;
+    color: #090e16;
+}
+.exp-directive-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    flex-shrink: 0;
+}
+.exp-directive-std-btn {
+    flex: 1 1 240px;
+}
+.exp-directive-back-btn {
+    flex: 0 1 auto;
+}
+
+/* HUD Chip Chỉ Thị gọn trên thanh Chiến Dịch + Tooltip 2 dòng */
+.exp-dir-hud-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+.exp-dir-hud-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    border: 1px solid rgba(255, 107, 43, 0.72);
+    background: rgba(124, 45, 18, 0.44);
+    color: #ffedd5;
+    font-family: var(--exp-font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.3;
+}
+.exp-dir-hud-chip:hover,
+.exp-dir-hud-wrap.is-open .exp-dir-hud-chip {
+    border-color: #fbbf24;
+    background: rgba(180, 83, 9, 0.56);
+    color: #fef08a;
+}
+.exp-dir-hud-tooltip {
+    display: none;
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 300px;
+    max-width: calc(100vw - 28px);
+    z-index: 48;
+    padding: 8px 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 107, 43, 0.75);
+    background: #0b1220;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.82);
+    text-align: left;
+    pointer-events: none;
+}
+.exp-dir-hud-wrap:hover .exp-dir-hud-tooltip,
+.exp-dir-hud-wrap.is-open .exp-dir-hud-tooltip {
+    display: block;
+}
+.exp-dir-tip-title {
+    font-family: var(--exp-font-head);
+    font-size: 12px;
+    font-weight: 800;
+    color: #fbbf24;
+    margin-bottom: 4px;
+}
+.exp-dir-tip-line {
+    font-size: 11px;
+    line-height: 1.35;
+    margin-top: 3px;
+}
+.exp-dir-tip-line.is-cond {
+    color: #fecaca;
+}
+.exp-dir-tip-line.is-rew {
+    color: #a7f3d0;
+}
+
+/* Chấm vàng Mục Tiêu Truy Nã di động trên World Map (V6.2d Fix #2: thu gọn & né nhãn mốc kề như #04 Concord) */
+.exp-map-pin.is-bounty-node {
+    border-color: #facc15 !important;
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.34), 0 0 16px rgba(250, 204, 21, 0.75) !important;
+    z-index: 15;
+}
+.exp-bounty-marker {
+    position: absolute;
+    bottom: calc(100% + 5px);
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.exp-bounty-marker.is-shift-left {
+    left: -2px;
+    transform: translateX(-78%);
+}
+.exp-bounty-marker.is-shift-right {
+    left: calc(100% + 2px);
+    transform: translateX(-22%);
+}
+.exp-bounty-marker.is-flip-bottom {
+    bottom: auto;
+    top: calc(100% + 5px);
+}
+.exp-bounty-tag {
+    display: inline-block;
+    padding: 1px 4px;
+    border-radius: 2px;
+    border: 1px solid #facc15;
+    background: rgba(113, 63, 18, 0.94);
+    color: #fef08a;
+    font-family: var(--exp-font-head);
+    font-size: 8.5px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
+}
+
+/* Thanh Khiên xạ kẻ địch Vành Đai 3-4 (DIR_RADSTORM) */
+.exp-enemy-shd-track {
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(15, 23, 42, 0.82);
+    overflow: hidden;
+    margin-top: 2px;
+}
+.exp-enemy-shd-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #34d399, #a3e635);
+    transition: width 0.2s ease;
+}
+
+/* Lưới 4 lá Perk thưởng (DIR_GLASS_CANNON từ Tinh Anh / Trùm) */
+.exp-reward-grid.has-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Dòng +Đãi ngộ Chỉ Thị trong màn Tổng Kết */
+.exp-ext-directive-row {
+    padding: 8px 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 107, 43, 0.58);
+    background: rgba(124, 45, 18, 0.24);
+    color: #ffedd5;
+    font-size: 12px;
+    line-height: 1.4;
+}
+.exp-ext-directive-row strong {
+    color: #fde68a;
+}
+
+/* Pill Mô-đun Hàm Số trên Battle HUD */
+.exp-battle-fmod-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    background: rgba(12, 74, 110, 0.42);
+    color: #bae6fd;
+    font-family: var(--exp-font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .exp-directive-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    .exp-reward-grid.has-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 768px) {
+    /* V6.2b Fix #1: Màn Chọn Chỉ Thị & Chọn Cổ Vật khóa vùng cuộn trong .exp-viewport + thanh đáy sticky nền đặc tối (#0b121c, 0 blur) */
+    #expeditionOverlay[data-screen="directive"] .exp-blobber-body,
+    #expeditionOverlay[data-screen="relic_pick"] .exp-blobber-body,
+    #expeditionOverlay[data-screen="overstay_decide"] .exp-blobber-body {
+        overflow: hidden !important;
+    }
+    #expeditionOverlay[data-screen="directive"] .exp-left-col,
+    #expeditionOverlay[data-screen="relic_pick"] .exp-left-col,
+    #expeditionOverlay[data-screen="overstay_decide"] .exp-left-col {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    #expeditionOverlay[data-screen="directive"] .exp-viewport,
+    #expeditionOverlay[data-screen="relic_pick"] .exp-viewport,
+    #expeditionOverlay[data-screen="overstay_decide"] .exp-viewport {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+    #expeditionOverlay[data-screen="directive"] .exp-right-col,
+    #expeditionOverlay[data-screen="directive"] .exp-bottom-bar,
+    #expeditionOverlay[data-screen="relic_pick"] .exp-right-col,
+    #expeditionOverlay[data-screen="relic_pick"] .exp-bottom-bar,
+    #expeditionOverlay[data-screen="overstay_decide"] .exp-right-col,
+    #expeditionOverlay[data-screen="overstay_decide"] .exp-bottom-bar {
+        display: none !important;
+    }
+    .exp-directive-screen {
+        height: auto;
+        min-height: 100%;
+        overflow: visible;
+        padding: 7px 8px 0;
+        gap: 6px;
+    }
+    .exp-directive-head {
+        gap: 2px;
+        padding-bottom: 5px;
+    }
+    .exp-directive-kicker {
+        font-size: 9.5px;
+    }
+    .exp-directive-sub {
+        font-size: 10.5px;
+        line-height: 1.25;
+    }
+    .exp-directive-grid {
+        margin: 0;
+        gap: 6px;
+    }
+    .exp-directive-title {
+        font-size: 14px;
+    }
+    .exp-directive-card {
+        min-height: 0;
+        padding: 7px 8px 6px;
+        gap: 5px;
+    }
+    .exp-directive-card-top {
+        gap: 7px;
+        padding-bottom: 5px;
+    }
+    .exp-directive-ico-box {
+        width: 32px;
+        height: 32px;
+        padding: 3px;
+    }
+    .exp-directive-ico-box img {
+        width: 24px;
+        height: 24px;
+    }
+    .exp-directive-name {
+        font-size: 12.5px;
+    }
+    .exp-directive-rows {
+        gap: 4px;
+    }
+    .exp-directive-row {
+        font-size: 10.5px;
+        line-height: 1.28;
+        padding: 4px 6px;
+    }
+    .exp-directive-row-lbl {
+        font-size: 9.5px;
+        margin-bottom: 1px;
+    }
+    .exp-directive-card-cta {
+        padding: 5px 8px;
+        font-size: 11px;
+    }
+    .exp-directive-footer {
+        position: sticky;
+        bottom: 0;
+        z-index: 12;
+        background: #0b121c;
+        border-top: 1px solid rgba(255, 107, 43, 0.42);
+        margin: auto -8px 0;
+        padding: 7px 8px 8px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+    .exp-directive-std-btn,
+    .exp-directive-back-btn {
+        width: 100%;
+        flex: none;
+        min-height: 34px;
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+    .exp-dir-hud-tooltip {
+        width: 260px;
+    }
+    .exp-reward-grid.has-4 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================================
+ * V6.2b: TRỤ CỘT 2 — 16 CỔ VẬT ĐỘT PHÁ (MÀN BỐC · HUD 24PX · TAB 3 CAMP · NÚT CHỦ ĐỘNG · LOG TÍM)
+ * ============================================================================ */
+
+/* Dòng log Cổ Vật màu tím thực địa */
+.exp-log-line.is-relic {
+    color: #e9d5ff !important;
+    border-left: 2px solid #a855f7;
+    padding-left: 6px;
+    font-weight: 600;
+}
+.exp-log-line.is-relic.latest {
+    color: #f3e8ff !important;
+    border-left-color: #c084fc;
+}
+
+/* Nhãn MAX OVERDRIVE trên thẻ Đội Hình 2×3 */
+.exp-overdrive-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 4px;
+    margin-left: 4px;
+    border-radius: 2px;
+    border: 1px solid rgba(251, 191, 36, 0.78);
+    background: rgba(126, 34, 206, 0.42);
+    color: #fef08a;
+    font-family: var(--exp-font-mono);
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+/* HUD 2-3 ô icon Cổ Vật nhỏ 24×24px ngay cạnh chip PERK X/6 */
+.exp-party-pwr {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 5px;
+}
+.exp-relic-hud-slots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 2px;
+}
+.exp-relic-hud-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+.exp-relic-hud-slot {
+    width: 24px;
+    height: 24px;
+    padding: 2px;
+    border-radius: 3px;
+    border: 1px dashed rgba(168, 85, 247, 0.42);
+    background: rgba(15, 23, 42, 0.85);
+    color: #64748b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: default;
+    flex-shrink: 0;
+}
+.exp-relic-hud-slot.has-relic {
+    border: 1.5px solid #c084fc;
+    background: linear-gradient(135deg, rgba(88, 28, 135, 0.75), rgba(120, 53, 15, 0.55));
+    box-shadow: 0 0 8px rgba(192, 132, 252, 0.55), inset 0 0 4px rgba(251, 191, 36, 0.35);
+    cursor: pointer;
+}
+.exp-relic-hud-slot.has-relic img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    display: block;
+}
+.exp-relic-hud-slot.has-relic:hover,
+.exp-relic-hud-wrap.is-open .exp-relic-hud-slot.has-relic {
+    border-color: #fbbf24;
+    box-shadow: 0 0 11px rgba(251, 191, 36, 0.65);
+}
+.exp-relic-hud-popover {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    left: auto;
+    width: 265px;
+    max-width: calc(100vw - 24px);
+    z-index: 60;
+    padding: 8px 10px;
+    border-radius: 3px;
+    border: 1.5px solid #c084fc;
+    background: #0d1222;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.88);
+    text-align: left;
+    pointer-events: none;
+}
+.exp-relic-hud-wrap:hover .exp-relic-hud-popover,
+.exp-relic-hud-wrap.is-open .exp-relic-hud-popover {
+    display: block;
+}
+.exp-relic-pop-grp {
+    font-family: var(--exp-font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #c084fc;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+.exp-relic-pop-name {
+    font-family: var(--exp-font-head);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #fde68a;
+    margin-bottom: 4px;
+}
+.exp-relic-pop-desc {
+    font-size: 11px;
+    color: #e2e8f0;
+    line-height: 1.38;
+}
+
+/* Màn Chọn Cổ Vật (Phút 0: 3 chọn 1 · Giữa chuyến: 2 chọn 1 · Đầy khe: chọn đè hoặc rã) */
+.exp-relic-picker-screen {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px 14px;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(168, 85, 247, 0.22), transparent 60%),
+        linear-gradient(180deg, #0b0d1b 0%, #070a13 100%);
+}
+.exp-relic-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(192, 132, 252, 0.42);
+    flex-shrink: 0;
+}
+.exp-relic-kicker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.exp-relic-kicker {
+    font-family: var(--exp-font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #c084fc;
+    text-transform: uppercase;
+}
+.exp-relic-slot-pill {
+    padding: 2px 8px;
+    border-radius: 2px;
+    border: 1px solid rgba(192, 132, 252, 0.65);
+    background: rgba(88, 28, 135, 0.35);
+    color: #f3e8ff;
+    font-family: var(--exp-font-mono);
+    font-size: 11px;
+    font-weight: 700;
+}
+.exp-relic-slot-pill.is-full {
+    border-color: rgba(251, 191, 36, 0.8);
+    background: rgba(120, 53, 15, 0.45);
+    color: #fef08a;
+}
+.exp-relic-title {
+    margin: 0;
+    font-family: var(--exp-font-head);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #f8fafc;
+}
+.exp-relic-sub {
+    font-size: 12px;
+    color: #cbd5e1;
+    line-height: 1.35;
+}
+.exp-relic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    flex: 0 0 auto;
+    margin: auto 0;
+    align-items: stretch;
+}
+.exp-relic-grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 720px;
+    width: 100%;
+    margin: auto;
+}
+.exp-relic-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 256px;
+    padding: 13px 13px 12px;
+    border-radius: 4px;
+    border: 1.5px solid rgba(192, 132, 252, 0.52);
+    background: linear-gradient(180deg, rgba(35, 19, 64, 0.88), rgba(11, 13, 27, 0.98));
+    color: #f8fafc;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.14s ease, box-shadow 0.15s ease;
+}
+.exp-relic-card:hover,
+.exp-relic-card.is-selected {
+    border-color: #fbbf24;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(168, 85, 247, 0.34);
+}
+.exp-relic-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(192, 132, 252, 0.24);
+}
+.exp-relic-ico-frame {
+    width: 48px;
+    height: 48px;
+    border-radius: 4px;
+    border: 2px solid #c084fc;
+    background: linear-gradient(135deg, rgba(88, 28, 135, 0.82), rgba(120, 53, 15, 0.45));
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.42), inset 0 0 6px rgba(251, 191, 36, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 4px;
+}
+.exp-relic-ico-frame img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    display: block;
+}
+.exp-relic-meta {
+    min-width: 0;
+    flex: 1;
+}
+.exp-relic-grp-tag {
+    display: inline-block;
+    font-family: var(--exp-font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #d8b4fe;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+.exp-relic-name {
+    font-family: var(--exp-font-head);
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #fef08a;
+    line-height: 1.24;
+}
+.exp-relic-desc {
+    flex: 1;
+    padding: 8px 9px;
+    border-radius: 3px;
+    border-left: 3px solid #a855f7;
+    background: rgba(15, 23, 42, 0.65);
+    color: #f1f5f9;
+    font-size: 12px;
+    line-height: 1.44;
+}
+.exp-relic-card-cta {
+    margin-top: auto;
+    padding: 7px 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(251, 191, 36, 0.72);
+    background: rgba(168, 85, 247, 0.28);
+    color: #fef08a;
+    font-family: var(--exp-font-head);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+.exp-relic-card:hover .exp-relic-card-cta,
+.exp-relic-card.is-selected .exp-relic-card-cta {
+    background: #a855f7;
+    color: #ffffff;
+}
+
+/* Khung chọn khe thay thế khi đã đầy 2/2 khe Cổ Vật */
+.exp-relic-replace-panel {
+    padding: 10px 12px;
+    border-radius: 4px;
+    border: 1.5px solid rgba(251, 191, 36, 0.75);
+    background: rgba(30, 19, 54, 0.94);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.exp-relic-replace-title {
+    font-family: var(--exp-font-head);
+    font-size: 13px;
+    font-weight: 800;
+    color: #fde68a;
+}
+.exp-relic-replace-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.exp-relic-replace-btn {
+    flex: 1 1 200px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(192, 132, 252, 0.65);
+    background: rgba(15, 23, 42, 0.92);
+    color: #f3e8ff;
+    font-family: var(--exp-font-head);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+}
+.exp-relic-replace-btn:hover {
+    border-color: #fbbf24;
+    background: rgba(88, 28, 135, 0.62);
+}
+.exp-relic-replace-btn img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.exp-relic-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px solid rgba(192, 132, 252, 0.28);
+    flex-shrink: 0;
+}
+.exp-relic-skip-btn {
+    flex: 1 1 240px;
+}
+.exp-relic-salvage-btn {
+    flex: 1 1 260px;
+    border-color: rgba(251, 191, 36, 0.72) !important;
+    background: rgba(120, 53, 15, 0.36) !important;
+    color: #fef08a !important;
+}
+
+/* Tab 3 trong CAMP: 🔮 Cổ Vật (X/2) */
+.exp-f76-relic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+.exp-f76-relic-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 9px 10px;
+    border-radius: 4px;
+    border: 1.5px solid rgba(192, 132, 252, 0.58);
+    background: linear-gradient(180deg, rgba(35, 19, 64, 0.78), rgba(12, 17, 30, 0.95));
+}
+.exp-f76-relic-card.is-empty {
+    border-style: dashed;
+    border-color: rgba(148, 163, 184, 0.34);
+    background: rgba(15, 23, 42, 0.55);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 112px;
+    color: #94a3b8;
+    font-size: 11.5px;
+}
+.exp-f76-relic-card.is-locked {
+    border-style: dashed;
+    border-color: rgba(148, 163, 184, 0.26);
+    background: rgba(9, 14, 22, 0.65);
+    opacity: 0.76;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 112px;
+    color: #94a3b8;
+    font-size: 11.5px;
+    line-height: 1.4;
+}
+.exp-f76-relic-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.exp-f76-relic-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 3px;
+    border: 1.5px solid #c084fc;
+    background: rgba(88, 28, 135, 0.52);
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.35);
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.exp-f76-relic-ico img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+}
+.exp-f76-relic-title-wrap {
+    min-width: 0;
+    flex: 1;
+}
+.exp-f76-relic-slot-lbl {
+    font-family: var(--exp-font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #d8b4fe;
+}
+.exp-f76-relic-name {
+    font-family: var(--exp-font-head);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #fef08a;
+    line-height: 1.25;
+}
+.exp-f76-relic-desc {
+    font-size: 11px;
+    color: #e2e8f0;
+    line-height: 1.38;
+}
+.exp-relic-carry-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 6px;
+    border-radius: 3px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(192, 132, 252, 0.35);
+}
+.exp-relic-carry-lbl {
+    font-family: var(--exp-font-mono);
+    font-size: 10px;
+    color: #d8b4fe;
+    font-weight: 700;
+    margin-right: 2px;
+}
+.exp-relic-carry-btn {
+    padding: 2px 6px;
+    border-radius: 2px;
+    border: 1px solid rgba(148, 163, 184, 0.38);
+    background: rgba(15, 23, 42, 0.9);
+    color: #cbd5e1;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.exp-relic-carry-btn.active {
+    border-color: #fbbf24;
+    background: rgba(168, 85, 247, 0.45);
+    color: #fef08a;
+}
+.exp-f76-relic-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.exp-f76-relic-cd {
+    font-family: var(--exp-font-mono);
+    font-size: 10px;
+    color: #7dd3fc;
+    font-weight: 700;
+}
+
+/* Nút Kỹ Năng Chủ Động Cổ Vật (World Map & Battle) */
+.exp-map-relic-btn {
+    padding: 6px 11px;
+    border-radius: 2px;
+    border: 1.5px solid #c084fc;
+    background: linear-gradient(180deg, rgba(107, 33, 168, 0.88), rgba(59, 7, 100, 0.94));
+    color: #fef08a;
+    font-family: var(--exp-font-head);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.exp-map-relic-btn:hover:not(:disabled),
+.exp-map-relic-btn.is-armed {
+    border-color: #fbbf24;
+    box-shadow: 0 0 12px rgba(192, 132, 252, 0.65);
+}
+.exp-map-relic-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+.exp-map-pin.is-archimedes-target {
+    border-color: #c084fc !important;
+    box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.42), 0 0 18px rgba(168, 85, 247, 0.85) !important;
+    z-index: 19;
+}
+.exp-bctrl-btn.is-relic-act {
+    border-color: rgba(192, 132, 252, 0.82);
+    background: rgba(88, 28, 135, 0.62);
+    color: #f3e8ff;
+    font-weight: 800;
+    padding: 0 8px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+.exp-bctrl-btn.is-relic-act:hover:not(:disabled) {
+    border-color: #fbbf24;
+    background: rgba(126, 34, 206, 0.82);
+    color: #fef08a;
+}
+.exp-bctrl-btn.is-relic-act.is-kremvh-armed {
+    border-color: #f87171;
+    background: rgba(153, 27, 27, 0.78);
+    color: #fef08a;
+    box-shadow: 0 0 10px rgba(248, 113, 113, 0.55);
+}
+@media (min-width: 769px) {
+    #expeditionOverlay[data-screen="battle"] .exp-bottom-bar {
+        gap: 6px;
+        padding: 5px 8px;
+    }
+    #expeditionOverlay[data-screen="battle"] .exp-battle-ctrl {
+        gap: 4px;
+    }
+    #expeditionOverlay[data-screen="battle"] .exp-fire-btn {
+        padding: 0 11px;
+        font-size: 11.5px;
+    }
+    #expeditionOverlay[data-screen="battle"] .exp-bctrl-btn {
+        padding: 0 7px;
+        font-size: 11px;
+    }
+    #expeditionOverlay[data-screen="battle"] .exp-log-box {
+        min-width: 245px;
+        height: 60px;
+        padding: 6px 9px;
+        justify-content: flex-start;
+        overflow-y: auto;
+    }
+    #expeditionOverlay[data-screen="battle"] .exp-log-line {
+        font-size: 10.5px;
+        line-height: 1.36;
+    }
+}
+
+/* Kệ Cổ Vật tại 4 Trạm Giao Dịch */
+.exp-shop-relic-shelf {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 4px;
+    border: 1.5px solid rgba(192, 132, 252, 0.65);
+    background: linear-gradient(90deg, rgba(59, 7, 100, 0.48), rgba(15, 23, 42, 0.92));
+}
+.exp-shop-relic-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+.exp-shop-relic-info {
+    min-width: 0;
+    flex: 1;
+}
+.exp-shop-relic-kicker {
+    display: block;
+    font-family: var(--exp-font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #d8b4fe;
+    letter-spacing: 0.05em;
+}
+.exp-shop-relic-name {
+    font-family: var(--exp-font-head);
+    font-size: 13px;
+    font-weight: 800;
+    color: #fef08a;
+}
+.exp-shop-relic-desc {
+    font-size: 11px;
+    color: #e2e8f0;
+    line-height: 1.35;
+}
+.exp-shop-relic-buy-btn {
+    padding: 7px 12px;
+    border-radius: 3px;
+    border: 1px solid #fbbf24;
+    background: rgba(126, 34, 206, 0.72);
+    color: #fef08a;
+    font-family: var(--exp-font-head);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.exp-shop-relic-buy-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Chip Tụ Lực của địch trong Battle (để Vương Miện Lorenzo cắt chiêu) */
+.exp-st-chip.charge {
+    border-color: rgba(251, 146, 60, 0.85);
+    background: rgba(154, 52, 18, 0.55);
+    color: #ffedd5;
+}
+
+@media (max-width: 900px) {
+    .exp-relic-grid,
+    .exp-relic-grid.cols-2,
+    .exp-f76-relic-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+}
+@media (max-width: 768px) {
+    .exp-relic-picker-screen {
+        height: auto;
+        min-height: 100%;
+        overflow: visible;
+        padding: 7px 8px 0;
+        gap: 6px;
+    }
+    .exp-relic-head {
+        gap: 2px;
+        padding-bottom: 5px;
+    }
+    .exp-relic-title {
+        font-size: 14px;
+    }
+    .exp-relic-sub {
+        font-size: 10.5px;
+        line-height: 1.25;
+    }
+    .exp-relic-grid,
+    .exp-relic-grid.cols-2 {
+        margin: 0;
+        gap: 6px;
+    }
+    .exp-relic-card {
+        min-height: 0;
+        padding: 7px 8px 6px;
+        gap: 5px;
+    }
+    .exp-relic-card-top {
+        gap: 7px;
+        padding-bottom: 5px;
+    }
+    .exp-relic-ico-frame {
+        width: 34px;
+        height: 34px;
+        padding: 3px;
+    }
+    .exp-relic-ico-frame img {
+        width: 24px;
+        height: 24px;
+    }
+    .exp-relic-name {
+        font-size: 12.5px;
+    }
+    .exp-relic-desc {
+        padding: 5px 7px;
+        font-size: 10.5px;
+        line-height: 1.3;
+    }
+    .exp-relic-card-cta {
+        padding: 5px 8px;
+        font-size: 11px;
+    }
+    .exp-relic-footer {
+        position: sticky;
+        bottom: 0;
+        z-index: 12;
+        background: #0b121c;
+        border-top: 1px solid rgba(192, 132, 252, 0.45);
+        margin: auto -8px 0;
+        padding: 7px 8px 8px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+    .exp-relic-skip-btn,
+    .exp-relic-salvage-btn {
+        width: 100%;
+        flex: none;
+        min-height: 34px;
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+    .exp-shop-relic-shelf {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .exp-shop-relic-buy-btn {
+        width: 100%;
+    }
+    .exp-map-relic-btn {
+        width: 100%;
+        text-align: center;
+    }
+    #expeditionOverlay[data-screen="battle"] .exp-battle-ctrl {
+        flex-wrap: wrap !important;
+    }
+    #expeditionOverlay[data-screen="battle"] .exp-bctrl-btn.is-relic-act {
+        font-size: 10.5px;
+        padding: 0 7px;
+        height: 30px;
+    }
+}
+
+/* ============================================================================
+ * V6.2c: TINH CHỈNH DẢI CỔ VẬT TRONG TRẬN + HUD 3 Ô + TRỤ CỘT 3 TIẾN SÂU 2 TẦNG
+ * ============================================================================ */
+
+/* Dải nút Cổ Vật chủ động nổi gọn dưới-trái sân đấu (tách hẳn khỏi .exp-battle-ctrl) */
+.exp-battle-relic-dock {
+    position: relative;
+    z-index: 13;
+    flex-shrink: 0;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 14px 8px;
+    padding: 4px 8px;
+    max-width: calc(100% - 28px);
+    border-radius: 3px;
+    border: 1px solid rgba(192, 132, 252, 0.62);
+    border-left: 3px solid #c084fc;
+    background: rgba(11, 16, 30, 0.92);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.62);
+}
+.exp-battle-relic-dock-lbl {
+    font-family: var(--exp-font-mono);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #d8b4fe;
+    white-space: nowrap;
+}
+.exp-battle-relic-dock-btns {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+.exp-relic-dock-btn {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 2px;
+    border: 1px solid rgba(192, 132, 252, 0.85);
+    background: linear-gradient(180deg, rgba(107, 33, 168, 0.90), rgba(59, 7, 100, 0.96));
+    color: #fef08a;
+    font-family: var(--exp-font-head);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+.exp-relic-dock-btn:hover:not(:disabled) {
+    border-color: #fbbf24;
+    background: linear-gradient(180deg, rgba(147, 51, 234, 0.95), rgba(88, 28, 135, 0.98));
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+}
+.exp-relic-dock-btn.is-cooldown,
+.exp-relic-dock-btn:disabled {
+    opacity: 0.96;
+    border-color: rgba(192, 132, 252, 0.65);
+    background: #1b1830;
+    color: #f3e8ff;
+    cursor: not-allowed;
+    box-shadow: inset 0 0 0 1px rgba(216, 180, 254, 0.18);
+}
+.exp-relic-dock-btn.is-kremvh-armed,
+.exp-relic-dock-btn.is-kremvh-armed:disabled {
+    opacity: 1;
+    border-color: #f87171;
+    background: linear-gradient(180deg, rgba(185, 28, 28, 0.94), rgba(127, 29, 29, 0.98));
+    color: #fef08a;
+    box-shadow: 0 0 10px rgba(248, 113, 113, 0.55);
+}
+
+/* Đảm bảo .exp-log-box luôn rộng thoáng, không cắt mép trên dòng đầu trong Battle (V6.2d Fix #3) */
+@media (min-width: 769px) {
+    #expeditionOverlay[data-screen="battle"] .exp-log-box {
+        min-width: 280px;
+        height: 66px;
+        padding: 7px 10px;
+        justify-content: flex-start;
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
+    #expeditionOverlay[data-screen="battle"] .exp-log-line {
+        font-size: 10.5px;
+        line-height: 1.38;
+        padding: 0.5px 0;
+    }
+    #expeditionOverlay[data-screen="battle"] .exp-log-line:first-child {
+        margin-top: 0;
+    }
+    .exp-party-head {
+        flex-wrap: wrap;
+        row-gap: 4px;
+    }
+    .exp-party-pwr {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+/* Dải Cổ Vật 24×24px trên Top Bar cho Mobile (ẩn Desktop) */
+.exp-top-relic-row {
+    display: none;
+}
+
+/* Chip Tầng +1 (cam-đỏ) & Tầng +2 (tím phóng xạ) trên thanh Chiến Dịch & Battle HUD */
+.exp-ov-hud-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+.exp-ov-hud-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-family: var(--exp-font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.3;
+}
+.exp-ov-hud-chip.is-tier1 {
+    border: 1.5px solid #f97316;
+    background: linear-gradient(90deg, rgba(154, 52, 18, 0.84), rgba(127, 29, 29, 0.84));
+    color: #ffedd5;
+    box-shadow: 0 0 8px rgba(249, 115, 22, 0.40);
+}
+.exp-ov-hud-chip.is-tier2 {
+    border: 1.5px solid #c084fc;
+    background: linear-gradient(90deg, rgba(88, 28, 135, 0.88), rgba(59, 7, 100, 0.90));
+    color: #f3e8ff;
+    box-shadow: 0 0 10px rgba(192, 132, 252, 0.52);
+}
+.exp-ov-hud-tooltip {
+    display: none;
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 290px;
+    max-width: calc(100vw - 28px);
+    z-index: 52;
+    padding: 8px 10px;
+    border-radius: 3px;
+    border: 1.5px solid #f97316;
+    background: #0c1220;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.86);
+    text-align: left;
+    pointer-events: none;
+}
+.exp-ov-hud-tooltip.is-tier2 {
+    border-color: #c084fc;
+}
+.exp-ov-hud-wrap:hover .exp-ov-hud-tooltip,
+.exp-ov-hud-wrap.is-open .exp-ov-hud-tooltip {
+    display: block;
+}
+.exp-ov-tip-title {
+    font-family: var(--exp-font-head);
+    font-size: 12px;
+    font-weight: 800;
+    color: #fde68a;
+    margin-bottom: 3px;
+}
+.exp-ov-tip-line {
+    font-size: 11px;
+    line-height: 1.38;
+    color: #e2e8f0;
+}
+.exp-campaign-banner.is-ov-tier1 {
+    border-color: rgba(249, 115, 22, 0.78);
+    background: linear-gradient(90deg, rgba(124, 45, 18, 0.42), rgba(9, 14, 22, 0.94));
+}
+.exp-campaign-banner.is-ov-tier2 {
+    border-color: rgba(192, 132, 252, 0.82);
+    background: linear-gradient(90deg, rgba(88, 28, 135, 0.48), rgba(9, 14, 22, 0.95));
+}
+.exp-camp-reward-pill.is-ov-t1 {
+    border-color: #f97316;
+    color: #fed7aa;
+    background: rgba(154, 52, 18, 0.50);
+}
+.exp-camp-reward-pill.is-ov-t2 {
+    border-color: #c084fc;
+    color: #f3e8ff;
+    background: rgba(88, 28, 135, 0.56);
+}
+
+/* Pill Tầng +1 / +2 & Quá Tải Lò Phản Ứng trên Battle HUD */
+.exp-battle-loc {
+    flex-wrap: wrap;
+}
+.exp-battle-ov-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 2px;
+    font-family: var(--exp-font-mono);
+    font-size: 10.5px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.exp-battle-ov-pill.is-tier1 {
+    border: 1px solid #f97316;
+    background: rgba(154, 52, 18, 0.75);
+    color: #ffedd5;
+}
+.exp-battle-ov-pill.is-tier2 {
+    border: 1px solid #c084fc;
+    background: rgba(88, 28, 135, 0.82);
+    color: #f3e8ff;
+}
+.exp-battle-reactor-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 2px;
+    border: 1px solid #34d399;
+    background: rgba(6, 78, 59, 0.72);
+    color: #a7f3d0;
+    font-family: var(--exp-font-mono);
+    font-size: 10.5px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Pin & Badge Chốt Chặn tạm thời trên Bản Đồ */
+.exp-map-pin.is-choke-node {
+    border-color: #f97316 !important;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.36), 0 0 16px rgba(239, 68, 68, 0.72) !important;
+    z-index: 17;
+}
+.exp-choke-marker {
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 19;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.exp-choke-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 2px;
+    border: 1px solid #fb923c;
+    background: rgba(124, 45, 18, 0.96);
+    color: #ffedd5;
+    font-family: var(--exp-font-head);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.78);
+}
+.exp-pin-tag.is-choke-pin-tag {
+    background: #c2410c;
+    color: #fff7ed;
+    border-color: #fdba74;
+}
+.exp-insp-badge.choke {
+    background: rgba(154, 52, 18, 0.56);
+    border-color: #fb923c;
+    color: #ffedd5;
+}
+
+/* Màn Bảng Quyết Định Sau Trùm (OVERSTAY_DECIDE) */
+.exp-ov-decide-screen {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 0%, rgba(255, 107, 43, 0.14), rgba(7, 11, 18, 0.97) 68%);
+}
+.exp-ov-decide-card {
+    width: 100%;
+    max-width: 820px;
+    padding: 16px 18px;
+    border-radius: 4px;
+    border: 1.5px solid rgba(255, 107, 43, 0.68);
+    background: #090e16;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.82);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.exp-ov-decide-head {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    padding-bottom: 10px;
+}
+.exp-ov-kicker {
+    display: inline-block;
+    font-family: var(--exp-font-mono);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #fbbf24;
+    margin-bottom: 4px;
+}
+.exp-ov-title {
+    margin: 0 0 6px;
+    font-family: var(--exp-font-head);
+    font-size: 18px;
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+}
+.exp-ov-sub {
+    margin: 0;
+    font-size: 12.5px;
+    color: #cbd5e1;
+    line-height: 1.45;
+}
+.exp-ov-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.exp-ov-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 13px 14px;
+    border-radius: 4px;
+    border: 1.5px solid rgba(148, 163, 184, 0.30);
+    background: #0d1522;
+}
+.exp-ov-box.is-safe {
+    border-color: rgba(52, 211, 153, 0.72);
+    background: linear-gradient(180deg, rgba(6, 78, 59, 0.30), rgba(11, 18, 28, 0.96));
+}
+.exp-ov-box.is-push-t1 {
+    border-color: rgba(249, 115, 22, 0.80);
+    background: linear-gradient(180deg, rgba(124, 45, 18, 0.34), rgba(11, 18, 28, 0.96));
+}
+.exp-ov-box.is-push-t2 {
+    border-color: rgba(192, 132, 252, 0.85);
+    background: linear-gradient(180deg, rgba(88, 28, 135, 0.38), rgba(11, 18, 28, 0.96));
+}
+.exp-ov-box-top {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.exp-ov-box-tag {
+    align-self: flex-start;
+    padding: 2px 7px;
+    border-radius: 2px;
+    font-family: var(--exp-font-mono);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+}
+.exp-ov-box-tag.is-safe {
+    background: rgba(16, 185, 129, 0.20);
+    border: 1px solid #34d399;
+    color: #a7f3d0;
+}
+.exp-ov-box-tag.is-t1 {
+    background: rgba(249, 115, 22, 0.22);
+    border: 1px solid #fb923c;
+    color: #ffedd5;
+}
+.exp-ov-box-tag.is-t2 {
+    background: rgba(168, 85, 247, 0.24);
+    border: 1px solid #c084fc;
+    color: #f3e8ff;
+}
+.exp-ov-box-title {
+    margin: 0;
+    font-family: var(--exp-font-head);
+    font-size: 16px;
+    font-weight: 800;
+    color: #f8fafc;
+}
+.exp-ov-sure-box {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(52, 211, 153, 0.55);
+    background: rgba(4, 16, 14, 0.86);
+}
+.exp-ov-sure-lbl {
+    font-size: 12px;
+    font-weight: 700;
+    color: #a7f3d0;
+}
+.exp-ov-sure-val {
+    font-family: var(--exp-font-mono);
+    font-size: 18px;
+    font-weight: 800;
+    color: #fde68a;
+}
+.exp-ov-perk-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+.exp-ov-perk-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 2px;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: rgba(15, 23, 42, 0.90);
+    color: #e2e8f0;
+    font-size: 11px;
+    font-weight: 700;
+}
+.exp-ov-perk-chip.is-t1 {
+    border-color: rgba(251, 191, 36, 0.65);
+    color: #fef08a;
+}
+.exp-ov-perk-chip.is-t2 {
+    border-color: rgba(52, 211, 153, 0.68);
+    color: #a7f3d0;
+}
+.exp-ov-perk-chip.is-lb {
+    border-color: #fbbf24;
+    background: rgba(120, 53, 15, 0.65);
+    color: #fef08a;
+}
+.exp-ov-nums-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+}
+.exp-ov-num-pill {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 3px;
+    background: rgba(8, 12, 20, 0.90);
+    border: 1px solid rgba(148, 163, 184, 0.30);
+}
+.exp-ov-num-pill span {
+    font-size: 10.5px;
+    color: #cbd5e1;
+    font-weight: 600;
+}
+.exp-ov-num-pill strong {
+    font-family: var(--exp-font-mono);
+    font-size: 14.5px;
+    font-weight: 800;
+}
+.exp-ov-num-pill.is-win {
+    border-color: rgba(251, 191, 36, 0.62);
+}
+.exp-ov-num-pill.is-win strong {
+    color: #fde68a;
+}
+.exp-ov-num-pill.is-insure {
+    border-color: rgba(248, 113, 113, 0.58);
+}
+.exp-ov-num-pill.is-insure strong {
+    color: #fecaca;
+}
+.exp-ov-box-note {
+    margin: 0;
+    font-size: 11.5px;
+    color: #cbd5e1;
+    line-height: 1.42;
+    flex: 1;
+}
+.exp-ov-cta-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 13px;
+}
+.exp-march-btn.is-ov-t1-cta {
+    border-color: #fb923c;
+    background: linear-gradient(180deg, #ea580c, #9a3412);
+    color: #fff7ed;
+}
+.exp-march-btn.is-ov-t2-cta {
+    border-color: #d8b4fe;
+    background: linear-gradient(180deg, #9333ea, #581c87);
+    color: #fef08a;
+}
+.exp-ext-directive-row.is-ov-t1 {
+    border-color: rgba(249, 115, 22, 0.72);
+    background: rgba(124, 45, 18, 0.32);
+    color: #ffedd5;
+}
+.exp-ext-directive-row.is-ov-t2 {
+    border-color: rgba(192, 132, 252, 0.78);
+    background: rgba(88, 28, 135, 0.36);
+    color: #f3e8ff;
+}
+
+@media (max-width: 768px) {
+    .exp-top-relic-row {
+        display: flex;
+        grid-column: 1 / -1;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 3px 6px;
+        border-radius: 2px;
+        border: 1px solid rgba(192, 132, 252, 0.42);
+        background: rgba(11, 16, 30, 0.94);
+        max-width: 100%;
+        min-width: 0;
+    }
+    .exp-top-relic-lbl {
+        font-family: var(--exp-font-mono);
+        font-size: 9.5px;
+        font-weight: 800;
+        color: #d8b4fe;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .exp-top-relic-row .exp-relic-hud-slots {
+        margin-left: 0;
+        gap: 4px;
+        flex-shrink: 0;
+    }
+    .exp-top-relic-row .exp-relic-hud-popover {
+        right: auto;
+        left: 0;
+    }
+    #expeditionOverlay[data-screen="map"] .exp-overstay-mini-chip {
+        display: none;
+    }
+    .exp-pursuer-alert-txt {
+        white-space: normal;
+        line-height: 1.25;
+    }
+    .exp-overstay-mini-chip {
+        margin-left: auto;
+        padding: 1px 6px;
+        border-radius: 2px;
+        font-family: var(--exp-font-mono);
+        font-size: 9px;
+        font-weight: 800;
+        white-space: nowrap;
+        flex-shrink: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .exp-overstay-mini-chip.is-tier1 {
+        border: 1px solid #f97316;
+        background: rgba(154, 52, 18, 0.82);
+        color: #ffedd5;
+    }
+    .exp-overstay-mini-chip.is-tier2 {
+        border: 1px solid #c084fc;
+        background: rgba(88, 28, 135, 0.86);
+        color: #f3e8ff;
+    }
+    .exp-battle-relic-dock {
+        margin: 0 6px 5px;
+        padding: 4px 6px;
+        max-width: calc(100% - 12px);
+        gap: 4px;
+    }
+    .exp-battle-relic-dock-lbl {
+        display: none;
+    }
+    .exp-relic-dock-btn {
+        height: 26px;
+        padding: 0 7px;
+        font-size: 10.5px;
+    }
+    .exp-ov-decide-screen {
+        height: auto;
+        min-height: 100%;
+        overflow: visible;
+        align-items: flex-start;
+        padding: 8px;
+        background: #070b12 !important;
+    }
+    .exp-ov-decide-card {
+        padding: 11px 10px;
+        gap: 10px;
+    }
+    .exp-ov-title {
+        font-size: 14.5px;
+    }
+    .exp-ov-sub {
+        font-size: 11px;
+    }
+    .exp-ov-choices {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+    .exp-ov-box {
+        padding: 10px;
+        gap: 8px;
+    }
+    .exp-ov-box-title {
+        font-size: 14px;
+    }
+    .exp-ov-sure-val {
+        font-size: 15.5px;
+    }
+    .exp-ov-num-pill strong {
+        font-size: 13px;
+    }
+    .exp-ov-cta-btn {
+        min-height: 36px;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+    .exp-ov-hud-chip {
+        font-size: 10px;
+        padding: 2px 6px;
+    }
+    .exp-ov-hud-tooltip {
+        left: 0;
+        width: 260px;
+    }
+}
+
+/* ============================================================================
+ * V6.2d — TRỤ CỘT 4: NÚT HÀNH ĐỘNG ĐẶC QUYỀN T-DOLL ([★ TÊN DOLL])
+ * - Viền vàng/lam tinh tế · Avatar cục bộ 28×28px · 1 dòng thoại nhập vai · Chip kết quả
+ * - 0 blur trên Mobile · 0 thanh chỉ số/buff thừa
+ * ============================================================================ */
+.exp-enc-btn.exp-quirk-choice-btn {
+    border: 1.5px solid rgba(251, 191, 36, 0.78);
+    background: linear-gradient(96deg, rgba(120, 53, 15, 0.34), rgba(14, 24, 42, 0.94) 55%, rgba(12, 74, 110, 0.34));
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.16);
+    padding: 9px 11px;
+    align-items: center;
+    gap: 10px;
+}
+.exp-enc-btn.exp-quirk-choice-btn.is-role {
+    border-color: rgba(56, 189, 248, 0.78);
+    background: linear-gradient(96deg, rgba(12, 74, 110, 0.38), rgba(11, 20, 34, 0.95) 58%, rgba(30, 58, 138, 0.28));
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.14);
+}
+.exp-enc-btn.exp-quirk-choice-btn:hover:not(:disabled) {
+    border-color: #fde047;
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.30);
+    transform: translateY(-1px);
+}
+.exp-enc-btn.exp-quirk-choice-btn.is-role:hover:not(:disabled) {
+    border-color: #7dd3fc;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
+}
+.exp-quirk-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    min-width: 0;
+    flex: 1;
+}
+.exp-quirk-ava {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 3px;
+    object-fit: cover;
+    object-position: top center;
+    border: 1.5px solid #fbbf24;
+    background: #0b1320;
+    margin-top: 1px;
+    flex-shrink: 0;
+}
+.exp-quirk-choice-btn.is-role .exp-quirk-ava {
+    border-color: #38bdf8;
+}
+.exp-quirk-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    flex: 1;
+    text-align: left;
+}
+.exp-quirk-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+.exp-quirk-doll-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 2px;
+    border: 1px solid #fbbf24;
+    background: rgba(120, 53, 15, 0.72);
+    color: #fef08a;
+    font-family: var(--exp-font-head);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+.exp-quirk-choice-btn.is-role .exp-quirk-doll-badge {
+    border-color: #38bdf8;
+    background: rgba(12, 74, 110, 0.72);
+    color: #bae6fd;
+}
+.exp-quirk-title {
+    font-family: var(--exp-font-head);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #f8fafc;
+    line-height: 1.25;
+}
+.exp-quirk-quote {
+    font-family: var(--exp-font-vi);
+    font-size: 11px;
+    font-style: italic;
+    color: #e2e8f0;
+    line-height: 1.35;
+}
+.exp-quirk-outcome-chip {
+    display: inline-flex;
+    align-self: flex-start;
+    margin-top: 2px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    border: 1px solid rgba(52, 211, 153, 0.48);
+    background: rgba(6, 78, 59, 0.34);
+    color: #a7f3d0;
+    font-family: var(--exp-font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.28;
+}
+.exp-quirk-right-pill {
+    flex-shrink: 0;
+    padding: 3px 7px;
+    border-radius: 2px;
+    border: 1px solid rgba(251, 191, 36, 0.72);
+    background: rgba(146, 64, 14, 0.52);
+    color: #fef08a;
+    font-family: var(--exp-font-mono);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+.exp-quirk-choice-btn.is-role .exp-quirk-right-pill {
+    border-color: rgba(56, 189, 248, 0.72);
+    background: rgba(7, 89, 133, 0.52);
+    color: #e0f2fe;
+}
+@media (max-width: 768px) {
+    .exp-enc-btn.exp-quirk-choice-btn {
+        padding: 8px 9px;
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+    .exp-quirk-title {
+        font-size: 12px;
+    }
+    .exp-quirk-quote {
+        font-size: 10.5px;
+    }
+    .exp-quirk-outcome-chip {
+        font-size: 9.5px;
+        white-space: normal;
+    }
+    .exp-quirk-right-pill {
+        display: none;
     }
 }
