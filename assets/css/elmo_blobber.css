@@ -653,6 +653,8 @@
     font-family: var(--exp-font-vi);
     font-size: 13px;
     font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.25;
     color: var(--exp-text);
     white-space: nowrap;
     overflow: hidden;
@@ -3043,7 +3045,8 @@ body.exp-overlay-open #easterToast {
         padding: 6px 5px;
         white-space: nowrap;
     }
-    .exp-dir-grid.is-loc-cards {
+    .exp-dir-grid.is-loc-cards,
+    .exp-dir-grid.is-loc-cards.cols-4 {
         grid-template-columns: 1fr !important;
         gap: 8px;
     }
@@ -5232,6 +5235,8 @@ body.hub-expedition-active #elmoCutsceneToggleBtn {
 .exp-dir-badge.accent-anomaly { border-color: #e879f9; color: #fae8ff; background: rgba(88, 28, 135, 0.62); }
 .exp-dir-badge.accent-arc { border-color: #38bdf8; color: #e0f2fe; background: rgba(12, 74, 110, 0.62); }
 .exp-dir-badge.accent-salvage { border-color: #94a3b8; color: #e2e8f0; background: rgba(30, 41, 59, 0.72); }
+.exp-dir-badge.accent-rumor { border-color: #f59e0b; color: #fef3c7; background: rgba(120, 53, 15, 0.66); }
+.exp-dir-badge.accent-event2 { border-color: #ff6b2b; color: #ffedd5; background: rgba(154, 52, 18, 0.68); }
 .exp-dir-badge.accent-rest { border-color: #34d399; color: #d1fae5; background: rgba(6, 78, 59, 0.62); }
 
 .exp-dir-btn.card-accent-shop { border-top: 3px solid #fbbf24; }
@@ -5239,6 +5244,9 @@ body.hub-expedition-active #elmoCutsceneToggleBtn {
 .exp-dir-btn.card-accent-elite { border-top: 3px solid #ff6b2b; }
 .exp-dir-btn.card-accent-anomaly { border-top: 3px solid #e879f9; }
 .exp-dir-btn.card-accent-arc { border-top: 3px solid #38bdf8; }
+.exp-dir-btn.card-accent-salvage { border-top: 3px solid #94a3b8; }
+.exp-dir-btn.card-accent-rumor { border-top: 3px solid #f59e0b; }
+.exp-dir-btn.card-accent-event2 { border-top: 3px solid #ff6b2b; box-shadow: inset 0 1px 0 rgba(255, 107, 43, 0.28); }
 .exp-dir-btn.card-accent-rest { border-top: 3px solid #34d399; }
 
 /* V6.0c: 29 Địa Danh Đặc Thù · 2 Đô Thị Lớn 3 Phân Khu · Sương Mù Radar · Bến Caravan · Cuốn S.P.E.C.I.A.L. */
@@ -5269,19 +5277,31 @@ body.hub-expedition-active #elmoCutsceneToggleBtn {
 }
 .exp-hub-wrap {
     width: 100%;
-    max-width: 920px;
+    max-width: 960px;
     display: flex;
     flex-direction: column;
     gap: 10px;
     align-items: center;
 }
 .exp-dir-grid.is-loc-cards {
-    max-width: 920px;
+    max-width: 960px;
     gap: 11px;
+    align-items: stretch;
+}
+.exp-dir-grid.is-loc-cards.cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 1040px;
+    gap: 9px;
+}
+@media (max-width: 1080px) {
+    .exp-dir-grid.is-loc-cards.cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 .exp-loc-card {
     padding: 10px 10px 12px !important;
     justify-content: flex-start !important;
+    height: 100%;
 }
 .exp-loc-card .exp-dir-sub {
     -webkit-line-clamp: 3;
@@ -8278,7 +8298,8 @@ body.elmo-tab-hidden .exp-picker-backdrop * {
         padding: 6px 5px;
         white-space: nowrap;
     }
-    .exp-dir-grid.is-loc-cards {
+    .exp-dir-grid.is-loc-cards,
+    .exp-dir-grid.is-loc-cards.cols-4 {
         grid-template-columns: 1fr !important;
         gap: 8px;
     }

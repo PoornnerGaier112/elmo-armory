@@ -1,22 +1,22 @@
 /* ============================================================================
- * ELMO ARMORY V6.0 — LIGHTWEIGHT OFFLINE PWA SERVICE WORKER (sw.js)
+ * ELMO ARMORY V6.1a — LIGHTWEIGHT OFFLINE PWA SERVICE WORKER (sw.js)
  * - Cache-First: CSS, Fonts (.woff/.woff2), lightweight UI icons, lazy-loaded elmo_arcade.js
  *   & runtime-cached assets/patrol/locations/, assets/patrol/perks_hd/ (KHÔNG precache!)
  *   (TUYỆT ĐỐI KHÔNG precache assets/videos/gacha/, assets/vn_sprites/, assets/voices/vn/,
  *    assets/voices/combat/, assets/bgm/vn/, assets/bgm/expedition/, assets/sfx/vn/,
- *    assets/sfx/combat_voices/, assets/bgm/arcade/, assets/voices/skills/, assets/patrol/
- *    hay assets/chibi_anim/ để giữ RAM Safari iPhone siêu nhẹ)
+ *    assets/sfx/combat_voices/, assets/bgm/arcade/, assets/voices/skills/, assets/patrol/,
+ *    assets/patrol/actions/ hay assets/chibi_anim/ để giữ RAM Safari iPhone siêu nhẹ)
  * - Network-First: index.html, vn_player.html, assets/data/*.js|json (trừ elmo_arcade.js),
  *   và Story/LN/VN JSON/JS
  * ============================================================================ */
-const CACHE_VER = "v6.0d";
+const CACHE_VER = "v6.1a";
 const CACHE_NAME = `elmo-armory-${CACHE_VER}`;
 
 const PRECACHE_URLS = [
     "./",
     "./manifest.json",
-    "./assets/css/elmo_main.css?v=6.0d",
-    "./assets/css/elmo_blobber.css?v=6.0d",
+    "./assets/css/elmo_main.css?v=6.1a",
+    "./assets/css/elmo_blobber.css?v=6.1a",
     "./assets/fonts/Monofonto.woff",
     "./assets/fonts/Overseer.woff",
     "./assets/logo_elmo.png",

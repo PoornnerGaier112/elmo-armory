@@ -16,8 +16,18 @@
         .replace(/'/g, "&#39;");
 
     const PREP_STORAGE_KEY = "elmo_exp_prep_v52a";
+    const LEGACY_EXP_META_KEY = "elmo_expedition_meta_v1";
+    const LEGACY_EXP_RUN_KEY = "elmo_expedition_run_v1";
     const ULTI_ANIM_STORAGE_KEY = "elmo_exp_ulti_anim_v53b";
     const MAP_LEGEND_STORAGE_KEY = "elmo_exp_map_legend_v53b2";
+    const SETTLEMENT_OR_SHOP_NODES = new Set([2, 7, 8, 11, 12, 14, 21, 24, 27]);
+    const ACTION_ART_DEFAULTS = {
+        scavenge: "assets/patrol/actions/act_scavenge.webp",
+        rest_camp: "assets/patrol/actions/act_rest_camp.webp",
+        rest_safe: "assets/patrol/actions/act_rest_safe.webp",
+        rumor_contract: "assets/patrol/actions/act_rumor_contract.webp",
+    };
+    const DYNAMIC_EVENT2_RATE = 0.45;
     const SPECIAL_COLS = [
         { k: "S", full: "Strength (Sức Mạnh)" },
         { k: "P", full: "Perception (Nhận Thức)" },
@@ -211,34 +221,257 @@
     ];
     const LOGISTICS_ALT_ID_SET = new Set(LOGISTICS_ALT_PERK_IDS.map((x) => x.id));
 
-    function getSafeExpMeta() {
-        const br = getBridge();
-        if (br && typeof br.getExpMeta === "function") return br.getExpMeta();
-        return {
-            v: 54,
-            techScrap: 0,
-            unlockedCompanions: ["auto_mr_handy"],
-            companionLevels: { auto_mr_handy: 1 },
-            salvagedFlags: {},
-            elmoUpgrades: { pin_cap: 0, start_caps: 0, start_kit: 0, rad_armor: 0, shop_disc: 0, scrap_yield: 0 },
-            seenAltPerks: [],
-            unlockedAltPerks: [],
-            awakenedChallenges: [],
-            unlockedV2Challenges: [],
-            stats: {
-                killsByType: { super_mutant: 0, robot: 0, insect: 0, animal: 0, abomination: 0 },
-                totalKills: 0, mysteriousStrangerProcs: 0, critStreakProcs: 0, glitchReboots: 0,
-                energyDmg: 0, meleeDmg: 0, closeKills: 0, x111OrRadClears: 0, jetUsed: 0,
-                chemsUsed: 0, vampireKills: 0, healItemsUsed: 0, powerArmorKills: 0,
-                outpostsCleared: 0, outpostsBrokenTactical: 0, campaignsCleared: [], seenEncounters: [],
+    function isPlainObject(v) {
+        return Boolean(v && typeof v === "object" && !Array.isArray(v));
+    }
+
+    function safeReadStorageJson(key) {
+        try {
+            const rawStr = localStorage.getItem(key);
+            if (!rawStr) return null;
+            return JSON.parse(rawStr);
+        } catch (_) {
+            return null;
+        }
+    }
+
+    function getActionArt(key) {
+        const data = getExpData();
+        const fromData = data && isPlainObject(data.actionArts) ? data.actionArts[key] : "";
+        return String(fromData || ACTION_ART_DEFAULTS[key] || ACTION_ART_DEFAULTS.scavenge);
+    }
+
+    function isInhabitedNode(orderOrNode) {
+        const ord = isPlainObject(orderOrNode) ? Number(orderOrNode.order || 0) : Number(orderOrNode || 0);
+        return SETTLEMENT_OR_SHOP_NODES.has(ord);
+    }
+
+    function sanitizeExpMeta(raw) {
+        const src = isPlainObject(raw) ? raw : {};
+        const rawComps = Array.isArray(src.unlockedCompanions)
+            ? Array.from(new Set(src.unlockedCompanions.map((x) => String(x || "").trim()).filter(Boolean)))
+            : [];
+        if (!rawComps.includes("auto_mr_handy")) rawComps.unshift("auto_mr_handy");
+
+        const compLevels = {};
+        if (isPlainObject(src.companionLevels)) {
+            Object.keys(src.companionLevels).forEach((cid) => {
+                const lv = Math.max(1, Math.min(3, Math.floor(Number(src.companionLevels[cid] || 1)) || 1));
+                compLevels[String(cid)] = lv;
+            });
+        }
+        rawComps.forEach((cid) => {
+            if (!compLevels[cid]) compLevels[cid] = 1;
+        });
+
+        const salvagedFlags = {};
+        if (isPlainObject(src.salvagedFlags)) {
+            Object.keys(src.salvagedFlags).forEach((k) => {
+                if (src.salvagedFlags[k]) salvagedFlags[String(k)] = true;
+            });
+        }
+
+        const upgKeys = ["pin_cap", "start_caps", "start_kit", "rad_armor", "shop_disc", "scrap_yield"];
+        const elmoUpgrades = {};
+        const rawUpg = isPlainObject(src.elmoUpgrades) ? src.elmoUpgrades : {};
+        upgKeys.forEach((k) => {
+            elmoUpgrades[k] = Math.max(0, Math.min(3, Math.floor(Number(rawUpg[k] || 0)) || 0));
+        });
+
+        const rawSt = isPlainObject(src.stats) ? src.stats : {};
+        const rawKbt = isPlainObject(rawSt.killsByType) ? rawSt.killsByType : {};
+        const cleanStats = {
+            killsByType: {
+                super_mutant: Math.max(0, Math.floor(Number(rawKbt.super_mutant || 0)) || 0),
+                robot: Math.max(0, Math.floor(Number(rawKbt.robot || 0)) || 0),
+                insect: Math.max(0, Math.floor(Number(rawKbt.insect || 0)) || 0),
+                animal: Math.max(0, Math.floor(Number(rawKbt.animal || 0)) || 0),
+                abomination: Math.max(0, Math.floor(Number(rawKbt.abomination || 0)) || 0),
             },
-            logisticsPurchases: { weekly: {}, monthly: {} },
-            clearedNodesEver: {},
-            dailyRunsUsed: 0,
-            dailyMax: 3,
-            weekKey: "",
-            monthKey: "",
+            totalKills: Math.max(0, Math.floor(Number(rawSt.totalKills || 0)) || 0),
+            mysteriousStrangerProcs: Math.max(0, Math.floor(Number(rawSt.mysteriousStrangerProcs || 0)) || 0),
+            critStreakProcs: Math.max(0, Math.floor(Number(rawSt.critStreakProcs || 0)) || 0),
+            glitchReboots: Math.max(0, Math.floor(Number(rawSt.glitchReboots || 0)) || 0),
+            energyDmg: Math.max(0, Math.floor(Number(rawSt.energyDmg || 0)) || 0),
+            meleeDmg: Math.max(0, Math.floor(Number(rawSt.meleeDmg || 0)) || 0),
+            closeKills: Math.max(0, Math.floor(Number(rawSt.closeKills || 0)) || 0),
+            x111OrRadClears: Math.max(0, Math.floor(Number(rawSt.x111OrRadClears || 0)) || 0),
+            jetUsed: Math.max(0, Math.floor(Number(rawSt.jetUsed || 0)) || 0),
+            chemsUsed: Math.max(0, Math.floor(Number(rawSt.chemsUsed || 0)) || 0),
+            vampireKills: Math.max(0, Math.floor(Number(rawSt.vampireKills || 0)) || 0),
+            healItemsUsed: Math.max(0, Math.floor(Number(rawSt.healItemsUsed || 0)) || 0),
+            powerArmorKills: Math.max(0, Math.floor(Number(rawSt.powerArmorKills || 0)) || 0),
+            outpostsCleared: Math.max(0, Math.floor(Number(rawSt.outpostsCleared || 0)) || 0),
+            outpostsBrokenTactical: Math.max(0, Math.floor(Number(rawSt.outpostsBrokenTactical || 0)) || 0),
+            campaignsCleared: Array.isArray(rawSt.campaignsCleared) ? rawSt.campaignsCleared.map(String).filter(Boolean) : [],
+            seenEncounters: Array.isArray(rawSt.seenEncounters) ? rawSt.seenEncounters.map(String).filter(Boolean) : [],
         };
+
+        const rawLp = isPlainObject(src.logisticsPurchases) ? src.logisticsPurchases : {};
+        const cleanLp = {
+            weekly: isPlainObject(rawLp.weekly) ? Object.assign({}, rawLp.weekly) : {},
+            monthly: isPlainObject(rawLp.monthly) ? Object.assign({}, rawLp.monthly) : {},
+        };
+
+        const cleanCleared = {};
+        if (isPlainObject(src.clearedNodesEver)) {
+            Object.keys(src.clearedNodesEver).forEach((k) => {
+                const n = Math.max(0, Math.floor(Number(src.clearedNodesEver[k] || 0)) || 0);
+                if (n > 0) cleanCleared[String(k)] = n;
+            });
+        }
+
+        const cleanCooldowns = {};
+        if (isPlainObject(src.squadCooldowns)) {
+            Object.keys(src.squadCooldowns).forEach((k) => {
+                const rec = src.squadCooldowns[k];
+                if (isPlainObject(rec)) {
+                    const untilVal = Math.floor(Number(rec.until || 0)) || 0;
+                    if (untilVal > 0) {
+                        cleanCooldowns[String(k)] = {
+                            until: untilVal,
+                            reason: String(rec.reason || "Bảo trì dã chiến").slice(0, 80),
+                        };
+                    }
+                }
+            });
+        }
+
+        const rawSpBonus = isPlainObject(src.specialBonus) ? src.specialBonus : {};
+        const cleanSpBonus = {};
+        ["S", "P", "E", "C", "I", "A", "L"].forEach((k) => {
+            cleanSpBonus[k] = Math.floor(Number(rawSpBonus[k] || 0)) || 0;
+        });
+
+        const dailyMax = Math.max(1, Math.floor(Number(src.dailyMax || 3)) || 3);
+        const dailyRunsUsed = Math.max(0, Math.min(dailyMax, Math.floor(Number(src.dailyRunsUsed || 0)) || 0));
+
+        return {
+            v: Math.max(61, Number(src.v || 61) || 61),
+            techScrap: Math.max(0, Math.floor(Number(src.techScrap || 0)) || 0),
+            unlockedCompanions: rawComps,
+            companionLevels: compLevels,
+            salvagedFlags,
+            salvagedChassis: isPlainObject(src.salvagedChassis) ? Object.assign({}, src.salvagedChassis) : {},
+            elmoUpgrades,
+            seenAltPerks: Array.isArray(src.seenAltPerks) ? Array.from(new Set(src.seenAltPerks.map(String).filter(Boolean))) : [],
+            unlockedAltPerks: Array.isArray(src.unlockedAltPerks) ? Array.from(new Set(src.unlockedAltPerks.map(String).filter(Boolean))) : [],
+            awakenedChallenges: Array.isArray(src.awakenedChallenges) ? Array.from(new Set(src.awakenedChallenges.map(String).filter(Boolean))) : [],
+            unlockedV2Challenges: Array.isArray(src.unlockedV2Challenges) ? Array.from(new Set(src.unlockedV2Challenges.map(String).filter(Boolean))) : [],
+            stats: cleanStats,
+            logisticsPurchases: cleanLp,
+            clearedNodesEver: cleanCleared,
+            squadCooldowns: cleanCooldowns,
+            questFlags: isPlainObject(src.questFlags) ? Object.assign({}, src.questFlags) : {},
+            visitedHubZones: isPlainObject(src.visitedHubZones) ? Object.assign({}, src.visitedHubZones) : {},
+            specialBonus: cleanSpBonus,
+            dailyRunsUsed,
+            dailyMax,
+            lastRunDate: typeof src.lastRunDate === "string" ? src.lastRunDate : "",
+            weekKey: typeof src.weekKey === "string" ? src.weekKey : "",
+            monthKey: typeof src.monthKey === "string" ? src.monthKey : "",
+        };
+    }
+
+    function loadExpMeta() {
+        let rawMeta = null;
+        try {
+            const br = getBridge();
+            if (br && typeof br.getExpMeta === "function") {
+                rawMeta = br.getExpMeta();
+            }
+        } catch (_) {
+            rawMeta = null;
+        }
+        if (!isPlainObject(rawMeta)) {
+            const legacyRaw = safeReadStorageJson(LEGACY_EXP_META_KEY);
+            if (isPlainObject(legacyRaw)) rawMeta = legacyRaw;
+        }
+        return sanitizeExpMeta(rawMeta);
+    }
+
+    function sanitizeRunState(raw) {
+        if (!isPlainObject(raw)) return null;
+        const r = raw;
+        if (!isPlainObject(r.discoveredNodes)) {
+            const discMap = {};
+            if (Array.isArray(r.discoveredNodes)) {
+                r.discoveredNodes.forEach((n) => {
+                    const ord = Number(n || 0);
+                    if (ord > 0) discMap[ord] = true;
+                });
+            }
+            r.discoveredNodes = discMap;
+        }
+        if (!Array.isArray(r.bossSuspects)) r.bossSuspects = [];
+        else r.bossSuspects = r.bossSuspects.map((x) => Number(x || 0)).filter((x) => x > 0);
+        if (!isPlainObject(r.flags)) {
+            r.flags = isPlainObject(r.questFlags) ? Object.assign({}, r.questFlags) : {};
+        }
+        r.questFlags = r.flags;
+        if (!isPlainObject(r.hubCleared)) {
+            r.hubCleared = isPlainObject(r.visitedHubZones) ? Object.assign({}, r.visitedHubZones) : {};
+        }
+        r.visitedHubZones = r.hubCleared;
+        const spDefaults = { S: 0, P: 0, E: 0, C: 0, I: 0, A: 0, L: 0 };
+        const rawSp = isPlainObject(r.specialBonuses)
+            ? r.specialBonuses
+            : (isPlainObject(r.specialBonus) ? r.specialBonus : {});
+        r.specialBonuses = Object.assign({}, spDefaults);
+        Object.keys(spDefaults).forEach((k) => {
+            r.specialBonuses[k] = Math.floor(Number(rawSp[k] || 0)) || 0;
+        });
+        r.specialBonus = r.specialBonuses;
+        if (!isPlainObject(r.clearedInRun)) r.clearedInRun = {};
+        if (!Array.isArray(r.clearedNonBaseOrderList)) r.clearedNonBaseOrderList = [];
+        if (!isPlainObject(r.locEventDone)) r.locEventDone = {};
+        if (!isPlainObject(r.nodeCardsByOrder)) r.nodeCardsByOrder = {};
+        if (!isPlainObject(r.nodeDynamicEvent2)) r.nodeDynamicEvent2 = {};
+        if (!Array.isArray(r.usedDynamicEvent2Ids)) r.usedDynamicEvent2Ids = [];
+        if (!isPlainObject(r.nodeRumorDone)) r.nodeRumorDone = {};
+        if (!isPlainObject(r.shopStockByOrder)) r.shopStockByOrder = {};
+        if (!isPlainObject(r.questMarkedNodes)) r.questMarkedNodes = {};
+        if (!isPlainObject(r.runBuffs)) r.runBuffs = {};
+        if (!Array.isArray(r.timedBuffs)) r.timedBuffs = [];
+        if (!isPlainObject(r.caravanPresence)) r.caravanPresence = {};
+        if (!isPlainObject(r.visitedEdges)) r.visitedEdges = {};
+        if (!Array.isArray(r.routeHistory)) r.routeHistory = [Number(r.currentOrder || r.startOrder || 1) || 1];
+        if (!Array.isArray(r.usedEncounterIds)) r.usedEncounterIds = [];
+        if (!isPlainObject(r.hackedSalvageState)) r.hackedSalvageState = {};
+        if (!Array.isArray(r.earnedSalvageFlags)) r.earnedSalvageFlags = [];
+        if (!Array.isArray(r.seenAltPerksInRun)) r.seenAltPerksInRun = [];
+        if (!Array.isArray(r.runAwakenedPerks)) r.runAwakenedPerks = [];
+        if (!isPlainObject(r.nodeAllies)) r.nodeAllies = {};
+        if (!isPlainObject(r.collectibles)) r.collectibles = { techDocs: 0, bloodSamples: 0 };
+        if (!Array.isArray(r.guestAssists)) r.guestAssists = [];
+        if (!isPlainObject(r.teamBuffs)) r.teamBuffs = { psycho: 0, jet: 0, med_x: 0 };
+        if (!Array.isArray(r.party)) r.party = [];
+        if (!Array.isArray(r.equippedPerks)) r.equippedPerks = [];
+        if (!Array.isArray(r.activePerks)) r.activePerks = [];
+        if (!Array.isArray(r.runPerks)) r.runPerks = [];
+        if (!isPlainObject(r.perkRanks)) r.perkRanks = {};
+        if (!isPlainObject(r.bag)) {
+            r.bag = {
+                stimpak: 2, quantum: 1, plasma_grenade: 1, psycho: 1,
+                jet: 0, med_x: 0, neural_defib: 1, alien_cell: 0, ar_flare: 0, x111_chem: 0, mini_nuke: 0,
+            };
+        }
+        if (!Array.isArray(r.logs)) r.logs = [];
+        if (!isPlainObject(r.decoyClearedNodes)) r.decoyClearedNodes = {};
+        return r;
+    }
+
+    function loadActiveRun() {
+        if (activeRun) return sanitizeRunState(activeRun);
+        const legacyRun = safeReadStorageJson(LEGACY_EXP_RUN_KEY);
+        if (isPlainObject(legacyRun) && Array.isArray(legacyRun.party) && legacyRun.party.length) {
+            return sanitizeRunState(legacyRun);
+        }
+        return null;
+    }
+
+    function getSafeExpMeta() {
+        return loadExpMeta();
     }
 
     function getElmoUpgradeLv(key) {
@@ -393,10 +626,32 @@
 
     function loadPrepPrefs() {
         try {
-            const raw = JSON.parse(localStorage.getItem(PREP_STORAGE_KEY) || "null");
-            if (raw && typeof raw === "object") {
-                if (Array.isArray(raw.perks)) selectedPerkSlugs = raw.perks.map(String).slice(0, 3);
-                if (typeof raw.companion === "string") selectedCompanionId = raw.companion;
+            const raw = safeReadStorageJson(PREP_STORAGE_KEY);
+            if (isPlainObject(raw)) {
+                if (Array.isArray(raw.perks)) {
+                    selectedPerkSlugs = raw.perks.map((x) => String(x || "").trim()).filter(Boolean).slice(0, 3);
+                } else {
+                    selectedPerkSlugs = [];
+                }
+                if (typeof raw.companion === "string" && raw.companion.trim()) {
+                    selectedCompanionId = raw.companion.trim();
+                } else {
+                    selectedCompanionId = "auto_mr_handy";
+                }
+            }
+        } catch (_) {
+            selectedPerkSlugs = [];
+            selectedCompanionId = "auto_mr_handy";
+        }
+        // Dọn/xác nhận an toàn key legacy nếu tồn tại để tránh corrupt JSON về sau
+        try {
+            const legMetaRaw = localStorage.getItem(LEGACY_EXP_META_KEY);
+            if (legMetaRaw) {
+                try { sanitizeExpMeta(JSON.parse(legMetaRaw)); } catch (_) {}
+            }
+            const legRunRaw = localStorage.getItem(LEGACY_EXP_RUN_KEY);
+            if (legRunRaw) {
+                try { sanitizeRunState(JSON.parse(legRunRaw)); } catch (_) {}
             }
         } catch (_) {}
     }
@@ -2152,58 +2407,40 @@
     // =========================================================================
     // 1. SẢNH BLUE ARCHIVE: HÀNG SUPPORT (#baSupportBar) + CỘT PHẢI (#patrolShell)
     // =========================================================================
-    function renderPrepShell() {
-        const shell = document.getElementById("patrolShell");
-        const supBar = document.getElementById("baSupportBar");
-        const br = getBridge();
-        if (!shell || !br) return;
+    function renderBaSupportBar(supBar, data, meta, units) {
+        if (!supBar) return;
+        try {
+            const hasData = Boolean(data && isPlainObject(data.perks) && isPlainObject(data.companions));
+            const perksMap = hasData ? data.perks : {};
+            const compsMap = hasData ? data.companions : {};
+            if (hasData) {
+                const unlockedSlugSet = getUnlockedPerkSlugSet(units);
+                selectedPerkSlugs = (Array.isArray(selectedPerkSlugs) ? selectedPerkSlugs : [])
+                    .filter((sl) => unlockedSlugSet.has(sl) && perksMap[sl])
+                    .slice(0, 3);
+                if (selectedPerkSlugs.length === 0) {
+                    selectedPerkSlugs = Array.from(unlockedSlugSet).filter((sl) => perksMap[sl]).slice(0, 3);
+                }
 
-        const snap = br.getSquadSnapshot();
-        const units = (snap.units || []).filter((u) => !NON_COMBAT_IDS.has(u.dollId));
-        const canLaunch = units.length > 0;
+                const unlockedCompSet = getUnlockedCompIdSet(meta);
+                if (!selectedCompanionId || !unlockedCompSet.has(selectedCompanionId)) {
+                    selectedCompanionId = Array.from(unlockedCompSet)[0] || "";
+                }
+            }
 
-        const data = getExpData();
-        if (!data) {
-            shell.innerHTML = `
-                <div class="exp-prep-head"><h4 class="exp-prep-title">VIỄN CHINH COMMONWEALTH</h4></div>
-                <div style="padding:18px 8px;color:#94a3b8;font-size:12px;">Đang nạp dữ liệu Bản Đồ 29 Địa Danh...</div>
-                <button type="button" class="exp-launch-btn" id="btnLaunchExpedition" ${canLaunch ? "" : "disabled"}>${canLaunch ? "▶ MỞ BẢN ĐỒ VIỄN CHINH" : "CẦN XẾP ÍT NHẤT 1 T-DOLL"}</button>
-            `;
-            if (supBar) supBar.innerHTML = "";
-            ensureDataLoaded().then((loaded) => { if (loaded) renderPrepShell(); }).catch(() => {});
-            return;
-        }
-
-        const meta = getSafeExpMeta();
-
-        const clearedEverCount = Object.keys(meta.clearedNodesEver || {}).filter((k) => Number(meta.clearedNodesEver[k]) > 0 && Number(k) >= 1 && Number(k) <= 29).length;
-        const pct = Math.round((clearedEverCount / 29) * 100);
-
-        const unlockedSlugSet = getUnlockedPerkSlugSet(units);
-        selectedPerkSlugs = selectedPerkSlugs.filter((sl) => unlockedSlugSet.has(sl) && data.perks[sl]).slice(0, 3);
-        if (selectedPerkSlugs.length === 0) {
-            selectedPerkSlugs = Array.from(unlockedSlugSet).filter((sl) => data.perks[sl]).slice(0, 3);
-        }
-
-        const unlockedCompSet = getUnlockedCompIdSet(meta);
-        if (selectedCompanionId && !unlockedCompSet.has(selectedCompanionId)) {
-            selectedCompanionId = Array.from(unlockedCompSet)[0] || "";
-        }
-
-        // --- DẢI SUPPORT NGAY DƯỚI SÂN KHẤU BLUE ARCHIVE (1 Ô ĐỒNG HÀNH + 3 Ô PERK CHỈ HUY) ---
-        if (supBar) {
-            const compObj = (selectedCompanionId && data.companions && data.companions[selectedCompanionId])
-                ? data.companions[selectedCompanionId]
+            const compObj = (selectedCompanionId && compsMap[selectedCompanionId])
+                ? compsMap[selectedCompanionId]
                 : null;
             const compLv = compObj ? getCompanionLevel(compObj.id, meta) : 1;
+            const compLabel = String((compObj && compObj.label) || "Đồng Hành").replace(/\s*\([^)]*\)/g, "");
             const compCardHtml = compObj
                 ? `
                     <button type="button" class="ba-sup-card is-comp active" data-open-comp-picker="1" title="Bấm để đổi Đồng Hành Ô #5 (Lv.${compLv}${compLv >= 3 ? " MAX" : ""})">
                         <span class="ba-sup-tag">ĐỒNG HÀNH #5 · <strong class="ba-comp-lv ${compLv >= 3 ? "is-max" : ""}">Lv.${compLv}</strong></span>
                         <div class="ba-sup-body">
-                            <div class="ba-sup-ava"><img src="${esc(compObj.sprite)}" alt="${esc(compObj.label)}" decoding="async"></div>
+                            <div class="ba-sup-ava"><img src="${esc(compObj.sprite || "assets/patrol/sprites/auto_mr_handy.webp")}" alt="${esc(compLabel)}" decoding="async"></div>
                             <div class="ba-sup-meta">
-                                <div class="ba-sup-name">${esc(compObj.label.replace(/\s*\([^)]*\)/g, ""))}</div>
+                                <div class="ba-sup-name">${esc(compLabel)}</div>
                                 <div class="ba-sup-sub">${esc(compObj.role || "Chi viện")}</div>
                             </div>
                         </div>
@@ -2218,7 +2455,7 @@
 
             const perkCardsHtml = [0, 1, 2].map((idx) => {
                 const sl = selectedPerkSlugs[idx] || "";
-                const pk = sl && data.perks ? data.perks[sl] : null;
+                const pk = sl && perksMap[sl] ? perksMap[sl] : null;
                 if (!pk) {
                     return `
                         <button type="button" class="ba-sup-card is-perk is-empty" data-open-perk-picker="1" title="Bấm mở kho 97 Perk Vault Girl (75 cơ bản · 4 Alt · 18 Challenge)">
@@ -2247,15 +2484,32 @@
                 <div class="ba-sup-group comp-group">${compCardHtml}</div>
                 <div class="ba-sup-group perks-group">${perkCardsHtml}</div>
             `;
+        } catch (err) {
+            try { console.error("[ElmoPatrol] renderBaSupportBar fallback:", err); } catch (_) {}
+            supBar.innerHTML = `
+                <div class="ba-sup-group comp-group">
+                    <button type="button" class="ba-sup-card is-comp is-empty" data-open-comp-picker="1"><span class="ba-sup-tag">ĐỒNG HÀNH #5</span><div class="ba-sup-empty-in">+ Chọn Đồng Hành</div></button>
+                </div>
+                <div class="ba-sup-group perks-group">
+                    ${[1, 2, 3].map((i) => `<button type="button" class="ba-sup-card is-perk is-empty" data-open-perk-picker="1"><span class="ba-sup-tag">PERK #${i}</span><div class="ba-sup-empty-in">+ Chọn Perk</div></button>`).join("")}
+                </div>
+            `;
         }
+    }
 
-        // --- CỘT PHẢI GỌN (BẢN ĐỒ 29 MỐC · XƯỞNG HẬU CẦN + SỔ KÝ ỨC 50/50 · 7 CỘT S.P.E.C.I.A.L. · CTA MỞ BẢN ĐỒ) ---
-        const mapImg = (data.mapConfig && data.mapConfig.image) || "assets/ln/map/north_commonwealth.jpg";
-        const upgCount = Object.values(meta.elmoUpgrades || {}).reduce((acc, v) => acc + Math.max(0, Number(v || 0)), 0);
+    function renderPatrolPrepPanel(shell, br, data, meta, units, canLaunch) {
+        if (!shell) return;
+        const clearedEverObj = isPlainObject(meta.clearedNodesEver) ? meta.clearedNodesEver : {};
+        const clearedEverCount = Object.keys(clearedEverObj).filter((k) => Number(clearedEverObj[k]) > 0 && Number(k) >= 1 && Number(k) <= 29).length;
+        const pct = Math.round((clearedEverCount / 29) * 100);
+        const mapImg = (data && data.mapConfig && data.mapConfig.image) || "assets/ln/map/north_commonwealth.jpg";
+        const upgObj = isPlainObject(meta.elmoUpgrades) ? meta.elmoUpgrades : {};
+        const upgCount = Object.values(upgObj).reduce((acc, v) => acc + Math.max(0, Number(v || 0) || 0), 0);
         const seenEncCnt = (meta.stats && Array.isArray(meta.stats.seenEncounters)) ? meta.stats.seenEncounters.length : 0;
-        const totalEncCnt = Array.isArray(data.encountersDb) ? data.encountersDb.length : 68;
-        const techScrapVal = Number(meta.techScrap || 0);
+        const totalEncCnt = (data && Array.isArray(data.encountersDb)) ? data.encountersDb.length : 68;
+        const techScrapVal = Math.max(0, Number(meta.techScrap || 0) || 0);
         const hasScrapAlert = techScrapVal >= 60;
+
         shell.innerHTML = `
             <div class="exp-prep-head">
                 <h4 class="exp-prep-title">VIỄN CHINH BẮC COMMONWEALTH</h4>
@@ -2264,10 +2518,10 @@
 
             <div class="exp-prep-map-card ba-map-card">
                 <div class="exp-prep-map-thumb">
-                    <img src="${esc(mapImg)}" alt="Bản đồ Bắc Commonwealth" decoding="async">
+                    <img src="${esc(mapImg)}" alt="Bản đồ Commonwealth" decoding="async">
                 </div>
                 <div class="exp-prep-map-meta">
-                    <div class="exp-prep-map-name">Bản Đồ Bắc Commonwealth</div>
+                    <div class="exp-prep-map-name">Bản Đồ Commonwealth</div>
                     <div class="exp-prep-map-sub">World Map FO1/2 · 29 Địa Danh · Sương Mù Radar · Bến Caravan</div>
                     <div class="exp-prep-progress-row">
                         <div class="exp-prep-bar"><div class="exp-prep-bar-fill" style="width:${pct}%;"></div></div>
@@ -2303,15 +2557,18 @@
 
             <div class="ba-right-cta-wrap">
                 ${(() => {
-                    const curSqIdx = typeof br.getActiveSquadIdx === "function" ? br.getActiveSquadIdx() : 0;
-                    const tgmOn = typeof br.isTgmActive === "function" && br.isTgmActive();
-                    const cdMap = (meta && meta.squadCooldowns) || {};
-                    const cdRec = cdMap[String(curSqIdx)] || null;
+                    const curSqIdx = (br && typeof br.getActiveSquadIdx === "function") ? br.getActiveSquadIdx() : 0;
+                    const tgmOn = Boolean(br && typeof br.isTgmActive === "function" && br.isTgmActive());
+                    const cdMap = isPlainObject(meta.squadCooldowns) ? meta.squadCooldowns : {};
+                    const cdRec = isPlainObject(cdMap[String(curSqIdx)]) ? cdMap[String(curSqIdx)] : null;
                     const remainMs = cdRec ? Math.max(0, Number(cdRec.until || 0) - Date.now()) : 0;
                     const onMaint = remainMs > 0;
-                    const allSq = typeof br.getAllSquadsSummary === "function" ? br.getAllSquadsSummary() : [];
-                    const readyOther = allSq.find((s) => s.idx !== curSqIdx && !s.onCooldown && s.unitCount > 0)
-                        || allSq.find((s) => s.idx !== curSqIdx && !s.onCooldown)
+                    let allSq = [];
+                    try {
+                        allSq = (br && typeof br.getAllSquadsSummary === "function") ? (br.getAllSquadsSummary() || []) : [];
+                    } catch (_) { allSq = []; }
+                    const readyOther = allSq.find((s) => s && s.idx !== curSqIdx && !s.onCooldown && s.unitCount > 0)
+                        || allSq.find((s) => s && s.idx !== curSqIdx && !s.onCooldown)
                         || null;
                     if (onMaint && !tgmOn) {
                         const hhmm = formatCooldownHHMM(remainMs);
@@ -2343,6 +2600,47 @@
                 })()}
             </div>
         `;
+    }
+
+    function renderPrepShell() {
+        const shell = document.getElementById("patrolShell");
+        const supBar = document.getElementById("baSupportBar");
+        const br = getBridge();
+        if (!shell || !br) return;
+
+        let units = [];
+        try {
+            const snap = br.getSquadSnapshot();
+            units = (snap && Array.isArray(snap.units) ? snap.units : []).filter((u) => u && !NON_COMBAT_IDS.has(u.dollId));
+        } catch (_) {
+            units = [];
+        }
+        const canLaunch = units.length > 0;
+        const meta = loadExpMeta();
+        const data = getExpData();
+
+        if (!data) {
+            shell.innerHTML = `
+                <div class="exp-prep-head"><h4 class="exp-prep-title">VIỄN CHINH COMMONWEALTH</h4></div>
+                <div style="padding:18px 8px;color:#94a3b8;font-size:12px;">Đang nạp dữ liệu Bản Đồ 29 Địa Danh...</div>
+                <button type="button" class="exp-launch-btn" id="btnLaunchExpedition" ${canLaunch ? "" : "disabled"}>${canLaunch ? "▶ MỞ BẢN ĐỒ VIỄN CHINH" : "CẦN XẾP ÍT NHẤT 1 T-DOLL"}</button>
+            `;
+            renderBaSupportBar(supBar, null, meta, units);
+            ensureDataLoaded()
+                .then((loaded) => { if (loaded) renderPrepShell(); })
+                .catch((err) => { try { console.error("[ElmoPatrol] ensureDataLoaded failed:", err); } catch (_) {} });
+            return;
+        }
+
+        try {
+            renderBaSupportBar(supBar, data, meta, units);
+            renderPatrolPrepPanel(shell, br, data, meta, units, canLaunch);
+        } catch (err) {
+            try { console.error("[ElmoPatrol] renderPrepShell fallback:", err); } catch (_) {}
+            const safeMeta = sanitizeExpMeta(null);
+            renderBaSupportBar(supBar, data, safeMeta, units);
+            renderPatrolPrepPanel(shell, br, data, safeMeta, units, canLaunch);
+        }
     }
 
     // =========================================================================
@@ -3724,10 +4022,12 @@
             clearedNonBaseOrderList: [],
             locEventDone: {},
             hubCleared: {},
+            visitedHubZones: {},
             questMarkedNodes: {},
             runBuffs: {},
             timedBuffs: [],
             specialBonuses: { S: 0, P: 0, E: 0, C: 0, I: 0, A: 0, L: 0 },
+            specialBonus: { S: 0, P: 0, E: 0, C: 0, I: 0, A: 0, L: 0 },
             xcellStepsLeft: 0,
             nextBattleShieldPct: 0,
             thicketDrainedAtStep: -1,
@@ -3736,6 +4036,9 @@
             visitedEdges: {},
             routeHistory: [startOrder],
             usedEncounterIds: [],
+            nodeDynamicEvent2: {},
+            usedDynamicEvent2Ids: [],
+            nodeRumorDone: {},
             flags: initFlags,
             questFlags: initFlags,
             hackedSalvageState: {},
@@ -3789,6 +4092,7 @@
                 `🚁 Tàu Elmo thả đội xuống [${startNodeLabel}] — Radar đánh dấu 4 tọa độ nghi vấn Vùng Đỏ.`,
             ],
         };
+        sanitizeRunState(activeRun);
         initRunDiscoveryAndSuspects();
 
         // Áp dụng thưởng Max HP nếu khởi đầu đã đủ Cộng Hưởng E [2]/[4]
@@ -4612,6 +4916,16 @@
                 };
             }
             if (kind === "salvage") {
+                if (isInhabitedNode(node)) {
+                    return {
+                        dir,
+                        kind: "rumor",
+                        badge: "📋 TIN ĐỒN & HỢP ĐỒNG",
+                        title: `Tin Đồn & Hợp Đồng · ${node.shortName}`,
+                        sub: "Hỏi tin trinh sát, nhận hợp đồng dọn mối họa ven làng hoặc đổi đồ tiếp tế nhanh.",
+                        accent: "rumor",
+                    };
+                }
                 return {
                     dir,
                     kind: "salvage",
@@ -5516,6 +5830,90 @@
             return;
         }
 
+        // V6.1a: Nhánh 📋 Tin Đồn & Hợp Đồng Địa Phương tại 9 Khu Dân Cư
+        if (choice.rumor_action) {
+            const ra = choice.rumor_action;
+            const payR = canPayChoiceCost(choice.cost);
+            if (!payR.ok) {
+                notify(`Không đủ điều kiện: ${payR.reason}!`);
+                return;
+            }
+            if (choice.cost) payChoiceCost(choice.cost);
+            if (ra === "intel") {
+                if (!activeRun.bossConfirmed) {
+                    const clueRes = grantBossClue(`Tin đồn ${node ? node.shortName : "địa phương"}`);
+                    const rmNode = clueRes && clueRes.removedOrder ? getNodeByOrder(clueRes.removedOrder) : null;
+                    activeRun.encounter.resultText = (choice.chaFreePass ? "★ CHA ≥ 7 (miễn phí): " : "")
+                        + (clueRes && clueRes.lockedNow
+                            ? `Dân định cư xác nhận hướng hành quân của địch — Radar đã khóa thẳng Hồng Tâm Boss!`
+                            : `Một trinh sát địa phương chỉ rõ hướng rút của đám đột kích — nhận +1 Manh Mối Boss${rmNode ? ` (loại trừ #${padOrder2(rmNode.order)} ${rmNode.shortName})` : ""}!`);
+                } else {
+                    const revealed = revealNearestFogNodes(node ? node.order : activeRun.currentOrder, 2);
+                    const names = revealed.map((o) => {
+                        const nn = getNodeByOrder(o);
+                        return `#${padOrder2(o)}${nn ? ` ${nn.shortName}` : ""}`;
+                    }).join(", ");
+                    activeRun.encounter.resultText = (choice.chaFreePass ? "★ CHA ≥ 7 (miễn phí): " : "")
+                        + (revealed.length
+                            ? `Dân địa phương vạch thẳng lộ trình an toàn trên bản đồ Pip-Boy — mở Sương Mù Radar cho ${revealed.length} mốc gần nhất: ${names}!`
+                            : `Toàn bộ khu vực quanh đây đã hiện sáng trên Radar — dân làng gửi tạm +25 Run Caps tiền công trinh sát!`);
+                    if (!revealed.length) adjustRunCaps(25);
+                }
+            } else if (ra === "quick_supply") {
+                activeRun.bag.stimpak = (activeRun.bag.stimpak || 0) + 1;
+                if (choice.supply_pin_mode) {
+                    adjustFusionCore(15);
+                    activeRun.encounter.resultText = `Giao dịch gọn bên quầy hậu cần (-30 Caps): nhận 1× Stimpak & nạp +15% Pin Fusion Core (➔ ${activeRun.fusionCore}%)!`;
+                } else {
+                    activeRun.bag.x111_chem = (activeRun.bag.x111_chem || 0) + 1;
+                    activeRun.encounter.resultText = "Giao dịch gọn bên quầy hậu cần (-30 Caps): nhận 1× Stimpak & 1× Thuốc X-111!";
+                }
+            }
+            if (node && activeRun.nodeRumorDone) activeRun.nodeRumorDone[node.order] = true;
+            activeRun.encounter.resolved = true;
+            playUi("grid_optimal");
+            addRunLog(`📋 Tin Đồn & Hợp Đồng (${node ? node.shortName : ""}): ${activeRun.encounter.resultText}`);
+            renderOverlayAll();
+            return;
+        }
+
+        // V6.1a: Nhánh Hòm Mù Chợ Đen (EVT2_BLACK_MARKET)
+        if (choice.black_market_mystery) {
+            const payM = canPayChoiceCost(choice.cost);
+            if (!payM.ok) {
+                notify(`Không đủ điều kiện: ${payM.reason}!`);
+                return;
+            }
+            if (choice.cost) payChoiceCost(choice.cost);
+            const roll = Math.random();
+            let openRw = 0;
+            if (roll < 0.40) {
+                openRw = 1;
+                activeRun.encounter.resultText = "🎲 Lật nắp hòm kẹp chì: bên trong là băng holotape huấn luyện tiền chiến — mở chọn ngay 1 Perk Vault Girl!";
+                addRunLog("🎲 Hòm Mù Chợ Đen (-50 Caps): trúng băng huấn luyện ➔ chọn 1 Perk Vault Girl!");
+            } else if (roll < 0.70) {
+                activeRun.bag.mini_nuke = (activeRun.bag.mini_nuke || 0) + 1;
+                activeRun.encounter.resultText = "☢️ Lật nắp hòm kẹp chì: một đầu đạn Mini Nuke còn nguyên ngòi nằm gọn trong lớp xốp chống sốc (+1× ☢️ Mini Nuke)!";
+                addRunLog("☢️ Hòm Mù Chợ Đen (-50 Caps): trúng 1× Mini Nuke!");
+            } else {
+                activeRun.runTechScrap = (activeRun.runTechScrap || 0) + 10;
+                activeRun.encounter.resultText = "🔩 Lật nắp hòm kẹp chì: chỉ toàn ống đồng rỉ và ốc vít vỡ vụn... vớt vát được +10 Tech Scrap.";
+                addRunLog("🔩 Hòm Mù Chợ Đen (-50 Caps): hòm phế liệu rỉ sét (+10 Tech Scrap).");
+            }
+            if (locMeta && locMeta.isDynamicEvent2 && activeRun.nodeDynamicEvent2 && activeRun.nodeDynamicEvent2[locMeta.order]) {
+                activeRun.nodeDynamicEvent2[locMeta.order].done = true;
+            }
+            markCurrentNodeCleared();
+            activeRun.encounter.resolved = true;
+            playUi(openRw > 0 || roll < 0.70 ? "grid_optimal" : "click");
+            if (openRw > 0) {
+                openRewardScreen("ENCOUNTER", openRw);
+                return;
+            }
+            renderOverlayAll();
+            return;
+        }
+
         // V6.0c: Nhánh Quest Móc Chéo (#07 Abernathy, #14 Graygarden, #21 Tenpines)
         if (choice.quest_action) {
             const qRes = executeCrossQuestAction(choice.quest_action, node ? node.order : 0);
@@ -6083,7 +6481,13 @@
             grantBossClue(`Tín hiệu ${enc.title}`);
         }
         if (locMeta && locMeta.order) {
-            if (locMeta.isMajorDistrict) {
+            if (locMeta.isDynamicEvent2) {
+                if (activeRun.nodeDynamicEvent2 && activeRun.nodeDynamicEvent2[locMeta.order]) {
+                    activeRun.nodeDynamicEvent2[locMeta.order].done = true;
+                }
+            } else if (locMeta.isRumorContract) {
+                if (activeRun.nodeRumorDone) activeRun.nodeRumorDone[locMeta.order] = true;
+            } else if (locMeta.isMajorDistrict) {
                 const hm = getHubDistrictsClearedMap(locMeta.order);
                 hm[locMeta.subKey] = true;
                 if (getRemainingHubDistricts(locMeta.order).length === 0 && window.__elmoAch && typeof window.__elmoAch.record === "function") {
@@ -6640,10 +7044,213 @@
         renderOverlayAll();
     }
 
+    // --- V6.1a: 📋 TIN ĐỒN & HỢP ĐỒNG ĐỊA PHƯƠNG (9 KHU DÂN CƯ) + ĐỘT BIẾN 2 SỰ KIỆN ĐẶC BIỆT ---
+    function revealNearestFogNodes(fromOrder, maxCount = 2) {
+        if (!activeRun) return [];
+        const data = getExpData();
+        if (!data || !Array.isArray(data.nodes)) return [];
+        if (!isPlainObject(activeRun.discoveredNodes)) activeRun.discoveredNodes = {};
+        const bossOrd = Number(activeRun.bossNodeId || 0);
+        const candidates = data.nodes
+            .filter((n) => n && !activeRun.discoveredNodes[n.order] && Number(n.order) !== bossOrd)
+            .map((n) => ({ order: Number(n.order), dist: getBfsDistance(Number(fromOrder || activeRun.currentOrder || 1), Number(n.order)) }))
+            .sort((a, b) => (a.dist - b.dist) || (a.order - b.order));
+        const revealed = [];
+        for (let i = 0; i < Math.min(maxCount, candidates.length); i++) {
+            const ord = candidates[i].order;
+            activeRun.discoveredNodes[ord] = true;
+            revealed.push(ord);
+        }
+        return revealed;
+    }
+
+    function openRumorContractScreen(targetNode) {
+        if (!activeRun) return false;
+        const node = targetNode || getNodeByOrder(activeRun.currentOrder);
+        if (!node) return false;
+        const spC = computeSquadSpecialMax(activeRun.party || []);
+        const chaVal = Number((spC.C && spC.C.val) || 0);
+        const chaFree = chaVal >= 7;
+        const needPin = Number(activeRun.fusionCore || 0) <= 60;
+        const contractCaps = 85 + Math.floor(Math.random() * 31);
+        const enemyPool = Number(node.tier || 1) >= 3
+            ? ["fo4_super_mutant", "fo4_raider_pa"]
+            : (Math.random() < 0.5 ? ["fo4_raider", "fo4_mongrel"] : ["fo4_raider", "fo4_feral_ghoul"]);
+        const bossLocked = Boolean(activeRun.bossConfirmed);
+
+        const choiceA = {
+            id: "A",
+            label: "Hỏi tin trinh sát từ dân địa phương",
+            desc: bossLocked
+                ? "Ngồi nghe đám gác cổng và dân buôn kể lại vết chân tuần tra — mở Sương Mù Radar cho 2 mốc phụ gần nhất."
+                : "Hỏi thăm đám lái buôn và dân gác cổng về lộ trình đám đột kích — nhận ngay +1 Manh Mối Boss.",
+            tag: bossLocked
+                ? (chaFree ? "CHA ≥ 7 miễn phí ➔ Mở Radar 2 mốc gần nhất" : "-20 Caps (hoặc CHA 7 miễn phí) ➔ Mở Radar 2 mốc gần nhất")
+                : (chaFree ? "CHA ≥ 7 miễn phí ➔ +1 Manh Mối Boss" : "-20 Caps (hoặc CHA 7 miễn phí) ➔ +1 Manh Mối Boss"),
+            rumor_action: "intel",
+            chaFreePass: chaFree,
+        };
+        if (!chaFree) choiceA.cost = { caps: 20 };
+
+        const choiceB = {
+            id: "B",
+            label: "Nhận hợp đồng dọn mối họa ven làng",
+            desc: `Đám quái và Raider lảng vảng ngoài hàng rào đang quấy phá tuyến tiếp tế của ${node.shortName}. Đánh dẹp 1 trận để nhận thù lao ngay.`,
+            tag: `⚔️ Giao tranh ➔ +${contractCaps} Run Caps · +15 Tech Scrap`,
+            trigger_combat: {
+                enemy_pool: enemyPool,
+                caps_mult: 1.0,
+                label: `Hợp Đồng Ven Làng · ${node.shortName}`,
+                victory_bundle: {
+                    caps: contractCaps,
+                    scrap: 15,
+                    log: `📋 Hoàn tất hợp đồng ven làng ${node.shortName}: nhận nóng +${contractCaps} Run Caps & +15 Tech Scrap!`,
+                },
+            },
+            result_ok: `Trưởng khu định cư gật đầu chốt kèo — đội hình Elmo tiến ra mép hàng rào dọn sạch mối họa cho ${node.shortName}!`,
+        };
+
+        const choiceC = {
+            id: "C",
+            label: needPin ? "Đổi đồ tiếp tế nhanh (Stimpak + Pin Fusion Core)" : "Đổi đồ tiếp tế nhanh (Stimpak + Thuốc X-111)",
+            desc: needPin
+                ? "Ghép nhanh một gói y tế kèm tế bào sạc nóng từ kho dự phòng khu định cư."
+                : "Mua gọn bộ y tế dã chiến kèm ống giải xạ X-111 từ quầy hậu cần dân cư.",
+            tag: needPin ? "-30 Caps ➔ 1× Stimpak · +15% Pin Fusion Core" : "-30 Caps ➔ 1× Stimpak · 1× Thuốc X-111",
+            cost: { caps: 30 },
+            rumor_action: "quick_supply",
+            supply_pin_mode: needPin,
+        };
+
+        activeRun.cameraPose = "center";
+        activeRun.encounter = {
+            def: {
+                id: `RUMOR_${padOrder2(node.order)}`,
+                signal: `📋 TIN ĐỒN & HỢP ĐỒNG · #${padOrder2(node.order)} ${node.shortName.toUpperCase()}`,
+                title: `Bảng Tin & Hậu Cần — ${node.shortName}`,
+                artImage: getActionArt("rumor_contract"),
+                artKind: "scene",
+                artCaption: `Khu định cư ${node.shortName} — Tin trinh sát & hợp đồng địa phương`,
+                desc: `Quanh bảng tin gỗ đóng đầy mẩu giấy viết tay ở ${node.shortName}, vài người gác cổng và lái buôn đang trao đổi tin đường sá bên ly nước lọc ấm. Chọn một đầu việc địa phương hoặc đổi nhanh hàng tiếp tế.`,
+                choices: [choiceA, choiceB, choiceC],
+            },
+            resolved: false,
+            resultText: "",
+            grantedPerk: false,
+            grantedPerkMinRank: 1,
+            isRoadEncounter: false,
+            isLocationEvent: true,
+            isRumorContract: true,
+            locMeta: { order: node.order, subKey: "rumor", isRumorContract: true },
+            awaitingSpecialBook: false,
+        };
+        activeRun.screen = "ENCOUNTER";
+        setExpeditionBgm("explore");
+        playUi("click");
+        addRunLog(`📋 Xem bảng Tin Đồn & Hợp Đồng tại #${padOrder2(node.order)} ${node.shortName}.`);
+        renderOverlayAll();
+        return true;
+    }
+
+    function getDynamicEvent2Pool() {
+        const data = getExpData();
+        if (data && Array.isArray(data.dynamicEvent2Pool) && data.dynamicEvent2Pool.length) {
+            return data.dynamicEvent2Pool;
+        }
+        return [];
+    }
+
+    function isEligibleForDynamicEvent2(node) {
+        if (!activeRun || !node) return false;
+        const ord = Number(node.order || 0);
+        if (ord === 10 || ord === 13) return false; // 2 Đô Thị Lớn đã có 3 Phân Khu Unique
+        if (activeRun.clearedInRun && activeRun.clearedInRun[ord]) return false;
+        if (isCampaignBossTargetNode(node) || isBossDecoyNode(node)) return false;
+        if (ord === 20 && isThicketStage2Ready()) return false;
+        return true;
+    }
+
+    function getOrRollDynamicEvent2(node) {
+        if (!isEligibleForDynamicEvent2(node)) return null;
+        if (!isPlainObject(activeRun.nodeDynamicEvent2)) activeRun.nodeDynamicEvent2 = {};
+        if (!Array.isArray(activeRun.usedDynamicEvent2Ids)) activeRun.usedDynamicEvent2Ids = [];
+        const ord = Number(node.order);
+        if (activeRun.nodeDynamicEvent2[ord]) {
+            const cached = activeRun.nodeDynamicEvent2[ord];
+            return cached.eventId ? cached : null;
+        }
+        const pool = getDynamicEvent2Pool().filter((e) => e && !activeRun.usedDynamicEvent2Ids.includes(e.id));
+        if (!pool.length || Math.random() >= DYNAMIC_EVENT2_RATE) {
+            activeRun.nodeDynamicEvent2[ord] = { rolled: true, eventId: "", replacedSlot: "", done: false };
+            return null;
+        }
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        const replacedSlot = Math.random() < 0.5 ? "center" : "right";
+        activeRun.usedDynamicEvent2Ids.push(picked.id);
+        const rec = { rolled: true, eventId: picked.id, replacedSlot, done: false };
+        activeRun.nodeDynamicEvent2[ord] = rec;
+        addRunLog(`⭐ Cảm biến ghi nhận biến cố thứ 2 tại #${padOrder2(ord)} ${node.shortName}: ${picked.title}!`);
+        return rec;
+    }
+
+    function getDynamicEvent2Def(evtId, node) {
+        const pool = getDynamicEvent2Pool();
+        const raw = pool.find((e) => e && e.id === evtId);
+        if (!raw) return null;
+        const def = JSON.parse(JSON.stringify(raw));
+        if (def.id === "EVT2_SQUAD_BANTER") {
+            const party = Array.isArray(activeRun && activeRun.party) ? activeRun.party : [];
+            const alive = party.filter((u) => u && !u.offline && u.hp > 0);
+            const picks = (alive.length >= 2 ? alive : party).filter(Boolean).slice(0, 2);
+            const nameA = picks[0] ? getUnitDisplayName(picks[0]) : "Đội trưởng Elmo";
+            const nameB = picks[1] ? getUnitDisplayName(picks[1]) : "Chỉ huy";
+            const locName = node ? node.shortName : "Commonwealth";
+            const banterLines = [
+                `Giữa khoảng lặng hiếm hoi ở ${locName}, ${nameA} gõ nhẹ hộp tiếp đạn vào đế giày cho rơi lớp bụi phóng xạ rồi liếc sang ${nameB}: "Đạn dược vùng này ẩm và dính cát quá. Nếu có năm phút, tôi chỉnh lại thước ngắm luôn cho gọn." ${nameB} khẽ gật đầu, đặt bình nước xuống thùng gỗ bên cạnh: "Ừ, tiện kiểm tra lại cảm biến với thay băng đi — chặng tới chắc chắn không yên ả đâu."`,
+                `Tựa lưng vào bức tường gạch nguội ở ${locName}, ${nameA} tháo băng đạn kiểm tra lò xo rồi nói nhỏ với ${nameB}: "Cảm giác đất hoang ở đây còn khô hơn cả khu vành đai cũ của Elmo. Xong đợt này chắc phải nhắc Mayling pha thêm cà phê đặc." ${nameB} bật cười khẽ, vỗ lên báng súng: "Giữ sức mà về tới tàu đã — chọn nhanh xem đội mình ưu tiên bảo dưỡng súng, hiệu chỉnh cảm biến hay chia khẩu phần trước?"`,
+            ];
+            def.desc = banterLines[(Number(node ? node.order : 1) + party.length) % banterLines.length];
+            def.artImage = isInhabitedNode(node) ? getActionArt("rest_safe") : getActionArt("rest_camp");
+            def.artCaption = `${nameA} & ${nameB} dừng chân giữa hành trình ${locName}`;
+        }
+        return def;
+    }
+
+    function openDynamicEvent2(targetNode, evtId) {
+        if (!activeRun) return false;
+        const node = targetNode || getNodeByOrder(activeRun.currentOrder);
+        if (!node) return false;
+        const def = getDynamicEvent2Def(evtId, node);
+        if (!def) return false;
+        activeRun.cameraPose = "center";
+        activeRun.encounter = {
+            def,
+            resolved: false,
+            resultText: "",
+            grantedPerk: false,
+            grantedPerkMinRank: 1,
+            isRoadEncounter: false,
+            isLocationEvent: true,
+            isDynamicEvent2: true,
+            locMeta: { order: node.order, subKey: def.id, isDynamicEvent2: true },
+            awaitingSpecialBook: false,
+        };
+        activeRun.screen = "ENCOUNTER";
+        setExpeditionBgm("explore");
+        playUi("click");
+        addRunLog(`⭐ Kích hoạt Biến Cố Thứ 2 tại #${padOrder2(node.order)}: ${def.title}`);
+        renderOverlayAll();
+        return true;
+    }
+
     // --- ⚙️ LỤC PHẾ LIỆU (SALVAGE + NHÁNH LIỀU "LỤC SÂU HƠN") ---
     function openSalvageScreen() {
         const node = getNodeByOrder(activeRun.currentOrder);
         if (!activeRun || !node) return;
+        if (isInhabitedNode(node)) {
+            openRumorContractScreen(node);
+            return;
+        }
         const radMult = activeRun.radstorm ? 2.0 : 1.0;
         const baseCaps = Math.round((30 + node.tier * 16) * radMult);
         const baseScrap = Math.round((10 + node.tier * 6) * (getSynergyTier("I") >= 2 ? 1.2 : 1) * radMult);
@@ -7577,7 +8184,13 @@
         // V6.0c: Cập nhật cờ hoàn thành địa danh / phân khu đô thị sau khi thắng trận từ Location Event
         if (b.locMetaAfterWin && b.locMetaAfterWin.order) {
             const lm = b.locMetaAfterWin;
-            if (lm.isMajorDistrict) {
+            if (lm.isDynamicEvent2) {
+                if (activeRun.nodeDynamicEvent2 && activeRun.nodeDynamicEvent2[lm.order]) {
+                    activeRun.nodeDynamicEvent2[lm.order].done = true;
+                }
+            } else if (lm.isRumorContract) {
+                if (activeRun.nodeRumorDone) activeRun.nodeRumorDone[lm.order] = true;
+            } else if (lm.isMajorDistrict) {
                 const hm = getHubDistrictsClearedMap(lm.order);
                 hm[lm.subKey] = true;
                 if (getRemainingHubDistricts(lm.order).length === 0 && window.__elmoAch && typeof window.__elmoAch.record === "function") {
@@ -10050,6 +10663,8 @@
         } else if (isThicket2) {
             // #20 THICKET EXCAVATIONS BIẾN HÌNH GIAI ĐOẠN 2 (loc_20b_thicket_drained.webp)
             const st2 = locDef && locDef.stage2;
+            const scavengeArt = getActionArt("scavenge");
+            const restCampArt = getActionArt("rest_camp");
             statusPillTxt = "☢️ BIẾN HÌNH GĐ2 · HỐ CẠN";
             statusPillCls = "boss";
             stageContent = `
@@ -10064,15 +10679,21 @@
                             <span class="exp-dir-title">${esc(st2 ? st2.subtitle : "Pháo Đài Raider Sully Mathis")}</span>
                             <span class="exp-dir-sub">${esc(st2 ? st2.desc : "")}</span>
                         </button>
-                        <button type="button" class="exp-dir-btn card-accent-salvage" data-exp-dir="salvage">
+                        <button type="button" class="exp-dir-btn exp-loc-card card-accent-salvage" data-exp-dir="salvage">
                             <span class="exp-dir-kbd">W</span>
+                            <div class="exp-loc-card-thumb">
+                                <img src="${esc(scavengeArt)}" alt="Lục Phế Liệu Bờ Mỏ Đá" decoding="async">
+                            </div>
                             <span class="exp-dir-badge accent-salvage">⚙️ LỤC PHẾ LIỆU</span>
                             <span class="exp-dir-title">Lục Phế Liệu Bờ Mỏ Đá</span>
                             <span class="exp-dir-sub">Thu gom Run Caps, Tech Scrap hoặc vật phẩm CAMP ven giàn máy bơm.</span>
                         </button>
-                        <button type="button" class="exp-dir-btn card-accent-rest" data-exp-dir="rest">
+                        <button type="button" class="exp-dir-btn exp-loc-card card-accent-rest" data-exp-dir="rest">
                             <span class="exp-dir-kbd">D</span>
-                            <span class="exp-dir-badge accent-rest">⛺ NGHỈ NGƠI / TRÚ ẨN</span>
+                            <div class="exp-loc-card-thumb">
+                                <img src="${esc(restCampArt)}" alt="Điểm Trú Ẩn Thicket" decoding="async">
+                            </div>
+                            <span class="exp-dir-badge accent-rest">⛺ TRÚ ẨN DÃ CHIẾN</span>
                             <span class="exp-dir-title">Điểm Trú Ẩn Thicket</span>
                             <span class="exp-dir-sub">Hồi 35% HP đội, Glitch Reboot miễn phí hoặc sửa 50% Robot Ô #5.</span>
                         </button>
@@ -10082,7 +10703,7 @@
         } else if (isCleared && isLocDone && !node.isShop) {
             // QUAY LẠI MỐC ĐÃ CLEARED: KHÔNG BẮT ĐÁNH LẠI SỰ KIỆN CŨ — MỞ MENU TIỆN ÍCH GỌN CÒN HIỆU LỰC
             const hasGalleriaShop = node.order === 23 && fl.galleria_shop_open && !fl.galleria_shop_closed;
-            const isPeacefulRest = Boolean(node.isBase || node.isSettlement || hasGalleriaShop);
+            const isPeacefulRest = Boolean(node.isBase || isInhabitedNode(node) || hasGalleriaShop);
             statusPillTxt = "✓ MỐC ĐÃ DỌN · TIỆN ÍCH";
             statusPillCls = "cleared";
             stageContent = `
@@ -10097,6 +10718,7 @@
                         <div class="exp-action-btns exp-cleared-utility-btns">
                             ${pendingQuest ? `<button type="button" class="exp-march-btn is-pip" data-cross-quest="${esc(pendingQuest.id)}">${esc(pendingQuest.label)}</button>` : ""}
                             ${hasGalleriaShop ? `<button type="button" class="exp-march-btn is-pip" data-open-shop="${node.order}">🛒 Quầy General Atomics Galleria</button>` : ""}
+                            ${isInhabitedNode(node) ? `<button type="button" class="exp-mode-btn" data-exp-dir="rumor">📋 Tin Đồn &amp; Hợp Đồng</button>` : ""}
                             ${isPeacefulRest ? `<button type="button" class="exp-mode-btn" data-exp-dir="rest">⛺ Nghỉ Ngơi An Toàn</button>` : ""}
                             <button type="button" class="exp-march-btn is-pip" data-exp-go-map="1">🗺️ MỞ BẢN ĐỒ ĐI TIẾP</button>
                         </div>
@@ -10104,11 +10726,57 @@
                 </div>
             `;
         } else if (node.isShop && locDef) {
-            // 4 TRẠM SHOP (#08 Drumlin, #11 Covenant, #12 Bunker Hill, #14 Graygarden)
+            // 4 TRẠM SHOP (#08 Drumlin, #11 Covenant, #12 Bunker Hill, #14 Graygarden) — CẤM LỤC PHẾ LIỆU, ĐỦ ẢNH .WEBP 100%
             const secDone = Boolean(fl[`sec_done_${node.order}`]);
             const shopClosed = (node.order === 11 && Boolean(fl.covenant_shop_closed || fl.covenant_hostile));
             const deezerReady = node.order === 11 && Boolean(fl.covenant_safe_passed) && !fl.covenant_hostile && !fl.deezer_lemonade_used;
             const orderUpPending = node.order === 8 && !fl.drumlin_order_up;
+            const rumorArt = getActionArt("rumor_contract");
+            const restSafeArt = getActionArt("rest_safe");
+            const dyn2 = getOrRollDynamicEvent2(node);
+            const dyn2Def = (dyn2 && dyn2.eventId) ? getDynamicEvent2Def(dyn2.eventId, node) : null;
+
+            const buildDyn2Card = (kbd) => {
+                if (!dyn2Def) return "";
+                const doneD2 = Boolean(dyn2 && dyn2.done);
+                return `
+                    <button type="button" class="exp-dir-btn exp-loc-card card-accent-event2 ${doneD2 ? "is-done" : ""}" id="expDyn2EventCardBtn" data-open-dyn2="${esc(dyn2Def.id)}" ${doneD2 ? "disabled" : ""}>
+                        <span class="exp-dir-kbd">${kbd}</span>
+                        <div class="exp-loc-card-thumb">
+                            <img src="${esc(dyn2Def.artImage)}" alt="${esc(dyn2Def.title)}" decoding="async">
+                            ${doneD2 ? `<span class="exp-loc-done-stamp">✓ ĐÃ XONG</span>` : `<span class="exp-loc-pin-stamp">⭐ BIẾN CỐ</span>`}
+                        </div>
+                        <span class="exp-dir-badge accent-event2">${esc(dyn2Def.badge || "⭐ BIẾN CỐ TẠI CHỖ")}</span>
+                        <span class="exp-dir-title">${esc(dyn2Def.title)}</span>
+                        <span class="exp-dir-sub">${esc(dyn2Def.cardSub || dyn2Def.desc)}</span>
+                    </button>
+                `;
+            };
+
+            const buildRumorCard = (kbd) => `
+                <button type="button" class="exp-dir-btn exp-loc-card card-accent-rumor" data-exp-dir="rumor">
+                    <span class="exp-dir-kbd">${kbd}</span>
+                    <div class="exp-loc-card-thumb">
+                        <img src="${esc(rumorArt)}" alt="Tin Đồn & Hợp Đồng ${esc(node.shortName)}" decoding="async">
+                    </div>
+                    <span class="exp-dir-badge accent-rumor">📋 TIN ĐỒN &amp; HỢP ĐỒNG</span>
+                    <span class="exp-dir-title">Tin Đồn &amp; Hợp Đồng ${esc(node.shortName)}</span>
+                    <span class="exp-dir-sub">Hỏi tin trinh sát (+1 Manh Mối), nhận hợp đồng dọn mối họa ven làng hoặc đổi nhanh đồ tiếp tế.</span>
+                </button>
+            `;
+
+            const buildSafeRestCard = (kbd) => `
+                <button type="button" class="exp-dir-btn exp-loc-card card-accent-rest" data-exp-dir="rest">
+                    <span class="exp-dir-kbd">${kbd}</span>
+                    <div class="exp-loc-card-thumb">
+                        <img src="${esc(restSafeArt)}" alt="Nghỉ Ngơi An Toàn ${esc(node.shortName)}" decoding="async">
+                    </div>
+                    <span class="exp-dir-badge accent-rest">⛺ NGHỈ NGƠI AN TOÀN 100%</span>
+                    <span class="exp-dir-title">Nghỉ Ngơi An Toàn · ${esc(node.shortName)}</span>
+                    <span class="exp-dir-sub">An toàn 100% — hồi 35% HP đội, Glitch Reboot miễn phí hoặc sửa 50% Robot Ô #5.</span>
+                </button>
+            `;
+
             let card1Badge = "🛒 TRẠM GIAO DỊCH";
             let card1Title = node.shopLabel || locDef.name;
             let card1Sub = "Mở 3 kệ: Dịch vụ · Kho đồ CAMP · Perk Vault Girl (0% Pin).";
@@ -10127,12 +10795,55 @@
                 card1Sub = "Game Show Đố Vui (+60 Caps) · Sửa Robot #5 -30% · Perk hệ INT.";
             }
 
-            let card2Html = "";
-            if (locDef.secondaryEvent) {
+            const shopCard1 = `
+                <button type="button" class="exp-dir-btn exp-loc-card card-accent-shop ${shopClosed ? "is-done" : ""}" data-open-shop="${node.order}" ${shopClosed ? "disabled" : ""}>
+                    <span class="exp-dir-kbd">A</span>
+                    <div class="exp-loc-card-thumb">
+                        <img src="${esc(activeBg)}" alt="${esc(card1Title)}" decoding="async">
+                    </div>
+                    <span class="exp-dir-badge accent-shop">${esc(card1Badge)}</span>
+                    <span class="exp-dir-title">${esc(card1Title)}</span>
+                    <span class="exp-dir-sub">${esc(card1Sub)}</span>
+                </button>
+            `;
+
+            const extraTopBtns = [];
+            if (pendingQuest) {
+                extraTopBtns.push(`<button type="button" class="exp-march-btn is-pip" data-cross-quest="${esc(pendingQuest.id)}">${esc(pendingQuest.label)}</button>`);
+            }
+            if (deezerReady) {
+                extraTopBtns.push(`<button type="button" class="exp-mode-btn" data-cross-quest="deezer_lemonade">🍋 Uống Nước Chanh Deezer miễn phí (+25% HP)</button>`);
+            }
+            if (node.order === 12 && locDef.secondaryEvent && !secDone) {
+                extraTopBtns.push(`<button type="button" class="exp-mode-btn" data-open-loc-event="12" data-loc-sub="secondary">📜 ${esc(locDef.secondaryEvent.title)}</button>`);
+            }
+
+            let shopCardsHtml = "";
+            let shopGridCls = "exp-dir-grid is-loc-cards";
+            if (node.order === 12) {
+                // #12 Bunker Hill: 4 thẻ đều có ảnh .webp (Shop · Caravan · Tin Đồn & Hợp Đồng · Nghỉ Ngơi An Toàn)
+                shopGridCls = "exp-dir-grid is-loc-cards cols-4";
+                const caravanCard = `
+                    <button type="button" class="exp-dir-btn exp-loc-card card-accent-shop" id="expOpenCaravanHubBtn" data-open-caravan-hub="1">
+                        <span class="exp-dir-kbd">W</span>
+                        <div class="exp-loc-card-thumb">
+                            <img src="${esc(activeBg)}" alt="Bến Đỗ Caravan Bunker Hill" decoding="async">
+                        </div>
+                        <span class="exp-dir-badge accent-shop">🚚 BẾN ĐỖ CARAVAN · 0% PIN</span>
+                        <span class="exp-dir-title">Hộ Tống Caravan Xuyên Bản Đồ</span>
+                        <span class="exp-dir-sub">${esc(locDef.caravanDesc || "Lucas Miller & Trashcan Carla đang chuẩn bị xuất phát lên phía Bắc.")}</span>
+                    </button>
+                `;
+                const cRumorOrDyn2 = (dyn2Def && dyn2.replacedSlot === "center") ? buildDyn2Card("D") : buildRumorCard("D");
+                const cRestOrDyn2 = (dyn2Def && dyn2.replacedSlot === "right") ? buildDyn2Card("R") : buildSafeRestCard("R");
+                shopCardsHtml = `${shopCard1}${caravanCard}${cRumorOrDyn2}${cRestOrDyn2}`;
+            } else if (locDef.secondaryEvent) {
+                // #11 Covenant & #14 Graygarden: 4 thẻ đều có ảnh .webp (Shop · Sự Kiện Phụ · Tin Đồn & Hợp Đồng · Nghỉ Ngơi An Toàn)
+                shopGridCls = "exp-dir-grid is-loc-cards cols-4";
                 const sec = locDef.secondaryEvent;
                 const secArt = sec.artImage || activeBg;
                 const westonTurnIn = node.order === 14 && fl.weston_water_fixed && !fl.weston_quest_returned;
-                card2Html = `
+                const secCard = `
                     <button type="button" class="exp-dir-btn exp-loc-card card-accent-${westonTurnIn ? "shop" : "arc"} ${(secDone && !westonTurnIn) ? "is-done" : ""}" data-open-loc-event="${node.order}" data-loc-sub="secondary" ${(secDone && !westonTurnIn) ? "disabled" : ""}>
                         <span class="exp-dir-kbd">W</span>
                         <div class="exp-loc-card-thumb">
@@ -10144,73 +10855,108 @@
                         <span class="exp-dir-sub">${esc(sec.desc)}</span>
                     </button>
                 `;
+                const cRumorOrDyn2 = (dyn2Def && dyn2.replacedSlot === "center") ? buildDyn2Card("D") : buildRumorCard("D");
+                const cRestOrDyn2 = (dyn2Def && dyn2.replacedSlot === "right") ? buildDyn2Card("R") : buildSafeRestCard("R");
+                shopCardsHtml = `${shopCard1}${secCard}${cRumorOrDyn2}${cRestOrDyn2}`;
             } else {
-                card2Html = `
-                    <button type="button" class="exp-dir-btn card-accent-salvage" data-exp-dir="salvage">
-                        <span class="exp-dir-kbd">W</span>
-                        <span class="exp-dir-badge accent-salvage">⚙️ LỤC PHẾ LIỆU</span>
-                        <span class="exp-dir-title">Kho Phế Liệu ${esc(node.shortName)}</span>
-                        <span class="exp-dir-sub">Đào đồ lấy Run Caps, Tech Scrap hoặc vật phẩm CAMP quanh khu vực.</span>
-                    </button>
-                `;
+                // #08 Drumlin Diner: 3 thẻ đều có ảnh .webp (Shop/Order Up · Tin Đồn & Hợp Đồng · Nghỉ Ngơi An Toàn)
+                const c2 = (dyn2Def && dyn2.replacedSlot === "center") ? buildDyn2Card("W") : buildRumorCard("W");
+                const c3 = (dyn2Def && dyn2.replacedSlot === "right") ? buildDyn2Card("D") : buildSafeRestCard("D");
+                shopCardsHtml = `${shopCard1}${c2}${c3}`;
             }
 
-            let card3Html = "";
-            if (node.order === 12) {
-                card3Html = `
-                    <button type="button" class="exp-dir-btn exp-loc-card card-accent-shop" id="expOpenCaravanHubBtn" data-open-caravan-hub="1">
-                        <span class="exp-dir-kbd">D</span>
-                        <div class="exp-loc-card-thumb">
-                            <img src="${esc(activeBg)}" alt="Bến Đỗ Caravan Bunker Hill" decoding="async">
-                        </div>
-                        <span class="exp-dir-badge accent-shop">🚚 BẾN ĐỖ CARAVAN · 0% PIN</span>
-                        <span class="exp-dir-title">Hộ Tống Caravan Xuyên Bản Đồ</span>
-                        <span class="exp-dir-sub">${esc(locDef.caravanDesc || "Lucas Miller & Trashcan Carla đang chuẩn bị xuất phát lên phía Bắc.")}</span>
-                    </button>
-                `;
-            } else {
-                card3Html = `
-                    <button type="button" class="exp-dir-btn card-accent-rest" data-exp-dir="rest">
-                        <span class="exp-dir-kbd">D</span>
-                        <span class="exp-dir-badge accent-rest">⛺ NGHỈ NGƠI AN TOÀN 100%</span>
-                        <span class="exp-dir-title">Trạm Nghỉ ${esc(node.shortName)}</span>
-                        <span class="exp-dir-sub">Hồi 35% HP đội, Glitch Reboot miễn phí hoặc sửa 50% Robot Ô #5.</span>
-                    </button>
-                `;
+            if (dyn2Def && !dyn2.done) {
+                statusPillTxt = "⭐ 2 SỰ KIỆN TẠI CHỖ";
+                statusPillCls = "boss";
             }
 
             stageContent = `
                 <div class="exp-hub-wrap">
                     ${caravanStripHtml}
-                    ${(pendingQuest || deezerReady) ? `
-                        <div class="exp-quest-turnin-strip">
-                            ${pendingQuest ? `<button type="button" class="exp-march-btn is-pip" data-cross-quest="${esc(pendingQuest.id)}">${esc(pendingQuest.label)}</button>` : ""}
-                            ${deezerReady ? `<button type="button" class="exp-mode-btn" data-cross-quest="deezer_lemonade">🍋 Uống Nước Chanh Deezer miễn phí (+25% HP)</button>` : ""}
-                        </div>
-                    ` : ""}
-                    <div class="exp-dir-grid is-loc-cards">
-                        <button type="button" class="exp-dir-btn exp-loc-card card-accent-shop ${shopClosed ? "is-done" : ""}" data-open-shop="${node.order}" ${shopClosed ? "disabled" : ""}>
-                            <span class="exp-dir-kbd">A</span>
-                            <div class="exp-loc-card-thumb">
-                                <img src="${esc(activeBg)}" alt="${esc(card1Title)}" decoding="async">
-                            </div>
-                            <span class="exp-dir-badge accent-shop">${esc(card1Badge)}</span>
-                            <span class="exp-dir-title">${esc(card1Title)}</span>
-                            <span class="exp-dir-sub">${esc(card1Sub)}</span>
-                        </button>
-                        ${card2Html}
-                        ${card3Html}
+                    ${extraTopBtns.length ? `<div class="exp-quest-turnin-strip">${extraTopBtns.join("")}</div>` : ""}
+                    <div class="${shopGridCls}">
+                        ${shopCardsHtml}
                     </div>
                 </div>
             `;
         } else {
-            // 23 ĐỊA DANH THƯỜNG CHƯA DỌN SỰ KIỆN ĐẶC THÙ: 3 THẺ CHUẨN QUY TẮC (⭐ SỰ KIỆN ĐẶC THÙ · ⚙️ LỤC PHẾ LIỆU · ⛺ NGHỈ NGƠI)
-            const restHint = (node.isBase || node.isSettlement || Number(node.tier || 1) <= 2)
+            // 23 ĐỊA DANH THƯỜNG CHƯA DỌN: 3 THẺ ĐỀU CÓ ẢNH .WEBP ĐỒNG ĐỀU + 9 KHU DÂN CƯ DÙNG TIN ĐỒN + 45% ĐỘT BIẾN 2 SỰ KIỆN
+            const isInhabited = isInhabitedNode(node);
+            const isSafeZoneRest = Boolean(node.isBase || isInhabited || Number(node.tier || 1) <= 2);
+            const scavengeArt = getActionArt("scavenge");
+            const rumorArt = getActionArt("rumor_contract");
+            const restArt = isInhabited || node.isBase ? getActionArt("rest_safe") : getActionArt("rest_camp");
+            const dyn2 = getOrRollDynamicEvent2(node);
+            const dyn2Def = (dyn2 && dyn2.eventId) ? getDynamicEvent2Def(dyn2.eventId, node) : null;
+
+            const restHint = isSafeZoneRest
                 ? "An toàn 100% — hồi 35% HP, Glitch Reboot miễn phí hoặc sửa 50% Robot Ô #5."
                 : "Vành Đai 3–4: tốn -6% Pin dựng rào điện an toàn hoặc nghỉ trần (25% bị đánh úp đêm).";
             const salvageHint = Number(node.tier || 1) >= 2
                 ? "Đào Run Caps, Tech Scrap hoặc vật phẩm CAMP (có tỷ lệ đụng quái bản địa canh đồ, thắng ăn đậm hơn)."
                 : "Đào Run Caps, Tech Scrap hoặc vật phẩm CAMP quanh khu vực.";
+
+            const buildDyn2StdCard = (kbd) => {
+                const doneD2 = Boolean(dyn2 && dyn2.done);
+                return `
+                    <button type="button" class="exp-dir-btn exp-loc-card card-accent-event2 ${doneD2 ? "is-done" : ""}" id="expDyn2EventCardBtn" data-open-dyn2="${esc(dyn2Def.id)}" ${doneD2 ? "disabled" : ""}>
+                        <span class="exp-dir-kbd">${kbd}</span>
+                        <div class="exp-loc-card-thumb">
+                            <img src="${esc(dyn2Def.artImage)}" alt="${esc(dyn2Def.title)}" decoding="async">
+                            ${doneD2 ? `<span class="exp-loc-done-stamp">✓ ĐÃ XONG</span>` : `<span class="exp-loc-pin-stamp">⭐ BIẾN CỐ</span>`}
+                        </div>
+                        <span class="exp-dir-badge accent-event2">${esc(dyn2Def.badge || "⭐ BIẾN CỐ TẠI CHỖ")}</span>
+                        <span class="exp-dir-title">${esc(dyn2Def.title)}</span>
+                        <span class="exp-dir-sub">${esc(dyn2Def.cardSub || dyn2Def.desc)}</span>
+                    </button>
+                `;
+            };
+
+            const card2Html = (dyn2Def && dyn2.replacedSlot === "center")
+                ? buildDyn2StdCard("W")
+                : (isInhabited
+                    ? `
+                        <button type="button" class="exp-dir-btn exp-loc-card card-accent-rumor" data-exp-dir="rumor">
+                            <span class="exp-dir-kbd">W</span>
+                            <div class="exp-loc-card-thumb">
+                                <img src="${esc(rumorArt)}" alt="Tin Đồn & Hợp Đồng ${esc(node.shortName)}" decoding="async">
+                            </div>
+                            <span class="exp-dir-badge accent-rumor">📋 TIN ĐỒN &amp; HỢP ĐỒNG</span>
+                            <span class="exp-dir-title">Tin Đồn &amp; Hợp Đồng ${esc(node.shortName)}</span>
+                            <span class="exp-dir-sub">Hỏi tin trinh sát (+1 Manh Mối), nhận hợp đồng dọn mối họa ven làng hoặc đổi nhanh đồ tiếp tế.</span>
+                        </button>
+                    `
+                    : `
+                        <button type="button" class="exp-dir-btn exp-loc-card card-accent-salvage" data-exp-dir="salvage">
+                            <span class="exp-dir-kbd">W</span>
+                            <div class="exp-loc-card-thumb">
+                                <img src="${esc(scavengeArt)}" alt="Lục Phế Liệu ${esc(node.shortName)}" decoding="async">
+                            </div>
+                            <span class="exp-dir-badge accent-salvage">⚙️ LỤC PHẾ LIỆU</span>
+                            <span class="exp-dir-title">Lục Phế Liệu ${esc(node.shortName)}</span>
+                            <span class="exp-dir-sub">${esc(salvageHint)}</span>
+                        </button>
+                    `);
+
+            const card3Html = (dyn2Def && dyn2.replacedSlot === "right")
+                ? buildDyn2StdCard("D")
+                : `
+                    <button type="button" class="exp-dir-btn exp-loc-card card-accent-rest" data-exp-dir="rest">
+                        <span class="exp-dir-kbd">D</span>
+                        <div class="exp-loc-card-thumb">
+                            <img src="${esc(restArt)}" alt="${isInhabited || node.isBase ? "Nghỉ Ngơi An Toàn" : "Trú Ẩn"} ${esc(node.shortName)}" decoding="async">
+                        </div>
+                        <span class="exp-dir-badge accent-rest">${isInhabited || node.isBase ? "⛺ NGHỈ NGƠI AN TOÀN" : "⛺ TRÚ ẨN DÃ CHIẾN"}</span>
+                        <span class="exp-dir-title">${isInhabited || node.isBase ? `Nghỉ Ngơi An Toàn · ${esc(node.shortName)}` : `Trú Ẩn Tại ${esc(node.shortName)}`}</span>
+                        <span class="exp-dir-sub">${esc(restHint)}</span>
+                    </button>
+                `;
+
+            if (dyn2Def && !dyn2.done) {
+                statusPillTxt = "⭐ 2 SỰ KIỆN TẠI CHỖ";
+                statusPillCls = "boss";
+            }
+
             stageContent = `
                 <div class="exp-hub-wrap">
                     ${caravanStripHtml}
@@ -10229,18 +10975,8 @@
                             <span class="exp-dir-title">${esc(locDef ? locDef.subtitle : node.name)}</span>
                             <span class="exp-dir-sub">${esc(locDef ? locDef.desc : node.brief)}</span>
                         </button>
-                        <button type="button" class="exp-dir-btn card-accent-salvage" data-exp-dir="salvage">
-                            <span class="exp-dir-kbd">W</span>
-                            <span class="exp-dir-badge accent-salvage">⚙️ LỤC PHẾ LIỆU</span>
-                            <span class="exp-dir-title">Lục Phế Liệu ${esc(node.shortName)}</span>
-                            <span class="exp-dir-sub">${esc(salvageHint)}</span>
-                        </button>
-                        <button type="button" class="exp-dir-btn card-accent-rest" data-exp-dir="rest">
-                            <span class="exp-dir-kbd">D</span>
-                            <span class="exp-dir-badge accent-rest">⛺ NGHỈ NGƠI / TRÚ ẨN</span>
-                            <span class="exp-dir-title">Trú Ẩn Tại ${esc(node.shortName)}</span>
-                            <span class="exp-dir-sub">${esc(restHint)}</span>
-                        </button>
+                        ${card2Html}
+                        ${card3Html}
                     </div>
                 </div>
             `;
@@ -10739,19 +11475,28 @@
         const sp = computeSquadSpecialMax(activeRun.party || []);
         const lck = (sp.L && sp.L.val) || 6;
         const winRate = Math.min(82, 46 + lck * 4 + (hasRunPerk("scrounger") ? 15 : 0));
+        const scavengeArt = getActionArt("scavenge");
 
         vp.innerHTML = `
             <div class="exp-explore-screen">
-                <img class="exp-fp-bg cam-right" src="${esc(node.scene)}" alt="${esc(node.name)}" decoding="async">
+                <img class="exp-fp-bg cam-right" src="${esc(getLocationActiveArt(node.order) || node.scene)}" alt="${esc(node.name)}" decoding="async">
                 <div class="exp-fp-scrim"></div>
                 <div class="exp-dir-stage">
-                    <div class="exp-enc-card">
-                        <span class="exp-action-kicker" style="color:#38bdf8;">⚙️ LỤC PHẾ LIỆU · ${esc(node.shortName)}</span>
-                        <h4 class="exp-action-title" style="text-align:left;">Kho Phế Liệu Đất Hoang</h4>
-                        <div class="exp-enc-story">${esc(sv.resultText)}</div>
-                        <div class="exp-action-btns" style="justify-content:flex-end;">
-                            ${!sv.pushed ? `<button type="button" class="exp-march-btn" data-salvage-act="deep">🎲 LỤC SÂU HƠN (${winRate}% TRÚNG ĐỒ HIẾM · TRƯỢT PHỤC KÍCH)</button>` : ""}
-                            <button type="button" class="exp-march-btn is-pip" data-salvage-act="leave">🗺️ CHỐT ĐỒ &amp; VỀ BẢN ĐỒ</button>
+                    <div class="exp-enc-card has-art">
+                        <div class="exp-enc-art-col kind-scene">
+                            <div class="exp-enc-art-frame">
+                                <img src="${esc(scavengeArt)}" alt="Lục Phế Liệu ${esc(node.shortName)}" decoding="async">
+                            </div>
+                            <div class="exp-enc-art-cap">Kho Phế Liệu · ${esc(node.shortName)}</div>
+                        </div>
+                        <div class="exp-enc-main-col">
+                            <span class="exp-action-kicker" style="color:#38bdf8;">⚙️ LỤC PHẾ LIỆU · ${esc(node.shortName)}</span>
+                            <h4 class="exp-action-title" style="text-align:left;">Kho Phế Liệu Đất Hoang</h4>
+                            <div class="exp-enc-story">${esc(sv.resultText)}</div>
+                            <div class="exp-action-btns" style="justify-content:flex-end;">
+                                ${!sv.pushed ? `<button type="button" class="exp-march-btn" data-salvage-act="deep">🎲 LỤC SÂU HƠN (${winRate}% TRÚNG ĐỒ HIẾM · TRƯỢT PHỤC KÍCH)</button>` : ""}
+                                <button type="button" class="exp-march-btn is-pip" data-salvage-act="leave">🗺️ CHỐT ĐỒ &amp; VỀ BẢN ĐỒ</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -10766,38 +11511,47 @@
         if (!node || !rc) return;
         const hasOffline = (activeRun.party || []).some((u) => u && (u.offline || u.hp <= 0));
         const safeNow = Boolean(rc.isSafeRest || rc.securedByPin);
+        const restArt = (isInhabitedNode(node) || node.isBase) ? getActionArt("rest_safe") : getActionArt("rest_camp");
 
         vp.innerHTML = `
             <div class="exp-explore-screen">
                 <img class="exp-fp-bg" src="${esc(getLocationActiveArt(node.order) || node.scene)}" alt="${esc(node.name)}" decoding="async">
                 <div class="exp-fp-scrim"></div>
                 <div class="exp-dir-stage">
-                    <div class="exp-enc-card">
-                        <span class="exp-action-kicker" style="color:${safeNow ? "#6ee7b7" : "#fbbf24"};">⛺ TRẠI NGHỈ DÃ CHIẾN // ${safeNow ? "AN TOÀN 100%" : "VÀNH ĐAI CAO · CẢNH BÁO ĐÁNH ÚP 25%"}</span>
-                        <h4 class="exp-action-title" style="text-align:left;">Điểm Trú Ẩn — ${esc(node.shortName)}</h4>
-                        ${!safeNow && !rc.resolved ? `
-                            <div class="exp-rest-warn-bar">
-                                <span>⚠️ Vành Đai 3–4 có 25% bị đánh úp đêm nếu nghỉ trần. Chi <strong>-6% Pin</strong> để bật rào điện an toàn tuyệt đối.</span>
-                                <button type="button" class="exp-mode-btn" data-rest-act="secure_pin" ${(activeRun.fusionCore || 0) < 6 ? "disabled" : ""}>⚡ Bật Rào Điện (-6% Pin)</button>
+                    <div class="exp-enc-card has-art">
+                        <div class="exp-enc-art-col kind-scene">
+                            <div class="exp-enc-art-frame">
+                                <img src="${esc(restArt)}" alt="Điểm Trú Ẩn ${esc(node.shortName)}" decoding="async">
                             </div>
-                        ` : ""}
-                        ${rc.resolved
-                            ? `<div class="exp-enc-story" style="border-left-color:#34d399;color:#ecfdf5;">${esc(rc.resultText)}</div>
-                               <div class="exp-action-btns" style="justify-content:flex-end;"><button type="button" class="exp-march-btn is-pip" data-exp-go-map="1">🗺️ QUAY VỀ BẢN ĐỒ</button></div>`
-                            : `<div class="exp-enc-choices">
-                                <button type="button" class="exp-enc-btn" data-rest-act="heal">
-                                    <div class="exp-enc-left"><div><div class="exp-enc-title">🔥 Nghỉ Ngơi Hồi Phục</div><div class="exp-enc-sub">Hồi +35% HP &amp; +15% Nộ cho toàn bộ T-Doll còn hoạt động.</div></div></div>
-                                    <span class="exp-enc-badge ${safeNow ? "pass" : "gamble"}">${safeNow ? "AN TOÀN" : "75% ÊM"}</span>
-                                </button>
-                                <button type="button" class="exp-enc-btn" data-rest-act="glitch_reboot" ${hasOffline ? "" : "disabled"}>
-                                    <div class="exp-enc-left"><div><div class="exp-enc-title">⚡ Ép Khởi Động Chắp Vá (Glitch Reboot)</div><div class="exp-enc-sub">Hồi sinh miễn phí 1 Doll đang NEURAL OFFLINE với 50% HP + gắn 1 Glitch vừa hại vừa lợi.</div></div></div>
-                                    <span class="exp-enc-badge ${hasOffline ? "gold" : "safe"}">${hasOffline ? "0 CAPS" : "KHÔNG CÓ DOLL OFFLINE"}</span>
-                                </button>
-                                <button type="button" class="exp-enc-btn" data-rest-act="maintain">
-                                    <div class="exp-enc-left"><div><div class="exp-enc-title">🔧 Bảo Trì Kỹ Thuật &amp; Nạp Lõi</div><div class="exp-enc-sub">Sửa +50% HP &amp; đầy Khiên cho Robot Ô #5, đồng thời nạp thêm +15% Pin Fusion Core!</div></div></div>
-                                    <span class="exp-enc-badge ${safeNow ? "pass" : "gamble"}">${safeNow ? "AN TOÀN" : "75% ÊM"}</span>
-                                </button>
-                               </div>`}
+                            <div class="exp-enc-art-cap">${isInhabitedNode(node) || node.isBase ? `Nghỉ Ngơi An Toàn · ${esc(node.shortName)}` : `Trú Ẩn Dã Chiến · ${esc(node.shortName)}`}</div>
+                        </div>
+                        <div class="exp-enc-main-col">
+                            <span class="exp-action-kicker" style="color:${safeNow ? "#6ee7b7" : "#fbbf24"};">⛺ ${isInhabitedNode(node) || node.isBase ? "NGHỈ NGƠI AN TOÀN" : "TRẠI NGHỈ DÃ CHIẾN"} // ${safeNow ? "AN TOÀN 100%" : "VÀNH ĐAI CAO · CẢNH BÁO ĐÁNH ÚP 25%"}</span>
+                            <h4 class="exp-action-title" style="text-align:left;">Điểm Trú Ẩn — ${esc(node.shortName)}</h4>
+                            ${!safeNow && !rc.resolved ? `
+                                <div class="exp-rest-warn-bar">
+                                    <span>⚠️ Vành Đai 3–4 có 25% bị đánh úp đêm nếu nghỉ trần. Chi <strong>-6% Pin</strong> để bật rào điện an toàn tuyệt đối.</span>
+                                    <button type="button" class="exp-mode-btn" data-rest-act="secure_pin" ${(activeRun.fusionCore || 0) < 6 ? "disabled" : ""}>⚡ Bật Rào Điện (-6% Pin)</button>
+                                </div>
+                            ` : ""}
+                            ${rc.resolved
+                                ? `<div class="exp-enc-story" style="border-left-color:#34d399;color:#ecfdf5;">${esc(rc.resultText)}</div>
+                                   <div class="exp-action-btns" style="justify-content:flex-end;"><button type="button" class="exp-march-btn is-pip" data-exp-go-map="1">🗺️ QUAY VỀ BẢN ĐỒ</button></div>`
+                                : `<div class="exp-enc-choices">
+                                    <button type="button" class="exp-enc-btn" data-rest-act="heal">
+                                        <div class="exp-enc-left"><div><div class="exp-enc-title">🔥 Nghỉ Ngơi Hồi Phục</div><div class="exp-enc-sub">Hồi +35% HP &amp; +15% Nộ cho toàn bộ T-Doll còn hoạt động.</div></div></div>
+                                        <span class="exp-enc-badge ${safeNow ? "pass" : "gamble"}">${safeNow ? "AN TOÀN" : "75% ÊM"}</span>
+                                    </button>
+                                    <button type="button" class="exp-enc-btn" data-rest-act="glitch_reboot" ${hasOffline ? "" : "disabled"}>
+                                        <div class="exp-enc-left"><div><div class="exp-enc-title">⚡ Ép Khởi Động Chắp Vá (Glitch Reboot)</div><div class="exp-enc-sub">Hồi sinh miễn phí 1 Doll đang NEURAL OFFLINE với 50% HP + gắn 1 Glitch vừa hại vừa lợi.</div></div></div>
+                                        <span class="exp-enc-badge ${hasOffline ? "gold" : "safe"}">${hasOffline ? "0 CAPS" : "KHÔNG CÓ DOLL OFFLINE"}</span>
+                                    </button>
+                                    <button type="button" class="exp-enc-btn" data-rest-act="maintain">
+                                        <div class="exp-enc-left"><div><div class="exp-enc-title">🔧 Bảo Trì Kỹ Thuật &amp; Nạp Lõi</div><div class="exp-enc-sub">Sửa +50% HP &amp; đầy Khiên cho Robot Ô #5, đồng thời nạp thêm +15% Pin Fusion Core!</div></div></div>
+                                        <span class="exp-enc-badge ${safeNow ? "pass" : "gamble"}">${safeNow ? "AN TOÀN" : "75% ÊM"}</span>
+                                    </button>
+                                   </div>`}
+                        </div>
                     </div>
                 </div>
             </div>
@@ -11805,9 +12559,15 @@
         if (!activeRun || activeRun.screen !== "EXPLORE" || activeRun.isResolvingAction) return;
         const node = getNodeByOrder(activeRun.currentOrder);
         if (!node) return;
+        if (dir === "rumor") {
+            activeRun.cameraPose = "center";
+            openRumorContractScreen(node);
+            return;
+        }
         if (dir === "salvage") {
             activeRun.cameraPose = "center";
-            openSalvageScreen();
+            if (isInhabitedNode(node)) openRumorContractScreen(node);
+            else openSalvageScreen();
             return;
         }
         if (dir === "rest") {
@@ -11850,15 +12610,18 @@
             if (dir === "center") { openSalvageScreen(); return; }
             if (dir === "right") { openRestCampScreen(); return; }
         }
+        const dyn2 = (activeRun.nodeDynamicEvent2 && activeRun.nodeDynamicEvent2[node.order]) || null;
         if (node.isShop) {
             if (dir === "left") { openShopScreen(node.order); return; }
             if (dir === "center") {
-                if (locDef && locDef.secondaryEvent) openLocationEvent(node.order, "secondary");
-                else openSalvageScreen();
+                if (node.order === 12) openCaravanHubScreen();
+                else if (locDef && locDef.secondaryEvent) openLocationEvent(node.order, "secondary");
+                else if (dyn2 && dyn2.eventId && !dyn2.done && dyn2.replacedSlot === "center") openDynamicEvent2(node, dyn2.eventId);
+                else openRumorContractScreen(node);
                 return;
             }
             if (dir === "right") {
-                if (node.order === 12) openCaravanHubScreen();
+                if (dyn2 && dyn2.eventId && !dyn2.done && dyn2.replacedSlot === "right") openDynamicEvent2(node, dyn2.eventId);
                 else openRestCampScreen();
                 return;
             }
@@ -11868,11 +12631,14 @@
             return;
         }
         if (dir === "center") {
-            openSalvageScreen();
+            if (dyn2 && dyn2.eventId && !dyn2.done && dyn2.replacedSlot === "center") openDynamicEvent2(node, dyn2.eventId);
+            else if (isInhabitedNode(node)) openRumorContractScreen(node);
+            else openSalvageScreen();
             return;
         }
         if (dir === "right") {
-            openRestCampScreen();
+            if (dyn2 && dyn2.eventId && !dyn2.done && dyn2.replacedSlot === "right") openDynamicEvent2(node, dyn2.eventId);
+            else openRestCampScreen();
         }
     }
 
@@ -12468,6 +13234,12 @@
             const openLocBtn = e.target.closest("[data-open-loc-event]");
             if (openLocBtn && !openLocBtn.disabled) {
                 openLocationEvent(Number(openLocBtn.dataset.openLocEvent), openLocBtn.dataset.locSub || "main");
+                return;
+            }
+
+            const openDyn2Btn = e.target.closest("[data-open-dyn2]");
+            if (openDyn2Btn && !openDyn2Btn.disabled) {
+                openDynamicEvent2(getNodeByOrder(activeRun.currentOrder), openDyn2Btn.dataset.openDyn2);
                 return;
             }
 
@@ -13210,6 +13982,47 @@
                 applyFlagMutation({ set: patch });
                 renderOverlayAll();
                 return true;
+            },
+            sanitizeExpMeta(raw) { return sanitizeExpMeta(raw); },
+            sanitizeRunState(raw) { return sanitizeRunState(raw); },
+            loadExpMeta() { return loadExpMeta(); },
+            loadActiveRun() { return loadActiveRun(); },
+            openRumorContractForTest(order) {
+                if (!activeRun) return false;
+                const ord = Number(order || activeRun.currentOrder);
+                activeRun.currentOrder = ord;
+                activeRun.selectedOrder = ord;
+                return openRumorContractScreen(getNodeByOrder(ord));
+            },
+            forceDynamicEvent2ForTest(order, eventId = "EVT2_FACTION_CLASH", replacedSlot = "center") {
+                if (!activeRun) return null;
+                const ord = Number(order || activeRun.currentOrder);
+                const node = getNodeByOrder(ord);
+                if (!node) return null;
+                if (!isPlainObject(activeRun.nodeDynamicEvent2)) activeRun.nodeDynamicEvent2 = {};
+                if (!Array.isArray(activeRun.usedDynamicEvent2Ids)) activeRun.usedDynamicEvent2Ids = [];
+                delete activeRun.clearedInRun[ord];
+                const rec = {
+                    rolled: true,
+                    eventId: eventId === "" ? "" : String(eventId || "EVT2_FACTION_CLASH"),
+                    replacedSlot: replacedSlot === "right" ? "right" : "center",
+                    done: false,
+                };
+                activeRun.nodeDynamicEvent2[ord] = rec;
+                if (rec.eventId && !activeRun.usedDynamicEvent2Ids.includes(rec.eventId)) {
+                    activeRun.usedDynamicEvent2Ids.push(rec.eventId);
+                }
+                activeRun.currentOrder = ord;
+                activeRun.selectedOrder = ord;
+                activeRun.battle = null;
+                activeRun.encounter = null;
+                activeRun.screen = "EXPLORE";
+                renderOverlayAll();
+                return Object.assign({}, rec);
+            },
+            getNodeDynamicEvent2ForTest(order) {
+                if (!activeRun || !activeRun.nodeDynamicEvent2) return null;
+                return activeRun.nodeDynamicEvent2[Number(order || activeRun.currentOrder)] || null;
             },
         };
         if (isExpeditionZoneVisible()) {

@@ -562,7 +562,7 @@
             ? rawExp.logisticsPurchases
             : {};
         const cleanWeeklyP = {};
-        if (rawLogP.weekly && typeof rawLogP.weekly === "object" && rawLogP.weekly[curWeekK] && typeof rawLogP.weekly[curWeekK] === "object") {
+        if (rawLogP.weekly && typeof rawLogP.weekly === "object" && !Array.isArray(rawLogP.weekly) && rawLogP.weekly[curWeekK] && typeof rawLogP.weekly[curWeekK] === "object" && !Array.isArray(rawLogP.weekly[curWeekK])) {
             const wOut = {};
             Object.keys(rawLogP.weekly[curWeekK]).forEach((ik) => {
                 const n = Math.max(0, Math.floor(Number(rawLogP.weekly[curWeekK][ik] || 0)));
@@ -571,7 +571,7 @@
             cleanWeeklyP[curWeekK] = wOut;
         }
         const cleanMonthlyP = {};
-        if (rawLogP.monthly && typeof rawLogP.monthly === "object" && rawLogP.monthly[curMonthK] && typeof rawLogP.monthly[curMonthK] === "object") {
+        if (rawLogP.monthly && typeof rawLogP.monthly === "object" && !Array.isArray(rawLogP.monthly) && rawLogP.monthly[curMonthK] && typeof rawLogP.monthly[curMonthK] === "object" && !Array.isArray(rawLogP.monthly[curMonthK])) {
             const mOut = {};
             Object.keys(rawLogP.monthly[curMonthK]).forEach((ik) => {
                 const n = Math.max(0, Math.floor(Number(rawLogP.monthly[curMonthK][ik] || 0)));
@@ -591,7 +591,7 @@
             : [];
         cleanUnlockedV2.forEach((id) => { if (!cleanAwakened.includes(id)) cleanAwakened.push(id); });
         const rawSt = (rawExp.stats && typeof rawExp.stats === "object" && !Array.isArray(rawExp.stats)) ? rawExp.stats : {};
-        const rawKbt = (rawSt.killsByType && typeof rawSt.killsByType === "object") ? rawSt.killsByType : {};
+        const rawKbt = (rawSt.killsByType && typeof rawSt.killsByType === "object" && !Array.isArray(rawSt.killsByType)) ? rawSt.killsByType : {};
         const cleanStats = {
             killsByType: {
                 super_mutant: Math.max(0, Math.floor(Number(rawKbt.super_mutant || 0))),
@@ -8313,7 +8313,7 @@
         const ownedDollsCnt = Object.keys(state.ownedDolls || {}).filter((k) => state.ownedDolls[k] > 0).length;
         const ownedWeapsCnt = Object.keys(state.ownedWeapons || {}).filter((k) => state.ownedWeapons[k] > 0).length;
         const achApi = window.__elmoAch || null;
-        const achCounts = (achApi && typeof achApi.getCounts === "function") ? achApi.getCounts() : { unlocked: 0, total: 255 };
+        const achCounts = (achApi && typeof achApi.getCounts === "function") ? achApi.getCounts() : { unlocked: 0, total: 249 };
         const bestSquad = getBestSquadFourDolls();
         const oathedDolls = Object.keys(state.oaths || {})
             .filter((id) => Boolean(dollById[id]))
@@ -11666,9 +11666,9 @@
             const today = todayYMD();
             const curWeekK = getIsoWeekKey();
             const curMonthK = getYearMonthKey();
-            if (!state.expMeta || typeof state.expMeta !== "object") {
+            if (!state.expMeta || typeof state.expMeta !== "object" || Array.isArray(state.expMeta)) {
                 state.expMeta = {
-                    v: 54,
+                    v: 61,
                     techScrap: 0,
                     unlockedCompanions: ["auto_mr_handy"],
                     companionLevels: { auto_mr_handy: 1 },
@@ -11677,8 +11677,11 @@
                     elmoUpgrades: { pin_cap: 0, start_caps: 0, start_kit: 0, rad_armor: 0, shop_disc: 0, scrap_yield: 0 },
                     seenAltPerks: [],
                     unlockedAltPerks: [],
+                    awakenedChallenges: [],
+                    unlockedV2Challenges: [],
                     logisticsPurchases: { weekly: {}, monthly: {} },
                     clearedNodesEver: {},
+                    squadCooldowns: {},
                     dailyRunsUsed: 0,
                     lastRunDate: today,
                 };
@@ -11689,21 +11692,21 @@
             if (!state.expMeta.unlockedCompanions.includes("auto_mr_handy")) {
                 state.expMeta.unlockedCompanions.unshift("auto_mr_handy");
             }
-            if (!state.expMeta.companionLevels || typeof state.expMeta.companionLevels !== "object") {
+            if (!state.expMeta.companionLevels || typeof state.expMeta.companionLevels !== "object" || Array.isArray(state.expMeta.companionLevels)) {
                 state.expMeta.companionLevels = { auto_mr_handy: 1 };
             }
             state.expMeta.unlockedCompanions.forEach((cid) => {
                 if (!state.expMeta.companionLevels[cid]) state.expMeta.companionLevels[cid] = 1;
             });
-            if (!state.expMeta.salvagedFlags || typeof state.expMeta.salvagedFlags !== "object") state.expMeta.salvagedFlags = {};
-            if (!state.expMeta.elmoUpgrades || typeof state.expMeta.elmoUpgrades !== "object") {
+            if (!state.expMeta.salvagedFlags || typeof state.expMeta.salvagedFlags !== "object" || Array.isArray(state.expMeta.salvagedFlags)) state.expMeta.salvagedFlags = {};
+            if (!state.expMeta.elmoUpgrades || typeof state.expMeta.elmoUpgrades !== "object" || Array.isArray(state.expMeta.elmoUpgrades)) {
                 state.expMeta.elmoUpgrades = { pin_cap: 0, start_caps: 0, start_kit: 0, rad_armor: 0, shop_disc: 0, scrap_yield: 0 };
             }
             if (!Array.isArray(state.expMeta.seenAltPerks)) state.expMeta.seenAltPerks = [];
             if (!Array.isArray(state.expMeta.unlockedAltPerks)) state.expMeta.unlockedAltPerks = [];
             if (!Array.isArray(state.expMeta.awakenedChallenges)) state.expMeta.awakenedChallenges = [];
             if (!Array.isArray(state.expMeta.unlockedV2Challenges)) state.expMeta.unlockedV2Challenges = [];
-            if (!state.expMeta.stats || typeof state.expMeta.stats !== "object") {
+            if (!state.expMeta.stats || typeof state.expMeta.stats !== "object" || Array.isArray(state.expMeta.stats)) {
                 state.expMeta.stats = {
                     killsByType: { super_mutant: 0, robot: 0, insect: 0, animal: 0, abomination: 0 },
                     totalKills: 0, mysteriousStrangerProcs: 0, critStreakProcs: 0, glitchReboots: 0,
@@ -11712,14 +11715,19 @@
                     outpostsCleared: 0, outpostsBrokenTactical: 0, campaignsCleared: [], seenEncounters: [],
                 };
             }
-            if (!state.expMeta.stats.killsByType) state.expMeta.stats.killsByType = { super_mutant: 0, robot: 0, insect: 0, animal: 0, abomination: 0 };
+            if (!state.expMeta.stats.killsByType || typeof state.expMeta.stats.killsByType !== "object" || Array.isArray(state.expMeta.stats.killsByType)) {
+                state.expMeta.stats.killsByType = { super_mutant: 0, robot: 0, insect: 0, animal: 0, abomination: 0 };
+            }
             if (!Array.isArray(state.expMeta.stats.campaignsCleared)) state.expMeta.stats.campaignsCleared = [];
             if (!Array.isArray(state.expMeta.stats.seenEncounters)) state.expMeta.stats.seenEncounters = [];
-            if (!state.expMeta.logisticsPurchases || typeof state.expMeta.logisticsPurchases !== "object") {
+            if (!state.expMeta.logisticsPurchases || typeof state.expMeta.logisticsPurchases !== "object" || Array.isArray(state.expMeta.logisticsPurchases)) {
                 state.expMeta.logisticsPurchases = { weekly: {}, monthly: {} };
             }
-            if (!state.expMeta.logisticsPurchases.weekly) state.expMeta.logisticsPurchases.weekly = {};
-            if (!state.expMeta.logisticsPurchases.monthly) state.expMeta.logisticsPurchases.monthly = {};
+            if (!state.expMeta.logisticsPurchases.weekly || typeof state.expMeta.logisticsPurchases.weekly !== "object" || Array.isArray(state.expMeta.logisticsPurchases.weekly)) state.expMeta.logisticsPurchases.weekly = {};
+            if (!state.expMeta.logisticsPurchases.monthly || typeof state.expMeta.logisticsPurchases.monthly !== "object" || Array.isArray(state.expMeta.logisticsPurchases.monthly)) state.expMeta.logisticsPurchases.monthly = {};
+            if (!state.expMeta.clearedNodesEver || typeof state.expMeta.clearedNodesEver !== "object" || Array.isArray(state.expMeta.clearedNodesEver)) {
+                state.expMeta.clearedNodesEver = {};
+            }
             if (!state.expMeta.squadCooldowns || typeof state.expMeta.squadCooldowns !== "object" || Array.isArray(state.expMeta.squadCooldowns)) {
                 state.expMeta.squadCooldowns = {};
             }
