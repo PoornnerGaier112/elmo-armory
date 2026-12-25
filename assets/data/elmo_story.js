@@ -3463,7 +3463,7 @@
         const originNode = lnIndexData.map_origin || null;
         if (!nodes.length) return;
         if (lnMapTitle) {
-            lnMapTitle.textContent = `🗺️ PIP-BOY 3000 // BẢN ĐỒ BẮC COMMONWEALTH & CAMBRIDGE (${nodes.length} ĐỊA DANH THẬT)`;
+            lnMapTitle.textContent = "🗺️ PIP-BOY 3000 // BẢN ĐỒ BẮC COMMONWEALTH & CAMBRIDGE";
         }
         const mapCfg = lnIndexData.map_config || {};
         const mapImgUrl = (mapCfg.exists && mapCfg.image) ? mapCfg.image : "";
@@ -3557,7 +3557,7 @@
             lnMapDetail.innerHTML = `
                 <span class="ln-map-detail-tag" style="color:#fda4af;">📡 RELIC–FARADAY // TỌA ĐỘ CHƯA GIẢI MÃ</span>
                 <h3 class="ln-map-detail-name">🔒 <span>Mốc #${String(activeNode.order).padStart(2, "0")} — [Vùng Chưa Khám Phá]</span></h3>
-                <p class="ln-map-detail-desc">Tín hiệu địa danh và nhật ký hành quân tại mốc này đang được che mờ chống Spoiler. Hãy đọc Chính Truyện tới sau <strong>${esc(prevCode)}</strong> để tự động bật sáng địa danh trên bản đồ Pip-Boy (hoặc bật công tắc <strong>🔓 Mở nhanh TGM</strong>).</p>
+                <p class="ln-map-detail-desc">Tọa độ và hồ sơ trinh sát tại khu vực này đang bị nhiễu sóng Relic–Faraday. Tín hiệu sẽ tự đồng bộ lại trên Pip-Boy sau chặng <strong>${esc(prevCode)}</strong>.</p>
             `;
             syncMapModeClasses();
             return;

@@ -1,6 +1,7 @@
 /* ============================================================================
- * ELMO ARMORY V5.4e — LIGHTWEIGHT OFFLINE PWA SERVICE WORKER (sw.js)
- * - Cache-First: CSS, Fonts (.woff/.woff2), lightweight UI icons & lazy-loaded elmo_arcade.js
+ * ELMO ARMORY V6.0 — LIGHTWEIGHT OFFLINE PWA SERVICE WORKER (sw.js)
+ * - Cache-First: CSS, Fonts (.woff/.woff2), lightweight UI icons, lazy-loaded elmo_arcade.js
+ *   & runtime-cached assets/patrol/locations/, assets/patrol/perks_hd/ (KHÔNG precache!)
  *   (TUYỆT ĐỐI KHÔNG precache assets/videos/gacha/, assets/vn_sprites/, assets/voices/vn/,
  *    assets/voices/combat/, assets/bgm/vn/, assets/bgm/expedition/, assets/sfx/vn/,
  *    assets/sfx/combat_voices/, assets/bgm/arcade/, assets/voices/skills/, assets/patrol/
@@ -8,14 +9,14 @@
  * - Network-First: index.html, vn_player.html, assets/data/*.js|json (trừ elmo_arcade.js),
  *   và Story/LN/VN JSON/JS
  * ============================================================================ */
-const CACHE_VER = "v5.4e";
+const CACHE_VER = "v6.0";
 const CACHE_NAME = `elmo-armory-${CACHE_VER}`;
 
 const PRECACHE_URLS = [
     "./",
     "./manifest.json",
-    "./assets/css/elmo_main.css?v=5.4e",
-    "./assets/css/elmo_blobber.css?v=5.4e",
+    "./assets/css/elmo_main.css?v=6.0",
+    "./assets/css/elmo_blobber.css?v=6.0",
     "./assets/fonts/Monofonto.woff",
     "./assets/fonts/Overseer.woff",
     "./assets/logo_elmo.png",
@@ -38,7 +39,15 @@ self.addEventListener("activate", (event) => {
     );
 });
 
+function isPatrolRuntimeCachePath(p) {
+    return (
+        p.includes("/assets/patrol/locations/") ||
+        p.includes("/assets/patrol/perks_hd/")
+    );
+}
+
 function isHeavySkipPath(p) {
+    if (isPatrolRuntimeCachePath(p)) return false;
     return (
         p.includes("/assets/videos/gacha/") ||
         p.includes("/assets/bgm/arcade/") ||

@@ -325,6 +325,7 @@
             unlockedCompanions: ["auto_mr_handy", "auto_assaultron", "auto_sentry"],
             salvagedChassis: {},
             clearedNodesEver: {},
+            squadCooldowns: {},
             dailyRunsUsed: 0,
             lastRunDate: "",
         },
@@ -617,12 +618,27 @@
             campaignsCleared: Array.isArray(rawSt.campaignsCleared) ? Array.from(new Set(rawSt.campaignsCleared.map(String).filter(Boolean))) : [],
             seenEncounters: Array.isArray(rawSt.seenEncounters) ? Array.from(new Set(rawSt.seenEncounters.map(String).filter(Boolean))) : [],
         };
+        const cleanSquadCooldowns = {};
+        const rawSqCd = (rawExp.squadCooldowns && typeof rawExp.squadCooldowns === "object" && !Array.isArray(rawExp.squadCooldowns))
+            ? rawExp.squadCooldowns : {};
+        ["0", "1", "2"].forEach((k) => {
+            const rec = rawSqCd[k];
+            if (rec && typeof rec === "object") {
+                const untilVal = Math.floor(Number(rec.until || 0));
+                if (untilVal > 0) {
+                    cleanSquadCooldowns[k] = {
+                        until: untilVal,
+                        reason: String(rec.reason || "Bảo trì dã chiến").slice(0, 80),
+                    };
+                }
+            }
+        });
         const expLastDate = typeof rawExp.lastRunDate === "string" ? rawExp.lastRunDate : s.patrolDailyDate;
         const expRunsUsed = rawExp.dailyRunsUsed !== undefined
             ? Math.max(0, Math.min(3, Math.floor(Number(rawExp.dailyRunsUsed || 0))))
             : s.patrolDailyUsed;
         s.expMeta = {
-            v: 54,
+            v: 60,
             techScrap: Math.max(0, Math.floor(Number(rawExp.techScrap || 0))),
             unlockedCompanions: cleanUnlockedComps,
             companionLevels: cleanCompLevels,
@@ -636,6 +652,7 @@
             stats: cleanStats,
             logisticsPurchases: { weekly: cleanWeeklyP, monthly: cleanMonthlyP },
             clearedNodesEver: cleanClearedNodes,
+            squadCooldowns: cleanSquadCooldowns,
             dailyRunsUsed: expRunsUsed,
             lastRunDate: expLastDate,
         };
@@ -9330,8 +9347,27 @@
             state.squadPositions[sqIdx] = posList;
         }
         if (squadPresetTabs) {
+            const nowMs = Date.now();
+            const sqCdMap = (state.expMeta && state.expMeta.squadCooldowns && typeof state.expMeta.squadCooldowns === "object")
+                ? state.expMeta.squadCooldowns : {};
             squadPresetTabs.querySelectorAll("[data-squad-idx]").forEach((btn) => {
-                btn.classList.toggle("active", Number(btn.dataset.squadIdx) === sqIdx);
+                const idxNum = Number(btn.dataset.squadIdx);
+                const cdRec = sqCdMap[String(idxNum)];
+                const isMaint = Boolean(cdRec && Number(cdRec.until || 0) > nowMs);
+                btn.classList.toggle("active", idxNum === sqIdx);
+                btn.classList.toggle("is-maint", isMaint);
+                let badge = btn.querySelector(".ba-unit-maint-badge");
+                if (isMaint) {
+                    if (!badge) {
+                        badge = document.createElement("em");
+                        badge.className = "ba-unit-maint-badge";
+                        badge.textContent = "🔧";
+                        btn.appendChild(badge);
+                    }
+                    badge.title = "Đang bảo trì tại xưởng Elmo";
+                } else if (badge) {
+                    badge.remove();
+                }
             });
         }
         let totAtk = 0, totDef = 0, totTech = 0, totPow = 0, optCnt = 0;
@@ -11684,15 +11720,35 @@
             }
             if (!state.expMeta.logisticsPurchases.weekly) state.expMeta.logisticsPurchases.weekly = {};
             if (!state.expMeta.logisticsPurchases.monthly) state.expMeta.logisticsPurchases.monthly = {};
+            if (!state.expMeta.squadCooldowns || typeof state.expMeta.squadCooldowns !== "object" || Array.isArray(state.expMeta.squadCooldowns)) {
+                state.expMeta.squadCooldowns = {};
+            }
+            const nowCdMs = Date.now();
+            let cdCleaned = false;
+            ["0", "1", "2"].forEach((k) => {
+                const rec = state.expMeta.squadCooldowns[k];
+                if (rec && Number(rec.until || 0) <= nowCdMs) {
+                    delete state.expMeta.squadCooldowns[k];
+                    cdCleaned = true;
+                }
+            });
             if (state.expMeta.lastRunDate !== today) {
                 state.expMeta.lastRunDate = today;
                 state.expMeta.dailyRunsUsed = 0;
                 state.patrolDailyDate = today;
                 state.patrolDailyUsed = 0;
-                saveState();
+                cdCleaned = true;
             }
+            if (cdCleaned) saveState();
+            const outSqCd = {};
+            ["0", "1", "2"].forEach((k) => {
+                const rec = state.expMeta.squadCooldowns[k];
+                if (rec && Number(rec.until || 0) > nowCdMs) {
+                    outSqCd[k] = { until: Number(rec.until), reason: String(rec.reason || "Bảo trì dã chiến") };
+                }
+            });
             return {
-                v: 54,
+                v: 60,
                 techScrap: Number(state.expMeta.techScrap || 0),
                 unlockedCompanions: state.expMeta.unlockedCompanions.slice(),
                 companionLevels: Object.assign({}, state.expMeta.companionLevels),
@@ -11709,6 +11765,7 @@
                     monthly: { [curMonthK]: Object.assign({}, state.expMeta.logisticsPurchases.monthly[curMonthK] || {}) },
                 },
                 clearedNodesEver: Object.assign({}, state.expMeta.clearedNodesEver || {}),
+                squadCooldowns: outSqCd,
                 dailyRunsUsed: Math.max(0, Math.min(3, Number(state.expMeta.dailyRunsUsed || 0))),
                 dailyMax: 3,
                 lastRunDate: state.expMeta.lastRunDate,
@@ -11969,6 +12026,73 @@
         },
         isTgmActive() {
             return isTgmActive();
+        },
+        getActiveSquadIdx() {
+            return Math.max(0, Math.min(2, Number(state.activeSquadIdx || 0) || 0));
+        },
+        switchActiveSquad(idx) {
+            if (patrolRunning) return false;
+            const n = Math.max(0, Math.min(2, Math.floor(Number(idx || 0))));
+            state.activeSquadIdx = n;
+            saveState();
+            renderSquad();
+            if (window.__elmoPatrol && typeof window.__elmoPatrol.onSquadUpdated === "function") {
+                window.__elmoPatrol.onSquadUpdated();
+            }
+            return true;
+        },
+        getAllSquadsSummary() {
+            const meta = this.getExpMeta();
+            const cdMap = meta.squadCooldowns || {};
+            const nowMs = Date.now();
+            return [0, 1, 2].map((i) => {
+                const sq = (state.squads && state.squads[i]) || [];
+                const unitCount = sq.filter((sl) => sl && sl.dollId && isCombatEligibleDoll(sl.dollId) && dollById[sl.dollId]).length;
+                const cd = cdMap[String(i)] || null;
+                const cooldownUntil = (cd && Number(cd.until || 0) > nowMs) ? Number(cd.until) : 0;
+                return { idx: i, unitCount, cooldownUntil, onCooldown: cooldownUntil > nowMs };
+            });
+        },
+        setSquadMaintenanceAfterRun(sqIdx, durationMs = 7200000, reason = "Bảo trì sau xuất kích") {
+            const n = Math.max(0, Math.min(2, Math.floor(Number(sqIdx || 0))));
+            const dur = Math.max(60000, Math.floor(Number(durationMs || 7200000)));
+            this.getExpMeta();
+            if (!state.expMeta.squadCooldowns || typeof state.expMeta.squadCooldowns !== "object") {
+                state.expMeta.squadCooldowns = {};
+            }
+            const unlockedOthers = [];
+            ["0", "1", "2"].forEach((k) => {
+                if (k !== String(n) && state.expMeta.squadCooldowns[k]) {
+                    delete state.expMeta.squadCooldowns[k];
+                    unlockedOthers.push(Number(k));
+                }
+            });
+            state.expMeta.squadCooldowns[String(n)] = {
+                until: Date.now() + dur,
+                reason: String(reason || "Bảo trì sau xuất kích").slice(0, 80),
+            };
+            saveState();
+            renderSquad();
+            return { lockedIdx: n, unlockedOthers, meta: this.getExpMeta() };
+        },
+        hotRepairSquad(sqIdx, costScrap = 25) {
+            const n = Math.max(0, Math.min(2, Math.floor(Number(sqIdx || 0))));
+            const cost = Math.max(0, Math.floor(Number(costScrap || 25)));
+            this.getExpMeta();
+            const key = String(n);
+            const rec = state.expMeta.squadCooldowns && state.expMeta.squadCooldowns[key];
+            if (!rec || Number(rec.until || 0) <= Date.now()) {
+                return { ok: true, already: true, meta: this.getExpMeta() };
+            }
+            if (Number(state.expMeta.techScrap || 0) < cost) {
+                return { ok: false, reason: `Cần ${cost} Tech Scrap để sửa nóng!` };
+            }
+            state.expMeta.techScrap -= cost;
+            delete state.expMeta.squadCooldowns[key];
+            saveState();
+            renderHud();
+            renderSquad();
+            return { ok: true, meta: this.getExpMeta() };
         },
         recordExpeditionExtract(opts) {
             const o = opts || {};

@@ -44,10 +44,16 @@
     let activeRun = null;
     let runToken = 0;
 
-    // === V5.4d: QUẢN LÝ TIMER HOẠT ẢNH CHIBI & SQUAD-ONLY PRELOAD (TỐI ĐA 4 DOLL) ===
+    // === V5.4d / V6.0b: QUẢN LÝ TIMER HOẠT ẢNH CHIBI, TRAVEL CHẤM ĐEN & SQUAD-ONLY PRELOAD ===
     const battleAnimTimers = new Set();
     let preloadedSquadImages = [];
     let marchDelayTimer = null;
+    let travelStepTimer = null;
+    let forceRoadEncounterNext = false;
+
+    const BASE_PILLAR_NODES = [2, 7, 8, 10, 11, 12, 13, 14, 21, 24];
+    const SQUAD_MAINT_DURATION_MS = 2 * 3600 * 1000;
+    const SQUAD_HOT_REPAIR_COST = 25;
 
     // Picker, Logistics & Codex Modal states
     let perkPickerColFilter = "ALL";
@@ -325,18 +331,22 @@
     }
 
     function getPerkVisualMeta(pk, metaObj) {
-        if (!pk) return { name: "", icon: "", desc: "", isV2: false };
+        if (!pk) return { name: "", icon: "", iconHd: "", desc: "", isV2: false };
         if (pk.hasAwakenV2 && isChallengeV2Active(pk.slug, metaObj)) {
+            const v2Thumb = pk.v2Icon || pk.icon || "assets/patrol/perks/gun_nut.webp";
             return {
                 name: pk.v2Name || pk.name,
-                icon: pk.v2Icon || pk.icon,
+                icon: v2Thumb,
+                iconHd: pk.v2IconHd || pk.icon_hd || v2Thumb,
                 desc: pk.v2CombatDesc || pk.combat_desc || "",
                 isV2: true,
             };
         }
+        const baseThumb = pk.icon || "assets/patrol/perks/gun_nut.webp";
         return {
             name: pk.name || pk.label || pk.slug,
-            icon: pk.icon || "assets/patrol/perks/gun_nut.webp",
+            icon: baseThumb,
+            iconHd: pk.icon_hd || baseThumb,
             desc: pk.combat_desc || pk.descVi || "",
             isV2: false,
         };
@@ -1002,11 +1012,13 @@
 
     function isMapSelectedReachable() {
         if (!activeRun || activeRun.screen !== "MAP") return false;
-        if (activeRun.isMarching) return true;
-        const curNode = getNodeByOrder(activeRun.currentOrder);
+        if (activeRun.roadPopup) return false;
+        if (activeRun.isMarching || (activeRun.travel && activeRun.travel.active)) return true;
+        const curOrder = Number(activeRun.currentOrder || 0);
         const selOrder = Number(activeRun.selectedOrder || 0);
-        if (!curNode || !selOrder || selOrder === curNode.order) return false;
-        return Array.isArray(curNode.neighbors) && curNode.neighbors.includes(selOrder);
+        if (!curOrder || !selOrder || selOrder === curOrder) return false;
+        if (!isNodeMapSelectable(selOrder)) return false;
+        return findPathBfs(curOrder, selOrder).length >= 2;
     }
 
     function getDesiredPartyAnimState(partyIdx) {
@@ -1018,6 +1030,8 @@
             return activeRun.battle.attackingPartyIdx === partyIdx ? "attack" : "idle";
         }
         if (activeRun.screen === "MAP") {
+            if (activeRun.roadPopup) return "idle";
+            if (activeRun.isMarching || (activeRun.travel && activeRun.travel.active)) return "move";
             return isMapSelectedReachable() ? "move" : "idle";
         }
         return "idle";
@@ -1129,6 +1143,26 @@
         }
     }
 
+    function clearTravelTimers(opts = {}) {
+        if (travelStepTimer) {
+            clearTimeout(travelStepTimer);
+            travelStepTimer = null;
+        }
+        if (marchDelayTimer) {
+            clearTimeout(marchDelayTimer);
+            marchDelayTimer = null;
+        }
+        if (activeRun && opts.resetState !== false) {
+            activeRun.isMarching = false;
+            activeRun.marchingTargetOrder = 0;
+            activeRun.isResolvingAction = false;
+            if (activeRun.travel) {
+                activeRun.travel.active = false;
+                if (!opts.keepPausedForPopup) activeRun.travel.pausedForPopup = false;
+            }
+        }
+    }
+
     function clearBattleAnimTimers(opts = {}) {
         const entries = Array.from(battleAnimTimers);
         battleAnimTimers.clear();
@@ -1138,13 +1172,8 @@
                 try { ent.resolve(false); } catch (_) {}
             }
         });
-        if (marchDelayTimer) {
-            clearTimeout(marchDelayTimer);
-            marchDelayTimer = null;
-        }
+        clearTravelTimers({ resetState: true });
         if (activeRun) {
-            activeRun.isMarching = false;
-            activeRun.marchingTargetOrder = 0;
             if (activeRun.battle) {
                 activeRun.battle.actingPartyIdx = -1;
                 activeRun.battle.attackingPartyIdx = -1;
@@ -1477,6 +1506,9 @@
         else if (cSyn >= 2) disc += 0.15;
         if (activeRun.flags && activeRun.flags.caravan_hero) disc += 0.35;
         if (isRoaming && activeRun.flags && activeRun.flags.carla_flirt_disc) disc += 0.10;
+        if (!isRoaming && Number(nodeOrder) === 14 && activeRun.flags && activeRun.flags.graygarden_water_discount) disc += 0.20;
+        if (!isRoaming && Number(nodeOrder) === 11 && activeRun.flags && activeRun.flags.covenant_discount) disc += 0.15;
+        if (!isRoaming && Number(nodeOrder) === 23 && activeRun.flags && activeRun.flags.galleria_discount) disc += 0.15;
         return Math.min(0.65, disc);
     }
 
@@ -1485,29 +1517,415 @@
         return Math.max(5, Math.round(basePrice * (1 - rate)));
     }
 
+    // --- V6.0b: RADAR FOG, SAFE ROUTE, MULTI-HOP BFS & DÒ MANH MỐI BOSS ---
+    function padOrder2(n) {
+        return String(Number(n || 0)).padStart(2, "0");
+    }
+
+    function formatCooldownHHMM(ms) {
+        const totalMin = Math.max(1, Math.ceil(Math.max(0, Number(ms || 0)) / 60000));
+        const h = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+    }
+
+    function isNodeDiscovered(order) {
+        if (!activeRun || !activeRun.discoveredNodes) return true;
+        return Boolean(activeRun.discoveredNodes[Number(order)]);
+    }
+
+    function isNodeRadarTarget(order) {
+        if (!activeRun) return false;
+        const ord = Number(order || 0);
+        const c = activeRun.campaign;
+        if (c && !c.completed) {
+            if (activeRun.bossConfirmed && Number(activeRun.bossNodeId || 0) === ord) return true;
+            if (Array.isArray(activeRun.bossSuspects) && activeRun.bossSuspects.includes(ord)) return true;
+        }
+        if (activeRun.questMarkedNodes && activeRun.questMarkedNodes[ord]) return true;
+        if (activeRun.pursuerOutpost && activeRun.pursuerOutpost.active && !activeRun.pursuerOutpost.destroyed
+            && Number(activeRun.pursuerOutpost.nodeId) === ord) return true;
+        return false;
+    }
+
+    function isNodeMapSelectable(order) {
+        return isNodeDiscovered(order) || isNodeRadarTarget(order);
+    }
+
+    function getLocationDef(order) {
+        const data = getExpData();
+        if (!data || !data.locations) return null;
+        return data.locations[String(Number(order || 0))] || null;
+    }
+
+    function isThicketStage2Ready() {
+        if (!activeRun || !activeRun.flags) return false;
+        if (!activeRun.flags.thicket_drained || activeRun.flags.thicket_stage2_done) return false;
+        const atStep = Number(activeRun.thicketDrainedAtStep ?? -1);
+        if (atStep < 0) return false;
+        return (Number(activeRun.stepsTaken || 0) - atStep) >= 2;
+    }
+
+    function getLocationActiveArt(order) {
+        const ord = Number(order || 0);
+        const locDef = getLocationDef(ord);
+        const node = getNodeByOrder(ord);
+        if (ord === 20 && locDef) {
+            const drained = isThicketStage2Ready() || Boolean(activeRun && activeRun.flags && activeRun.flags.thicket_stage2_done);
+            if (drained && locDef.stage2 && locDef.stage2.artImage) return locDef.stage2.artImage;
+            return locDef.artImage || (node && (node.locationArt || node.scene)) || "";
+        }
+        return (locDef && locDef.artImage) || (node && (node.locationArt || node.scene)) || "";
+    }
+
+    function getHubDistrictsClearedMap(order) {
+        if (!activeRun) return {};
+        if (!activeRun.hubCleared) activeRun.hubCleared = {};
+        const k = String(Number(order || 0));
+        if (!activeRun.hubCleared[k]) activeRun.hubCleared[k] = {};
+        return activeRun.hubCleared[k];
+    }
+
+    function getRemainingHubDistricts(order) {
+        const locDef = getLocationDef(order);
+        if (!locDef || locDef.kind !== "major_hub" || !Array.isArray(locDef.districts)) return [];
+        const clrMap = getHubDistrictsClearedMap(order);
+        return locDef.districts.filter((d) => !clrMap[d.key]);
+    }
+
+    function getPendingCrossQuestForNode(order) {
+        if (!activeRun) return null;
+        const fl = activeRun.flags || {};
+        const ord = Number(order || 0);
+        if (ord === 7 && fl.mary_locket && !fl.mary_locket_returned) {
+            return { id: "abernathy_locket", label: "📜 Trả Quest #06: Giao 🏅 Dây Chuyền Của Mary cho Blake (+110 Caps · 2 Stimpak · Đồng Minh)" };
+        }
+        if (ord === 13 && fl.arcjet_transmitter && !fl.arcjet_quest_done) {
+            return { id: "arcjet_danse", label: "📜 Trả Quest #15: Giao 📡 Bộ Phát Tầm Xa cho Paladin Danse (+130 Caps · Righteous Authority)" };
+        }
+        if (ord === 14 && fl.weston_water_fixed && !fl.weston_quest_returned) {
+            return { id: "graygarden_weston", label: "📜 Trả Quest #16: Báo Cáo Nước Sạch Weston (+150 Caps · -20% Shop · Sửa Robot miễn phí)" };
+        }
+        if (ord === 21 && fl.corvega_jared_dead && !fl.tenpines_quest_done) {
+            return { id: "tenpines_corvega", label: "📜 Trả Quest #10: Báo Cáo Hạ Trùm Jared Corvega (+95 Caps · Đồng Minh Sân Nhà #21)" };
+        }
+        if (ord === 8 && fl.wicked_key && !fl.wicked_drumlin_opened) {
+            return { id: "wicked_drumlin", label: "🔑 Mở Container Wicked Shipping tại #08 (+75 Caps · 1× Plasma Grenade · +20 Scrap)" };
+        }
+        return null;
+    }
+
+    function rollCaravanPresenceForNode(order, forceCarrier = "") {
+        if (!activeRun) return null;
+        const ord = Number(order || 0);
+        if (!activeRun.caravanPresence) activeRun.caravanPresence = {};
+        if (forceCarrier) {
+            activeRun.caravanPresence[ord] = forceCarrier;
+            return forceCarrier;
+        }
+        if (ord === 11 || ord === 21) {
+            if (activeRun.flags && activeRun.flags.lucas_hostile) {
+                activeRun.caravanPresence[ord] = "";
+                return "";
+            }
+            const hit = Math.random() < 0.40 ? "lucas" : "";
+            activeRun.caravanPresence[ord] = hit;
+            return hit;
+        }
+        if (ord === 2 || ord === 8) {
+            const carlaReady = Boolean(activeRun.flags && activeRun.flags.carla_unlocked && !activeRun.flags.carla_robbed);
+            const hit = (carlaReady && Math.random() < 0.40) ? "carla" : "";
+            activeRun.caravanPresence[ord] = hit;
+            return hit;
+        }
+        return "";
+    }
+
+    function getActiveCaravanAtNode(order) {
+        if (!activeRun || !activeRun.caravanPresence) return "";
+        const ord = Number(order || 0);
+        const carrier = String(activeRun.caravanPresence[ord] || "");
+        if (carrier === "carla" && activeRun.flags && (activeRun.flags.carla_robbed || !activeRun.flags.carla_unlocked)) return "";
+        if (carrier === "lucas" && activeRun.flags && activeRun.flags.lucas_hostile) return "";
+        return carrier;
+    }
+
+    function discoverNodeAndNeighbors(order, opts = {}) {
+        if (!activeRun) return [];
+        if (!activeRun.discoveredNodes) activeRun.discoveredNodes = {};
+        const ord = Number(order || 0);
+        const node = getNodeByOrder(ord);
+        if (!node) return [];
+        const newly = [];
+        const toMark = [ord, ...((node.neighbors || []).map((x) => Number(x)))];
+        toMark.forEach((id) => {
+            if (id > 0 && !activeRun.discoveredNodes[id]) {
+                activeRun.discoveredNodes[id] = true;
+                newly.push(id);
+            }
+        });
+        if (!opts.silent && newly.length) {
+            newly.forEach((id) => {
+                const nn = getNodeByOrder(id);
+                addRunLog(`📡 Radar phát hiện tọa độ mới: #${padOrder2(id)}${nn ? ` ${nn.shortName}` : ""}`);
+            });
+        }
+        return newly;
+    }
+
+    function revealRegionFog(ringList) {
+        if (!activeRun) return [];
+        const data = getExpData();
+        if (!data || !Array.isArray(data.nodes)) return [];
+        const rings = new Set((Array.isArray(ringList) ? ringList : [ringList]).map((r) => Number(r)));
+        if (!activeRun.discoveredNodes) activeRun.discoveredNodes = {};
+        const newly = [];
+        data.nodes.forEach((n) => {
+            if (rings.has(Number(n.tier)) && !activeRun.discoveredNodes[n.order]) {
+                activeRun.discoveredNodes[n.order] = true;
+                newly.push(n.order);
+            }
+        });
+        if (newly.length) {
+            addRunLog(`📡 Quét Radar diện rộng: lộ sáng ${newly.length} tọa độ mới!`);
+        }
+        return newly;
+    }
+
+    function isNodeClearedForSafe(order) {
+        if (!activeRun) return false;
+        const ord = Number(order || 0);
+        if (ord === 1 || isSafeStartOrder(ord)) return true;
+        return Boolean(activeRun.clearedInRun && activeRun.clearedInRun[ord]);
+    }
+
+    function isSafeRouteEdge(uOrder, vOrder) {
+        return isNodeClearedForSafe(uOrder) && isNodeClearedForSafe(vOrder);
+    }
+
+    function calcSegmentPinCost(uOrder, vOrder) {
+        const vNode = getNodeByOrder(vOrder);
+        if (!vNode) return 0;
+        const rawBase = vNode.tier >= 3 ? 15 : 12;
+        let mult = getSynergyTier("I") >= 4 ? 0.75 : 1.0;
+        const fl = (activeRun && activeRun.flags) || {};
+        if (fl.repair_bobblehead) mult *= 0.80;
+        const southNodes = new Set([14, 15, 16, 24, 25]);
+        if (fl.oberland_rail_fixed && (southNodes.has(Number(uOrder)) || southNodes.has(Number(vOrder)))) {
+            mult *= 0.70;
+        }
+        if (fl.tucker_bridge_safe && (Number(uOrder) === 17 || Number(vOrder) === 17)) {
+            mult *= 0.70;
+        }
+        const adjBase = Math.max(5, Math.round(rawBase * mult));
+        if (isSafeRouteEdge(uOrder, vOrder)) {
+            return Math.max(3, Math.round(adjBase * 0.5));
+        }
+        if (vNode.isShop) return 0;
+        return adjBase;
+    }
+
+    function findPathBfs(fromOrder, toOrder, opts = {}) {
+        const start = Number(fromOrder || 0);
+        const goal = Number(toOrder || 0);
+        if (!start || !goal || start === goal) return [];
+        const data = getExpData();
+        if (!data || !Array.isArray(data.nodes)) return [];
+        const byOrd = {};
+        data.nodes.forEach((n) => { byOrd[Number(n.order)] = n; });
+        if (!byOrd[start] || !byOrd[goal]) return [];
+
+        const runBfs = (discoveredOnly) => {
+            const q = [start];
+            const prev = { [start]: 0 };
+            while (q.length) {
+                const cur = q.shift();
+                if (cur === goal) {
+                    const path = [];
+                    let p = goal;
+                    while (p) {
+                        path.push(p);
+                        p = prev[p] || 0;
+                    }
+                    return path.reverse();
+                }
+                const nbrs = (byOrd[cur] && byOrd[cur].neighbors) || [];
+                for (let i = 0; i < nbrs.length; i++) {
+                    const nb = Number(nbrs[i]);
+                    if (prev[nb] !== undefined) continue;
+                    if (discoveredOnly && nb !== goal && !isNodeDiscovered(nb)) continue;
+                    prev[nb] = cur;
+                    q.push(nb);
+                }
+            }
+            return [];
+        };
+
+        if (opts.discoveredOnly) return runBfs(true);
+        const knownPath = runBfs(true);
+        if (knownPath.length >= 2) return knownPath;
+        return runBfs(false);
+    }
+
+    function computePathSummary(path) {
+        if (!Array.isArray(path) || path.length < 2) {
+            return { hops: 0, totalPin: 0, safeCount: 0, allSafe: false, edgeKeys: new Set(), segCosts: [] };
+        }
+        let totalPin = 0;
+        let safeCount = 0;
+        const edgeKeys = new Set();
+        const segCosts = [];
+        for (let i = 0; i < path.length - 1; i++) {
+            const u = Number(path[i]);
+            const v = Number(path[i + 1]);
+            const safe = isSafeRouteEdge(u, v);
+            const pin = activeRun && activeRun.radstorm ? 0 : calcSegmentPinCost(u, v);
+            if (safe) safeCount += 1;
+            totalPin += pin;
+            edgeKeys.add(`${Math.min(u, v)}-${Math.max(u, v)}`);
+            segCosts.push({ u, v, safe, pin });
+        }
+        return {
+            hops: path.length - 1,
+            totalPin,
+            safeCount,
+            allSafe: safeCount === path.length - 1,
+            edgeKeys,
+            segCosts,
+        };
+    }
+
+    function computeSegDots(nu, nv) {
+        if (!nu || !nv) return [];
+        const dx = (nv.x - nu.x) * 10;
+        const dy = (nv.y - nu.y) * 8;
+        const dist = Math.hypot(dx, dy);
+        const count = Math.max(4, Math.min(9, Math.round(dist / 24)));
+        const pts = [];
+        for (let i = 1; i <= count; i++) {
+            const t = i / (count + 1);
+            pts.push({
+                x: nu.x + (nv.x - nu.x) * t,
+                y: nu.y + (nv.y - nu.y) * t,
+            });
+        }
+        return pts;
+    }
+
+    function getBossArmorShredPct() {
+        if (!activeRun) return 0;
+        return Math.min(36, Math.max(0, Number(activeRun.bossClues || 0)) * 12);
+    }
+
+    function isBossSuspectNode(node) {
+        if (!activeRun || !node) return false;
+        const c = activeRun.campaign;
+        if (!c || c.completed) return false;
+        const ord = Number(node.order || 0);
+        return Array.isArray(activeRun.bossSuspects) && activeRun.bossSuspects.includes(ord);
+    }
+
+    function isBossDecoyNode(node) {
+        if (!activeRun || !node) return false;
+        const c = activeRun.campaign;
+        if (!c || c.completed) return false;
+        const ord = Number(node.order || 0);
+        return (
+            Array.isArray(activeRun.bossSuspects) &&
+            activeRun.bossSuspects.includes(ord) &&
+            ord !== Number(activeRun.bossNodeId || 0) &&
+            !(activeRun.decoyClearedNodes && activeRun.decoyClearedNodes[ord])
+        );
+    }
+
+    function grantBossClue(sourceLabel = "") {
+        if (!activeRun || !activeRun.campaign || activeRun.campaign.completed) return { granted: false };
+        const bossOrd = Number(activeRun.bossNodeId || activeRun.campaign.targetOrder || 0);
+        const curClues = Number(activeRun.bossClues || 0);
+        const maxClues = Number(activeRun.bossClueMax || 3);
+        const decoys = (activeRun.bossSuspects || []).filter((o) => Number(o) !== bossOrd);
+
+        if (curClues >= maxClues && decoys.length === 0 && activeRun.bossConfirmed) {
+            return { granted: false, alreadyConfirmed: true };
+        }
+
+        const nextClues = Math.min(3, curClues + 1);
+        activeRun.bossClues = nextClues;
+        let removedOrder = 0;
+        if (decoys.length > 0) {
+            removedOrder = decoys[Math.floor(Math.random() * decoys.length)];
+            activeRun.bossSuspects = (activeRun.bossSuspects || []).filter((o) => Number(o) !== Number(removedOrder));
+        }
+        const shredPct = getBossArmorShredPct();
+        let lockedNow = false;
+        if ((activeRun.bossSuspects || []).length <= 1 && bossOrd > 0) {
+            activeRun.bossSuspects = [bossOrd];
+            activeRun.bossConfirmed = true;
+            lockedNow = true;
+            const bNode = getNodeByOrder(bossOrd);
+            addRunLog(`🎯 RADAR KHÓA HỒNG TÂM: Ổ Boss thật tại #${padOrder2(bossOrd)} ${bNode ? bNode.shortName : ""} (Khắc chế -${shredPct}% Giáp Boss)!`);
+            notify(`🎯 Đã khóa Hồng Tâm Đỏ: #${padOrder2(bossOrd)} ${bNode ? bNode.shortName : ""}!`);
+        } else {
+            const rmNode = removedOrder ? getNodeByOrder(removedOrder) : null;
+            addRunLog(`🔍 Manh mối (${sourceLabel || "Trinh sát"}): Loại trừ #${padOrder2(removedOrder)}${rmNode ? ` ${rmNode.shortName}` : ""} · Khắc chế -${shredPct}% Giáp Boss.`);
+        }
+        return { granted: true, bossClues: nextClues, removedOrder, lockedNow, shredPct };
+    }
+
+    function initRunDiscoveryAndSuspects() {
+        if (!activeRun) return;
+        const camp = activeRun.campaign;
+        const suspects = (camp && Array.isArray(camp.suspects) && camp.suspects.length)
+            ? camp.suspects.map((x) => Number(x))
+            : [18, 16, 25, 13];
+        const bossOrd = Number((camp && camp.targetOrder) || suspects[0] || 18);
+        activeRun.bossSuspects = suspects.includes(bossOrd) ? suspects.slice() : [bossOrd, ...suspects.slice(0, 3)];
+        activeRun.bossNodeId = bossOrd;
+        activeRun.bossClues = 0;
+        activeRun.bossClueMax = Math.max(1, Math.min(3, activeRun.bossSuspects.length - 1));
+        activeRun.bossConfirmed = activeRun.bossSuspects.length <= 1;
+        activeRun.decoyClearedNodes = {};
+
+        // V6.0c: CHỈ mở sáng điểm Spawn + mốc kề trực tiếp! Ẩn toàn bộ 4 Trạm Shop (#08, #11, #12, #14)
+        // và mọi mốc xa dưới Sương Mù Radar; 3–4 tọa độ ? NGHI VẤN TRÙM hiển thị dạng tín hiệu radar đỏ mờ (Speedrun được).
+        activeRun.discoveredNodes = {};
+        discoverNodeAndNeighbors(activeRun.startOrder || activeRun.currentOrder || 1, { silent: true });
+    }
+
     // --- MỤC TIÊU CHIẾN DỊCH (3 CAMPAIGN OBJECTIVES) ---
+    const CAMPAIGN_SUSPECT_POOLS = {
+        camp_north_clear: [18, 16, 25, 13],
+        camp_automatron_arc: [18, 17, 13, 25],
+        camp_redzone_supply: [18, 16, 25, 24],
+    };
+
     function buildCampaignState(campaignId = "", excludeStartOrder = 0) {
         const data = getExpData();
         const list = (data && Array.isArray(data.campaigns) && data.campaigns.length) ? data.campaigns : [];
         if (!list.length) return null;
         const chosen = list.find((c) => c.id === campaignId) || list[0];
-        const rawPool = Array.isArray(chosen.targetNodesPool) && chosen.targetNodesPool.length ? chosen.targetNodesPool : [18];
         const exOrd = Number(excludeStartOrder || (activeRun && activeRun.startOrder) || 0);
-        const filteredPool = exOrd > 0 ? rawPool.filter((o) => Number(o) !== exOrd) : rawPool;
-        const pool = filteredPool.length ? filteredPool : rawPool;
-        const targetOrder = pool[Math.floor(Math.random() * pool.length)];
+        const suspectBase = CAMPAIGN_SUSPECT_POOLS[chosen.id] || [18, 16, 25, 13];
+        const suspects = suspectBase.filter((o) => Number(o) !== exOrd);
+        const rawPool = Array.isArray(chosen.targetNodesPool) && chosen.targetNodesPool.length ? chosen.targetNodesPool : [18];
+        const poolInSuspects = rawPool.filter((o) => suspects.includes(Number(o)) && Number(o) !== exOrd);
+        const pool = poolInSuspects.length ? poolInSuspects : (suspects.length ? suspects : [18]);
+        const targetOrder = Number(pool[Math.floor(Math.random() * pool.length)]);
         const tNode = getNodeByOrder(targetOrder);
         const targetName = tNode ? tNode.name : `Mốc #${targetOrder}`;
-        const desc = String(chosen.descTemplate || "")
-            .replace(/\{targetName\}/g, targetName)
-            .replace(/\{targetOrder\}/g, String(targetOrder).padStart(2, "0"));
+        const descMap = {
+            camp_north_clear: "Tín hiệu chỉ huy Vùng Đỏ đang ẩn tại một trong các cứ điểm nghi vấn.",
+            camp_automatron_arc: "Dò chuỗi tín hiệu cơ giới Rust Devils xuyên Bắc Commonwealth.",
+            camp_redzone_supply: "Quét 5 cứ điểm thu ≥ 250 Caps hoặc vượt 1 mốc trong bão Radstorm.",
+        };
         return {
             id: chosen.id,
             name: chosen.name,
             badge: chosen.badge || "CHIẾN DỊCH",
             targetOrder,
             targetName,
-            desc,
+            suspects,
+            desc: descMap[chosen.id] || "Quét tín hiệu chỉ huy tại Vành Đai 4.",
             rewardScrap: Number(chosen.rewardScrap || 80),
             minNodes: Number(chosen.minNodes || 5),
             minCaps: Number(chosen.minCaps || 250),
@@ -1519,17 +1937,24 @@
     function getCampaignProgressText() {
         if (!activeRun || !activeRun.campaign) return "";
         const c = activeRun.campaign;
-        if (c.completed) return `✓ HOÀN THÀNH (+${c.rewardScrap} Tech Scrap)`;
+        if (c.completed) return `✓ HOÀN TẤT · +${c.rewardScrap} Tech Scrap`;
+        const clues = Number(activeRun.bossClues || 0);
+        const clueMax = Number(activeRun.bossClueMax || 3);
+        const shred = getBossArmorShredPct();
         if (c.id === "camp_north_clear") {
-            return `Đích: #${String(c.targetOrder).padStart(2, "0")} ${c.targetName}`;
+            if (activeRun.bossConfirmed) {
+                const bNode = getNodeByOrder(activeRun.bossNodeId || c.targetOrder);
+                return `🎯 Đã khóa: #${padOrder2(activeRun.bossNodeId || c.targetOrder)} ${bNode ? bNode.shortName : c.targetName}${shred > 0 ? ` · -${shred}% Giáp Boss` : ""}`;
+            }
+            return `🔍 Manh mối: ${clues}/${clueMax} · ${(activeRun.bossSuspects || []).length} nghi vấn${shred > 0 ? ` · -${shred}% Giáp Boss` : ""}`;
         }
         if (c.id === "camp_automatron_arc") {
             const steps = (activeRun.flags.arc_auto_1 ? 1 : 0) + (activeRun.flags.arc_auto_2 ? 1 : 0) + (activeRun.flags.arc_auto_3 ? 1 : 0);
-            return `Tiến độ Arc Automatron: ${steps}/3 chặng`;
+            return `Arc Automatron: ${steps}/3 · 🔍 Manh mối: ${clues}/${clueMax}`;
         }
         const clr = activeRun.clearedNonBaseOrderList.length;
         const radC = Number(activeRun.radstormClears || 0);
-        return `Quét ${clr}/${c.minNodes} mốc · ${activeRun.runCaps}/${c.minCaps} Caps${radC > 0 ? " · ✓ RADSTORM" : ""}`;
+        return `Quét ${clr}/${c.minNodes} · ${activeRun.runCaps}/${c.minCaps} Caps · 🔍 ${clues}/${clueMax}${radC > 0 ? " · ☢️ RAD" : ""}`;
     }
 
     function checkCampaignCompletion() {
@@ -1608,6 +2033,8 @@
     // =========================================================================
     function computeSquadSpecialMax(units) {
         const out = {};
+        const runBonuses = (activeRun && activeRun.specialBonuses) || {};
+        const xcellAdd = (activeRun && Number(activeRun.xcellStepsLeft || 0) > 0) ? 2 : 0;
         SPECIAL_COLS.forEach(({ k }) => {
             let maxVal = 0;
             let holder = "";
@@ -1619,7 +2046,8 @@
                     holder = u.name || "";
                 }
             });
-            out[k] = { val: maxVal, holder };
+            const extra = Number(runBonuses[k] || 0) + xcellAdd;
+            out[k] = { val: maxVal > 0 ? Math.min(12, maxVal + extra) : 0, holder };
         });
         return out;
     }
@@ -1655,12 +2083,13 @@
             const pk = (data && data.perks && data.perks[slug]) || null;
             if (!pk) return;
             const pv = getPerkVisualMeta(pk);
+            const hdSrc = pv.iconHd || pv.icon;
             const colName = SPECIAL_COL_MAP[pk.special_col] || pk.special_col || "SPECIAL";
             dialog.innerHTML = `
                 <button type="button" class="perk-zoom-close" id="perkZoomCloseBtn" aria-label="Đóng">&times;</button>
                 <div class="perk-zoom-hero">
                     <div class="perk-zoom-art">
-                        <img class="vg-perk-ico" src="${esc(pv.icon)}" alt="${esc(pv.name)}" decoding="async">
+                        <img class="vg-perk-ico perk-zoom-hd-img" src="${esc(hdSrc)}" data-fallback="${esc(pv.icon)}" alt="${esc(pv.name)}" decoding="async">
                     </div>
                     <div class="perk-zoom-meta">
                         <span class="perk-zoom-kicker">${pk.isChallengePerk ? (pv.isV2 ? "FNV CHALLENGE PERK // THỨC TỈNH V2" : "FNV CHALLENGE PERK // PIP-BOY 3000") : "VAULT GIRL UNIQUE PERK // PIP-BOY 3000"}</span>
@@ -1687,6 +2116,13 @@
                     </div>
                 </div>
             `;
+            const hdImgEl = dialog.querySelector(".perk-zoom-hd-img");
+            if (hdImgEl) {
+                hdImgEl.addEventListener("error", () => {
+                    const fb = hdImgEl.getAttribute("data-fallback") || "";
+                    if (fb && hdImgEl.getAttribute("src") !== fb) hdImgEl.setAttribute("src", fb);
+                }, { once: true });
+            }
             modal.classList.add("open");
             playUi("modal_open");
         };
@@ -1857,9 +2293,45 @@
             </div>
 
             <div class="ba-right-cta-wrap">
-                <button type="button" class="exp-launch-btn" id="btnLaunchExpedition" ${canLaunch ? "" : "disabled"}>
-                    ${canLaunch ? "▶ MỞ BẢN ĐỒ VIỄN CHINH" : "CẦN XẾP ÍT NHẤT 1 T-DOLL"}
-                </button>
+                ${(() => {
+                    const curSqIdx = typeof br.getActiveSquadIdx === "function" ? br.getActiveSquadIdx() : 0;
+                    const tgmOn = typeof br.isTgmActive === "function" && br.isTgmActive();
+                    const cdMap = (meta && meta.squadCooldowns) || {};
+                    const cdRec = cdMap[String(curSqIdx)] || null;
+                    const remainMs = cdRec ? Math.max(0, Number(cdRec.until || 0) - Date.now()) : 0;
+                    const onMaint = remainMs > 0;
+                    const allSq = typeof br.getAllSquadsSummary === "function" ? br.getAllSquadsSummary() : [];
+                    const readyOther = allSq.find((s) => s.idx !== curSqIdx && !s.onCooldown && s.unitCount > 0)
+                        || allSq.find((s) => s.idx !== curSqIdx && !s.onCooldown)
+                        || null;
+                    if (onMaint && !tgmOn) {
+                        const hhmm = formatCooldownHHMM(remainMs);
+                        const canRepair = techScrapVal >= SQUAD_HOT_REPAIR_COST;
+                        return `
+                            <button type="button" class="exp-launch-btn is-maint-locked" id="btnLaunchExpedition" disabled>
+                                🔧 Đang Bảo Trì · Còn ${hhmm}
+                            </button>
+                            <div class="exp-maint-actions" id="expSquadMaintActions">
+                                ${readyOther ? `<button type="button" class="exp-maint-btn is-switch" data-switch-ready-squad="${readyOther.idx}">🔄 Chuyển sang Đội ${readyOther.idx + 1}</button>` : ""}
+                                <button type="button" class="exp-maint-btn is-repair" data-hot-repair-squad="${curSqIdx}" ${canRepair ? "" : "disabled"} title="${canRepair ? "Chi 25 Tech Scrap gỡ bảo trì ngay" : "Cần 25 Tech Scrap"}">⚙️ Sửa Nóng (-${SQUAD_HOT_REPAIR_COST} ⚙️)</button>
+                            </div>
+                        `;
+                    }
+                    const tgmMaintStrip = (onMaint && tgmOn)
+                        ? `
+                            <div class="exp-maint-actions is-tgm-bypass" id="expSquadMaintActions">
+                                <span class="exp-maint-tgm-tag">🔓 TGM miễn bảo trì (${formatCooldownHHMM(remainMs)})</span>
+                                <button type="button" class="exp-maint-btn is-repair" data-hot-repair-squad="${curSqIdx}" ${techScrapVal >= SQUAD_HOT_REPAIR_COST ? "" : "disabled"}>⚙️ Sửa Nóng (-${SQUAD_HOT_REPAIR_COST} ⚙️)</button>
+                            </div>
+                        `
+                        : "";
+                    return `
+                        <button type="button" class="exp-launch-btn" id="btnLaunchExpedition" ${canLaunch ? "" : "disabled"}>
+                            ${canLaunch ? "▶ MỞ BẢN ĐỒ VIỄN CHINH" : "CẦN XẾP ÍT NHẤT 1 T-DOLL"}
+                        </button>
+                        ${tgmMaintStrip}
+                    `;
+                })()}
             </div>
         `;
     }
@@ -2882,6 +3354,7 @@
         } else {
             addRunLog(`🏴 ĐÃ XÓA SỔ VĨNH VIỄN ${op.name} (${method === "tactical" ? "Phá Chiến Thuật" : "Đột Kích Trực Diện"}) — Chặn đứng Tốp Truy Sát tới hết chuyến!`);
         }
+        grantBossClue("Ổ Truy Sát");
         return true;
     }
 
@@ -3104,6 +3577,15 @@
             notify("Hãy xếp tối thiểu 1 T-Doll chiến đấu vào Đội Hình trước khi mở Bản Đồ Viễn Chinh!");
             return;
         }
+        const curSqIdx = typeof br.getActiveSquadIdx === "function" ? br.getActiveSquadIdx() : 0;
+        const metaBefore = getSafeExpMeta();
+        const tgmActiveNow = typeof br.isTgmActive === "function" && br.isTgmActive();
+        const cdRecNow = metaBefore.squadCooldowns && metaBefore.squadCooldowns[String(curSqIdx)];
+        if (cdRecNow && Number(cdRecNow.until || 0) > Date.now() && !tgmActiveNow) {
+            notify(`🔧 Đội ${curSqIdx + 1} đang bảo trì (còn ${formatCooldownHHMM(Number(cdRecNow.until) - Date.now())}) — chuyển đội khác hoặc Sửa Nóng (-${SQUAD_HOT_REPAIR_COST} Tech Scrap).`);
+            renderPrepShell();
+            return;
+        }
         const data = await ensureDataLoaded();
         if (!data || !Array.isArray(data.nodes) || !data.nodes.length) {
             notify("Không thể nạp dữ liệu 29 địa danh Bắc Commonwealth!");
@@ -3185,10 +3667,13 @@
             alien_cell: 0,
             ar_flare: 0,
             x111_chem: 0,
+            mini_nuke: 0,
         };
 
+        const initFlags = { carla_unlocked: false };
         activeRun = {
             token: runToken,
+            launchedSquadIdx: curSqIdx,
             screen: "MAP",
             prevScreen: "MAP",
             startOrder,
@@ -3196,6 +3681,29 @@
             selectedOrder: startOrder,
             isMarching: false,
             marchingTargetOrder: 0,
+            discoveredNodes: {},
+            bossSuspects: [],
+            bossNodeId: 0,
+            bossClues: 0,
+            bossClueMax: 3,
+            bossConfirmed: false,
+            decoyClearedNodes: {},
+            bossPrepApplied: false,
+            travel: {
+                active: false,
+                pausedForPopup: false,
+                path: [],
+                segIdx: 0,
+                dotIdx: 0,
+                dotsPerSeg: 6,
+                dotX: startNode ? startNode.x : 15,
+                dotY: startNode ? startNode.y : 15,
+                isSafeSeg: false,
+                encCheckedInSeg: false,
+                destOrder: 0,
+            },
+            roadPopup: null,
+            pendingTravelResume: null,
             fusionCore: startFusionCore,
             maxFusionCore: startFusionCore,
             radstorm: false,
@@ -3205,10 +3713,22 @@
             campaign: buildCampaignState("camp_north_clear", startOrder),
             clearedInRun: { [startOrder]: true },
             clearedNonBaseOrderList: [],
+            locEventDone: {},
+            hubCleared: {},
+            questMarkedNodes: {},
+            runBuffs: {},
+            timedBuffs: [],
+            specialBonuses: { S: 0, P: 0, E: 0, C: 0, I: 0, A: 0, L: 0 },
+            xcellStepsLeft: 0,
+            nextBattleShieldPct: 0,
+            thicketDrainedAtStep: -1,
+            caravanPresence: {},
+            caravanArrived: null,
             visitedEdges: {},
             routeHistory: [startOrder],
             usedEncounterIds: [],
-            flags: { carla_unlocked: false },
+            flags: initFlags,
+            questFlags: initFlags,
             hackedSalvageState: {},
             earnedSalvageFlags: [],
             seenAltPerksInRun: [],
@@ -3257,9 +3777,10 @@
             bag: initBag,
             logs: [
                 `📡 Pip-Boy 3000 kết nối — ⚡ Fusion Core ${startFusionCore}% · 🟡 ${startRunCaps} Run Caps · Khe Perk ${initActivePerks.length}/${maxPerkSlotsBase}${compState ? ` · 🤖 ${compState.label.replace(/\s*\([^)]*\)/g, "")} Lv.${compState.level}` : ""}!`,
-                `🚁 Tàu Elmo thả đội xuống điểm tập kết [${startNodeLabel}] — Chọn hướng hành quân trên Bản Đồ!`,
+                `🚁 Tàu Elmo thả đội xuống [${startNodeLabel}] — Radar đánh dấu 4 tọa độ nghi vấn Vùng Đỏ.`,
             ],
         };
+        initRunDiscoveryAndSuspects();
 
         // Áp dụng thưởng Max HP nếu khởi đầu đã đủ Cộng Hưởng E [2]/[4]
         const eSyn = getSynergyTier("E");
@@ -3584,10 +4105,31 @@
         }
     }
 
-    function findChoiceAutoPass(autoList) {
-        if (!activeRun || !Array.isArray(autoList) || !autoList.length) return null;
+    function hasCompanionOrGuest(compId) {
+        if (!activeRun || !compId) return false;
+        if (activeRun.companion && activeRun.companion.id === compId && activeRun.companion.hp > 0) return true;
+        return (activeRun.guestAssists || []).some((ga) => ga && (ga.ally_id === compId || ga.doll_id === compId));
+    }
+
+    function findChoiceAutoPass(autoList, compList) {
+        if (!activeRun) return null;
         const data = getExpData();
         const perks = (data && data.perks) || {};
+        // 0. Kiểm tra Auto-Pass Đồng Hành Ô #5 / Khung Chi Viện (VD: Dogmeat ở #01 Vault 111, Ada ở #19 T-51)
+        if (Array.isArray(compList) && compList.length) {
+            for (const cid of compList) {
+                if (hasCompanionOrGuest(cid)) {
+                    const cDef = data && data.companions && data.companions[cid];
+                    const cLabel = (cDef && cDef.label) || cid;
+                    return {
+                        holder: cLabel,
+                        perk: { name: cLabel, icon: (cDef && cDef.sprite) || "assets/patrol/perks/animal_friend.webp", encounter_tag: "COMPANION" },
+                        reason: `Đồng hành ${cLabel}`,
+                    };
+                }
+            }
+        }
+        if (!Array.isArray(autoList) || !autoList.length) return null;
         // 1. Kiểm tra trùng trực tiếp doll_id đang trong đội hình (VD: gfl2_welrod, doll_doro, doll_krolik)
         for (const u of (activeRun.party || [])) {
             if (!u || u.offline) continue;
@@ -3807,8 +4349,10 @@
         if (!activeRun || !node) return false;
         const c = activeRun.campaign;
         if (!c || c.completed) return false;
-        if (c.id === "camp_north_clear" && Number(c.targetOrder) === Number(node.order)) return true;
-        return Boolean(node.hasBoss && node.tier >= 4 && Number(c.targetOrder) === Number(node.order));
+        const bossOrd = Number(activeRun.bossNodeId || c.targetOrder || 0);
+        if (Number(node.order) !== bossOrd) return false;
+        if (c.id === "camp_north_clear") return true;
+        return Boolean(node.hasBoss && node.tier >= 4);
     }
 
     function buildPersicaLabEncounter() {
@@ -4190,7 +4734,7 @@
         return built;
     }
 
-    function openEncounterById(encId, dir = "left") {
+    function openEncounterById(encId, dir = "left", extraOpts = {}) {
         const data = getExpData();
         const node = getNodeByOrder(activeRun.currentOrder);
         let enc = null;
@@ -4338,6 +4882,7 @@
             resultText: "",
             grantedPerk: false,
             grantedPerkMinRank: 1,
+            isRoadEncounter: Boolean(extraOpts && extraOpts.isRoadEncounter),
         };
         activeRun.screen = "ENCOUNTER";
         setExpeditionBgm("explore");
@@ -4378,6 +4923,9 @@
         }
         if (bundle.fusion_core) {
             adjustFusionCore(bundle.fusion_core);
+        }
+        if (bundle.boss_clue) {
+            grantBossClue("Tình báo hiện trường");
         }
         if (bundle.energy || bundle.start_rage_next) {
             const rAdd = Number(bundle.energy || bundle.start_rage_next || 0);
@@ -4516,6 +5064,48 @@
             activeRun.guestAssists.push(gaObj);
             trackGuestAssistProgress(gaObj);
         }
+        if (bundle.register_ally && bundle.register_ally.order) {
+            registerNodeAlly(Number(bundle.register_ally.order), bundle.register_ally);
+        }
+        if (bundle.run_buff) {
+            if (!activeRun.runBuffs) activeRun.runBuffs = {};
+            activeRun.runBuffs[String(bundle.run_buff)] = true;
+            const buffLabels = {
+                cryo_rounds: "❄️ Đạn Đông Lạnh Cryo (+15% DMG & đóng băng địch cả chuyến)",
+                righteous_authority: "🔫 Righteous Authority (+25% nạp Nộ & +15% Crit cả chuyến)",
+                piezonucleic_armor: "🛡️ Giáp Piezonucleic (Ăn đòn tự nạp +15% Nộ cả chuyến)",
+                junk_jet_buff: "🔧 Pháo Phế Liệu Junk Jet (tăng hỏa lực nguyên tố)",
+                total_hack_robots: "🤖 Total Hack: Control Robots (tự Hack 1 Robot địch đầu trận)",
+                t51_shield_buff: "🛡️ Giáp T-51b (+30% Khiên đầu mỗi trận cả chuyến)",
+            };
+            addRunLog(`✨ Kích hoạt Buff cả chuyến: ${buffLabels[bundle.run_buff] || bundle.run_buff}!`);
+        }
+        if (bundle.timed_buff && typeof bundle.timed_buff === "object") {
+            if (!Array.isArray(activeRun.timedBuffs)) activeRun.timedBuffs = [];
+            activeRun.timedBuffs.push(Object.assign({ battles: 3 }, bundle.timed_buff));
+            addRunLog(`✨ Nhận Buff ${bundle.timed_buff.label || "chiến thuật"} (${bundle.timed_buff.battles || 3} trận)!`);
+        }
+        if (bundle.xcell_steps) {
+            activeRun.xcellStepsLeft = Math.max(Number(activeRun.xcellStepsLeft || 0), Number(bundle.xcell_steps || 3));
+            addRunLog(`💉 Kích hoạt X-Cell: +2 cả 7 chỉ số S.P.E.C.I.A.L. trong ${activeRun.xcellStepsLeft} mốc!`);
+        }
+        if (bundle.next_battle_shield_pct) {
+            activeRun.nextBattleShieldPct = Math.max(Number(activeRun.nextBattleShieldPct || 0), Number(bundle.next_battle_shield_pct));
+        }
+        if (bundle.cha7_bonus_caps) {
+            const spC = computeSquadSpecialMax(activeRun.party || []);
+            if (Number((spC.C && spC.C.val) || 0) >= 7) {
+                adjustRunCaps(Number(bundle.cha7_bonus_caps));
+                addRunLog(`💬 Uy tín CHA ≥ 7 ép giá thành công: thưởng thêm +${bundle.cha7_bonus_caps} Caps!`);
+            }
+        }
+        if (bundle.set_thicket_drained) {
+            applyFlagMutation({ set: { thicket_drained: 1 } });
+            activeRun.thicketDrainedAtStep = Number(activeRun.stepsTaken || 0);
+        }
+        if (Array.isArray(bundle.reveal_rings) && bundle.reveal_rings.length) {
+            revealRegionFog(bundle.reveal_rings);
+        }
         if (bundle.set_flag) {
             applyFlagMutation({ set: bundle.set_flag });
         }
@@ -4560,13 +5150,15 @@
         return { slug: pick, name: data.perks[pick].name, newRank: res.newRank };
     }
 
-    function markCurrentNodeCleared() {
+    function markCurrentNodeCleared(opts = {}) {
         if (!activeRun) return;
         const node = getNodeByOrder(activeRun.currentOrder);
         if (!node || node.isBase || isSafeStartOrder(node.order)) return;
+        let newlyCleared = false;
         if (!activeRun.clearedInRun[node.order]) {
             activeRun.clearedInRun[node.order] = true;
             activeRun.clearedNonBaseOrderList.push(node.order);
+            newlyCleared = true;
             if (activeRun.radstorm) {
                 activeRun.radstormClears = Number(activeRun.radstormClears || 0) + 1;
                 recordExpStats({ x111OrRadClears: 1 });
@@ -4574,8 +5166,325 @@
             if (node.tier > activeRun.deepestTier) activeRun.deepestTier = node.tier;
             if (Number(node.rewardMult || 1) > activeRun.maxMult) activeRun.maxMult = Number(node.rewardMult || 1);
         }
+        if (
+            newlyCleared &&
+            !opts.skipClue &&
+            node.tier >= 3 &&
+            Number(node.order) !== Number(activeRun.bossNodeId || 0)
+        ) {
+            grantBossClue(`Quét #${padOrder2(node.order)} ${node.shortName}`);
+        }
         checkOutpostEncirclement();
         checkCampaignCompletion();
+    }
+
+    // === V6.0c: 29 ĐỊA DANH ĐẶC THÙ · 7 DÂY QUEST MÓC CHÉO · BẾN ĐỖ CARAVAN ===
+    function executeCrossQuestAction(actionKey, nodeOrder) {
+        if (!activeRun) return { ok: false, msg: "" };
+        const fl = activeRun.flags || {};
+        if (!activeRun.questMarkedNodes) activeRun.questMarkedNodes = {};
+
+        if (actionKey === "abernathy_locket") {
+            if (fl.mary_locket && !fl.mary_locket_returned) {
+                applyFlagMutation({ set: { mary_locket_returned: 1 } });
+                delete activeRun.questMarkedNodes[6];
+                applyEffectBundle({ caps: 110, items: ["stimpak", "stimpak"] });
+                registerNodeAlly(7, { type: "settlement", label: "Dân Quân Trang Trại Abernathy" });
+                const msg = "Blake nhận lại 🏅 Dây Chuyền Của Mary với đôi tay run run, mở kho gửi tặng +110 Caps, 2× Stimpak & bật Đồng Minh Sân Nhà #07!";
+                addRunLog(`🏅 ${msg}`);
+                return { ok: true, msg };
+            }
+            applyFlagMutation({ set: { quest_abernathy_active: 1 } });
+            activeRun.questMarkedNodes[6] = { label: "🏅 Tìm Dây Chuyền Mary (#07)" };
+            const msg = "Blake ủy thác thu hồi Dây Chuyền của Mary từ băng Ack-Ack — đã bật đánh dấu vàng lên #06 USAF Olivia kể cả qua Sương Mù!";
+            addRunLog(`📜 ${msg}`);
+            return { ok: true, msg };
+        }
+        if (actionKey === "graygarden_weston") {
+            if (fl.weston_water_fixed && !fl.weston_quest_returned) {
+                applyFlagMutation({ set: { weston_quest_returned: 1, graygarden_water_discount: 1 } });
+                delete activeRun.questMarkedNodes[16];
+                applyEffectBundle({ caps: 150 });
+                const st14 = getOrBuildShopStock(14);
+                if (st14) st14.freeRobotRepair = true;
+                const msg = "Supervisor White mừng rỡ đón dòng nước sạch từ Weston! Thưởng +150 Caps, giảm giá -20% Shop Graygarden & tặng sửa Robot Ô #5 miễn phí!";
+                addRunLog(`💧 ${msg}`);
+                return { ok: true, msg };
+            }
+            applyFlagMutation({ set: { quest_weston_active: 1, weston_turret_code: 1 } });
+            activeRun.questMarkedNodes[16] = { label: "💧 Sửa Bơm Mark-VI (#14)" };
+            if (!fl.weston_x111_given) {
+                applyFlagMutation({ set: { weston_x111_given: 1 } });
+                activeRun.bag.x111_chem = (activeRun.bag.x111_chem || 0) + 1;
+            }
+            const msg = "Supervisor White trao Mã Bảo Trì Thủy Lực (tự tắt sạch Turret trần ở #16 Weston) + 1× Thuốc X-111 & đánh dấu vàng lên #16!";
+            addRunLog(`📜 ${msg}`);
+            return { ok: true, msg };
+        }
+        if (actionKey === "tenpines_corvega") {
+            if (fl.corvega_jared_dead && !fl.tenpines_quest_done) {
+                applyFlagMutation({ set: { tenpines_quest_done: 1 } });
+                delete activeRun.questMarkedNodes[10];
+                applyEffectBundle({ caps: 95 });
+                registerNodeAlly(21, { type: "settlement", label: "Dân Đồi Tenpines Bluff" });
+                const msg = "Dân đồi Tenpines Bluff thở phào nhẹ nhõm khi nghe tin trùm Jared đã bị dọn sạch — gửi +95 Caps & bật Đồng Minh Sân Nhà #21!";
+                addRunLog(`🛡️ ${msg}`);
+                return { ok: true, msg };
+            }
+            applyFlagMutation({ set: { quest_tenpines_active: 1 } });
+            activeRun.questMarkedNodes[10] = { label: "🎯 Hạ Trùm Jared Corvega (#21)" };
+            const msg = "Dân đồi Tenpines ủy thác quét băng Raider của Jared — đã bật đánh dấu vàng lên #10 Lexington & Corvega!";
+            addRunLog(`📜 ${msg}`);
+            return { ok: true, msg };
+        }
+        if (actionKey === "arcjet_danse") {
+            if (fl.arcjet_transmitter && !fl.arcjet_quest_done) {
+                applyFlagMutation({ set: { arcjet_quest_done: 1 } });
+                applyEffectBundle({ caps: 130, run_buff: "righteous_authority" });
+                const msg = "Paladin Danse kiểm tra 📡 Bộ Phát Tầm Xa rồi trao tận tay khẩu Righteous Authority (+130 Caps · +25% nạp Nộ & Crit cả chuyến)!";
+                addRunLog(`📡 ${msg}`);
+                return { ok: true, msg };
+            }
+            return { ok: false, msg: "Cần 📡 Bộ Phát Tầm Xa từ #15 ArcJet Systems." };
+        }
+        if (actionKey === "wicked_drumlin") {
+            if (fl.wicked_key && !fl.wicked_drumlin_opened) {
+                applyFlagMutation({ set: { wicked_drumlin_opened: 1 } });
+                applyEffectBundle({ caps: 75, item: "plasma_grenade", scrap: 20 });
+                const msg = "Dùng 🔑 Chìa Khóa Xe Tải Wicked mở miễn phí container bỏ lại sau quán Drumlin: +75 Caps · 1× Plasma Grenade · +20 Tech Scrap!";
+                addRunLog(`🔑 ${msg}`);
+                return { ok: true, msg };
+            }
+            return { ok: false, msg: "Container Wicked tại #08 đã mở." };
+        }
+        if (actionKey === "deezer_lemonade") {
+            if (!fl.deezer_lemonade_used) {
+                applyFlagMutation({ set: { deezer_lemonade_used: 1 } });
+                applyEffectBundle({ hp_pct: 25 });
+                const msg = "Nước Chanh Deezer mát lạnh đặc biệt của Covenant giúp toàn đội hồi miễn phí +25% HP!";
+                addRunLog(`🍋 ${msg}`);
+                return { ok: true, msg };
+            }
+            return { ok: false, msg: "Đã uống nước chanh Deezer miễn phí trong chuyến này." };
+        }
+        return { ok: false, msg: "" };
+    }
+
+    function openLocationEvent(order, subKey = "") {
+        if (!activeRun) return false;
+        const ord = Number(order || activeRun.currentOrder || 0);
+        const node = getNodeByOrder(ord);
+        const locDef = getLocationDef(ord);
+        if (!node || !locDef) return false;
+        const fl = activeRun.flags || {};
+
+        let title = `${locDef.name} — ${locDef.subtitle}`;
+        let signal = `⭐ ĐỊA DANH ĐẶC THÙ · #${padOrder2(ord)}`;
+        let artImage = getLocationActiveArt(ord);
+        let artCaption = locDef.name;
+        let desc = locDef.desc;
+        let rawChoices = Array.isArray(locDef.choices) ? locDef.choices : [];
+        let locMeta = { order: ord, subKey: subKey || "main", isMajorDistrict: false, isStage2: false, isSecondary: false };
+
+        if (locDef.kind === "major_hub") {
+            const dists = Array.isArray(locDef.districts) ? locDef.districts : [];
+            const dObj = dists.find((d) => d.key === subKey) || dists[0];
+            if (!dObj) return false;
+            title = dObj.title;
+            signal = `🏙️ ${dObj.badge || "PHÂN KHU ĐÔ THỊ"}`;
+            artImage = dObj.artImage || artImage;
+            artCaption = `${locDef.name} · ${dObj.title}`;
+            desc = dObj.desc;
+            rawChoices = Array.isArray(dObj.choices) ? dObj.choices : [];
+            locMeta.subKey = dObj.key;
+            locMeta.isMajorDistrict = true;
+        } else if (ord === 20 && (subKey === "stage2" || isThicketStage2Ready()) && locDef.stage2) {
+            const st2 = locDef.stage2;
+            title = `${locDef.name} — ${st2.subtitle}`;
+            signal = "☢️ BIẾN HÌNH GIAI ĐOẠN 2 · THICKET EXCAVATIONS";
+            artImage = st2.artImage || artImage;
+            artCaption = "Pháo Đài Raider Sully Mathis (Lòng Hố Đã Rút Cạn)";
+            desc = st2.desc;
+            rawChoices = Array.isArray(st2.choices) ? st2.choices : [];
+            locMeta.subKey = "stage2";
+            locMeta.isStage2 = true;
+        } else if (subKey === "secondary" && locDef.secondaryEvent) {
+            const sec = locDef.secondaryEvent;
+            title = sec.title;
+            signal = sec.badge || signal;
+            artImage = sec.artImage || artImage;
+            artCaption = sec.title;
+            desc = sec.desc;
+            rawChoices = Array.isArray(sec.choices) ? sec.choices : [];
+            locMeta.subKey = "secondary";
+            locMeta.isSecondary = true;
+        }
+
+        // Lọc và biến hóa động các nhánh lựa chọn theo Quest Flags / Pursuer / Ada
+        const pursuer = activeRun.pursuer && activeRun.pursuer.active ? activeRun.pursuer : null;
+        const pursuerNear17 = Boolean(ord === 17 && pursuer && getBfsDistance(17, pursuer.nodeId) <= 2);
+        const adaDoneOrOwned = Boolean(fl.ada_rescued_19 || hasCompanionOrGuest("comp_ada"));
+
+        const builtChoices = [];
+        rawChoices.forEach((rawCh) => {
+            if (rawCh.reqFlag && !fl[rawCh.reqFlag]) return;
+            if (rawCh.forbidFlag && fl[rawCh.forbidFlag]) return;
+            const ch = Object.assign({}, rawCh);
+
+            if (ch.quest_action === "abernathy_locket") {
+                if (fl.mary_locket_returned) return;
+                if (!fl.mary_locket) {
+                    ch.label = ch.altLabelWhenMissing || ch.label;
+                    ch.desc = ch.altDescWhenMissing || ch.desc;
+                    ch.tag = ch.altTagWhenMissing || ch.tag;
+                }
+            } else if (ch.quest_action === "graygarden_weston") {
+                if (fl.weston_quest_returned) return;
+                if (fl.weston_water_fixed) {
+                    ch.label = "Trả ủy thác Troubled Waters (Nguồn nước #16 Weston đã sạch)";
+                    ch.desc = "Supervisor White xác nhận chỉ số nước tưới đã trong lành trở lại, lập tức chi thưởng hậu hĩnh.";
+                    ch.tag = "Trả Quest #16 ➔ +150 Caps · Giảm 20% Shop #14 · Sửa Robot #5 miễn phí";
+                } else {
+                    ch.label = "Nhận ủy thác sửa nguồn nước #16 Weston";
+                    ch.tag = "Nhận Quest ➔ Mã Bảo Trì Thủy Lực (Tắt Turret trần #16) + 1× X-111 · Đánh dấu #16";
+                }
+            } else if (ch.quest_action === "tenpines_corvega") {
+                if (fl.tenpines_quest_done) return;
+                if (!fl.corvega_jared_dead) {
+                    ch.label = ch.altLabelWhenMissing || ch.label;
+                    ch.desc = ch.altDescWhenMissing || ch.desc;
+                    ch.tag = ch.altTagWhenMissing || ch.tag;
+                }
+            } else if (ch.tucker_pursuer_trap && pursuerNear17) {
+                ch.label = ch.altLabelWhenPursuerNear || ch.label;
+                ch.desc = ch.altDescWhenPursuerNear || ch.desc;
+                ch.tag = ch.altTagWhenPursuerNear || ch.tag;
+                ch.isPursuerBridgeTrap = true;
+            } else if (ch.ada_rescue_choice && adaDoneOrOwned) {
+                ch.label = ch.altLabelWhenAdaDone || "Lục Kho Xe Bọc Thép APC";
+                ch.desc = ch.altDescWhenAdaDone || ch.desc;
+                ch.tag = ch.altTagWhenAdaDone || "An toàn ➔ +70 Caps · 1× Stimpak";
+                delete ch.trigger_combat;
+                ch.reward = { caps: 70, item: "stimpak" };
+                ch.result_ok = "Khoang chở quân sau hàng xe APC vẫn còn +70 Caps và 1× Stimpak.";
+            } else if (ch.optional_caps_or_cha) {
+                const spC = computeSquadSpecialMax(activeRun.party || []);
+                const chaVal = Number((spC.C && spC.C.val) || 0);
+                if (chaVal < Number(ch.optional_caps_or_cha.chaDc || 7)) {
+                    ch.cost = Object.assign({}, ch.cost || {}, { caps: Number(ch.optional_caps_or_cha.caps || 20) });
+                } else {
+                    ch.chaFreePass = true;
+                }
+            }
+
+            builtChoices.push(ch);
+        });
+
+        // Khởi tạo màn ENCOUNTER tái sử dụng khung 2 cột sắc nét
+        activeRun.cameraPose = "center";
+        activeRun.encounter = {
+            def: {
+                id: `LOC_${padOrder2(ord)}_${locMeta.subKey}`,
+                signal,
+                title,
+                artImage,
+                artKind: "scene",
+                artCaption,
+                desc,
+                choices: builtChoices,
+            },
+            resolved: false,
+            resultText: "",
+            grantedPerk: false,
+            grantedPerkMinRank: 1,
+            isRoadEncounter: false,
+            isLocationEvent: true,
+            locMeta,
+            awaitingSpecialBook: false,
+        };
+        activeRun.screen = "ENCOUNTER";
+        setExpeditionBgm("explore");
+        playUi("click");
+        addRunLog(`⭐ Hiện trường #${padOrder2(ord)}: ${title}`);
+        renderOverlayAll();
+        return true;
+    }
+
+    function openCaravanHubScreen() {
+        if (!activeRun) return;
+        activeRun.screen = "CARAVAN_HUB";
+        setExpeditionBgm("explore");
+        playUi("click");
+        addRunLog("🚚 Bước vào Bến Đỗ Caravan tại #12 Bunker Hill.");
+        renderOverlayAll();
+    }
+
+    function startCaravanEscort(carrier, fromOrder, toOrder, isReturnTrip = false) {
+        if (!activeRun) return;
+        const fromOrd = Number(fromOrder || activeRun.currentOrder || 12);
+        const toOrd = Number(toOrder || 12);
+        const destNode = getNodeByOrder(toOrd);
+        if (!destNode) return;
+        const isLucas = carrier === "lucas";
+        const carrierName = isLucas ? "Đoàn Giáp Lucas Miller" : "Đoàn Brahmin Trashcan Carla";
+        const rewardCaps = isReturnTrip ? 60 : (85 + Math.floor(Math.random() * 36));
+        const ambushPool = isLucas
+            ? ["fo4_raider_pa", "fo4_gunner"]
+            : ["fo4_raider", "fo4_raider_pa"];
+        addRunLog(`🚚 Khởi hành hộ tống ${carrierName} (#${padOrder2(fromOrd)} ➔ #${padOrder2(toOrd)} · 0% Pin Fusion Core)!`);
+        startBattleForNode(destNode, {
+            enemyPool: ambushPool,
+            capsMult: 1.0,
+            label: `Caravan Ambush · Hộ Tống ${carrierName}`,
+            isCaravanAmbush: true,
+            caravanEscort: {
+                carrier,
+                carrierName,
+                fromOrder: fromOrd,
+                toOrder: toOrd,
+                isReturnTrip: Boolean(isReturnTrip),
+                rewardCaps,
+            },
+        });
+    }
+
+    function handleCaravanQuickShop(carrier) {
+        if (!activeRun) return;
+        if (carrier === "carla") {
+            openShopScreen(activeRun.currentOrder);
+            return;
+        }
+        // Lucas Miller bán đồ thủ nhanh: Med-X (25 Caps) hoặc Stimpak (22 Caps)
+        const price = calcShopPrice(25, activeRun.currentOrder, 0, true);
+        if ((activeRun.runCaps || 0) < price) {
+            notify(`Lucas Miller: Cần ${price} Run Caps cho gói giáp phòng hộ (1× Med-X + 20% Khiên trận tới)!`);
+            return;
+        }
+        adjustRunCaps(-price);
+        activeRun.bag.med_x = (activeRun.bag.med_x || 0) + 1;
+        activeRun.nextBattleShieldPct = Math.max(Number(activeRun.nextBattleShieldPct || 0), 20);
+        playUi("grid_optimal");
+        addRunLog(`🛡️ Mua gói đồ thủ của Lucas Miller (-${price} Caps): +1 Med-X & +20% Khiên trận tới!`);
+        notify(`🛡️ Đã mua 1× Med-X + 20% Khiên trận tới từ Lucas Miller (-${price} Caps)!`);
+        renderOverlayAll();
+    }
+
+    function applySpecialBookBonus(col) {
+        if (!activeRun || !activeRun.encounter || !activeRun.encounter.awaitingSpecialBook) return;
+        const k = String(col || "").toUpperCase();
+        if (!["S", "P", "E", "C", "I", "A", "L"].includes(k)) return;
+        if (!activeRun.specialBonuses) activeRun.specialBonuses = { S: 0, P: 0, E: 0, C: 0, I: 0, A: 0, L: 0 };
+        activeRun.specialBonuses[k] = Number(activeRun.specialBonuses[k] || 0) + 2;
+        activeRun.encounter.awaitingSpecialBook = false;
+        activeRun.encounter.resolved = true;
+        activeRun.encounter.resultText = `📖 Đọc xong cuốn You're S.P.E.C.I.A.L.! — Chỉ số [${k}] (${SPECIAL_COL_MAP[k] || k}) của toàn đội tăng +2 tới hết chuyến!`;
+        if (activeRun.encounter.locMeta && activeRun.encounter.locMeta.order) {
+            activeRun.locEventDone[activeRun.encounter.locMeta.order] = true;
+        }
+        markCurrentNodeCleared();
+        playUi("grid_optimal");
+        addRunLog(`📖 Cuốn You're S.P.E.C.I.A.L.! (#02 Sanctuary): +2 ${k} tới hết chuyến!`);
+        renderOverlayAll();
     }
 
     function resolveEncounterChoice(choiceId) {
@@ -4584,6 +5493,49 @@
         const choice = (enc.choices || []).find((c) => c.id === choiceId);
         if (!choice) return;
         const node = getNodeByOrder(activeRun.currentOrder);
+        const locMeta = activeRun.encounter.isLocationEvent ? activeRun.encounter.locMeta : null;
+
+        // V6.0c: Nhánh đặc thù cuốn You're S.P.E.C.I.A.L.! (#02 Sanctuary) -> hiện 7 nút chọn S/P/E/C/I/A/L
+        if (choice.special_book_pick) {
+            activeRun.encounter.awaitingSpecialBook = true;
+            playUi("click");
+            renderOverlayAll();
+            return;
+        }
+
+        // V6.0c: Nhánh Quest Móc Chéo (#07 Abernathy, #14 Graygarden, #21 Tenpines)
+        if (choice.quest_action) {
+            const qRes = executeCrossQuestAction(choice.quest_action, node ? node.order : 0);
+            activeRun.encounter.resultText = qRes.msg || choice.result_ok || "Hoàn tất ủy thác.";
+            activeRun.encounter.resolved = true;
+            if (locMeta && !locMeta.isSecondary) activeRun.locEventDone[locMeta.order] = true;
+            if (locMeta && locMeta.isSecondary) activeRun.flags[`sec_done_${locMeta.order}`] = 1;
+            markCurrentNodeCleared();
+            playUi("grid_optimal");
+            renderOverlayAll();
+            return;
+        }
+
+        // V6.0c: Nhánh #17 Cầu Tucker nhử Tốp Truy Sát đang ở cách <= 2 bước lên cầu kích nổ (bào 50% HP & Phá sạch Giáp!)
+        if (choice.isPursuerBridgeTrap && activeRun.pursuer && activeRun.pursuer.active) {
+            const p = activeRun.pursuer;
+            const tpl = PURSUER_TEMPLATES[p.templateId] || PURSUER_TEMPLATES.gunner_bounty;
+            activeRun.encounter = null;
+            if (locMeta) activeRun.locEventDone[locMeta.order] = true;
+            playUi("grid_place");
+            addRunLog(`🔥 Nhử ${p.name} lên mặt cầu Tucker và kích nổ chuỗi mìn dầu — thổi bay 50% HP & phá sạch giáp quân truy sát!`);
+            startBattleForNode(node, {
+                enemyPool: tpl.waveEnemyIds || ["fo4_gunner", "fo4_raider_pa"],
+                enemyHpMult: 0.50,
+                enemyArmorMult: 0.0,
+                capsMult: 1.5,
+                isPursuerBattle: true,
+                pursuerTerrain: "clear",
+                pursuerName: p.name,
+                label: `Bẫy Cầu Tucker · Tiêu Diệt ${p.name}`,
+            });
+            return;
+        }
 
         // 0. Xử lý Ổ Truy Sát Cố Định (E_OUTPOST_ASSAULT)
         if (choice.outpost_action) {
@@ -4842,7 +5794,7 @@
         if (choice.cost) payChoiceCost(choice.cost);
 
         // 2. Xác định thành công qua Auto-Pass (hoặc squad_mode: "variant") hoặc Check S.P.E.C.I.A.L. (có đánh liều %)
-        const autoMatch = findChoiceAutoPass(choice.autopass_perk);
+        const autoMatch = findChoiceAutoPass(choice.autopass_perk, choice.autopass_companion);
         const chkInfo = calcSpecialCheckRate(choice.check_special);
         let succeeded = true;
         let usedAutoPass = false;
@@ -4857,7 +5809,25 @@
             usedAutoPass = true;
         } else if (choice.check_special) {
             if (chkInfo.rate >= 100) succeeded = true;
+            else if (choice.fallback_combat) succeeded = false;
             else succeeded = (Math.random() * 100) < chkInfo.rate;
+        }
+
+        // V6.0c: Nếu có fallback_combat (VD: #04 Concord STR 8/Gun Nut hoặc đánh Raider, #10 PK1 PER 8/Sniper hoặc đánh PA, #18 lầu 2, #26 Wicked)
+        if (!succeeded && choice.fallback_combat) {
+            const fc = choice.fallback_combat;
+            activeRun.encounter = null;
+            playUi("grid_place");
+            addRunLog(`⚔️ Không đủ ngưỡng kiểm tra nhanh — chuyển sang giao tranh: ${fc.label || enc.title}!`);
+            startBattleForNode(node, {
+                enemyPool: fc.enemy_pool,
+                elite: Boolean(fc.elite),
+                capsMult: Number(fc.caps_mult || 1.2),
+                victoryBundle: fc.victory_bundle || null,
+                locMetaAfterWin: locMeta,
+                label: fc.label || enc.title,
+            });
+            return;
         }
 
         // 3. Áp dụng kết quả
@@ -4948,6 +5918,9 @@
                 activeRun.guestAssists.push(gaObj);
                 trackGuestAssistProgress(gaObj);
             }
+            if (Array.isArray(choice.reveal_rings) && choice.reveal_rings.length) {
+                revealRegionFog(choice.reveal_rings);
+            }
             if (choice.reward) {
                 const r1 = applyEffectBundle(choice.reward);
                 openRewardRank = Math.max(openRewardRank, r1.openRewardRank);
@@ -5004,16 +5977,47 @@
             // Nếu lựa chọn kích hoạt giao tranh trực tiếp
             if (choice.trigger_combat) {
                 const tc = choice.trigger_combat;
+                let ePool = Array.isArray(tc.enemy_pool) ? tc.enemy_pool.slice() : undefined;
+                let eHpMult = typeof tc.enemyHpMult === "number" ? tc.enemyHpMult : undefined;
+                let advLog = "";
+                if (tc.perk_advantage) {
+                    const pa = tc.perk_advantage;
+                    const hasAdvPerk = Array.isArray(pa.perks) && pa.perks.some((sl) => hasRunPerk(sl));
+                    const hasAdvStat = Boolean(pa.stat && Number(((computeSquadSpecialMax(activeRun.party || {})[pa.stat] || {}).val) || 0) >= Number(pa.dc || 99));
+                    if (hasAdvPerk || hasAdvStat) {
+                        eHpMult = Math.min(eHpMult || 1.0, Number(pa.enemyHpMult || 0.75));
+                        advLog = pa.log || "";
+                    }
+                }
+                // #16 Weston Bơm Mark-VI: Mã Bảo Trì từ #14 hoặc Hacker / INT 8 tự động tắt sạch Turret trần!
+                if (tc.weston_turret_disable && ePool) {
+                    const spI = computeSquadSpecialMax(activeRun.party || []);
+                    const canDisableTurret = Boolean((activeRun.flags && activeRun.flags.weston_turret_code) || hasRunPerk("hacker") || Number((spI.I && spI.I.val) || 0) >= 8);
+                    if (canDisableTurret) {
+                        ePool = ePool.filter((id) => id !== "fo4_turretbot");
+                        advLog = (activeRun.flags && activeRun.flags.weston_turret_code)
+                            ? "🔑 Mã Bảo Trì Thủy Lực từ #14 Graygarden tự động tắt sạch dàn Turret trần Weston!"
+                            : "💻 Hacker / INT 8 tắt sạch dàn Turret trần hầm bơm Weston!";
+                    }
+                }
+                // #25 Beantown Tower Tom: nếu đã đầu độc mẻ bia Gwinnett (nhánh C) -> bào 40% HP địch!
+                if (choice.beantown_tower_tom && activeRun.flags && activeRun.flags.beantown_poisoned) {
+                    eHpMult = Math.min(eHpMult || 1.0, 0.60);
+                    advLog = "☠️ Mẻ bia Gwinnett tẩm hóa chất phát tác — toàn bộ băng Tower Tom lảo đảo giảm 40% HP!";
+                }
                 activeRun.encounter = null;
                 playUi("grid_place");
+                if (advLog) addRunLog(advLog);
                 addRunLog(`⚔️ ${choice.result_ok || enc.title}`);
                 startBattleForNode(node, {
-                    enemyPool: tc.enemy_pool,
+                    enemyPool: ePool,
+                    enemyHpMult: eHpMult,
                     elite: Boolean(tc.elite),
                     capsMult: Number(tc.caps_mult || 1.25),
                     rankUpOnWin: Boolean(tc.rank_up_on_win),
                     victoryBundle: tc.victory_bundle || null,
                     victoryAlly: guestNodeAlly,
+                    locMetaAfterWin: locMeta,
                     label: tc.label || enc.title,
                     bossKind: (enc.group === "story_arc" && enc.arc_step === 3) ? "story_arc" : "",
                 });
@@ -5022,6 +6026,15 @@
 
             if (guestNodeAlly) {
                 registerNodeAlly(guestNodeAlly.order, guestNodeAlly);
+            }
+
+            // V6.0c: stay_in_encounter (VD: #25 Beantown đầu độc mẻ bia xong vẫn được đánh Tower Tom ngay lập tức!)
+            if (choice.stay_in_encounter && locMeta) {
+                playUi("grid_optimal");
+                addRunLog(`✓ ${choice.result_ok}`);
+                notify(choice.result_ok);
+                openLocationEvent(locMeta.order, locMeta.subKey);
+                return;
             }
 
             activeRun.encounter.resultText = (usedAutoPass ? `★ AUTO-PASS (${autoPassReason || (autoMatch && autoMatch.reason) || "Đội hình"}): ` : "") + (dynamicOutcomeMsg || choice.result_ok || "Hoàn tất sự kiện thành công!");
@@ -5047,7 +6060,25 @@
             addRunLog(`✗ ${activeRun.encounter.resultText}`);
         }
 
-        markCurrentNodeCleared();
+        const wasRoadEnc = Boolean(activeRun.encounter && activeRun.encounter.isRoadEncounter);
+        const encGrp = String((enc && enc.group) || "");
+        const gotTechIntel = Boolean(choice && choice.reward && (choice.reward.tech_doc || choice.reward.boss_clue));
+        if (wasRoadEnc && (encGrp === "story_arc" || encGrp === "intel" || gotTechIntel)) {
+            grantBossClue(`Tín hiệu ${enc.title}`);
+        }
+        if (locMeta && locMeta.order) {
+            if (locMeta.isMajorDistrict) {
+                const hm = getHubDistrictsClearedMap(locMeta.order);
+                hm[locMeta.subKey] = true;
+            } else if (locMeta.isSecondary) {
+                activeRun.flags[`sec_done_${locMeta.order}`] = 1;
+            } else {
+                activeRun.locEventDone[locMeta.order] = true;
+            }
+        }
+        if (!wasRoadEnc) {
+            markCurrentNodeCleared();
+        }
         activeRun.encounter.resolved = true;
         activeRun.encounter.grantedPerk = openRewardRank > 0;
         activeRun.encounter.grantedPerkMinRank = openRewardRank;
@@ -5650,19 +6681,44 @@
         }
     }
 
-    // --- ⛺ TRẠI NGHỈ DÃ CHIẾN (REST: HỒI 35% HP / GLITCH REBOOT 0 CAPS / RÈN +1 RANK) ---
+    // --- ⛺ TRẠI NGHỈ DÃ CHIẾN (REST: AN TOÀN 100% TẠI SETTLEMENT & SHOP; VÀNH ĐAI 3-4: -6% PIN AN TOÀN HOẶC MIỄN PHÍ 25% PHỤC KÍCH ĐÊM) ---
     function openRestCampScreen() {
         if (!activeRun) return;
-        activeRun.restCampState = { resolved: false, resultText: "" };
+        const node = getNodeByOrder(activeRun.currentOrder);
+        const isSafeRest = Boolean(node && (node.isBase || node.isSettlement || node.isShop || Number(node.tier || 1) <= 2));
+        activeRun.restCampState = { resolved: false, resultText: "", isSafeRest, securedByPin: isSafeRest };
         activeRun.screen = "REST";
         setExpeditionBgm("explore");
         playUi("click");
-        addRunLog("⛺ Dựng trại nghỉ dã chiến an toàn — chọn 1 thao tác phục hồi!");
+        addRunLog(isSafeRest
+            ? "⛺ Dựng trại nghỉ dã chiến an toàn 100% — chọn 1 thao tác phục hồi!"
+            : "⛺ Khu Vành Đai 3–4 nguy hiểm: chi -6% Pin bật rào điện an toàn hoặc nghỉ trần (25% bị đánh úp đêm).");
         renderOverlayAll();
     }
 
     function resolveRestCampAction(kind) {
         if (!activeRun || !activeRun.restCampState || activeRun.restCampState.resolved) return;
+        const node = getNodeByOrder(activeRun.currentOrder);
+        if (kind === "secure_pin") {
+            if (activeRun.restCampState.securedByPin) return;
+            if ((activeRun.fusionCore || 0) < 6) {
+                notify("Không đủ 6% Pin Fusion Core để bật rào điện phòng vệ!");
+                return;
+            }
+            adjustFusionCore(-6);
+            activeRun.restCampState.securedByPin = true;
+            playUi("grid_optimal");
+            addRunLog("⚡ Tiêu -6% Pin dựng rào điện quanh trại — nghỉ ngơi an toàn 100%!");
+            renderOverlayAll();
+            return;
+        }
+        if (!activeRun.restCampState.securedByPin && Math.random() < 0.25) {
+            activeRun.restCampState = null;
+            playUi("modal_close");
+            addRunLog(`⚠️ Đánh úp đêm tại ${node ? node.shortName : "Vành Đai cao"} — đội hình lập tức vào vị trí chiến đấu!`);
+            startBattleForNode(node, { label: `Đánh Úp Đêm · ${node ? node.shortName : ""}`, capsMult: 1.25 });
+            return;
+        }
         if (kind === "heal") {
             const medMult = hasRunPerk("medic") ? 1.25 : 1.0;
             const pct = Math.round(35 * medMult);
@@ -5784,6 +6840,17 @@
         }
         if (typeof battleOpts.enemyAtkMult === "number") {
             enemies.forEach((e) => { e.atk = Math.max(30, Math.round(e.atk * battleOpts.enemyAtkMult)); });
+        }
+        // V6.0b: Buff Khắc Chế Boss theo số Manh Mối (-12% Giáp Boss mỗi manh mối, tối đa -36%)
+        const bossArmorShredPct = getBossArmorShredPct();
+        if (bossArmorShredPct > 0 && (battleOpts.isCampaignBossDuel || enemies.some((e) => e.isBoss))) {
+            enemies.forEach((e) => {
+                if (battleOpts.isCampaignBossDuel || e.isBoss) {
+                    const mult = Math.max(0.64, 1 - bossArmorShredPct / 100);
+                    e.maxArmor = Math.max(0, Math.round(e.maxArmor * mult));
+                    e.armor = Math.min(e.maxArmor, Math.max(0, Math.round(e.armor * mult)));
+                }
+            });
         }
         (activeRun.party || []).forEach((u) => { if (u) u.isDorothyAwakened = false; });
 
@@ -5930,6 +6997,9 @@
                 preLogs.push(`🤝 Đoàn Scavenger bắn chi viện bào 30% HP ${strongestScavT.name}!`);
             }
         }
+        if (bossArmorShredPct > 0 && (battleOpts.isCampaignBossDuel || enemies.some((e) => e.isBoss))) {
+            preLogs.push(`🔍 Khắc Chế Tình Báo (${activeRun.bossClues} manh mối): Giáp Boss giảm -${bossArmorShredPct}%!`);
+        }
         if (activeRun.flags && activeRun.flags.caravan_hero && enemies.some((e) => e.isBoss)) {
             enemies.forEach((e) => {
                 if (e.isBoss) e.hp = Math.max(1, Math.round(e.hp * 0.70));
@@ -5945,6 +7015,69 @@
             });
             preLogs.push("💥 Pháo cối 105mm oanh tạc mở màn (-22% HP & Phá Giáp)!");
         }
+        // V6.0c: Caravan Ambush — lính bảo vệ đoàn bắn phủ đầu bào 20% HP địch đầu trận!
+        if (battleOpts.isCaravanAmbush && battleOpts.caravanEscort) {
+            enemies.forEach((e) => {
+                e.hp = Math.max(1, Math.round(e.hp * 0.80));
+            });
+            pursuerBanner = {
+                cls: "is-ally",
+                title: `🚚 CARAVAN AMBUSH · ${String(battleOpts.caravanEscort.carrierName || "ĐOÀN CARAVAN").toUpperCase()}`,
+                desc: "Lính bảo vệ đoàn Caravan lập tức bắn phủ đầu bào 20% HP toàn bộ địch! Thắng dịch chuyển thẳng tới đích (0% Pin)!",
+            };
+            preLogs.push(`🚚 Bảo vệ ${battleOpts.caravanEscort.carrierName} bắn phủ đầu bào 20% HP toàn bộ quân phục kích!`);
+        }
+        // V6.0c: #05 Robotics Disposal — Prototype Sentry Bot MKIV bào 30% HP & Phá Giáp ở Ổ Truy Sát / Boss Vùng Đỏ!
+        if (activeRun.flags && activeRun.flags.proto_sentry_deployed
+            && (battleOpts.isCampaignBossDuel || enemies.some((e) => e.isBoss) || /Ổ Truy Sát/i.test(battleOpts.label || ""))) {
+            delete activeRun.flags.proto_sentry_deployed;
+            enemies.forEach((e) => {
+                e.hp = Math.max(1, Math.round(e.hp * 0.70));
+                e.armor = 0;
+                e.statuses.shred = 2;
+            });
+            preLogs.push("🤖 Prototype Sentry Bot MKIV từ #05 Robotics lao tới càn quét — bào 30% HP & Phá sạch Giáp địch!");
+        }
+        // V6.0c: Buff địa danh đầu trận (#03 Red Rocket, #19 T-51b, #18 Total Hack Robots, Timed Buffs)
+        const rb = activeRun.runBuffs || {};
+        if (rb.t51_shield_buff) {
+            activeRun.party.forEach((u) => {
+                if (u && !u.offline && u.hp > 0) u.shield = Math.min(Math.max(u.maxShield * 2, u.maxHp), u.shield + Math.round(u.maxHp * 0.30));
+            });
+            preLogs.push("🛡️ Cụm giáp T-51b (#19): +30% Khiên mở màn toàn đội!");
+        }
+        if (Number(activeRun.nextBattleShieldPct || 0) > 0) {
+            const shP = Number(activeRun.nextBattleShieldPct);
+            activeRun.nextBattleShieldPct = 0;
+            activeRun.party.forEach((u) => {
+                if (u && !u.offline && u.hp > 0) u.shield = Math.min(Math.max(u.maxShield * 2, u.maxHp), u.shield + Math.round(u.maxHp * (shP / 100)));
+            });
+            preLogs.push(`🛡️ Lớp giáp gia cố đầu trận: +${shP}% Khiên cho toàn đội!`);
+        }
+        if (rb.total_hack_robots) {
+            const roboEnemy = enemies.find((e) => classifyEnemyType(e.id) === "robot");
+            if (roboEnemy) {
+                roboEnemy.hp = Math.max(1, Math.round(roboEnemy.hp * 0.80));
+                roboEnemy.statuses.confused = 1;
+                preLogs.push(`💻 Total Hack (#18 Wattz) đảo mạch ${roboEnemy.name} (-20% HP & Hỗn Loạn)!`);
+            }
+        }
+        const activeTimed = [];
+        (activeRun.timedBuffs || []).forEach((tbItem) => {
+            if (!tbItem || Number(tbItem.battles || 0) <= 0) return;
+            if (tbItem.atkPct) battleBuffs.atkPct += Number(tbItem.atkPct);
+            if (tbItem.dodgePct) battleBuffs.dodgePct = (battleBuffs.dodgePct || 0) + Number(tbItem.dodgePct);
+            if (tbItem.critPct) battleBuffs.critPct = (battleBuffs.critPct || 0) + Number(tbItem.critPct);
+            if (tbItem.armorPenPct) battleBuffs.armorPenPct = (battleBuffs.armorPenPct || 0) + Number(tbItem.armorPenPct);
+            if (tbItem.frontDmgPct) battleBuffs.frontDmgPct = (battleBuffs.frontDmgPct || 0) + Number(tbItem.frontDmgPct);
+            if (tbItem.shieldPct) {
+                activeRun.party.forEach((u) => {
+                    if (u && !u.offline && u.hp > 0) u.shield = Math.min(Math.max(u.maxShield * 2, u.maxHp), u.shield + Math.round(u.maxHp * (Number(tbItem.shieldPct) / 100)));
+                });
+            }
+            if (tbItem.battles > 1) activeTimed.push(Object.assign({}, tbItem, { battles: tbItem.battles - 1 }));
+        });
+        activeRun.timedBuffs = activeTimed;
 
         const nextAssists = [];
         (activeRun.guestAssists || []).forEach((ga) => {
@@ -6057,6 +7190,8 @@
             isElite: Boolean(battleOpts.elite),
             isMultiWave: Boolean(battleOpts.isMultiWave),
             isCampaignBossDuel: Boolean(battleOpts.isCampaignBossDuel),
+            isDecoyBossBattle: Boolean(battleOpts.isDecoyBossBattle),
+            isRoadBattle: Boolean(battleOpts.isRoadBattle),
             isSettlementDefense: Boolean(!battleOpts.enemyPool && node.isSettlement),
             isPursuerBattle: Boolean(battleOpts.isPursuerBattle),
             pursuerTerrain: battleOpts.pursuerTerrain || "",
@@ -6066,6 +7201,9 @@
             shopCombatBonus: battleOpts.shopCombatBonus || null,
             victoryBundle: battleOpts.victoryBundle || null,
             victoryAlly: battleOpts.victoryAlly || null,
+            locMetaAfterWin: battleOpts.locMetaAfterWin || null,
+            isCaravanAmbush: Boolean(battleOpts.isCaravanAmbush),
+            caravanEscort: battleOpts.caravanEscort || null,
             capsMult: Number(battleOpts.capsMult || (battleOpts.elite ? 1.8 : 1.0)),
             rankUpOnWin: Boolean(battleOpts.rankUpOnWin),
             ostMode,
@@ -6417,6 +7555,48 @@
         if (b.victoryAlly && b.victoryAlly.order) {
             registerNodeAlly(b.victoryAlly.order, b.victoryAlly);
         }
+        // V6.0c: Cập nhật cờ hoàn thành địa danh / phân khu đô thị sau khi thắng trận từ Location Event
+        if (b.locMetaAfterWin && b.locMetaAfterWin.order) {
+            const lm = b.locMetaAfterWin;
+            if (lm.isMajorDistrict) {
+                const hm = getHubDistrictsClearedMap(lm.order);
+                hm[lm.subKey] = true;
+            } else if (lm.isSecondary) {
+                activeRun.flags[`sec_done_${lm.order}`] = 1;
+            } else {
+                activeRun.locEventDone[lm.order] = true;
+            }
+        }
+        // V6.0c: Thắng Boss #16 Nhà Máy Nước Weston tự bật cờ weston_water_fixed
+        if ((b.isCampaignBossDuel || isCampaignBossTargetNode(node)) && Number(node.order) === 16) {
+            applyFlagMutation({ set: { weston_water_fixed: 1 } });
+            addRunLog("💧 Hạ Trùm Dị Biến Nhà Máy Nước Weston — tự động bật cờ nước sạch (weston_water_fixed = true)!");
+        }
+        // V6.0c: Thắng trận CARAVAN AMBUSH -> dịch chuyển thẳng tới đích (0 tốn Pin), mở Radar Fog, trả công & mở màn chốt Quay Về / Chia Tay!
+        if (b.isCaravanAmbush && b.caravanEscort) {
+            const ce = b.caravanEscort;
+            const destOrd = Number(ce.toOrder || activeRun.currentOrder);
+            const destNode = getNodeByOrder(destOrd);
+            activeRun.currentOrder = destOrd;
+            activeRun.selectedOrder = destOrd;
+            activeRun.routeHistory.push(destOrd);
+            discoverNodeAndNeighbors(destOrd, { silent: false });
+            rollCaravanPresenceForNode(destOrd);
+            adjustRunCaps(Number(ce.rewardCaps || 95));
+            activeRun.battle = null;
+            activeRun.summonBayPreview = [];
+            activeRun.isResolvingAction = false;
+            activeRun.caravanArrived = Object.assign({}, ce, {
+                destName: destNode ? destNode.name : `Mốc #${padOrder2(destOrd)}`,
+                fromName: (getNodeByOrder(ce.fromOrder) && getNodeByOrder(ce.fromOrder).name) || `Mốc #${padOrder2(ce.fromOrder)}`,
+            });
+            activeRun.screen = "CARAVAN_ARRIVED";
+            setExpeditionBgm("victory");
+            playUi("grid_optimal");
+            addRunLog(`🚚 Hộ tống ${ce.carrierName} tới #${padOrder2(destOrd)} ${destNode ? destNode.shortName : ""} an toàn (0% Pin)! Nhận thù lao +${ce.rewardCaps} Run Caps!`);
+            renderOverlayAll();
+            return;
+        }
 
         // Thưởng đặc thù nếu thắng trận Tập Kích Làng Định Cư (Settlements Lore)
         if (b.isSettlementDefense) {
@@ -6476,11 +7656,30 @@
         }
 
         const wasBossCampaignDuel = Boolean(b.isCampaignBossDuel || isCampaignBossTargetNode(node));
+        const wasDecoyBossBattle = Boolean(b.isDecoyBossBattle);
         // V5.4b: Ghi nhận thắng trận khi HP thấp (< 30%) cho Challenge Tough Guy
         if ((activeRun.party || []).some((u) => u && !u.offline && u.hp > 0 && u.hp < u.maxHp * 0.30)) {
             recordExpStats({ glitchReboots: 1 });
         }
-        markCurrentNodeCleared();
+        if (wasDecoyBossBattle) {
+            const dOrd = Number(node.order);
+            if (!activeRun.decoyClearedNodes) activeRun.decoyClearedNodes = {};
+            activeRun.decoyClearedNodes[dOrd] = true;
+            activeRun.bossSuspects = (activeRun.bossSuspects || []).filter((o) => Number(o) !== dOrd);
+            if ((activeRun.bossSuspects || []).length <= 1) {
+                const realOrd = Number(activeRun.bossNodeId || (activeRun.campaign && activeRun.campaign.targetOrder) || 0);
+                if (realOrd > 0) {
+                    activeRun.bossSuspects = [realOrd];
+                    activeRun.bossConfirmed = true;
+                    const rn = getNodeByOrder(realOrd);
+                    addRunLog(`🎯 Phá chốt nghi binh #${padOrder2(dOrd)} — lộ thẳng Hồng Tâm Boss thật tại #${padOrder2(realOrd)} ${rn ? rn.shortName : ""}!`);
+                }
+            } else {
+                addRunLog(`✓ Đã đánh bật chốt nghi binh tại #${padOrder2(dOrd)} — loại trừ tọa độ giả.`);
+                grantBossClue("Chốt nghi binh");
+            }
+        }
+        markCurrentNodeCleared({ skipClue: wasDecoyBossBattle || Boolean(b.isRoadBattle) });
         if (hasRunPerk("lifegiver") || getSynergyTier("C") >= 4) {
             const healPct = (hasRunPerk("lifegiver") ? 0.08 * getPerkRankMult("lifegiver") : 0) + (getSynergyTier("C") >= 4 ? 0.08 : 0);
             activeRun.party.forEach((u) => {
@@ -6915,10 +8114,28 @@
             renderViewport();
             b.enemies.forEach((e, eIdx) => { flashEnemyHit(eIdx); });
             addRunLog(`💣 Lựu Đạn Plasma: -${totalDealt} DMG AoE & phá 60% giáp địch!`);
-            if (checkBattleOutcome() === "WIN") {
-                handleBattleVictory();
-                return;
-            }
+            if (checkBattleOutcome() === "WIN") { handleBattleVictory(); return; }
+            ensureValidTargetIdx();
+        } else if (itemId === "mini_nuke") {
+            activeRun.bag.mini_nuke -= 1;
+            b.usedItemThisTurn = true;
+            b.bagOpen = false;
+            shakeBattleScreen();
+            playGunSfx("BOOM");
+            let totalNuke = 0;
+            b.enemies.forEach((e, eIdx) => {
+                if (e.hp <= 0) return;
+                const nukeDmg = Math.max(450, Math.round(e.maxHp * 0.45));
+                e.hp = Math.max(0, e.hp - nukeDmg);
+                e.armor = Math.max(0, e.armor - Math.round(e.maxArmor * 0.70));
+                e.statuses.shred = Math.max(e.statuses.shred, 2);
+                totalNuke += nukeDmg;
+                showDmgPop(eIdx, `-${nukeDmg}`, "is-crit", "☢️ MINI NUKE -45%!");
+            });
+            renderViewport();
+            b.enemies.forEach((e, eIdx) => { flashEnemyHit(eIdx); });
+            addRunLog(`☢️ ĐẦU ĐẠN MINI NUKE: Nổ AoE bốc hơi 45% Max HP toàn bộ địch (-${totalNuke} DMG)!`);
+            if (checkBattleOutcome() === "WIN") { handleBattleVictory(); return; }
             ensureValidTargetIdx();
         }
         renderOverlayAll();
@@ -6955,9 +8172,11 @@
             const dtV2 = hasRunPerk("day_tripper") && isChallengeV2Active("day_tripper");
             const psychoAtkMult = (tb.psycho > 0 ? (dtV2 ? 1.42 : 1.35) : 1.0) * (1 + (bb.atkPct || 0) / 100);
             const elemTotalMult = 1 + (iSyn >= 4 ? 0.32 : (iSyn >= 2 ? 0.15 : 0)) + ((activeRun.permElemBonusPct || 0) / 100);
+            const runBuffsNow = activeRun.runBuffs || {};
             const baseRageGainMult = (hasRunPerk("action_girl") ? (1 + 0.18 * getPerkRankMult("action_girl")) : 1.0)
                 * (aSyn >= 4 ? 1.30 : (aSyn >= 2 ? 1.15 : 1.0))
                 * (tb.jet > 0 ? (dtV2 ? 1.30 : 1.25) : 1.0)
+                * (runBuffsNow.righteous_authority ? 1.25 : 1.0)
                 * (1 + (bb.rageGainPct || 0) / 100);
 
             const hasStranger = hasRunPerk("mysterious_stranger") || hasRunPerk("friendly_help");
@@ -7010,23 +8229,30 @@
                         + (tb.psycho > 0 ? (dtV2 ? 0.18 : 0.15) : 0)
                         + (hasRunPerk("friendly_help") ? 0.10 : 0)
                         + (isElemUnit && hasRunPerk("set_lasers_for_fun") ? 0.14 : 0)
+                        + (runBuffsNow.righteous_authority ? 0.15 : 0)
+                        + ((bb.critPct || 0) / 100)
                         + doroCritAdd;
                     const isCrit = Boolean(bb.guaranteedCrit) || isHead || (Math.random() < critBase);
                     if (isCrit) recordExpStats({ critStreakProcs: 1 });
                     const glCritBonus = (gl && gl.critBonusPct) ? (1 + gl.critBonusPct / 100) : 1.0;
                     const glAtkBonus = (gl && gl.atkPct) ? (1 + gl.atkPct / 100) : 1.0;
-                    const synSAtk = (sSyn >= 4 ? 1.25 : ((sSyn >= 2 && u.isFrontLine) ? 1.12 : 1.0));
+                    const synSAtk = (sSyn >= 4 ? 1.25 : ((sSyn >= 2 && u.isFrontLine) ? 1.12 : 1.0))
+                        * (u.isFrontLine && bb.frontDmgPct ? (1 + bb.frontDmgPct / 100) : 1.0);
                     const partMult = isHead ? (1.65 * critPerkMult * glCritBonus) : (isCrit ? (1.35 * critPerkMult * glCritBonus) : 1.0);
                     const classMult = (hasRunPerk("commando") && ["AR", "SMG", "MG"].includes(u.wclass))
                         ? (1 + 0.15 * getPerkRankMult("commando")) : 1.0;
+                    const cryoMult = runBuffsNow.cryo_rounds ? 1.15 : 1.0;
                     const dorothyMult = u.isDorothyAwakened ? 1.65 : 1.0;
-                    const raw = (u.atk * 0.72 + 125) * partMult * classMult * bloodyMult * dorothyMult * psychoAtkMult * synSAtk * glAtkBonus * (isElemUnit ? elemTotalMult : 1.0);
+                    const raw = (u.atk * 0.72 + 125) * partMult * classMult * bloodyMult * dorothyMult * psychoAtkMult * synSAtk * glAtkBonus * cryoMult * (isElemUnit ? elemTotalMult : 1.0);
                     const res = applyDamageToEnemy(target, raw, {
-                        element: u.element,
+                        element: runBuffsNow.cryo_rounds ? "Freeze" : u.element,
                         isFrontLine: Boolean(u.isFrontLine),
-                        ignoreArmor: Boolean(isHead && pSyn >= 4),
-                        armorShredPct: (isHead ? 0.30 : 0.05) + (sSyn >= 2 ? 0.10 : 0),
+                        ignoreArmor: Boolean((isHead && pSyn >= 4) || (bb.armorPenPct && Math.random() < (bb.armorPenPct / 100))),
+                        armorShredPct: (isHead ? 0.30 : 0.05) + (sSyn >= 2 ? 0.10 : 0) + ((bb.armorPenPct || 0) / 200),
                     });
+                    if (runBuffsNow.cryo_rounds && target.hp > 0 && Math.random() < 0.25) {
+                        target.statuses.vuln = Math.max(target.statuses.vuln || 0, 2);
+                    }
 
                     // Burn rounds từ E07 Vector
                     if (bb.burnRounds && target.hp > 0) target.statuses.burn = Math.max(target.statuses.burn, 2);
@@ -7594,6 +8820,7 @@
                     * (1 - Math.min(0.4, (bb.dmgReducePct || 0) / 100));
                 const dodgeChance = (tb.jet > 0 ? (dtV2 ? 0.24 : 0.20) : 0)
                     + (aSyn >= 4 ? 0.20 : (aSyn >= 2 ? 0.10 : 0))
+                    + ((bb.dodgePct || 0) / 100)
                     + ((hasMavis && activeRun.radstorm) ? 0.25 : 0);
 
                 for (let eIdx = 0; eIdx < b.enemies.length; eIdx++) {
@@ -7687,7 +8914,8 @@
                             u.offline = true;
                             addRunLog(`⚠️ ${getUnitDisplayName(u)} rơi vào trạng thái NEURAL OFFLINE! (Cần Bộ Kích Lõi / Shop / Glitch Reboot)`);
                         } else {
-                            u.rage = Math.min(100, (u.rage || 0) + 14);
+                            const piezoAdd = (activeRun.runBuffs && activeRun.runBuffs.piezonucleic_armor) ? 15 : 0;
+                            u.rage = Math.min(100, (u.rage || 0) + 14 + piezoAdd);
                         }
                         b.hitPartyIdx = chosen.idx;
 
@@ -8197,43 +9425,82 @@
         syncPartyChibiAnimStates();
     }
 
-    // --- STATE: MAP ---
+    // --- STATE: MAP (WORLD MAP FALLOUT 1/2 — TUYẾN CHẤM ĐEN · MULTI-HOP BFS · RADAR FOG · DÒ MANH MỐI · POP-UP ĐƯỜNG ĐI) ---
     function renderViewportMap(vp) {
         const data = getExpData();
         const curNode = getNodeByOrder(activeRun.currentOrder);
-        const reachSet = new Set((curNode && curNode.neighbors) || []);
-        const selNode = getNodeByOrder(activeRun.selectedOrder) || curNode;
+        if (!curNode) return;
+        const rawSel = getNodeByOrder(activeRun.selectedOrder);
+        const selNode = (rawSel && isNodeMapSelectable(rawSel.order)) ? rawSel : curNode;
+        if (selNode.order !== activeRun.selectedOrder) activeRun.selectedOrder = selNode.order;
         const mapImg = (data.mapConfig && data.mapConfig.image) || "assets/ln/map/north_commonwealth.jpg";
         const nodeByOrder = {};
         data.nodes.forEach((n) => { nodeByOrder[n.order] = n; });
 
+        const tr = activeRun.travel || {};
+        const isTraveling = Boolean(tr.active && Array.isArray(tr.path) && tr.path.length >= 2);
+        const activeTravelEdgeKeys = new Set();
+        const curTravelSegKey = isTraveling && tr.segIdx < tr.path.length - 1
+            ? `${Math.min(tr.path[tr.segIdx], tr.path[tr.segIdx + 1])}-${Math.max(tr.path[tr.segIdx], tr.path[tr.segIdx + 1])}`
+            : "";
+        if (isTraveling) {
+            for (let i = tr.segIdx; i < tr.path.length - 1; i++) {
+                const a = Number(tr.path[i]);
+                const b = Number(tr.path[i + 1]);
+                activeTravelEdgeKeys.add(`${Math.min(a, b)}-${Math.max(a, b)}`);
+            }
+        }
+
+        const previewPath = (!isTraveling && selNode.order !== curNode.order && isNodeMapSelectable(selNode.order))
+            ? findPathBfs(curNode.order, selNode.order)
+            : [];
+        const previewSummary = computePathSummary(previewPath);
+        const previewEdgeKeys = previewSummary.edgeKeys;
+
+        // V6.0c Fix #1: XÓA SẠCH ĐƯỜNG CHẤM ĐEN THỪA!
+        // - Khi đang đứng yên không chọn đích: 0 đường chấm đen thừa trên nền World Map!
+        // - CHỈ vẽ tuyến sáng cam/vàng khi đang chọn mốc đích (inPreview) hoặc đang hành quân (inTravel / isCurSeg).
+        // - Tuyến đã đi qua (visitedEdges) chỉ vẽ nét xanh mảnh sạch sẽ, tuyệt đối 0 chấm đen lốm đốm.
         const linesHtml = (data.edges || []).map(([u, v]) => {
             const nu = nodeByOrder[u];
             const nv = nodeByOrder[v];
             if (!nu || !nv) return "";
             const key = `${Math.min(u, v)}-${Math.max(u, v)}`;
-            const isMarchEdge = Boolean(
-                activeRun.isMarching && activeRun.marchingTargetOrder > 0 && (
-                    (u === activeRun.currentOrder && v === activeRun.marchingTargetOrder) ||
-                    (v === activeRun.currentOrder && u === activeRun.marchingTargetOrder)
-                )
-            );
-            const isSelectedReachEdge = Boolean(
-                selNode && selNode.order !== activeRun.currentOrder && reachSet.has(selNode.order) && (
-                    (u === activeRun.currentOrder && v === selNode.order) ||
-                    (v === activeRun.currentOrder && u === selNode.order)
-                )
-            );
-            const isReachEdge = (u === activeRun.currentOrder && reachSet.has(v)) || (v === activeRun.currentOrder && reachSet.has(u));
-            const isVis = Boolean(activeRun.visitedEdges[key]);
-            const cls = isMarchEdge
-                ? "exp-edge-marching"
-                : (isSelectedReachEdge ? "exp-edge-selected" : (isReachEdge ? "exp-edge-reach" : (isVis ? "exp-edge-visited" : "exp-edge-base")));
-            return `<line class="${cls}" x1="${(nu.x * 10).toFixed(1)}" y1="${(nu.y * 8).toFixed(1)}" x2="${(nv.x * 10).toFixed(1)}" y2="${(nv.y * 8).toFixed(1)}" />`;
+            const inPreview = previewEdgeKeys.has(key);
+            const inTravel = activeTravelEdgeKeys.has(key);
+            const isCurSeg = key === curTravelSegKey;
+            const isVisited = Boolean(activeRun.visitedEdges && activeRun.visitedEdges[key]);
+            if (!inPreview && !inTravel && !isCurSeg && !isVisited) return "";
+
+            const x1 = (nu.x * 10).toFixed(1);
+            const y1 = (nu.y * 8).toFixed(1);
+            const x2 = (nv.x * 10).toFixed(1);
+            const y2 = (nv.y * 8).toFixed(1);
+
+            if (!inPreview && !inTravel && !isCurSeg) {
+                return `<line class="exp-edge-visited-clean" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />`;
+            }
+
+            const cls = isCurSeg ? "exp-edge-marching" : "exp-edge-preview";
+            const dots = computeSegDots(nu, nv);
+            const dotsSvg = dots.map((pt, dIdx) => {
+                let dCls = "exp-trail-dot";
+                if (isCurSeg) {
+                    dCls += dIdx < tr.dotIdx ? " is-passed" : " is-active";
+                } else {
+                    dCls += " is-preview";
+                }
+                return `<circle class="${dCls}" cx="${(pt.x * 10).toFixed(1)}" cy="${(pt.y * 8).toFixed(1)}" r="3.1" />`;
+            }).join("");
+
+            return `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />${dotsSvg}`;
         }).join("");
 
         const camp = activeRun.campaign;
-        const targetOrder = camp ? Number(camp.targetOrder || 0) : 0;
+        const bossOrd = Number(activeRun.bossNodeId || (camp && camp.targetOrder) || 0);
+        const bossConfirmed = Boolean(activeRun.bossConfirmed);
+        const suspectSet = new Set((activeRun.bossSuspects || []).map((x) => Number(x)));
+        const questMarks = activeRun.questMarkedNodes || {};
         const pursuer = activeRun.pursuer && activeRun.pursuer.active ? activeRun.pursuer : null;
         const pursuerDist = pursuer ? getBfsDistance(activeRun.currentOrder, pursuer.nodeId) : -1;
         const pursuerNode = pursuer ? nodeByOrder[pursuer.nodeId] : null;
@@ -8242,109 +9509,212 @@
         const outpostNode = outpost ? nodeByOrder[outpost.nodeId] : null;
         const outpostProg = outpost ? getOutpostEncircleProgress() : { cleared: 0, total: 0 };
         const alliesMap = activeRun.nodeAllies || {};
+        const reachSet = new Set((curNode && curNode.neighbors) || []);
 
         const pinsHtml = data.nodes.map((n) => {
+            const isDisc = isNodeDiscovered(n.order);
             const isCur = n.order === activeRun.currentOrder;
-            const isReach = reachSet.has(n.order);
+            const isReach = isDisc && reachSet.has(n.order);
             const isClr = Boolean(activeRun.clearedInRun[n.order]);
             const isSel = selNode && n.order === selNode.order;
-            const isCampTarget = targetOrder > 0 && n.order === targetOrder && camp && !camp.completed;
+            const isConfirmedBoss = Boolean(camp && !camp.completed && bossConfirmed && bossOrd > 0 && n.order === bossOrd);
+            const isSuspect = Boolean(camp && !camp.completed && !bossConfirmed && suspectSet.has(n.order));
+            const questMark = questMarks[n.order] || null;
             const hasPursuerHere = Boolean(pursuer && Number(pursuer.nodeId) === Number(n.order));
             const hasOutpostHere = Boolean(outpost && Number(outpost.nodeId) === Number(n.order));
             const allyHere = alliesMap[n.order] && alliesMap[n.order].intact ? alliesMap[n.order] : null;
-            const tag = isCampTarget ? "🎯" : (hasOutpostHere ? "🏴" : (n.isShop ? "🛒" : (n.hasBoss ? "💀" : "")));
-            const labelInside = isCur ? "★" : (isClr && !n.isBase ? "✓" : String(n.order));
+            const isMarchDest = Boolean((isTraveling && Number(tr.destOrder) === Number(n.order)) || (activeRun.isMarching && Number(activeRun.marchingTargetOrder) === Number(n.order)));
+            const isOnPreview = previewPath.includes(n.order) && !isCur;
+
+            // V6.0c Fix #2: Ẩn toàn bộ 4 Trạm Shop (#08, #11, #12, #14) & các mốc chưa tới dưới Sương Mù Radar
+            if (!isDisc && !isConfirmedBoss && !isSuspect && !questMark && !hasOutpostHere) {
+                return `
+                    <button type="button"
+                            class="exp-map-pin is-fogged ${isOnPreview ? "is-on-preview" : ""}"
+                            style="left:${n.x}%;top:${n.y}%;"
+                            data-fog-order="${n.order}"
+                            title="Tọa độ chưa quét Radar">
+                        <span>?</span>
+                    </button>
+                `;
+            }
+
+            // Tọa độ ? NGHI VẤN TRÙM hoặc Đánh Dấu Quest khi CHƯA quét Radar: cho bấm Speedrun chạy xuyên sương mù, KHÔNG lộ icon Shop!
+            if (!isDisc) {
+                const blindTag = isConfirmedBoss ? "🎯" : (isSuspect ? "?" : (questMark ? "!" : "🏴"));
+                const blindTitle = isConfirmedBoss
+                    ? "🎯 Tín hiệu Hồng Tâm Boss Vùng Đỏ (Bấm để chạy xuyên sương mù)"
+                    : (isSuspect
+                        ? "? NGHI VẤN TRÙM — Tín hiệu radar đỏ Vùng Đỏ (Bấm để chạy thẳng xuyên sương mù)"
+                        : (questMark ? `📜 ${questMark.label} (Bấm để chạy xuyên sương mù)` : "🏴 Tín hiệu Ổ Truy Sát"));
+                return `
+                    <button type="button"
+                            class="exp-map-pin is-radar-blind ${isSel ? "is-selected" : ""} ${isOnPreview ? "is-on-preview" : ""} ${isMarchDest ? "is-march-dest" : ""} ${isConfirmedBoss ? "is-campaign-target" : ""} ${isSuspect ? "is-suspect" : ""} ${questMark ? "is-quest-mark" : ""} ${hasOutpostHere ? "has-outpost" : ""}"
+                            style="left:${n.x}%;top:${n.y}%;"
+                            data-map-order="${n.order}"
+                            title="${esc(blindTitle)}">
+                        <span class="exp-pin-tag ${isConfirmedBoss ? "is-target" : (isSuspect ? "is-suspect-tag" : "is-quest-tag")}">${blindTag}</span>
+                        <span>${isConfirmedBoss ? "🎯" : (questMark && !isSuspect ? "!" : "?")}</span>
+                    </button>
+                `;
+            }
+
+            const tag = isConfirmedBoss
+                ? "🎯"
+                : (isSuspect ? "?" : (questMark ? "!" : (hasOutpostHere ? "🏴" : (n.isShop ? "🛒" : ""))));
+            const labelInside = (isCur && !isTraveling) ? "★" : (isClr && !n.isBase ? "✓" : String(n.order));
             const outpostMarkerHtml = hasOutpostHere
-                ? `
-                    <div class="exp-outpost-marker" id="expOutpostMapMarker" data-outpost-node="${n.order}">
-                        <span class="exp-outpost-tag">🏴 Ổ TRUY SÁT</span>
-                    </div>
-                `
+                ? `<div class="exp-outpost-marker" id="expOutpostMapMarker" data-outpost-node="${n.order}"><span class="exp-outpost-tag">🏴 Ổ TRUY SÁT</span></div>`
                 : "";
             const pursuerMarkerHtml = hasPursuerHere
-                ? `
-                    <div class="exp-pursuer-marker" id="expPursuerMapMarker" data-pursuer-node="${n.order}">
-                        <div class="exp-pursuer-ava-ring"><img src="${esc(pursuer.avatar)}" alt="${esc(pursuer.name)}" decoding="async"></div>
-                        <span class="exp-pursuer-tag">☠️ TRUY SÁT</span>
-                    </div>
-                `
+                ? `<div class="exp-pursuer-marker" id="expPursuerMapMarker" data-pursuer-node="${n.order}"><div class="exp-pursuer-ava-ring"><img src="${esc(pursuer.avatar)}" alt="${esc(pursuer.name)}" decoding="async"></div><span class="exp-pursuer-tag">☠️ TRUY SÁT</span></div>`
                 : "";
-            const isMarchDest = Boolean(activeRun.isMarching && Number(activeRun.marchingTargetOrder) === Number(n.order));
             return `
                 <button type="button"
-                        class="exp-map-pin tier-${n.tier} ${isCur ? "is-current" : ""} ${isReach ? "is-reachable" : ""} ${isClr ? "is-cleared" : ""} ${isSel ? "is-selected" : ""} ${isMarchDest ? "is-march-dest" : ""} ${isCampTarget ? "is-campaign-target" : ""} ${hasPursuerHere ? "has-pursuer" : ""} ${hasOutpostHere ? "has-outpost" : ""}"
+                        class="exp-map-pin tier-${n.tier} ${isCur ? "is-current" : ""} ${isReach ? "is-reachable" : ""} ${isClr ? "is-cleared" : ""} ${isSel ? "is-selected" : ""} ${isOnPreview ? "is-on-preview" : ""} ${isMarchDest ? "is-march-dest" : ""} ${isConfirmedBoss ? "is-campaign-target" : ""} ${isSuspect ? "is-suspect" : ""} ${questMark ? "is-quest-mark" : ""} ${hasPursuerHere ? "has-pursuer" : ""} ${hasOutpostHere ? "has-outpost" : ""}"
                         style="left:${n.x}%;top:${n.y}%;"
                         data-map-order="${n.order}"
-                        title="#${n.order} ${esc(n.name)} (${esc(n.tierName)} · ×${Number(n.rewardMult).toFixed(1)})${isCampTarget ? " — 🎯 MỤC TIÊU CHIẾN DỊCH" : ""}${hasOutpostHere ? ` — 🏴 ${esc(outpost.name)} (Bao vây ${outpostProg.cleared}/${outpostProg.total})` : ""}${hasPursuerHere ? ` — ☠️ ${esc(pursuer.name)} (Cách ${pursuerDist} bước)` : ""}${allyHere ? ` — 🛡️ Đồng Minh: ${esc(allyHere.label)}` : ""}">
+                        title="#${n.order} ${esc(n.name)} (${esc(n.tierName)} · ×${Number(n.rewardMult).toFixed(1)})${isConfirmedBoss ? " — 🎯 Ổ BOSS THẬT" : (isSuspect ? " — ? NGHI VẤN TRÙM" : "")}">
                     ${outpostMarkerHtml}
                     ${pursuerMarkerHtml}
-                    ${tag ? `<span class="exp-pin-tag ${isCampTarget ? "is-target" : ""}">${tag}</span>` : ""}
+                    ${tag ? `<span class="exp-pin-tag ${isConfirmedBoss ? "is-target" : (isSuspect ? "is-suspect-tag" : (questMark ? "is-quest-tag" : ""))}">${tag}</span>` : ""}
                     ${allyHere ? `<span class="exp-pin-ally-dot" title="Chi Viện Sân Nhà: ${esc(allyHere.label)}">🛡️</span>` : ""}
                     <span>${labelInside}</span>
-                    <span class="exp-pin-name">${esc(n.shortName)}</span>
+                    <span class="exp-pin-name exp-node-lbl">${esc(n.shortName)}</span>
                 </button>
             `;
         }).join("");
 
+        const showPawn = isTraveling || Boolean(activeRun.roadPopup);
+        const pawnX = showPawn ? (activeRun.roadPopup ? activeRun.roadPopup.x : tr.dotX) : curNode.x;
+        const pawnY = showPawn ? (activeRun.roadPopup ? activeRun.roadPopup.y : tr.dotY) : curNode.y;
+        const travelPawnHtml = showPawn
+            ? `<div class="exp-travel-pawn ${tr.isSafeSeg ? "is-safe" : ""}" id="expTravelPawn" style="left:${pawnX.toFixed(2)}%;top:${pawnY.toFixed(2)}%;" aria-hidden="true">★</div>`
+            : "";
+
+        const rp = activeRun.roadPopup;
+        const roadLightningHtml = rp
+            ? `<div class="exp-road-lightning" id="expRoadLightning" style="left:${rp.x.toFixed(2)}%;top:${rp.y.toFixed(2)}%;" aria-hidden="true">⚡</div>`
+            : "";
+        const canWickedRoadLoot = Boolean(rp && activeRun.flags && activeRun.flags.wicked_key && Number(activeRun.flags.wicked_road_used || 0) < 2);
+        const roadPopupHtml = rp
+            ? `
+                <div class="exp-road-popup" id="expRoadPopup" role="dialog" aria-modal="false" aria-label="Tín hiệu lạ trên đường">
+                    <div class="exp-road-popup-head">
+                        <span class="exp-road-popup-kicker">⚡ TÍN HIỆU LẠ TRÊN ĐƯỜNG</span>
+                        <span class="exp-road-popup-seg">#${padOrder2(rp.fromOrder)} ➔ #${padOrder2(rp.toOrder)}</span>
+                    </div>
+                    <div class="exp-road-popup-body">
+                        ${rp.enc && rp.enc.artImage ? `<div class="exp-road-popup-thumb"><img src="${esc(rp.enc.artImage)}" alt="${esc(rp.enc.title || "")}" decoding="async"></div>` : ""}
+                        <div class="exp-road-popup-info">
+                            <h5 class="exp-road-popup-title">${esc((rp.enc && rp.enc.title) || "Tín hiệu lạ ngoài tuyến")}</h5>
+                            <p class="exp-road-popup-desc">${esc(rp.shortDesc || "")}</p>
+                        </div>
+                    </div>
+                    <div class="exp-road-popup-actions">
+                        <button type="button" class="exp-march-btn is-pip exp-road-btn" id="expRoadEngageBtn" data-road-action="engage">▶ Tiếp cận</button>
+                        <button type="button" class="exp-mode-btn exp-road-btn" id="expRoadDodgeBtn" data-road-action="dodge">💨 Lách qua (${rp.dodgeRate}%)</button>
+                        ${rp.hasJet ? `<button type="button" class="exp-mode-btn is-jet exp-road-btn" id="expRoadJetBtn" data-road-action="dodge_jet">💉 1× Jet (100%)</button>` : ""}
+                        ${canWickedRoadLoot ? `<button type="button" class="exp-mode-btn is-jet exp-road-btn" data-road-action="wicked_loot">🔑 Mở Hòm Wicked (+55 Caps)</button>` : ""}
+                    </div>
+                    <div class="exp-road-popup-tags">
+                        <span class="exp-road-tag">PER+AGI${rp.bonusPerkLabel ? ` · ${esc(rp.bonusPerkLabel)}` : ""}</span>
+                        ${rp.hasJet ? `<span class="exp-road-tag is-jet">Túi còn ${Number(activeRun.bag.jet || 0)}× Jet</span>` : ""}
+                    </div>
+                </div>
+            `
+            : "";
+
+        const selIsDisc = isNodeDiscovered(selNode.order);
         const selIsCur = selNode.order === activeRun.currentOrder;
-        const selIsReach = reachSet.has(selNode.order);
         const selIsCleared = Boolean(activeRun.clearedInRun[selNode.order]);
         const selIsStart = isSafeStartOrder(selNode.order) || Boolean(selNode.isBase);
-        const pinCostRaw = (selIsCleared || selIsStart || selNode.isShop) ? 0 : (selNode.tier >= 3 ? 15 : 12);
-        const pinCost = pinCostRaw > 0 && getSynergyTier("I") >= 4 ? Math.max(8, Math.round(pinCostRaw * 0.75)) : pinCostRaw;
+        const selIsSuspect = Boolean(camp && !camp.completed && !bossConfirmed && suspectSet.has(selNode.order));
+        const selIsConfirmedBoss = Boolean(camp && !camp.completed && bossConfirmed && bossOrd > 0 && selNode.order === bossOrd);
+        const selQuestMark = questMarks[selNode.order] || null;
+        const selHasPursuer = Boolean(pursuer && Number(pursuer.nodeId) === Number(selNode.order));
+        const selHasOutpost = Boolean(outpost && Number(outpost.nodeId) === Number(selNode.order));
+        const selAlly = alliesMap[selNode.order] && alliesMap[selNode.order].intact ? alliesMap[selNode.order] : null;
+        const selLocDone = Boolean(activeRun.locEventDone && activeRun.locEventDone[selNode.order]);
+        const selHasHubLeft = getRemainingHubDistricts(selNode.order).length > 0;
+        const selHasPendingQuest = Boolean(getPendingCrossQuestForNode(selNode.order));
+        const selThicket2 = selNode.order === 20 && isThicketStage2Ready();
+        const selHasCaravan = selNode.order === 12 || Boolean(getActiveCaravanAtNode(selNode.order));
 
-        let btnLabel = "KHÔNG KỀ VỊ TRÍ HIỆN TẠI";
+        let btnLabel = "CHỌN TỌA ĐỘ ĐÍCH";
         let btnDisabled = true;
         let btnExtraCls = "";
-        let hintTxt = "Chọn 1 mốc kề đang phát sáng xanh lá";
+        let btnAttr = `data-march-order="${selNode.order}"`;
+        let hintTxt = "Bấm bất kỳ mốc sáng hoặc ? NGHI VẤN TRÙM để lập lộ trình";
 
-        if (selIsCur) {
-            if (selNode.isShop) {
-                btnLabel = "🛒 VÀO TRẠM TIẾP TẾ (0% PIN)";
+        if (isTraveling && !rp) {
+            btnLabel = "⏹ DỪNG BƯỚC";
+            btnDisabled = false;
+            btnExtraCls = "is-stop-travel";
+            btnAttr = `data-stop-travel="1"`;
+            const dNode = getNodeByOrder(tr.destOrder);
+            hintTxt = `Đang hành quân tới #${padOrder2(tr.destOrder)} ${dNode ? dNode.shortName : ""}${tr.isSafeSeg ? " · 🛡️ Tuyến An Toàn ×3" : ""}`;
+        } else if (rp) {
+            btnLabel = "⚡ ĐANG XỬ LÝ TÍN HIỆU";
+            btnDisabled = true;
+            btnExtraCls = "is-marching";
+            hintTxt = "Chọn Tiếp cận hoặc Lách qua trên khung tín hiệu";
+        } else if (selIsCur) {
+            if (selHasOutpost) {
+                btnLabel = "🏴 ĐỘT KÍCH / PHÁ Ổ TRUY SÁT";
+                btnDisabled = false;
+                hintTxt = "Đột kích, phá bằng Perk hoặc rút ra bao vây";
+            } else if (selThicket2) {
+                btnLabel = "☢️ VÀO PHÁO ĐÀI SULLY MATHIS (GĐ2)";
+                btnDisabled = false;
+                hintTxt = "Hố đá Thicket đã rút cạn — Sully Mathis lộ mặt thật!";
+            } else if (selNode.isShop || selHasPendingQuest || selHasCaravan || selHasHubLeft || !selLocDone) {
+                btnLabel = selNode.isShop
+                    ? "🛒 VÀO KHU TRẠM & DỊCH VỤ"
+                    : (selHasPendingQuest
+                        ? "📜 TRẢ NHIỆM VỤ / TIỆN ÍCH MỐC"
+                        : (selHasHubLeft && selIsCleared
+                            ? "🏙️ QUÉT PHÂN KHU ĐÔ THỊ"
+                            : "⭐ KHÁM PHÁ HIỆN TRƯỜNG"));
                 btnDisabled = false;
                 btnExtraCls = "is-pip";
-                hintTxt = "Mở 3 kệ hàng: Dịch vụ · Đồ CAMP · Perk Vault Girl";
+                hintTxt = selNode.isShop
+                    ? "Mở Trạm Giao Dịch · Sự Kiện Đặc Thù · Bến Caravan"
+                    : (selHasPendingQuest
+                        ? "Đang mang vật phẩm nhiệm vụ móc chéo có thể trả tại đây"
+                        : "Mở sự kiện đặc thù địa danh, lục phế liệu hoặc nghỉ ngơi");
             } else if (selIsStart || selIsCleared) {
-                btnLabel = "ĐANG ĐỨNG TẠI ĐÂY";
-                btnDisabled = true;
-                const nbrHint = (selNode.neighbors || [])
-                    .map((o) => {
-                        const nn = getNodeByOrder(o);
-                        return nn ? `#${String(nn.order).padStart(2, "0")} ${nn.shortName}` : `#${o}`;
-                    })
-                    .slice(0, 2)
-                    .join(" / ");
+                btnLabel = "⛺ TIỆN ÍCH / NGHỈ NGƠI";
+                btnDisabled = false;
                 hintTxt = selIsStart
-                    ? `Điểm tập kết an toàn — chọn mốc kề (${nbrHint || "phát sáng xanh"})`
-                    : "Mốc đã dọn sạch (✓) — chọn mốc kề đi tiếp";
+                    ? "Điểm tập kết an toàn — chọn mốc kế tiếp hoặc mở tiện ích"
+                    : "Khu vực đã dọn sạch (✓) — mở tiện ích hoặc chọn tọa độ kế tiếp";
             } else {
                 btnLabel = "▶ TIẾP TỤC THÁM HIỂM";
                 btnDisabled = false;
-                hintTxt = "Mở 3 thẻ địa điểm ← ↑ →";
+                hintTxt = isBossDecoyNode(selNode) ? "Chốt nghi binh Vùng Đỏ" : (isCampaignBossTargetNode(selNode) ? "Ổ Boss Mục Tiêu" : "Mở 3 thẻ địa danh");
             }
-        } else if (selIsReach) {
-            if (selNode.isShop) {
-                btnLabel = "🛒 GHÉ TRẠM SHOP (0% PIN)";
+        } else if (previewPath.length >= 2) {
+            const hopsTxt = `${previewSummary.hops} chặng`;
+            if (activeRun.radstorm) {
+                btnLabel = `☢️ HÀNH QUÂN RADSTORM (${hopsTxt})`;
                 btnDisabled = false;
-                btnExtraCls = "is-pip";
-                hintTxt = "4 Trạm Tiếp Tế cố định tiêu 0% Fusion Core!";
-            } else if (selIsCleared || selIsStart) {
-                btnLabel = "↩ DI CHUYỂN QUA (0% PIN)";
-                btnDisabled = false;
-                btnExtraCls = "is-pip";
-                hintTxt = "Visited Lock: đi ngang qua mốc đã dọn tiêu 0% Pin";
-            } else if (activeRun.radstorm) {
-                btnLabel = "☢️ HÀNH QUÂN TRONG RADSTORM ×2";
-                btnDisabled = false;
-                hintTxt = `Pin 0%: rút ${getSynergyTier("E") >= 4 ? "4%" : "8%"} HP đội nhưng ×2.0 Caps & Scrap!`;
+                hintTxt = `Pin 0% · Rút xạ từng chặng · ×2.0 Caps & Scrap`;
             } else {
-                btnLabel = `▶ HÀNH QUÂN (-${pinCost}% PIN)`;
+                btnLabel = `▶ HÀNH QUÂN (-${previewSummary.totalPin}% PIN · ${hopsTxt})`;
                 btnDisabled = false;
-                hintTxt = `Tiêu ${pinCost}% Fusion Core (hiện còn ${activeRun.fusionCore}%)`;
+                if (previewSummary.allSafe) btnExtraCls = "is-pip";
+                hintTxt = !selIsDisc
+                    ? `🚀 Chạy xuyên Sương Mù ${hopsTxt} · tự mở Radar dọc đường · -${previewSummary.totalPin}% Pin`
+                    : (previewSummary.allSafe
+                        ? `🛡️ Tuyến An Toàn ×3 tốc độ · -50% Pin · 0% phục kích`
+                        : (previewSummary.safeCount > 0
+                            ? `Có ${previewSummary.safeCount}/${previewSummary.hops} chặng Tuyến An Toàn (-50% Pin) · Còn ${activeRun.fusionCore}% Pin`
+                            : `Lộ trình ${hopsTxt} · Tiêu ${previewSummary.totalPin}% Pin (hiện còn ${activeRun.fusionCore}%)`));
             }
         }
 
-        const canSwitchCamp = activeRun.clearedNonBaseOrderList.length === 0 && camp && !camp.completed;
+        const canSwitchCamp = activeRun.clearedNonBaseOrderList.length === 0 && camp && !camp.completed && !isTraveling;
         const campList = Array.isArray(data.campaigns) ? data.campaigns : [];
         const campBannerHtml = camp ? `
             <div class="exp-campaign-banner ${camp.completed ? "is-done" : ""}" id="expCampaignBanner">
@@ -8354,7 +9724,7 @@
                     <span class="exp-camp-obj-desc">${esc(camp.desc)}</span>
                 </div>
                 <div class="exp-camp-obj-right">
-                    <span class="exp-camp-obj-prog">${esc(getCampaignProgressText())}</span>
+                    <span class="exp-camp-obj-prog" id="expCampaignProgTxt">${esc(getCampaignProgressText())}</span>
                     ${camp.completed
                         ? `<button type="button" class="exp-camp-extract-cta" data-exp-go-extract="1">🚁 Rút về Elmo (+${camp.rewardScrap} Scrap)</button>`
                         : (canSwitchCamp && campList.length > 1
@@ -8367,10 +9737,10 @@
         const outpostBarHtml = outpost ? `
             <div class="exp-outpost-alert-bar" id="expOutpostAlertBar">
                 <div class="exp-outpost-alert-left">
-                    <span class="exp-outpost-alert-pill">🏴 Ổ TRUY SÁT CỐ ĐỊNH</span>
-                    <span class="exp-outpost-alert-txt"><strong>${esc(outpost.name)}</strong> tại <strong>#${String(outpost.nodeId).padStart(2, "0")} ${esc(outpostNode ? outpostNode.shortName : "")}</strong> · Thả quân mỗi 3 bước</span>
+                    <span class="exp-outpost-alert-pill">🏴 Ổ TRUY SÁT</span>
+                    <span class="exp-outpost-alert-txt"><strong>${esc(outpost.name)}</strong> tại <strong>#${padOrder2(outpost.nodeId)} ${esc(outpostNode ? outpostNode.shortName : "")}</strong> · Thả quân mỗi 3 bước</span>
                 </div>
-                <span class="exp-outpost-alert-tip">🎯 Đột kích / Phá bằng Perk / Bao vây <strong>${outpostProg.cleared}/${outpostProg.total}</strong> mốc kề!</span>
+                <span class="exp-outpost-alert-tip">Bao vây ${outpostProg.cleared}/${outpostProg.total} mốc kề · Phá: +1 Manh mối</span>
             </div>
         ` : "";
         const pursuerBarHtml = pursuer ? `
@@ -8378,25 +9748,11 @@
                 <div class="exp-pursuer-alert-left">
                     <img class="exp-pursuer-alert-ava" src="${esc(pursuer.avatar)}" alt="${esc(pursuer.name)}" decoding="async">
                     <span class="exp-pursuer-alert-pill">☠️ TRUY SÁT</span>
-                    <span class="exp-pursuer-alert-txt"><strong>${esc(pursuer.name)}</strong> tại <strong>#${String(pursuer.nodeId).padStart(2, "0")} ${esc(pursuerNode ? pursuerNode.shortName : "")}</strong> · cách <strong>${pursuerDist} bước</strong>!</span>
+                    <span class="exp-pursuer-alert-txt"><strong>${esc(pursuer.name)}</strong> tại <strong>#${padOrder2(pursuer.nodeId)} ${esc(pursuerNode ? pursuerNode.shortName : "")}</strong> · cách <strong>${pursuerDist} bước</strong></span>
                 </div>
-                <span class="exp-pursuer-alert-tip">🛡️ Kéo về chốt có Đồng Minh để nổ Chi Viện!</span>
+                <span class="exp-pursuer-alert-tip">🛡️ Kéo về chốt Đồng Minh để nổ Chi Viện</span>
             </div>
         ` : "";
-        const selHasPursuer = Boolean(pursuer && Number(pursuer.nodeId) === Number(selNode.order));
-        const selHasOutpost = Boolean(outpost && Number(outpost.nodeId) === Number(selNode.order));
-        const selAlly = alliesMap[selNode.order] && alliesMap[selNode.order].intact ? alliesMap[selNode.order] : null;
-        if (selHasOutpost && selIsCur) {
-            btnLabel = "🏴 ĐỘT KÍCH / PHÁ Ổ TRUY SÁT";
-            btnDisabled = false;
-            hintTxt = "Đột kích trực diện, phá bằng Perk, hoặc rút ra bao vây 100% mốc kề";
-        }
-        if (activeRun.isMarching) {
-            btnLabel = "🏃 ĐANG HÀNH QUÂN...";
-            btnDisabled = true;
-            btnExtraCls = "is-marching";
-            hintTxt = "Đội hình Elmo đang xuất kích tới địa danh đích!";
-        }
 
         const isMovePreview = isMapSelectedReachable();
         const mobileMiniDollsHtml = (activeRun.party || []).slice(0, 4).map((u, idx) => {
@@ -8413,6 +9769,14 @@
             `;
         }).join("");
 
+        const inspThumbSrc = selIsDisc ? getLocationActiveArt(selNode.order) : mapImg;
+        const inspTitleTxt = selIsDisc
+            ? selNode.name
+            : (selIsConfirmedBoss ? "Tọa Độ Hồng Tâm Đỏ Vùng Đỏ" : (selQuestMark ? `Mục Tiêu Ủy Thác (${selQuestMark.label})` : "Tín Hiệu Nghi Vấn Vùng Đỏ"));
+        const inspDescTxt = selIsDisc
+            ? ((getLocationDef(selNode.order) && getLocationDef(selNode.order).subtitle) ? `${getLocationDef(selNode.order).subtitle} — ${selNode.brief}` : selNode.brief)
+            : "Tín hiệu radar xuyên Sương Mù — có thể bấm Hành Quân chạy thẳng tới đây, đội sẽ tự quét sáng các mốc đi ngang qua.";
+
         vp.innerHTML = `
             <div class="exp-map-screen">
                 ${campBannerHtml}
@@ -8422,13 +9786,12 @@
                     <div class="exp-map-legend-wrap">
                         <button type="button" class="exp-legend-toggle-btn ${expMapLegendVisible ? "active" : ""}" id="expMapLegendToggleBtn" data-toggle-map-legend="1" aria-pressed="${expMapLegendVisible ? "true" : "false"}" title="Ẩn / Hiện dải chú thích ký hiệu Bản Đồ">👁️ Chú thích</button>
                         <div class="exp-map-legend ${expMapLegendVisible ? "is-open" : ""}" id="expMapLegendBar">
-                            <span class="exp-leg-chip" style="border-color:#34d399;color:#6ee7b7;">● KỀ CÓ THỂ ĐI</span>
                             <span class="exp-leg-chip" style="border-color:#ff6b2b;color:#ffedd5;">★ VỊ TRÍ ELMO</span>
+                            <span class="exp-leg-chip" style="border-color:#fb923c;color:#fed7aa;">? NGHI VẤN TRÙM</span>
+                            <span class="exp-leg-chip" style="border-color:#ef4444;color:#fecaca;">🎯 Ổ BOSS THẬT</span>
+                            <span class="exp-leg-chip" style="border-color:#facc15;color:#fef08a;">! MỤC TIÊU QUEST</span>
+                            <span class="exp-leg-chip" style="border-color:#64748b;color:#cbd5e1;">? SƯƠNG MÙ RADAR</span>
                             <span class="exp-leg-chip" style="border-color:#fbbf24;color:#fef08a;">🛒 TRẠM SHOP</span>
-                            <span class="exp-leg-chip" style="border-color:#ef4444;color:#fecaca;">🎯 MỤC TIÊU</span>
-                            <span class="exp-leg-chip" style="border-color:#f43f5e;color:#fecdd3;">🏴 Ổ TRUY SÁT</span>
-                            <span class="exp-leg-chip" style="border-color:#ef4444;color:#fecaca;">☠️ TRUY SÁT</span>
-                            <span class="exp-leg-chip" style="border-color:#34d399;color:#a7f3d0;">🛡️ ĐỒNG MINH</span>
                         </div>
                     </div>
                     <div class="exp-map-stage">
@@ -8436,33 +9799,37 @@
                         <div class="exp-map-crt"></div>
                         <svg class="exp-map-svg" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">${linesHtml}</svg>
                         ${pinsHtml}
+                        ${travelPawnHtml}
+                        ${roadLightningHtml}
                     </div>
+                    ${roadPopupHtml}
                 </div>
                 <div class="exp-map-inspector">
-                    <img class="exp-insp-thumb" src="${esc(selNode.scene)}" alt="${esc(selNode.name)}" decoding="async">
+                    <img class="exp-insp-thumb ${selIsDisc ? "" : "is-radar-dim"}" src="${esc(inspThumbSrc)}" alt="${esc(inspTitleTxt)}" decoding="async">
                     <div class="exp-insp-info">
                         <div class="exp-insp-row1">
-                            <span class="exp-insp-id">#${String(selNode.order).padStart(2, "0")}</span>
-                            <span class="exp-insp-name">${esc(selNode.name)}</span>
-                            <span class="exp-insp-badge tier">${esc(selNode.tierName)} · ×${Number(selNode.rewardMult).toFixed(1)}</span>
-                            ${selNode.isShop ? `<span class="exp-insp-badge shop">🛒 ${selNode.shopKind === "major" ? "SHOP LỚN" : "THƯƠNG NHÂN"}</span>` : ""}
-                            ${selNode.hasBoss ? `<span class="exp-insp-badge boss">💀 VÙNG ĐỎ BOSS</span>` : ""}
-                            ${selIsCleared && !selNode.isBase ? `<span class="exp-insp-badge done">✓ ĐÃ DỌN</span>` : ""}
-                            ${selAlly ? `<span class="exp-insp-badge ally">🛡️ ${esc(selAlly.label)}</span>` : ""}
-                            ${selHasOutpost ? `<span class="exp-insp-badge outpost">🏴 Ổ TRUY SÁT · BAO VÂY ${outpostProg.cleared}/${outpostProg.total}</span>` : ""}
-                            ${selHasPursuer ? `<span class="exp-insp-badge pursuer">☠️ TRUY SÁT · CÁCH ${pursuerDist} BƯỚC</span>` : ""}
+                            <span class="exp-insp-id">${selIsDisc ? `#${padOrder2(selNode.order)}` : "#??"}</span>
+                            <span class="exp-insp-name">${esc(inspTitleTxt)}</span>
+                            ${selIsDisc ? `<span class="exp-insp-badge tier">${esc(selNode.tierName)} · ×${Number(selNode.rewardMult).toFixed(1)}</span>` : ""}
+                            ${selIsDisc && selNode.isShop ? `<span class="exp-insp-badge shop">🛒 ${selNode.shopKind === "major" ? "SHOP LỚN" : "THƯƠNG NHÂN"}</span>` : ""}
+                            ${selIsConfirmedBoss ? `<span class="exp-insp-badge boss">🎯 Ổ BOSS THẬT</span>` : (selIsSuspect ? `<span class="exp-insp-badge suspect">? NGHI VẤN TRÙM</span>` : "")}
+                            ${selQuestMark ? `<span class="exp-insp-badge shop">! QUEST</span>` : ""}
+                            ${selIsDisc && selIsCleared && !selNode.isBase ? `<span class="exp-insp-badge done">✓ ĐÃ DỌN</span>` : ""}
+                            ${selIsDisc && selAlly ? `<span class="exp-insp-badge ally">🛡️ ${esc(selAlly.label)}</span>` : ""}
+                            ${selHasOutpost ? `<span class="exp-insp-badge outpost">🏴 Ổ TRUY SÁT</span>` : ""}
+                            ${selHasPursuer ? `<span class="exp-insp-badge pursuer">☠️ TRUY SÁT · ${pursuerDist} BƯỚC</span>` : ""}
                         </div>
-                        <div class="exp-insp-desc">${selHasOutpost ? `🏴 ${esc(outpost.name)} đang đóng chốt! Đột kích, phá bằng Perk, hoặc dọn sạch 100% mốc kề (${outpostProg.cleared}/${outpostProg.total}) để xóa sổ vĩnh viễn! ` : ""}${selHasPursuer ? `⚠️ ${esc(pursuer.name)} đang phục kích tại chốt này (cách đội ${pursuerDist} bước BFS)! ` : ""}${esc(selNode.brief)}</div>
+                        <div class="exp-insp-desc">${esc(inspDescTxt)}</div>
                     </div>
                     <div class="exp-map-mobile-squad-strip ${isMovePreview ? "is-moving" : ""}" id="expMapMobileSquadStrip">
                         <div class="exp-map-msquad-head">
-                            <span class="exp-map-msquad-lbl" id="expMapMsquadLbl">${activeRun.isMarching ? "🏃 ĐANG HÀNH QUÂN..." : (isMovePreview ? "🏃 SẴN SÀNG XUẤT KÍCH" : "ĐỘI HÌNH TRỰC CHIẾN")}</span>
-                            <span class="exp-map-msquad-hint">${activeRun.isMarching ? "Đang tiến quân" : (isMovePreview ? "Bấm để xuất kích" : "Chạm mốc kề xanh")}</span>
+                            <span class="exp-map-msquad-lbl" id="expMapMsquadLbl">${isTraveling ? "🏃 ĐANG HÀNH QUÂN..." : (isMovePreview ? "🏃 LỘ TRÌNH SẴN SÀNG" : "ĐỘI HÌNH TRỰC CHIẾN")}</span>
+                            <span class="exp-map-msquad-hint">${isTraveling ? "Bấm ⏹ để dừng bước" : (previewPath.length >= 2 ? `${previewSummary.hops} chặng · -${previewSummary.totalPin}% Pin` : "Chạm mốc sáng để đi")}</span>
                         </div>
                         <div class="exp-map-msquad-row">${mobileMiniDollsHtml}</div>
                     </div>
                     <div class="exp-insp-actions">
-                        <button type="button" class="exp-march-btn ${btnExtraCls}" id="expMarchBtn" data-march-order="${selNode.order}" ${btnDisabled ? "disabled" : ""}>${btnLabel}</button>
+                        <button type="button" class="exp-march-btn ${btnExtraCls}" id="expMarchBtn" ${btnAttr} ${btnDisabled ? "disabled" : ""}>${btnLabel}</button>
                         <span class="exp-insp-hint">${esc(hintTxt)}</span>
                     </div>
                 </div>
@@ -8471,104 +9838,409 @@
         syncPartyChibiAnimStates();
     }
 
-    // --- STATE: EXPLORE (HỆ RÚT 3 THẺ ĐỘNG — 0 CHỮ KỸ THUẬT!) ---
-    function renderViewportExplore(vp) {
-        const node = getNodeByOrder(activeRun.currentOrder);
-        if (!node) return;
-        const isCleared = Boolean(activeRun.clearedInRun[node.order]);
-        const camCls = activeRun.cameraPose ? `cam-${activeRun.cameraPose}` : "";
-
-        const isStartSafe = Boolean(node.isBase || isSafeStartOrder(node.order));
-        let stageContent = "";
-        if (isStartSafe || (isCleared && !node.isShop)) {
-            stageContent = `
-                <div class="exp-action-card">
-                    <span class="exp-action-kicker">${isStartSafe ? "ĐIỂM TẬP KẾT AN TOÀN" : "VISITED LOCK // MỐC ĐÃ DỌN SẠCH"}</span>
-                    <h4 class="exp-action-title">${isStartSafe ? `#${String(node.order).padStart(2, "0")} ${node.name} — Điểm Đổ Bộ MBV Elmo` : `#${String(node.order).padStart(2, "0")} ${node.name} đã an toàn (✓)`}</h4>
-                    <div class="exp-action-desc">
-                        ${isStartSafe
-                            ? "Đội hình sẵn sàng xuất kích từ bãi đổ bộ Vùng Xanh! Mở Bản Đồ 29 Địa Danh để hành quân sang mốc kề phát sáng xanh lá."
-                            : "Chốt này đã được quét sạch trong chuyến hành quân — đi ngang qua đổi nhánh tiêu 0% Pin."}
+    // --- STATE: EXPLORE (29 ĐỊA DANH ĐẶC THÙ · 2 ĐÔ THỊ LỚN 3 PHÂN KHU · BIẾN HÌNH #20 · BẾN CARAVAN) ---
+    function renderCaravanPresenceStripHtml(order) {
+        const carrier = getActiveCaravanAtNode(order);
+        if (!carrier) return "";
+        if (carrier === "lucas") {
+            return `
+                <div class="exp-caravan-strip is-lucas" id="expCaravanPresenceStrip">
+                    <div class="exp-caravan-strip-info">
+                        <strong>🛡️ Đoàn Giáp Lucas Miller đang dừng chân</strong>
+                        <span>Mua nhanh gói đồ thủ (1× Med-X + 20% Khiên) hoặc quá giang hộ tống 0% Pin về #12 Bunker Hill.</span>
                     </div>
-                    <div class="exp-action-btns">
-                        <button type="button" class="exp-march-btn is-pip" data-exp-go-map="1">🗺️ MỞ BẢN ĐỒ ĐI TIẾP</button>
+                    <div class="exp-caravan-strip-btns">
+                        <button type="button" class="exp-mode-btn" data-caravan-quickshop="lucas">🛒 Mua đồ thủ nhanh</button>
+                        <button type="button" class="exp-march-btn is-pip" data-caravan-escort="lucas" data-caravan-dest="12">🚚 Hộ tống về #12 Bunker Hill (0% Pin)</button>
                     </div>
                 </div>
             `;
-        } else if (isCampaignBossTargetNode(node)) {
-            // V5.3b2: KHÓA CỨNG MỐC BOSS MỤC TIÊU CHIẾN DỊCH — DUY NHẤT 1 KHUNG QUYẾT ĐẤU BOSS (CẤM 3 THẺ LỘN XỘN!)
-            const dataNow = getExpData();
-            const bossDef = (dataNow && dataNow.enemies && node.bossSprite && dataNow.enemies[node.bossSprite]) || null;
+        }
+        return `
+            <div class="exp-caravan-strip is-carla" id="expCaravanPresenceStrip">
+                <div class="exp-caravan-strip-info">
+                    <strong>🛒 Đoàn Brahmin Trashcan Carla đang đỗ</strong>
+                    <span>Mở quầy hàng lưu động nhanh hoặc quá giang hộ tống 0% Pin xuống #12 Bunker Hill.</span>
+                </div>
+                <div class="exp-caravan-strip-btns">
+                    <button type="button" class="exp-mode-btn" data-caravan-quickshop="carla">🛒 Mua hàng nhanh</button>
+                    <button type="button" class="exp-march-btn is-pip" data-caravan-escort="carla" data-caravan-dest="12">🚚 Hộ tống về #12 Bunker Hill (0% Pin)</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderViewportExplore(vp) {
+        const data = getExpData();
+        const node = getNodeByOrder(activeRun.currentOrder);
+        if (!node) return;
+        const locDef = getLocationDef(node.order);
+        const isCleared = Boolean(activeRun.clearedInRun[node.order]);
+        const isLocDone = Boolean(activeRun.locEventDone && activeRun.locEventDone[node.order]);
+        const camCls = activeRun.cameraPose ? `cam-${activeRun.cameraPose}` : "";
+        const activeBg = getLocationActiveArt(node.order) || node.scene;
+        const fl = activeRun.flags || {};
+        const pendingQuest = getPendingCrossQuestForNode(node.order);
+        const caravanStripHtml = renderCaravanPresenceStripHtml(node.order);
+        const isThicket2 = node.order === 20 && isThicketStage2Ready();
+        const isMajorHub = Boolean(locDef && locDef.kind === "major_hub" && Array.isArray(locDef.districts));
+        const remDistricts = isMajorHub ? getRemainingHubDistricts(node.order) : [];
+        const clrDistrictsCnt = isMajorHub ? (locDef.districts.length - remDistricts.length) : 0;
+
+        let stageContent = "";
+        let statusPillTxt = isCleared ? "✓ ĐÃ DỌN" : "CHỌN HƯỚNG HÀNH ĐỘNG";
+        let statusPillCls = isCleared ? "cleared" : "";
+
+        if (!isCleared && isCampaignBossTargetNode(node)) {
+            // PHẦN I: KỊCH BẢN MỞ MÀN 4 BOSS VÙNG ĐỎ CHUẨN 1:1 TỪ tools/elmo_v60_locations_script.md
+            const bossDef = (data && data.enemies && node.bossSprite && data.enemies[node.bossSprite]) || null;
             const bossSprite = (bossDef && bossDef.sprite) || "assets/patrol/sprites/fo4_ahab.webp";
-            const bossTitle = node.bossName || `Trùm ${node.name}`;
+            const bossIntro = (data && data.bossIntros && data.bossIntros[String(node.order)]) || null;
+            const bossTitle = (bossIntro && bossIntro.title) || node.bossName || `Trùm ${node.name}`;
+            const bossNarrative = (bossIntro && bossIntro.desc)
+                || "Cả ngã tư quảng trường chìm trong tiếng gầm trầm đục. Giữa đống xác xe cháy rụi, kẻ cầm đầu đám quái dị đứng chắn ngang lối vào, bước chân nặng trịch làm rung chuyển cả mặt đường nhựa nứt toác.";
+            const primaryBtnTxt = (bossIntro && bossIntro.primaryBtn) || "Khai hỏa áp chế";
+            const scrapReward = activeRun.campaign ? activeRun.campaign.rewardScrap : 80;
+            const primaryTagTxt = (bossIntro && bossIntro.primaryTag) || `☠️ Trùm Vùng Đỏ · +${scrapReward} Tech Scrap`;
+            const prepOpt = bossIntro && bossIntro.prepOption ? bossIntro.prepOption : null;
+            const canBossPrep = Boolean(prepOpt && Array.isArray(prepOpt.reqPerks) && prepOpt.reqPerks.some((sl) => hasRunPerk(sl)) && !activeRun.bossPrepApplied);
+            const shredPct = getBossArmorShredPct();
+            statusPillTxt = "💀 TRÙM VÙNG ĐỎ";
+            statusPillCls = "boss";
             stageContent = `
                 <div class="exp-boss-lock-card" id="expBossLockCard">
                     <div class="exp-boss-lock-art">
                         <img src="${esc(bossSprite)}" alt="${esc(bossTitle)}" decoding="async">
                     </div>
                     <div class="exp-boss-lock-info">
-                        <span class="exp-action-kicker" style="color:#f87171;">💀 TRÙM VÙNG ĐỎ · MỤC TIÊU CHIẾN DỊCH 🎯</span>
+                        <span class="exp-action-kicker" style="color:#f87171;">💀 TRÙM VÙNG ĐỎ</span>
                         <h4 class="exp-action-title" style="text-align:left;color:#fecaca;">${esc(bossTitle)}</h4>
                         <div class="exp-enc-story" style="border-left-color:#ef4444;background:rgba(127,29,29,0.28);color:#fee2e2;">
-                            Khu vực mục tiêu đang bị Trùm Vùng Đỏ kiểm soát hoàn toàn! Hạ gục Boss này để <strong>Hoàn Tất Chiến Dịch (+${activeRun.campaign ? activeRun.campaign.rewardScrap : 80} Tech Scrap)</strong> và chốt thưởng tổng kết chuyến đi ngay lập tức!
+                            ${esc(bossNarrative)}
                         </div>
+                        ${canBossPrep ? `
+                            <div class="exp-boss-prep-box">
+                                <button type="button" class="exp-enc-btn is-gold" id="expBossPrepBtn" data-boss-prep="1">
+                                    <div class="exp-enc-left">
+                                        <div>
+                                            <div class="exp-enc-title">🔧 ${esc(prepOpt.label)}</div>
+                                            <div class="exp-enc-sub">${esc(prepOpt.desc)}</div>
+                                            <div class="exp-enc-tag-chip">${esc(prepOpt.tag)}</div>
+                                        </div>
+                                    </div>
+                                    <span class="exp-enc-badge gold">★ TIỀN TRẠM</span>
+                                </button>
+                            </div>
+                        ` : (activeRun.bossPrepApplied ? `<div class="exp-boss-reward-strip" style="margin-bottom:6px;"><span class="exp-boss-reward-tag is-clue">✓ Đã đảo mạch tầng hầm: Boss Ahab -20% HP & Phá Giáp!</span></div>` : "")}
                         <div class="exp-action-btns" style="justify-content:flex-start;">
-                            <button type="button" class="exp-march-btn is-boss-cta" id="expStartBossDuelBtn" data-start-campaign-boss="1">💀 TIẾN VÀO QUYẾT ĐẤU BOSS</button>
+                            <button type="button" class="exp-march-btn is-boss-cta" id="expStartBossDuelBtn" data-start-campaign-boss="1">💀 ${esc(primaryBtnTxt.toUpperCase())}</button>
                             <button type="button" class="exp-mode-btn" data-exp-go-map="1">↩ Rút ra Bản Đồ</button>
+                        </div>
+                        <div class="exp-boss-reward-strip">
+                            <span class="exp-boss-reward-tag">${esc(primaryTagTxt)}</span>
+                            ${shredPct > 0 ? `<span class="exp-boss-reward-tag is-clue">🔍 Khắc Chế Tình Báo · -${shredPct}% Giáp Boss</span>` : ""}
                         </div>
                     </div>
                 </div>
             `;
-        } else {
-            const cards = rollNodeCards(node);
-            const kbds = ["A", "W", "D"];
-            const arrows = ["&larr;", "&uarr;", "&rarr;"];
+        } else if (!isCleared && isBossDecoyNode(node)) {
+            const firstEnemyId = (node.enemyPool && node.enemyPool[0]) || "fo4_gunner";
+            const decoyDef = (data && data.enemies && data.enemies[firstEnemyId]) || null;
+            const decoySprite = (decoyDef && decoyDef.sprite) || "assets/patrol/sprites/fo4_raider_pa.webp";
+            statusPillTxt = "⚠️ CHỐT NGHI BINH";
+            statusPillCls = "boss";
             stageContent = `
-                <div class="exp-dir-grid">
-                    ${cards.map((c, idx) => `
-                        <button type="button" class="exp-dir-btn dir-${esc(c.dir)} card-accent-${esc(c.accent || "event")}" data-exp-dir="${esc(c.dir)}">
-                            <span class="exp-dir-kbd">${kbds[idx]}</span>
-                            <span class="exp-dir-badge accent-${esc(c.accent || "event")}">${esc(c.badge)}</span>
-                            <span class="exp-dir-arrow">${arrows[idx]}</span>
-                            <span class="exp-dir-title">${esc(c.title)}</span>
-                            <span class="exp-dir-sub">${esc(c.sub)}</span>
+                <div class="exp-boss-lock-card is-decoy" id="expDecoyLockCard">
+                    <div class="exp-boss-lock-art">
+                        <img src="${esc(decoySprite)}" alt="Chốt Nghi Binh Vùng Đỏ" decoding="async">
+                    </div>
+                    <div class="exp-boss-lock-info">
+                        <span class="exp-action-kicker" style="color:#fbbf24;">⚠️ TỌA ĐỘ NGHI BINH</span>
+                        <h4 class="exp-action-title" style="text-align:left;color:#fef3c7;">Phục Kích Chốt Nghi Binh · ${esc(node.shortName)}</h4>
+                        <div class="exp-enc-story" style="border-left-color:#f59e0b;background:rgba(120,53,15,0.28);color:#fef3c7;">
+                            Tín hiệu nhiệt trong khu vực chỉ là trạm phát mồi nhử. Cửa chắn thép sập xuống sau lưng — toán tinh anh Vùng Đỏ giữ chốt nghi binh đã khóa nòng từ trên gác lửng.
+                        </div>
+                        <div class="exp-action-btns" style="justify-content:flex-start;">
+                            <button type="button" class="exp-march-btn is-boss-cta" id="expStartDecoyBattleBtn" data-start-decoy-battle="1">⚔️ ĐÁNH BẬT CHỐT NGHI BINH</button>
+                            <button type="button" class="exp-mode-btn" data-exp-go-map="1">↩ Rút ra Bản Đồ</button>
+                        </div>
+                        <div class="exp-boss-reward-strip">
+                            <span class="exp-boss-reward-tag is-decoy-tag">🔍 Thắng: Loại ô giả · +1 Manh Mối Boss</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else if (isMajorHub && remDistricts.length > 0) {
+            // 2 ĐÔ THỊ LỚN (#10 LEXINGTON & CORVEGA, #13 CAMBRIDGE & COLLEGE SQUARE): 3 THẺ PHÂN KHU UNIQUE VỚI 3 ẢNH .WEBP RIÊNG
+            const clrMap = getHubDistrictsClearedMap(node.order);
+            const extraPinRequired = clrDistrictsCnt > 0;
+            statusPillTxt = `🏙️ ĐÔ THỊ LỚN (${clrDistrictsCnt}/3 PHÂN KHU)`;
+            statusPillCls = clrDistrictsCnt > 0 ? "cleared" : "";
+            stageContent = `
+                <div class="exp-hub-wrap" id="expMajorHubStage">
+                    ${pendingQuest ? `
+                        <div class="exp-quest-turnin-strip">
+                            <button type="button" class="exp-march-btn is-pip" data-cross-quest="${esc(pendingQuest.id)}">${esc(pendingQuest.label)}</button>
+                        </div>
+                    ` : ""}
+                    ${extraPinRequired ? `
+                        <div class="exp-hub-continue-bar">
+                            <span>✓ Đã dọn ${clrDistrictsCnt}/3 phân khu — có thể tự do rời ra Bản Đồ, hoặc đốt <strong>-8% Pin</strong> để quét tiếp phân khu chưa dọn ngay tại chỗ!</span>
+                            <button type="button" class="exp-mode-btn" data-exp-go-map="1">🗺️ Rời ra Bản Đồ</button>
+                        </div>
+                    ` : ""}
+                    <div class="exp-dir-grid is-loc-cards">
+                        ${locDef.districts.map((dist, idx) => {
+                            const done = Boolean(clrMap[dist.key]);
+                            const kbds = ["A", "W", "D"];
+                            return `
+                                <button type="button"
+                                        class="exp-dir-btn exp-loc-card ${done ? "is-done" : ""} card-accent-${idx === 2 ? "boss" : (idx === 0 ? "event" : "arc")}"
+                                        data-hub-district="${esc(dist.key)}"
+                                        data-hub-cost="${extraPinRequired ? "8" : "0"}"
+                                        ${done ? "disabled" : ""}>
+                                    <span class="exp-dir-kbd">${kbds[idx]}</span>
+                                    <div class="exp-loc-card-thumb">
+                                        <img src="${esc(dist.artImage)}" alt="${esc(dist.title)}" decoding="async">
+                                        ${done ? `<span class="exp-loc-done-stamp">✓ ĐÃ QUÉT</span>` : (extraPinRequired ? `<span class="exp-loc-pin-stamp">⚡ -8% PIN</span>` : "")}
+                                    </div>
+                                    <span class="exp-dir-badge accent-${idx === 2 ? "boss" : (idx === 0 ? "event" : "arc")}">${esc(dist.badge)}</span>
+                                    <span class="exp-dir-title">${esc(dist.title)}</span>
+                                    <span class="exp-dir-sub">${esc(dist.desc)}</span>
+                                </button>
+                            `;
+                        }).join("")}
+                    </div>
+                </div>
+            `;
+        } else if (isThicket2) {
+            // #20 THICKET EXCAVATIONS BIẾN HÌNH GIAI ĐOẠN 2 (loc_20b_thicket_drained.webp)
+            const st2 = locDef && locDef.stage2;
+            statusPillTxt = "☢️ BIẾN HÌNH GĐ2 · HỐ CẠN";
+            statusPillCls = "boss";
+            stageContent = `
+                <div class="exp-hub-wrap" id="expThicketStage2">
+                    <div class="exp-dir-grid is-loc-cards">
+                        <button type="button" class="exp-dir-btn exp-loc-card card-accent-boss" data-open-loc-event="20" data-loc-sub="stage2">
+                            <span class="exp-dir-kbd">A</span>
+                            <div class="exp-loc-card-thumb">
+                                <img src="${esc(st2 ? st2.artImage : activeBg)}" alt="Pháo Đài Raider Sully Mathis" decoding="async">
+                            </div>
+                            <span class="exp-dir-badge accent-boss">☢️ BIẾN HÌNH GĐ2 · PHÁO ĐÀI SULLY</span>
+                            <span class="exp-dir-title">${esc(st2 ? st2.subtitle : "Pháo Đài Raider Sully Mathis")}</span>
+                            <span class="exp-dir-sub">${esc(st2 ? st2.desc : "")}</span>
                         </button>
-                    `).join("")}
+                        <button type="button" class="exp-dir-btn card-accent-salvage" data-exp-dir="salvage">
+                            <span class="exp-dir-kbd">W</span>
+                            <span class="exp-dir-badge accent-salvage">⚙️ LỤC PHẾ LIỆU</span>
+                            <span class="exp-dir-title">Lục Phế Liệu Bờ Mỏ Đá</span>
+                            <span class="exp-dir-sub">Thu gom Run Caps, Tech Scrap hoặc vật phẩm CAMP ven giàn máy bơm.</span>
+                        </button>
+                        <button type="button" class="exp-dir-btn card-accent-rest" data-exp-dir="rest">
+                            <span class="exp-dir-kbd">D</span>
+                            <span class="exp-dir-badge accent-rest">⛺ NGHỈ NGƠI / TRÚ ẨN</span>
+                            <span class="exp-dir-title">Điểm Trú Ẩn Thicket</span>
+                            <span class="exp-dir-sub">Hồi 35% HP đội, Glitch Reboot miễn phí hoặc sửa 50% Robot Ô #5.</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        } else if (isCleared && isLocDone && !node.isShop) {
+            // QUAY LẠI MỐC ĐÃ CLEARED: KHÔNG BẮT ĐÁNH LẠI SỰ KIỆN CŨ — MỞ MENU TIỆN ÍCH GỌN CÒN HIỆU LỰC
+            const hasGalleriaShop = node.order === 23 && fl.galleria_shop_open && !fl.galleria_shop_closed;
+            const isPeacefulRest = Boolean(node.isBase || node.isSettlement || hasGalleriaShop);
+            statusPillTxt = "✓ MỐC ĐÃ DỌN · TIỆN ÍCH";
+            statusPillCls = "cleared";
+            stageContent = `
+                <div class="exp-hub-wrap">
+                    ${caravanStripHtml}
+                    <div class="exp-action-card">
+                        <span class="exp-action-kicker">✓ KHU VỰC ĐÃ DỌN SẠCH // MENU TIỆN ÍCH</span>
+                        <h4 class="exp-action-title">#${padOrder2(node.order)} ${esc(node.name)}</h4>
+                        <div class="exp-action-desc">
+                            Hiện trường chính tại địa danh này đã được xử lý xong trong chuyến đi. Bạn có thể dùng các tiện ích còn hiệu lực bên dưới hoặc mở Bản Đồ đi tiếp.
+                        </div>
+                        <div class="exp-action-btns exp-cleared-utility-btns">
+                            ${pendingQuest ? `<button type="button" class="exp-march-btn is-pip" data-cross-quest="${esc(pendingQuest.id)}">${esc(pendingQuest.label)}</button>` : ""}
+                            ${hasGalleriaShop ? `<button type="button" class="exp-march-btn is-pip" data-open-shop="${node.order}">🛒 Quầy General Atomics Galleria</button>` : ""}
+                            ${isPeacefulRest ? `<button type="button" class="exp-mode-btn" data-exp-dir="rest">⛺ Nghỉ Ngơi An Toàn</button>` : ""}
+                            <button type="button" class="exp-march-btn is-pip" data-exp-go-map="1">🗺️ MỞ BẢN ĐỒ ĐI TIẾP</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else if (node.isShop && locDef) {
+            // 4 TRẠM SHOP (#08 Drumlin, #11 Covenant, #12 Bunker Hill, #14 Graygarden)
+            const secDone = Boolean(fl[`sec_done_${node.order}`]);
+            const shopClosed = (node.order === 11 && Boolean(fl.covenant_shop_closed || fl.covenant_hostile));
+            const deezerReady = node.order === 11 && Boolean(fl.covenant_safe_passed) && !fl.covenant_hostile && !fl.deezer_lemonade_used;
+            const orderUpPending = node.order === 8 && !fl.drumlin_order_up;
+            let card1Badge = "🛒 TRẠM GIAO DỊCH";
+            let card1Title = node.shopLabel || locDef.name;
+            let card1Sub = "Mở 3 kệ: Dịch vụ · Kho đồ CAMP · Perk Vault Girl (0% Pin).";
+            if (orderUpPending) {
+                card1Badge = "⭐ SỰ KIỆN MỞ MÀN · ORDER UP";
+                card1Title = "Quán Ăn Drumlin Diner — Order Up";
+                card1Sub = locDef.desc;
+            } else if (node.order === 11) {
+                card1Title = shopClosed ? "Cổng Làng Covenant (Quầy Đã Đóng)" : "Cổng Làng Covenant & Quầy Penny";
+                card1Sub = shopClosed ? "Covenant đã cắt đứt giao dịch sau sự cố The Compound." : "S.A.F.E. Test ➔ Quầy Penny Fitzgerald + Nước Chanh Deezer hồi 25% HP.";
+            } else if (node.order === 12) {
+                card1Title = "Thương Xá Cricket & Deb";
+                card1Sub = "Kệ VIP 4 lá Perk · Hàng hiếm Vành Đai 4 · Quán Bar Joe Savoldi.";
+            } else if (node.order === 14) {
+                card1Title = "Game Show & Quầy Giám Sát Greene";
+                card1Sub = "Game Show Đố Vui (+60 Caps) · Sửa Robot #5 -30% · Perk hệ INT.";
+            }
+
+            let card2Html = "";
+            if (locDef.secondaryEvent) {
+                const sec = locDef.secondaryEvent;
+                const secArt = sec.artImage || activeBg;
+                const westonTurnIn = node.order === 14 && fl.weston_water_fixed && !fl.weston_quest_returned;
+                card2Html = `
+                    <button type="button" class="exp-dir-btn exp-loc-card card-accent-${westonTurnIn ? "shop" : "arc"} ${(secDone && !westonTurnIn) ? "is-done" : ""}" data-open-loc-event="${node.order}" data-loc-sub="secondary" ${(secDone && !westonTurnIn) ? "disabled" : ""}>
+                        <span class="exp-dir-kbd">W</span>
+                        <div class="exp-loc-card-thumb">
+                            <img src="${esc(secArt)}" alt="${esc(sec.title)}" decoding="async">
+                            ${(secDone && !westonTurnIn) ? `<span class="exp-loc-done-stamp">✓ ĐÃ XONG</span>` : ""}
+                        </div>
+                        <span class="exp-dir-badge accent-${westonTurnIn ? "shop" : "arc"}">${esc(westonTurnIn ? "📜 TRẢ QUEST WESTON" : sec.badge)}</span>
+                        <span class="exp-dir-title">${esc(sec.title)}</span>
+                        <span class="exp-dir-sub">${esc(sec.desc)}</span>
+                    </button>
+                `;
+            } else {
+                card2Html = `
+                    <button type="button" class="exp-dir-btn card-accent-salvage" data-exp-dir="salvage">
+                        <span class="exp-dir-kbd">W</span>
+                        <span class="exp-dir-badge accent-salvage">⚙️ LỤC PHẾ LIỆU</span>
+                        <span class="exp-dir-title">Kho Phế Liệu ${esc(node.shortName)}</span>
+                        <span class="exp-dir-sub">Đào đồ lấy Run Caps, Tech Scrap hoặc vật phẩm CAMP quanh khu vực.</span>
+                    </button>
+                `;
+            }
+
+            let card3Html = "";
+            if (node.order === 12) {
+                card3Html = `
+                    <button type="button" class="exp-dir-btn exp-loc-card card-accent-shop" id="expOpenCaravanHubBtn" data-open-caravan-hub="1">
+                        <span class="exp-dir-kbd">D</span>
+                        <div class="exp-loc-card-thumb">
+                            <img src="${esc(activeBg)}" alt="Bến Đỗ Caravan Bunker Hill" decoding="async">
+                        </div>
+                        <span class="exp-dir-badge accent-shop">🚚 BẾN ĐỖ CARAVAN · 0% PIN</span>
+                        <span class="exp-dir-title">Hộ Tống Caravan Xuyên Bản Đồ</span>
+                        <span class="exp-dir-sub">${esc(locDef.caravanDesc || "Lucas Miller & Trashcan Carla đang chuẩn bị xuất phát lên phía Bắc.")}</span>
+                    </button>
+                `;
+            } else {
+                card3Html = `
+                    <button type="button" class="exp-dir-btn card-accent-rest" data-exp-dir="rest">
+                        <span class="exp-dir-kbd">D</span>
+                        <span class="exp-dir-badge accent-rest">⛺ NGHỈ NGƠI AN TOÀN 100%</span>
+                        <span class="exp-dir-title">Trạm Nghỉ ${esc(node.shortName)}</span>
+                        <span class="exp-dir-sub">Hồi 35% HP đội, Glitch Reboot miễn phí hoặc sửa 50% Robot Ô #5.</span>
+                    </button>
+                `;
+            }
+
+            stageContent = `
+                <div class="exp-hub-wrap">
+                    ${caravanStripHtml}
+                    ${(pendingQuest || deezerReady) ? `
+                        <div class="exp-quest-turnin-strip">
+                            ${pendingQuest ? `<button type="button" class="exp-march-btn is-pip" data-cross-quest="${esc(pendingQuest.id)}">${esc(pendingQuest.label)}</button>` : ""}
+                            ${deezerReady ? `<button type="button" class="exp-mode-btn" data-cross-quest="deezer_lemonade">🍋 Uống Nước Chanh Deezer miễn phí (+25% HP)</button>` : ""}
+                        </div>
+                    ` : ""}
+                    <div class="exp-dir-grid is-loc-cards">
+                        <button type="button" class="exp-dir-btn exp-loc-card card-accent-shop ${shopClosed ? "is-done" : ""}" data-open-shop="${node.order}" ${shopClosed ? "disabled" : ""}>
+                            <span class="exp-dir-kbd">A</span>
+                            <div class="exp-loc-card-thumb">
+                                <img src="${esc(activeBg)}" alt="${esc(card1Title)}" decoding="async">
+                            </div>
+                            <span class="exp-dir-badge accent-shop">${esc(card1Badge)}</span>
+                            <span class="exp-dir-title">${esc(card1Title)}</span>
+                            <span class="exp-dir-sub">${esc(card1Sub)}</span>
+                        </button>
+                        ${card2Html}
+                        ${card3Html}
+                    </div>
+                </div>
+            `;
+        } else {
+            // 23 ĐỊA DANH THƯỜNG CHƯA DỌN SỰ KIỆN ĐẶC THÙ: 3 THẺ CHUẨN QUY TẮC (⭐ SỰ KIỆN ĐẶC THÙ · ⚙️ LỤC PHẾ LIỆU · ⛺ NGHỈ NGƠI)
+            const restHint = (node.isBase || node.isSettlement || Number(node.tier || 1) <= 2)
+                ? "An toàn 100% — hồi 35% HP, Glitch Reboot miễn phí hoặc sửa 50% Robot Ô #5."
+                : "Vành Đai 3–4: tốn -6% Pin dựng rào điện an toàn hoặc nghỉ trần (25% bị đánh úp đêm).";
+            const salvageHint = Number(node.tier || 1) >= 2
+                ? "Đào Run Caps, Tech Scrap hoặc vật phẩm CAMP (có tỷ lệ đụng quái bản địa canh đồ, thắng ăn đậm hơn)."
+                : "Đào Run Caps, Tech Scrap hoặc vật phẩm CAMP quanh khu vực.";
+            stageContent = `
+                <div class="exp-hub-wrap">
+                    ${caravanStripHtml}
+                    ${pendingQuest ? `
+                        <div class="exp-quest-turnin-strip">
+                            <button type="button" class="exp-march-btn is-pip" data-cross-quest="${esc(pendingQuest.id)}">${esc(pendingQuest.label)}</button>
+                        </div>
+                    ` : ""}
+                    <div class="exp-dir-grid is-loc-cards">
+                        <button type="button" class="exp-dir-btn exp-loc-card card-accent-event" id="expLocUniqueCardBtn" data-open-loc-event="${node.order}" data-loc-sub="main">
+                            <span class="exp-dir-kbd">A</span>
+                            <div class="exp-loc-card-thumb">
+                                <img src="${esc(activeBg)}" alt="${esc(locDef ? locDef.name : node.name)}" decoding="async">
+                            </div>
+                            <span class="exp-dir-badge accent-event">⭐ SỰ KIỆN ĐẶC THÙ · #${padOrder2(node.order)}</span>
+                            <span class="exp-dir-title">${esc(locDef ? locDef.subtitle : node.name)}</span>
+                            <span class="exp-dir-sub">${esc(locDef ? locDef.desc : node.brief)}</span>
+                        </button>
+                        <button type="button" class="exp-dir-btn card-accent-salvage" data-exp-dir="salvage">
+                            <span class="exp-dir-kbd">W</span>
+                            <span class="exp-dir-badge accent-salvage">⚙️ LỤC PHẾ LIỆU</span>
+                            <span class="exp-dir-title">Lục Phế Liệu ${esc(node.shortName)}</span>
+                            <span class="exp-dir-sub">${esc(salvageHint)}</span>
+                        </button>
+                        <button type="button" class="exp-dir-btn card-accent-rest" data-exp-dir="rest">
+                            <span class="exp-dir-kbd">D</span>
+                            <span class="exp-dir-badge accent-rest">⛺ NGHỈ NGƠI / TRÚ ẨN</span>
+                            <span class="exp-dir-title">Trú Ẩn Tại ${esc(node.shortName)}</span>
+                            <span class="exp-dir-sub">${esc(restHint)}</span>
+                        </button>
+                    </div>
                 </div>
             `;
         }
 
-        const isBossLockedNow = !isCleared && isCampaignBossTargetNode(node);
         vp.innerHTML = `
             <div class="exp-explore-screen">
-                <img class="exp-fp-bg ${camCls}" src="${esc(node.scene)}" alt="${esc(node.name)}" decoding="async">
+                <img class="exp-fp-bg ${camCls}" src="${esc(activeBg)}" alt="${esc(node.name)}" decoding="async">
                 <div class="exp-fp-scrim"></div>
                 <div class="exp-fp-hud-top">
                     <div class="exp-fp-title-box">
                         <div class="exp-fp-code">#${String(node.order).padStart(2, "0")} · ${esc(node.tierName)} · HỆ SỐ ×${Number(node.rewardMult).toFixed(1)}${activeRun.radstorm ? " · ☢️ RADSTORM ×2" : ""}</div>
                         <div class="exp-fp-name">${esc(node.name)}</div>
-                        <div class="exp-fp-brief">${esc(node.brief)}</div>
+                        <div class="exp-fp-brief">${esc((locDef && locDef.subtitle) ? locDef.subtitle : node.brief)}</div>
                     </div>
-                    <span class="exp-fp-status-pill ${isCleared ? "cleared" : (isBossLockedNow ? "boss" : "")}">${isCleared ? "✓ ĐÃ QUÉT SẠCH" : (isBossLockedNow ? "💀 QUYẾT ĐẤU BOSS" : "CHỌN 1 TRONG 3 HƯỚNG")}</span>
+                    <span class="exp-fp-status-pill ${statusPillCls}">${esc(statusPillTxt)}</span>
                 </div>
                 <div class="exp-dir-stage">${stageContent}</div>
             </div>
         `;
     }
 
-    // --- STATE: ENCOUNTER (2 CỘT CÓ ẢNH MINH HỌA THẬT + DATA-DRIVEN E01–E34 + PERSICA LAB) ---
+    // --- STATE: ENCOUNTER (2 CỘT CÓ ẢNH MINH HỌA THẬT + 29 ĐỊA DANH ĐẶC THÙ + 68 ENCOUNTERS + CUỐN S.P.E.C.I.A.L.) ---
     function renderViewportEncounter(vp) {
         const data = getExpData();
         const node = getNodeByOrder(activeRun.currentOrder);
         const encState = activeRun.encounter;
         if (!node || !encState) return;
         const enc = encState.def;
-        const artSrc = enc.artImage || node.scene;
+        const artSrc = enc.artImage || getLocationActiveArt(node.order) || node.scene;
         const artKind = enc.artKind || "scene";
         const artCap = enc.artCaption || enc.title;
         const isAltPerkArt = artKind === "alt_perk";
 
-        // Hiển thị hàng icon Perk Alt Cam Elmo nếu là E15 DIO / E16 3 Ma Cà Rồng / E17 Stranger
         const previewSlugs = (enc.preview_alt_perks || enc.preview_perks || []).filter((sl) => data && data.perks && data.perks[sl]);
         const previewHtml = previewSlugs.length
             ? `
@@ -8587,18 +10259,46 @@
             : "";
 
         let bodyHtml = "";
-        if (encState.resolved) {
+        if (encState.awaitingSpecialBook) {
+            const spStats = computeSquadSpecialMax(activeRun.party || []);
+            bodyHtml = `
+                <div class="exp-special-book-box" id="expSpecialBookBox">
+                    <div class="exp-special-book-head">📖 YOU'RE S.P.E.C.I.A.L.! — CHỌN 1 CHỈ SỐ CỘNG +2 TỚI HẾT CHUYẾN</div>
+                    <div class="exp-special-book-grid">
+                        ${SPECIAL_COLS.map(({ k, full }) => {
+                            const curV = (spStats[k] && spStats[k].val) || 0;
+                            return `
+                                <button type="button" class="exp-special-book-btn" data-special-book-col="${k}" title="${esc(full)}">
+                                    <strong>${k}</strong>
+                                    <span>${curV} ➔ ${Math.min(12, curV + 2)}</span>
+                                </button>
+                            `;
+                        }).join("")}
+                    </div>
+                </div>
+            `;
+        } else if (encState.resolved) {
+            const pend = encState.isRoadEncounter ? activeRun.pendingTravelResume : null;
+            const pendDestNode = pend ? getNodeByOrder(pend.destOrder) : null;
+            const lm = encState.locMeta;
+            const hubRem = (lm && lm.isMajorDistrict) ? getRemainingHubDistricts(lm.order) : [];
             bodyHtml = `
                 <div class="exp-enc-story" style="border-left-color:#34d399;background:rgba(6,78,59,0.28);color:#ecfdf5;">
                     ${esc(encState.resultText)}
                 </div>
                 <div class="exp-action-btns" style="justify-content:flex-end;">
-                    <button type="button" class="exp-march-btn is-pip" data-exp-go-map="1">🗺️ QUAY VỀ BẢN ĐỒ (⚡ ${activeRun.fusionCore}% PIN · 🟡 ${activeRun.runCaps} CAPS)</button>
+                    ${hubRem.length > 0
+                        ? `<button type="button" class="exp-march-btn" data-hub-continue-scan="${lm.order}">⚡ Quét tiếp phân khu khác (-8% Pin · còn ${hubRem.length})</button>`
+                        : ""}
+                    ${pend && pendDestNode
+                        ? `<button type="button" class="exp-march-btn is-pip" data-resume-road-travel="${pendDestNode.order}">▶ TIẾP TỤC HÀNH QUÂN TỚI #${padOrder2(pendDestNode.order)} ${esc(pendDestNode.shortName)}</button>
+                           <button type="button" class="exp-mode-btn" data-exp-go-map="1">🗺️ Dừng ở mốc gần nhất</button>`
+                        : `<button type="button" class="exp-march-btn is-pip" data-exp-go-map="1">🗺️ QUAY VỀ BẢN ĐỒ (⚡ ${activeRun.fusionCore}% PIN · 🟡 ${activeRun.runCaps} CAPS)</button>`}
                 </div>
             `;
         } else {
             const choicesHtml = (enc.choices || []).map((ch) => {
-                const autoMatch = findChoiceAutoPass(ch.autopass_perk);
+                const autoMatch = findChoiceAutoPass(ch.autopass_perk, ch.autopass_companion);
                 const chkInfo = calcSpecialCheckRate(ch.check_special);
                 const payChk = canPayChoiceCost(ch.cost);
 
@@ -8619,6 +10319,12 @@
                         cardCls = "is-gold";
                         badgeHtml = `<span class="exp-enc-badge gold">★ PHÁ CHIẾN THUẬT</span>`;
                     }
+                } else if (ch.reqFlag) {
+                    cardCls = "is-gold";
+                    badgeHtml = `<span class="exp-enc-badge gold">🔗 MÓC CHÉO</span>`;
+                } else if (ch.special_book_pick) {
+                    cardCls = "is-gold";
+                    badgeHtml = `<span class="exp-enc-badge gold">📖 +2 S.P.E.C.I.A.L.</span>`;
                 } else if (ch.squadVariantAutoPass) {
                     cardCls = "is-gold";
                     badgeHtml = `<span class="exp-enc-badge gold">🤝 ĐỒNG ĐỘI · AUTO-PASS 100%</span>`;
@@ -8626,9 +10332,14 @@
                     cardCls = "is-gold";
                     icoHtml = `<img class="vg-perk-ico" src="${esc(autoMatch.perk.icon)}" alt="" decoding="async">`;
                     badgeHtml = `<span class="exp-enc-badge gold">★ AUTO-PASS 100% · ${esc(autoMatch.reason)}</span>`;
+                } else if (ch.chaFreePass) {
+                    cardCls = "is-gold";
+                    badgeHtml = `<span class="exp-enc-badge pass">✓ CHA ≥ 7 · MIỄN PHÍ</span>`;
                 } else if (ch.check_special) {
                     if (chkInfo.rate >= 100) {
                         badgeHtml = `<span class="exp-enc-badge pass">✓ ${esc(chkInfo.stat)} ${chkInfo.cur}/${chkInfo.dc} · 100%</span>`;
+                    } else if (ch.fallback_combat) {
+                        badgeHtml = `<span class="exp-enc-badge elite">⚔️ GIAO TRANH (${esc(chkInfo.stat)} ${chkInfo.cur}/${chkInfo.dc})</span>`;
                     } else {
                         badgeHtml = `<span class="exp-enc-badge gamble">🎲 ĐÁNH LIỀU ${chkInfo.rate}% (${esc(chkInfo.stat)} ${chkInfo.cur}/${chkInfo.dc})</span>`;
                     }
@@ -8659,6 +10370,7 @@
                             <div>
                                 <div class="exp-enc-title">${esc(ch.id)}) ${esc(ch.label)}${costParts.length ? ` <span class="exp-enc-cost">[${esc(costParts.join(" · "))}]</span>` : ""}</div>
                                 <div class="exp-enc-sub">${esc(ch.desc || "")}${!payChk.ok ? ` — <strong style="color:#fca5a5;">${esc(payChk.reason)}</strong>` : ""}</div>
+                                ${ch.tag ? `<div class="exp-enc-tag-chip">${esc(ch.tag)}</div>` : ""}
                             </div>
                         </div>
                         ${badgeHtml}
@@ -8676,7 +10388,7 @@
 
         vp.innerHTML = `
             <div class="exp-explore-screen">
-                <img class="exp-fp-bg cam-${esc(activeRun.cameraPose || "left")}" src="${esc(node.scene)}" alt="${esc(node.name)}" decoding="async">
+                <img class="exp-fp-bg cam-${esc(activeRun.cameraPose || "left")}" src="${esc(artSrc)}" alt="${esc(node.name)}" decoding="async">
                 <div class="exp-fp-scrim"></div>
                 <div class="exp-dir-stage">
                     <div class="exp-enc-card has-art">
@@ -9013,28 +10725,35 @@
         `;
     }
 
-    // --- STATE: REST (⛺ TRẠI NGHỈ DÃ CHIẾN — CÂN BẰNG: HỒI HP / GLITCH REBOOT / BẢO TRÌ ROBOT + PIN) ---
+    // --- STATE: REST (⛺ TRẠI NGHỈ DÃ CHIẾN — AN TOÀN 100% TẠI SETTLEMENT/SHOP; VÀNH ĐAI 3-4: -6% PIN HOẶC MIỄN PHÍ 25% PHỤC KÍCH ĐÊM) ---
     function renderViewportRest(vp) {
         const node = getNodeByOrder(activeRun.currentOrder);
         const rc = activeRun.restCampState;
         if (!node || !rc) return;
         const hasOffline = (activeRun.party || []).some((u) => u && (u.offline || u.hp <= 0));
+        const safeNow = Boolean(rc.isSafeRest || rc.securedByPin);
 
         vp.innerHTML = `
             <div class="exp-explore-screen">
-                <img class="exp-fp-bg" src="${esc(node.scene)}" alt="${esc(node.name)}" decoding="async">
+                <img class="exp-fp-bg" src="${esc(getLocationActiveArt(node.order) || node.scene)}" alt="${esc(node.name)}" decoding="async">
                 <div class="exp-fp-scrim"></div>
                 <div class="exp-dir-stage">
                     <div class="exp-enc-card">
-                        <span class="exp-action-kicker" style="color:#6ee7b7;">⛺ TRẠI NGHỈ DÃ CHIẾN // CHỌN 1 THAO TÁC</span>
-                        <h4 class="exp-action-title" style="text-align:left;">Điểm Trú Ẩn An Toàn — ${esc(node.shortName)}</h4>
+                        <span class="exp-action-kicker" style="color:${safeNow ? "#6ee7b7" : "#fbbf24"};">⛺ TRẠI NGHỈ DÃ CHIẾN // ${safeNow ? "AN TOÀN 100%" : "VÀNH ĐAI CAO · CẢNH BÁO ĐÁNH ÚP 25%"}</span>
+                        <h4 class="exp-action-title" style="text-align:left;">Điểm Trú Ẩn — ${esc(node.shortName)}</h4>
+                        ${!safeNow && !rc.resolved ? `
+                            <div class="exp-rest-warn-bar">
+                                <span>⚠️ Vành Đai 3–4 có 25% bị đánh úp đêm nếu nghỉ trần. Chi <strong>-6% Pin</strong> để bật rào điện an toàn tuyệt đối.</span>
+                                <button type="button" class="exp-mode-btn" data-rest-act="secure_pin" ${(activeRun.fusionCore || 0) < 6 ? "disabled" : ""}>⚡ Bật Rào Điện (-6% Pin)</button>
+                            </div>
+                        ` : ""}
                         ${rc.resolved
                             ? `<div class="exp-enc-story" style="border-left-color:#34d399;color:#ecfdf5;">${esc(rc.resultText)}</div>
                                <div class="exp-action-btns" style="justify-content:flex-end;"><button type="button" class="exp-march-btn is-pip" data-exp-go-map="1">🗺️ QUAY VỀ BẢN ĐỒ</button></div>`
                             : `<div class="exp-enc-choices">
                                 <button type="button" class="exp-enc-btn" data-rest-act="heal">
                                     <div class="exp-enc-left"><div><div class="exp-enc-title">🔥 Nghỉ Ngơi Hồi Phục</div><div class="exp-enc-sub">Hồi +35% HP &amp; +15% Nộ cho toàn bộ T-Doll còn hoạt động.</div></div></div>
-                                    <span class="exp-enc-badge pass">MIỄN PHÍ</span>
+                                    <span class="exp-enc-badge ${safeNow ? "pass" : "gamble"}">${safeNow ? "AN TOÀN" : "75% ÊM"}</span>
                                 </button>
                                 <button type="button" class="exp-enc-btn" data-rest-act="glitch_reboot" ${hasOffline ? "" : "disabled"}>
                                     <div class="exp-enc-left"><div><div class="exp-enc-title">⚡ Ép Khởi Động Chắp Vá (Glitch Reboot)</div><div class="exp-enc-sub">Hồi sinh miễn phí 1 Doll đang NEURAL OFFLINE với 50% HP + gắn 1 Glitch vừa hại vừa lợi.</div></div></div>
@@ -9042,9 +10761,116 @@
                                 </button>
                                 <button type="button" class="exp-enc-btn" data-rest-act="maintain">
                                     <div class="exp-enc-left"><div><div class="exp-enc-title">🔧 Bảo Trì Kỹ Thuật &amp; Nạp Lõi</div><div class="exp-enc-sub">Sửa +50% HP &amp; đầy Khiên cho Robot Ô #5, đồng thời nạp thêm +15% Pin Fusion Core!</div></div></div>
-                                    <span class="exp-enc-badge pass">MIỄN PHÍ</span>
+                                    <span class="exp-enc-badge ${safeNow ? "pass" : "gamble"}">${safeNow ? "AN TOÀN" : "75% ÊM"}</span>
                                 </button>
                                </div>`}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // --- STATE: CARAVAN_HUB (#12 BUNKER HILL · LUCAS MILLER & TRASHCAN CARLA · 0 NHÁNH RAILROAD) ---
+    function renderViewportCaravanHub(vp) {
+        const loc12 = getLocationDef(12);
+        const bg = getLocationActiveArt(12) || "assets/patrol/locations/loc_12_bunker_hill.webp";
+        const fl = activeRun.flags || {};
+        const lucasOk = !fl.lucas_hostile;
+        const carlaOk = Boolean(fl.carla_unlocked && !fl.carla_robbed);
+        const desc = (loc12 && loc12.caravanDesc)
+            || "Mùi phân bò Brahmin và tiếng leng keng của hàng hóa chất đầy yên thồ. Lucas Miller và Trashcan Carla đang kiểm tra lại dây thừng trước khi xuất phát lên phía Bắc.";
+
+        vp.innerHTML = `
+            <div class="exp-explore-screen">
+                <img class="exp-fp-bg" src="${esc(bg)}" alt="Bến Đỗ Caravan Bunker Hill" decoding="async">
+                <div class="exp-fp-scrim"></div>
+                <div class="exp-dir-stage">
+                    <div class="exp-enc-card has-art" id="expCaravanHubCard">
+                        <div class="exp-enc-art-col kind-scene">
+                            <div class="exp-enc-art-frame">
+                                <img src="${esc(bg)}" alt="Bến Đỗ Caravan Bunker Hill" decoding="async">
+                            </div>
+                            <div class="exp-enc-art-cap">#12 Bunker Hill — Bến Đỗ Caravan Tuyến Bắc</div>
+                        </div>
+                        <div class="exp-enc-main-col">
+                            <div class="exp-enc-kicker-row">
+                                <span class="exp-action-kicker" style="color:#fbbf24;">🚚 BẾN ĐỖ CARAVAN · HỘ TỐNG XUYÊN BẢN ĐỒ (0% PIN)</span>
+                            </div>
+                            <h4 class="exp-action-title" style="text-align:left;">Hộ Tống Đoàn Hàng Rời Bunker Hill</h4>
+                            <div class="exp-enc-story">${esc(desc)}</div>
+                            <div class="exp-enc-choices">
+                                <button type="button" class="exp-enc-btn is-gold" data-caravan-escort="lucas" data-caravan-dest="11" ${lucasOk ? "" : "disabled"}>
+                                    <div class="exp-enc-left"><div>
+                                        <div class="exp-enc-title">A) Hộ tống đoàn Lucas Miller ➔ #11 Covenant</div>
+                                        <div class="exp-enc-sub">Đi cùng đoàn giáp bảo hộ của Lucas lên tường cao Covenant — 0 tốn Pin, bảo vệ bắn phủ đầu -20% HP địch giữa đường.</div>
+                                        <div class="exp-enc-tag-chip">0% Pin · 1 trận Caravan Ambush · +85–120 Caps · Chọn vòng về #12 (+60 Caps) hoặc chia tay</div>
+                                    </div></div>
+                                    <span class="exp-enc-badge gold">🚚 ➔ #11</span>
+                                </button>
+                                <button type="button" class="exp-enc-btn is-gold" data-caravan-escort="lucas" data-caravan-dest="21" ${lucasOk ? "" : "disabled"}>
+                                    <div class="exp-enc-left"><div>
+                                        <div class="exp-enc-title">B) Hộ tống đoàn Lucas Miller ➔ #21 Tenpines Bluff</div>
+                                        <div class="exp-enc-sub">Xuyên tuyến Đông Bắc thẳng lên đỉnh đồi Tenpines Bluff không tốn một giọt Pin Fusion Core nào.</div>
+                                        <div class="exp-enc-tag-chip">0% Pin · 1 trận Caravan Ambush · +85–120 Caps · Chọn vòng về #12 (+60 Caps) hoặc chia tay</div>
+                                    </div></div>
+                                    <span class="exp-enc-badge gold">🚚 ➔ #21</span>
+                                </button>
+                                <button type="button" class="exp-enc-btn ${carlaOk ? "is-gold" : ""}" data-caravan-escort="carla" data-caravan-dest="8" ${carlaOk ? "" : "disabled"}>
+                                    <div class="exp-enc-left"><div>
+                                        <div class="exp-enc-title">C) Hộ tống đoàn Trashcan Carla ➔ #08 Drumlin Diner</div>
+                                        <div class="exp-enc-sub">${carlaOk ? "Theo đoàn Brahmin của Carla thẳng về quán ăn Drumlin Diner — 0 tốn Pin." : "Cần ghé #04 Concord mở khóa Trashcan Carla (và chưa cướp hàng của bà)."}</div>
+                                        <div class="exp-enc-tag-chip">0% Pin · 1 trận Caravan Ambush · +85–120 Caps · Mở khi carla_unlocked</div>
+                                    </div></div>
+                                    <span class="exp-enc-badge ${carlaOk ? "pass" : "safe"}">${carlaOk ? "🚚 ➔ #08" : "🔒 CHƯA MỞ"}</span>
+                                </button>
+                                <button type="button" class="exp-enc-btn ${carlaOk ? "is-gold" : ""}" data-caravan-escort="carla" data-caravan-dest="2" ${carlaOk ? "" : "disabled"}>
+                                    <div class="exp-enc-left"><div>
+                                        <div class="exp-enc-title">D) Hộ tống đoàn Trashcan Carla ➔ #02 Sanctuary Hills</div>
+                                        <div class="exp-enc-sub">${carlaOk ? "Đưa đoàn Carla xuyên thẳng về tận thung lũng Sanctuary Hills phía Tây Bắc — 0 tốn Pin." : "Cần ghé #04 Concord mở khóa Trashcan Carla (và chưa cướp hàng của bà)."}</div>
+                                        <div class="exp-enc-tag-chip">0% Pin · 1 trận Caravan Ambush · +85–120 Caps · Mở khi carla_unlocked</div>
+                                    </div></div>
+                                    <span class="exp-enc-badge ${carlaOk ? "pass" : "safe"}">${carlaOk ? "🚚 ➔ #02" : "🔒 CHƯA MỞ"}</span>
+                                </button>
+                            </div>
+                            <div class="exp-action-btns" style="justify-content:flex-end;margin-top:8px;">
+                                <button type="button" class="exp-mode-btn" data-open-explore="1">↩ Quay lại #12 Bunker Hill</button>
+                                <button type="button" class="exp-mode-btn" data-exp-go-map="1">🗺️ Mở Bản Đồ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // --- STATE: CARAVAN_ARRIVED (CHỐT HỘ TỐNG SAU CARAVAN AMBUSH: QUAY VỀ BẾN CŨ +60 CAPS HOẶC CHIA TAY TẠI ĐÍCH) ---
+    function renderViewportCaravanArrived(vp) {
+        const ca = activeRun.caravanArrived;
+        if (!ca) return;
+        const destArt = getLocationActiveArt(ca.toOrder) || "assets/patrol/locations/loc_12_bunker_hill.webp";
+        vp.innerHTML = `
+            <div class="exp-explore-screen">
+                <img class="exp-fp-bg" src="${esc(destArt)}" alt="${esc(ca.destName)}" decoding="async">
+                <div class="exp-fp-scrim"></div>
+                <div class="exp-dir-stage">
+                    <div class="exp-enc-card has-art" id="expCaravanArrivedCard">
+                        <div class="exp-enc-art-col kind-scene">
+                            <div class="exp-enc-art-frame">
+                                <img src="${esc(destArt)}" alt="${esc(ca.destName)}" decoding="async">
+                            </div>
+                            <div class="exp-enc-art-cap">#${padOrder2(ca.toOrder)} ${esc(ca.destName)}</div>
+                        </div>
+                        <div class="exp-enc-main-col">
+                            <span class="exp-action-kicker" style="color:#34d399;">🚚 HỘ TỐNG CARAVAN HOÀN TẤT · 0% PIN</span>
+                            <h4 class="exp-action-title" style="text-align:left;">Cập Bến #${padOrder2(ca.toOrder)} ${esc(ca.destName)}</h4>
+                            <div class="exp-enc-story" style="border-left-color:#34d399;background:rgba(6,78,59,0.28);color:#ecfdf5;">
+                                ${esc(ca.carrierName)} đã cập bến an toàn sau khi đánh bật toán phục kích dọc đường! Đội Elmo nhận đủ thù lao <strong>+${ca.rewardCaps} Run Caps</strong> (0% Pin tiêu hao) và mở sáng Radar toàn bộ khu vực quanh #${padOrder2(ca.toOrder)}.
+                            </div>
+                            <div class="exp-action-btns" style="justify-content:flex-start;flex-wrap:wrap;">
+                                ${!ca.isReturnTrip ? `<button type="button" class="exp-march-btn" id="expCaravanReturnBtn" data-caravan-return="1">↩ Tiếp tục hộ tống vòng về bến cũ #${padOrder2(ca.fromOrder)} (+60 Caps)</button>` : ""}
+                                <button type="button" class="exp-march-btn is-pip" id="expCaravanPartBtn" data-caravan-part="1">👋 Chia tay tại đây</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -9468,6 +11294,8 @@
         else if (activeRun.screen === "DEFEAT") renderViewportDefeat(vp);
         else if (activeRun.screen === "CAMP") renderViewportCamp(vp);
         else if (activeRun.screen === "EXTRACT") renderViewportExtract(vp);
+        else if (activeRun.screen === "CARAVAN_HUB") renderViewportCaravanHub(vp);
+        else if (activeRun.screen === "CARAVAN_ARRIVED") renderViewportCaravanArrived(vp);
     }
 
     function renderOverlayAll() {
@@ -9481,25 +11309,183 @@
     }
 
     // =========================================================================
-    // 8. DI CHUYỂN MỐC (FUSION CORE ➔ RADSTORM ×2) & EXTRACT (5 CAPS = 1 SCRAP)
+    // 8. DI CHUYỂN WORLD MAP FO1/2 (CHẠY CHẤM ĐEN · SAFE ROUTE · POP-UP ĐƯỜNG ĐI) & EXTRACT
     // =========================================================================
-    function completeMarchToOrder(target, cur) {
-        if (!activeRun || !target || !cur) return;
+    function calcRoadDodgeMeta() {
+        if (!activeRun) return { rate: 55, bonusPerkLabel: "" };
+        const sp = computeSquadSpecialMax(activeRun.party || []);
+        const per = Number((sp.P && sp.P.val) || 6);
+        const agi = Number((sp.A && sp.A.val) || 6);
+        let rate = 28 + per * 3 + agi * 3;
+        let bonusPerkLabel = "";
+        if (hasRunPerk("light_step")) { rate += 22; bonusPerkLabel = "Light Step"; }
+        else if (hasRunPerk("silent_running")) { rate += 20; bonusPerkLabel = "Silent Running"; }
+        else if (hasRunPerk("ninja")) { rate += 16; bonusPerkLabel = "Ninja"; }
+        else if (hasRunPerk("mister_sandman")) { rate += 14; bonusPerkLabel = "Mister Sandman"; }
+        else if (hasRunPerk("night_person")) { rate += 12; bonusPerkLabel = "Night Person"; }
+        return {
+            rate: Math.max(30, Math.min(95, Math.round(rate))),
+            bonusPerkLabel,
+        };
+    }
+
+    function pickRoadEncounter(toNode) {
+        const used = activeRun ? (activeRun.usedEncounterIds || []) : [];
+        const picked = pickEncounterForNode(toNode, used, false);
+        if (picked && picked.id !== "E_ORDER_UP" && picked.id !== "E_OUTPOST_ASSAULT") return picked;
+        const data = getExpData();
+        const db = (data && data.encountersDb) || [];
+        const fresh = db.filter((e) => !used.includes(e.id));
+        const pool = fresh.length ? fresh : db;
+        return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+    }
+
+    function triggerRoadSignalPopup(fromOrder, toOrder, xPct, yPct) {
+        if (!activeRun) return;
+        const toNode = getNodeByOrder(toOrder);
+        const enc = pickRoadEncounter(toNode || getNodeByOrder(fromOrder));
+        if (!enc) return false;
+        clearTravelTimers({ resetState: true, keepPausedForPopup: true });
+        if (activeRun.travel) {
+            activeRun.travel.pausedForPopup = true;
+            activeRun.travel.dotX = xPct;
+            activeRun.travel.dotY = yPct;
+        }
+        const dodge = calcRoadDodgeMeta();
+        // V6.0c Fix #3: Hiển thị trọn vẹn nguyên câu mô tả trong Pop-up Road Signal, KHÔNG cắt chuỗi "..."
+        const rawDesc = String(enc.desc || "").trim();
+        const shortDesc = rawDesc;
+        activeRun.roadPopup = {
+            enc,
+            fromOrder: Number(fromOrder),
+            toOrder: Number(toOrder),
+            x: Number(xPct),
+            y: Number(yPct),
+            shortDesc,
+            dodgeRate: dodge.rate,
+            bonusPerkLabel: dodge.bonusPerkLabel,
+            hasJet: Number((activeRun.bag && activeRun.bag.jet) || 0) > 0,
+        };
+        playUi("alert");
+        addRunLog(`⚡ Tín hiệu lạ trên tuyến #${padOrder2(fromOrder)} ➔ #${padOrder2(toOrder)}: ${enc.title}`);
+        renderViewport();
+        syncPartyChibiAnimStates({ forceIdle: true });
+        return true;
+    }
+
+    function stopTravelNow() {
+        if (!activeRun) return;
+        const wasRunning = Boolean((activeRun.travel && activeRun.travel.active) || activeRun.isMarching);
+        clearTravelTimers({ resetState: true });
+        activeRun.roadPopup = null;
+        activeRun.pendingTravelResume = null;
+        activeRun.selectedOrder = activeRun.currentOrder;
+        if (wasRunning) {
+            const curN = getNodeByOrder(activeRun.currentOrder);
+            playUi("click");
+            addRunLog(`⏹ Đã dừng bước tại #${padOrder2(activeRun.currentOrder)}${curN ? ` ${curN.shortName}` : ""}.`);
+        }
+        renderViewport();
+        syncPartyChibiAnimStates({ forceIdle: true });
+    }
+
+    function resumeCurrentTravelSegment() {
+        if (!activeRun || !activeRun.travel || !Array.isArray(activeRun.travel.path) || activeRun.travel.path.length < 2) {
+            renderOverlayAll();
+            return;
+        }
+        const tok = activeRun.token;
+        activeRun.roadPopup = null;
+        activeRun.travel.active = true;
+        activeRun.travel.pausedForPopup = false;
+        activeRun.isMarching = true;
+        activeRun.marchingTargetOrder = activeRun.travel.destOrder;
+        renderViewport();
+        syncPartyChibiAnimStates();
+        const delayMs = activeRun.travel.isSafeSeg ? 70 : 210;
+        travelStepTimer = setTimeout(() => stepTravelTick(tok), delayMs);
+    }
+
+    function resolveRoadPopupAction(action) {
+        if (!activeRun || !activeRun.roadPopup) return;
+        const rp = activeRun.roadPopup;
+        const tr = activeRun.travel || {};
+        const remainDest = Number(tr.destOrder || rp.toOrder || 0);
+        const enc = rp.enc;
+
+        if (action === "wicked_loot") {
+            if (!(activeRun.flags && activeRun.flags.wicked_key)) return;
+            activeRun.flags.wicked_road_used = Number(activeRun.flags.wicked_road_used || 0) + 1;
+            adjustRunCaps(55);
+            activeRun.runTechScrap = (activeRun.runTechScrap || 0) + 15;
+            playUi("grid_optimal");
+            addRunLog("🔑 Dùng Chìa Khóa Xe Tải Wicked mở miễn phí container bỏ lại ven đường (+55 Caps · +15 Scrap) — tiếp tục hành quân!");
+            resumeCurrentTravelSegment();
+            return;
+        }
+
+        if (action === "dodge_jet") {
+            if (Number((activeRun.bag && activeRun.bag.jet) || 0) <= 0) {
+                notify("Trong túi CAMP không còn ống Jet nào!");
+                return;
+            }
+            activeRun.bag.jet -= 1;
+            recordExpStats({ jetUsed: 1, chemsUsed: 1 });
+            playUi("grid_optimal");
+            addRunLog(`💉 Dùng 1× Jet lách 100% qua tín hiệu lạ — tiếp tục hành quân.`);
+            resumeCurrentTravelSegment();
+            return;
+        }
+
+        if (action === "dodge") {
+            const roll = Math.random() * 100;
+            if (roll < Number(rp.dodgeRate || 50)) {
+                playUi("grid_optimal");
+                addRunLog(`💨 Lách gọn qua tín hiệu lạ (${rp.dodgeRate}%) — tiếp tục hành quân.`);
+                resumeCurrentTravelSegment();
+                return;
+            }
+            playUi("modal_close");
+            addRunLog(`⚠️ Lách qua thất bại (${rp.dodgeRate}%) — buộc tiếp cận hiện trường!`);
+        }
+
+        // Nhánh Tiếp cận (hoặc Lách thất bại) -> lưu lộ trình dự kiến & mở thẳng màn Encounter!
+        clearTravelTimers({ resetState: true });
+        activeRun.roadPopup = null;
+        activeRun.pendingTravelResume = remainDest > 0 && remainDest !== Number(activeRun.currentOrder)
+            ? { destOrder: remainDest, fromOrder: rp.fromOrder, toOrder: rp.toOrder }
+            : null;
+        if (enc && enc.id) {
+            openEncounterById(enc.id, "center", { isRoadEncounter: true });
+        } else {
+            renderOverlayAll();
+        }
+    }
+
+    function arriveAtSegmentNode(uOrder, vOrder, isFinalHop) {
+        if (!activeRun) return { stopped: true };
+        const cur = getNodeByOrder(uOrder);
+        const target = getNodeByOrder(vOrder);
+        if (!cur || !target) return { stopped: true };
+
+        const isSafe = isSafeRouteEdge(uOrder, vOrder);
         const alreadyCleared = Boolean(activeRun.clearedInRun[target.order] || target.isBase || isSafeStartOrder(target.order));
-        const isFreeMove = alreadyCleared || Boolean(target.isShop);
         const edgeKey = `${Math.min(cur.order, target.order)}-${Math.max(cur.order, target.order)}`;
         activeRun.visitedEdges[edgeKey] = true;
         activeRun.currentOrder = target.order;
-        activeRun.selectedOrder = target.order;
-        activeRun.isMarching = false;
-        activeRun.marchingTargetOrder = 0;
+        if (isFinalHop) activeRun.selectedOrder = target.order;
         activeRun.routeHistory.push(target.order);
         activeRun.stepsTaken = Number(activeRun.stepsTaken || 0) + 1;
+        if (Number(activeRun.xcellStepsLeft || 0) > 0) {
+            activeRun.xcellStepsLeft = Math.max(0, Number(activeRun.xcellStepsLeft) - 1);
+        }
         activeRun.cameraPose = "";
         activeRun.encounter = null;
 
-        if (!isFreeMove) {
-            if (activeRun.radstorm) {
+        // Trừ Pin theo đúng luật Safe Route (-50% Pin, tối thiểu 4%) / chặng thường / Radstorm
+        const segPin = calcSegmentPinCost(uOrder, vOrder);
+        if (activeRun.radstorm) {
+            if (!isSafe && !target.isShop) {
                 const radBase = [8, 6, 4, 2][getElmoUpgradeLv("rad_armor")];
                 let radMult = getSynergyTier("E") >= 4 ? 0.5 : 1.0;
                 if (hasRunPerk("free_radical")) radMult *= 0.6;
@@ -9510,51 +11496,57 @@
                         u.hp = Math.max(1, u.hp - Math.round(u.maxHp * (hpDrainPct / 100)));
                     }
                 });
-                addRunLog(`☢️ Hành quân trong RADSTORM ×2: mỗi Doll mất ${hpDrainPct}% HP phóng xạ — Phần thưởng ×2.0!`);
-            } else {
-                const rawCost = target.tier >= 3 ? 15 : 12;
-                const cost = getSynergyTier("I") >= 4 ? Math.max(8, Math.round(rawCost * 0.75)) : rawCost;
-                adjustFusionCore(-cost);
+                addRunLog(`☢️ Hành quân trong RADSTORM ×2: mỗi Doll mất ${hpDrainPct}% HP phóng xạ.`);
             }
-            // V5.3b2: Chỉ cần đặt chân (tiêu Pin) vào mốc Concord -> mở khóa Thương Nhân Lưu Động Trashcan Carla!
-            if ((target.isConcord || /concord/i.test(target.name || "")) && !(activeRun.flags && activeRun.flags.carla_unlocked)) {
-                activeRun.flags.carla_unlocked = true;
-                addRunLog("📡 Thấy đoàn Trashcan Carla ở Concord — mở Shop lưu động!");
-            }
+        } else if (segPin > 0) {
+            adjustFusionCore(-segPin);
         }
 
-        // V5.4b: Bước thẳng vào mốc Ổ TRUY SÁT CỐ ĐỊNH -> Mở màn tiếp cận Ổ (Đột kích / Phá Perk / Rút ra Bao Vây)
+        // Tự động mở Sương Mù Radar cho mốc vừa tới & toàn bộ mốc kề
+        discoverNodeAndNeighbors(target.order, { silent: false });
+
+        // Concord mở khóa Trashcan Carla
+        if ((target.isConcord || /concord/i.test(target.name || "")) && !(activeRun.flags && activeRun.flags.carla_unlocked)) {
+            activeRun.flags.carla_unlocked = true;
+            addRunLog("📡 Bắt gặp đoàn Trashcan Carla ở Concord — mở Shop lưu động.");
+        }
+
+        // Bước thẳng vào mốc Ổ TRUY SÁT CỐ ĐỊNH -> dừng lộ trình mở màn Ổ Truy Sát
         if (activeRun.pursuerOutpost && activeRun.pursuerOutpost.active && !activeRun.pursuerOutpost.destroyed
             && Number(activeRun.pursuerOutpost.nodeId) === Number(target.order)) {
+            clearTravelTimers({ resetState: true });
+            activeRun.pendingTravelResume = null;
             openEncounterById("E_OUTPOST_ASSAULT", "center");
-            return;
+            return { stopped: true };
         }
 
-        // V5.4b: HỆ Ổ TRUY SÁT CỐ ĐỊNH + TỐP TRUY SÁT BFS (KHÔNG CÒN SPAWN VÔ HẠN!)
+        // Hệ Tốp Truy Sát BFS (ngoại lệ duy nhất chặn được cả Safe Route!)
         const curPursuer = activeRun.pursuer;
         if (curPursuer && curPursuer.active) {
             if (Number(curPursuer.nodeId) === Number(target.order)) {
-                addRunLog(`☠️ Chạm trán trực diện ${curPursuer.name} tại #${String(target.order).padStart(2, "0")}!`);
+                clearTravelTimers({ resetState: true });
+                activeRun.pendingTravelResume = null;
+                addRunLog(`☠️ Chạm trán trực diện ${curPursuer.name} tại #${padOrder2(target.order)}!`);
                 triggerPursuerIntercept(target, alreadyCleared);
-                return;
+                return { stopped: true };
             }
             if (!target.isBase) {
                 const step = getNextBfsStep(curPursuer.nodeId, target.order);
                 curPursuer.nodeId = step.nextNode;
                 if (Number(curPursuer.nodeId) === Number(target.order)) {
-                    addRunLog(`☠️ ${curPursuer.name} áp sát bắt kịp tại #${String(target.order).padStart(2, "0")}!`);
+                    clearTravelTimers({ resetState: true });
+                    activeRun.pendingTravelResume = null;
+                    addRunLog(`☠️ ${curPursuer.name} áp sát bắt kịp tại #${padOrder2(target.order)}!`);
                     triggerPursuerIntercept(target, alreadyCleared);
-                    return;
+                    return { stopped: true };
                 }
                 const remainSteps = Math.max(1, getBfsDistance(curPursuer.nodeId, target.order));
-                addRunLog(`⚠️ ${curPursuer.name} đã áp sát tới #${String(curPursuer.nodeId).padStart(2, "0")} — cách đội ${remainSteps} bước!`);
+                addRunLog(`⚠️ ${curPursuer.name} áp sát tới #${padOrder2(curPursuer.nodeId)} — cách ${remainSteps} bước.`);
             }
         } else if (!target.isBase) {
-            // Mọc Ổ Truy Sát Cố Định sau khi đi/quét >= 4 mốc (nếu chưa mọc & chưa bị xóa sổ)
             if (!activeRun.pursuerOutpost && ((activeRun.stepsTaken || 0) >= 4 || activeRun.clearedNonBaseOrderList.length >= 4)) {
                 spawnPursuerOutpost({ reason: "patrol_depth" });
             }
-            // Nếu Ổ đang sống -> cứ mỗi 3 bước thả ra 1 Tốp Truy Sát (tối đa 1 toán hoạt động cùng lúc)
             if (activeRun.pursuerOutpost && activeRun.pursuerOutpost.active && !activeRun.pursuerOutpost.destroyed) {
                 activeRun.outpostStepsSinceSpawn = Number(activeRun.outpostStepsSinceSpawn || 0) + 1;
                 if (activeRun.outpostStepsSinceSpawn >= 3 && !(activeRun.pursuer && activeRun.pursuer.active)) {
@@ -9568,25 +11560,144 @@
             }
         }
 
-        if (target.isShop) {
-            openShopScreen(target.order);
-            return;
+        if (!isFinalHop) {
+            return { stopped: false, isSafe, segPin };
         }
-        if (alreadyCleared) {
-            activeRun.screen = "MAP";
-            playUi("tab");
-            addRunLog(`↩ Qua mốc đã dọn #${String(target.order).padStart(2, "0")} ${target.shortName} (0% Pin).`);
-        } else {
+
+        // ĐÃ TỚI MỐC ĐÍCH CUỐI
+        clearTravelTimers({ resetState: true });
+        activeRun.pendingTravelResume = null;
+        rollCaravanPresenceForNode(target.order);
+
+        // Đường Liều / Speedrun: chạm thẳng Boss thật -> bật Hồng Tâm Đỏ ngay lập tức!
+        if (Number(target.order) === Number(activeRun.bossNodeId || 0) && activeRun.campaign && !activeRun.campaign.completed) {
+            if (!activeRun.bossConfirmed) {
+                activeRun.bossConfirmed = true;
+                activeRun.bossSuspects = [Number(target.order)];
+                addRunLog(`🎯 ĐỤNG THẲNG Ổ BOSS THẬT tại #${padOrder2(target.order)} ${target.shortName}!`);
+            }
             activeRun.screen = "EXPLORE";
             playUi("grid_place");
-            const msgAction = isCampaignBossTargetNode(target) ? "Quyết Đấu Boss Mục Tiêu!" : "Chọn 1 trong 3 thẻ!";
-            addRunLog(`🧭 Tới #${String(target.order).padStart(2, "0")} ${target.shortName} (×${Number(target.rewardMult).toFixed(1)}). ${msgAction}`);
+            renderOverlayAll();
+            return { stopped: true };
+        }
+
+        // Đường Liều / Speedrun: chạm ô nghi vấn GIẢ -> mở khung phục kích Chốt Nghi Binh!
+        if (isBossDecoyNode(target)) {
+            activeRun.screen = "EXPLORE";
+            playUi("alert");
+            addRunLog(`⚠️ #${padOrder2(target.order)} ${target.shortName} là chốt nghi binh Vùng Đỏ!`);
+            renderOverlayAll();
+            return { stopped: true };
+        }
+
+        // V6.0c: #20 Thicket GĐ2 / 4 Trạm Shop Hub / Đô Thị Lớn còn phân khu / Mốc có Quest cần trả hoặc Caravan -> mở màn EXPLORE!
+        const hasHubLeft = getRemainingHubDistricts(target.order).length > 0;
+        const hasQuestHere = Boolean(getPendingCrossQuestForNode(target.order));
+        const hasCaravanHere = target.order === 12 || Boolean(getActiveCaravanAtNode(target.order));
+        const thicket2Ready = target.order === 20 && isThicketStage2Ready();
+        const locNotDoneYet = !(activeRun.locEventDone && activeRun.locEventDone[target.order]);
+
+        if (target.isShop || thicket2Ready || hasHubLeft || hasQuestHere || hasCaravanHere || !alreadyCleared || locNotDoneYet) {
+            activeRun.screen = "EXPLORE";
+            playUi("grid_place");
+            addRunLog(`🧭 Tới #${padOrder2(target.order)} ${target.shortName} (×${Number(target.rewardMult).toFixed(1)}).`);
+        } else {
+            activeRun.screen = "MAP";
+            playUi("tab");
+            addRunLog(isSafe
+                ? `🛡️ Tuyến An Toàn tới #${padOrder2(target.order)} ${target.shortName} (-${segPin}% Pin · 0% phục kích).`
+                : `↩ Qua mốc đã dọn #${padOrder2(target.order)} ${target.shortName}.`);
         }
         renderOverlayAll();
+        return { stopped: true };
+    }
+
+    function stepTravelTick(tok) {
+        travelStepTimer = null;
+        if (!activeRun || activeRun.token !== tok) return;
+        const tr = activeRun.travel;
+        if (!tr || !tr.active || !Array.isArray(tr.path) || tr.segIdx >= tr.path.length - 1) {
+            clearTravelTimers({ resetState: true });
+            renderOverlayAll();
+            return;
+        }
+        const uOrder = Number(tr.path[tr.segIdx]);
+        const vOrder = Number(tr.path[tr.segIdx + 1]);
+        const nu = getNodeByOrder(uOrder);
+        const nv = getNodeByOrder(vOrder);
+        if (!nu || !nv) {
+            clearTravelTimers({ resetState: true });
+            renderOverlayAll();
+            return;
+        }
+
+        const dots = computeSegDots(nu, nv);
+        const totalSteps = dots.length + 1;
+        tr.dotIdx += 1;
+
+        if (tr.dotIdx <= dots.length) {
+            const pt = dots[tr.dotIdx - 1];
+            tr.dotX = pt.x;
+            tr.dotY = pt.y;
+            const pawn = document.getElementById("expTravelPawn");
+            if (pawn) {
+                pawn.style.left = `${pt.x.toFixed(2)}%`;
+                pawn.style.top = `${pt.y.toFixed(2)}%`;
+            }
+            // Kiểm tra nổ Pop-up Random Encounter ở giữa chặng (Safe Route = 0%!)
+            const midDot = Math.max(1, Math.ceil(dots.length / 2));
+            if (tr.dotIdx === midDot && !tr.encCheckedInSeg) {
+                tr.encCheckedInSeg = true;
+                if (!tr.isSafeSeg) {
+                    const tierMax = Math.max(Number(nu.tier || 1), Number(nv.tier || 1));
+                    const chance = tierMax >= 3 ? 0.42 : 0.32;
+                    if (forceRoadEncounterNext || Math.random() < chance) {
+                        forceRoadEncounterNext = false;
+                        if (triggerRoadSignalPopup(uOrder, vOrder, pt.x, pt.y)) {
+                            return;
+                        }
+                    }
+                }
+            }
+            const delayMs = tr.isSafeSeg ? 70 : 210;
+            travelStepTimer = setTimeout(() => stepTravelTick(tok), delayMs);
+            return;
+        }
+
+        // Chạm tới đỉnh vOrder của chặng hiện tại
+        tr.dotX = nv.x;
+        tr.dotY = nv.y;
+        const isFinalHop = tr.segIdx >= tr.path.length - 2;
+        const arrRes = arriveAtSegmentNode(uOrder, vOrder, isFinalHop);
+        if (arrRes.stopped || isFinalHop) return;
+
+        // Tiếp tục sang chặng kế tiếp trong lộ trình Multi-Hop BFS
+        tr.segIdx += 1;
+        tr.dotIdx = 0;
+        const nextU = Number(tr.path[tr.segIdx]);
+        const nextV = Number(tr.path[tr.segIdx + 1]);
+        const nU = getNodeByOrder(nextU);
+        const nV = getNodeByOrder(nextV);
+        tr.dotsPerSeg = computeSegDots(nU, nV).length;
+        tr.isSafeSeg = isSafeRouteEdge(nextU, nextV);
+        tr.encCheckedInSeg = false;
+        renderTopBar();
+        renderViewport();
+        renderBottomLog();
+        syncPartyChibiAnimStates();
+        const delayMs = tr.isSafeSeg ? 70 : 210;
+        travelStepTimer = setTimeout(() => stepTravelTick(tok), delayMs);
+    }
+
+    function completeMarchToOrder(target, cur) {
+        if (!activeRun || !target || !cur) return;
+        arriveAtSegmentNode(cur.order, target.order, true);
     }
 
     function marchToOrder(targetOrder, opts = {}) {
-        if (!activeRun || activeRun.isResolvingAction) return;
+        if (!activeRun || activeRun.roadPopup) return;
+        if (activeRun.travel && activeRun.travel.active) return;
         const target = getNodeByOrder(targetOrder);
         const cur = getNodeByOrder(activeRun.currentOrder);
         if (!target || !cur) return;
@@ -9597,106 +11708,137 @@
                 openEncounterById("E_OUTPOST_ASSAULT", "center");
                 return;
             }
-            if (target.isShop) {
-                openShopScreen(target.order);
-                return;
-            }
-            if (!target.isBase && !activeRun.clearedInRun[target.order]) {
-                activeRun.screen = "EXPLORE";
-                activeRun.cameraPose = "";
-                renderOverlayAll();
-            }
+            activeRun.screen = "EXPLORE";
+            activeRun.cameraPose = "";
+            playUi("click");
+            renderOverlayAll();
             return;
         }
-        if (!Array.isArray(cur.neighbors) || !cur.neighbors.includes(target.order)) {
-            notify("Chỉ có thể hành quân tới các địa danh kề phát sáng xanh lá!");
+
+        if (!isNodeMapSelectable(target.order) && !(opts && opts.ignoreFog)) {
+            notify("📡 Tọa độ ngoài tầm quét Radar — cần áp sát mốc lân cận.");
+            return;
+        }
+
+        const path = findPathBfs(cur.order, target.order);
+        if (path.length < 2) {
+            notify("Không tìm thấy tuyến đường hợp lệ tới tọa độ đã chọn.");
             return;
         }
 
         if (opts && opts.immediate) {
-            completeMarchToOrder(target, cur);
+            for (let i = 0; i < path.length - 1; i++) {
+                const isLast = i === path.length - 2;
+                const r = arriveAtSegmentNode(path[i], path[i + 1], isLast);
+                if (r.stopped) break;
+            }
             return;
         }
 
-        // V5.4d: Giữ trạng thái Chibi "move" thêm ~480ms kèm tuyến đường sáng nối sang mốc đích rồi mới chuyển EXPLORE và trả cả đội về "idle"!
+        // Bắt đầu chạy thời gian thực từng chấm đen dọc theo lộ trình Multi-Hop BFS!
+        clearTravelTimers({ resetState: true });
         const tok = activeRun.token;
-        activeRun.isResolvingAction = true;
+        const firstNext = getNodeByOrder(path[1]);
+        const firstDots = computeSegDots(cur, firstNext);
+        const firstSafe = isSafeRouteEdge(cur.order, firstNext.order);
         activeRun.isMarching = true;
         activeRun.marchingTargetOrder = target.order;
         activeRun.selectedOrder = target.order;
+        activeRun.roadPopup = null;
+        activeRun.pendingTravelResume = null;
+        activeRun.travel = {
+            active: true,
+            pausedForPopup: false,
+            path,
+            segIdx: 0,
+            dotIdx: 0,
+            dotsPerSeg: firstDots.length,
+            dotX: cur.x,
+            dotY: cur.y,
+            isSafeSeg: firstSafe,
+            encCheckedInSeg: false,
+            destOrder: target.order,
+        };
         playUi("grid_place");
         renderViewport();
         syncPartyChibiAnimStates();
 
-        if (marchDelayTimer) {
-            clearTimeout(marchDelayTimer);
-            marchDelayTimer = null;
-        }
-        marchDelayTimer = setTimeout(() => {
-            marchDelayTimer = null;
-            if (!activeRun || activeRun.token !== tok) return;
-            activeRun.isResolvingAction = false;
-            activeRun.isMarching = false;
-            activeRun.marchingTargetOrder = 0;
-            completeMarchToOrder(target, cur);
-        }, 480);
+        const initDelay = firstSafe ? 70 : 210;
+        travelStepTimer = setTimeout(() => stepTravelTick(tok), initDelay);
     }
 
     function chooseExploreDirection(dir) {
         if (!activeRun || activeRun.screen !== "EXPLORE" || activeRun.isResolvingAction) return;
         const node = getNodeByOrder(activeRun.currentOrder);
-        if (!node || node.isBase || (activeRun.clearedInRun[node.order] && !node.isShop)) return;
-        if (isCampaignBossTargetNode(node)) {
-            startBattleForNode(node, { isCampaignBossDuel: true, capsMult: 2.0, label: node.bossName || `Quyết Đấu Trùm ${node.shortName}` });
+        if (!node) return;
+        if (dir === "salvage") {
+            activeRun.cameraPose = "center";
+            openSalvageScreen();
             return;
         }
-        const cards = rollNodeCards(node);
-        const picked = cards.find((c) => c.dir === dir) || cards[1];
-        if (!picked) return;
-
-        activeRun.cameraPose = dir;
-        if (picked.kind === "shop") {
-            openShopScreen(node.order);
-        } else if (picked.kind === "salvage") {
-            openSalvageScreen();
-        } else if (picked.kind === "rest") {
+        if (dir === "rest") {
+            activeRun.cameraPose = "right";
             openRestCampScreen();
-        } else if (picked.kind === "encounter" && picked.encId) {
-            openEncounterById(picked.encId, dir);
-        } else if ((picked.kind === "combat" || picked.kind === "elite") && node.isSettlement) {
-            // V5.3b2: Phòng Thủ Nhiều Đợt (2–3 đợt) khóa cứng cho đúng 5 Khu Định Cư (Settlements)!
-            const wavesCnt = picked.kind === "elite" ? 3 : 2;
-            const p1 = node.tier >= 3 ? ["fo4_super_mutant", "fo4_raider"] : ["fo4_raider", "fo4_raider"];
-            const p2 = node.tier >= 3 ? ["fo4_super_mutant", "fo4_raider_pa"] : ["fo4_raider", "fo4_raider_pa"];
-            const p3 = ["fo4_super_mutant", "fo4_raider_pa", "fo4_raider_pa"];
-            activeRun.multiWave = {
-                encId: `settlement_${node.order}`,
-                label: `Phòng Thủ Làng ${node.shortName}`,
-                flavor: "settlement",
-                waves: wavesCnt,
-                curWaveIdx: 0,
-                pushLuck: true,
-                tierScale: picked.kind === "elite" ? 1.15 : 1.0,
-                enemyPools: wavesCnt === 3 ? [p1, p2, p3] : [p1, p2],
-                waveRewards: wavesCnt === 3
-                    ? [{ caps: 50 }, { caps: 105, item: "stimpak" }, { caps: 180, perk_pick: true }]
-                    : [{ caps: 45 }, { caps: 110, perk_pick: true }],
-                clearReward: null,
-                awaitingDecision: false,
-            };
+            return;
+        }
+        if (!activeRun.clearedInRun[node.order] && isCampaignBossTargetNode(node)) {
             startBattleForNode(node, {
-                enemyPool: activeRun.multiWave.enemyPools[0],
-                elite: picked.kind === "elite",
-                tierScale: activeRun.multiWave.tierScale,
-                label: `Phòng Thủ Làng ${node.shortName} · Đợt 1/${wavesCnt}`,
-                isMultiWave: true,
+                isCampaignBossDuel: true,
+                enemyHpMult: activeRun.bossPrepApplied ? 0.80 : undefined,
+                enemyArmorMult: activeRun.bossPrepApplied ? 0.0 : undefined,
+                capsMult: 2.0,
+                label: node.bossName || `Quyết Đấu Trùm ${node.shortName}`,
             });
-        } else if (picked.kind === "elite") {
-            startBattleForNode(node, { elite: true, capsMult: 1.8, label: picked.title });
-        } else if (picked.kind === "boss") {
-            startBattleForNode(node, { capsMult: 2.0, label: picked.title });
-        } else {
-            startBattleForNode(node, { label: picked.title });
+            return;
+        }
+        const locDef = getLocationDef(node.order);
+        if (locDef && locDef.kind === "major_hub" && Array.isArray(locDef.districts)) {
+            const idxMap = { left: 0, center: 1, right: 2 };
+            const dObj = locDef.districts[idxMap[dir] ?? 0];
+            if (dObj) {
+                const clrMap = getHubDistrictsClearedMap(node.order);
+                if (!clrMap[dObj.key]) {
+                    const alreadyDoneSome = Object.keys(clrMap).some((k) => clrMap[k]);
+                    if (alreadyDoneSome) {
+                        if ((activeRun.fusionCore || 0) < 8 && !activeRun.radstorm) {
+                            notify("Cần 8% Pin Fusion Core để quét tiếp phân khu khác!");
+                            return;
+                        }
+                        if (!activeRun.radstorm) adjustFusionCore(-8);
+                    }
+                    openLocationEvent(node.order, dObj.key);
+                }
+            }
+            return;
+        }
+        if (node.order === 20 && isThicketStage2Ready()) {
+            if (dir === "left") { openLocationEvent(20, "stage2"); return; }
+            if (dir === "center") { openSalvageScreen(); return; }
+            if (dir === "right") { openRestCampScreen(); return; }
+        }
+        if (node.isShop) {
+            if (dir === "left") { openShopScreen(node.order); return; }
+            if (dir === "center") {
+                if (locDef && locDef.secondaryEvent) openLocationEvent(node.order, "secondary");
+                else openSalvageScreen();
+                return;
+            }
+            if (dir === "right") {
+                if (node.order === 12) openCaravanHubScreen();
+                else openRestCampScreen();
+                return;
+            }
+        }
+        if (dir === "left") {
+            openLocationEvent(node.order, "main");
+            return;
+        }
+        if (dir === "center") {
+            openSalvageScreen();
+            return;
+        }
+        if (dir === "right") {
+            openRestCampScreen();
         }
     }
 
@@ -9744,6 +11886,19 @@
                 consumeDaily: canClaimDaily,
                 rewards,
             });
+        }
+        // V6.0b: Khóa Bảo Trì 2h đội vừa xuất kích (nếu thắng Chiến Dịch hoặc rút quân >= 3 mốc) & tự động mở khóa ngay mọi đội hình khác!
+        if ((isCampWin || clearedCnt >= 3) && br && typeof br.setSquadMaintenanceAfterRun === "function") {
+            const sqUsed = Number(activeRun.launchedSquadIdx || 0);
+            const maintRes = br.setSquadMaintenanceAfterRun(
+                sqUsed,
+                SQUAD_MAINT_DURATION_MS,
+                isCampWin ? "Bảo trì sau Chiến Dịch" : "Bảo trì sau Viễn Chinh"
+            );
+            const unlockedTxt = (maintRes && maintRes.unlockedOthers && maintRes.unlockedOthers.length)
+                ? ` · Tự mở khóa Đội ${maintRes.unlockedOthers.map((x) => x + 1).join(", ")}`
+                : "";
+            addRunLog(`🔧 Đội ${sqUsed + 1} vào xưởng bảo trì (2h)${unlockedTxt}.`);
         }
         activeRun.runCaps = 0;
         activeRun.extractConfirmed = true;
@@ -10032,6 +12187,33 @@
                 launchExpedition();
                 return;
             }
+            const swReadySq = e.target.closest("[data-switch-ready-squad]");
+            if (swReadySq) {
+                const br = getBridge();
+                const targetIdx = Number(swReadySq.dataset.switchReadySquad || 0);
+                if (br && typeof br.switchActiveSquad === "function") {
+                    br.switchActiveSquad(targetIdx);
+                    playUi("tab");
+                    notify(`🔄 Đã chuyển sang Đội ${targetIdx + 1}!`);
+                }
+                return;
+            }
+            const hotRepairBtn = e.target.closest("[data-hot-repair-squad]");
+            if (hotRepairBtn && !hotRepairBtn.disabled) {
+                const br = getBridge();
+                const targetIdx = Number(hotRepairBtn.dataset.hotRepairSquad || 0);
+                if (br && typeof br.hotRepairSquad === "function") {
+                    const res = br.hotRepairSquad(targetIdx, SQUAD_HOT_REPAIR_COST);
+                    if (res && res.ok) {
+                        playUi("grid_optimal");
+                        notify(`⚙️ Sửa Nóng hoàn tất — Đội ${targetIdx + 1} sẵn sàng xuất kích!`);
+                        renderPrepShell();
+                    } else if (res && res.reason) {
+                        notify(res.reason);
+                    }
+                }
+                return;
+            }
 
             // 8. Trong #expeditionOverlay
             const ov = document.getElementById("expeditionOverlay");
@@ -10221,11 +12403,24 @@
                 return;
             }
 
+            if (e.target.closest("[data-boss-prep]")) {
+                activeRun.bossPrepApplied = true;
+                playUi("grid_optimal");
+                addRunLog("🔧 Đảo mạch dàn Robot trưng bày tầng hầm Wattz: bào sẵn 20% HP & Phá Giáp Boss Ahab!");
+                notify("🔧 Tiền trạm thành công: Boss Ahab -20% HP & Phá sạch Giáp!");
+                renderOverlayAll();
+                return;
+            }
+
             if (e.target.closest("[data-start-campaign-boss]")) {
                 const node = getNodeByOrder(activeRun.currentOrder);
                 if (node) {
+                    const usePrep = Boolean(activeRun.bossPrepApplied && Number(node.order) === 18);
+                    activeRun.bossPrepApplied = false;
                     startBattleForNode(node, {
                         isCampaignBossDuel: true,
+                        enemyHpMult: usePrep ? 0.80 : undefined,
+                        enemyArmorMult: usePrep ? 0.0 : undefined,
                         capsMult: 2.0,
                         label: node.bossName || `Quyết Đấu Trùm ${node.shortName}`,
                     });
@@ -10233,11 +12428,151 @@
                 return;
             }
 
+            const openLocBtn = e.target.closest("[data-open-loc-event]");
+            if (openLocBtn && !openLocBtn.disabled) {
+                openLocationEvent(Number(openLocBtn.dataset.openLocEvent), openLocBtn.dataset.locSub || "main");
+                return;
+            }
+
+            const hubDistBtn = e.target.closest("[data-hub-district]");
+            if (hubDistBtn && !hubDistBtn.disabled) {
+                const costPin = Number(hubDistBtn.dataset.hubCost || 0);
+                if (costPin > 0 && !activeRun.radstorm) {
+                    if ((activeRun.fusionCore || 0) < costPin) {
+                        notify(`Cần ${costPin}% Pin Fusion Core để quét tiếp phân khu khác!`);
+                        return;
+                    }
+                    adjustFusionCore(-costPin);
+                    addRunLog(`⚡ Đốt -${costPin}% Pin Fusion Core để quét tiếp phân khu tại #${padOrder2(activeRun.currentOrder)}!`);
+                }
+                openLocationEvent(activeRun.currentOrder, hubDistBtn.dataset.hubDistrict);
+                return;
+            }
+
+            const hubContBtn = e.target.closest("[data-hub-continue-scan]");
+            if (hubContBtn) {
+                const hOrd = Number(hubContBtn.dataset.hubContinueScan || activeRun.currentOrder);
+                activeRun.currentOrder = hOrd;
+                activeRun.encounter = null;
+                activeRun.screen = "EXPLORE";
+                playUi("click");
+                renderOverlayAll();
+                return;
+            }
+
+            const spBookBtn = e.target.closest("[data-special-book-col]");
+            if (spBookBtn) {
+                applySpecialBookBonus(spBookBtn.dataset.specialBookCol);
+                return;
+            }
+
+            const crossQBtn = e.target.closest("[data-cross-quest]");
+            if (crossQBtn) {
+                const res = executeCrossQuestAction(crossQBtn.dataset.crossQuest, activeRun.currentOrder);
+                if (res && res.ok) {
+                    playUi("grid_optimal");
+                    notify(res.msg);
+                    renderOverlayAll();
+                }
+                return;
+            }
+
+            const openShopBtn = e.target.closest("[data-open-shop]");
+            if (openShopBtn && !openShopBtn.disabled) {
+                openShopScreen(Number(openShopBtn.dataset.openShop || activeRun.currentOrder));
+                return;
+            }
+
+            if (e.target.closest("[data-open-explore]")) {
+                activeRun.screen = "EXPLORE";
+                playUi("tab");
+                renderOverlayAll();
+                return;
+            }
+
+            if (e.target.closest("[data-open-caravan-hub]")) {
+                openCaravanHubScreen();
+                return;
+            }
+
+            const caravanQShop = e.target.closest("[data-caravan-quickshop]");
+            if (caravanQShop) {
+                handleCaravanQuickShop(caravanQShop.dataset.caravanQuickshop);
+                return;
+            }
+
+            const caravanEscortBtn = e.target.closest("[data-caravan-escort]");
+            if (caravanEscortBtn && !caravanEscortBtn.disabled) {
+                startCaravanEscort(
+                    caravanEscortBtn.dataset.caravanEscort,
+                    activeRun.currentOrder,
+                    Number(caravanEscortBtn.dataset.caravanDest || 12),
+                    false
+                );
+                return;
+            }
+
+            if (e.target.closest("[data-caravan-return]") && activeRun.caravanArrived) {
+                const ca = activeRun.caravanArrived;
+                activeRun.caravanArrived = null;
+                startCaravanEscort(ca.carrier, ca.toOrder, ca.fromOrder, true);
+                return;
+            }
+
+            if (e.target.closest("[data-caravan-part]") && activeRun.caravanArrived) {
+                const ca = activeRun.caravanArrived;
+                activeRun.caravanArrived = null;
+                activeRun.screen = "EXPLORE";
+                playUi("tab");
+                addRunLog(`👋 Chia tay ${ca.carrierName} tại #${padOrder2(ca.toOrder)} ${ca.destName}.`);
+                renderOverlayAll();
+                return;
+            }
+
+            if (e.target.closest("[data-start-decoy-battle]")) {
+                const node = getNodeByOrder(activeRun.currentOrder);
+                if (node) {
+                    startBattleForNode(node, {
+                        isDecoyBossBattle: true,
+                        elite: true,
+                        capsMult: 1.7,
+                        label: `Chốt Nghi Binh · ${node.shortName}`,
+                    });
+                }
+                return;
+            }
+
+            const roadActBtn = e.target.closest("[data-road-action]");
+            if (roadActBtn) {
+                resolveRoadPopupAction(roadActBtn.dataset.roadAction);
+                return;
+            }
+
+            const resumeRoadBtn = e.target.closest("[data-resume-road-travel]");
+            if (resumeRoadBtn) {
+                const destOrd = Number(resumeRoadBtn.dataset.resumeRoadTravel || 0);
+                activeRun.encounter = null;
+                activeRun.pendingTravelResume = null;
+                activeRun.screen = "MAP";
+                setExpeditionBgm("explore");
+                renderOverlayAll();
+                if (destOrd > 0 && destOrd !== Number(activeRun.currentOrder)) {
+                    marchToOrder(destOrd);
+                }
+                return;
+            }
+
+            if (e.target.closest("[data-stop-travel]")) {
+                stopTravelNow();
+                return;
+            }
+
             const swCamp = e.target.closest("[data-switch-campaign]");
             if (swCamp && activeRun.screen === "MAP" && activeRun.clearedNonBaseOrderList.length === 0) {
                 activeRun.campaign = buildCampaignState(swCamp.dataset.switchCampaign, activeRun.startOrder);
+                initRunDiscoveryAndSuspects();
                 playUi("filter");
-                if (activeRun.campaign) addRunLog(`🎯 Đổi Mục Tiêu Chiến Dịch: ${activeRun.campaign.name} — ${activeRun.campaign.desc}`);
+                if (activeRun.campaign) addRunLog(`🎯 Đổi Mục Tiêu Chiến Dịch: ${activeRun.campaign.name}`);
                 renderOverlayAll();
                 return;
             }
@@ -10250,6 +12585,8 @@
                 if (activeRun.isResolvingAction || activeRun.screen === "BATTLE" || activeRun.screen === "REWARD") return;
                 if (activeRun.screen === "EXTRACT" && activeRun.extractConfirmed) { closeExpeditionOverlay(); return; }
                 clearBattleAnimTimers({ resetDom: false });
+                activeRun.roadPopup = null;
+                activeRun.pendingTravelResume = null;
                 activeRun.screen = "MAP";
                 activeRun.selectedOrder = activeRun.currentOrder;
                 activeRun.cameraPose = "";
@@ -10282,19 +12619,28 @@
                 return;
             }
 
+            const fogPin = e.target.closest("[data-fog-order]");
+            if (fogPin) {
+                playUi("filter");
+                notify("📡 Tọa độ ngoài tầm quét Radar — cần áp sát mốc lân cận.");
+                return;
+            }
+
             const pin = e.target.closest("[data-map-order]");
             if (pin) {
-                if (activeRun.isMarching || activeRun.isResolvingAction) return;
+                if (activeRun.isMarching || (activeRun.travel && activeRun.travel.active) || activeRun.roadPopup || activeRun.isResolvingAction) return;
                 activeRun.selectedOrder = Number(pin.dataset.mapOrder);
                 playUi("click");
                 renderViewport();
                 syncPartyChibiAnimStates();
                 return;
             }
-            // V5.4d: Bấm ra vùng trống trên nền Bản Đồ (không trúng mốc/nút) -> bỏ chọn mốc kề & trả cả đội về "idle" ngay lập tức!
-            if (activeRun.screen === "MAP" && !activeRun.isMarching && !activeRun.isResolvingAction
+            // V5.4d / V6.0b: Bấm ra vùng trống trên nền Bản Đồ (không trúng mốc/nút/popup) -> bỏ chọn & trả đội về "idle"!
+            if (activeRun.screen === "MAP" && !activeRun.isMarching && !(activeRun.travel && activeRun.travel.active) && !activeRun.roadPopup && !activeRun.isResolvingAction
                 && e.target.closest(".exp-map-canvas-wrap")
                 && !e.target.closest("[data-map-order]")
+                && !e.target.closest("[data-fog-order]")
+                && !e.target.closest(".exp-road-popup")
                 && !e.target.closest(".exp-map-legend-wrap")) {
                 if (activeRun.selectedOrder !== activeRun.currentOrder) {
                     activeRun.selectedOrder = activeRun.currentOrder;
@@ -10450,9 +12796,25 @@
                     screen: activeRun.screen,
                     prevScreen: activeRun.prevScreen,
                     startOrder: activeRun.startOrder || 1,
+                    launchedSquadIdx: Number(activeRun.launchedSquadIdx || 0),
                     currentOrder: activeRun.currentOrder,
                     selectedOrder: activeRun.selectedOrder,
-                    isMarching: Boolean(activeRun.isMarching),
+                    isMarching: Boolean(activeRun.isMarching || (activeRun.travel && activeRun.travel.active)),
+                    discoveredNodes: Object.keys(activeRun.discoveredNodes || {}).map((k) => Number(k)).sort((a, b) => a - b),
+                    bossSuspects: (activeRun.bossSuspects || []).slice(),
+                    bossNodeId: Number(activeRun.bossNodeId || 0),
+                    bossClues: Number(activeRun.bossClues || 0),
+                    bossClueMax: Number(activeRun.bossClueMax || 3),
+                    bossConfirmed: Boolean(activeRun.bossConfirmed),
+                    bossArmorShredPct: getBossArmorShredPct(),
+                    roadPopup: activeRun.roadPopup ? {
+                        fromOrder: activeRun.roadPopup.fromOrder,
+                        toOrder: activeRun.roadPopup.toOrder,
+                        dodgeRate: activeRun.roadPopup.dodgeRate,
+                        hasJet: activeRun.roadPopup.hasJet,
+                        encId: activeRun.roadPopup.enc ? activeRun.roadPopup.enc.id : "",
+                        title: activeRun.roadPopup.enc ? activeRun.roadPopup.enc.title : "",
+                    } : null,
                     fusionCore: activeRun.fusionCore,
                     radstorm: Boolean(activeRun.radstorm),
                     runCaps: activeRun.runCaps,
@@ -10469,6 +12831,17 @@
                     rewardChoices: (activeRun.rewardChoices || []).map((c) => c.slug),
                     synergies: computeSynergyCounts(),
                     flags: Object.assign({}, activeRun.flags || {}),
+                    questFlags: Object.assign({}, activeRun.flags || {}),
+                    locEventDone: Object.assign({}, activeRun.locEventDone || {}),
+                    hubCleared: JSON.parse(JSON.stringify(activeRun.hubCleared || {})),
+                    runBuffs: Object.assign({}, activeRun.runBuffs || {}),
+                    specialBonuses: Object.assign({}, activeRun.specialBonuses || {}),
+                    questMarkedNodes: Object.assign({}, activeRun.questMarkedNodes || {}),
+                    caravanPresence: Object.assign({}, activeRun.caravanPresence || {}),
+                    caravanArrived: activeRun.caravanArrived ? Object.assign({}, activeRun.caravanArrived) : null,
+                    stepsTaken: Number(activeRun.stepsTaken || 0),
+                    thicketDrainedAtStep: Number(activeRun.thicketDrainedAtStep ?? -1),
+                    thicketStage2Ready: isThicketStage2Ready(),
                     pursuer: activeRun.pursuer ? Object.assign({}, activeRun.pursuer) : createEmptyPursuer(),
                     pursuerOutpost: activeRun.pursuerOutpost ? Object.assign({}, activeRun.pursuerOutpost) : null,
                     guestAssists: (activeRun.guestAssists || []).map((g) => Object.assign({}, g)),
@@ -10738,6 +13111,66 @@
             addGuestAssistForTest(ga) {
                 if (!activeRun || !ga) return false;
                 activeRun.guestAssists.push(Object.assign({ mode: "temp_slot6", remainingBattles: 5, atk_mult: 1.25 }, ga));
+                renderOverlayAll();
+                return true;
+            },
+            revealRegionFog(ringList) {
+                const res = revealRegionFog(ringList);
+                renderOverlayAll();
+                return res;
+            },
+            grantBossClueForTest(srcLabel = "QA") {
+                const res = grantBossClue(srcLabel);
+                renderOverlayAll();
+                return res;
+            },
+            forceRoadEncounterNextForTest(flag = true) {
+                forceRoadEncounterNext = Boolean(flag);
+                return forceRoadEncounterNext;
+            },
+            stopTravelForTest() {
+                stopTravelNow();
+                return true;
+            },
+            confirmExtractForTest(opts = {}) {
+                confirmExtractRun(opts || {});
+                return activeRun ? activeRun.extractResult : null;
+            },
+            findPathBfsForTest(a, b) {
+                return findPathBfs(Number(a), Number(b));
+            },
+            openLocationEventForTest(order, subKey = "main") {
+                if (!activeRun) return false;
+                const ord = Number(order || activeRun.currentOrder);
+                activeRun.currentOrder = ord;
+                activeRun.selectedOrder = ord;
+                discoverNodeAndNeighbors(ord, { silent: true });
+                return openLocationEvent(ord, subKey);
+            },
+            openCaravanHubForTest() {
+                if (!activeRun) return false;
+                activeRun.currentOrder = 12;
+                activeRun.selectedOrder = 12;
+                openCaravanHubScreen();
+                return true;
+            },
+            forceCaravanPresenceForTest(order, carrier) {
+                if (!activeRun) return false;
+                return Boolean(rollCaravanPresenceForNode(Number(order), String(carrier || "")));
+            },
+            advanceStepsForTest(n = 2) {
+                if (!activeRun) return 0;
+                activeRun.stepsTaken = Number(activeRun.stepsTaken || 0) + Number(n || 0);
+                renderOverlayAll();
+                return activeRun.stepsTaken;
+            },
+            getSpecialStatsForTest() {
+                if (!activeRun) return {};
+                return computeSquadSpecialMax(activeRun.party || []);
+            },
+            setQuestFlagForTest(patch) {
+                if (!activeRun || !patch) return false;
+                applyFlagMutation({ set: patch });
                 renderOverlayAll();
                 return true;
             },
