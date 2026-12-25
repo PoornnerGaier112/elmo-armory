@@ -8313,7 +8313,7 @@
         const ownedDollsCnt = Object.keys(state.ownedDolls || {}).filter((k) => state.ownedDolls[k] > 0).length;
         const ownedWeapsCnt = Object.keys(state.ownedWeapons || {}).filter((k) => state.ownedWeapons[k] > 0).length;
         const achApi = window.__elmoAch || null;
-        const achCounts = (achApi && typeof achApi.getCounts === "function") ? achApi.getCounts() : { unlocked: 0, total: 249 };
+        const achCounts = (achApi && typeof achApi.getCounts === "function") ? achApi.getCounts() : { unlocked: 0, total: 255 };
         const bestSquad = getBestSquadFourDolls();
         const oathedDolls = Object.keys(state.oaths || {})
             .filter((id) => Boolean(dollById[id]))

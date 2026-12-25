@@ -1,5 +1,5 @@
 /* ============================================================================
- * ELMO GUN FACT — HỆ THỐNG 249 THÀNH TỰU ĐA VŨ TRỤ (222 GỐC/V4.1c + 27 VIỄN CHINH & CHALLENGE FNV V5.4b)
+ * ELMO GUN FACT — HỆ THỐNG 255 THÀNH TỰU ĐA VŨ TRỤ (222 GỐC/V4.1c + 27 FNV V5.4b + 6 VIỄN CHINH V6.0d)
  * File mô-đun rời: assets/data/elmo_achievements.js (gộp chung duy nhất 1 Modal Thành Tựu)
  * ============================================================================ */
 (function () {
@@ -549,6 +549,16 @@
         { num: 247, id: "exp_soppo_brood", group: "expedition", subgroup: "🏴 Chiến Thuật Viễn Chinh", icon: "assets/cutscenes/dinergate_banana.webp", title: "Đàn Con Của Soppo", desc: "Mở khóa trọn bộ 3 Dinergate Tầng 3 tại Xưởng Hậu Cần: Pháo Tím Jr.!, Trinh Sát Jr.~ & RO635 Banana.", reward: { targeted: 3, cores: 25, techScrap: 80 }, check: (t, g) => { const u = (g.expUnlockedComps || []); return ["dinergate_heavy", "dinergate_scout", "dinergate_banana"].every((id) => u.includes(id)); }, prog: (t, g) => { const u = (g.expUnlockedComps || []); return [["dinergate_heavy", "dinergate_scout", "dinergate_banana"].filter((id) => u.includes(id)).length, 3]; } },
         { num: 248, id: "exp_codex_30", group: "expedition", subgroup: "📖 Sổ Ký Ức Commonwealth", icon: "assets/patrol/perks/friendly_help.webp", title: "Sổ Ký Ức Commonwealth (30/68)", desc: "Khám phá ít nhất 30/68 sự kiện Viễn Chinh Bắc Commonwealth trong Sổ Ký Ức.", reward: { targeted: 3, cores: 20, techScrap: 60 }, check: (t, g) => (((g.expStats && Array.isArray(g.expStats.seenEncounters)) ? g.expStats.seenEncounters.length : 0) >= 30), prog: (t, g) => [Math.min(30, (g.expStats && Array.isArray(g.expStats.seenEncounters)) ? g.expStats.seenEncounters.length : 0), 30] },
         { num: 249, id: "exp_codex_68", group: "expedition", subgroup: "📖 Sổ Ký Ức Commonwealth", icon: "assets/patrol/perks/meat_of_champions.webp", title: "Toàn Thư Commonwealth (68/68)", desc: "Khám phá trọn vẹn 68/68 sự kiện Viễn Chinh Bắc Commonwealth trong Sổ Ký Ức!", reward: { targeted: 8, rings: 1, techScrap: 150 }, check: (t, g) => (((g.expStats && Array.isArray(g.expStats.seenEncounters)) ? g.expStats.seenEncounters.length : 0) >= 68), prog: (t, g) => [Math.min(68, (g.expStats && Array.isArray(g.expStats.seenEncounters)) ? g.expStats.seenEncounters.length : 0), 68] },
+
+        // =====================================================================
+        // --- V6.0d: 6 THÀNH TỰU VIỄN CHINH BẮC COMMONWEALTH V6.0 (#250 -> #255) ---
+        // =====================================================================
+        { num: 250, id: "exp_v60_fog_walker", group: "expedition", subgroup: "📡 Viễn Chinh V6.0 · Khám Phá", icon: "assets/patrol/perks/awareness.webp", title: "Kẻ Đi Xuyên Sương Mù", desc: "Mở sáng Sương Mù Radar cho ít nhất 15 địa danh trong 1 chuyến Viễn Chinh (hoặc leo đỉnh Tượng Đài #12 Bunker Hill quét sạch Vành Đai 3–4).", reward: { standard: 2, techScrap: 35 }, check: (t) => (t.v60MaxDiscoveredInRun || 0) >= 15 || Boolean(t.v60BunkerTowerScan), prog: (t) => [t.v60BunkerTowerScan ? 15 : Math.min(15, t.v60MaxDiscoveredInRun || 0), 15] },
+        { num: 251, id: "exp_v60_caravan_guard", group: "expedition", subgroup: "🚚 Viễn Chinh V6.0 · Caravan", icon: "assets/patrol/perks/cap_collector.webp", title: "Lính Gác Đường Mòn", desc: "Hoàn tất 1 chuyến hộ tống Caravan của Lucas Miller hoặc Trashcan Carla vượt qua Caravan Ambush an toàn (0 tốn Pin).", reward: { targeted: 2, techScrap: 40 }, check: (t) => (t.v60CaravanEscortsDone || 0) >= 1, prog: (t) => [Math.min(1, t.v60CaravanEscortsDone || 0), 1] },
+        { num: 252, id: "exp_v60_boss_rush", group: "expedition", subgroup: "⚔️ Viễn Chinh V6.0 · Đột Kích", icon: "assets/patrol/perks/blitz.webp", title: "Độc Thủ Thẳng Mặt Trùm", desc: "Xông thẳng vào tọa độ ? NGHI VẤN TRÙM khi chưa thu đủ Manh Mối (< 3) và giành chiến thắng trước Boss Cuối hoặc Chốt Nghi Binh Tinh Anh.", reward: { targeted: 2, lunchbox: 1, techScrap: 45 }, check: (t) => (t.v60BossRushWins || 0) >= 1, prog: (t) => [Math.min(1, t.v60BossRushWins || 0), 1] },
+        { num: 253, id: "exp_v60_cross_quest", group: "expedition", subgroup: "🔗 Viễn Chinh V6.0 · Móc Chéo", icon: "assets/patrol/perks/locksmith.webp", title: "Kẻ Giải Mã Dây Chuyền", desc: "Hoàn tất bất kỳ 1 nhánh nhiệm vụ móc chéo đặc biệt nào trên Bắc Commonwealth (#06➔#07, #14⟷#16, #15➔#13, #25➔#29, #28➔#29, hoặc #20 Thicket GĐ2).", reward: { targeted: 2, cores: 15, techScrap: 50 }, check: (t) => (t.v60CrossQuestsDone || 0) >= 1, prog: (t) => [Math.min(1, t.v60CrossQuestsDone || 0), 1] },
+        { num: 254, id: "exp_v60_major_hub", group: "expedition", subgroup: "🏙️ Viễn Chinh V6.0 · Đô Thị Lớn", icon: "assets/patrol/perks/commando.webp", title: "Chủ Nhân Đô Thị Lớn", desc: "Quét sạch đủ 3/3 Phân Khu Unique trong 1 chuyến tại #10 Lexington & Corvega hoặc #13 Cambridge & College Square.", reward: { standard: 2, lunchbox: 1, techScrap: 45 }, check: (t) => (t.v60MajorHubFullClears || 0) >= 1, prog: (t) => [Math.min(1, t.v60MajorHubFullClears || 0), 1] },
+        { num: 255, id: "exp_v60_squad_rotation", group: "expedition", subgroup: "🔄 Viễn Chinh V6.0 · Xoay Vòng", icon: "assets/patrol/perks/action_girl.webp", title: "Nhịp Xoay Vòng Tàu Elmo", desc: "Hoàn tất chuyến Viễn Chinh bằng một Đội Hình khác trong lúc có Đội Hình đang bảo trì để kích hoạt mở khóa xoay vòng.", reward: { targeted: 3, techScrap: 50 }, check: (t) => (t.v60SquadRotations || 0) >= 1, prog: (t) => [Math.min(1, t.v60SquadRotations || 0), 1] },
     ];
     // Phủ nền đồng đều 100% cho toàn bộ 175 thẻ Thành Tựu (ảnh riêng + xoay vòng danh mục chống trùng nền liền kề)
     (function assignAchievementBackgrounds() {
@@ -746,6 +756,14 @@
             maylingMem4x4FreeWin: 0,
             mayling2048Free256: 0,
             maylingCafeFeverZeroMiss: 0,
+            // V6.0d Tracker Fields (6 Thành Tựu Viễn Chinh V6.0 #250 -> #255)
+            v60MaxDiscoveredInRun: 0,
+            v60BunkerTowerScan: false,
+            v60CaravanEscortsDone: 0,
+            v60BossRushWins: 0,
+            v60CrossQuestsDone: 0,
+            v60MajorHubFullClears: 0,
+            v60SquadRotations: 0,
         };
     }
 
@@ -971,6 +989,20 @@
         .ach-toast-kicker { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: #fbbf24; letter-spacing: 0.08em; text-transform: uppercase; }
         .ach-toast-title { font-family: "Chakra Petch", var(--font-ui), sans-serif; font-size: 14.5px; font-weight: 700; color: #fff; line-height: 1.25; margin-top: 1px; }
         .ach-toast-rew { font-family: var(--font-mono); font-size: 10.5px; color: #6ee7b7; margin-top: 2px; }
+        @media (max-width: 768px) {
+            .ach-banner-host {
+                top: 6px; right: 8px; left: 8px; max-width: none; gap: 0;
+            }
+            .ach-toast-card {
+                padding: 6px 10px; gap: 8px; border-radius: 8px;
+                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
+            }
+            .ach-toast-ico { width: 30px; height: 30px; border-radius: 6px; font-size: 16px; }
+            .ach-toast-ico img { width: 24px !important; height: 24px !important; }
+            .ach-toast-kicker { font-size: 9px; letter-spacing: 0.05em; }
+            .ach-toast-title { font-size: 12.5px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .ach-toast-rew { font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        }
 
         /* Modal Bảng 100 Thành Tựu */
         .ach-modal-backdrop {
@@ -1392,9 +1424,16 @@
         };
     }
 
-    function showUnlockBanner(ach) {
+    const achMobileToastQueue = [];
+    let achMobileToastBusy = false;
+
+    function isMobileViewportForToast() {
+        return Boolean(window.matchMedia && window.matchMedia("(max-width: 768px)").matches);
+    }
+
+    function mountUnlockBannerCard(ach, onDone) {
         const host = document.getElementById("achBannerHost");
-        if (!host) return;
+        if (!host) { if (onDone) onDone(); return; }
         const gMeta = GROUPS.find((g) => g.id === ach.group) || GROUPS[0];
         const card = document.createElement("div");
         card.className = `ach-toast-card ${ach.num === 100 ? "miracle" : ""}`;
@@ -1409,16 +1448,54 @@
                 <div class="ach-toast-rew">${esc(formatRewardText(ach.reward))} — Bấm để nhận!</div>
             </div>
         `;
-        card.addEventListener("click", () => {
+        let finished = false;
+        const finishCard = () => {
+            if (finished) return;
+            finished = true;
             card.remove();
+            if (onDone) onDone();
+        };
+        card.addEventListener("click", () => {
+            finishCard();
             openAchievementModal();
         });
+        if (isMobileViewportForToast()) {
+            while (host.firstChild) host.firstChild.remove();
+        } else {
+            while (host.children.length >= 3) host.firstChild.remove();
+        }
         host.appendChild(card);
-        while (host.children.length > 3) host.firstChild.remove();
+        const holdMs = isMobileViewportForToast() ? 2600 : 4600;
         setTimeout(() => {
+            if (finished) return;
             card.classList.add("leaving");
-            setTimeout(() => card.remove(), 300);
-        }, 4600);
+            setTimeout(finishCard, 280);
+        }, holdMs);
+    }
+
+    function drainMobileToastQueue() {
+        const host = document.getElementById("achBannerHost");
+        if (achMobileToastBusy && host && !host.children.length) {
+            achMobileToastBusy = false;
+        }
+        if (achMobileToastBusy || !achMobileToastQueue.length) return;
+        achMobileToastBusy = true;
+        const nextAch = achMobileToastQueue.shift();
+        mountUnlockBannerCard(nextAch, () => {
+            achMobileToastBusy = false;
+            if (achMobileToastQueue.length) {
+                setTimeout(drainMobileToastQueue, 120);
+            }
+        });
+    }
+
+    function showUnlockBanner(ach) {
+        if (isMobileViewportForToast()) {
+            achMobileToastQueue.push(ach);
+            drainMobileToastQueue();
+            return;
+        }
+        mountUnlockBannerCard(ach, null);
     }
 
     function syncNavBadge() {
@@ -2077,6 +2154,33 @@
             }
             case "mayling_voice_free_win": {
                 tr.maylingVoiceFreeWin = (tr.maylingVoiceFreeWin || 0) + 1;
+                break;
+            }
+            // === V6.0d EVENTS (#250-#255) ===
+            case "exp_v60_fog": {
+                const cnt = Number((data && typeof data === "object") ? (data.count ?? 0) : data) || 0;
+                if (cnt > (tr.v60MaxDiscoveredInRun || 0)) tr.v60MaxDiscoveredInRun = cnt;
+                if (data && typeof data === "object" && data.towerScan) tr.v60BunkerTowerScan = true;
+                break;
+            }
+            case "exp_v60_caravan": {
+                tr.v60CaravanEscortsDone = (tr.v60CaravanEscortsDone || 0) + (Number(data || 1) || 1);
+                break;
+            }
+            case "exp_v60_boss_rush": {
+                tr.v60BossRushWins = (tr.v60BossRushWins || 0) + (Number(data || 1) || 1);
+                break;
+            }
+            case "exp_v60_cross_quest": {
+                tr.v60CrossQuestsDone = (tr.v60CrossQuestsDone || 0) + (Number(data || 1) || 1);
+                break;
+            }
+            case "exp_v60_major_hub": {
+                tr.v60MajorHubFullClears = (tr.v60MajorHubFullClears || 0) + (Number(data || 1) || 1);
+                break;
+            }
+            case "exp_v60_squad_rotation": {
+                tr.v60SquadRotations = (tr.v60SquadRotations || 0) + (Number(data || 1) || 1);
                 break;
             }
             case "mayling_sil_free_win": {

@@ -9,14 +9,14 @@
  * - Network-First: index.html, vn_player.html, assets/data/*.js|json (trừ elmo_arcade.js),
  *   và Story/LN/VN JSON/JS
  * ============================================================================ */
-const CACHE_VER = "v6.0";
+const CACHE_VER = "v6.0d";
 const CACHE_NAME = `elmo-armory-${CACHE_VER}`;
 
 const PRECACHE_URLS = [
     "./",
     "./manifest.json",
-    "./assets/css/elmo_main.css?v=6.0",
-    "./assets/css/elmo_blobber.css?v=6.0",
+    "./assets/css/elmo_main.css?v=6.0d",
+    "./assets/css/elmo_blobber.css?v=6.0d",
     "./assets/fonts/Monofonto.woff",
     "./assets/fonts/Overseer.woff",
     "./assets/logo_elmo.png",

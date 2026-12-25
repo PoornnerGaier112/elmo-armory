@@ -654,6 +654,9 @@
     font-size: 13px;
     font-weight: 700;
     color: var(--exp-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 .exp-prep-map-sub {
     font-family: var(--exp-font-vi);
@@ -2958,14 +2961,18 @@
 }
 
 /* ============================================================================
- * 6. BẢO VỆ MOBILE: HẠ #easterToast KHI MỞ #expeditionOverlay & TÁCH NHÃN #01/#02
+ * 6. BẢO VỆ MOBILE: ĐƯA #easterToast LÊN GÓC TRÊN GIỮA KHÔNG ĐÈ #expBottomBar & TÁCH NHÃN #01/#02
  * ============================================================================ */
 body.exp-overlay-open #easterToast {
-    top: auto !important;
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+    top: 52px !important;
+    bottom: auto !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
     z-index: 255 !important;
-    font-size: 12.5px !important;
-    padding: 7px 12px !important;
+    font-size: 12px !important;
+    padding: 6px 12px !important;
+    max-width: min(560px, calc(100vw - 24px)) !important;
+    pointer-events: none;
 }
 
 @media (max-width: 640px) {
@@ -3019,6 +3026,12 @@ body.exp-overlay-open #easterToast {
     .exp-map-pin .exp-pin-name,
     .exp-map-pin .exp-node-lbl {
         display: none !important;
+    }
+    body.exp-overlay-open #easterToast {
+        top: 64px !important;
+        bottom: auto !important;
+        font-size: 11px !important;
+        padding: 5px 10px !important;
     }
     /* V6.0c Fix #5: Nút Sửa Nóng (-25 ⚙️) đứng gọn 1 dòng ngang hàng với nút Chuyển sang Đội X */
     .exp-maint-actions {
@@ -5269,6 +5282,12 @@ body.hub-expedition-active #elmoCutsceneToggleBtn {
 .exp-loc-card {
     padding: 10px 10px 12px !important;
     justify-content: flex-start !important;
+}
+.exp-loc-card .exp-dir-sub {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    line-height: 1.42;
+    min-height: 4.1em;
 }
 .exp-loc-card.is-done {
     opacity: 0.56;
@@ -8242,6 +8261,12 @@ body.elmo-tab-hidden .exp-picker-backdrop * {
     .exp-map-pin .exp-pin-name,
     .exp-map-pin .exp-node-lbl {
         display: none !important;
+    }
+    body.exp-overlay-open #easterToast {
+        top: 64px !important;
+        bottom: auto !important;
+        font-size: 11px !important;
+        padding: 5px 10px !important;
     }
     /* V6.0c Fix #5: Nút Sửa Nóng (-25 ⚙️) đứng gọn 1 dòng ngang hàng với nút Chuyển sang Đội X */
     .exp-maint-actions {

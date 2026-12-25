@@ -1670,10 +1670,14 @@
                 addRunLog(`📡 Radar phát hiện tọa độ mới: #${padOrder2(id)}${nn ? ` ${nn.shortName}` : ""}`);
             });
         }
+        const totalDisc = Object.keys(activeRun.discoveredNodes || {}).length;
+        if (totalDisc >= 15 && window.__elmoAch && typeof window.__elmoAch.record === "function") {
+            window.__elmoAch.record("exp_v60_fog", { count: totalDisc });
+        }
         return newly;
     }
 
-    function revealRegionFog(ringList) {
+    function revealRegionFog(ringList, opts = {}) {
         if (!activeRun) return [];
         const data = getExpData();
         if (!data || !Array.isArray(data.nodes)) return [];
@@ -1688,6 +1692,11 @@
         });
         if (newly.length) {
             addRunLog(`📡 Quét Radar diện rộng: lộ sáng ${newly.length} tọa độ mới!`);
+        }
+        if (window.__elmoAch && typeof window.__elmoAch.record === "function") {
+            const totalDisc = Object.keys(activeRun.discoveredNodes || {}).length;
+            const isTower = Boolean(opts && opts.fromBunkerTower) || (rings.has(3) && rings.has(4));
+            window.__elmoAch.record("exp_v60_fog", { count: totalDisc, towerScan: isTower });
         }
         return newly;
     }
@@ -2258,8 +2267,8 @@
                     <img src="${esc(mapImg)}" alt="Bản đồ Bắc Commonwealth" decoding="async">
                 </div>
                 <div class="exp-prep-map-meta">
-                    <div class="exp-prep-map-name">Bản Đồ Tự Do · 29 Địa Danh</div>
-                    <div class="exp-prep-map-sub">5 Điểm Đổ Bộ Vùng Xanh · ⚡ Fusion Core ➔ ☢️ Radstorm ×2 · 4 Shop &amp; 68 Sự Kiện</div>
+                    <div class="exp-prep-map-name">Bản Đồ Bắc Commonwealth</div>
+                    <div class="exp-prep-map-sub">World Map FO1/2 · 29 Địa Danh · Sương Mù Radar · Bến Caravan</div>
                     <div class="exp-prep-progress-row">
                         <div class="exp-prep-bar"><div class="exp-prep-bar-fill" style="width:${pct}%;"></div></div>
                         <span class="exp-prep-prog-txt">${clearedEverCount}/29 MỐC</span>
@@ -5190,6 +5199,7 @@
                 delete activeRun.questMarkedNodes[6];
                 applyEffectBundle({ caps: 110, items: ["stimpak", "stimpak"] });
                 registerNodeAlly(7, { type: "settlement", label: "Dân Quân Trang Trại Abernathy" });
+                if (window.__elmoAch && typeof window.__elmoAch.record === "function") window.__elmoAch.record("exp_v60_cross_quest", 1);
                 const msg = "Blake nhận lại 🏅 Dây Chuyền Của Mary với đôi tay run run, mở kho gửi tặng +110 Caps, 2× Stimpak & bật Đồng Minh Sân Nhà #07!";
                 addRunLog(`🏅 ${msg}`);
                 return { ok: true, msg };
@@ -5207,6 +5217,7 @@
                 applyEffectBundle({ caps: 150 });
                 const st14 = getOrBuildShopStock(14);
                 if (st14) st14.freeRobotRepair = true;
+                if (window.__elmoAch && typeof window.__elmoAch.record === "function") window.__elmoAch.record("exp_v60_cross_quest", 1);
                 const msg = "Supervisor White mừng rỡ đón dòng nước sạch từ Weston! Thưởng +150 Caps, giảm giá -20% Shop Graygarden & tặng sửa Robot Ô #5 miễn phí!";
                 addRunLog(`💧 ${msg}`);
                 return { ok: true, msg };
@@ -5227,6 +5238,7 @@
                 delete activeRun.questMarkedNodes[10];
                 applyEffectBundle({ caps: 95 });
                 registerNodeAlly(21, { type: "settlement", label: "Dân Đồi Tenpines Bluff" });
+                if (window.__elmoAch && typeof window.__elmoAch.record === "function") window.__elmoAch.record("exp_v60_cross_quest", 1);
                 const msg = "Dân đồi Tenpines Bluff thở phào nhẹ nhõm khi nghe tin trùm Jared đã bị dọn sạch — gửi +95 Caps & bật Đồng Minh Sân Nhà #21!";
                 addRunLog(`🛡️ ${msg}`);
                 return { ok: true, msg };
@@ -5241,6 +5253,7 @@
             if (fl.arcjet_transmitter && !fl.arcjet_quest_done) {
                 applyFlagMutation({ set: { arcjet_quest_done: 1 } });
                 applyEffectBundle({ caps: 130, run_buff: "righteous_authority" });
+                if (window.__elmoAch && typeof window.__elmoAch.record === "function") window.__elmoAch.record("exp_v60_cross_quest", 1);
                 const msg = "Paladin Danse kiểm tra 📡 Bộ Phát Tầm Xa rồi trao tận tay khẩu Righteous Authority (+130 Caps · +25% nạp Nộ & Crit cả chuyến)!";
                 addRunLog(`📡 ${msg}`);
                 return { ok: true, msg };
@@ -5919,7 +5932,10 @@
                 trackGuestAssistProgress(gaObj);
             }
             if (Array.isArray(choice.reveal_rings) && choice.reveal_rings.length) {
-                revealRegionFog(choice.reveal_rings);
+                revealRegionFog(choice.reveal_rings, { fromBunkerTower: Boolean(locMeta && locMeta.order === 12) });
+            }
+            if (choice.reqFlag && locMeta && ["arcjet_transmitter", "lily_truth_letter", "chapel_backdoor"].includes(choice.reqFlag)) {
+                if (window.__elmoAch && typeof window.__elmoAch.record === "function") window.__elmoAch.record("exp_v60_cross_quest", 1);
             }
             if (choice.reward) {
                 const r1 = applyEffectBundle(choice.reward);
@@ -6070,6 +6086,9 @@
             if (locMeta.isMajorDistrict) {
                 const hm = getHubDistrictsClearedMap(locMeta.order);
                 hm[locMeta.subKey] = true;
+                if (getRemainingHubDistricts(locMeta.order).length === 0 && window.__elmoAch && typeof window.__elmoAch.record === "function") {
+                    window.__elmoAch.record("exp_v60_major_hub", 1);
+                }
             } else if (locMeta.isSecondary) {
                 activeRun.flags[`sec_done_${locMeta.order}`] = 1;
             } else {
@@ -7561,16 +7580,22 @@
             if (lm.isMajorDistrict) {
                 const hm = getHubDistrictsClearedMap(lm.order);
                 hm[lm.subKey] = true;
+                if (getRemainingHubDistricts(lm.order).length === 0 && window.__elmoAch && typeof window.__elmoAch.record === "function") {
+                    window.__elmoAch.record("exp_v60_major_hub", 1);
+                }
             } else if (lm.isSecondary) {
                 activeRun.flags[`sec_done_${lm.order}`] = 1;
             } else {
                 activeRun.locEventDone[lm.order] = true;
             }
+            if ((lm.isStage2 && lm.order === 20) || (b.victoryBundle && b.victoryBundle.set_flag && b.victoryBundle.set_flag.thicket_stage2_done)) {
+                if (window.__elmoAch && typeof window.__elmoAch.record === "function") window.__elmoAch.record("exp_v60_cross_quest", 1);
+            }
         }
-        // V6.0c: Thắng Boss #16 Nhà Máy Nước Weston tự bật cờ weston_water_fixed
+        // V6.0c: Thắng Boss #16 Nhà Máy Nước Weston tự bật cờ nước sạch
         if ((b.isCampaignBossDuel || isCampaignBossTargetNode(node)) && Number(node.order) === 16) {
             applyFlagMutation({ set: { weston_water_fixed: 1 } });
-            addRunLog("💧 Hạ Trùm Dị Biến Nhà Máy Nước Weston — tự động bật cờ nước sạch (weston_water_fixed = true)!");
+            addRunLog("💧 Hạ Trùm Dị Biến Nhà Máy Nước Weston — nguồn nước sạch đã được khôi phục (mở trả kèo tại #14 Graygarden)!");
         }
         // V6.0c: Thắng trận CARAVAN AMBUSH -> dịch chuyển thẳng tới đích (0 tốn Pin), mở Radar Fog, trả công & mở màn chốt Quay Về / Chia Tay!
         if (b.isCaravanAmbush && b.caravanEscort) {
@@ -7593,6 +7618,9 @@
             activeRun.screen = "CARAVAN_ARRIVED";
             setExpeditionBgm("victory");
             playUi("grid_optimal");
+            if (window.__elmoAch && typeof window.__elmoAch.record === "function") {
+                window.__elmoAch.record("exp_v60_caravan", 1);
+            }
             addRunLog(`🚚 Hộ tống ${ce.carrierName} tới #${padOrder2(destOrd)} ${destNode ? destNode.shortName : ""} an toàn (0% Pin)! Nhận thù lao +${ce.rewardCaps} Run Caps!`);
             renderOverlayAll();
             return;
@@ -7657,6 +7685,12 @@
 
         const wasBossCampaignDuel = Boolean(b.isCampaignBossDuel || isCampaignBossTargetNode(node));
         const wasDecoyBossBattle = Boolean(b.isDecoyBossBattle);
+        // V6.0d: Thành Tựu #252 Độc Thủ Thẳng Mặt Trùm (Thắng Boss Cuối hoặc Chốt Nghi Binh khi chưa thu đủ 3 Manh Mối)
+        if ((wasBossCampaignDuel || wasDecoyBossBattle) && Number(activeRun.bossClues || 0) < 3) {
+            if (window.__elmoAch && typeof window.__elmoAch.record === "function") {
+                window.__elmoAch.record("exp_v60_boss_rush", 1);
+            }
+        }
         // V5.4b: Ghi nhận thắng trận khi HP thấp (< 30%) cho Challenge Tough Guy
         if ((activeRun.party || []).some((u) => u && !u.offline && u.hp > 0 && u.hp < u.maxHp * 0.30)) {
             recordExpStats({ glitchReboots: 1 });
@@ -10819,7 +10853,7 @@
                                     <div class="exp-enc-left"><div>
                                         <div class="exp-enc-title">C) Hộ tống đoàn Trashcan Carla ➔ #08 Drumlin Diner</div>
                                         <div class="exp-enc-sub">${carlaOk ? "Theo đoàn Brahmin của Carla thẳng về quán ăn Drumlin Diner — 0 tốn Pin." : "Cần ghé #04 Concord mở khóa Trashcan Carla (và chưa cướp hàng của bà)."}</div>
-                                        <div class="exp-enc-tag-chip">0% Pin · 1 trận Caravan Ambush · +85–120 Caps · Mở khi carla_unlocked</div>
+                                        <div class="exp-enc-tag-chip">0% Pin · 1 trận Caravan Ambush · +85–120 Caps · ${carlaOk ? "Tuyến Carla sẵn sàng" : "Cần ghé #04 Concord trước"}</div>
                                     </div></div>
                                     <span class="exp-enc-badge ${carlaOk ? "pass" : "safe"}">${carlaOk ? "🚚 ➔ #08" : "🔒 CHƯA MỞ"}</span>
                                 </button>
@@ -10827,7 +10861,7 @@
                                     <div class="exp-enc-left"><div>
                                         <div class="exp-enc-title">D) Hộ tống đoàn Trashcan Carla ➔ #02 Sanctuary Hills</div>
                                         <div class="exp-enc-sub">${carlaOk ? "Đưa đoàn Carla xuyên thẳng về tận thung lũng Sanctuary Hills phía Tây Bắc — 0 tốn Pin." : "Cần ghé #04 Concord mở khóa Trashcan Carla (và chưa cướp hàng của bà)."}</div>
-                                        <div class="exp-enc-tag-chip">0% Pin · 1 trận Caravan Ambush · +85–120 Caps · Mở khi carla_unlocked</div>
+                                        <div class="exp-enc-tag-chip">0% Pin · 1 trận Caravan Ambush · +85–120 Caps · ${carlaOk ? "Tuyến Carla sẵn sàng" : "Cần ghé #04 Concord trước"}</div>
                                     </div></div>
                                     <span class="exp-enc-badge ${carlaOk ? "pass" : "safe"}">${carlaOk ? "🚚 ➔ #02" : "🔒 CHƯA MỞ"}</span>
                                 </button>
@@ -11898,6 +11932,9 @@
             const unlockedTxt = (maintRes && maintRes.unlockedOthers && maintRes.unlockedOthers.length)
                 ? ` · Tự mở khóa Đội ${maintRes.unlockedOthers.map((x) => x + 1).join(", ")}`
                 : "";
+            if (maintRes && maintRes.unlockedOthers && maintRes.unlockedOthers.length > 0 && window.__elmoAch && typeof window.__elmoAch.record === "function") {
+                window.__elmoAch.record("exp_v60_squad_rotation", 1);
+            }
             addRunLog(`🔧 Đội ${sqUsed + 1} vào xưởng bảo trì (2h)${unlockedTxt}.`);
         }
         activeRun.runCaps = 0;
