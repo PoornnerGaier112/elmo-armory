@@ -1,23 +1,25 @@
 /* ============================================================================
- * ELMO ARMORY V6.2 — LIGHTWEIGHT OFFLINE PWA SERVICE WORKER (sw.js)
+ * ELMO ARMORY V6.3 — LIGHTWEIGHT OFFLINE PWA SERVICE WORKER (sw.js)
  * - Cache-First: CSS, Fonts (.woff/.woff2), lightweight UI icons, lazy-loaded elmo_arcade.js
  *   & runtime-cached assets/patrol/locations/, assets/patrol/perks_hd/ (KHÔNG precache!)
  *   (TUYỆT ĐỐI KHÔNG precache assets/videos/gacha/, assets/vn_sprites/, assets/voices/vn/,
  *    assets/voices/combat/, assets/bgm/vn/, assets/bgm/expedition/, assets/sfx/vn/,
  *    assets/sfx/combat_voices/, assets/bgm/arcade/, assets/voices/skills/, assets/patrol/,
  *    assets/patrol/locations/, assets/patrol/actions/, assets/patrol/special/,
+ *    assets/patrol/directives/, assets/patrol/relics/, assets/patrol/faces/, assets/patrol/traits/,
+ *    assets/patrol/karma/, assets/patrol/factions/, assets/patrol/zoom_hd/,
  *    assets/patrol/perks_hd/ hay assets/chibi_anim/ để giữ RAM Safari iPhone siêu nhẹ)
  * - Network-First: index.html, vn_player.html, assets/data/*.js|json (trừ elmo_arcade.js),
  *   và Story/LN/VN JSON/JS
  * ============================================================================ */
-const CACHE_VER = "v6.2";
+const CACHE_VER = "v6.3";
 const CACHE_NAME = `elmo-armory-${CACHE_VER}`;
 
 const PRECACHE_URLS = [
     "./",
     "./manifest.json",
-    "./assets/css/elmo_main.css?v=6.2",
-    "./assets/css/elmo_blobber.css?v=6.2",
+    "./assets/css/elmo_main.css?v=6.3",
+    "./assets/css/elmo_blobber.css?v=6.3",
     "./assets/fonts/Monofonto.woff",
     "./assets/fonts/Overseer.woff",
     "./assets/logo_elmo.png",
@@ -60,6 +62,13 @@ function isHeavySkipPath(p) {
         p.includes("/assets/sfx/vn/") ||
         p.includes("/assets/sfx/combat_voices/") ||
         p.includes("/assets/chibi_anim/") ||
+        p.includes("/assets/patrol/directives/") ||
+        p.includes("/assets/patrol/relics/") ||
+        p.includes("/assets/patrol/faces/") ||
+        p.includes("/assets/patrol/traits/") ||
+        p.includes("/assets/patrol/karma/") ||
+        p.includes("/assets/patrol/factions/") ||
+        p.includes("/assets/patrol/zoom_hd/") ||
         p.includes("/assets/patrol/")
     );
 }

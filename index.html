@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Oswald:wght@600;700&family=Roboto+Condensed:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Oxanium:wght@600;700&family=Phudu:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Russo+One&family=VT323&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Oxanium:wght@600;700&family=Phudu:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Russo+One&family=VT323&display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/elmo_main.css?v=6.2">
-<link rel="stylesheet" href="assets/css/elmo_blobber.css?v=6.2">
+<link rel="stylesheet" href="assets/css/elmo_main.css?v=6.3">
+<link rel="stylesheet" href="assets/css/elmo_blobber.css?v=6.3">
 </head>
 <body>
 <div class="wiki-backdrop" aria-hidden="true">
@@ -622,7 +622,7 @@
                     </button>
                 </div>
                 <div class="hub-topbar-meta">
-                    <span class="hub-kicker-pill">ELMO HUB // V6.2</span>
+                    <span class="hub-kicker-pill">ELMO HUB // V6.3</span>
                 </div>
             </div>
 
@@ -687,7 +687,7 @@
         <div class="oath-hall-embedded" id="oathHallEmbedded">
             <div class="oath-embedded-head">
                 <div>
-                    <div style="font-family:var(--font-mono); font-size:11px; color:#f9a8d4; font-weight:700;">ELMO COVENANT SANCTUARY // COMMANDER CREDENTIAL V6.2</div>
+                    <div style="font-family:var(--font-mono); font-size:11px; color:#f9a8d4; font-weight:700;">ELMO COVENANT SANCTUARY // COMMANDER CREDENTIAL V6.3</div>
                     <h2 style="margin:3px 0 0; font-family:'Chakra Petch',var(--font-ui),sans-serif; font-size:20px; color:#fff; display:flex; align-items:center; gap:8px;">
                         <img class="ui-icon-img" src="assets/icons/arcade/tab_oath_hall.webp" alt="" decoding="async">
                         <span>SẢNH THỆ ƯỚC &amp; THẺ CĂN CƯỚC CHỈ HUY MBV ELMO</span>
@@ -725,6 +725,9 @@
         <div class="exp-blobber-frame">
             <div class="exp-top-bar">
                 <div class="exp-top-left">
+                    <div class="exp-hud-face is-tone-ok" id="expHudVaultFace" data-face-state="healthy" title="Ổn định: Đội hình sung sức" aria-label="Trạng thái thực địa: Ổn định">
+                        <img id="expHudVaultFaceImg" src="assets/patrol/faces/face_healthy.webp" alt="Biểu cảm trạng thái" decoding="async">
+                    </div>
                     <span class="exp-top-kicker">PIP-BOY 3000 // BẮC COMMONWEALTH</span>
                     <span class="exp-top-loc" id="expTopLoc">#01 Đồi Vault 111</span>
                     <span class="exp-top-tier" id="expTopTier">CĂN CỨ · ×1.0</span>
@@ -816,12 +819,30 @@
         </div>
     </div>
 
+    <!-- V6.3b/c: MODAL CHỌN 10 ĐẶC TÍNH XUẤT KÍCH 2 MẶT (#traitPickerModal, z-index 255) -->
+    <div id="traitPickerModal" class="exp-picker-backdrop" role="dialog" aria-modal="true" aria-labelledby="traitPickerTitle">
+        <div class="exp-picker-dialog trait-dialog">
+            <div class="exp-picker-head">
+                <div>
+                    <span class="exp-picker-kicker">PIP-BOY 3000 // ĐẶC TÍNH XUẤT KÍCH 2 MẶT (<span id="traitPickerCount">0</span>/1)</span>
+                    <h3 class="exp-picker-title" id="traitPickerTitle">🧬 CHỌN ĐẶC TÍNH XUẤT KÍCH</h3>
+                </div>
+                <button type="button" class="exp-picker-close" id="traitPickerCloseBtn" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="exp-picker-toolbar exp-trait-toolbar">
+                <span class="exp-trait-subnote">Mỗi Đặc Tính mang 1 Ưu thế nổi bật đi kèm 1 Đánh đổi thực địa · Có thể bỏ trống để chạy tiêu chuẩn.</span>
+                <button type="button" class="exp-trait-clear-btn" id="traitPickerClearBtn" data-pick-trait-id="">✕ Bỏ chọn (Không mang)</button>
+            </div>
+            <div class="exp-picker-grid trait-grid" id="traitPickerGrid"></div>
+        </div>
+    </div>
+
     <!-- V5.4a: MODAL XƯỞNG HẬU CẦN ELMO — 4 KỆ TECH SCRAP (#expLogisticsModal, z-index 256) -->
     <div id="expLogisticsModal" class="exp-logistics-backdrop" role="dialog" aria-modal="true" aria-labelledby="expLogisticsTitle">
         <div class="exp-logistics-dialog">
             <div class="exp-log-head">
                 <div class="exp-log-head-left">
-                    <span class="exp-log-kicker">LOGISTICS &amp; ROBOTICS BAY // MBV ELMO V6.2</span>
+                    <span class="exp-log-kicker">LOGISTICS &amp; ROBOTICS BAY // MBV ELMO V6.3</span>
                     <h3 class="exp-log-title" id="expLogisticsTitle">⚙️ XƯỞNG HẬU CẦN ELMO</h3>
                 </div>
                 <div class="exp-log-head-right">
@@ -845,7 +866,7 @@
         <div class="exp-logistics-dialog codex-dialog">
             <div class="exp-log-head">
                 <div class="exp-log-head-left">
-                    <span class="exp-log-kicker">PIP-BOY MEMORY ARCHIVE // COMMONWEALTH CODEX V6.2</span>
+                    <span class="exp-log-kicker">PIP-BOY MEMORY ARCHIVE // COMMONWEALTH CODEX V6.3</span>
                     <h3 class="exp-log-title" id="expCodexTitle">📖 SỔ KÝ ỨC VIỄN CHINH</h3>
                 </div>
                 <div class="exp-log-head-right">
@@ -1453,7 +1474,7 @@
 
 <div id="easterToast" class="easter-toast" role="status" aria-live="polite"></div>
 
-<script src="assets/data/elmo_payload.js?v=6.2"></script>
+<script src="assets/data/elmo_payload.js?v=6.3"></script>
 
 <script>
 (function () {
@@ -3403,7 +3424,7 @@
             "expCutInOverlay",
             "expCodexModal",
             "expLogisticsModal",
-            "perkPickerModal", "companionPickerModal",
+            "perkPickerModal", "companionPickerModal", "traitPickerModal",
             "lnWattzLightbox",
             "gachaQuoteOverlay", "gachaVideoOverlay", "firstRevealOverlay",
             "expeditionOverlay",
@@ -3471,8 +3492,8 @@
     applyFilterAndRender();
 })();
 </script>
-<script src="assets/data/elmo_gacha.js?v=6.2"></script>
-<script src="assets/data/elmo_patrol.js?v=6.2" defer></script>
+<script src="assets/data/elmo_gacha.js?v=6.3"></script>
+<script src="assets/data/elmo_patrol.js?v=6.3" defer></script>
 <script>
 /* Lazy-load elmo_expedition_data.js (độc lập elmo_story.js) và story_data_fallback.js / elmo_story.js qua <script> (an toàn file://) */
 (function () {
@@ -3491,7 +3512,7 @@
     window.__elmoEnsureExpeditionDataLoaded = function () {
         if (window.__ELMO_EXPEDITION_DATA) return Promise.resolve(window.__ELMO_EXPEDITION_DATA);
         if (!expDataLoadPromise) {
-            expDataLoadPromise = loadScriptSeq("assets/data/elmo_expedition_data.js?v=6.2")
+            expDataLoadPromise = loadScriptSeq("assets/data/elmo_expedition_data.js?v=6.3")
                 .then(() => window.__ELMO_EXPEDITION_DATA || null)
                 .catch((err) => {
                     expDataLoadPromise = null;
@@ -3505,10 +3526,10 @@
         if (!storyLoadPromise) {
             const isLocalFile = Boolean(window.location && window.location.protocol === "file:");
             const fallbackStep = isLocalFile
-                ? loadScriptSeq("assets/story/story_data_fallback.js?v=6.2").catch(() => {})
+                ? loadScriptSeq("assets/story/story_data_fallback.js?v=6.3").catch(() => {})
                 : Promise.resolve();
             storyLoadPromise = fallbackStep
-                .then(() => loadScriptSeq("assets/data/elmo_story.js?v=6.2"))
+                .then(() => loadScriptSeq("assets/data/elmo_story.js?v=6.3"))
                 .then(() => { window.__elmoStoryModuleReady = true; })
                 .catch((err) => {
                     storyLoadPromise = null;
@@ -3565,8 +3586,8 @@
     window.addEventListener("hashchange", activateStoryTabIfHashed);
 })();
 </script>
-<script src="assets/data/elmo_cutscenes.js?v=6.2" defer></script>
-<script src="assets/data/elmo_achievements.js?v=6.2" defer></script>
+<script src="assets/data/elmo_cutscenes.js?v=6.3" defer></script>
+<script src="assets/data/elmo_achievements.js?v=6.3" defer></script>
 <script>
 /* Đăng ký PWA Service Worker (sw.js) — chỉ kích hoạt ngoài file:// */
 if ("serviceWorker" in navigator && location.protocol !== "file:" && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {

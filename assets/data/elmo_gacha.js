@@ -332,6 +332,7 @@
             overstayLunchboxDate: "",
             seenRelicIds: [],
             quirkTriggerCount: 0,
+            selectedTraitId: "",
         },
         weekOffset: 0,
         gfl2Region: "global",
@@ -665,6 +666,7 @@
                 ? Array.from(new Set(rawExp.seenRelicIds.map((x) => String(x || "").trim()).filter(Boolean)))
                 : [],
             quirkTriggerCount: Math.max(0, Math.floor(Number(rawExp.quirkTriggerCount || 0)) || 0),
+            selectedTraitId: typeof rawExp.selectedTraitId === "string" ? rawExp.selectedTraitId.trim() : "",
         };
         s.oaths = (s.oaths && typeof s.oaths === "object" && !Array.isArray(s.oaths)) ? Object.assign({}, s.oaths) : {};
         s.claimedAchievements = (s.claimedAchievements && typeof s.claimedAchievements === "object" && !Array.isArray(s.claimedAchievements))
@@ -11218,6 +11220,15 @@
             }
             return;
         }
+        const traitPickEl = document.getElementById("traitPickerModal");
+        if (traitPickEl && traitPickEl.classList.contains("open")) {
+            if (window.__elmoPatrol && typeof window.__elmoPatrol.closePickers === "function") {
+                window.__elmoPatrol.closePickers();
+            } else {
+                traitPickEl.classList.remove("open");
+            }
+            return;
+        }
         const expOvEl = document.getElementById("expeditionOverlay");
         if (expOvEl && expOvEl.classList.contains("open")) {
             if (window.__elmoPatrol && typeof window.__elmoPatrol.handleEscapeKey === "function") {
@@ -11704,10 +11715,12 @@
                     overstayLunchboxDate: "",
                     seenRelicIds: [],
                     quirkTriggerCount: 0,
+                    selectedTraitId: "",
                 };
             }
             if (!Array.isArray(state.expMeta.seenRelicIds)) state.expMeta.seenRelicIds = [];
             state.expMeta.quirkTriggerCount = Math.max(0, Math.floor(Number(state.expMeta.quirkTriggerCount || 0)) || 0);
+            if (typeof state.expMeta.selectedTraitId !== "string") state.expMeta.selectedTraitId = "";
             if (!Array.isArray(state.expMeta.unlockedCompanions) || !state.expMeta.unlockedCompanions.length) {
                 state.expMeta.unlockedCompanions = ["auto_mr_handy"];
             }
@@ -11803,10 +11816,18 @@
                 overstayLunchboxDate: typeof state.expMeta.overstayLunchboxDate === "string" ? state.expMeta.overstayLunchboxDate : "",
                 seenRelicIds: Array.isArray(state.expMeta.seenRelicIds) ? state.expMeta.seenRelicIds.slice() : [],
                 quirkTriggerCount: Math.max(0, Math.floor(Number(state.expMeta.quirkTriggerCount || 0)) || 0),
+                selectedTraitId: typeof state.expMeta.selectedTraitId === "string" ? state.expMeta.selectedTraitId.trim() : "",
                 today,
                 weekKey: curWeekK,
                 monthKey: curMonthK,
             };
+        },
+        setSelectedTrait(traitId) {
+            this.getExpMeta();
+            const clean = typeof traitId === "string" ? traitId.trim() : "";
+            state.expMeta.selectedTraitId = clean;
+            saveState();
+            return this.getExpMeta();
         },
         recordExpV62Meta(patch) {
             const p = patch || {};
@@ -11826,6 +11847,13 @@
             if (incQ > 0) {
                 state.expMeta.quirkTriggerCount = Math.max(0, Math.floor(Number(state.expMeta.quirkTriggerCount || 0)) || 0) + incQ;
                 changed = true;
+            }
+            if (p.selectedTraitId !== undefined) {
+                const cleanTr = typeof p.selectedTraitId === "string" ? p.selectedTraitId.trim() : "";
+                if (state.expMeta.selectedTraitId !== cleanTr) {
+                    state.expMeta.selectedTraitId = cleanTr;
+                    changed = true;
+                }
             }
             if (changed) saveState();
             return this.getExpMeta();
